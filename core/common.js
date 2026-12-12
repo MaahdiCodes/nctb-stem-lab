@@ -114,7 +114,9 @@ const L = (() => {
   function star(k, label) {
     if (!k || got.has(k)) return false;
     got.add(k);
-    save(STORAGE_PREFIX + id, JSON.stringify([...got]));
+    const list = [...got];
+    save(STORAGE_PREFIX + id, JSON.stringify(list));
+    try { window.NCTB_SYNC && typeof window.NCTB_SYNC.saveProgress === 'function' && window.NCTB_SYNC.saveProgress(STORAGE_PREFIX + id, list); } catch (e) {}
     drawStars();
     const s = $('L-stars');
     if (s) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }

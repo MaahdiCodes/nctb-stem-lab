@@ -1008,7 +1008,9 @@ const L = (() => {
   function star(k, label) {
     if (!k || got.has(k)) return false;
     got.add(k);
-    save(STORAGE_PREFIX + id, JSON.stringify([...got]));
+    const list = [...got];
+    save(STORAGE_PREFIX + id, JSON.stringify(list));
+    try { window.NCTB_SYNC && typeof window.NCTB_SYNC.saveProgress === 'function' && window.NCTB_SYNC.saveProgress(STORAGE_PREFIX + id, list); } catch (e) {}
     drawStars();
     const s = $('L-stars');
     if (s) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
@@ -1778,7 +1780,7 @@ const L = (() => {
 <body>
 <div class="wrap">
   <div class="top-crumb">
-    <a class="crumb-link" href="../../../index.html">← সব শ্রেণি ও বিষয়</a>
+    <a class="crumb-link" href="../index.html">← রসায়ন · সব অধ্যায়</a>
     <span style="font-size:0.84rem;color:var(--muted);font-weight:600">নবম-দশম · রসায়ন · পৃষ্ঠা ১–১৬</span>
   </div>
 
