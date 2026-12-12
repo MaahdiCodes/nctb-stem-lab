@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: ল্যাব নিরাপত্তা ও GHS চিহ্ন</title>
+<!--#common-->
+<style>
+  .ppe-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 10px 0; }
+  .ppe-btn { min-height: 46px; padding: 6px 4px; font-size: 0.85rem; border-radius: 13px; }
+  .ppe-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .ghs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .ghs-card { border-radius: 16px; padding: 8px 6px; border: 2px solid var(--line); background: #fff; text-align: center; cursor: pointer; font-weight: 700; font-size: 0.82rem; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 3px 0 #f1f5f9; transition: all 0.16s; min-height: 112px; justify-content: center; }
+  .ghs-card:hover { transform: translateY(-2px); border-color: #f59e0b; }
+  .ghs-card.seen { background: #f0fdf4; border-color: #86efac; }
+  .ghs-card.on { background: #fef3c7; border-color: #d97706; color: #78350f; box-shadow: 0 0 0 3px #fde68a; }
+  .ghs-detail { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 540px) { .ppe-row, .ghs-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🥼 ধাপ ১ · ল্যাবে ঢোকার আগে সাজো! (বই পৃ. ১১–১২)</span>
+  <h2>রসায়ন পরীক্ষাগারে নিরাপদ পোশাক (PPE)</h2>
+  <div class="coach">
+    <div class="coach-face">🛡️</div>
+    <div class="coach-body">
+      রসায়ন পরীক্ষাগারের বেশির ভাগ যন্ত্রপাতি <b>কাচের তৈরি</b>, আর রাসায়নিক দ্রব্যের কোনোটি বিস্ফোরক, কোনোটি দাহ্য, কোনোটি ক্ষতিকারক! এসিড গায়ে পড়লে ক্ষত হয়, পোশাকে পড়লে পোশাক নষ্ট হয়। তাই ল্যাবে ঢোকার আগেই নিচের <b>৪টি সুরক্ষা সামগ্রী</b> পরে নাও!
+    </div>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="ppePill">সুরক্ষা সামগ্রী পরা হয়েছে: ০ / ৪টি</div>
+    <svg id="ppeSvg" viewBox="0 0 400 245" aria-label="রসায়ন পরীক্ষাগারের সুরক্ষা পোশাক ল্যাব"></svg>
+  </div>
+  <div class="ppe-row" id="ppeRow">
+    <button class="ppe-btn" data-g="apron">🥼 অ্যাপ্রোন</button>
+    <button class="ppe-btn" data-g="goggles">🥽 সেফটি গগলস</button>
+    <button class="ppe-btn" data-g="gloves">🧤 হ্যান্ড গ্লাভস</button>
+    <button class="ppe-btn" data-g="mask">😷 মাস্ক</button>
+  </div>
+  <div class="box info" id="ppeInfo">👆 প্রতিটি বাটনে চাপ দিয়ে বিজ্ঞানীকে সুরক্ষিত করো!</div>
+  <div class="mn">🥼 মনে রাখো (বই পৃ. ১২): ল্যাবের অ্যাপ্রোন সাধারণত <b>সাদা রঙের</b>, হাতা <b>কবজি পর্যন্ত</b> এবং লম্বায় <b>হাঁটুর নিচ পর্যন্ত</b> হয়!</div>
+</section>
+
+<section>
+  <span class="step-badge">☣️ ধাপ ২ · ৮টি GHS সাংকেতিক চিহ্ন (টেবিল ১.০৪, পৃ. ১২–১৪)</span>
+  <h2>জাতিসংঘের গ্লোবালি হারমোনাইজড সিস্টেম (GHS)</h2>
+  <p>একটি রাসায়নিক দ্রব্য ব্যবহারের আগেই জানতে হয় সেটি বিস্ফোরক, দাহ্য নাকি তেজস্ক্রিয়। এজন্য <b>জাতিসংঘ পরিবেশ কর্মসূচি (UNEP)</b> সর্বজনীন পিকটোগ্রাম নিয়ম প্রবর্তন করে — যার নাম <b>গ্লোবালি হারমোনাইজড সিস্টেম (GHS)</b>।</p>
+  <p class="tip">👆 নিচের ৮টি হলুদ চিহ্নের প্রতিটিতে চাপ দিয়ে তার নাম, উদাহরণ ও সাবধানতা জেনে নাও!</p>
+  <div class="stage-pill" id="ghsPill" style="display:block;text-align:center">দেখা হয়েছে: ০ / ৮টি সাংকেতিক চিহ্ন</div>
+  <div class="ghs-grid" id="ghsGrid"></div>
+  <div class="box info" id="ghsOut">👆 উপরের যেকোনো একটি GHS চিহ্নে চাপ দাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧩 ধাপ ৩ · চিহ্ন দেখে উদাহরণ মেলাও!</span>
+  <h2>খেলা ১: GHS চিহ্ন আর তার রাসায়নিক উদাহরণ মেলাও</h2>
+  <div id="match7"></div>
+</section>
+
+<section>
+  <span class="step-badge">🏷️ ধাপ ৪ · কেমিক্যাল বোতলে লেবেল বসাও!</span>
+  <h2>খেলা ২: কোন রাসায়নিক কোন ঝুঁকির ঘরে যাবে?</h2>
+  <div id="sort7"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>ল্যাব নিরাপত্তা ও GHS কুইজ!</h2>
+  <div id="quiz7"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>বইয়ের সংক্ষিপ্ত প্রশ্ন ২ ঝালাই করে নাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বইয়ের সংক্ষিপ্ত প্রশ্ন ২, পৃ. ১৬):</b> রাসায়নিক পদার্থের বোতল বা কৌটার লেবেলে গ্লোবালি হারমোনাইজড সিস্টেম (GHS)-এর সাংকেতিক চিহ্ন ব্যবহার করা হয় কেন?</div>
+    <div class="back">প্রতিটি রাসায়নিক দ্রব্যের আলাদা ঝুঁকি আছে (বিস্ফোরক, দাহ্য, বিষাক্ত, তেজস্ক্রিয়, ক্ষত সৃষ্টিকারী ইত্যাদি)। বোতলের গায়ে সর্বজনীন <b>GHS সাংকেতিক চিহ্ন</b> দেখলেই ব্যবহারের আগেই যে কেউ একনজরে পদার্থটির <b>প্রকৃতি, ঝুঁকি ও ঝুঁকির মাত্রা</b> বুঝতে পারে এবং প্রয়োজনীয় সতর্কতা (যেমন আগুন থেকে দূরে রাখা, অ্যাপ্রোন-গ্লাভস-মাস্ক পরা) অবলম্বন করে দুর্ঘটনা এড়াতে পারে!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> পরিবেশের জন্য ক্ষতিকর পদার্থ (যেমন লেড, মার্কারি) ব্যবহারের পর কীভাবে সংরক্ষণ করা উচিত?</div>
+    <div class="back">এগুলো যেখানে-সেখানে না ফেলে একটি <b>নির্দিষ্ট স্থানে</b> রাখতে হবে এবং যথাসম্ভব <b>পুনরুদ্ধার করে পুনরায় ব্যবহার</b> করার চেষ্টা করতে হবে — যাতে সহজে পরিবেশে ছড়িয়ে পড়তে না পারে!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🎓</div>
+    <div class="coach-body">
+      <b>অধ্যায় ১-এর সব মূল পাঠ শেষ!</b><br>
+      এবার চলো শেষ পাঠে (পাঠ ৮: পরীক্ষার প্রস্তুতি) — যেখানে বইয়ের <b>সব MCQ, ২টি সৃজনশীল, ২টি সংক্ষিপ্ত প্রশ্ন</b> আর <b>ফ্ল্যাশকার্ড রিভিশন</b> দিয়ে তুমি হয়ে উঠবে অধ্যায় ১-এর চ্যাম্পিয়ন!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l7', tag: 'অধ্যায় ১ · পাঠ ৭ / ৮', title: 'পাঠ ৭: ল্যাব নিরাপত্তা ও GHS চিহ্ন', color: '#dc2626', maxStars: 5, next: 'lesson-08-practice.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Interactive Lab PPE Dressing-Up Lab ---- */
+(() => {
+  const worn = new Set();
+  const INFO = {
+    apron: '🥼 <b>অ্যাপ্রোন পরা হয়েছে!</b> ল্যাবের অ্যাপ্রোন সাধারণত <b>সাদা রঙের</b> হয়; হাতা <b>কবজি পর্যন্ত</b> এবং লম্বায় <b>হাঁটুর নিচ পর্যন্ত</b> — যাতে এসিড বা রাসায়নিক গায়ে বা পোশাকে না লাগে।',
+    goggles: '🥽 <b>সেফটি গগলস পরা হয়েছে!</b> রাসায়নিক ছিটে এলে বা ক্ষতিকর ধোঁয়া থেকে <b>চোখ রক্ষা</b> করার জন্য সেফটি গগলস অপরিহার্য।',
+    gloves: '🧤 <b>হ্যান্ড গ্লাভস পরা হয়েছে!</b> এসিড, ক্ষার বা বিষাক্ত রাসায়নিক নাড়াচাড়ার সময় <b>হাতের সুরক্ষায়</b> হ্যান্ড গ্লাভস পরতে হয়।',
+    mask: '😷 <b>মাস্ক পরা হয়েছে!</b> বিষাক্ত বা উত্তেজক গ্যাস ও ধুলিকণা যেন শ্বাস-প্রশ্বাসের সাথে শরীরে না ঢোকে, তাই মাস্ক ব্যবহার করতে হয়।'
+  };
+  function drawPpe() {
+    const all = worn.size === 4;
+    $('ppeSvg').innerHTML = `
+      <rect x="14" y="12" width="372" height="222" rx="16" fill="${all ? '#ecfdf5' : '#fef2f2'}" stroke="${all ? '#16a34a' : '#fca5a5'}" stroke-width="2.2"/>
+      <!-- Lab Door (right) -->
+      <rect x="278" y="42" width="84" height="162" rx="10" fill="${all ? '#dcfce7' : '#fee2e2'}" stroke="${all ? '#16a34a' : '#dc2626'}" stroke-width="3"/>
+      <text x="320" y="106" text-anchor="middle" font-size="30">${all ? '🔓🧪' : '🔒'}</text>
+      <text x="320" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="${all ? '#166534' : '#991b1b'}">${all ? 'ল্যাব খোলা!' : 'প্রবেশ নিষেধ!'}</text>
+      <text x="320" y="156" text-anchor="middle" font-size="9.5" fill="#475569">${all ? 'নিরাপদে ঢোকো' : 'আগে ৪টি পরো'}</text>
+
+      <!-- Student Character (left-center) -->
+      <circle cx="148" cy="70" r="24" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+      <circle cx="140" cy="67" r="2.5" fill="#1e293b"/><circle cx="156" cy="67" r="2.5" fill="#1e293b"/>
+      <path d="M141 78 Q148 83 155 78" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+      <!-- Goggles -->
+      ${worn.has('goggles') ? '<rect x="129" y="59" width="38" height="14" rx="6" fill="#38bdf8" opacity=".7" stroke="#0369a1" stroke-width="2.5"/><line x1="148" y1="59" x2="148" y2="73" stroke="#0369a1" stroke-width="2"/>' : ''}
+      <!-- Mask -->
+      ${worn.has('mask') ? '<path d="M133 74 Q148 70 163 74 L160 88 Q148 93 136 88 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' : ''}
+      <!-- Body / Apron -->
+      <rect x="122" y="96" width="52" height="72" rx="12" fill="${worn.has('apron') ? '#ffffff' : '#60a5fa'}" stroke="${worn.has('apron') ? '#475569' : '#1d4ed8'}" stroke-width="2.5"/>
+      ${worn.has('apron') ? '<line x1="148" y1="96" x2="148" y2="188" stroke="#94a3b8" stroke-width="2"/><rect x="122" y="162" width="52" height="28" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2.5"/><text x="148" y="136" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">অ্যাপ্রোন</text>' : ''}
+      <!-- Arms & Gloves -->
+      <line x1="122" y1="108" x2="96" y2="144" stroke="${worn.has('apron') ? '#fff' : '#60a5fa'}" stroke-width="11" stroke-linecap="round"/>
+      <line x1="174" y1="108" x2="200" y2="144" stroke="${worn.has('apron') ? '#fff' : '#60a5fa'}" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="94" cy="147" r="9" fill="${worn.has('gloves') ? '#facc15' : '#fed7aa'}" stroke="${worn.has('gloves') ? '#ca8a04' : '#9a3412'}" stroke-width="2"/>
+      <circle cx="202" cy="147" r="9" fill="${worn.has('gloves') ? '#facc15' : '#fed7aa'}" stroke="${worn.has('gloves') ? '#ca8a04' : '#9a3412'}" stroke-width="2"/>
+      <!-- Legs -->
+      <line x1="136" y1="188" x2="136" y2="214" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+      <line x1="160" y1="188" x2="160" y2="214" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+      <text x="148" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="${all ? '#15803d' : '#b91c1c'}">${all ? '✅ সম্পূর্ণ নিরাপদ! ল্যাবে প্রবেশের অনুমতি মিলেছে!' : 'নিরাপত্তা অসম্পূর্ণ — সব সুরক্ষা সামগ্রী পরো'}</text>
+      <g id="ppeFx"></g>
+    `;
+    $('ppePill').textContent = all ? '🎉 ৪ / ৪টি সুরক্ষা সামগ্রী পরা সম্পূর্ণ — ল্যাবে স্বাগতম!' : `সুরক্ষা সামগ্রী পরা হয়েছে: ${BN(worn.size)} / ৪টি`;
+    $('ppePill').classList.toggle('done', all);
+    document.querySelectorAll('#ppeRow button').forEach(b => b.classList.toggle('ok', worn.has(b.dataset.g)));
+  }
+  $('ppeRow').addEventListener('click', e => {
+    const b = e.target.closest('button[data-g]');
+    if (!b) return;
+    const g = b.dataset.g;
+    worn.add(g); L.good(); drawPpe();
+    M.spark($('ppeFx'), 148, 100, { color: '#16a34a', r: 7 });
+    L.say($('ppeInfo'), INFO[g], worn.size === 4 ? 'good' : 'info');
+    if (worn.size === 4) {
+      M.burst($('ppeFx'), 320, 110, { count: 12, dist: 46, colors: ['#16a34a', '#fde047', '#38bdf8'] });
+      L.win('ppe', 'ল্যাব সুরক্ষা পোশাক জয়!');
+    }
+  });
+  drawPpe();
+})();
+
+/* ---- 2. 8 Official GHS Hazard Pictogram Inspector (Table 1.04) ---- */
+(() => {
+  const GHS = [
+    ['explosive', 'বিস্ফোরক পদার্থ', 'Explosive', 'টিএনটি (TNT), পার-অক্সাইড, নাইট্রোগ্লিসারিন', 'আগুন লাগলে বা আঘাতে প্রচণ্ড বিস্ফোরণ হতে পারে — শরীর ও গবেষণাগারের মারাত্মক ক্ষতি হয়। খুব সাবধানে নাড়াচাড়া করতে হয়।'],
+    ['flammable', 'দাহ্য পদার্থ', 'Flammable', 'অ্যালকোহল, ইথার', 'এসব পদার্থে দ্রুত আগুন ধরে যেতে পারে। তাই এদের আগুন বা তাপ থেকে সব সময় দূরে রাখতে হবে।'],
+    ['toxic', 'বিষাক্ত পদার্থ', 'Toxic', 'বেনজিন, ক্লোরোবেনজিন, মিথানল', 'শরীরে লাগলে বা শ্বাস-প্রশ্বাস কিংবা ক্ষতের মাধ্যমে শরীরে ঢুকলে নানা ক্ষতি হয়। অ্যাপ্রোন, গ্লাভস, গগলস ও মাস্ক পরতে হবে।'],
+    ['irritant', 'উত্তেজক পদার্থ', 'Irritant', 'ডাস্ট, লঘু এসিড, ক্ষার, নাইট্রাস অক্সাইড', 'ত্বক, চোখ ও শ্বাসতন্ত্রের ক্ষতি করে। ব্যবহারের সময় অ্যাপ্রোন, হ্যান্ড গ্লাভস ও সেফটি গগলস পরতে হবে।'],
+    ['health', 'স্বাস্থ্য ঝুঁকিপূর্ণ', 'Health risk', 'বেনজিন, টলুইন, জাইলিন', 'ত্বকে লাগলে বা শ্বাস-প্রশ্বাসে ঢুকলে স্বল্প বা দীর্ঘমেয়াদি ক্ষতি হয় — ক্যানসার বা শ্বাসতন্ত্রের ক্ষতি হতে পারে। অ্যাপ্রোন, গ্লাভস, গগলস ও মাস্ক পরতে হবে।'],
+    ['radioactive', 'তেজস্ক্রিয় পদার্থ', 'Radioactive', 'ইউরেনিয়াম, রেডিয়াম', 'ক্ষতিকর রশ্মি বের হয় যা ক্যানসারের মতো মরণব্যাধি সৃষ্টি করতে পারে বা বিকলাঙ্গ করে দিতে পারে। বিশেষ সতর্ক থাকতে হয়।'],
+    ['environment', 'পরিবেশের জন্য ক্ষতিকর', 'Dangerous for env.', 'লেড, মার্কারি', 'পরিবেশের জন্য ক্ষতিকর। যেখানে-সেখানে না ফেলে নির্দিষ্ট স্থানে রাখতে ও পুনরুদ্ধার করে আবার ব্যবহারের চেষ্টা করতে হয়।'],
+    ['corrosive', 'ক্ষত সৃষ্টিকারী', 'Corrosive', 'গাঢ় HCl, গাঢ় H2SO4, গাঢ় NaOH দ্রবণ', 'শরীরে লাগলে ক্ষতের সৃষ্টি হয়; শ্বাস-প্রশ্বাসে নিলে ভেতরের অঙ্গেরও ক্ষতি হয়। অত্যন্ত সতর্ক থাকতে হয়।']
+  ];
+  const seen = new Set([0]);
+  const grid = $('ghsGrid');
+  function renderGhs(act) {
+    seen.add(act);
+    grid.innerHTML = '';
+    GHS.forEach(([k, bn], i) => {
+      const b = L.h('button', 'ghs-card' + (i === act ? ' on' : seen.has(i) ? ' seen' : ''), `${window.GHS_SVG(k, 56)}<span>${bn}</span>`);
+      b.onclick = () => { L.pop(); renderGhs(i); };
+      grid.append(b);
+    });
+    const [k, bn, en, ex, note] = GHS[act];
+    $('ghsPill').textContent = `দেখা হয়েছে: ${BN(seen.size)} / ৮টি সাংকেতিক চিহ্ন`;
+    $('ghsPill').classList.toggle('done', seen.size === 8);
+    L.say($('ghsOut'), `
+      <div class="ghs-detail">
+        <div>${window.GHS_SVG(k, 74)}</div>
+        <div style="flex:1;min-width:210px">
+          <b style="font-size:1.06rem">${bn} (${en})</b><br>
+          <b>📌 বইয়ের উদাহরণ:</b> ${ex}<br>
+          <b>⚠️ ঝুঁকি ও সাবধানতা:</b> ${note}
+        </div>
+      </div>
+    `, 'warn');
+    if (seen.size === 8) L.win('ghs8', 'সব ৮টি GHS চিহ্ন চিনেছ!');
+  }
+  renderGhs(0);
+})();
+
+/* ---- 3. Visual GHS Pictogram Match ---- */
+L.match($('match7'), {
+  key: 'match7',
+  pairs: [
+    [`${window.GHS_SVG('flammable', 44)} দাহ্য পদার্থ`, 'অ্যালকোহল, ইথার (আগুন থেকে দূরে)'],
+    [`${window.GHS_SVG('radioactive', 44)} তেজস্ক্রিয় পদার্থ`, 'ইউরেনিয়াম, রেডিয়াম (ক্ষতিকর রশ্মি)'],
+    [`${window.GHS_SVG('corrosive', 44)} ক্ষত সৃষ্টিকারী`, 'গাঢ় HCl, H2SO4, NaOH দ্রবণ'],
+    [`${window.GHS_SVG('environment', 44)} পরিবেশের জন্য ক্ষতিকর`, 'লেড, মার্কারি (নির্দিষ্ট স্থানে সংরক্ষণ)']
+  ]
+});
+
+/* ---- 4. Chemical Bottle Labeling Sorter ---- */
+L.sort($('sort7'), {
+  key: 'sort7',
+  starLabel: 'বোতল লেবেলিং জয়!',
+  buckets: [
+    ['exp', '💥 বিস্ফোরক', '#ea580c'],
+    ['tox', '☠️ বিষাক্ত / স্বাস্থ্য ঝুঁকি', '#7c3aed'],
+    ['irr', '✖️ উত্তেজক', '#0284c7'],
+    ['rad', '☢️ তেজস্ক্রিয় / ক্ষত', '#dc2626']
+  ],
+  items: [
+    ['টিএনটি (TNT) ও নাইট্রোগ্লিসারিন', 'exp', 'এগুলো প্রচণ্ড বিস্ফোরক পদার্থ!'],
+    ['পার-অক্সাইড', 'exp', 'পার-অক্সাইড বিস্ফোরক শ্রেণিভুক্ত!'],
+    ['মিথানল ও ক্লোরোবেনজিন', 'tox', 'এগুলো বিষাক্ত (Toxic) পদার্থ!'],
+    ['বেনজিন, টলুইন, জাইলিন', 'tox', 'এগুলো স্বাস্থ্য ঝুঁকিপূর্ণ (ক্যানসার/শ্বাসতন্ত্রের ক্ষতি)!'],
+    ['ডাস্ট ও নাইট্রাস অক্সাইড', 'irr', 'এগুলো ত্বক, চোখ ও শ্বাসতন্ত্রের উত্তেজক পদার্থ!'],
+    ['লঘু এসিড ও ক্ষার', 'irr', 'বই অনুযায়ী লঘু এসিড ও ক্ষার উত্তেজক, আর গাঢ়গুলো ক্ষত সৃষ্টিকারী!'],
+    ['ইউরেনিয়াম ও রেডিয়াম', 'rad', 'এগুলো তেজস্ক্রিয় মৌল — ক্ষতিকর রশ্মি বের হয়!'],
+    ['গাঢ় HCl ও গাঢ় H2SO4', 'rad', 'গাঢ় এসিড শরীরে লাগলে ক্ষত সৃষ্টি করে!']
+  ]
+});
+
+/* ---- 5. Smart Quiz (with authentic GHS SVG options!) ---- */
+L.quiz($('quiz7'), [
+  [
+    'নিচের কোনটি তেজস্ক্রিয় মৌল?',
+    ['রেডিয়াম', 'সিলভার', 'কপার', 'জিংক'],
+    'ইউরেনিয়াম ও রেডিয়াম তেজস্ক্রিয় পদার্থ, যা থেকে ক্ষতিকর রশ্মি বের হয়!',
+    'টেবিল ১.০৪-এ তেজস্ক্রিয় পদার্থের দুটি উদাহরণ ছিল ইউরেনিয়াম ও আর কোনটি?'
+  ],
+  [
+    `এই সাংকেতিক চিহ্নটি কী প্রকাশ করে? &nbsp; ${window.GHS_SVG('flammable', 52)}`,
+    ['দাহ্য পদার্থ', 'বিস্ফোরক পদার্থ', 'তেজস্ক্রিয় রশ্মি', 'পরিবেশের জন্য ক্ষতিকর'],
+    'আগুনের শিখাযুক্ত এই GHS চিহ্নটি দাহ্য পদার্থ (Flammable — যেমন অ্যালকোহল, ইথার) প্রকাশ করে!',
+    'হলুদ ডায়মন্ডের ভেতরে আগুনের শিখা — যা সহজে জ্বলে ওঠে তাকে কী পদার্থ বলে?'
+  ],
+  [
+    'কোন চিহ্নটি তেজস্ক্রিয় রশ্মি নির্দেশ করে?',
+    [`${window.GHS_SVG('radioactive', 46)} ত্রিফলা রশ্মি চিহ্ন`, `${window.GHS_SVG('corrosive', 46)} টেস্টটিউব ও হাত`, `${window.GHS_SVG('environment', 46)} শুকনো গাছ ও মাছ`, `${window.GHS_SVG('health', 46)} বুকে তারকাযুক্ত মানুষ`],
+    'তিন-পাখাযুক্ত ট্রেফয়েল চিহ্নটিই তেজস্ক্রিয় পদার্থ (Radioactive) নির্দেশ করে!',
+    'ক্ষত সৃষ্টিকারী, পরিবেশ দূষণ ও স্বাস্থ্য ঝুঁকির চিহ্নগুলো বাদ দাও — বাকি কোনটি?'
+  ],
+  [
+    'কোন আন্তর্জাতিক সংস্থা গ্লোবালি হারমোনাইজড সিস্টেম (GHS) প্রবর্তন করেছে?',
+    ['জাতিসংঘ পরিবেশ কর্মসূচি (UNEP)', 'বিশ্ব ফুটবল সংস্থা', 'কেবল একটি স্কুল', 'অ্যারিস্টটলের দল'],
+    'বই পৃ. ১২: জাতিসংঘ পরিবেশ কর্মসূচি (UNEP) এ সংক্রান্ত সর্বজনীন নিয়ম GHS প্রবর্তন করে।',
+    'সারা পৃথিবীতে এক নিয়ম চালু করেছে জাতিসংঘের কোন কর্মসূচি?'
+  ],
+  [
+    'রসায়ন পরীক্ষাগারে ব্যবহৃত অ্যাপ্রোনের মাপ ও রং কেমন হওয়া উচিত?',
+    ['সাদা রঙের, হাতা কবজি পর্যন্ত এবং লম্বায় হাঁটুর নিচ পর্যন্ত', 'কালো রঙের ও হাতাকাটা', 'শুধু কোমর পর্যন্ত ছোট জ্যাকেট', 'যেকোনো ঢিলেঢালা ওড়না'],
+    'বই পৃ. ১২: অ্যাপ্রোনের হাতা কবজি পর্যন্ত, লম্বায় হাঁটুর নিচ পর্যন্ত এবং এটি সাধারণত সাদা রঙের হয়!',
+    'হাত আর পা নিরাপদ রাখতে হাতা আর দৈর্ঘ্য কতটুকু হতে হয়?'
+  ]
+], 'q7', 'ল্যাব নিরাপত্তা ও GHS কুইজ জয়!');
+</script>
+</body>
+</html>

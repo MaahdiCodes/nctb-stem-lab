@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১৩: পরীক্ষার প্রস্তুতি</title>
+<meta name="claude:search" content="Playful Bangla interactive lessons for class 9-10 chemistry, chapter 10: minerals, metals and non-metals. Students tap and drag pictures, run furnaces and electrolysis cells, balance equations and win stars. Colorful game-like science lessons with quizzes and flashcards.">
+<style>
+/* Shared Design System — Playful Tactile Science Lab Notebook (NCTB Bangla STEM) */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+:root {
+  --c: #6d28d9;
+  --c-dark: #4c1d95;
+  --c-soft: #f3e8ff;
+  --c-ring: #c4b5fd;
+  --bg: #fbf8f3;
+  --card: #ffffff;
+  --ink: #1e1b2e;
+  --muted: #64607a;
+  --line: #e9e4f0;
+  --good: #15803d;
+  --good-bg: #ecfdf5;
+  --good-bd: #34d399;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --bad-bd: #f87171;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fbbf24;
+  --info: #0369a1;
+  --info-bg: #f0f9ff;
+  --info-bd: #38bdf8;
+  --radius: 24px;
+  --shadow: 0 10px 30px -10px rgba(45, 27, 88, 0.14), 0 2px 6px rgba(45, 27, 88, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans Bengali", "Nirmala UI", "Hind Siliguri", system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.78;
+  font-size: 17px;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 6% 4%, rgba(251, 207, 232, 0.55) 0, transparent 34%),
+    radial-gradient(circle at 94% 12%, rgba(191, 219, 254, 0.55) 0, transparent 36%),
+    radial-gradient(circle at 50% 96%, rgba(187, 247, 208, 0.45) 0, transparent 42%),
+    radial-gradient(rgba(109, 40, 217, 0.055) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 14px 104px;
+}
+
+/* ---------- Display Font Pairing (Modern UI + Comfortable Reading) ---------- */
+h1, h2, h3, .step-badge, .stars, .cheat-pill, .nav-mid, .dot-btn, .toast, button.fill, .go-btn, .badge-new, .stage-pill, .bl {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+/* ---------- Top Sticky Header ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 8px 10px;
+  box-shadow: 0 4px 14px rgba(30, 27, 46, 0.06);
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+}
+
+.icon-btn, .home, .mute {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 13px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.15rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.15s;
+}
+.icon-btn:hover, .home:hover, .mute:hover { border-color: var(--c); background: var(--c-soft); }
+.icon-btn:active, .home:active, .mute:active { transform: translateY(2px); box-shadow: none; }
+
+.top h1 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.top h1 small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--c);
+}
+
+.stars {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border: 1.5px solid #f59e0b;
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #d97706;
+}
+.stars.bump { animation: bump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.26) rotate(-6deg); }
+  100% { transform: scale(1); }
+}
+
+.cheat-pill {
+  border: 1.5px solid #c4b5fd;
+  background: #f5f3ff;
+  color: #5b21b6;
+  border-radius: 13px;
+  padding: 0 11px;
+  height: 40px;
+  min-height: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #ddd6fe;
+  white-space: nowrap;
+}
+.cheat-pill:hover { background: #ede9fe; }
+.cheat-pill:active { transform: translateY(2px); box-shadow: none; }
+
+/* ---------- Step Progress Bar & Interactive Dots ---------- */
+.stepper { margin: 12px 2px 14px; }
+.bar {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981, #3b82f6, var(--c));
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dots {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 8px;
+}
+.dot-btn {
+  flex: 1;
+  min-height: 0;
+  height: 27px;
+  padding: 0 2px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.dot-btn:hover { border-color: var(--c); color: var(--c); background: #fff; }
+.dot-btn.seen { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.dot-btn.cur {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(30, 27, 46, 0.18);
+  transform: translateY(-1px);
+}
+
+/* ---------- Lesson Section Card ---------- */
+main > section {
+  display: none;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 22px 24px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid rgba(109, 40, 217, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+main > section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--c), #ec4899, #f59e0b);
+}
+main > section.on {
+  display: block;
+  animation: cardIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cardIn {
+  from { transform: translateY(12px) scale(0.985); opacity: 0; }
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--c);
+  background: var(--c-soft);
+  padding: 3px 11px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+
+h2 { font-size: 1.35rem; font-weight: 700; margin: 0 0 10px; color: var(--ink); line-height: 1.32; }
+h3 { font-size: 1.08rem; font-weight: 700; margin: 18px 0 8px; color: var(--c); }
+p { margin: 8px 0; }
+
+/* ---------- Chunky Tactile Buttons ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid var(--c);
+  background: #fff;
+  color: var(--c);
+  border-radius: 15px;
+  padding: 7px 15px;
+  cursor: pointer;
+  min-height: 44px;
+  box-shadow: 0 3px 0 var(--c-ring);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+button:hover:not(:disabled) { background: var(--c-soft); }
+button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+button.fill {
+  background: var(--c);
+  color: #fff;
+  border-color: var(--c-dark);
+  box-shadow: 0 4px 0 var(--c-dark);
+}
+button.fill:hover:not(:disabled) { filter: brightness(1.06); background: var(--c); }
+button.fill:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--c-dark); }
+button.on { background: var(--c); color: #fff; border-color: var(--c-dark); }
+button:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+
+/* ---------- Floating Bottom Navigation ---------- */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px max(14px, calc(50% - 346px));
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(12px);
+  border-top: 1.5px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(30, 27, 46, 0.06);
+  z-index: 25;
+}
+.nav-mid {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--muted);
+  background: var(--c-soft);
+  padding: 4px 14px;
+  border-radius: 99px;
+}
+
+/* ---------- Callouts, Coach Boxes & Equations ---------- */
+.row { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 12px 0; }
+
+.box {
+  border-radius: 16px;
+  padding: 12px 15px;
+  margin: 12px 0;
+  background: #f8f6fc;
+  border: 1.5px solid #e9e2f8;
+}
+.good { background: var(--good-bg); border-color: var(--good-bd); border-left: 6px solid var(--good); color: #14532d; }
+.bad  { background: var(--bad-bg);  border-color: var(--bad-bd);  border-left: 6px solid var(--bad);  color: #7f1d1d; }
+.warn { background: var(--warn-bg); border-color: var(--warn-bd); border-left: 6px solid #d97706; color: #78350f; }
+.info { background: var(--info-bg); border-color: var(--info-bd); border-left: 6px solid var(--info); color: #0c4a6e; }
+
+.coach {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--c-soft), #fffbeb);
+  border: 1.5px solid var(--c-ring);
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.coach-face {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--c);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  box-shadow: 0 3px 8px rgba(30, 27, 46, 0.1);
+}
+.coach-body { flex: 1; font-size: 0.96rem; }
+
+.tip {
+  text-align: center;
+  color: var(--c);
+  font-size: 0.93rem;
+  font-weight: 600;
+  background: var(--c-soft);
+  padding: 6px 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.big { font-size: 1.32rem; font-weight: 700; text-align: center; margin: 8px 0; }
+.huge { font-size: 2rem; font-weight: 800; text-align: center; margin: 8px 0; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+
+.eq {
+  font-family: "Fredoka", "Noto Sans Bengali", sans-serif;
+  font-size: 1.15rem;
+  text-align: center;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 2px dashed #f59e0b;
+  border-radius: 16px;
+  padding: 8px 12px;
+  margin: 10px 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.eq small { display: block; white-space: normal; font-size: 0.86rem; font-family: "Noto Sans Bengali", sans-serif; color: #78350f; margin-top: 2px; }
+
+.red { color: #dc2626; font-weight: 700; }
+.blue { color: #2563eb; font-weight: 700; }
+.green { color: #16a34a; font-weight: 700; }
+.gray { color: #52525b; font-weight: 700; }
+
+.mn {
+  font-size: 1.15rem;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(90deg, #fde68a, #fbcfe8, #bfdbfe);
+  border-radius: 16px;
+  padding: 10px 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Lab Stage & SVG Motion Utilities ---------- */
+.lab-stage {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f8f5ff 100%);
+  border: 2px solid #e9e2f8;
+  border-radius: 20px;
+  padding: 12px;
+  margin: 12px 0;
+  position: relative;
+}
+.stage-pill {
+  display: inline-block;
+  margin: 0 auto 6px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  color: var(--c-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.stage-pill.done { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+svg {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  font-family: "Fredoka", "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.glow { animation: glow 1.4s ease-in-out infinite; }
+@keyframes glow { 50% { filter: drop-shadow(0 0 8px #f59e0b) brightness(1.12); } }
+.shake { animation: shake 0.38s; }
+@keyframes shake {
+  20% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  80% { transform: translateX(-4px); }
+}
+@keyframes dashFlow { to { stroke-dashoffset: -24; } }
+@keyframes pulseHalo { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; filter: drop-shadow(0 0 8px #f59e0b); } }
+@keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+.flow-dash { animation: dashFlow 0.9s linear infinite; }
+.halo-on { animation: pulseHalo 1.8s ease-in-out infinite; }
+.pop-in { animation: popIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.float-y { animation: floatY 2.4s ease-in-out infinite; }
+
+/* ---------- Drag & Drop Chips, Buckets, Ordering & Matching ---------- */
+.pool {
+  text-align: center;
+  padding: 10px;
+  min-height: 56px;
+  background: #faf5ff;
+  border-radius: 18px;
+  border: 2px dashed #c4b5fd;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #fff;
+  border: 2px solid #c4b5fd;
+  border-radius: 14px;
+  padding: 6px 13px;
+  margin: 5px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  font-weight: 600;
+  color: var(--ink);
+  min-height: 0;
+  line-height: 1.45;
+  box-shadow: 0 3px 0 #ddd6fe;
+  transition: transform 0.14s, box-shadow 0.14s, border-color 0.15s;
+}
+.chip:hover:not(.ok) { transform: translateY(-2px); border-color: var(--c); background: #fff; }
+.chip.sel { border-color: #f59e0b; background: #fffbeb; box-shadow: 0 0 0 4px #fde68a; }
+.chip.dragging { z-index: 40; cursor: grabbing; box-shadow: 0 12px 24px rgba(30, 27, 46, 0.22); transition: none; }
+.chip.ok { border-color: #16a34a; background: #dcfce7; color: #14532d; cursor: default; box-shadow: 0 2px 0 #86efac; }
+
+.buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.bucket {
+  border: 2.5px solid var(--bc);
+  border-radius: 18px;
+  padding: 9px;
+  min-height: 104px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s, background 0.15s;
+}
+.bucket:hover { transform: translateY(-2px); background: #fdfcff; }
+.bl { font-weight: 700; text-align: center; color: var(--bc); line-height: 1.3; padding-bottom: 5px; margin-bottom: 6px; border-bottom: 1.5px dashed rgba(0, 0, 0, 0.1); }
+.bin { text-align: center; min-height: 40px; }
+.seq { min-height: 52px; text-align: center; padding: 6px; border-radius: 16px; background: #f0fdf4; border: 2px dashed #86efac; margin-bottom: 8px; }
+.num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; font-size: 0.84rem; margin-right: 4px; }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.match .col { display: flex; flex-direction: column; }
+.match .chip { display: flex; text-align: center; cursor: pointer; touch-action: auto; margin: 4px 0; }
+
+/* ---------- Smart Quiz ---------- */
+.quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #ffedd5, #fed7aa);
+  color: #9a3412;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1.5px solid #fb923c;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.streak.on { opacity: 1; transform: scale(1); }
+
+.q { background: #faf9fd; border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; margin: 12px 0; }
+.q-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--c); color: #fff; font-size: 0.86rem; margin-right: 6px; }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  margin: 7px 0;
+  border-color: #d8d0ec;
+  color: var(--ink);
+  box-shadow: 0 3px 0 #e6e0f5;
+}
+.opt-tag { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--c-soft); color: var(--c); font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; }
+.opt.right { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 3px 0 #86efac; }
+.opt.right .opt-tag { background: #16a34a; color: #fff; }
+.opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; box-shadow: 0 3px 0 #fca5a5; }
+.opt.wrong .opt-tag { background: #dc2626; color: #fff; }
+
+/* ---------- Flip Cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+.flip {
+  cursor: pointer;
+  border-radius: 18px;
+  padding: 13px;
+  margin: 6px 0;
+  background: linear-gradient(135deg, #f8f5ff, #ffffff);
+  border: 2px solid #ddd6fe;
+  box-shadow: 0 4px 0 #e9e2f8;
+  text-align: center;
+  user-select: none;
+  transition: transform 0.15s;
+}
+.flip:hover { transform: translateY(-2px); }
+.flip .back { display: none; }
+.flip.flipped { background: linear-gradient(135deg, #fef9c3, #ffffff); border-color: #fbbf24; box-shadow: 0 4px 0 #fde68a; }
+.flip.flipped .front { display: none; }
+.flip.flipped .back { display: block; animation: flipin 0.3s ease; }
+@keyframes flipin { from { transform: rotateY(85deg); opacity: 0.4; } }
+.flip .front::after { content: " 👆"; opacity: 0.7; }
+.emo { font-size: 2.2rem; display: block; line-height: 1.2; }
+
+/* ---------- Atoms, Equation Balancer, Bars, Tables ---------- */
+.at {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-style: normal;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  margin: 1.5px;
+  box-shadow: inset -3px -3px 0 #0002;
+  border: 1px solid #0002;
+  vertical-align: middle;
+}
+.eqb { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; font-size: 1.25rem; margin: 10px 0; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+.term { display: inline-flex; align-items: center; gap: 4px; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 14px; padding: 4px 8px; }
+.sp { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.sp button { min-height: 26px; padding: 0 9px; font-size: 0.78rem; border-radius: 8px; line-height: 1; box-shadow: 0 2px 0 var(--c-ring); }
+.co { font-size: 1.35rem; color: #dc2626; min-width: 24px; text-align: center; line-height: 1.2; }
+.co.one { color: #cbd5e1; }
+.fm { font-weight: 700; }
+.tally { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 6px; align-items: center; }
+.tally .side { background: #fdf2f8; border-radius: 12px; padding: 4px 6px; min-height: 36px; line-height: 1; border: 1px solid #fbcfe8; }
+.tally .side.r { background: #eff6ff; border-color: #bfdbfe; }
+.tally .mark { font-size: 1.2rem; }
+
+input[type=range] { accent-color: var(--c); width: 100%; min-height: 36px; cursor: pointer; }
+.meter { height: 15px; border-radius: 99px; background: #ece8f5; overflow: hidden; border: 1px solid var(--line); }
+.meter i { display: block; height: 100%; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); background: linear-gradient(90deg, #10b981, #3b82f6, var(--c)); }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; border-radius: 14px; overflow: hidden; margin: 10px 0; }
+td, th { border: 1px solid var(--line); padding: 7px 6px; text-align: center; }
+th { background: var(--c-soft); color: var(--c-dark); }
+.done-btn { display: block; margin: 20px auto 0; font-size: 1.08rem; padding: 12px 24px; }
+
+.bars { display: flex; flex-direction: column; gap: 4px; }
+.barrow { display: grid; grid-template-columns: 7.4em 1fr 3.8em; align-items: center; gap: 8px; width: 100%; border: 1.5px solid transparent; background: #faf9fd; color: inherit; padding: 5px 8px; min-height: 38px; text-align: left; border-radius: 12px; box-shadow: none; }
+.barrow:hover { border-color: var(--c-ring); background: #fff; }
+.barrow.sel { background: #fef3c7; border-color: #fbbf24; }
+.track { height: 20px; background: #ece8f5; border-radius: 6px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--c), #ec4899); border-radius: 0 6px 6px 0; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.barrow b { text-align: right; }
+.pill { display: inline-block; border-radius: 99px; padding: 2px 11px; margin: 3px; font-size: 0.9rem; background: #f1f5f9; border: 1px solid var(--line); }
+.pill.done { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+/* ---------- Pocket Basics Drawer ---------- */
+.drawer-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.drawer-bg.open { display: flex; animation: fadeIn 0.2s; }
+@keyframes fadeIn { from { opacity: 0; } }
+.drawer {
+  width: 100%;
+  max-width: 680px;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 26px 26px 0 0;
+  padding: 18px 20px 26px;
+  box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.25);
+  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.drawer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.mini-card { border-radius: 16px; padding: 12px; background: #faf9fd; border: 1.5px solid var(--line); font-size: 0.92rem; }
+.mini-card h4 { margin: 0 0 6px; color: var(--c); font-size: 0.98rem; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+.ion-pill { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.86rem; padding: 2px 8px; margin: 2px; border-radius: 99px; }
+.ion-pill.p { background: #ffe4e6; color: #be123c; }
+.ion-pill.n { background: #dbeafe; color: #1d4ed8; }
+
+/* ---------- Star Toast & Confetti ---------- */
+.toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  background: linear-gradient(135deg, #fef3c7, #fde047);
+  color: #78350f;
+  border: 2px solid #f59e0b;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(217, 119, 6, 0.3);
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.confetti { position: fixed; top: -28px; z-index: 90; pointer-events: none; font-size: 20px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(112vh) rotate(720deg); } }
+
+@media (max-width: 520px) {
+  main { padding: 10px 10px 98px; }
+  main > section { padding: 18px 14px 20px; }
+  .cheat-pill span { display: none; }
+  h2 { font-size: 1.22rem; }
+  .dot-btn { font-size: 0.7rem; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+<script>
+/* Shared Choreographed Motion & SVG Physics Library (window.M) */
+const M = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const ease = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+
+  /* Spawn a fading SVG sparkle dot inside a layer */
+  function spark(layer, x, y, { r = 4.5, color = '#60a5fa', dur = 560 } = {}) {
+    if (!layer) return;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', r);
+    c.setAttribute('fill', color);
+    c.setAttribute('opacity', '0.88');
+    c.style.transition = `opacity ${dur}ms ease-out, r ${dur}ms ease-out`;
+    layer.appendChild(c);
+    requestAnimationFrame(() => {
+      c.setAttribute('opacity', '0');
+      c.setAttribute('r', '1');
+    });
+    setTimeout(() => c.remove(), dur + 40);
+  }
+
+  /* Radial celebratory sparkle burst at (x, y) in SVG coordinates */
+  function burst(layer, x, y, { count = 10, dist = 28, colors = ['#f59e0b', '#38bdf8', '#ec4899', '#22c55e'] } = {}) {
+    if (!layer) return;
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const d = dist * (0.65 + Math.random() * 0.55);
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x);
+      c.setAttribute('cy', y);
+      c.setAttribute('r', 3 + Math.random() * 2.5);
+      c.setAttribute('fill', colors[i % colors.length]);
+      c.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1), opacity .55s ease-out';
+      layer.appendChild(c);
+      requestAnimationFrame(() => {
+        c.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) scale(0.2)`;
+        c.style.opacity = '0';
+      });
+      setTimeout(() => c.remove(), 620);
+    }
+  }
+
+  /* Rising bubble / gas wisp / flame ember particle */
+  function rise(layer, x, y, { dy = -55, dx = 0, r = 5, color = '#93c5fd', dur = 950, stroke = '#fff8' } = {}) {
+    if (!layer) return;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', r);
+    c.setAttribute('fill', color);
+    if (stroke) { c.setAttribute('stroke', stroke); c.setAttribute('stroke-width', '1.2'); }
+    c.style.transition = `transform ${dur}ms ease-out, opacity ${dur}ms ease-out`;
+    layer.appendChild(c);
+    requestAnimationFrame(() => {
+      c.style.transform = `translate(${dx}px, ${dy}px) scale(0.75)`;
+      c.style.opacity = '0';
+    });
+    setTimeout(() => c.remove(), dur + 50);
+  }
+
+  /* Smooth parabolic quadratic Bezier flight with optional sparkle trail */
+  function flyArc(node, from, to, {
+    duration = 720,
+    arc = 58,
+    trail = null,
+    color = '#38bdf8',
+    endColor = '#f59e0b',
+    slow = false,
+    onStep = null,
+    onDone = null
+  } = {}) {
+    const dur = duration * (slow ? 1.85 : 1);
+    const ctrlX = (from.x + to.x) / 2;
+    const ctrlY = Math.min(from.y, to.y) - arc;
+    const t0 = performance.now();
+    let lastSpark = 0, raf = 0, stopped = false;
+
+    function frame(now) {
+      if (stopped) return;
+      const u = Math.min(1, (now - t0) / dur);
+      const t = ease(u);
+      const x = (1 - t) * (1 - t) * from.x + 2 * (1 - t) * t * ctrlX + t * t * to.x;
+      const y = (1 - t) * (1 - t) * from.y + 2 * (1 - t) * t * ctrlY + t * t * to.y;
+      if (node) node.style.transform = `translate(${x}px,${y}px)`;
+      if (onStep) onStep(x, y, u);
+      if (trail && now - lastSpark > 42) {
+        spark(trail, x, y, { color: u > 0.65 ? endColor : color });
+        lastSpark = now;
+      }
+      if (u < 1) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        onDone && onDone();
+      }
+    }
+    raf = requestAnimationFrame(frame);
+    return () => { stopped = true; cancelAnimationFrame(raf); };
+  }
+
+  /* Elastic pop-scale pulse on an SVG or DOM element */
+  function pulse(el, scale = 1.2, ms = 320) {
+    if (!el) return;
+    const prev = el.style.transition;
+    el.style.transition = `transform ${Math.round(ms * 0.55)}ms cubic-bezier(.34,1.56,.64,1)`;
+    el.style.transform = `scale(${scale})`;
+    setTimeout(() => {
+      el.style.transform = 'scale(1)';
+      setTimeout(() => { el.style.transition = prev; }, ms);
+    }, Math.round(ms * 0.55));
+  }
+
+  /* Cancellable multi-beat choreography scheduler (with optional slow-mo getter) */
+  function choreo(isSlow = () => false) {
+    let timers = [], cancels = [];
+    return {
+      at(ms, fn) {
+        const mult = typeof isSlow === 'function' ? (isSlow() ? 1.85 : 1) : (isSlow ? 1.85 : 1);
+        timers.push(setTimeout(fn, ms * mult));
+      },
+      track(cancelFn) { if (typeof cancelFn === 'function') cancels.push(cancelFn); },
+      clear() {
+        timers.forEach(clearTimeout); timers = [];
+        cancels.forEach(fn => fn()); cancels = [];
+      }
+    };
+  }
+
+  return { spark, burst, rise, flyArc, pulse, choreo, ease };
+})();
+
+/* Shared interactive engine for Chemistry Chapter 10 lessons. Inlined by build.mjs. */
+const L = (() => {
+  const $ = id => document.getElementById(id);
+  const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const BN = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+  /* ---------- chemistry text: "Al2O3" -> Al₂O₃, "Fe^3+" -> Fe³⁺, "->" -> ⟶, "-D->" -> heat arrow ---------- */
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
+  function f(s) {
+    return s
+      .replace(/\^(\d*[+-])/g, (_, x) => [...x].map(c => SUP[c]).join(''))
+      .replace(/([A-Za-z)])(\d+)/g, (_, a, d) => a + [...d].map(c => SUB[c]).join(''))
+      .replace(/-D->/g, '—Δ⟶').replace(/->/g, '⟶')
+      .replace(/(^|[\s\d+(])e-(?=$|[\s),.;\]])/g, '$1e⁻');
+  }
+  function fmtText(t) {
+    const p = t.parentNode;
+    if (!p || /^(SCRIPT|STYLE)$/.test(p.nodeName) || (p.closest && p.closest('.raw'))) return;
+    const v = f(t.nodeValue);
+    if (v !== t.nodeValue) t.nodeValue = v;
+  }
+  function fmtTree(n) {
+    if (n.nodeType === 3) return fmtText(n);
+    if (n.nodeType !== 1) return;
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+    const list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(fmtText);
+  }
+
+  /* ---------- formula parser: "Al(OH)3" -> {Al:1,O:3,H:3}; "Fe2O3·3H2O" supported ---------- */
+  function group(s) {
+    const st = [{}];
+    let i = 0;
+    const num = () => { let n = ''; while (/\d/.test(s[i] || '')) n += s[i++]; return +(n || 1); };
+    while (i < s.length) {
+      const ch = s[i];
+      if (ch === '(') { st.push({}); i++; }
+      else if (ch === ')') { i++; const m = num(), top = st.pop(); for (const k in top) st.at(-1)[k] = (st.at(-1)[k] || 0) + top[k] * m; }
+      else if (/[A-Z]/.test(ch)) { let sym = ch; i++; while (/[a-z]/.test(s[i] || '')) sym += s[i++]; const m = num(); st.at(-1)[sym] = (st.at(-1)[sym] || 0) + m; }
+      else i++;
+    }
+    return st[0];
+  }
+  function atoms(formula) {
+    const t = {};
+    formula.split(/[·.]/).forEach((part, k) => {
+      let m = 1;
+      const lead = part.match(/^(\d+)(.*)$/);
+      if (k > 0 && lead) { m = +lead[1]; part = lead[2]; }
+      const g = group(part);
+      for (const e in g) t[e] = (t[e] || 0) + g[e] * m;
+    });
+    return t;
+  }
+
+  /* ---------- atom colours & color mixing ---------- */
+  const COL = { H: '#f1f5f9', O: '#ef4444', C: '#374151', N: '#3b82f6', S: '#facc15', Al: '#94a3b8', Fe: '#b45309', Cu: '#ea580c', Zn: '#64748b', Mg: '#4ade80', Na: '#a855f7', Cl: '#a3e635', Ca: '#f472b6', Pb: '#475569', Hg: '#22d3ee', Si: '#d6a14b', K: '#8b5cf6', Ag: '#cbd5e1', Au: '#facc15', Sn: '#a8a29e', Cr: '#14b8a6', Ni: '#86efac', Mn: '#f0abfc', Ti: '#e2e8f0', I: '#7c3aed', V: '#0ea5e9' };
+  const ink = s => ['H', 'S', 'Cl', 'Mg', 'Ag', 'Au', 'Ni', 'Ti', 'Mn', 'Si', 'Cu', 'Ca'].includes(s) ? '#1f2937' : '#fff';
+  const col = s => COL[s] || '#a78bfa';
+  const at = s => `<i class="at" style="background:${col(s)};color:${ink(s)}">${s}</i>`;
+  const ball = (s, x, y, r = 16, extra = '') => `<g ${extra}><circle cx="${x}" cy="${y}" r="${r}" fill="${col(s)}" stroke="#0004" stroke-width="1.5"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .25}" fill="#fff6"/><text x="${x}" y="${y + r * .36}" text-anchor="middle" font-size="${r * (s.length > 1 ? .82 : 1)}" font-weight="700" fill="${ink(s)}">${s}</text></g>`;
+  function mix(a, b, t) {
+    const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
+    const A = p(a), B = p(b);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(t, 0, 1)).toString(16).padStart(2, '0')).join('');
+  }
+
+  /* ---------- sound ---------- */
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let ac, muted = false;
+  try { muted = localStorage.getItem('chem10:mute') === '1'; } catch (e) {}
+  function tone(notes, type = 'sine', len = .11, vol = .11) {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const t0 = ac.currentTime;
+      notes.forEach((fr, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type; o.frequency.value = fr;
+        g.gain.setValueAtTime(vol, t0 + i * len);
+        g.gain.exponentialRampToValueAtTime(.001, t0 + (i + 1) * len);
+        o.connect(g).connect(ac.destination);
+        o.start(t0 + i * len); o.stop(t0 + (i + 1) * len + .02);
+      });
+    } catch (e) {}
+  }
+  const good = () => tone([523, 659, 784], 'triangle', .09, .11);
+  const bad = () => tone([205, 152], 'sawtooth', .1, .045);
+  const pop = () => tone([780], 'triangle', .045, .08);
+  const fanfare = () => tone([523, 659, 784, 1047], 'triangle', .12, .13);
+
+  /* ---------- stars, celebration toast, confetti ---------- */
+  let id, maxStars = 0, got = new Set(), seenPages = new Set(), pages = [], dotBtns = [], page = 0, toastEl;
+  const count = () => [...got].filter(k => k !== 'done').length;
+
+  function drawStars() {
+    const s = $('L-stars');
+    if (s) s.textContent = maxStars ? `⭐ ${BN(count())} / ${BN(maxStars)}` : `⭐ ${BN(count())}`;
+  }
+  function showToast(msg) {
+    if (!toastEl) { toastEl = h('div', 'toast'); document.body.append(toastEl); }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+  function star(k, label) {
+    if (!k || got.has(k)) return false;
+    got.add(k);
+    save('chem10:' + id, JSON.stringify([...got]));
+    drawStars();
+    const s = $('L-stars');
+    if (s) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
+    if (k !== 'done') showToast(label ? `⭐ +১ তারা! ${label}` : '⭐ দারুণ! +১ তারা জিতেছ!');
+    return true;
+  }
+  function confetti(n = 34) {
+    const bits = ['🎉', '⭐', '✨', '🟣', '🟡', '🔵', '🟢', '🔴', '🧪'];
+    for (let i = 0; i < n; i++) {
+      const s = h('span', 'confetti', bits[i % bits.length]);
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = 1.15 + Math.random() * 1.3 + 's';
+      s.style.animationDelay = Math.random() * .28 + 's';
+      document.body.append(s);
+      setTimeout(() => s.remove(), 3000);
+    }
+  }
+  function win(k, label) { const fresh = star(k, label); fanfare(); confetti(fresh ? 38 : 18); }
+  function say(el, html, kind = 'good') { el.className = 'box ' + kind; el.innerHTML = html; el.hidden = false; }
+  function shake(e) { e.classList.remove('shake'); e.getBoundingClientRect(); e.classList.add('shake'); }
+
+  /* ---------- Pocket Basics Cheat-Sheet Drawer ---------- */
+  function buildDrawer() {
+    const bg = h('div', 'drawer-bg', `
+      <div class="drawer" role="dialog" aria-label="ভিত্তি পকেট কার্ড">
+        <div class="drawer-head">
+          <h2 style="margin:0;font-size:1.18rem">🧪 ভিত্তি পকেট কার্ড (যেকোনো সময় দেখো!)</h2>
+          <button class="icon-btn" id="L-close-drawer" aria-label="বন্ধ করো">✕</button>
+        </div>
+        <div class="drawer-grid">
+          <div class="mini-card">
+            <h4>⚛️ পরমাণু ও আয়ন</h4>
+            <b class="red">প্রোটন (p⁺)</b> = কেন্দ্রে, চার্জ +১<br>
+            <b class="gray">নিউট্রন (n⁰)</b> = কেন্দ্রে, চার্জ ০<br>
+            <b class="blue">ইলেকট্রন (e⁻)</b> = বাইরে ঘোরে, চার্জ −১<br>
+            ইলেকট্রন হারালে <b>ক্যাটায়ন (+)</b>, পেলে <b>অ্যানায়ন (−)</b>।
+          </div>
+          <div class="mini-card">
+            <h4>🔁 জারণ-বিজারণ (জা-হা, বি-পে)</h4>
+            <b class="red">জারণ</b> = ইলেকট্রন <b>হা</b>রানো / অক্সিজেন যোগ<br>
+            <b class="blue">বিজারণ</b> = ইলেকট্রন <b>পে</b>য়ে যাওয়া / অক্সিজেন সরানো<br>
+            <small>ধাতু নিষ্কাশন = বিজারণ · মরিচা = জারণ</small>
+          </div>
+          <div class="mini-card">
+            <h4>🔋 অধ্যায় ১০-এর জরুরি আয়ন</h4>
+            <div>
+              <span class="ion-pill p">Na⁺</span><span class="ion-pill p">K⁺</span><span class="ion-pill p">Mg²⁺</span><span class="ion-pill p">Ca²⁺</span><span class="ion-pill p">Zn²⁺</span><span class="ion-pill p">Cu²⁺</span><span class="ion-pill p">Fe²⁺</span><span class="ion-pill p">Fe³⁺</span><span class="ion-pill p">Al³⁺</span>
+            </div>
+            <div style="margin-top:4px">
+              <span class="ion-pill n">Cl⁻</span><span class="ion-pill n">OH⁻</span><span class="ion-pill n">O²⁻</span><span class="ion-pill n">S²⁻</span><span class="ion-pill n">CO₃²⁻</span><span class="ion-pill n">SO₄²⁻</span>
+            </div>
+          </div>
+          <div class="mini-card">
+            <h4>🪜 সক্রিয়তা সিরিজ</h4>
+            <b>K &gt; Na &gt; Ca &gt; Mg &gt; Al</b> (⚡ তড়িৎ বিশ্লেষণ)<br>
+            <b>[ C ]</b> — কার্বন রেখা<br>
+            <b>Zn &gt; Fe &gt; Pb</b> (🔥 কার্বন বিজারণ)<br>
+            <b>Cu &gt; Hg &gt; Ag &gt; Au</b> (🌡️ স্ববিজারণ / মুক্ত)
+          </div>
+        </div>
+      </div>
+    `);
+    bg.addEventListener('click', e => {
+      if (e.target === bg || e.target.closest('#L-close-drawer')) { bg.classList.remove('open'); pop(); }
+    });
+    document.body.append(bg);
+    return bg;
+  }
+
+  /* ---------- pages & stepper ---------- */
+  function show(i) {
+    page = clamp(i, 0, pages.length - 1);
+    seenPages.add(page);
+    pages.forEach((s, k) => s.classList.toggle('on', k === page));
+    $('L-prog').style.width = ((page + 1) / pages.length * 100) + '%';
+    $('L-count').textContent = `পাতা ${BN(page + 1)} / ${BN(pages.length)}`;
+    $('L-prev').disabled = page === 0;
+    $('L-next').disabled = page === pages.length - 1;
+    dotBtns.forEach((b, k) => {
+      b.classList.toggle('cur', k === page);
+      b.classList.toggle('seen', k !== page && seenPages.has(k));
+    });
+    history.replaceState(null, '', '#' + page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('page', { detail: page }));
+  }
+  const visible = el => !!el.closest('section.on');
+
+  function init(o) {
+    id = o.id;
+    maxStars = o.maxStars || 0;
+    const base = o.color || '#6d28d9';
+    const root = document.documentElement.style;
+    root.setProperty('--c', base);
+    root.setProperty('--c-dark', o.dark || mix(base, '#111827', 0.28));
+    root.setProperty('--c-soft', o.soft || mix(base, '#ffffff', 0.90));
+    root.setProperty('--c-ring', o.ring || mix(base, '#ffffff', 0.62));
+    try { got = new Set(JSON.parse(localStorage.getItem('chem10:' + id) || '[]')); } catch (e) { got = new Set(); }
+
+    const main = document.querySelector('main');
+    pages = [...main.querySelectorAll(':scope > section')];
+
+    const stepper = h('div', 'stepper', '<div class="bar"><i id="L-prog"></i></div><div class="dots" id="L-dots"></div>');
+    const dotsWrap = stepper.querySelector('#L-dots');
+    dotBtns = pages.map((sec, idx) => {
+      const b = h('button', 'dot-btn', BN(idx + 1));
+      b.title = sec.querySelector('h2')?.textContent || `পাতা ${BN(idx + 1)}`;
+      b.onclick = () => { pop(); show(idx); };
+      dotsWrap.append(b);
+      return b;
+    });
+
+    main.prepend(stepper);
+    main.prepend(h('header', 'top', `
+      <a class="icon-btn" href="index.html" aria-label="সব পাঠ" title="সব পাঠে ফিরো">🏠</a>
+      <h1><small>${o.tag || 'রসায়ন · অধ্যায় ১০'}</small>${o.title}</h1>
+      <button class="cheat-pill" id="L-cheat" title="ভিত্তি পকেট কার্ড">🧪 <span>ভিত্তি কার্ড</span></button>
+      <span class="stars" id="L-stars"></span>
+      <button class="icon-btn" id="L-mute" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ"></button>
+    `));
+
+    const drawer = buildDrawer();
+    $('L-cheat').onclick = () => { pop(); drawer.classList.add('open'); };
+
+    document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
+
+    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    done.onclick = () => {
+      star('done');
+      fanfare();
+      confetti(48);
+      showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
+      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+    };
+    pages.at(-1).append(done);
+
+    $('L-prev').onclick = () => { pop(); show(page - 1); };
+    $('L-next').onclick = () => { pop(); show(page + 1); };
+
+    document.addEventListener('keydown', e => {
+      if (drawer.classList.contains('open')) { if (e.key === 'Escape') drawer.classList.remove('open'); return; }
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowRight' && page < pages.length - 1) { pop(); show(page + 1); }
+      if (e.key === 'ArrowLeft' && page > 0) { pop(); show(page - 1); }
+    });
+
+    const drawMute = () => { $('L-mute').textContent = muted ? '🔇' : '🔊'; };
+    $('L-mute').onclick = () => { muted = !muted; save('chem10:mute', muted ? '1' : '0'); drawMute(); pop(); };
+    drawMute(); drawStars();
+
+    fmtTree(main);
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.type === 'characterData') fmtText(m.target);
+      else m.addedNodes.forEach(fmtTree);
+    })).observe(main, { childList: true, subtree: true, characterData: true });
+
+    document.addEventListener('click', e => {
+      const fl = e.target.closest('.flip');
+      if (fl) { fl.classList.toggle('flipped'); pop(); fl.dispatchEvent(new CustomEvent('flipped', { bubbles: true })); }
+      const r = e.target.closest('[data-reveal]');
+      if (r) { const t = $(r.dataset.reveal); t.hidden = !t.hidden; pop(); }
+    });
+
+    const start = parseInt(location.hash.slice(1), 10);
+    show(isNaN(start) ? 0 : start);
+  }
+
+  /* ---------- drag helpers ---------- */
+  function draggable(c, onDrop, onTap) {
+    let sx, sy, moved = false, active = false;
+    c.addEventListener('pointerdown', e => {
+      if (c.classList.contains('ok')) return;
+      active = true; moved = false; sx = e.clientX; sy = e.clientY;
+      c.setPointerCapture(e.pointerId);
+    });
+    c.addEventListener('pointermove', e => {
+      if (!active) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 8) return;
+      moved = true;
+      c.classList.add('dragging');
+      c.style.transform = `translate(${dx}px,${dy}px) scale(1.06)`;
+    });
+    c.addEventListener('pointerup', e => {
+      if (!active) return;
+      active = false;
+      c.classList.remove('dragging');
+      c.style.transform = '';
+      if (moved) {
+        c.style.visibility = 'hidden';
+        const t = document.elementFromPoint(e.clientX, e.clientY);
+        c.style.visibility = '';
+        onDrop(t);
+      } else onTap();
+    });
+    c.addEventListener('pointercancel', () => { active = false; c.classList.remove('dragging'); c.style.transform = ''; });
+  }
+  const svgPt = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  function drag(node, svg, cb) {
+    let st = null;
+    node.style.touchAction = 'none';
+    node.style.cursor = 'grab';
+    node.addEventListener('pointerdown', e => { st = svgPt(svg, e); node.setPointerCapture(e.pointerId); cb.start && cb.start(st); e.preventDefault(); });
+    node.addEventListener('pointermove', e => { if (st) cb.move && cb.move(svgPt(svg, e), st); });
+    node.addEventListener('pointerup', e => {
+      if (!st) return;
+      const p = svgPt(svg, e), tap = Math.hypot(p.x - st.x, p.y - st.y) < 6;
+      st = null;
+      cb.end && cb.end(p, tap);
+    });
+    node.addEventListener('pointercancel', () => { st = null; cb.cancel && cb.cancel(); });
+  }
+
+  /* ---------- upgraded Smart Quiz (hints, streak flames, missed retry) ---------- */
+  function quiz(box, items, key, starLabel) {
+    const tags = ['ক', 'খ', 'গ', 'ঘ'];
+    function renderQuiz(subset, isRetry = false) {
+      box.innerHTML = '';
+      let solved = 0, first = 0, streak = 0;
+      const missed = [];
+      const head = h('div', 'quiz-head', `<span style="font-weight:700;color:var(--muted)">সমাধান: ${BN(0)} / ${BN(subset.length)}</span><span class="streak"></span>`);
+      const bar = h('div', 'meter', '<i style="width:0%"></i>');
+      const list = h('div');
+      const footer = h('div', 'box');
+      footer.hidden = true;
+      box.append(head, bar, list, footer);
+
+      const statEl = head.firstElementChild;
+      const streakEl = head.lastElementChild;
+      const barFill = bar.querySelector('i');
+
+      subset.forEach((item, i) => {
+        const [q, opts, why, hint] = item;
+        const d = h('div', 'q', `<p style="margin:0 0 8px"><span class="q-num">${BN(i + 1)}</span><b>${q}</b></p>`);
+        const info = h('div', 'box'); info.hidden = true;
+        let tries = 0, done = false;
+        shuffle(opts.map((t, j) => [t, j])).forEach(([t, j], oi) => {
+          const b = h('button', 'opt', `<span class="opt-tag">${tags[oi] || BN(oi + 1)}</span><span>${t}</span>`);
+          b.onclick = () => {
+            if (done) return;
+            tries++;
+            if (j === 0) {
+              done = true; solved++;
+              if (tries === 1) { first++; streak++; } else { streak = 0; }
+              b.classList.add('right'); good();
+              say(info, '✅ ' + why, 'good');
+              statEl.textContent = `সমাধান: ${BN(solved)} / ${BN(subset.length)} · প্রথম চেষ্টায়: ${BN(first)}`;
+              barFill.style.width = (solved / subset.length * 100) + '%';
+              if (streak >= 2) { streakEl.textContent = `🔥 টানা ${BN(streak)}টি ঠিক!`; streakEl.classList.add('on'); }
+              else streakEl.classList.remove('on');
+              if (solved === subset.length) {
+                if (!isRetry) win(key, starLabel || 'কুইজ জয়!');
+                else { fanfare(); confetti(22); }
+                say(footer, first === subset.length
+                  ? `🏆 অসাধারণ! সবগুলো (${BN(subset.length)}/${BN(subset.length)}) প্রথম চেষ্টাতেই ঠিক হয়েছে!`
+                  : `🎉 দারুণ চেষ্টা! প্রথম চেষ্টায় ঠিক হয়েছে ${BN(first)} / ${BN(subset.length)}টি।`, 'good');
+                if (missed.length > 0) {
+                  const row = h('div', 'row');
+                  const retryBtn = h('button', 'fill', `🔁 যে ${BN(missed.length)}টিতে ভুল হয়েছিল, আবার ঝালাই করো`);
+                  retryBtn.onclick = () => { pop(); renderQuiz([...missed], true); };
+                  row.append(retryBtn);
+                  footer.append(row);
+                }
+              }
+            } else {
+              streak = 0; streakEl.classList.remove('on');
+              if (tries === 1) missed.push(item);
+              b.classList.add('wrong'); b.disabled = true; bad(); shake(b);
+              say(info, '❌ এটা নয়, আরেকবার ভাবো!' + (hint ? `<br>💡 <b>ইঙ্গিত:</b> ${hint}` : ''), 'bad');
+            }
+          };
+          d.append(b);
+        });
+        d.append(info);
+        list.append(d);
+      });
+    }
+    renderQuiz(items);
+  }
+
+  /* ---------- drag / tap sorter with streaks ---------- */
+  function sort(box, { buckets, items, key, starLabel, done }) {
+    const pool = h('div', 'pool'), wrap = h('div', 'buckets'), fb = h('div', 'box');
+    fb.hidden = true;
+    let sel = null, left = items.length, miss = 0, streak = 0;
+    const select = c => { pool.querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === c)); sel = c; };
+    function place(c, b) {
+      select(null);
+      if (!b) return;
+      if (c.dataset.b === b.dataset.b) {
+        b.querySelector('.bin').append(c);
+        c.classList.add('ok'); streak++; good();
+        const bonus = streak >= 3 ? ` &nbsp;🔥 টানা ${BN(streak)}টি!` : '';
+        say(fb, '✅ ' + (c.dataset.why || 'ঠিক!') + bonus, 'good');
+        if (--left === 0) {
+          win(key, starLabel || 'সাজানো সম্পন্ন!');
+          say(fb, miss ? `🎉 সব শেষ! ভুল হয়েছিল ${BN(miss)}টি। আরেকবার খেললে আরও পাকা হবে।` : '🏆 একটাও ভুল নেই! দারুণ!', 'good');
+          done && done(miss);
+        }
+      } else {
+        miss++; streak = 0; bad(); shake(c);
+        say(fb, '❌ এই ঘরে নয়। আবার ভাবো।' + (c.dataset.hint ? ' 💡 ' + c.dataset.hint : ''), 'bad');
+      }
+    }
+    buckets.forEach(([bid, label, color]) => {
+      const b = h('div', 'bucket', `<div class="bl">${label}</div><div class="bin"></div>`);
+      b.style.setProperty('--bc', color || 'var(--c)');
+      b.dataset.b = bid;
+      b.onclick = e => { if (sel && !e.target.closest('.ok')) place(sel, b); };
+      wrap.append(b);
+    });
+    shuffle(items).forEach(([t, bid, why, hint]) => {
+      const c = h('div', 'chip', t);
+      c.dataset.b = bid;
+      if (why) c.dataset.why = why;
+      if (hint) c.dataset.hint = hint;
+      pool.append(c);
+      draggable(c, t2 => place(c, t2 && t2.closest('.bucket')), () => { pop(); select(sel === c ? null : c); });
+    });
+    box.append(h('p', 'tip', '👆 টেনে সঠিক ঘরে ফেলো (অথবা আগে চিপে, তারপর ঘরে চাপ দাও)'), pool, wrap, fb);
+  }
+
+  function order(box, { items, key, done }) {
+    const seq = h('div', 'seq'), pool = h('div', 'pool'), fb = h('div', 'box');
+    fb.hidden = true;
+    let next = 0;
+    shuffle(items.map((t, i) => [t, i])).forEach(([t, i]) => {
+      const c = h('button', 'chip', t);
+      c.onclick = () => {
+        if (c.classList.contains('ok')) return;
+        if (i === next) {
+          next++;
+          c.classList.add('ok');
+          c.innerHTML = `<b class="num">${BN(next)}</b> ${t}`;
+          seq.append(c); pop();
+          if (next === items.length) { win(key, 'সঠিক ক্রম!'); say(fb, '🎉 একদম ঠিক ক্রমে সাজিয়েছ!', 'good'); done && done(); }
+          else fb.hidden = true;
+        } else { bad(); shake(c); say(fb, `❌ এটা ${BN(next + 1)} নম্বর নয়। আবার ভাবো।`, 'bad'); }
+      };
+      pool.append(c);
+    });
+    box.append(h('p', 'tip', '👆 প্রথমটা থেকে শুরু করে ক্রমানুসারে চাপ দাও'), seq, pool, fb);
+  }
+
+  function match(box, { pairs, key, done }) {
+    const colors = ['#fde68a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#ddd6fe', '#fed7aa', '#a5f3fc', '#fecaca', '#d9f99d', '#e9d5ff'];
+    const c1 = h('div', 'col'), c2 = h('div', 'col'), fb = h('div', 'box');
+    fb.hidden = true;
+    let selL = null, n = 0;
+    const lefts = pairs.map(([a], i) => {
+      const b = h('button', 'chip', a);
+      b.dataset.i = i;
+      b.onclick = () => { if (b.classList.contains('ok')) return; selL = b; lefts.forEach(x => x.classList.toggle('sel', x === b)); pop(); };
+      return b;
+    });
+    const rights = pairs.map(([, r], i) => {
+      const b = h('button', 'chip', r);
+      b.dataset.i = i;
+      b.onclick = () => {
+        if (b.classList.contains('ok')) return;
+        if (!selL) { say(fb, '👈 আগে বাম পাশ থেকে একটি বেছে নাও', 'warn'); return; }
+        if (selL.dataset.i === b.dataset.i) {
+          const cc = colors[n % colors.length];
+          [selL, b].forEach(x => { x.classList.add('ok'); x.classList.remove('sel'); x.style.background = cc; });
+          n++; good(); selL = null; fb.hidden = true;
+          if (n === pairs.length) { win(key, 'সব জোড়া মিলেছে!'); say(fb, '🎉 সব জোড়া মিলে গেছে!', 'good'); done && done(); }
+        } else { bad(); shake(b); say(fb, '❌ এই জোড়া মেলে না। আবার চেষ্টা করো।', 'bad'); }
+      };
+      return b;
+    });
+    shuffle(lefts).forEach(x => c1.append(x));
+    shuffle(rights).forEach(x => c2.append(x));
+    const g = h('div', 'match');
+    g.append(c1, c2);
+    box.append(h('p', 'tip', '👆 বাম পাশে একটিতে, তারপর ডান পাশে তার জোড়ায় চাপ দাও'), g, fb);
+  }
+
+  function steps(box, list, key, reset) {
+    let i = 0;
+    const btn = h('button', 'fill'), again = h('button', null, '↺ আবার দেখো'), out = h('div');
+    again.hidden = true;
+    const set = () => { btn.innerHTML = list[i].label; btn.hidden = false; };
+    btn.onclick = () => {
+      const s = list[i];
+      s.run && s.run();
+      if (s.text) out.append(h('div', 'box info pop-in', s.text));
+      i++; pop();
+      if (i < list.length) set(); else { btn.hidden = true; again.hidden = false; win(key); }
+    };
+    again.onclick = () => { i = 0; out.innerHTML = ''; again.hidden = true; reset && reset(); set(); };
+    const row = h('div', 'row');
+    row.append(btn, again);
+    box.append(row, out);
+    set();
+  }
+
+  function bars(box, data, { unit = '%', detail = {} } = {}) {
+    const max = Math.max(...data.map(d => d[1]));
+    const wrap = h('div', 'bars'), fb = h('div', 'box');
+    fb.hidden = true;
+    const rows = [...data].sort((a, b) => b[1] - a[1]).map(([lab, v]) => {
+      const r = h('button', 'barrow', `<span>${lab}</span><span class="track"><i></i></span><b>${BN(v)}${unit}</b>`);
+      r.dataset.w = v / max * 100;
+      r.onclick = () => { rows.forEach(x => x.classList.toggle('sel', x === r)); say(fb, `<b>${lab}: ${BN(v)}${unit}</b>` + (detail[lab] ? '<br>' + detail[lab] : ''), 'info'); pop(); };
+      wrap.append(r);
+      return r;
+    });
+    const grow = () => {
+      if (!visible(box)) return;
+      rows.forEach(r => { r.querySelector('i').style.width = '0'; });
+      requestAnimationFrame(() => requestAnimationFrame(() => rows.forEach(r => { r.querySelector('i').style.width = r.dataset.w + '%'; })));
+    };
+    document.addEventListener('page', grow);
+    box.append(h('p', 'tip', '👆 যেকোনো দাগে চাপ দিলে বিস্তারিত দেখাবে'), wrap, fb);
+    grow();
+  }
+
+  /* ---------- equation balancer ---------- */
+  function balancer(box, puzzles, kp = 'bal') {
+    let pi = 0, co = [];
+    const solved = new Set();
+    const head = h('p', 'big'), eq = h('div', 'eqb'), tally = h('div', 'tally'), fb = h('div', 'box'), ctl = h('div', 'row');
+    const see = h('div', 'lab-stage', `<svg viewBox="0 0 340 106" aria-label="দাঁড়িপাল্লা"><polygon points="170,62 154,96 186,96" fill="#a78bfa"/><g class="beam" style="transform-origin:170px 60px;transition:transform .55s cubic-bezier(.34,1.4,.64,1)"><rect x="52" y="56" width="236" height="8" rx="4" fill="#7c3aed"/><path d="M52 60 l-30 26 h60 z" fill="#fbcfe8"/><path d="M288 60 l-30 26 h60 z" fill="#bfdbfe"/><text class="tl" x="52" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#831843"></text><text class="tr" x="288" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a"></text></g><text x="170" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" class="st"></text></svg>`);
+    const hint = h('button', null, '💡 ইঙ্গিত'), reset = h('button', null, '↺ শুরু'), prev = h('button', null, '← আগেরটা'), next = h('button', 'fill', 'পরেরটা →');
+    ctl.append(prev, hint, reset, next);
+    box.append(head, see, eq, h('p', 'tip', '▲▼ চেপে সামনের বড় সংখ্যা বদলাও। নিচে দুই পাশের পরমাণু গোনা আছে।'), tally, fb, ctl);
+    const side = (list, off) => {
+      const t = {};
+      list.forEach((s, j) => { const a = atoms(s); for (const k in a) t[k] = (t[k] || 0) + a[k] * co[off + j]; });
+      return t;
+    };
+    const balls = (e, n) => at(e).repeat(Math.min(n, 18)) + (n > 18 ? '…' : '');
+    function load(i) {
+      pi = (i + puzzles.length) % puzzles.length;
+      const p = puzzles[pi];
+      co = p.start ? [...p.start] : [...p.L, ...p.R].map(() => 1);
+      fb.hidden = true; fb.dataset.auto = '';
+      if (p.intro) say(fb, p.intro, 'info');
+      draw();
+    }
+    function draw() {
+      const p = puzzles[pi], nL = p.L.length;
+      head.textContent = `সমীকরণ ${BN(pi + 1)} / ${BN(puzzles.length)}` + (p.title ? ' · ' + p.title : '');
+      eq.innerHTML = '';
+      [...p.L, ...p.R].forEach((s, j) => {
+        if (j === nL) eq.append(h('span', null, p.arrow || '->'));
+        else if (j > 0) eq.append(h('span', null, '+'));
+        const sp = h('span', 'sp'), up = h('button', null, '▲'), dn = h('button', null, '▼');
+        up.setAttribute('aria-label', 'বাড়াও'); dn.setAttribute('aria-label', 'কমাও');
+        up.onclick = () => { if (co[j] < 12) { co[j]++; pop(); draw(); } };
+        dn.onclick = () => { if (co[j] > 1) { co[j]--; pop(); draw(); } };
+        sp.append(up, h('b', 'co' + (co[j] === 1 ? ' one' : ''), co[j]), dn);
+        const t = h('span', 'term');
+        t.append(sp, h('span', 'fm', s));
+        eq.append(t);
+      });
+      const l = side(p.L, 0), r = side(p.R, nL);
+      const els = [...new Set([...Object.keys(l), ...Object.keys(r)])];
+      tally.innerHTML = '';
+      let ok = true, nl = 0, nr = 0;
+      els.forEach(e => {
+        const a = l[e] || 0, b = r[e] || 0;
+        nl += a; nr += b;
+        if (a !== b) ok = false;
+        tally.append(h('b', null, e), h('div', 'side', balls(e, a) + ` <small>${BN(a)}</small>`), h('span', 'mark', a === b ? '✅' : '❌'), h('div', 'side r', balls(e, b) + ` <small>${BN(b)}</small>`));
+      });
+      const svg = see.querySelector('svg');
+      svg.querySelector('.beam').style.transform = `rotate(${ok ? 0 : clamp((nr - nl) * 4, -14, 14) || (nl === nr ? 4 : 0)}deg)`;
+      svg.querySelector('.tl').textContent = `বামে ${BN(nl)}`;
+      svg.querySelector('.tr').textContent = `ডানে ${BN(nr)}`;
+      svg.querySelector('.st').textContent = ok ? '⚖️ সমান! পরমাণু হারায়নি, নতুনও আসেনি ✨' : 'মোট পরমাণু (প্রতিটি মৌল আলাদা করে মিলতে হবে)';
+      const g = co.reduce(gcd);
+      if (ok && g > 1) { say(fb, `প্রায় হয়েছে! দুই পাশ মিলেছে, কিন্তু সব সংখ্যাকে ${BN(g)} দিয়ে ভাগ করা যায়। সবচেয়ে ছোট সংখ্যাগুলো দিয়ে লেখো।`, 'warn'); fb.dataset.auto = '1'; }
+      else if (ok) {
+        if (!solved.has(pi)) { solved.add(pi); win(kp + pi, 'সমীকরণ সমতা!'); }
+        say(fb, '🎉 মিলে গেছে! ' + (p.done || ''), 'good'); fb.dataset.auto = '1';
+        head.textContent += ' ✅';
+      } else if (fb.dataset.auto === '1') { fb.hidden = true; fb.dataset.auto = ''; }
+    }
+    hint.onclick = () => { say(fb, '💡 ' + puzzles[pi].hint, 'warn'); fb.dataset.auto = ''; pop(); };
+    reset.onclick = () => { pop(); load(pi); };
+    prev.onclick = () => { pop(); load(pi - 1); };
+    next.onclick = () => { pop(); load(pi + 1); };
+    load(0);
+    return { load };
+  }
+
+  /* ---------- electrolysis / plating cell (with glowing ion motion & coating) ---------- */
+  function cell(box, cfg) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const stage = h('div', 'lab-stage');
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 360 304');
+    stage.append(svg);
+    const fb = h('div', 'box'), row = h('div', 'row');
+    fb.hidden = true;
+    const run = h('button', 'fill', '⚡ বিদ্যুৎ চালু করো'), again = h('button', null, '↺ আবার');
+    row.append(run, again);
+    box.append(h('p', 'tip', '👆 প্রতিটি দণ্ডে চাপ দিয়ে ঠিক করো কোনটা ব্যাটারির + আর কোনটা − প্রান্তে যাবে'), stage, row, fb);
+    const X = { A: 105, B: 255 };
+    let pol, coat, diss, ions, mud, sparks, t, running, last;
+    function reset() { pol = { A: null, B: null }; coat = { A: 0, B: 0 }; diss = { A: 0, B: 0 }; ions = []; mud = []; sparks = []; t = 0; running = false; fb.hidden = true; run.disabled = false; draw(); }
+    function electrode(k) {
+      const e = cfg[k], x = X[k], other = k === 'A' ? 'B' : 'A';
+      const w = e.w * (1 - .6 * diss[k]) + coat[k] * 8;
+      const fill = mix(e.color, cfg[other].metal || cfg[other].color, coat[k] * .9);
+      const label = pol[k] ? (pol[k] === '+' ? '➕ অ্যানোড' : '➖ ক্যাথোড') : '❓ কোন প্রান্তে?';
+      let shape;
+      if (e.key) shape = `<circle cx="${x}" cy="96" r="${16 + coat[k] * 3}" fill="none" stroke="${fill}" stroke-width="${9 * (1 - .6 * diss[k]) + coat[k] * 3}"/><rect x="${x - w / 2}" y="110" width="${w}" height="130" rx="3" fill="${fill}"/><rect x="${x + w / 2 - 2}" y="200" width="${14 * (1 - .6 * diss[k]) + coat[k] * 3}" height="10" fill="${fill}"/><rect x="${x + w / 2 - 2}" y="220" width="${10 * (1 - .6 * diss[k]) + coat[k] * 3}" height="10" fill="${fill}"/>`;
+      else shape = `<rect x="${x - w / 2}" y="70" width="${w}" height="180" rx="4" fill="${fill}" stroke="#0003"/>` + (e.dirty ? [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${x - w / 2 + 4 + (i % 2) * (w - 8)}" cy="${140 + i * 18}" r="${3 * (1 - diss[k])}" fill="#1f2937"/>`).join('') : '');
+      return `<g class="tap" data-e="${k}">${shape}<rect x="${x - 60}" y="252" width="120" height="46" fill="transparent"/><text x="${x}" y="269" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${e.name}</text><text x="${x}" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="${pol[k] ? (pol[k] === '+' ? '#dc2626' : '#1d4ed8') : '#d97706'}">${label}</text></g>`;
+    }
+    function draw() {
+      let s = `<rect x="148" y="8" width="64" height="28" rx="6" fill="#fbbf24" stroke="#92400e" stroke-width="1.8"/><text x="163" y="28" font-size="18" font-weight="800" fill="#dc2626">+</text><text x="191" y="28" font-size="18" font-weight="800" fill="#1e293b">−</text>`;
+      ['A', 'B'].forEach(k => {
+        if (!pol[k]) return;
+        const tx = pol[k] === '+' ? 160 : 200;
+        const wireCls = running ? 'stroke-dasharray="6 4" class="flow-dash"' : '';
+        s += `<polyline points="${X[k]},${cfg[k].key ? 80 : 70} ${X[k]},45 ${tx},45 ${tx},36" fill="none" stroke="${pol[k] === '+' ? '#dc2626' : '#1e293b'}" stroke-width="3" ${wireCls}/>`;
+      });
+      s += `<rect x="40" y="120" width="280" height="128" rx="8" fill="${cfg.sol}" opacity=".55"/><path d="M38 100 V250 H322 V100" fill="none" stroke="#64748b" stroke-width="3"/><text x="180" y="241" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">${cfg.solName}</text>`;
+      s += electrode('A') + electrode('B');
+      mud.forEach(m => { s += `<circle cx="${m.x}" cy="${m.y}" r="3" fill="#1f2937"/>`; });
+      ions.forEach(i => { s += `<g><circle cx="${i.x}" cy="${i.y}" r="12" fill="${i.c}" opacity=".22"/><circle cx="${i.x}" cy="${i.y}" r="9.5" fill="${i.c}" stroke="#fff" stroke-width="1.5"/><text x="${i.x}" y="${i.y + 3.5}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">${i.l}</text></g>`; });
+      sparks.forEach(p => { s += `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="#fde047" opacity="${p.a}"/>`; });
+      svg.innerHTML = s;
+      fmtTree(svg);
+    }
+    svg.addEventListener('click', e => {
+      const g = e.target.closest('[data-e]');
+      if (!g || running || t > 0) return;
+      const k = g.dataset.e, o = k === 'A' ? 'B' : 'A';
+      pol[k] = pol[k] === '+' ? '-' : '+';
+      pol[o] = pol[k] === '+' ? '-' : '+';
+      pop(); draw();
+    });
+    function frame(now) {
+      if (!running) return;
+      const dt = Math.min(50, now - (last || now)); last = now;
+      t += dt / 6800;
+      const an = pol.A === '+' ? 'A' : 'B', ca = an === 'A' ? 'B' : 'A';
+      diss[an] = Math.min(1, t);
+      if (Math.random() < .14) ions.push({ x: X[an] + (ca === 'B' ? 12 : -12), y: 138 + Math.random() * 90, vy: (Math.random() - .5) * .02, c: cfg[an].ionColor || '#2563eb', l: cfg[an].ion });
+      if (cfg[an].dirty && Math.random() < .06) mud.push({ x: X[an] - 12 + Math.random() * 24, y: 244 - Math.random() * 4 });
+      ions.forEach(i => { i.x += (X[ca] - i.x > 0 ? 1 : -1) * dt * .095; i.y += Math.sin(now / 260 + i.x * .05) * .25; });
+      ions = ions.filter(i => {
+        if (Math.abs(i.x - X[ca]) < cfg[ca].w / 2 + 8) {
+          coat[ca] = Math.min(1, coat[ca] + .018);
+          sparks.push({ x: i.x, y: i.y, r: 4, a: .9 });
+          return false;
+        }
+        return true;
+      });
+      sparks.forEach(p => { p.r += dt * .01; p.a -= dt * .0025; });
+      sparks = sparks.filter(p => p.a > 0);
+      draw();
+      if (t >= 1) {
+        running = false; ions = []; sparks = []; draw();
+        const ok = pol.A === cfg.want;
+        if (ok) { win(cfg.key, 'তড়িৎ বিশ্লেষণ সফল!'); say(fb, cfg.ok, 'good'); } else { bad(); say(fb, cfg.wrong, 'bad'); }
+        return;
+      }
+      requestAnimationFrame(frame);
+    }
+    run.onclick = () => {
+      if (!pol.A) { bad(); say(fb, '⚠️ আগে দুটো দণ্ডকে ব্যাটারির সাথে লাগাও (দণ্ডে চাপ দাও)।', 'warn'); return; }
+      if (running || t > 0) return;
+      running = true; last = 0; run.disabled = true; fb.hidden = true; pop();
+      requestAnimationFrame(frame);
+    };
+    again.onclick = () => { pop(); reset(); };
+    reset();
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, $, h, M: typeof M !== 'undefined' ? M : null };
+})();
+</script>
+<style>
+  .dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .dash a{display:block;text-align:center;padding:10px 4px;border-radius:14px;background:#eef2ff;text-decoration:none;color:#111;font-weight:700;font-size:.85rem;border:2px solid #c7d2fe}
+  .dash a b{display:block;font-size:1.1rem}
+  .dash a.ok{background:#dcfce7;border-color:#86efac}
+  .cq{border:2px dashed #c7d2fe;border-radius:14px;padding:10px;margin:10px 0}
+  .cq .row button{min-width:44px}
+  .fc{min-height:150px;font-size:1.15rem}
+  .tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0}
+  .tbl td,.tbl th{border:1px solid #c7d2fe;padding:4px;text-align:center}
+  #retort .tap{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>তোমার যাত্রা 🗺️</h2>
+  <p>অভিনন্দন, এখানে পৌঁছে গেছ! নিচে প্রতিটি পাঠে কতগুলো ⭐ পেয়েছ দেখো। কম তারার পাঠে ফিরে গিয়ে আরেকবার খেলতে পারো।</p>
+  <div class="dash" id="dash"></div>
+  <div class="box tip">📝 এই পাঠে আছে বইয়ের <b>নমুনা প্রশ্ন</b> (পৃ. ২৫৮–২৬০), পৃ. ২৪৭-এর <b>দলীয় কাজের টেবিল</b>, আর দ্রুত রিভিশনের <b>ফ্ল্যাশকার্ড</b>।</div>
+</section>
+
+<section>
+  <h2>বহুনির্বাচনি প্রশ্ন (বই পৃ. ২৫৮–২৫৯) 🅰️🅱️</h2>
+  <div class="lab-stage">
+    <p class="tip" style="margin-top:0">🧪 প্রশ্ন ২ ও ৩-এর উদ্দীপক: চারটি টেস্টটিউবে লোহার পেরেক (যেকোনো টিউবে চাপ দিয়ে দেখো)</p>
+    <svg id="mcqTubes" viewBox="0 0 380 175" aria-label="চারটি টেস্টটিউবে মরিচা পরীক্ষা"></svg>
+    <div class="box info" id="mcqTubeOut" style="margin-bottom:0">👆 প্রতিটি টেস্টটিউবে চাপ দিয়ে ভেতরে কী আছে দেখে নাও, তারপর নিচের প্রশ্নগুলোর উত্তর দাও!</div>
+  </div>
+  <div id="mcq"></div>
+</section>
+
+<section>
+  <h2>দলীয় কাজ: কোন আকরিক, কোন উপায়? 🧩 (পৃ. ২৪৭)</h2>
+  <p>প্রতিটি আকরিককে ঠিক নিষ্কাশন পদ্ধতির ঘরে রাখো। ঠিক হলে <b>বিক্রিয়া আর মন্তব্য</b> দেখাবে। সেগুলো খাতায় টেবিলে লিখে ফেলো!</p>
+  <div id="table"></div>
+</section>
+
+<section>
+  <h2>সৃজনশীল প্রশ্ন ১ 🏺</h2>
+  <p class="tip">👆 উদ্দীপকের ছবির প্রতিটি অংশে চাপ দাও</p>
+  <div class="lab-stage"><svg id="retort" viewBox="0 0 360 170" aria-label="জিংক রিটর্ট"></svg></div>
+  <div class="box" id="retOut">ছবি: জিংক অক্সাইড ও কোকের মিশ্রণ রিটর্টে গরম করা হচ্ছে, বের হওয়া বাষ্প প্রোলং-এ (ছোট শীতক) ঠান্ডা হচ্ছে।</div>
+  <div class="cq">
+    <p><b>ক.</b> ক্যালামাইনের রাসায়নিক সংকেত লেখো।</p><div class="row"><button data-reveal="c1a">উত্তর</button></div><div class="box good" id="c1a" hidden>ZnCO3</div>
+    <p><b>খ.</b> তাপজারণের ব্যাখ্যা দাও।</p><div class="row"><button data-reveal="c1b">উত্তর</button></div><div class="box good" id="c1b" hidden>সালফাইড আকরিককে প্রচুর বাতাসে, গলনাঙ্কের নিচের তাপমাত্রায় উত্তপ্ত করে অক্সাইডে পরিণত করাকে তাপজারণ বলে। সালফার SO2 হয়ে বেরিয়ে যায়, যেমন:<div class="eq">2ZnS + 3O2 -D-> 2ZnO + 2SO2</div>কার্বন শুধু অক্সাইড থেকে ধাতু মুক্ত করতে পারে, তাই এই ধাপ দরকার।</div>
+    <p><b>গ.</b> রিটর্টে সংঘটিত মূল বিক্রিয়াটি ব্যাখ্যা করো।</p><div class="row"><button data-reveal="c1c">উত্তর</button></div><div class="box good" id="c1c" hidden>রিটর্টে কোকের কার্বন ZnO থেকে অক্সিজেন কেড়ে নেয় (কার্বন বিজারণ):<div class="eq">ZnO + C -D-> Zn + CO</div>এখানে ZnO বিজারিত হয়ে Zn হয়, কার্বন জারিত হয়ে CO হয়। উচ্চ তাপে জিংক বাষ্প হয়ে বের হয় এবং প্রোলং-এ (শীতক) ঠান্ডা হয়ে জমা হয়।</div>
+    <p><b>ঘ.</b> উদ্দীপকের ধাতু কেবল তড়িৎ বিশ্লেষণে নিষ্কাশন না করে তিন ধাপে করার কারণ মূল্যায়ন করো।</p><div class="row"><button data-reveal="c1d">উত্তর</button></div><div class="box good" id="c1d" hidden>সক্রিয়তা সিরিজে জিংক <b>কার্বনের নিচে</b>, তাই সস্তা কার্বন দিয়েই একে মুক্ত করা যায়। তড়িৎ বিশ্লেষণে প্রচুর বিদ্যুৎ লাগে, খরচ অনেক বেশি; এটা দরকার হয় শুধু কার্বনের উপরের ধাতুর (Na, Mg, Al) বেলায়।<br>তিন ধাপ: <b>১)</b> ঘনীকরণ (খনিজমল সরানো) <b>২)</b> তাপজারণ (ZnS) বা ভস্মীকরণ (ZnCO3) করে ZnO বানানো <b>৩)</b> কার্বন দিয়ে বিজারণ।<div class="eq">ZnCO3 -D-> ZnO + CO2</div><div class="eq">ZnO + C -D-> Zn + CO</div>তাই তিন ধাপের পদ্ধতিই কম খরচে, যুক্তিসংগত।</div>
+  </div>
+</section>
+
+<section>
+  <h2>সৃজনশীল প্রশ্ন ২ ⛏️</h2>
+  <div class="box">একটি খনিতে <b>বক্সাইট</b> ও <b>ক্যালামাইন</b> মিশ্রিত কিছু খনিজ পাওয়া গেল। একদল রসায়নবিদ দুটি ভিন্ন পদ্ধতিতে ধাতু দুটি নিষ্কাশন করলেন।</div>
+  <div class="cq">
+    <p><b>ক.</b> খনিজ কাকে বলে?</p><div class="row"><button data-reveal="c2a">উত্তর</button></div><div class="box good" id="c2a" hidden>মাটির উপরিভাগে বা তলদেশে যেসব পদার্থ থেকে আমরা প্রয়োজনীয় দ্রব্য (বিভিন্ন ধাতু বা অধাতু) সংগ্রহ করি, তাদের খনিজ বলে।</div>
+    <p><b>খ.</b> "সকল খনিজই আকরিক নয়": ব্যাখ্যা করো।</p><div class="row"><button data-reveal="c2b">উত্তর</button></div><div class="box good" id="c2b" hidden>যে খনিজ থেকে লাভজনকভাবে ধাতু নিষ্কাশন করা যায়, শুধু সেটাই আকরিক। কাদামাটিতে Al আছে, তাই এটি Al-এর খনিজ, কিন্তু লাভজনকভাবে Al পাওয়া যায় না, তাই আকরিক নয়। বক্সাইট থেকে লাভজনকভাবে Al পাওয়া যায়, তাই বক্সাইট খনিজও, আকরিকও।</div>
+    <p><b>গ.</b> দ্বিতীয় আকরিকটির বিয়োজনে প্রাপ্ত অক্সাইড দুটির প্রকৃতি ব্যাখ্যা করো।</p><div class="row"><button data-reveal="c2c">উত্তর</button></div><div class="box good" id="c2c" hidden>দ্বিতীয় আকরিক ক্যালামাইন। তাপে বিয়োজিত হয়:<div class="eq">ZnCO3 -D-> ZnO + CO2</div><b>ZnO</b>: <b>উভধর্মী</b> অক্সাইড, এসিড ও ক্ষার দুটোর সাথেই বিক্রিয়া করে লবণ ও পানি দেয়:<div class="eq">ZnO + 2HCl -> ZnCl2 + H2O</div><div class="eq">ZnO + 2NaOH -> Na2ZnO2 + H2O</div><b>CO2</b>: <b>অম্লধর্মী</b> অক্সাইড, পানিতে কার্বনিক এসিড দেয় আর ক্ষারের সাথে বিক্রিয়া করে:<div class="eq">CO2 + H2O -> H2CO3</div><div class="eq">CO2 + 2NaOH -> Na2CO3 + H2O</div></div>
+    <p><b>ঘ.</b> ভিন্ন পদ্ধতিতে ধাতু দুটি নিষ্কাশনের কারণ যুক্তিসহ লেখো।</p><div class="row"><button data-reveal="c2d">উত্তর</button></div><div class="box good" id="c2d" hidden>কারণ দুটি ধাতুর সক্রিয়তা ভিন্ন। <b>Al</b> সক্রিয়তা সিরিজে কার্বনের <b>উপরে</b>, কার্বন Al2O3 থেকে অক্সিজেন কাড়তে পারে না। তাই ক্রায়োলাইটে দ্রবীভূত গলিত Al2O3-এর <b>তড়িৎ বিশ্লেষণ</b> করতে হয়:<div class="eq">2Al2O3 -> 4Al + 3O2</div><b>Zn</b> কার্বনের <b>নিচে</b>, তাই ভস্মীকরণ করে ZnO বানিয়ে সস্তা <b>কার্বন বিজারণে</b> Zn পাওয়া যায়:<div class="eq">ZnO + C -D-> Zn + CO</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>সৃজনশীল প্রশ্ন ৩ 💛</h2>
+  <div class="box">পর্যায় সারণির গ্রুপ-16 এর একটি মৌলকে বায়ুতে পোড়ালে একটি অক্সাইড <b>A</b> পাওয়া যায়। অক্সাইডটি ঝাঁঝালো গন্ধযুক্ত অত্যন্ত বিষাক্ত গ্যাস। লা-শাতেলিয়ার নীতি প্রয়োগ করে শিল্পক্ষেত্রে A থেকে একটি এসিড <b>B</b> তৈরি করা যায়।</div>
+  <div class="flip"><div class="front">🕵️ আগে রহস্য ভাঙো: মৌল, A আর B কী?</div><div class="back">গ্রুপ-16 + হলুদ খনিজ অধাতু = <b>সালফার (S)</b>। ঝাঁঝালো বিষাক্ত অক্সাইড A = <b>SO2</b>। শিল্পে তৈরি এসিড B = <b>H2SO4</b> (স্পর্শ পদ্ধতি)।</div></div>
+  <div class="cq">
+    <p><b>ক.</b> আকরিক কাকে বলে?</p><div class="row"><button data-reveal="c3a">উত্তর</button></div><div class="box good" id="c3a" hidden>যে খনিজ থেকে লাভজনকভাবে ধাতু বা অধাতু নিষ্কাশন করা যায়, তাকে আকরিক বলে।</div>
+    <p><b>খ.</b> A অক্সাইড অম্লধর্মী: ব্যাখ্যা করো।</p><div class="row"><button data-reveal="c3b">উত্তর</button></div><div class="box good" id="c3b" hidden>A = SO2। এটি পানিতে দ্রবীভূত হয়ে সালফিউরাস এসিড তৈরি করে এবং ক্ষারের সাথে বিক্রিয়া করে লবণ ও পানি দেয়। তাই এটি অম্লধর্মী অক্সাইড।<div class="eq">SO2 + H2O -> H2SO3</div><div class="eq">SO2 + 2NaOH -> Na2SO3 + H2O</div></div>
+    <p><b>গ.</b> উদ্দীপকের B এসিডটি তৈরির প্রক্রিয়া বর্ণনা করো।</p><div class="row"><button data-reveal="c3c">উত্তর</button></div><div class="box good" id="c3c" hidden>স্পর্শ পদ্ধতি:<br>ধাপ ১: চুল্লিতে সালফার ও শুষ্ক বায়ু: <span class="eq" style="display:inline-block">S + O2 -> SO2</span><br>ধাপ ২: 450–550°C তাপমাত্রায় ভ্যানাডিয়াম পেন্টা-অক্সাইড প্রভাবকে: <span class="eq" style="display:inline-block">2SO2 + O2 -> 2SO3</span><br>ধাপ ৩: SO3 সরাসরি পানিতে দিলে ঘন কুয়াশা হয়, তাই গাঢ় H2SO4-এ শোষণ করে অলিয়াম: <span class="eq" style="display:inline-block">H2SO4 + SO3 -> H2S2O7</span><br>ধাপ ৪: অলিয়ামে পানি: <span class="eq" style="display:inline-block">H2S2O7 + H2O -> 2H2SO4</span></div>
+    <p><b>ঘ.</b> B এসিডটির গাঢ়ত্বের ওপর জারণ ধর্ম নির্ভর করে: যুক্তি দিয়ে প্রমাণ করো।</p><div class="row"><button data-reveal="c3d">উত্তর</button></div><div class="box good" id="c3d" hidden><b>লঘু H2SO4</b>-এ অনেক পানি, এর জারণ ধর্ম নেই। কপারের সাথে লঘু এসিডের কোনো বিক্রিয়া হয় না (Cu, H-এর নিচে)।<br><b>গাঢ় H2SO4</b>-এ পানি কম, এটি কপারকে জারিত করে CuSO4 বানায় এবং নিজে বিজারিত হয়ে SO2 দেয়:<div class="eq">2H2SO4 (গাঢ়) + Cu -> CuSO4 + SO2 + 2H2O</div>গাঢ় এসিড KI থেকে আয়োডিনও মুক্ত করে:<div class="eq">2KI + 2H2SO4 -> K2SO4 + I2 + SO2 + 2H2O</div>একই এসিড, শুধু গাঢ়ত্ব ভিন্ন, অথচ জারণ ধর্ম একটিতে আছে, অন্যটিতে নেই। তাই জারণ ধর্ম গাঢ়ত্বের উপর নির্ভর করে।</div>
+  </div>
+</section>
+
+<section>
+  <h2>সংক্ষিপ্ত প্রশ্ন ✏️</h2>
+  <div class="flip"><div class="front">১. ম্যাগনেসিয়াম ধাতুকে কার্বন বিজারণে নিষ্কাশন করা যায় না কেন?</div><div class="back">সক্রিয়তা সিরিজে Mg কার্বনের <b>উপরে</b>। Mg অক্সিজেনকে কার্বনের চেয়ে বেশি শক্তভাবে ধরে রাখে, তাই কার্বন MgO থেকে অক্সিজেন কেড়ে নিতে পারে না। এজন্য তড়িৎ বিশ্লেষণ লাগে।</div></div>
+  <div class="flip"><div class="front">২. SO2-কে অম্লধর্মী অক্সাইড বলা হয় কেন?</div><div class="back">পানিতে দ্রবীভূত হয়ে এসিড (H2SO3) দেয় এবং ক্ষারের সাথে বিক্রিয়া করে লবণ ও পানি দেয়।<div class="eq">SO2 + H2O -> H2SO3</div></div></div>
+  <div class="flip"><div class="front">৩. অ্যালুমিনিয়াম নিষ্কাশনে ক্রায়োলাইট ব্যবহার করা হয় কেন?</div><div class="back">Al2O3-এর গলনাঙ্ক 2050°C, এত তাপ ধরে রাখতে অনেক খরচ। ক্রায়োলাইটে দ্রবীভূত করলে মিশ্রণ প্রায় 800–1000°C-এ গলে, তাই কম বিদ্যুতে তড়িৎ বিশ্লেষণ করা যায়। মিশ্রণ বিদ্যুৎও ভালো পরিবহন করে।</div></div>
+</section>
+
+<section>
+  <h2>ফ্ল্যাশকার্ড রিভিশন 🃏</h2>
+  <p>কার্ডে চাপ দিয়ে উল্টাও। জানলে ✅, না জানলে 🔁 চাপো। 🔁 কার্ডগুলো আবার ফিরে আসবে!</p>
+  <div class="flip fc" id="card"><div class="front" id="cf"></div><div class="back" id="cb"></div></div>
+  <div class="row"><button id="again">🔁 আবার দেখাও</button><button class="fill" id="know">✅ জানি</button></div>
+  <div class="meter"><i id="fcBar" style="width:0%"></i></div>
+  <div class="box" id="fcOut" hidden></div>
+</section>
+
+<section>
+  <h2>🏆 তুমি পেরেছ!</h2>
+  <div class="box good huge" style="text-align:center">🎓🎉</div>
+  <p>পুরো অধ্যায় শেষ! মনে রাখার মূল কথাগুলো:</p>
+  <div class="cards">
+    <div class="flip"><div class="front">⚛️ পরমাণু ও আয়ন</div><div class="back">ইলেকট্রন দিলে ধনাত্মক আয়ন, নিলে ঋণাত্মক আয়ন। <b>জা-হা, বি-পে</b>।</div></div>
+    <div class="flip"><div class="front">⚖️ সমীকরণ</div><div class="back">দুই পাশে প্রতিটি পরমাণুর সংখ্যা সমান। 4Al + 3O2 -> 2Al2O3</div></div>
+    <div class="flip"><div class="front">🏭 নিষ্কাশন</div><div class="back">চূর্ণন ⟶ ঘনীকরণ ⟶ অক্সাইড বানানো ⟶ বিজারণ ⟶ বিশুদ্ধিকরণ</div></div>
+    <div class="flip"><div class="front">🪜 সক্রিয়তা</div><div class="back">কে না কাঁদে মা? আলো জ্বেলে ফেরে পাখি, কুহু হায়! আগে পাতা অঙ্কুর।</div></div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l13', tag: 'অধ্যায় ১০ · পরীক্ষার প্রস্তুতি', title: 'পাঠ ১৩: পরীক্ষার প্রস্তুতি', color: '#4f46e5', next: 'index.html' });
+const $ = L.$;
+
+/* ---- dashboard ---- */
+(() => {
+  const LS = [['l1', 'lesson-01-atom-ion.html', 'পরমাণু ও আয়ন'], ['l2', 'lesson-02-redox.html', 'জারণ-বিজারণ'], ['l3', 'lesson-03-formula.html', 'সংকেত'], ['l4', 'lesson-04-equation.html', 'সমীকরণ'], ['l5', 'lesson-05-minerals.html', 'খনিজ'], ['l6', 'lesson-06-concentration.html', 'ঘনীকরণ'], ['l7', 'lesson-07-roasting.html', 'তাপজারণ'], ['l8', 'lesson-08-reduction.html', 'বিজারণ'], ['l9', 'lesson-09-refining-iron.html', 'লোহা'], ['l10', 'lesson-10-alloys.html', 'সংকর'], ['l11', 'lesson-11-corrosion.html', 'ক্ষয়'], ['l12', 'lesson-12-sulfur.html', 'সালফার']];
+  $('dash').innerHTML = LS.map(([id, href, n], i) => {
+    let got = [];
+    try { got = JSON.parse(localStorage.getItem('chem10:' + id) || '[]'); } catch (e) {}
+    const done = got.includes('done');
+    return `<a href="${href}" class="${done ? 'ok' : ''}"><b>${done ? '✅' : '⭐ ' + got.length}</b>${['১','২','৩','৪','৫','৬','৭','৮','৯','১০','১১','১২'][i]}. ${n}</a>`;
+  }).join('');
+})();
+
+/* ---- MCQ 2-3 interactive 4-test-tube stem diagram (textbook p.258) ---- */
+(() => {
+  const tubes = [
+    { x: 52, n: '১ম', top: 'বায়ু', fill: '#f8fafc', extra: '<circle cx="46" cy="128" r="4" fill="#cbd5e1"/><circle cx="56" cy="130" r="4" fill="#cbd5e1"/><circle cx="51" cy="123" r="3.5" fill="#94a3b8"/>', sub: 'অনার্দ্র CaCl₂', info: '<b>১ম টিউব:</b> শুকনো বায়ু + অনার্দ্র CaCl₂ (যা সব আর্দ্রতা শুষে নেয়)। <b>পানি নেই</b>, তাই মরিচা ধরবে না।' },
+    { x: 144, n: '২য়', top: 'ফুটানো পানি', fill: '#60a5fa', extra: '', sub: 'O₂ মুক্ত', info: '<b>২য় টিউব:</b> পুরোটা ফুটানো পানি। পানি ফোটালে ভেতরের দ্রবীভূত <b>অক্সিজেন বের হয়ে যায়</b>, তাই মরিচা ধরবে না।' },
+    { x: 236, n: '৩য়', top: 'বায়ু + তেল', fill: '#93c5fd', extra: '<rect x="220" y="76" width="32" height="10" rx="2" fill="#a16207" opacity=".85"/>', sub: 'তেল + ফুটানো পানি', info: '<b>৩য় টিউব:</b> ফুটানো পানির উপরে <b>তেলের স্তর</b>। তেল বাতাসের অক্সিজেনকে পানিতে ঢুকতে বাধা দেয়।' },
+    { x: 328, n: '৪র্থ', top: 'অক্সিজেন', fill: '#93c5fd', extra: '<circle cx="328" cy="108" r="3" fill="#c2410c"/><circle cx="332" cy="116" r="2.5" fill="#ea580c"/><circle cx="325" cy="120" r="3" fill="#9a3412"/>', sub: 'O₂ + ঠান্ডা পানি', info: '<b>৪র্থ টিউব:</b> উপরে অক্সিজেন আর নিচে ঠান্ডা পানি — <b>অক্সিজেন ও পানি দুটোই আছে!</b> তাই এখানেই সবচেয়ে বেশি মরিচা ধরবে।' }
+  ];
+  const svg = $('mcqTubes');
+  svg.innerHTML = tubes.map((t, i) => `
+    <g class="tap" data-ti="${i}">
+      <rect x="${t.x - 18}" y="22" width="36" height="12" rx="4" fill="#78350f"/>
+      <path d="M${t.x - 16} 34 V126 A16 16 0 0 0 ${t.x + 16} 126 V34 Z" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
+      <path d="M${t.x - 15} ${i === 1 ? 42 : i === 0 ? 128 : 80} V125 A15 15 0 0 0 ${t.x + 15} 125 V${i === 1 ? 42 : i === 0 ? 128 : 80} Z" fill="${t.fill}" opacity=".65"/>
+      ${t.extra}
+      <line x1="${t.x + 4}" y1="92" x2="${t.x - 4}" y2="132" stroke="${i === 3 ? '#b45309' : '#475569'}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${t.x + 4}" cy="92" r="4" fill="${i === 3 ? '#b45309' : '#475569'}"/>
+      <text x="${t.x}" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${t.n} টিউব</text>
+      <text x="${t.x}" y="170" text-anchor="middle" font-size="9.5" fill="#64748b">${t.sub}</text>
+    </g>
+  `).join('');
+  svg.addEventListener('click', e => {
+    const g = e.target.closest('[data-ti]');
+    if (!g) return;
+    L.pop();
+    L.say($('mcqTubeOut'), tubes[+g.dataset.ti].info, 'info');
+  });
+})();
+
+L.quiz($('mcq'), [
+  ['টেবিলের কোন রেকর্ডটি সাধারণত ধাতুর বৈশিষ্ট্য প্রকাশ করে? (গলনাঙ্ক, স্ফুটনাঙ্ক, ঘনত্ব)', ['1539, 2887, 7.86', '−219, 183, 0.002', '−113, 45, 0.79', '117, 888, 1.96'], 'ধাতুর গলনাঙ্ক, স্ফুটনাঙ্ক আর ঘনত্ব সাধারণত বেশি। এটা লোহার মান! (উত্তর: ক)', 'ধাতু কঠিন ও ভারী হয় — তাই গলনাঙ্ক ও ঘনত্ব সবচেয়ে বেশি কোনটি?'],
+  ['(উপরের চারটি টেস্টটিউবের চিত্র দেখো) কোন টেস্টটিউবের পেরেকটিতে সবচেয়ে বেশি মরিচা ধরবে?', ['চতুর্থ', 'প্রথম', 'দ্বিতীয়', 'তৃতীয়'], 'চতুর্থটিতে ঠান্ডা পানি আর অক্সিজেন দুটোই একসাথে আছে। (উত্তর: ঘ)', 'মরিচা ধরার জন্য পানি ও অক্সিজেন দুটোই দরকার — কোন টিউবে দুটোই আছে?'],
+  ['পরীক্ষাটির ভিত্তিতে সিদ্ধান্ত: (i) মরিচা ধরার জন্য অক্সিজেন আবশ্যক (ii) লবণ প্রভাবক হিসেবে কাজ করছে (iii) কেবল অক্সিজেন উপস্থিত থাকলেই মরিচা ধরে না। কোনটি সঠিক?', ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'], 'পরীক্ষায় কোনো লবণ নেই (CaCl₂ শুধু পানি শোষণের জন্য), তাই (ii) ভুল। টিউব ১-এ শুধু বায়ু, মরিচা নেই, তাই (iii) ঠিক। (উত্তর: গ)', 'টিউবগুলোতে কি কোথাও লবণ-পানি ব্যবহার হয়েছে?'],
+  ['গিনি সোনার কোন নমুনাটি সর্বোচ্চ দৃঢ়?', ['18 ক্যারেট', '21 ক্যারেট', '22 ক্যারেট', '24 ক্যারেট'], '18 ক্যারেটে সবচেয়ে বেশি কপার মেশানো, তাই এটি সবচেয়ে শক্ত। (উত্তর: ক)', 'খাঁটি সোনা (24 ক্যারেট) নরম — যত বেশি কপার মেশানো হয় তত শক্ত হয়!'],
+  ['লঘুকরণের পানিতে ফোঁটায় ফোঁটায় সালফিউরিক এসিড যোগ করার কারণ, সালফিউরিক এসিড— (i) এর হাইড্রেশন তাপ অত্যধিক (ii) একটি দ্বিক্ষারকীয় এসিড (iii) ক্ষয়কারক পদার্থ। কোনটি সঠিক?', ['i ও iii', 'i', 'ii ও iii', 'i, ii ও iii'], 'পানিতে H₂SO₄ মেশালে প্রচুর হাইড্রেশন তাপ বের হয়ে ছিটে আসতে পারে, আর এটি ক্ষয়কারক বলে ত্বক পুড়িয়ে দেয়! (উত্তর: খ)', 'সাবধানতার কারণ খুঁজো — দ্বিক্ষারকীয় হওয়ার কারণে কি এসিড ছিটে পড়ে?'],
+  ['SO₃ কে 98% সালফিউরিক এসিডে শোষণ করে পানি যোগে প্রয়োজনমতো লঘু করা হয়, কারণ সালফিউরিক এসিড— (i) জলীয় বাষ্পের সাথে ঘন কুয়াশা সৃষ্টি করে (ii) পানিযোগে প্রচুর তাপ নির্গত করে (iii) একটি নিরুদক পদার্থ। কোনটি সঠিক?', ['i, ii ও iii', 'i', 'i ও iii', 'ii ও iii'], 'সরাসরি পানিতে SO₃ দিলে ঘন কুয়াশা হয়, পানিযোগে প্রচুর তাপ বের হয় এবং গাঢ় H₂SO₄ একটি তীব্র নিরুদক পদার্থ। (উত্তর: ঘ)', 'স্পর্শ পদ্ধতির ৩য় ধাপ (পাঠ ১২) মনে করো — তিনটি কথাই কি H₂SO₄-এর সত্য বৈশিষ্ট্য?'],
+  ['নিচের কোনটি খনিজমল?', ['SiO2', 'Al2O3', 'ZnS', 'PbS'], 'SiO2 = বালি (অদরকারি অপদ্রব্য/খনিজমল)। (উত্তর: গ)', 'কোনটি আকরিকের সাথে মিশে থাকা অপ্রয়োজনীয় বালি?'],
+  ['সিনেবার কোন ধাতুর আকরিক?', ['মার্কারি', 'কপার', 'জিংক', 'লেড'], 'সিনেবার = HgS (মার্কারি/পারদ)। (উত্তর: ক)', 'সিনেবারের সংকেত HgS — Hg কোন ধাতু?'],
+  ['Al2O3-এর গলনাঙ্ক কত?', ['2050°C', '2000°C', '1000°C', '950°C'], '2050°C — এত উচ্চ তাপমাত্রা কমাতেই ক্রায়োলাইট মেশানো হয়। (উত্তর: ক)', 'ক্রায়োলাইট মেশানোর আগে গলনাঙ্ক দুই হাজার ডিগ্রিরও বেশি!'],
+  ['নিচের কোনটির সক্রিয়তা বেশি?', ['Zn', 'Cu', 'Fe', 'Pb'], 'সক্রিয়তা সিরিজে K Na Ca Mg Al Zn Fe Pb H Cu — এদের মধ্যে Zn সবচেয়ে উপরে! (উত্তর: খ)', 'ভিত্তি কার্ডে সক্রিয়তা সিরিজের ক্রমটা একবার দেখে নাও!'],
+  ['তাম্রমলে থাকে: (i) CuCO3 (ii) CuSO4 (iii) Cu(OH)2। কোনটি সঠিক?', ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'], 'তামার উপরের সবুজ আস্তরণ (তাম্রমল) হলো ক্ষারকীয় কপার কার্বনেট: CuCO3·Cu(OH)2। (উত্তর: খ)', 'বাতাসের CO₂ আর জলীয় বাষ্প মিলে কার্বনেট আর হাইড্রক্সাইড বানায় — সালফেট নয়!']
+], 'mcq', 'বইয়ের সব MCQ জয়!');
+
+L.sort($('table'), {
+  key: 'table',
+  buckets: [['cc', '🔥⚫ ভস্মীকরণ + কার্বন', '#ea580c'], ['rc', '💨⚫ তাপজারণ + কার্বন', '#0369a1'], ['sr', '🌡️ স্ববিজারণ', '#d97706'], ['bf', '🏭 বাত্যাচুল্লি', '#7c2d12'], ['el', '⚡ তড়িৎ বিশ্লেষণ', '#db2777']],
+  items: [
+    ['সিন্নাবার HgS', 'sr', 'Hg কম সক্রিয়, শুধু তাপেই হয়।<div class="eq">2HgS + 3O2 -> 2HgO + 2SO2</div><div class="eq">2HgO + HgS -> 3Hg + SO2</div>'],
+    ['জিংক ব্লেন্ড ZnS', 'rc', 'সালফাইড, তাই আগে তাপজারণ। Zn কার্বনের নিচে।<div class="eq">2ZnS + 3O2 -> 2ZnO + 2SO2</div><div class="eq">ZnO + C -> Zn + CO</div>'],
+    ['ক্যালামাইন ZnCO3', 'cc', 'কার্বনেট, তাই আগে ভস্মীকরণ।<div class="eq">ZnCO3 -> ZnO + CO2</div><div class="eq">ZnO + C -> Zn + CO</div>'],
+    ['গ্যালেনা PbS', 'rc', 'সালফাইড, তাপজারণ। Pb কার্বনের নিচে।<div class="eq">2PbS + 3O2 -> 2PbO + 2SO2</div><div class="eq">PbO + C -> Pb + CO</div>'],
+    ['ম্যাগনেটাইট Fe3O4', 'bf', 'অক্সাইড, সরাসরি বাত্যাচুল্লিতে CO দিয়ে বিজারণ।<div class="eq">Fe3O4 + 4CO -> 3Fe + 4CO2</div>'],
+    ['হেমাটাইট Fe2O3', 'bf', 'বাত্যাচুল্লিতে কার্বন/CO দিয়ে বিজারণ। চুনাপাথর বালি সরায়।<div class="eq">Fe2O3 + 3C -> 2Fe + 3CO</div>'],
+    ['লিমোনাইট Fe2O3·3H2O', 'bf', 'আগে ভস্মীকরণে পানি তাড়াও, তারপর বাত্যাচুল্লি।<div class="eq">Fe2O3·3H2O -> Fe2O3 + 3H2O</div>', 'লোহার আকরিক কোন চুল্লিতে যায়?'],
+    ['চালকোসাইট Cu2S', 'sr', 'আংশিক তাপজারণের পর Cu2O আর বাকি Cu2S নিজেরাই বিক্রিয়া করে কপার দেয়।<div class="eq">2Cu2S + 3O2 -> 2Cu2O + 2SO2</div><div class="eq">2Cu2O + Cu2S -> 6Cu + SO2</div>'],
+    ['কপার পাইরাইট CuFeS2', 'sr', 'তাপজারণে লোহা আলাদা হয়ে ধাতুমল হয়, থাকে Cu2S; তারপর Cu2S-এর মতোই স্ববিজারণ। (উচ্চতর জানার জন্য: 2CuFeS2 + 4O2 -> Cu2S + 2FeO + 3SO2)', 'Cu কম সক্রিয় ধাতু'],
+    ['বক্সাইট Al2O3·2H2O', 'el', 'Al কার্বনের উপরে। NaOH দিয়ে ঘনীকরণ, তারপর ক্রায়োলাইটে তড়িৎ বিশ্লেষণ।<div class="eq">2Al2O3 -> 4Al + 3O2</div>'],
+    ['সাগরের পানি NaCl', 'el', 'পানি শুকিয়ে NaCl, তারপর গলিত NaCl-এর তড়িৎ বিশ্লেষণ (CaCl2 মিশিয়ে কম তাপে)।<div class="eq">2NaCl -> 2Na + Cl2</div>'],
+    ['চুনাপাথর CaCO3', 'el', 'Ca খুব সক্রিয়। CaCO3 থেকে CaCl2 বানিয়ে গলিত CaCl2-এর তড়িৎ বিশ্লেষণ।<div class="eq">CaCl2 -> Ca + Cl2</div>', 'Ca কার্বনের উপরে না নিচে?']
+  ]
+});
+
+/* ---- CQ1 retort picture ---- */
+(() => {
+  const svg = $('retort'), seen = new Set();
+  const info = {
+    r: '<b>রিটর্ট</b>: মাটির তৈরি পাত্র, এর ভেতরে ZnO ও কোকের মিশ্রণ রাখা হয়।',
+    m: '<b>ZnO + কোক</b>: কোক (কার্বন) বিজারক।<div class="eq">ZnO + C -D-> Zn + CO</div>',
+    f: '<b>চুল্লির আগুন</b>: খুব উঁচু তাপমাত্রা লাগে, কারণ Zn কার্বনের খুব কাছে।',
+    c: '<b>শীতক / প্রোলং</b>: জিংক বাষ্প হয়ে এখানে আসে, ঠান্ডা হয়ে তরল/কঠিন জিংক জমে।'
+  };
+  svg.innerHTML = `<rect x="20" y="20" width="320" height="120" rx="20" fill="#7c2d12"/><path d="M40 40 Q180 0 320 40" fill="none" stroke="#9a3412" stroke-width="10"/>`
+    + `<g class="tap" data-k="f"><text x="90" y="130" font-size="20">🔥🔥</text><text x="240" y="130" font-size="20">🔥🔥</text></g>`
+    + `<g class="tap" data-k="r"><path d="M70 70 H250 L290 80 V96 L250 104 H70 Z" fill="#d6d3d1" stroke="#57534e" stroke-width="3"/><text x="150" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">রিটর্ট</text></g>`
+    + `<g class="tap" data-k="m">${Array.from({ length: 14 }, (_, i) => `<circle cx="${85 + i * 11}" cy="${92 + (i % 2) * 5}" r="4.5" fill="${i % 2 ? '#111827' : '#f8fafc'}" stroke="#555"/>`).join('')}</g>`
+    + `<g class="tap" data-k="c"><path d="M290 88 L340 96 L350 120" stroke="#475569" stroke-width="10" fill="none"/><text x="330" y="150" text-anchor="middle" font-size="11" font-weight="700">প্রোলং (শীতক)</text></g>`;
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (!g) return; L.pop(); seen.add(g.dataset.k); L.say($('retOut'), info[g.dataset.k], 'info'); if (seen.size === 4) L.star('retort'); });
+})();
+
+/* ---- flashcards ---- */
+(() => {
+  const CARDS = [
+    ['পরমাণু ইলেকট্রন দিলে কী হয়?', 'ধনাত্মক আয়ন। এটা জারণ (জা-হা)।'],
+    ['ইলেকট্রন নেওয়া = ?', 'বিজারণ (বি-পে)।'],
+    ['4Al + 3O2 -> ?', '2Al2O3'],
+    ['খনিজমল কী?', 'আকরিকের সাথে মেশানো অপদ্রব্য (বালি-মাটি), যেমন SiO2।'],
+    ['সালফাইড আকরিকের ঘনীকরণ?', 'ফেনা ভাসমান পদ্ধতি।'],
+    ['ভস্মীকরণ কোন আকরিকের জন্য?', 'কার্বনেট ও পানিযুক্ত আকরিক; বাতাস ছাড়া বা সীমিত বাতাসে।'],
+    ['তাপজারণ কোন আকরিকের জন্য?', 'সালফাইড আকরিক; প্রচুর বাতাসে।'],
+    ['সক্রিয়তা সিরিজে কার্বন কোথায়?', 'Al আর Zn-এর মাঝে।'],
+    ['Al নিষ্কাশনের ক্যাথোড বিক্রিয়া?', '4Al^3+ + 12e- -> 4Al'],
+    ['ক্রায়োলাইট কেন?', 'Al2O3-এর গলনাঙ্ক 2050°C থেকে কমিয়ে প্রায় 800–1000°C-এ কাজ করতে।'],
+    ['বিগালক + খনিজমল = ?', 'ধাতুমল। যেমন CaO + SiO2 -> CaSiO3'],
+    ['তড়িৎ বিশোধনে অবিশুদ্ধ কপার কোথায়?', 'অ্যানোড (+)।'],
+    ['পিতল = ?', 'কপার 65% + জিংক 35%।'],
+    ['মরিচা পড়তে কী লাগে?', 'অক্সিজেন ও পানি দুটোই।'],
+    ['গ্যালভানাইজিং কী?', 'লোহার উপর জিংকের প্রলেপ; জিংক বেশি সক্রিয়, নিজে ক্ষয় হয়ে লোহা বাঁচায়।'],
+    ['ফ্রাশ পদ্ধতির তিন পাইপ?', 'বাইরে সুপার হিটেড ওয়াটার, ভেতরে 20–22 atm বাতাস, মাঝ দিয়ে গলিত সালফার ওঠে।'],
+    ['স্পর্শ পদ্ধতির প্রভাবক ও তাপমাত্রা?', 'V2O5, 450–550°C।'],
+    ['অলিয়াম কী?', 'ধূমায়মান সালফিউরিক এসিড, H2S2O7।'],
+    ['গাঢ় H2SO4 চিনিকে কালো করে কেন?', 'নিরুদন ধর্ম: পানি শুষে কার্বন রেখে দেয়।'],
+    ['এসিড ও পানি মেশানোর নিয়ম?', 'আগে পানি, পরে এসিড; ধীরে ধীরে।']
+  ];
+  let deck = L.shuffle([...CARDS.keys()]), known = new Set(), cur = null;
+  const card = $('card');
+  function next() {
+    card.classList.remove('flipped');
+    if (!deck.length) { L.win('cards'); L.say($('fcOut'), `🎉 সব ${CARDS.length}টি কার্ড জানা! দারুণ রিভিশন হলো।`, 'good'); $('cf').innerHTML = '🏆 শেষ!'; $('cb').innerHTML = 'আবার খেলতে পাতাটা রিফ্রেশ করো।'; return; }
+    cur = deck.shift();
+    setTimeout(() => { $('cf').innerHTML = CARDS[cur][0] + '<br><small>👆 উল্টাও</small>'; $('cb').innerHTML = CARDS[cur][1]; L.fmtTree(card); }, 200);
+    $('fcBar').style.width = (known.size / CARDS.length * 100) + '%';
+  }
+  $('know').onclick = () => { if (cur == null) return; known.add(cur); L.good(); cur = null; next(); };
+  $('again').onclick = () => { if (cur == null) return; deck.push(cur); L.pop(); cur = null; next(); };
+  next();
+})();
+
+document.addEventListener('page', () => { if (document.querySelector('main > section.on:last-of-type')) L.confetti(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: পদার্থ ও পরিবর্তন</title>
+<!--#common-->
+<style>
+  .pred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .el-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 10px 0; }
+  .el-tab { min-height: 40px; padding: 6px 4px; font-size: 0.88rem; border-radius: 13px; }
+  .el-tab.seen { background: #ecfdf5; border-color: #34d399; color: #14532d; }
+  .el-tab.on { background: var(--c); color: #fff; border-color: var(--c-dark); }
+  @media (max-width: 520px) { .el-tabs { grid-template-columns: repeat(2, 1fr); } .pred-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔍 ধাপ ১ · কৌতূহল ও অনুমান</span>
+  <h2>সব পরিবর্তন কি একই রকম?</h2>
+  <div class="coach">
+    <div class="coach-face">🧪</div>
+    <div class="coach-body">
+      নবম শ্রেণির রসায়নে স্বাগতম! শুরুতে একটা মজার ধাঁধা: ধরো এক টুকরা <b>বরফ গলে পানি</b> হলো, আর এক টুকরা <b>কাগজ পুড়ে ছাই</b> হলো। <b>দুটোই কি একই ধরনের পরিবর্তন?</b> আগে অনুমান করো, তারপর ল্যাবে পরীক্ষা চালাও!
+    </div>
+  </div>
+  <div class="pred-grid" id="predRow">
+    <button id="predSame">🤔 হ্যাঁ, দুটোই একই রকম</button>
+    <button id="predDiff">✨ না, দুটো ভিন্ন ধরনের!</button>
+  </div>
+  <div class="box info" id="predFb" hidden></div>
+
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="chgPill">প্রস্তুত · নিচের বাটন চেপে দুটি পরীক্ষাই চালিয়ে দেখো</div>
+    <svg id="chgSvg" viewBox="0 0 420 265" aria-label="বরফ গলন বনাম কাগজ পোড়ানো তুলনামূলক ল্যাব"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="btnIce">☀️ বরফে তাপ দাও</button>
+    <button class="fill" id="btnBurn" style="--c:#dc2626;--c-dark:#991b1b">🔥 কাগজে আগুন দাও</button>
+    <button id="btnSlow">🐢 ধীরগতিতে: বন্ধ</button>
+    <button id="btnReset1">↺ আবার</button>
+  </div>
+  <div class="box good" id="chgNote" hidden>
+    🎯 <b>মূল রহস্য ধরা পড়েছে!</b><br>
+    • <b>ভৌত পরিবর্তন (বরফ → পানি):</b> শুধু বাইরের অবস্থা বদলায়, ভেতরের অণু <b>H2O</b> একই থাকে — ঠান্ডা করলেই আবার বরফ!<br>
+    • <b>রাসায়নিক পরিবর্তন (কাগজ → ছাই + CO2):</b> ভেতরের গঠন বদলে <b>সম্পূর্ণ নতুন পদার্থ</b> তৈরি হয় — আর সহজে আগের কাগজে ফেরা যায় না। <b>এই রাসায়নিক পরিবর্তনই হলো রসায়নের মূল প্রাণ!</b>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚛️ ধাপ ২ · মৌল ও যৌগ চিনো</span>
+  <h2>পদার্থের ভেতরে উঁকি দাও: মৌল নাকি যৌগ?</h2>
+  <p>বইয়ের শুরুতেই পাবে দুটি শব্দ — <b>মৌল (Element)</b> আর <b>যৌগ (Compound)</b>। জাদুর লেন্স দিয়ে ৪টি পরিচিত জিনিসের ভেতরটা দেখো!</p>
+  <div class="el-tabs" id="elTabs">
+    <button class="el-tab on" data-k="cu">🪙 তামা (Cu)</button>
+    <button class="el-tab" data-k="o2">💨 অক্সিজেন (O2)</button>
+    <button class="el-tab" data-k="h2o">💧 পানি (H2O)</button>
+    <button class="el-tab" data-k="co2">🌫️ CO2 গ্যাস</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="molPill">🪙 তামার তার (Cu)</div>
+    <svg id="molSvg" viewBox="0 0 400 230" aria-label="মৌল ও যৌগের অণু-পরমাণু দর্শন"></svg>
+  </div>
+  <div class="box info" id="molInfo"></div>
+  <div class="mn">🔑 মনে রাখার কৌশল: এক রকম পরমাণু = <b>মৌল</b> · একাধিক রকম পরমাণু মিলে নতুন ধর্ম = <b>যৌগ</b>!</div>
+</section>
+
+<section>
+  <span class="step-badge">🌡️ ধাপ ৩ · তাপের খেলা</span>
+  <h2>বিক্রিয়ায় তাপ বের হয়, নাকি শোষিত হয়?</h2>
+  <p>রসায়নের সংজ্ঞায় আছে — পদার্থের রূপান্তরের সময় <b>তাপ শক্তির নিঃসরণ বা শোষণ</b> ঘটে। নিচের বিকার ল্যাবে দুটি পদার্থ পানিতে মিশিয়ে থার্মোমিটারের কাণ্ড দেখো!</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="heatPill">বিকারে স্বাভাবিক পানি · তাপমাত্রা ২৫°C</div>
+    <svg id="heatSvg" viewBox="0 0 400 265" aria-label="তাপোৎপাদী বনাম তাপহারী বিকার ল্যাব"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="addCao" style="--c:#ea580c;--c-dark:#9a3412">🧡 চুন (CaO) মেশাও</button>
+    <button class="fill" id="addNh4" style="--c:#0284c7;--c-dark:#075985">❄️ অ্যামোনিয়াম ক্লোরাইড (NH4Cl) মেশাও</button>
+    <button id="resetHeat">↺ পরিষ্কার পানি</button>
+  </div>
+  <div class="box info" id="heatOut">👆 যেকোনো একটি রাসায়নিক পানিতে মেশাও, আর থার্মোমিটারের পারদ ও কণার নড়াচড়া লক্ষ করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৪ · হাতে-কলমে বাছাই</span>
+  <h2>খেলা: ভৌত পরিবর্তন নাকি রাসায়নিক পরিবর্তন?</h2>
+  <p>মনে রাখো: <b>নতুন পদার্থ তৈরি হলেই রাসায়নিক পরিবর্তন!</b> (একটা মজার ফাঁদ আছে — মোম গলা আর মোম পোড়া কিন্তু এক নয়!)</p>
+  <div id="sortGame"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>ভিত্তি কতটা পাকা হলো?</h2>
+  <p>ভুল হলে চিন্তা নেই — প্রতিটি ভুলেই পাবে <b>ইঙ্গিত (Hint)</b>, যাতে নিজে ভেবে সঠিক উত্তর খুঁজে পাও!</p>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>বই না দেখে নিজের ভাষায় ব্যাখ্যা করো!</h2>
+  <p>প্রশ্ন দুটি আগে মনে মনে উত্তর দাও, তারপর কার্ড উল্টে মিলিয়ে নাও:</p>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> মোমবাতি জ্বালানো হলে ভৌত ও রাসায়নিক — দুটো পরিবর্তনই কীভাবে ঘটে?</div>
+    <div class="back">মোমের একটা অংশ তাপে গলে নিচে পড়ে আবার শক্ত হয় — এটা <b>ভৌত পরিবর্তন</b> (নতুন পদার্থ নয়)। আর সলতের মোম অক্সিজেনের সাথে পুড়ে CO2, জলীয় বাষ্প, আলো ও তাপ বানায় — এটা <b>রাসায়নিক পরিবর্তন</b>!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> তাপোৎপাদী ও তাপহারী পরিবর্তনের মধ্যে পার্থক্য কী?</div>
+    <div class="back">যে পরিবর্তনে <b>তাপ উৎপন্ন বা নির্গত</b> হয় (পাত্র গরম হয়, যেমন পানিতে CaO বা কয়লা পোড়ানো) তা <b>তাপোৎপাদী</b>। আর যে পরিবর্তনে <b>তাপ শোষিত</b> হয় (পাত্র ঠান্ডা হয়, যেমন পানিতে NH4Cl দ্রবীভূত করা) তা <b>তাপহারী</b>!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🏛️</div>
+    <div class="coach-body">
+      <b>পরের পাঠে কী অপেক্ষা করছে?</b><br>
+      এখন তোমার চোখে রসায়নের চশমা উঠে গেছে! পরের পাঠে আমরা টাইম মেশিনে চড়ে দেখব মানুষ কীভাবে প্রাচীনকালে <b>ব্রোঞ্জ</b> বানাল, <b>আলকেমি</b> থেকে কীভাবে <b>Chemistry</b> নাম এল, আর কাঁচা আম পেকে মিষ্টি হয় কেন!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l1', tag: 'ভিত্তি পাঠ ১ / ১', title: 'পাঠ ১: পদার্থ ও পরিবর্তন', color: '#0f766e', maxStars: 5, next: 'lesson-02-intro-history.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Physical vs Chemical Twin Lab ---- */
+(() => {
+  let iceDone = false, burnDone = false, slow = false, ch = M.choreo(() => slow);
+
+  $('predSame').onclick = () => {
+    L.pop();
+    L.say($('predFb'), '💡 ভালো অনুমান! চলো এবার নিচের দুটি বাটন চেপে মাইক্রোস্কোপে দেখি ভেতরের অণুগুলোর কী অবস্থা হয়।', 'warn');
+  };
+  $('predDiff').onclick = () => {
+    L.good();
+    L.say($('predFb'), '🌟 চমৎকার দূরদর্শিতা! নিচের ল্যাবে পরীক্ষা চালিয়ে প্রমাণ করে ফেলো কেন এরা আলাদা!', 'good');
+  };
+
+  function drawTwin(iceState = 0, burnState = 0) {
+    const svg = $('chgSvg');
+    const iceMol = iceState === 0
+      ? [[62,146],[96,146],[130,146],[62,178],[96,178],[130,178]]
+      : [[56,174],[86,184],[118,176],[142,186],[72,160],[112,162]];
+    const iceShape = iceState === 0
+      ? `<rect x="44" y="128" width="106" height="68" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><rect x="52" y="134" width="30" height="10" rx="5" fill="#fff" opacity=".6"/>`
+      : `<path d="M36 168 Q98 156 160 168 L156 196 Q98 202 40 196 Z" fill="#38bdf8" opacity=".65" stroke="#0284c7" stroke-width="2"/>`;
+
+    const paperShape = burnState === 0
+      ? `<rect x="256" y="132" width="114" height="64" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.2"/><line x1="270" y1="150" x2="354" y2="150" stroke="#fde047" stroke-width="2.5"/><line x1="270" y1="166" x2="342" y2="166" stroke="#fde047" stroke-width="2.5"/><text x="313" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">সেলুলোজ (C, H, O)</text>`
+      : burnState === 1
+      ? `<rect x="264" y="148" width="98" height="48" rx="6" fill="#78350f" stroke="#dc2626" stroke-width="2.5"/><path d="M294 148 Q313 96 332 148 Q313 136 294 148 Z" fill="#f97316"/><path d="M302 148 Q313 114 324 148 Z" fill="#fde047"/>`
+      : `<ellipse cx="313" cy="186" rx="54" ry="13" fill="#52525b"/><circle cx="295" cy="182" r="5" fill="#71717a"/><circle cx="322" cy="180" r="6" fill="#3f3f46"/><circle cx="338" cy="185" r="4" fill="#71717a"/><text x="313" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">💨 CO₂ + বাষ্প উড়ে গেছে!</text><text x="313" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#3f3f46">কালো ছাই (নতুন পদার্থ)</text>`;
+
+    svg.innerHTML = `
+      <rect x="14" y="12" width="184" height="240" rx="16" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2"/>
+      <rect x="222" y="12" width="184" height="240" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+      <rect x="34" y="22" width="144" height="26" rx="13" fill="#0284c7"/><text x="106" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">❄️ কক্ষ ১: বরফ গলন</text>
+      <rect x="242" y="22" width="144" height="26" rx="13" fill="#ea580c"/><text x="314" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">🔥 কক্ষ ২: কাগজ দহন</text>
+      <text x="106" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">${iceState === 0 ? 'কঠিন বরফ (সাজানো H₂O)' : 'তরল পানি (এখনো H₂O!)'}</text>
+      <text x="314" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">${burnState === 0 ? 'শুকনো কাগজ' : burnState === 1 ? '🔥 O₂-এর সাথে বিক্রিয়া!' : 'ছাই + CO₂ + তাপ ও আলো'}</text>
+      ${iceShape}
+      ${iceMol.map(([x, y]) => `<g><circle cx="${x}" cy="${y}" r="9" fill="#0ea5e9" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">H₂O</text></g>`).join('')}
+      <text x="106" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="${iceState ? '#0369a1' : '#64748b'}">${iceState ? '✅ অণু বদলায়নি = ভৌত পরিবর্তন' : 'তাপ দেওয়ার অপেক্ষায়...'}</text>
+      ${paperShape}
+      <text x="314" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="${burnState === 2 ? '#b91c1c' : '#64748b'}">${burnState === 2 ? '✨ নতুন পদার্থ = রাসায়নিক পরিবর্তন' : burnState === 1 ? 'বন্ধন ভাঙছে ও নতুন গড়ছে...' : 'আগুন দেওয়ার অপেক্ষায়...'}</text>
+      <g id="twinFx"></g>
+    `;
+  }
+
+  function checkBoth() {
+    if (iceDone && burnDone) {
+      $('chgPill').textContent = '🎉 দুটোই পরীক্ষা সম্পন্ন! পার্থক্য স্পষ্ট হয়েছে!';
+      $('chgPill').classList.add('done');
+      $('chgNote').hidden = false;
+      L.win('twin', 'ভৌত বনাম রাসায়নিক আবিষ্কার!');
+    }
+  }
+
+  $('btnIce').onclick = () => {
+    ch.clear(); L.pop();
+    $('chgPill').textContent = '☀️ বরফে তাপ লাগছে... H₂O অণুগুলো আলগা হচ্ছে!';
+    drawTwin(0, burnDone ? 2 : 0);
+    const fx = $('twinFx');
+    for (let i = 0; i < 6; i++) ch.at(i * 110, () => M.spark(fx, 60 + i * 18, 120, { color: '#f59e0b', r: 5 }));
+    ch.at(680, () => {
+      iceDone = true;
+      drawTwin(1, burnDone ? 2 : 0);
+      M.burst($('twinFx'), 106, 170, { colors: ['#38bdf8', '#0284c7', '#bae6fd'] });
+      $('chgPill').textContent = '💧 বরফ গলে পানি! কিন্তু অণু এখনো H₂O — ভৌত পরিবর্তন!';
+      L.good();
+      checkBoth();
+    });
+  };
+
+  $('btnBurn').onclick = () => {
+    ch.clear(); L.pop();
+    $('chgPill').textContent = '🔥 কাগজ বাতাসের O₂-এর সাথে দহন বিক্রিয়া শুরু করেছে...';
+    drawTwin(iceDone ? 1 : 0, 1);
+    const fx = $('twinFx');
+    for (let i = 0; i < 8; i++) {
+      ch.at(i * 120, () => {
+        M.rise(fx, 295 + (i % 3) * 18, 130, { dy: -52, color: i % 2 ? '#f97316' : '#94a3b8', r: 5.5 });
+      });
+    }
+    ch.at(1050, () => {
+      burnDone = true;
+      drawTwin(iceDone ? 1 : 0, 2);
+      M.burst($('twinFx'), 313, 175, { colors: ['#f97316', '#fde047', '#ef4444'] });
+      $('chgPill').textContent = '✨ তৈরি হলো ছাই, CO₂ ও তাপ — এটাই রাসায়নিক পরিবর্তন!';
+      L.good();
+      checkBoth();
+    });
+  };
+
+  $('btnSlow').onclick = () => {
+    slow = !slow; L.pop();
+    $('btnSlow').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+    $('btnSlow').classList.toggle('on', slow);
+  };
+  $('btnReset1').onclick = () => {
+    ch.clear(); iceDone = false; burnDone = false; L.pop();
+    $('chgPill').classList.remove('done');
+    $('chgPill').textContent = 'প্রস্তুত · নিচের বাটন চেপে দুটি পরীক্ষাই চালিয়ে দেখো';
+    $('chgNote').hidden = true;
+    drawTwin(0, 0);
+  };
+  drawTwin(0, 0);
+})();
+
+/* ---- 2. Element vs Compound Molecular Lens ---- */
+(() => {
+  const DATA = {
+    cu: {
+      pill: '🪙 তামা (Cu) · মৌল (Element)',
+      badge: 'মৌলিক পদার্থ',
+      col: '#ea580c',
+      info: '<b>তামা (Cu) একটি মৌল!</b> এর ভেতরে শুধুই <b>কপার (Cu)</b> পরমাণু আছে — অন্য কোনো মৌল নেই। প্রাগৈতিহাসিক যুগে মানুষ সর্বপ্রথম এই তামা ধাতুই ব্যবহার শুরু করে!',
+      draw: () => {
+        let s = '';
+        for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) s += L.ball('Cu', 122 + c * 52, 92 + r * 48, 20);
+        return s;
+      }
+    },
+    o2: {
+      pill: '💨 অক্সিজেন (O2) · মৌল (Element)',
+      badge: 'মৌলিক অণু (২টি একই পরমাণু)',
+      col: '#dc2626',
+      info: '<b>অক্সিজেন (O2) একটি মৌল!</b> এখানে দুটি পরমাণু জোড়া বেঁধে অণু বানিয়েছে ঠিকই, কিন্তু <b>দুটোই একই (O) পরমাণু</b>। তাই এটি মৌলিক পদার্থ!',
+      draw: () => `
+        <line x1="120" y1="115" x2="162" y2="115" stroke="#ef4444" stroke-width="6"/><line x1="120" y1="123" x2="162" y2="123" stroke="#ef4444" stroke-width="6"/>
+        ${L.ball('O', 115, 119, 22)}${L.ball('O', 167, 119, 22)}
+        <line x1="238" y1="115" x2="280" y2="115" stroke="#ef4444" stroke-width="6"/><line x1="238" y1="123" x2="280" y2="123" stroke="#ef4444" stroke-width="6"/>
+        ${L.ball('O', 233, 119, 22)}${L.ball('O', 285, 119, 22)}
+      `
+    },
+    h2o: {
+      pill: '💧 পানি (H2O) · যৌগ (Compound)',
+      badge: 'যৌগিক পদার্থ (২টি H + ১টি O)',
+      col: '#2563eb',
+      info: '<b>পানি (H2O) একটি যৌগ!</b> দাহ্য হাইড্রোজেন (H) আর আগুন জ্বালানো অক্সিজেন (O) রাসায়নিকভাবে মিলে তৈরি করে <b>আগুন নেভানো পানি</b> — ধর্ম সম্পূর্ণ নতুন!',
+      draw: () => `
+        <line x1="145" y1="108" x2="114" y2="144" stroke="#64748b" stroke-width="5"/>
+        <line x1="145" y1="108" x2="176" y2="144" stroke="#64748b" stroke-width="5"/>
+        ${L.ball('O', 145, 108, 22)}${L.ball('H', 112, 146, 15)}${L.ball('H', 178, 146, 15)}
+        <line x1="265" y1="108" x2="234" y2="144" stroke="#64748b" stroke-width="5"/>
+        <line x1="265" y1="108" x2="296" y2="144" stroke="#64748b" stroke-width="5"/>
+        ${L.ball('O', 265, 108, 22)}${L.ball('H', 232, 146, 15)}${L.ball('H', 298, 146, 15)}
+      `
+    },
+    co2: {
+      pill: '🌫️ কার্বন ডাই-অক্সাইড (CO2) · যৌগ (Compound)',
+      badge: 'যৌগিক পদার্থ (১টি C + ২টি O)',
+      col: '#7c3aed',
+      info: '<b>CO2 একটি যৌগ!</b> কালো কয়লার কার্বন (C) আর বাতাসের অক্সিজেন (O) পুড়ে তৈরি হয় বর্ণহীন গ্যাস CO2। উদ্ভিদ এই CO2 দিয়েই সালোকসংশ্লেষণ করে!',
+      draw: () => `
+        <line x1="142" y1="114" x2="258" y2="114" stroke="#64748b" stroke-width="5"/>
+        <line x1="142" y1="124" x2="258" y2="124" stroke="#64748b" stroke-width="5"/>
+        ${L.ball('O', 135, 119, 22)}${L.ball('C', 200, 119, 24)}${L.ball('O', 265, 119, 22)}
+      `
+    }
+  };
+  const seen = new Set(['cu']);
+  function showMol(k) {
+    const d = DATA[k];
+    seen.add(k);
+    $('molPill').textContent = L.f(d.pill);
+    $('molSvg').innerHTML = `
+      <circle cx="200" cy="118" r="96" fill="#f8fafc" stroke="${d.col}" stroke-width="3" stroke-dasharray="8 5"/>
+      <rect x="108" y="12" width="184" height="24" rx="12" fill="${d.col}"/><text x="200" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${d.badge}</text>
+      <g class="pop-in" style="transform-origin:200px 118px">${d.draw()}</g>
+      <g id="molFx"></g>
+    `;
+    M.burst($('molFx'), 200, 118, { count: 8, dist: 45, colors: [d.col, '#f59e0b', '#38bdf8'] });
+    L.say($('molInfo'), d.info, 'info');
+    document.querySelectorAll('#elTabs button').forEach(b => {
+      b.classList.toggle('on', b.dataset.k === k);
+      b.classList.toggle('seen', seen.has(b.dataset.k) && b.dataset.k !== k);
+    });
+    if (seen.size === 4) L.win('mol', 'সব মৌল ও যৌগ চিনেছ!');
+  }
+  $('elTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    L.pop(); showMol(b.dataset.k);
+  });
+  showMol('cu');
+})();
+
+/* ---- 3. Exothermic (CaO) vs Endothermic (NH4Cl) Beaker Lab ---- */
+(() => {
+  let didExo = false, didEndo = false, timer = 0;
+  function drawHeat(temp = 25, mode = 'idle') {
+    const h = L.clamp((temp - 0) / 65 * 116, 12, 118);
+    const liqCol = mode === 'exo' ? '#fb923c' : mode === 'endo' ? '#7dd3fc' : '#bae6fd';
+    const mercCol = mode === 'exo' ? '#dc2626' : mode === 'endo' ? '#0284c7' : '#ef4444';
+    const caption = mode === 'exo'
+      ? '🔥 তাপ বের হচ্ছে (তাপোৎপাদী) → বিকার গরম!'
+      : mode === 'endo'
+      ? '❄️ তাপ শোষিত হচ্ছে (তাপহারী) → বিকার ঠান্ডা!'
+      : 'স্বাভাবিক পানি (২৫°C) — কিছু মেশাও!';
+    $('heatSvg').innerHTML = `
+      <rect x="64" y="88" width="166" height="122" rx="10" fill="#fff" stroke="#475569" stroke-width="3"/>
+      <rect x="68" y="122" width="158" height="84" rx="6" fill="${liqCol}" opacity=".75"/>
+      <path d="M58 88 H236" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+      ${mode === 'exo' ? '<path d="M90 112 Q98 96 90 80 M145 108 Q153 90 145 72 M198 112 Q206 96 198 80" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round" class="float-y"/>' : ''}
+      ${mode === 'endo' ? '<text x="106" y="106" font-size="18" class="float-y">❄️</text><text x="172" y="102" font-size="16" class="float-y">❄️</text>' : ''}
+      <text x="147" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${mode === 'exo' ? 'CaO + পানি' : mode === 'endo' ? 'NH₄Cl + পানি' : 'বিশুদ্ধ পানি (H₂O)'}</text>
+
+      <!-- Thermometer -->
+      <rect x="284" y="42" width="22" height="148" rx="11" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+      <circle cx="295" cy="198" r="18" fill="${mercCol}" stroke="#334155" stroke-width="2.5"/>
+      <rect x="290" y="${182 - h}" width="10" height="${h + 10}" rx="4" fill="${mercCol}"/>
+      <line x1="308" y1="68" x2="318" y2="68" stroke="#64748b" stroke-width="2"/><text x="323" y="72" font-size="11" fill="#64748b">৫০°C</text>
+      <line x1="308" y1="126" x2="318" y2="126" stroke="#64748b" stroke-width="2"/><text x="323" y="130" font-size="11" fill="#64748b">২৫°C</text>
+      <line x1="308" y1="164" x2="318" y2="164" stroke="#64748b" stroke-width="2"/><text x="323" y="168" font-size="11" fill="#64748b">১০°C</text>
+      <rect x="258" y="8" width="124" height="26" rx="13" fill="${mercCol}"/><text x="320" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">তাপমাত্রা: ${BN(Math.round(temp))}°C</text>
+      <text x="200" y="246" text-anchor="middle" font-size="12.5" font-weight="700" fill="${mode === 'exo' ? '#c2410c' : mode === 'endo' ? '#0369a1' : '#475569'}">${caption}</text>
+      <g id="heatFx"></g>
+    `;
+  }
+  function animTemp(target, mode) {
+    clearInterval(timer);
+    let cur = 25;
+    const step = target > cur ? 1.5 : -1;
+    timer = setInterval(() => {
+      cur += step;
+      const done = (step > 0 && cur >= target) || (step < 0 && cur <= target);
+      if (done) { cur = target; clearInterval(timer); }
+      drawHeat(cur, mode);
+      if (done) {
+        M.burst($('heatFx'), 147, 145, { colors: mode === 'exo' ? ['#f97316', '#fde047', '#ef4444'] : ['#38bdf8', '#bae6fd', '#6366f1'] });
+        if (didExo && didEndo) L.win('heat', 'তাপোৎপাদী ও তাপহারী জয়!');
+      }
+    }, 36);
+  }
+  $('addCao').onclick = () => {
+    L.good(); didExo = true;
+    $('heatPill').textContent = '🔥 ক্যালসিয়াম অক্সাইড (CaO) + পানি → তাপমাত্রা বাড়ছে!';
+    L.say($('heatOut'), '🔥 <b>তাপোৎপাদী (Exothermic):</b> চুন (CaO) পানিতে দ্রবীভূত হলে <b>তাপ নির্গত</b> হয়, তাই পানির তাপমাত্রা ২৫°C থেকে বেড়ে ৫২°C হয়েছে! (পাঠ ৬-এ এই তথ্যটিই অনুমান করতে কাজে লাগবে!)', 'warn');
+    animTemp(52, 'exo');
+  };
+  $('addNh4').onclick = () => {
+    L.good(); didEndo = true;
+    $('heatPill').textContent = '❄️ অ্যামোনিয়াম ক্লোরাইড (NH4Cl) + পানি → তাপমাত্রা নামছে!';
+    L.say($('heatOut'), '❄️ <b>তাপহারী (Endothermic):</b> NH4Cl পানি থেকে <b>তাপ শোষণ</b> করে দ্রবীভূত হয়! তাই দ্রবণের তাপমাত্রা ২৫°C থেকে কমে ১০°C হয়ে যায়। (বইয়ের টেবিল ১.০৩-এ এই পরীক্ষাই আমরা হাতে-কলমে করব!)', 'info');
+    animTemp(10, 'endo');
+  };
+  $('resetHeat').onclick = () => {
+    clearInterval(timer); L.pop();
+    $('heatPill').textContent = 'বিকারে স্বাভাবিক পানি · তাপমাত্রা ২৫°C';
+    L.say($('heatOut'), '👆 যেকোনো একটি রাসায়নিক পানিতে মেশাও, আর থার্মোমিটারের পারদ ও কণার নড়াচড়া লক্ষ করো!', 'info');
+    drawHeat(25, 'idle');
+  };
+  drawHeat(25, 'idle');
+})();
+
+/* ---- 4. Sort Game ---- */
+L.sort($('sortGame'), {
+  key: 'sort1',
+  starLabel: 'পরিবর্তন বাছাই জয়!',
+  buckets: [
+    ['phy', '💧 ভৌত পরিবর্তন', '#0284c7'],
+    ['chem', '🔥 রাসায়নিক পরিবর্তন', '#ea580c']
+  ],
+  items: [
+    ['🧊 বরফ গলে পানি হওয়া', 'phy', 'শুধু অবস্থা বদলেছে, অণু H2O একই আছে।', 'নতুন কোনো পদার্থ কি তৈরি হয়েছে?'],
+    ['🔩 লোহায় মরিচা ধরা', 'chem', 'লোহা O2 ও পানির সাথে বিক্রিয়া করে নতুন লালচে মরিচা বানিয়েছে!', 'মরিচা কি আবার সহজে চকচকে লোহায় ফেরে?'],
+    ['🥭 কাঁচা আম পেকে মিষ্টি হওয়া', 'chem', 'জৈব এসিড বদলে নতুন পদার্থ গ্লুকোজ ও ফ্রুক্টোজ তৈরি হয়েছে!', 'স্বাদ ও ভেতরের উপাদান দুটোই বদলে গেছে!'],
+    ['🧂 পানিতে চিনি বা লবণ গোলা', 'phy', 'পানি শুকালেই আবার চিনি বা লবণ ফিরে পাওয়া যায়।', 'নতুন কোনো পদার্থ তৈরি হয়নি, শুধু মিশেছে।'],
+    ['🕯️ মোম গলে নিচে পড়া', 'phy', 'গলা মোম ঠান্ডা হলেই আবার আগের মোম হয়।', 'শুধু কঠিন থেকে তরল হয়েছে!'],
+    ['🔥 মোমের সলতে পুড়ে আলো ও CO2 তৈরি', 'chem', 'হাইড্রোকার্বন পুড়ে CO2 ও জলীয় বাষ্প — সম্পূর্ণ নতুন পদার্থ!', 'দহনে নতুন গ্যাস CO2 তৈরি হচ্ছে!']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'কোনটি রাসায়নিক পরিবর্তনের সবচেয়ে নিশ্চিত প্রমাণ?',
+    ['সম্পূর্ণ নতুন ধর্মবিশিষ্ট নতুন পদার্থ তৈরি হওয়া', 'বস্তুর আকার ছোট হয়ে যাওয়া', 'কঠিন থেকে তরল অবস্থায় যাওয়া', 'শুধু অবস্থান পরিবর্তন হওয়া'],
+    'রাসায়নিক পরিবর্তনে পরমাণু নতুনভাবে জুড়ে নতুন ধর্মের পদার্থ তৈরি করে।',
+    'ভৌত পরিবর্তনে আকার বা অবস্থা বদলায়, কিন্তু নতুন কী তৈরি হয় না?'
+  ],
+  [
+    'নিচের কোনটি একটি যৌগ (Compound)?',
+    ['পানি (H2O)', 'তামা (Cu)', 'অক্সিজেন (O2)', 'সোনা (Au)'],
+    'পানি হাইড্রোজেন (H) ও অক্সিজেন (O) — দুটি ভিন্ন মৌলের রাসায়নিক সংযোগে গঠিত।',
+    'যৌগে অন্তত দুই ধরনের ভিন্ন পরমাণু থাকতে হবে!'
+  ],
+  [
+    'বিকারের পানিতে চুন (CaO) মেশালে তাপমাত্রা বেড়ে গেল। এটি কী ধরনের পরিবর্তন?',
+    ['তাপোৎপাদী পরিবর্তন', 'তাপহারী পরিবর্তন', 'শুধু গলন', 'কোনো পরিবর্তন নয়'],
+    'তাপ নির্গত বা উৎপন্ন হয়ে পাত্র গরম হয়েছে, তাই এটি তাপোৎপাদী (Exothermic)!',
+    'তাপমাত্রা বাড়া মানে তাপ উৎপন্ন/নির্গত হচ্ছে!'
+  ],
+  [
+    'বিকারের পানিতে NH4Cl দ্রবীভূত করলে তাপমাত্রা ২৫°C থেকে ১০°C-এ নেমে এলো। এখানে তাপের কী ঘটেছে?',
+    ['তাপ শোষিত হয়েছে', 'তাপ নির্গত হয়েছে', 'তাপ দ্বিগুণ হয়েছে', 'কোনো তাপ বিনিময় হয়নি'],
+    'তাপমাত্রা কমে যাওয়ার মানে NH4Cl দ্রবীভূত হতে পানি থেকে তাপ শোষণ করেছে!',
+    'বিকার ঠান্ডা হয়ে যাওয়া মানে পানি তার তাপ হারিয়েছে — কোথায় গেল সেই তাপ?'
+  ]
+], 'q1', 'ভিত্তি কুইজ জয়!');
+</script>
+</body>
+</html>

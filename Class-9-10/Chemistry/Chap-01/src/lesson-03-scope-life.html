@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: রসায়নের পরিধি ও ক্ষেত্র</title>
+<!--#common-->
+<style>
+  .tab3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .tab3 button { min-height: 44px; font-size: 0.9rem; padding: 6px; }
+  .nut-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  .nut-btn { min-height: 36px; padding: 4px 12px; font-size: 0.86rem; border-radius: 12px; }
+  .nut-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  @media (max-width: 520px) { .tab3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌍 ধাপ ১ · যেখানে পদার্থ, সেখানেই রসায়ন (পৃ. ৫–৬)</span>
+  <h2>তোমার চারপাশে রসায়ন খুঁজে বের করো!</h2>
+  <div class="coach">
+    <div class="coach-face">🔭</div>
+    <div class="coach-body">
+      কোটি কোটি বছর আগে পৃথিবী ছিল অতি উত্তপ্ত — কোনো বাতাস, পানি বা জীব ছিল না। অসংখ্য রাসায়নিক পরিবর্তনেই তৈরি হয়েছে বায়ুমণ্ডল, পানি আর জীবজগৎ! <b>প্রতিটি জীবদেহই এক-একটি বড় রাসায়নিক কারখানা।</b>
+    </div>
+  </div>
+  <p class="tip">👆 নিচের ছবির ৬টি জিনিসে চাপ দিয়ে দেখো কোনটা কীভাবে রসায়নের অবদান!</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="homePill">খোঁজা হয়েছে: ০ / ৬টি ক্ষেত্র</div>
+    <svg id="homeSvg" viewBox="0 0 400 245" aria-label="দৈনন্দিন জীবনে রসায়নের ৬টি ক্ষেত্র"></svg>
+  </div>
+  <div class="box info" id="homeOut">👆 উপরের যেকোনো একটি আইকনে চাপ দাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">💨 ধাপ ২ · বায়ু ও শ্বসন নিয়ন্ত্রক (টেবিল ১.০২, পৃ. ৬)</span>
+  <h2>বায়ুতে নাইট্রোজেন না থাকলে কী হতো?</h2>
+  <p>বায়ুর প্রধান দুটি উপাদান <b>নাইট্রোজেন (N2)</b> ও <b>অক্সিজেন (O2)</b>। শ্বসনের সময় অক্সিজেন আমাদের শরীরের বিয়োজিত খাদ্যের সাথে বিক্রিয়া করে <b>শক্তি</b> উৎপন্ন করে। কিন্তু নাইট্রোজেনের কাজ কী? স্লাইডার সরিয়ে পরীক্ষা করো!</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="airPill">স্বাভাবিক বায়ু: ৭৮% N₂ + ২১% O₂</div>
+    <svg id="airSvg" viewBox="0 0 400 235" aria-label="বায়ুতে অক্সিজেন ও নাইট্রোজেনের ভূমিকা"></svg>
+  </div>
+  <div class="box" style="padding:10px 14px">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.9rem">
+      <span class="blue">🔵 নাইট্রোজেন কম (খুব বেশি O₂!)</span>
+      <span class="green">✅ স্বাভাবিক বায়ু</span>
+      <span class="gray">⚪ অক্সিজেন নেই</span>
+    </div>
+    <input type="range" id="airRange" min="0" max="2" step="1" value="1" aria-label="বায়ুর অনুপাত বদলাও">
+  </div>
+  <div class="box info" id="airOut"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧪 ধাপ ৩ · পানি, সার ও কাগজ ল্যাব (টেবিল ১.০২, পৃ. ৬–৭)</span>
+  <h2>জীবন, কৃষি ও সভ্যতার ৩টি রাসায়নিক ল্যাব!</h2>
+  <div class="tab3" id="sTabs">
+    <button class="on" data-s="water">💧 খাবারের পানি</button>
+    <button data-s="fert">🌾 ফসলের সার</button>
+    <button data-s="paper">📄 কাগজ তৈরি</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="sPill">💧 খাবারের পানি: পানি + খনিজ লবণ</div>
+    <svg id="sSvg" viewBox="0 0 400 245" aria-label="পানি, সার ও কাগজ তৈরির ইন্টার‍্যাক্টিভ ল্যাব"></svg>
+  </div>
+  <div class="row" id="sControls"></div>
+  <div class="box info" id="sInfo"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧩 ধাপ ৪ · টেবিল ১.০২ জোড়া মেলাও</span>
+  <h2>বস্তু আর তার প্রধান রাসায়নিক উপাদান মেলাও!</h2>
+  <div id="match3"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>রসায়নের পরিধি কুইজ!</h2>
+  <div id="quiz3"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>বই না দেখে উত্তর দাও — তারপর মিলিয়ে নাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বইয়ের সংক্ষিপ্ত প্রশ্ন ১, পৃ. ১৬):</b> কাগজ তৈরিতে আখের ছোবড়া ব্যবহার করা হয় কেন? ব্যাখ্যা করো।</div>
+    <div class="back">কাগজের মূল উপাদান হলো <b>সেলুলোজ</b>। বাঁশ ও <b>আখের ছোবড়ায় প্রচুর পরিমাণে সেলুলোজ</b> থাকে। কাগজ তৈরির কারখানায় এই সেলুলোজযুক্ত আখের ছোবড়াকে রাসায়নিক বিক্রিয়ার মাধ্যমে প্রক্রিয়াকরণ করে সহজেই কাগজ তৈরি করা হয়!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> ওলাউঠা বা কলেরা রোগে মানুষের মৃত্যুর মূল কারণ কী, এবং খাবারের পানিতে কী কী উপকারী খনিজ লবণ থাকে?</div>
+    <div class="back">শরীরে <b>পানির স্বল্পতা বা ডিহাইড্রেশন (dehydration)</b> হলো ওলাউঠা/কলেরা রোগে মৃত্যুর মূল কারণ। আর খাবারের পানিতে পানির পাশাপাশি <b>ক্যালসিয়াম, ম্যাগনেসিয়াম</b> ইত্যাদি ধাতুর উপকারী খনিজ লবণ থাকে এবং পানি শরীরের বিষাক্ত পদার্থ প্রস্রাব ও ঘামের মাধ্যমে বের করে দেয়।</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🕸️</div>
+    <div class="coach-body">
+      <b>পরের পাঠে কী দেখব?</b><br>
+      রসায়ন কি একা কাজ করে? মোটেই না! পাঠ ৪-এ আমরা দেখব <b>জীববিজ্ঞান, পদার্থবিজ্ঞান আর গণিতের</b> সাথে রসায়নের দারুণ বন্ধুত্ব!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l3', tag: 'অধ্যায় ১ · পাঠ ৩ / ৮', title: 'পাঠ ৩: রসায়নের পরিধি ও ক্ষেত্র', color: '#0891b2', maxStars: 5, next: 'lesson-04-science-web.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Chemistry Around Us Hotspot Scene ---- */
+(() => {
+  const SPOTS = [
+    { x: 76, y: 74, emo: '👕', title: 'পোশাক ও তন্তু', col: '#2563eb', text: '<b>জামা-কাপড়:</b> সুতা রং করা, কৃত্রিম তন্তু (পলিয়েস্টার, নাইলন) ও কাপড় প্রক্রিয়াজাতকরণ — সবই রাসায়নিক বিক্রিয়ার ফল!' },
+    { x: 200, y: 74, emo: '🧴', title: 'পেস্ট, সাবান ও ক্লিনার', col: '#0891b2', text: '<b>পরিষ্কার-পরিচ্ছন্নতা:</b> দাঁত মাজার টুথপেস্ট, চিরুনি, কসমেটিকস, সাবান ও টয়লেট ক্লিনার — সবই রসায়নের অবদান!' },
+    { x: 324, y: 74, emo: '💊', title: 'জীবনরক্ষাকারী ওষুধ', col: '#dc2626', text: '<b>চিকিৎসা ও ওষুধ:</b> জ্বর থেকে ক্যানসার — রোগ নিরাময়ের সব আধুনিক ওষুধ তৈরি হয় রসায়নের জ্ঞান দিয়ে!' },
+    { x: 76, y: 176, emo: '🌾', title: 'সার ও কীটনাশক', col: '#16a34a', text: '<b>কৃষি ও খাদ্য:</b> ফসলের ফলন বাড়াতে জমিতে সার এবং পোকামাকড় দমনে কীটনাশক তৈরি হয় রাসায়নিক কারখানায়।' },
+    { x: 200, y: 176, emo: '⛽', title: 'পেট্রোল ও ডিজেল', col: '#ea580c', text: '<b>যানবাহন ও জ্বালানি:</b> পরিশোধিত পেট্রোল, ডিজেল ও প্রাকৃতিক গ্যাস শিল্পক্ষেত্রে রাসায়নিক প্রক্রিয়ায় তৈরি হয়।' },
+    { x: 324, y: 176, emo: '🧬', title: 'জীবদেহ = কারখানা', col: '#7c3aed', text: '<b>অণুজীব থেকে মানুষ:</b> ব্যাকটেরিয়া, অ্যামিবা, উদ্ভিদ বা প্রাণী — প্রতিটি জীবদেহই এক-একটি বড় <b>রাসায়নিক কারখানা</b>, যেখানে প্রতি মুহূর্তে অসংখ্য বিক্রিয়া ঘটছে!' }
+  ];
+  const seen = new Set();
+  function drawHome(active = -1) {
+    $('homeSvg').innerHTML = SPOTS.map((s, i) => {
+      const done = seen.has(i), act = active === i;
+      return `
+        <g class="tap" data-hi="${i}">
+          <rect x="${s.x - 54}" y="${s.y - 42}" width="108" height="84" rx="16" fill="${act ? '#fef3c7' : done ? '#ecfdf5' : '#fff'}" stroke="${act ? '#f59e0b' : done ? '#16a34a' : s.col}" stroke-width="${act ? 3.5 : 2.2}"/>
+          <text x="${s.x}" y="${s.y - 4}" text-anchor="middle" font-size="28">${s.emo}</text>
+          <text x="${s.x}" y="${s.y + 24}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${s.title}</text>
+          ${done ? `<circle cx="${s.x + 42}" cy="${s.y - 30}" r="9" fill="#16a34a"/><text x="${s.x + 42}" y="${s.y - 26}" text-anchor="middle" font-size="11" fill="#fff">✓</text>` : ''}
+        </g>
+      `;
+    }).join('') + '<g id="homeFx"></g>';
+    $('homePill').textContent = `খোঁজা হয়েছে: ${BN(seen.size)} / ৬টি ক্ষেত্র`;
+    $('homePill').classList.toggle('done', seen.size === 6);
+  }
+  $('homeSvg').addEventListener('click', e => {
+    const g = e.target.closest('[data-hi]');
+    if (!g) return;
+    const i = +g.dataset.hi;
+    seen.add(i); L.pop(); drawHome(i);
+    M.spark($('homeFx'), SPOTS[i].x, SPOTS[i].y, { color: SPOTS[i].col, r: 7 });
+    L.say($('homeOut'), SPOTS[i].text, 'info');
+    if (seen.size === 6) L.win('home', 'সব ৬টি ক্ষেত্র খুঁজেছ!');
+  });
+  drawHome();
+})();
+
+/* ---- 2. Air N2 vs O2 Regulator Simulator ---- */
+(() => {
+  const seenModes = new Set([1]);
+  const MODES = [
+    {
+      pill: '⚠️ সাবধান! নাইট্রোজেন নেই — প্রায় ১০০% অক্সিজেন!',
+      col: '#dc2626',
+      oCount: 14, nCount: 0,
+      status: '🔥 বিক্রিয়া অনিয়ন্ত্রিত ও বিপজ্জনকভাবে তীব্র!',
+      info: '⚠️ <b>নাইট্রোজেন না থাকলে:</b> অক্সিজেনের ঘনত্ব এত বেশি হতো যে শ্বসন ও দহন বিক্রিয়া মারাত্মক তীব্র হয়ে যেত — সামান্য আগুনেই সব পুড়ে যেত! তাই বাতাসে N2 খুব জরুরি।'
+    },
+    {
+      pill: '✅ স্বাভাবিক বায়ু: ~৭৮% নাইট্রোজেন (N₂) + ~২১% অক্সিজেন (O₂)',
+      col: '#16a34a',
+      oCount: 4, nCount: 12,
+      status: '💚 সুনিয়ন্ত্রিত শ্বসন → শরীরে সুন্দর শক্তি উৎপাদন!',
+      info: '✅ <b>বইয়ের মূল কথা (টেবিল ১.০২):</b> বায়ুর <b>অক্সিজেন (O2)</b> শরীরের ভেতরে বিয়োজিত খাদ্যের সাথে বিক্রিয়া করে <b>শক্তি</b> উৎপন্ন করে। আর <b>নাইট্রোজেন (N2) লঘুকরণের মাধ্যমে বিক্রিয়ার তীব্রতাকে নিয়ন্ত্রণ করে</b>!'
+    },
+    {
+      pill: '🚫 অক্সিজেন শূন্য! শুধু নাইট্রোজেন (N₂)',
+      col: '#64748b',
+      oCount: 0, nCount: 14,
+      status: '😵 অক্সিজেন নেই — শ্বসন ও শক্তি উৎপাদন বন্ধ!',
+      info: '🚫 <b>অক্সিজেন ছাড়া:</b> খাদ্যের সাথে বিক্রিয়া ঘটবে না, শরীরে কোনো শক্তি উৎপন্ন হবে না — কোনো প্রাণী বাঁচতে পারবে না!'
+    }
+  ];
+  function drawAir(idx) {
+    seenModes.add(idx);
+    const m = MODES[idx];
+    $('airPill').textContent = m.pill;
+    $('airPill').classList.toggle('done', idx === 1);
+    let dots = '';
+    for (let i = 0; i < m.nCount; i++) {
+      const x = 44 + (i % 4) * 44 + (i > 7 ? 12 : 0), y = 58 + Math.floor(i / 4) * 34;
+      dots += `<g><circle cx="${x}" cy="${y}" r="12" fill="#3b82f6" opacity=".82"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">N₂</text></g>`;
+    }
+    for (let i = 0; i < m.oCount; i++) {
+      const x = 60 + (i % 5) * 30, y = 70 + Math.floor(i / 5) * 34;
+      dots += `<g class="${idx === 0 ? 'glow' : ''}"><circle cx="${x}" cy="${y}" r="11" fill="#ef4444" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">O₂</text></g>`;
+    }
+    $('airSvg').innerHTML = `
+      <rect x="18" y="24" width="194" height="162" rx="16" fill="#f0f9ff" stroke="#93c5fd" stroke-width="2"/>
+      <text x="115" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">বায়ুর অণুসমূহ</text>
+      ${dots}
+      <path d="M216 105 H254" stroke="${m.col}" stroke-width="4" stroke-dasharray="6 4" class="flow-dash"/>
+      <rect x="258" y="34" width="124" height="142" rx="18" fill="${idx === 0 ? '#fee2e2' : idx === 1 ? '#dcfce7' : '#f1f5f9'}" stroke="${m.col}" stroke-width="2.5"/>
+      <text x="320" y="76" text-anchor="middle" font-size="34">${idx === 0 ? '🔥⚡' : idx === 1 ? '🫁✨' : '😴'}</text>
+      <text x="320" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">জীবকোষে শ্বসন</text>
+      <text x="320" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="${m.col}">${idx === 0 ? 'অতি তীব্র!' : idx === 1 ? 'সুষম শক্তি!' : 'বন্ধ!'}</text>
+      <text x="200" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="${m.col}">${m.status}</text>
+    `;
+    L.say($('airOut'), m.info, idx === 1 ? 'good' : idx === 0 ? 'bad' : 'warn');
+    if (seenModes.size === 3) L.win('air', 'বায়ুর N₂ ও O₂ রহস্য জয়!');
+  }
+  $('airRange').oninput = e => { L.pop(); drawAir(+e.target.value); };
+  drawAir(1);
+})();
+
+/* ---- 3. Water, Fertilizer, Paper Interactive Labs (Table 1.02) ---- */
+(() => {
+  let tab = 'water';
+  let waterDone = false, paperDone = false, nuts = new Set();
+  const NUTS = [
+    ['N', 'নাইট্রোজেন (N)'],
+    ['P', 'ফসফরাস (P)'],
+    ['Ca', 'ক্যালসিয়াম (Ca)'],
+    ['Mg', 'ম্যাগনেসিয়াম (Mg)'],
+    ['K', 'পটাশিয়াম (K)']
+  ];
+
+  function checkAll3() {
+    if (waterDone && paperDone && nuts.size === 5) L.win('tbl102', 'পানি, সার ও কাগজ ল্যাব জয়!');
+  }
+
+  function render() {
+    const ctl = $('sControls');
+    ctl.innerHTML = '';
+    if (tab === 'water') {
+      $('sPill').textContent = waterDone ? '💧 পানি + Ca, Mg খনিজ লবণ = সুস্থ ও সতেজ দেহ!' : '💧 খাবারের পানি: শরীরের বিষাক্ত পদার্থ বের করে দাও!';
+      $('sSvg').innerHTML = `
+        <rect x="16" y="14" width="368" height="218" rx="16" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2"/>
+        <circle cx="110" cy="112" r="52" fill="${waterDone ? '#dcfce7' : '#fef3c7'}" stroke="${waterDone ? '#16a34a' : '#f59e0b'}" stroke-width="3"/>
+        <text x="110" y="106" text-anchor="middle" font-size="34">${waterDone ? '😊' : '🥵'}</text>
+        <text x="110" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${waterDone ? 'হাইড্রেটেড দেহ' : 'পানিশূন্যতা!'}</text>
+        <path d="M168 112 H222" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 4" class="flow-dash"/>
+        <rect x="230" y="42" width="136" height="66" rx="13" fill="#fff" stroke="#0ea5e9" stroke-width="2"/>
+        <text x="298" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">খনিজ লবণ</text>
+        <text x="298" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Ca, Mg ইত্যাদি</text>
+        <rect x="230" y="122" width="136" height="66" rx="13" fill="${waterDone ? '#dcfce7' : '#fee2e2'}" stroke="${waterDone ? '#16a34a' : '#ef4444'}" stroke-width="2"/>
+        <text x="298" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">বিষাক্ত বর্জ্য</text>
+        <text x="298" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="${waterDone ? '#15803d' : '#b91c1c'}">${waterDone ? '✅ ঘাম ও প্রস্রাবে বের!' : '⚠️ জমে আছে!'}</text>
+        <text x="200" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0c4a6e">ওলাউঠা বা কলেরা রোগে মৃত্যুর মূল কারণ = পানির স্বল্পতা (Dehydration)!</text>
+        <g id="sFx"></g>
+      `;
+      const b = L.h('button', 'fill', waterDone ? '✅ বিশুদ্ধ পানি পান সম্পন্ন!' : '💧 বিশুদ্ধ পানি ও খনিজ লবণ পান করাও');
+      b.disabled = waterDone;
+      b.onclick = () => { waterDone = true; L.good(); render(); M.burst($('sFx'), 110, 112, { colors: ['#38bdf8', '#22c55e', '#fde047'] }); checkAll3(); };
+      ctl.append(b);
+      L.say($('sInfo'), '<b>খাবারের পানি:</b> জীবদেহের বেশির ভাগই পানি। শরীরের বিষাক্ত পদার্থ পানিতে দ্রবীভূত হয়ে <b>প্রস্রাব ও ঘামের</b> মাধ্যমে বের হয়। পানিতে <b>ক্যালসিয়াম ও ম্যাগনেসিয়াম</b> ইত্যাদি উপকারী খনিজ লবণ থাকে। পানিশূন্যতা (dehydration)-ই কলেরা/ওলাউঠায় মৃত্যুর মূল কারণ।', waterDone ? 'good' : 'info');
+    } else if (tab === 'fert') {
+      const h = 36 + nuts.size * 20;
+      $('sPill').textContent = `🌾 সারের পুষ্টি দেওয়া হয়েছে: ${BN(nuts.size)} / ৫টি মৌল`;
+      $('sSvg').innerHTML = `
+        <rect x="16" y="14" width="368" height="218" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+        <rect x="44" y="172" width="312" height="36" rx="10" fill="#78350f"/>
+        <text x="200" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">উর্বর মাটি · যোগকৃত মৌল: ${nuts.size ? [...nuts].join(', ') : 'এখনো কিছু দেওয়া হয়নি'}</text>
+        <line x1="200" y1="172" x2="200" y2="${172 - h}" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+        ${nuts.size >= 2 ? `<ellipse cx="176" cy="${172 - h * 0.55}" rx="20" ry="9" fill="#22c55e" transform="rotate(-24 176 ${172 - h * 0.55})"/>` : ''}
+        ${nuts.size >= 3 ? `<ellipse cx="224" cy="${172 - h * 0.72}" rx="20" ry="9" fill="#22c55e" transform="rotate(24 224 ${172 - h * 0.72})"/>` : ''}
+        ${nuts.size === 5 ? `<text x="200" y="${160 - h}" text-anchor="middle" font-size="30">🌾✨🌾</text>` : `<circle cx="200" cy="${168 - h}" r="10" fill="#4ade80"/>`}
+        <text x="200" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">${nuts.size === 5 ? '🎉 ৫টি পুষ্টি মৌল পেয়ে ফসলের বাম্পার ফলন হয়েছে!' : 'নিচের ৫টি পুষ্টি মৌলের সবগুলো মাটিতে যোগ করো!'}</text>
+        <g id="sFx"></g>
+      `;
+      NUTS.forEach(([k, lbl]) => {
+        const b = L.h('button', 'nut-btn' + (nuts.has(k) ? ' ok' : ''), (nuts.has(k) ? '✅ ' : '+ ') + lbl);
+        b.onclick = () => {
+          nuts.add(k); L.good(); render();
+          M.spark($('sFx'), 200, 140, { color: '#22c55e', r: 7 });
+          checkAll3();
+        };
+        ctl.append(b);
+      });
+      L.say($('sInfo'), '<b>সার (টেবিল ১.০২):</b> উদ্ভিদের পুষ্টির জন্য প্রধান উপাদান <b>নাইট্রোজেন (N), ফসফরাস (P)</b> এবং সাথে <b>ক্যালসিয়াম (Ca), ম্যাগনেসিয়াম (Mg) ও পটাশিয়াম (K)</b>-এর যৌগ সারে থাকে — ফলে ফসলের উৎপাদন ভালো হয়!', nuts.size === 5 ? 'good' : 'info');
+    } else {
+      $('sPill').textContent = paperDone ? '📄 সেলুলোজ → রাসায়নিক প্রক্রিয়া → সাদা কাগজ তৈরি!' : '🎋 বাঁশ ও আখের ছোবড়া থেকে কাগজ বানাও!';
+      $('sSvg').innerHTML = `
+        <rect x="16" y="14" width="368" height="218" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+        <rect x="34" y="64" width="96" height="92" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+        <text x="82" y="102" text-anchor="middle" font-size="28">🎋</text>
+        <text x="82" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">বাঁশ ও আখের ছোবড়া</text>
+        <text x="82" y="144" text-anchor="middle" font-size="10" fill="#15803d">(প্রচুর সেলুলোজ)</text>
+        <path d="M136 110 H164" stroke="#ca8a04" stroke-width="4" stroke-dasharray="5 4" class="flow-dash"/>
+        <rect x="168" y="60" width="84" height="100" rx="14" fill="${paperDone ? '#dbeafe' : '#f1f5f9'}" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="210" y="102" text-anchor="middle" font-size="26">🏭</text>
+        <text x="210" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">রাসায়নিক</text>
+        <text x="210" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">প্রক্রিয়াকরণ</text>
+        <path d="M256 110 H282" stroke="#ca8a04" stroke-width="4" stroke-dasharray="5 4" class="flow-dash"/>
+        <rect x="286" y="64" width="82" height="92" rx="12" fill="${paperDone ? '#fff' : '#f3f4f6'}" stroke="${paperDone ? '#0284c7' : '#cbd5e1'}" stroke-width="2.5"/>
+        <text x="327" y="106" text-anchor="middle" font-size="30">${paperDone ? '📄✨' : '❓'}</text>
+        <text x="327" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${paperDone ? 'সাদা কাগজ!' : 'অপেক্ষায়...'}</text>
+        <text x="200" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">কাগজের মূল রাসায়নিক উপাদান = সেলুলোজ (Cellulose)!</text>
+        <g id="sFx"></g>
+      `;
+      const b = L.h('button', 'fill', paperDone ? '✅ কাগজ তৈরি সম্পন্ন!' : '⚙️ রাসায়নিক কারখানা চালু করো!');
+      b.disabled = paperDone;
+      b.onclick = () => { paperDone = true; L.good(); render(); M.burst($('sFx'), 327, 108, { colors: ['#38bdf8', '#f59e0b', '#22c55e'] }); checkAll3(); };
+      ctl.append(b);
+      L.say($('sInfo'), '<b>কাগজ (টেবিল ১.০২):</b> বাঁশ ও <b>আখের ছোবড়ায়</b> প্রচুর পরিমাণে <b>সেলুলোজ</b> থাকে। কারখানায় রাসায়নিক বিক্রিয়ার মাধ্যমে প্রক্রিয়াকরণ করে এগুলো থেকে কাগজ তৈরি হয়!', paperDone ? 'good' : 'info');
+    }
+  }
+
+  $('sTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-s]');
+    if (!b) return;
+    tab = b.dataset.s; L.pop();
+    document.querySelectorAll('#sTabs button').forEach(x => x.classList.toggle('on', x === b));
+    render();
+  });
+  render();
+})();
+
+/* ---- 4. Match Drill ---- */
+L.match($('match3'), {
+  key: 'match3',
+  pairs: [
+    ['💨 বায়ু', 'নাইট্রোজেন (নিয়ন্ত্রক) ও অক্সিজেন (শ্বসনে শক্তি)'],
+    ['💧 খাবারের পানি', 'পানি + Ca ও Mg-এর খনিজ লবণ'],
+    ['🌾 ফসলের সার', 'N, P, Ca, Mg, K-এর যৌগ'],
+    ['📄 কাগজ', 'বাঁশ ও আখের ছোবড়ার সেলুলোজ']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz3'), [
+  [
+    'শ্বসনের সময় বায়ুর নাইট্রোজেন (N2) কী ভূমিকা পালন করে?',
+    ['লঘুকরণের মাধ্যমে বিক্রিয়ার তীব্রতাকে নিয়ন্ত্রণ করে', 'খাদ্যের সাথে বিক্রিয়া করে শক্তি উৎপন্ন করে', 'শরীরের বিষাক্ত পদার্থ বের করে', 'সেলুলোজ তৈরি করে'],
+    'অক্সিজেন খাদ্যের সাথে বিক্রিয়া করে শক্তি দেয়, আর নাইট্রোজেন লঘুকরণের মাধ্যমে সেই বিক্রিয়ার তীব্রতা নিয়ন্ত্রণ করে!',
+    'অক্সিজেন যদি ১০০% থাকত তবে বিক্রিয়া অতি তীব্র হতো — নাইট্রোজেন তা কমিয়ে কী করে?'
+  ],
+  [
+    'ওলাউঠা বা কলেরা রোগে মানুষের মৃত্যুর মূল কারণ কী?',
+    ['শরীরে পানির স্বল্পতা (ডিহাইড্রেশন)', 'অক্সিজেনের আধিক্য', 'সেলুলোজের অভাব', 'অতিরিক্ত নাইট্রোজেন'],
+    'শরীরে পানির স্বল্পতা বা ডিহাইড্রেশন (dehydration) হলে মানুষ মারা যেতে পারে — কলেরা/ওলাউঠায় মৃত্যুর এটিই মূল কারণ।',
+    'ডায়রিয়া বা কলেরায় শরীর থেকে প্রচুর কী বেরিয়ে যায়?'
+  ],
+  [
+    'কাগজের মূল রাসায়নিক উপাদান কোনটি, যা বাঁশ ও আখের ছোবড়ায় প্রচুর থাকে?',
+    ['সেলুলোজ', 'হাইড্রোকার্বন', 'গ্লুকোজ', 'নাইট্রোজেন'],
+    'বাঁশ ও আখের ছোবড়ায় প্রচুর সেলুলোজ থাকে, যা রাসায়নিক প্রক্রিয়ায় কাগজে পরিণত হয়!',
+    'উদ্ভিদের কোষপ্রাচীরের সেই আঁশযুক্ত যৌগটির নাম মনে করো!'
+  ],
+  [
+    'টেবিল ১.০২ অনুযায়ী উদ্ভিদের পুষ্টির জন্য সারে কোন মৌলগুলোর যৌগ থাকে?',
+    ['N, P, Ca, Mg, K', 'Hg, Pb, As, Co', 'Au, Ag, Cu, Sn', 'U, Ra, He, Ne'],
+    'সারে নাইট্রোজেন (N), ফসফরাস (P), ক্যালসিয়াম (Ca), ম্যাগনেসিয়াম (Mg) ও পটাশিয়াম (K)-এর যৌগ থাকে!',
+    'ভারী ধাতু (Hg, Pb) বা তেজস্ক্রিয় মৌল (U, Ra) নয় — উদ্ভিদের পুষ্টি মৌল কোনগুলো?'
+  ]
+], 'q3', 'রসায়নের পরিধি কুইজ জয়!');
+</script>
+</body>
+</html>

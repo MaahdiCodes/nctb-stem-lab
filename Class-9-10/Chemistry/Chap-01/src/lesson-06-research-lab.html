@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: রসায়নে অনুসন্ধান ও গবেষণা</title>
+<!--#common-->
+<style>
+  .flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .flow-card { border-radius: 15px; padding: 10px 8px; border: 2px solid var(--line); background: #fff; text-align: center; cursor: pointer; font-weight: 700; font-size: 0.86rem; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 3px 0 #ede9fe; transition: all 0.16s; }
+  .flow-card .fnum { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; font-size: 0.82rem; }
+  .flow-card.seen { background: #ecfdf5; border-color: #34d399; color: #14532d; }
+  .flow-card.on { background: #f3e8ff; border-color: #7c3aed; color: #4c1d95; box-shadow: 0 0 0 3px #ddd6fe; }
+  .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; margin-top: 10px; }
+  @media (max-width: 560px) { .flow-grid { grid-template-columns: repeat(2, 1fr); } .data-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔬 ধাপ ১ · তুমিও হতে পারো বিজ্ঞানী! (বই পৃ. ৯–১০)</span>
+  <h2>বিজ্ঞান ও গবেষণা আসলে কী?</h2>
+  <div class="coach">
+    <div class="coach-face">👩‍🔬</div>
+    <div class="coach-body">
+      বিজ্ঞানী শুনলেই আইনস্টাইন, নিউটন, আর্কিমিডিস, ল্যাভয়সিয়ে বা গ্যালিলিওর কথা মনে পড়ে — কিন্তু <b>তুমিও হতে পারো একজন বিজ্ঞানী!</b><br>
+      • <b>বিজ্ঞান:</b> পরীক্ষা-নিরীক্ষা ও পদ্ধতিগতভাবে যে সুসংবদ্ধ জ্ঞান অর্জিত হয়।<br>
+      • <b>গবেষণা:</b> সঠিক পদ্ধতিতে পরীক্ষা-নিরীক্ষার মাধ্যমে অজানা কোনো কিছু জানার চেষ্টা।
+    </div>
+  </div>
+  <div class="box warn">
+    <b>আজকের গবেষণার বিষয় (ধাপ ১):</b><br>
+    “<b>অ্যামোনিয়াম ক্লোরাইড (NH4Cl)</b>-কে পানিতে দ্রবীভূত করলে তাপ উৎপাদিত হবে, নাকি শোষিত হবে?”
+  </div>
+  <p><b>পূর্বের গবেষণাপত্র থেকে তথ্য (ধাপ ২):</b> বই পড়ে তুমি জানলে <b>ক্যালসিয়াম অক্সাইড (CaO)</b> পানিতে দ্রবীভূত করলে <b>তাপ নির্গত হয়</b>। এ থেকে তুমি কী অনুমান (Hypothesis) করবে?</p>
+  <div class="row">
+    <button id="hypHot">🔥 অনুমান: তাপ উৎপন্ন হতে পারে (CaO-এর মতো)</button>
+    <button id="hypCold">❄️ অনুমান: তাপ শোষিত হতে পারে</button>
+  </div>
+  <div class="box info" id="hypOut" hidden></div>
+</section>
+
+<section>
+  <span class="step-badge">🗺️ ধাপ ২ · গবেষণার ৬টি ধাপ (চিত্র ১.০২, পৃ. ১১)</span>
+  <h2>রসায়ন গবেষণার প্রবাহমান তালিকা (৬টি ধাপ)</h2>
+  <p class="tip">👆 ১ থেকে ৬ নম্বর প্রতিটি ধাপে চাপ দিয়ে বিস্তারিত জেনে নাও (পরীক্ষায় ধাপের ক্রম নম্বর সরাসরি আসে!)</p>
+  <div class="flow-grid" id="flowGrid"></div>
+  <div class="box info" id="flowOut">👆 যেকোনো ধাপে চাপ দাও!</div>
+  <div class="mn">🔑 ধাপ নম্বর মুখস্থ কৌশল: <b>১-বিষয় → ২-ধারণা → ৩-যন্ত্র ও প্রণালি → ৪-পরীক্ষণ → ৫-তথ্য বিশ্লেষণ → ৬-ফলাফল</b></div>
+</section>
+
+<section>
+  <span class="step-badge">🧪 ধাপ ৩ · ভার্চুয়াল বিকার ল্যাব (টেবিল ১.০৩, পৃ. ১০–১১)</span>
+  <h2>হাতে-কলমে NH4Cl পরীক্ষাটি নিজে চালাও!</h2>
+  <p><b>যন্ত্রপাতি (ধাপ ৩):</b> বিকার (২৫০ মিলি পানি), অ্যামোনিয়াম ক্লোরাইড (NH4Cl), থার্মোমিটার, কাচদণ্ড ও ব্যালেন্স (নিক্তি)।<br>
+  প্রতিবার ব্যালেন্সে <b>৫ গ্রাম</b> করে NH4Cl মেপে বিকারে দাও, কাচদণ্ড দিয়ে নাড়ো আর থার্মোমিটারের তাপমাত্রা রেকর্ড করো!</p>
+
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="labPill">শুরু: ২৫০ মিলি পানির প্রাথমিক তাপমাত্রা = ২৫°C</div>
+    <svg id="labSvg" viewBox="0 0 420 268" aria-label="অ্যামোনিয়াম ক্লোরাইড পানিতে দ্রবীভূতকরণ পরীক্ষাগার"></svg>
+  </div>
+
+  <div class="row">
+    <button class="fill" id="add5Btn">⚖️ +৫ গ্রাম NH4Cl যোগ করে নাড়ো</button>
+    <button id="slowLab">🐢 ধীরগতিতে: বন্ধ</button>
+    <button id="resetLab">↺ আবার শুরু</button>
+  </div>
+
+  <div class="data-grid">
+    <div>
+      <h3 style="margin-top:4px">📋 টেবিল ১.০৩ (লাইভ তথ্য)</h3>
+      <table id="dataTbl">
+        <thead><tr><th>বিকারে দ্রবীভূত NH4Cl</th><th>দ্রবণের তাপমাত্রা</th></tr></thead>
+        <tbody id="dataBody"></tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:4px">📉 তাপমাত্রার গ্রাফ</h3>
+      <div class="lab-stage" style="padding:6px;margin:0">
+        <svg id="graphSvg" viewBox="0 0 220 155" aria-label="ভর বনাম তাপমাত্রা গ্রাফ"></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="box good" id="labConc" hidden>
+    🏆 <b>ফলাফল ও সিদ্ধান্ত (ধাপ ৫ ও ৬):</b><br>
+    টেবিল ১.০৩ ও গ্রাফ বিশ্লেষণ করলে দেখা যাচ্ছে, বিকারে যত বেশি <b>অ্যামোনিয়াম ক্লোরাইড (NH4Cl)</b> দ্রবীভূত হচ্ছে, দ্রবণের তাপমাত্রা তত <b>কমে যাচ্ছে</b> (২৫°C → ২০°C → ১৫°C → ১০°C)!<br>
+    অর্থাৎ <b>NH4Cl পানি থেকে তাপ শোষণ করে দ্রবীভূত হচ্ছে</b>! (পূর্বের CaO-ভিত্তিক অনুমানের উল্টো ফল এলো — পরীক্ষা-নিরীক্ষাই সত্য প্রমাণ করে!)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧩 ধাপ ৪ · ক্রম সাজাও খেলা</span>
+  <h2>গবেষণার ৬টি ধাপ ১ থেকে ৬ পর্যন্ত সঠিক ক্রমে সাজাও!</h2>
+  <div id="order6"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>গবেষণা প্রক্রিয়া কুইজ!</h2>
+  <div id="quiz6"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>বইয়ের ক-নম্বর প্রশ্নগুলো ঝটপট ঝালাই করো!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বইয়ের সৃজনশীল ১-ক, পৃ. ১৫):</b> গবেষণা কী?</div>
+    <div class="back">সঠিক পদ্ধতিতে <b>পরীক্ষা-নিরীক্ষার মাধ্যমে অজানা কোনো কিছু জানার চেষ্টা</b> বা জ্ঞান অন্বেষণের নামই হলো <b>গবেষণা</b>।</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২ (বইয়ের সৃজনশীল ২-ক, পৃ. ১৬):</b> রসায়ন গবেষণা প্রক্রিয়ার দ্বিতীয় ধাপটি কী?</div>
+    <div class="back"><b>বই বা পূর্বের গবেষণাপত্রের সাহায্যে বিষয়বস্তু সম্পর্কে কিছু ধারণা নেওয়া</b> (এবং ফলাফল সম্পর্কে প্রাথমিক অনুমান গঠন করা)।</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">☣️</div>
+    <div class="coach-body">
+      <b>পরের পাঠে ল্যাবে ঢোকার পাসপোর্ট!</b><br>
+      পরীক্ষাগারে ঢোকার আগে নিজের নিরাপত্তা নিশ্চিত করতে হবে! পাঠ ৭-এ শিখব <b>ল্যাব পোশাক (PPE)</b> আর জাতিসংঘের <b>৮টি GHS সাংকেতিক চিহ্ন</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l6', tag: 'অধ্যায় ১ · পাঠ ৬ / ৮', title: 'পাঠ ৬: রসায়নে অনুসন্ধান ও গবেষণা', color: '#7c3aed', maxStars: 5, next: 'lesson-07-lab-safety.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Hypothesis Selection ---- */
+$('hypHot').onclick = () => {
+  L.good();
+  L.say($('hypOut'), '💡 <b>বইয়ের অনুমানের সাথে মিলেছে!</b> CaO পানিতে তাপ উৎপন্ন করে জেনে তুমি অনুমান করলে NH4Cl-ও হয়তো তাপ উৎপন্ন করবে। কিন্তু বিজ্ঞানে অনুমান যাচাই করতে হয় <b>পরীক্ষণের</b> মাধ্যমে — চলো ধাপ ৩-এ পরীক্ষা করে দেখি!', 'info');
+};
+$('hypCold').onclick = () => {
+  L.good();
+  L.say($('hypOut'), '🌟 <b>চমৎকার অনুমান!</b> সত্যিই কি তাপ শোষিত হয়? চলো ধাপ ৩-এর বিকার ল্যাবে থার্মোমিটার দিয়ে হাতে-কলমে প্রমাণ করি!', 'good');
+};
+
+/* ---- 2. Interactive 6-Step Flowchart ---- */
+(() => {
+  const STEPS = [
+    ['বিষয়বস্তু নির্ধারণ', 'তুমি কী জানতে চাও বা কোন নতুন পদার্থ আবিষ্কার করতে চাও তা ঠিক করা। যেমন: “NH4Cl পানিতে দ্রবীভূত করলে তাপ উৎপাদিত হবে না শোষিত হবে?”'],
+    ['বই/গবেষণাপত্র থেকে ধারণা নেওয়া', 'আগের বই বা গবেষণাপত্র পড়ে বিষয়বস্তু সম্পর্কে ধারণা নেওয়া ও ফলাফল সম্পর্কে একটি প্রাথমিক অনুমান করা। যেমন: CaO পানিতে তাপ নির্গত করে জেনে ধারণা নেওয়া।'],
+    ['বস্তু, যন্ত্রপাতি ও প্রণালি নির্ধারণ', 'পরীক্ষার জন্য প্রয়োজনীয় যন্ত্রপাতি (বিকার, থার্মোমিটার, কাচদণ্ড, ব্যালেন্স) ও ধাপে ধাপে কাজের প্রণালি ঠিক করা।'],
+    ['পরীক্ষণ', 'নির্ধারিত প্রণালি মেনে হাতে-কলমে পরীক্ষা চালানো — ২৫০ মিলি পানিতে ৫ গ্রাম করে NH4Cl মিশিয়ে থার্মোমিটারে তাপমাত্রা মাপা।'],
+    ['তথ্য সংগ্রহ ও তথ্যের বিশ্লেষণ', 'প্রতিটি ধাপে প্রাপ্ত তথ্য (০g→২৫°C, ৫g→২০°C, ১০g→১৫°C, ১৫g→১০°C) খাতায় টেবিলে লিপিবদ্ধ করে বিশ্লেষণ করা।'],
+    ['ফলাফল ও ফলাফল নিয়ে আলোচনা', 'বিশ্লেষণ থেকে চূড়ান্ত সিদ্ধান্ত নেওয়া: “NH4Cl পানিতে দ্রবীভূত করলে তাপ শোষিত হয়!” এবং তা সবার সাথে আলোচনা করা।']
+  ];
+  const seen = new Set([0]);
+  const grid = $('flowGrid');
+  function renderFlow(act) {
+    seen.add(act);
+    grid.innerHTML = '';
+    STEPS.forEach(([t], i) => {
+      const b = L.h('button', 'flow-card' + (i === act ? ' on' : seen.has(i) ? ' seen' : ''), `<span class="fnum">${BN(i + 1)}</span><span>${t}</span>`);
+      b.onclick = () => { L.pop(); renderFlow(i); };
+      grid.append(b);
+    });
+    L.say($('flowOut'), `<b>ধাপ ${BN(act + 1)}: ${STEPS[act][0]}</b><br>${STEPS[act][1]}`, 'info');
+    if (seen.size === 6) L.win('flow', 'গবেষণার ৬টি ধাপ জয়!');
+  }
+  renderFlow(0);
+})();
+
+/* ---- 3. Virtual NH4Cl Beaker & Thermometer Lab (Table 1.03) ---- */
+(() => {
+  const POINTS = [
+    { g: 0, t: 25, label: '০ গ্রাম (দ্রবীভূত করা হয়নি)' },
+    { g: 5, t: 20, label: '৫ গ্রাম' },
+    { g: 10, t: 15, label: '১০ গ্রাম' },
+    { g: 15, t: 10, label: '১৫ গ্রাম' }
+  ];
+  let idx = 0, busy = false, slow = false;
+  const ch = M.choreo(() => slow);
+
+  function drawTableAndGraph() {
+    $('dataBody').innerHTML = POINTS.slice(0, idx + 1).map(p => `<tr><td>${p.label}</td><td><b>${BN(p.t)}°C</b></td></tr>`).join('');
+    const pts = POINTS.slice(0, idx + 1).map((p, i) => [44 + i * 50, 128 - (p.t / 30) * 102]);
+    const poly = pts.map(p => p.join(',')).join(' ');
+    $('graphSvg').innerHTML = `
+      <line x1="38" y1="20" x2="38" y2="128" stroke="#475569" stroke-width="2"/>
+      <line x1="38" y1="128" x2="206" y2="128" stroke="#475569" stroke-width="2"/>
+      <text x="16" y="46" font-size="9" fill="#64748b">২৫°</text>
+      <text x="16" y="80" font-size="9" fill="#64748b">১৫°</text>
+      <text x="16" y="114" font-size="9" fill="#64748b">৫°</text>
+      ${[0, 5, 10, 15].map((g, i) => `<text x="${44 + i * 50}" y="143" text-anchor="middle" font-size="9.5" fill="#475569">${BN(g)}g</text>`).join('')}
+      ${pts.length > 1 ? `<polyline points="${poly}" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>` : ''}
+      ${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="5" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y - 9}" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">${BN(POINTS[i].t)}°</text>`).join('')}
+    `;
+  }
+
+  function drawLab(stirring = false) {
+    const p = POINTS[idx];
+    const mercH = 18 + (p.t / 30) * 96;
+    const liqCol = ['#bae6fd', '#7dd3fc', '#38bdf8', '#0ea5e9'][idx];
+    $('labSvg').innerHTML = `
+      <rect x="12" y="10" width="396" height="248" rx="16" fill="#faf5ff" stroke="#ddd6fe" stroke-width="2"/>
+      <!-- Balance (left) -->
+      <rect x="26" y="176" width="92" height="34" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+      <rect x="38" y="164" width="68" height="12" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+      <rect x="44" y="185" width="56" height="16" rx="4" fill="#1e293b"/>
+      <text x="72" y="197" text-anchor="middle" font-size="10" font-weight="700" fill="#4ade80">${idx < 3 ? '৫.০ g' : '০.০ g'}</text>
+      <text x="72" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">ব্যালেন্স (নিক্তি)</text>
+      ${idx < 3 ? '<ellipse cx="72" cy="158" rx="18" ry="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><text x="72" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">NH₄Cl (৫g)</text>' : ''}
+
+      <!-- Beaker (center) -->
+      <rect x="150" y="96" width="136" height="114" rx="10" fill="#fff" stroke="#475569" stroke-width="3"/>
+      <rect x="154" y="130" width="128" height="76" rx="6" fill="${liqCol}" opacity=".75"/>
+      <path d="M144 96 H292" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+      <!-- Glass stirring rod -->
+      <line x1="${stirring ? 210 : 234}" y1="62" x2="${stirring ? 228 : 196}" y2="196" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+      <text x="218" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0c4a6e">২৫০ mL পানি</text>
+      <text x="218" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">দ্রবীভূত NH₄Cl: ${BN(p.g)}g</text>
+      ${idx >= 2 ? '<text x="172" y="122" font-size="15" class="float-y">❄️</text><text x="256" y="120" font-size="15" class="float-y">❄️</text>' : ''}
+      <text x="218" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">বিকার ও কাচদণ্ড</text>
+
+      <!-- Thermometer (right) -->
+      <rect x="330" y="54" width="22" height="134" rx="11" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+      <circle cx="341" cy="198" r="16" fill="#0284c7" stroke="#334155" stroke-width="2.5"/>
+      <rect x="336" y="${182 - mercH}" width="10" height="${mercH + 10}" rx="4" fill="#0284c7"/>
+      <rect x="304" y="20" width="90" height="26" rx="13" fill="#0284c7"/>
+      <text x="349" y="37" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">🌡️ ${BN(p.t)}°C</text>
+      <text x="341" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">থার্মোমিটার</text>
+
+      <!-- Moving powder scoop -->
+      <g id="scoop" style="opacity:0"><circle cx="0" cy="0" r="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="0" y="3.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#5b21b6">৫g</text></g>
+      <g id="labFx"></g>
+      <text x="210" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">${idx === 0 ? 'প্রাথমিক তাপমাত্রা ২৫°C · এবার ৫ গ্রাম NH₄Cl যোগ করো!' : idx < 3 ? `তাপমাত্রা কমে ${BN(p.t)}°C হলো! আরও ৫ গ্রাম যোগ করে দেখো!` : '❄️ ১৫ গ্রাম NH₄Cl-এ তাপমাত্রা ১০°C! তাপ শোষিত হয়েছে!'}</text>
+    `;
+    $('add5Btn').disabled = busy || idx >= 3;
+    $('add5Btn').textContent = idx >= 3 ? '✅ ১৫ গ্রাম পরীক্ষা সম্পন্ন!' : `⚖️ +৫ গ্রাম NH4Cl যোগ করে নাড়ো (মোট হবে ${BN((idx + 1) * 5)} গ্রাম)`;
+    drawTableAndGraph();
+  }
+
+  $('add5Btn').onclick = () => {
+    if (busy || idx >= 3) return;
+    ch.clear(); busy = true; L.pop();
+    $('add5Btn').disabled = true;
+    $('labPill').textContent = `⚖️ ৫ গ্রাম NH₄Cl বিকারে ঢালা হচ্ছে...`;
+    const scoop = $('scoop'), fx = $('labFx');
+    scoop.style.opacity = '1';
+    ch.track(M.flyArc(scoop, { x: 72, y: 152 }, { x: 218, y: 132 }, {
+      duration: 620, arc: 56, trail: fx, color: '#a855f7', endColor: '#38bdf8', slow,
+      onDone: () => {
+        scoop.style.opacity = '0';
+        $('labPill').textContent = '🥄 কাচদণ্ড দিয়ে নেড়ে NH₄Cl দ্রবীভূত করা হচ্ছে...';
+        drawLab(true);
+        ch.at(480, () => {
+          idx++; busy = false; drawLab(false);
+          M.burst($('labFx'), 218, 150, { colors: ['#38bdf8', '#7c3aed', '#bae6fd'] });
+          $('labPill').textContent = `🌡️ মোট ${BN(POINTS[idx].g)} গ্রাম NH₄Cl → তাপমাত্রা নেমে ${BN(POINTS[idx].t)}°C!`;
+          L.good();
+          if (idx === 3) {
+            $('labPill').classList.add('done');
+            $('labConc').hidden = false;
+            L.win('nh4lab', 'NH₄Cl বিকার ল্যাব জয়!');
+          }
+        });
+      }
+    }));
+  };
+
+  $('slowLab').onclick = () => {
+    slow = !slow; L.pop();
+    $('slowLab').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+    $('slowLab').classList.toggle('on', slow);
+  };
+  $('resetLab').onclick = () => {
+    ch.clear(); idx = 0; busy = false; L.pop();
+    $('labPill').classList.remove('done');
+    $('labPill').textContent = 'শুরু: ২৫০ মিলি পানির প্রাথমিক তাপমাত্রা = ২৫°C';
+    $('labConc').hidden = true;
+    drawLab(false);
+  };
+  drawLab(false);
+})();
+
+/* ---- 4. Order the 6 Research Steps ---- */
+L.order($('order6'), {
+  key: 'order6',
+  items: [
+    'বিষয়বস্তু নির্ধারণ',
+    'বই বা পূর্বের গবেষণাপত্র থেকে ধারণা নেওয়া',
+    'প্রয়োজনীয় বস্তু, যন্ত্রপাতি ও প্রণালি নির্ধারণ',
+    'পরীক্ষণ',
+    'তথ্য সংগ্রহ ও তথ্যের বিশ্লেষণ',
+    'ফলাফল ও ফলাফল নিয়ে আলোচনা'
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz6'), [
+  [
+    'রসায়নের গবেষণা প্রক্রিয়ায়— (i) পঞ্চম ধাপে তথ্য সংগ্রহ ও বিশ্লেষণ করা হয় (ii) চতুর্থ ধাপে পরীক্ষণ করা হয় (iii) প্রথম ধাপে বিষয়বস্তু নির্ধারণ করা হয়। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'ii ও iii', 'i ও iii'],
+    'তিনটি তথ্যই চিত্র ১.০২ অনুযায়ী একদম সঠিক! ১ম = বিষয়বস্তু, ৪র্থ = পরীক্ষণ, ৫ম = তথ্য সংগ্রহ ও বিশ্লেষণ।',
+    'ধাপ ২-এ শেখা ৬ ধাপের তালিকাটি গুনে দেখো — ১ম, ৪র্থ ও ৫ম ধাপে কী কী ছিল?'
+  ],
+  [
+    'রসায়ন গবেষণা প্রক্রিয়ার দ্বিতীয় ধাপটি কী?',
+    ['বই বা পূর্বের গবেষণাপত্রের সাহায্যে বিষয়বস্তু সম্পর্কে ধারণা নেওয়া', 'সরাসরি পরীক্ষণ শুরু করা', 'ফলাফল নিয়ে আলোচনা', 'বিষয়বস্তু নির্ধারণ'],
+    'বইয়ের চিত্র ১.০২: ১ম ধাপে বিষয়বস্তু নির্ধারণের পর ২য় ধাপে বই বা পূর্বের গবেষণাপত্র থেকে ধারণা নেওয়া হয়!',
+    'বিষয় ঠিক করার পর ল্যাবে যাওয়ার আগেই আগে কী করতে হয়?'
+  ],
+  [
+    'বিকারের ২৫০ মিলি পানিতে ৫ গ্রাম করে ১৫ গ্রাম অ্যামোনিয়াম ক্লোরাইড (NH4Cl) দ্রবীভূত করলে তাপমাত্রার কী পরিবর্তন হয়?',
+    ['২৫°C থেকে ধাপে ধাপে কমে ১০°C হয় (তাপ শোষিত হয়)', '২৫°C থেকে বেড়ে ৫০°C হয়', 'কোনো পরিবর্তন হয় না', 'পানি ফুটতে শুরু করে'],
+    'টেবিল ১.০৩: ০g→২৫°C, ৫g→২০°C, ১০g→১৫°C, ১৫g→১০°C! তাপমাত্রা কমে, অর্থাৎ তাপ শোষিত হয়।',
+    'বিকার ল্যাবে থার্মোমিটারের পারদ উপরে উঠেছিল নাকি নিচে নেমেছিল?'
+  ],
+  [
+    'কোন যৌগটি পানিতে দ্রবীভূত করলে তাপ নির্গত হয় (যা দেখে গবেষণার আগে অনুমান করা হয়েছিল)?',
+    ['ক্যালসিয়াম অক্সাইড (CaO)', 'অ্যামোনিয়াম ক্লোরাইড (NH4Cl)', 'সেলুলোজ', 'কপার'],
+    'বই পৃ. ১০: গবেষণাপত্র থেকে জানা যায় ক্যালসিয়াম অক্সাইড (CaO) পানিতে দ্রবীভূত হলে তাপ নির্গত হয়!',
+    'চুন হিসেবে পরিচিত কোন অক্সাইড পানিতে দিলে গরম হয়?'
+  ]
+], 'q6', 'গবেষণা প্রক্রিয়া কুইজ জয়!');
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: রসায়নের গুরুত্ব ও পরিবেশ</title>
+<!--#common-->
+<style>
+  .day-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+  .day-btn { min-height: 58px; padding: 6px 4px; font-size: 0.8rem; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .day-btn b { font-size: 1.35rem; line-height: 1.1; }
+  .day-btn.seen { background: #ecfdf5; border-color: #34d399; color: #14532d; }
+  .day-btn.on { background: var(--c); color: #fff; border-color: var(--c-dark); }
+  @media (max-width: 520px) { .day-row { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">☀️ ধাপ ১ · সকাল থেকে স্কুল পর্যন্ত রসায়ন (বই পৃ. ৮)</span>
+  <h2>একটি সাধারণ সকালে কতগুলো রাসায়নিক ব্যবহার করো?</h2>
+  <p>বইয়ের গল্পের মতো চলো সকাল থেকে স্কুল পর্যন্ত প্রতিটি ধাপে চাপ দিয়ে দেখি রসায়ন কীভাবে তোমার পাশে থাকে!</p>
+  <div class="day-row" id="dayRow">
+    <button class="day-btn on" data-i="0"><b>✨</b>দাঁত মাজা</button>
+    <button class="day-btn" data-i="1"><b>☕</b>চা-বিস্কুট</button>
+    <button class="day-btn" data-i="2"><b>🚿</b>বাথরুম ও গোসল</button>
+    <button class="day-btn" data-i="3"><b>🏫</b>স্কুলের চক</button>
+    <button class="day-btn" data-i="4"><b>💊</b>কৃষি ও চিকিৎসা</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="dayPill">সকাল ৭:০০ · ব্রাশ আর পেস্ট</div>
+    <svg id="daySvg" viewBox="0 0 400 185" aria-label="সকাল থেকে স্কুল পর্যন্ত দৈনন্দিন রসায়ন"></svg>
+  </div>
+  <div class="box info" id="dayOut"></div>
+  <div class="cards" style="margin-top:12px">
+    <div class="flip"><div class="front"><span class="emo">🌾</span>কৃষি ও খাদ্য সংরক্ষণ</div><div class="back">জমি উর্বর করতে <b>সার</b>, পোকা দমনে <b>কীটনাশক (Insecticides)</b> আর খাবার দীর্ঘদিন ভালো রাখতে <b>প্রিজারভেটিভস (Preservatives)</b>!</div></div>
+    <div class="flip"><div class="front"><span class="emo">🩺</span>রোগমুক্তি ও জীবনরক্ষা</div><div class="back"><b>কলেরা, টাইফয়েড, যক্ষ্মা, করোনা</b> এমনকি <b>ক্যানসারের</b> মতো মরণব্যাধি থেকেও মানুষ আজ রসায়নের আবিষ্কৃত ওষুধে রক্ষা পাচ্ছে!</div></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚠️ ধাপ ২ · আশীর্বাদ বনাম দূষণ (বই পৃ. ৮–৯)</span>
+  <h2>পরিবেশ সিমুলেটর: কীটনাশক ও বর্জ্য বেশি হলে কী ঘটে?</h2>
+  <div class="coach">
+    <div class="coach-face">🌍</div>
+    <div class="coach-body">
+      রসায়ন আমাদের অনেক মূল্যবান জিনিস দিচ্ছে — কিন্তু এর <b>অযৌক্তিক ও অতিরিক্ত ব্যবহার</b> পরিবেশের মারাত্মক ক্ষতি করে! নিচের স্লাইডার ডানে সরিয়ে দেখো অতিরিক্ত কীটনাশক আর শিল্পবর্জ্য কীভাবে বাতাস, পানি, মাছ আর মানুষের শরীরে ঢোকে!
+    </div>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="ecoPill">✅ পরিমিত ও সচেতন ব্যবহার · প্রকৃতি ও মানুষ সুস্থ!</div>
+    <svg id="ecoSvg" viewBox="0 0 420 265" aria-label="কীটনাশক ও শিল্পবর্জ্যের পরিবেশ দূষণ সিমুলেটর"></svg>
+  </div>
+  <div class="box" style="padding:10px 14px">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem">
+      <span class="green">🌿 পরিমিত ও নিরাপদ</span>
+      <span style="color:#d97706">⚠️ মাত্রাতিরিক্ত</span>
+      <span class="red">☠️ ভয়াবহ দূষণ!</span>
+    </div>
+    <input type="range" id="ecoRange" min="0" max="2" step="1" value="0" aria-label="কীটনাশক ও শিল্পবর্জ্যের মাত্রা">
+  </div>
+  <div class="box info" id="ecoOut"></div>
+  <div class="mn">☠️ বইয়ে উল্লিখিত ৪টি ক্ষতিকর ভারী ধাতু মনে রাখো: <b>পারদ (Hg), লেড (Pb), আর্সেনিক (As), কোবাল্ট (Co)</b>!</div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৩ · সচেতন সিদ্ধান্ত নাও</span>
+  <h2>খেলা: মানবকল্যাণ নাকি পরিবেশের ক্ষতি?</h2>
+  <div id="sort5"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৪ · নিজেকে যাচাই করো</span>
+  <h2>রসায়নের গুরুত্ব ও পরিবেশ কুইজ!</h2>
+  <div id="quiz5"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৫ · এবার তুমি শিক্ষক</span>
+  <h2>বইয়ের দুটি সৃজনশীল (গ ও ঘ) প্রশ্নের উত্তর গুছিয়ে বলো!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বইয়ের সৃজনশীল ১-গ, পৃ. ১৫):</b> ওষুধ সেবনের ক্ষেত্রে রসায়ন কীভাবে সম্পর্কিত?</div>
+    <div class="back">ওষুধ মূলত বিভিন্ন রাসায়নিক পদার্থের সমন্বয়ে তৈরি। রসায়নের জ্ঞান ব্যবহার করে বিজ্ঞানীরা <b>কলেরা, টাইফয়েড, যক্ষ্মা, করোনা</b> এমনকি <b>ক্যানসারের</b> মতো রোগের জীবনরক্ষাকারী ওষুধ আবিষ্কার করেছেন। রোগের জীবাণু ধ্বংস বা উপসর্গ দূর করতে ওষুধ আমাদের শরীরের ভেতর নির্দিষ্ট রাসায়নিক বিক্রিয়া ঘটায়!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২ (বইয়ের সৃজনশীল ২-ঘ, পৃ. ১৬):</b> কীটনাশক ‘খাদ্য উৎপাদনে সহায়ক হলেও পরিবেশের জন্য ক্ষতিকর’ — যুক্তিসহ বিশ্লেষণ করো।</div>
+    <div class="back"><b>সহায়ক দিক:</b> ক্ষেতের ফসলকে ক্ষতিকর পোকামাকড়ের হাত থেকে রক্ষা করে খাদ্য উৎপাদন বাড়াতে কীটনাশক সাহায্য করে।<br><b>ক্ষতিকর দিক:</b> কিন্তু প্রয়োজনের অতিরিক্ত কীটনাশক ছিটালে তা <b>বৃষ্টির পানিতে ধুয়ে পুকুর ও নদ-নদীতে</b> মিশে <b>পানিদূষণ</b> ঘটায়। এর কিছু অংশ <b>উদ্বায়ী হওয়ায় বাতাসে মিশে বায়ুদূষণ</b> ঘটায়। আবার দূষিত পানির মাছ ও উদ্ভিদ খাদ্য হিসেবে গ্রহণ করে <b>মানুষ পরোক্ষভাবে ক্ষতিগ্রস্ত</b> হয়! তাই পরিমিত ব্যবহার জরুরি।</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🔬</div>
+    <div class="coach-body">
+      <b>পরের পাঠে তুমি নিজেই হবে বিজ্ঞানী!</b><br>
+      পাঠ ৬-এ আমরা শিখব <b>রসায়নে অনুসন্ধান ও গবেষণার ৬টি ধাপ</b>, আর হাতে-কলমে চালাব বইয়ের বিখ্যাত <b>অ্যামোনিয়াম ক্লোরাইড (NH4Cl) থার্মোমিটার বিকার ল্যাব</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', tag: 'অধ্যায় ১ · পাঠ ৫ / ৮', title: 'পাঠ ৫: রসায়নের গুরুত্ব ও পরিবেশ', color: '#ea580c', maxStars: 4, next: 'lesson-06-research-lab.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Morning-to-School Chemistry Timeline ---- */
+(() => {
+  const DAYS = [
+    { pill: 'সকাল ৭:০০ · ব্রাশ ও টুথপেস্ট', emo: '😁✨', title: 'পেস্ট ও ব্রাশ', col: '#0284c7', info: 'ঘুম থেকে উঠে প্লাস্টিকের <b>ব্রাশ</b> আর ফ্লোরাইড/ক্ষারীয় <b>টুথপেস্ট</b> দিয়ে দাঁত মাজলে — দুটোই রসায়নের অবদান!' },
+    { pill: 'সকাল ৭:৩০ · পড়ার টেবিলে চা ও বিস্কুট', emo: '☕🍪', title: 'চা, বিস্কুট ও প্রিজারভেটিভস', col: '#d97706', info: 'পড়ার সময় মা দিলেন <b>চা আর বিস্কুট</b>! বিস্কুট ফোলাতে বেকিং পাউডার এবং খাবার দীর্ঘদিন সতেজ রাখতে <b>প্রিজারভেটিভস</b> — সবই রসায়ন!' },
+    { pill: 'সকাল ৮:০০ · টয়লেট ক্লিনার, সাবান, শ্যাম্পু ও লোশন', emo: '🚿🧴', title: 'সাবান, ক্লিনার, শ্যাম্পু, লোশন', col: '#7c3aed', info: 'বাথরুম পরিষ্কারে <b>টয়লেট ক্লিনার</b>, গোসলে সুগন্ধি <b>সাবান ও শ্যাম্পু</b>, আর ত্বকে মাখা <b>লোশন</b> — প্রতিটিই রাসায়নিক কারখানায় তৈরি!' },
+    { pill: 'সকাল ৯:৩০ · স্কুলের শ্রেণিকক্ষ', emo: '🏫🖍️', title: 'শিক্ষকের চক (CaCO₃ / CaSO₄)', col: '#16a34a', info: 'স্কুলে শিক্ষক <b>চক</b> দিয়ে বোর্ডে লিখে পড়া বোঝালেন — চকও রাসায়নিক যৌগ! আমাদের খাতা-কলম-কালিও রসায়নের উপহার।' },
+    { pill: 'সারা দিন · কৃষি ও আধুনিক চিকিৎসা', emo: '🌾💊', title: 'সার, কীটনাশক ও জীবনরক্ষাকারী ওষুধ', col: '#dc2626', info: 'খাদ্য নিরাপত্তার জন্য <b>সার ও কীটনাশক</b>, আর <b>কলেরা, টাইফয়েড, যক্ষ্মা, করোনা ও ক্যানসারের</b> মতো রোগ থেকে বাঁচতে আধুনিক <b>ওষুধ</b> — সবই রসায়ন পাঠের গুরুত্ব প্রমাণ করে!' }
+  ];
+  const seen = new Set([0]);
+  function showDay(i) {
+    seen.add(i);
+    const d = DAYS[i];
+    $('dayPill').textContent = d.pill;
+    $('daySvg').innerHTML = `
+      <rect x="18" y="14" width="364" height="156" rx="18" fill="#fff" stroke="${d.col}" stroke-width="2.5"/>
+      <circle cx="98" cy="92" r="46" fill="${L.mix(d.col, '#ffffff', 0.86)}" stroke="${d.col}" stroke-width="2.5"/>
+      <text x="98" y="104" text-anchor="middle" font-size="38">${d.emo}</text>
+      <text x="262" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="${d.col}">${d.title}</text>
+      <text x="262" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">দেখা হয়েছে: ${BN(seen.size)} / ৫টি ধাপ</text>
+      <rect x="176" y="122" width="172" height="12" rx="6" fill="#e2e8f0"/><rect x="176" y="122" width="${Math.round(172 * seen.size / 5)}" height="12" rx="6" fill="${d.col}"/>
+      <g id="dayFx"></g>
+    `;
+    M.spark($('dayFx'), 98, 52, { color: d.col, r: 6 });
+    L.say($('dayOut'), d.info, 'info');
+    document.querySelectorAll('#dayRow button').forEach(b => {
+      const k = +b.dataset.i;
+      b.classList.toggle('on', k === i);
+      b.classList.toggle('seen', seen.has(k) && k !== i);
+    });
+    if (seen.size === 5) L.win('day', 'সকাল থেকে স্কুল রসায়ন জয়!');
+  }
+  $('dayRow').addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]');
+    if (!b) return;
+    L.pop(); showDay(+b.dataset.i);
+  });
+  showDay(0);
+})();
+
+/* ---- 2. Ecosystem Pollution Simulator ---- */
+(() => {
+  const seen = new Set([0]);
+  const STATES = [
+    {
+      pill: '✅ পরিমিত ও সচেতন ব্যবহার · ফসল, নদী ও মানুষ সুস্থ!',
+      sky: '#e0f2fe', river: '#38bdf8', col: '#16a34a',
+      badge: '🌿 নিরাপদ ইকোসিস্টেম',
+      caption: 'পরিমিত সার-কীটনাশক → ফসল ভালো, পানি ও বাতাস নির্মল!',
+      info: '✅ <b>সঠিক ব্যবহার:</b> রসায়নের জ্ঞান জেনে পরিমিত মাত্রায় সার ও কীটনাশক ব্যবহার করলে ফসল রক্ষা পায় এবং নদী-বায়ু নির্মল থাকে।'
+    },
+    {
+      pill: '⚠️ মাত্রাতিরিক্ত কীটনাশক! বাতাসে ও বৃষ্টির পানিতে ছড়াচ্ছে!',
+      sky: '#fef3c7', river: '#84cc16', col: '#d97706',
+      badge: '⚠️ দূষণ শুরু হয়েছে!',
+      caption: 'উদ্বায়ী কীটনাশক → বায়ুদূষণ · বৃষ্টিতে ধুয়ে পুকুর-নদীতে → পানিদূষণ!',
+      info: '⚠️ <b>অতিরিক্ত কীটনাশক (বই পৃ. ৮–৯):</b> প্রয়োজনের অতিরিক্ত কীটনাশক <b>বৃষ্টির পানিতে ধুয়ে পুকুর, নদ-নদী ও খাল-বিলের পানি</b> দূষিত করে। আবার এর কিছু অংশ <b>উদ্বায়ী হওয়ায় বাতাসে মিশে বায়ুদূষণ</b> ঘটায়!'
+    },
+    {
+      pill: '☠️ ভয়াবহ দূষণ! ভারী ধাতু ও বর্জ্য খাদ্যশৃঙ্খলে ঢুকে পড়েছে!',
+      sky: '#e2e8f0', river: '#64748b', col: '#dc2626',
+      badge: '☠️ খাদ্যশৃঙ্খলে বিষ!',
+      caption: 'CO₂, CO, SO₂ + Hg, Pb, As, Co → মাছ ও উদ্ভিদ → মানুষের শরীর!',
+      info: '☠️ <b>শিল্পবর্জ্য ও খাদ্যশৃঙ্খল (বই পৃ. ৮):</b> শিল্পকারখানা ও যানবাহনের <b>CO2, CO, SO2, এসিড</b> এবং ভারী ধাতু (<b>পারদ, লেড, আর্সেনিক, কোবাল্ট</b>) বায়ু ও পানি দূষিত করে। এগুলো <b>উদ্ভিদ ও মাছের শরীরে</b> ঢোকে — সেই মাছ ও উদ্ভিদ খেয়ে <b>মানুষ পরোক্ষভাবে ক্ষতিগ্রস্ত</b> হয়!'
+    }
+  ];
+  function drawEco(lvl) {
+    seen.add(lvl);
+    const s = STATES[lvl];
+    $('ecoPill').textContent = s.pill;
+    $('ecoPill').classList.toggle('done', lvl === 0);
+    $('ecoSvg').innerHTML = `
+      <rect x="10" y="10" width="400" height="245" rx="16" fill="${s.sky}" stroke="${s.col}" stroke-width="2.2"/>
+      <!-- Factory / Crop Field -->
+      <rect x="24" y="96" width="120" height="82" rx="10" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+      <text x="84" y="128" text-anchor="middle" font-size="24">🌾</text>
+      <text x="84" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">সবজিক্ষেত ও কারখানা</text>
+      ${lvl >= 1 ? `<text x="84" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" class="float-y">☁️ উদ্বায়ী বিষ + CO₂, SO₂</text>` : `<text x="84" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0284c7">☁️ নির্মল বাতাস</text>`}
+      ${lvl >= 1 ? `<path d="M146 144 Q168 156 184 166" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 4" class="flow-dash"/><text x="168" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">বৃষ্টিতে ধুয়ে</text>` : ''}
+
+      <!-- River & Fish -->
+      <rect x="184" y="126" width="110" height="68" rx="14" fill="${s.river}" stroke="#0369a1" stroke-width="2"/>
+      <text x="239" y="158" text-anchor="middle" font-size="24">${lvl === 2 ? '🐟☠️' : lvl === 1 ? '🐟⚠️' : '🐟✨'}</text>
+      <text x="239" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${lvl === 2 ? 'Hg, Pb, As, Co!' : lvl === 1 ? 'দূষিত নদী-পুকুর' : 'স্বচ্ছ নদী'}</text>
+
+      <!-- Arrow to Human -->
+      <path d="M298 158 H324" stroke="${lvl === 2 ? '#dc2626' : '#16a34a'}" stroke-width="3.5" stroke-dasharray="5 4" class="flow-dash"/>
+      <rect x="328" y="114" width="72" height="84" rx="14" fill="${lvl === 2 ? '#fee2e2' : '#fff'}" stroke="${s.col}" stroke-width="2.2"/>
+      <text x="364" y="152" text-anchor="middle" font-size="28">${lvl === 2 ? '😷' : lvl === 1 ? '😟' : '😊'}</text>
+      <text x="364" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${lvl === 2 ? 'ক্ষতিগ্রস্ত!' : 'মানুষ'}</text>
+
+      <!-- Top Badge & Bottom Caption -->
+      <rect x="130" y="20" width="160" height="24" rx="12" fill="${s.col}"/><text x="210" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${s.badge}</text>
+      <text x="210" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="${s.col}">${s.caption}</text>
+    `;
+    L.say($('ecoOut'), s.info, lvl === 0 ? 'good' : lvl === 1 ? 'warn' : 'bad');
+    if (seen.size === 3) L.win('eco', 'পরিবেশ সচেতনতা ল্যাব জয়!');
+  }
+  $('ecoRange').oninput = e => { L.pop(); drawEco(+e.target.value); };
+  drawEco(0);
+})();
+
+/* ---- 3. Sort Drill ---- */
+L.sort($('sort5'), {
+  key: 'sort5',
+  starLabel: 'গুরুত্ব বনাম দূষণ বাছাই জয়!',
+  buckets: [
+    ['good', '🌟 মানবকল্যাণে রসায়ন', '#16a34a'],
+    ['bad', '⚠️ অযৌক্তিক ব্যবহারে দূষণ', '#dc2626']
+  ],
+  items: [
+    ['💊 কলেরা, যক্ষ্মা ও ক্যানসারের ওষুধ', 'good', 'রসায়নের আবিষ্কৃত ওষুধে লক্ষ লক্ষ মানুষের প্রাণ বাঁচছে!'],
+    ['🥫 খাদ্য সংরক্ষণে প্রিজারভেটিভস', 'good', 'পরিমিত প্রিজারভেটিভস খাদ্য দীর্ঘদিন ভালো রাখতে সাহায্য করে।'],
+    ['🌾 পরিমিত সার দিয়ে জমি উর্বর করা', 'good', 'ফসলের উৎপাদন বাড়িয়ে খাদ্য চাহিদা পূরণ করে!'],
+    ['☠️ নদীতে পারদ, লেড, আর্সেনিক বর্জ্য ফেলা', 'bad', 'ভারী ধাতু পানি ও মাছের মাধ্যমে মানুষের শরীরে ঢুকে মারাত্মক ক্ষতি করে!'],
+    ['🌧️ প্রয়োজনের অতিরিক্ত কীটনাশক ছিটানো', 'bad', 'বৃষ্টিতে ধুয়ে নদী-পুকুরের পানি এবং উদ্বায়ী অংশ বাতাস দূষিত করে!'],
+    ['💨 কারখানা থেকে CO, SO2 ও এসিড ধোঁয়া ছাড়া', 'bad', 'এগুলো বায়ুদূষণ ও এসিড বৃষ্টির মাধ্যমে পরিবেশ ধ্বংস করে!']
+  ]
+});
+
+/* ---- 4. Smart Quiz ---- */
+L.quiz($('quiz5'), [
+  [
+    'খাদ্যকে দীর্ঘদিন সংরক্ষণ করার জন্য কোন ধরনের রাসায়নিক পদার্থ ব্যবহার করা হয়?',
+    ['প্রিজারভেটিভস (Preservatives)', 'কীটনাশক (Insecticides)', 'ভারী ধাতু', 'টয়লেট ক্লিনার'],
+    'বই পৃ. ৮: খাদ্যকে দীর্ঘদিন সংরক্ষণ করার জন্য প্রিজারভেটিভস জাতীয় রাসায়নিক পদার্থ তৈরি করা হয়েছে।',
+    'ইংরেজি Preserve (সংরক্ষণ করা) শব্দ থেকেই এই নামটি এসেছে!'
+  ],
+  [
+    'বই অনুযায়ী শিল্পকারখানার বর্জ্যে থাকা ক্ষতিকর ভারী ধাতু কোনগুলো?',
+    ['পারদ, লেড, আর্সেনিক ও কোবাল্ট', 'সোনা, রূপা, টিন ও কপার', 'নাইট্রোজেন, ফসফরাস ও পটাশিয়াম', 'গ্লুকোজ, ফ্রুক্টোজ ও সেলুলোজ'],
+    'বই পৃ. ৮: বিভিন্ন ভারী ধাতু যেমন— পারদ (Hg), লেড (Pb), আর্সেনিক (As), কোবাল্ট (Co) পরিবেশের মারাত্মক ক্ষতি করে।',
+    'সারে থাকা পুষ্টি মৌল (N, P, K) নয় — বিষাক্ত ভারী ধাতুর দল কোনটি?'
+  ],
+  [
+    'ক্ষেতে প্রয়োজনের অতিরিক্ত কীটনাশক ব্যবহার করলে কীভাবে বায়ুদূষণ ঘটে?',
+    ['কীটনাশকের কিছু অংশ উদ্বায়ী হওয়ায় বাতাসে মিশে যায়', 'কীটনাশক পাথরে পরিণত হয়', 'কীটনাশক অক্সিজেন তৈরি করে', 'কীটনাশক শুধু মাটির নিচেই থাকে'],
+    'বই পৃ. ৯: অতিরিক্ত কীটনাশকের কিছু অংশ উদ্বায়ী (বাষ্পীভূত) হওয়ায় বাতাসে মিশে বায়ুদূষণ করে, আর বাকিটা বৃষ্টিতে ধুয়ে পানিদূষণ করে!',
+    'কোনো পদার্থ সহজে বাষ্প হয়ে বাতাসে উড়ে যাওয়ার ধর্মকে কী বলে?'
+  ],
+  [
+    'রসায়ন পাঠ করার সবচেয়ে বড় উদ্দেশ্য কী?',
+    ['মানবকল্যাণে নতুন জিনিস তৈরি করা ও পরিবেশের ক্ষতিকর দিক চিহ্নিত করা', 'যত বেশি সম্ভব কীটনাশক ছিটানো', 'শুধু মুখস্থ করে রাখা', 'সব রাসায়নিক ব্যবহার বন্ধ করে দেওয়া'],
+    'বই পৃ. ৯: রসায়ন পাঠ করে আমরা মানবকল্যাণে নতুন জিনিস তৈরি করব এবং একই সাথে পরিবেশের জন্য ক্ষতিকর বিষয়গুলো চিনে পৃথিবীকে রক্ষা করব!',
+    'উপকার আর সচেতনতা — দুটোই একসাথে কোন উত্তরে আছে?'
+  ]
+], 'q5', 'গুরুত্ব ও পরিবেশ কুইজ জয়!');
+</script>
+</body>
+</html>
