@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভিত্তি ২: আণবিক ভর মেশিন</title>
+<!--#common-->
+<style>
+  .atom-tray { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 10px 0; }
+  .at-btn { min-height: 44px; padding: 6px 12px; font-size: 0.9rem; border-radius: 13px; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .m-pips { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+  .m-pip { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; background: var(--c-soft); color: var(--c); border: 2px solid var(--c-ring); }
+  .m-pip.cur { background: var(--c); color: #fff; border-color: var(--c-dark); }
+  .m-pip.ok { background: #16a34a; color: #fff; border-color: #15803d; }
+  .pair-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+  .pair-btns button { min-height: 42px; font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚖️ ধাপ ১ · পারমাণবিক ভর ও আণবিক ভর কী?</span>
+  <h2>NH3 = ১৭ আর HCl = ৩৬.৫ — এই সংখ্যাগুলো আসে কোথা থেকে?</h2>
+  <div class="coach">
+    <div class="coach-face">🧮</div>
+    <div class="coach-body">
+      অধ্যায় ২-এ গ্যাসের ব্যাপন ও নিঃসরণ বুঝতে গেলে বারবার দেখবে <b>আণবিক ভর</b> (যেমন H2 = ২, NH3 = ১৭, HCl = ৩৬.৫, CO2 = ৪৪)! এগুলো মুখস্থ করার দরকার নেই — প্রতিটি পরমাণুর ভর যোগ করলেই <b>আণবিক ভর</b> বের হয়ে আসে!
+    </div>
+  </div>
+  <p>নিচের ৭টি পরমাণুর আপেক্ষিক পারমাণবিক ভর একবার দেখে নাও (পরের ধাপে এগুলো দিয়েই তুমি অণু বানাবে!):</p>
+  <table>
+    <thead><tr><th>পরমাণু</th><th>H</th><th>He</th><th>C</th><th>N</th><th>O</th><th>S</th><th>Cl</th></tr></thead>
+    <tbody><tr><td><b>পারমাণবিক ভর</b></td><td>১</td><td>৪</td><td>১২</td><td>১৪</td><td>১৬</td><td>৩২</td><td>৩৫.৫</td></tr></tbody>
+  </table>
+  <div class="mn">🔑 সূত্র: <b>আণবিক ভর = অণুর সব পরমাণুর পারমাণবিক ভরের যোগফল!</b><br>যেমন: CO2 = ১২ + (১৬ × ২) = ১২ + ৩২ = <b>৪৪</b>!</div>
+</section>
+
+<section>
+  <span class="step-badge">🛠️ ধাপ ২ · ডিজিটাল নিক্তিতে অণু বানাও!</span>
+  <h2>মিশন ল্যাব: ৫টি গুরুত্বপূর্ণ অণুর আণবিক ভর নিজে বের করো!</h2>
+  <div class="m-pips" id="mPips"></div>
+  <div class="box warn" id="mTask"></div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="scPill">নিক্তি খালি · নিচের পরমাণুগুলোতে চাপ দিয়ে পাত্রে তোলো!</div>
+    <svg id="scSvg" viewBox="0 0 400 230" aria-label="ডিজিটাল নিক্তিতে আণবিক ভর নির্ণয়"></svg>
+  </div>
+  <div class="atom-tray" id="atomTray">
+    <button class="at-btn" data-a="H">➕ H (১)</button>
+    <button class="at-btn" data-a="C">➕ C (১২)</button>
+    <button class="at-btn" data-a="N">➕ N (১৪)</button>
+    <button class="at-btn" data-a="O">➕ O (১৬)</button>
+    <button class="at-btn" data-a="S">➕ S (৩২)</button>
+    <button class="at-btn" data-a="Cl">➕ Cl (৩৫.৫)</button>
+  </div>
+  <div class="row">
+    <button id="scClear">↺ নিক্তি খালি করো</button>
+    <button class="fill" id="scNext" hidden>পরের মিশন →</button>
+  </div>
+  <div class="box info" id="scOut" hidden></div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ ধাপ ৩ · দাঁড়িপাল্লায় গ্যাসের ব্যাপন পূর্বাভাস!</span>
+  <h2>কোন গ্যাস হালকা আর দ্রুত ছুটবে?</h2>
+  <p>মনে রাখো: দাঁড়িপাল্লায় <b>যে গ্যাস হালকা (উপরে উঠে যাবে)</b>, তার <b>ব্যাপন ও নিঃসরণ হার তত বেশি</b>! নিচের ৪টি জোড়াই মেপে দেখো:</p>
+  <div class="pair-btns" id="pairBtns">
+    <button class="on" data-p="0">NH3 বনাম HCl</button>
+    <button data-p="1">H2 বনাম He</button>
+    <button data-p="2">N2 বনাম O2</button>
+    <button data-p="3">O2 বনাম CO2</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <svg id="balSvg" viewBox="0 0 400 205" aria-label="দুটি গ্যাসের আণবিক ভরের দাঁড়িপাল্লা"></svg>
+  </div>
+  <div class="box info" id="balOut"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৪ · নিজেকে যাচাই করো</span>
+  <h2>আণবিক ভর ও ব্যাপন কুইজ!</h2>
+  <div id="quiz2b"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৫ · এবার তুমি শিক্ষক</span>
+  <h2>নিজে হিসেব করে বলো, তারপর কার্ড উল্টে মেলাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> N2 (নাইট্রোজেন) এবং O2 (অক্সিজেন)-এর মধ্যে কোন গ্যাস দ্রুত ব্যাপিত হবে এবং কেন?</div>
+    <div class="back"><b>N2-এর আণবিক ভর</b> = ১৪ × ২ = <b>২৮</b>।<br><b>O2-এর আণবিক ভর</b> = ১৬ × ২ = <b>৩২</b>।<br>যেহেতু N2-এর আণবিক ভর (২৮) O2 (৩২)-এর চেয়ে কম, তাই <b>N2 দ্রুত ব্যাপিত হবে!</b></div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> H2SO4-এর আণবিক ভর কীভাবে ৯৮ হয়?</div>
+    <div class="back">২টি H (২ × ১ = ২) + ১টি S (৩২) + ৪টি O (৪ × ১৬ = ৬৪) → ২ + ৩২ + ৬৪ = <b>৯৮</b>! এত ভারী বলেই বইয়ের MCQ নং ৫-এ H2SO4 নয়, সবচেয়ে হালকা NH3 (১৭)-এর ব্যাপন হার বেশি!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🔥</div>
+    <div class="coach-body">
+      <b>পরের ভিত্তি পাঠে তাপ বনাম তাপমাত্রা ও সুপ্ততাপ!</b><br>
+      বরফ গলার সময় তাপ দিলেও থার্মোমিটার <b>০°C-এ থেমে থাকে কেন</b>? আর এভারেস্টের চূড়ায় পানি ১০০°C-এর আগেই ফুটে যায় কেন? চলো পরের পাঠে হাতে-কলমে আবিষ্কার করি!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f2', tag: 'ভিত্তি পাঠ ২ / ৩', title: 'ভিত্তি ২: আণবিক ভর মেশিন', color: '#7c3aed', maxStars: 3, next: 'lesson-01c-heat-latent.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. Interactive Molecular Mass Scale Missions ---- */
+(() => {
+  const MASS = { H: 1, He: 4, C: 12, N: 14, O: 16, S: 32, Cl: 35.5 };
+  const MISSIONS = [
+    { fm: 'NH3', name: 'অ্যামোনিয়া গ্যাস', need: { N: 1, H: 3 }, total: 17, why: '১৪ + (১×৩) = ১৭! খুব হালকা বলেই কাচনলে NH3 দ্রুত ৬০ cm দৌড়ে যায়!' },
+    { fm: 'HCl', name: 'হাইড্রোজেন ক্লোরাইড', need: { H: 1, Cl: 1 }, total: 36.5, why: '১ + ৩৫.৫ = ৩৬.৫! NH3-এর দ্বিগুণেরও বেশি ভারী বলে HCl ধীরে চলে!' },
+    { fm: 'CO2', name: 'কার্বন ডাই-অক্সাইড', need: { C: 1, O: 2 }, total: 44, why: '১২ + (১৬×২) = ৪৪! বইয়ের ৫ গ্যাসের মধ্যে সবচেয়ে ভারী বলে ব্যাপন হার সবচেয়ে কম!' },
+    { fm: 'H2O', name: 'পানি', need: { H: 2, O: 1 }, total: 18, why: '(১×২) + ১৬ = ১৮!' },
+    { fm: 'H2SO4', name: 'সালফিউরিক এসিড', need: { H: 2, S: 1, O: 4 }, total: 98, why: '(১×২) + ৩২ + (১৬×৪) = ৯৮! (বইয়ের MCQ নং ৫-এ সবচেয়ে ভারী অপশন!)' }
+  ];
+  let mi = 0, pan = [], solved = new Set();
+
+  function calcMass(arr) { return arr.reduce((s, a) => s + MASS[a], 0); }
+  function counts(arr) { const c = {}; arr.forEach(a => c[a] = (c[a] || 0) + 1); return c; }
+  function eqMap(a, b) {
+    const ka = Object.keys(a), kb = Object.keys(b);
+    return ka.length === kb.length && ka.every(k => a[k] === b[k]);
+  }
+
+  function renderPips() {
+    $('mPips').innerHTML = MISSIONS.map((_, i) => `<span class="m-pip ${solved.has(i) ? 'ok' : i === mi ? 'cur' : ''}">${solved.has(i) ? '✓' : BN(i + 1)}</span>`).join('');
+  }
+
+  function drawScale() {
+    const m = MISSIONS[mi], tot = calcMass(pan), ok = eqMap(counts(pan), m.need);
+    const fmtNum = n => BN(Number.isInteger(n) ? n : n.toFixed(1));
+    $('mTask').innerHTML = `🎯 <b>মিশন ${BN(mi + 1)} / ৫:</b> নিক্তির পাত্রে পরমাণু তুলে <b>${L.f(m.fm)} (${m.name})</b> তৈরি করো!`;
+    const balls = pan.map((a, i) => L.ball(a, 130 + (i % 5) * 35, 102 - Math.floor(i / 5) * 32, 15)).join('');
+    const expr = pan.length ? pan.map(a => `${a}(${fmtNum(MASS[a])})`).join(' + ') + ` = ${fmtNum(tot)}` : 'এখনো কোনো পরমাণু তোলা হয়নি';
+
+    $('scSvg').innerHTML = `
+      <rect x="12" y="10" width="376" height="210" rx="16" fill="#faf5ff" stroke="#ddd6fe" stroke-width="2"/>
+      <!-- Pan -->
+      <rect x="96" y="118" width="208" height="12" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+      <rect x="188" y="130" width="24" height="16" fill="#64748b"/>
+      <!-- Scale base & Digital Screen -->
+      <rect x="84" y="146" width="232" height="58" rx="14" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+      <rect x="120" y="156" width="160" height="36" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+      <text x="200" y="181" text-anchor="middle" font-size="20" font-weight="700" fill="${ok ? '#4ade80' : '#38bdf8'}">${fmtNum(tot)}</text>
+      ${balls}
+      <text x="200" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">${expr}</text>
+      <g id="scFx"></g>
+    `;
+    $('scPill').textContent = ok ? `✅ দারুণ! ${L.f(m.fm)}-এর আণবিক ভর = ${fmtNum(m.total)}!` : `মিশন ${BN(mi + 1)}: ${L.f(m.fm)} তৈরি করো · বর্তমান ভর = ${fmtNum(tot)}`;
+    $('scPill').classList.toggle('done', ok);
+    renderPips();
+  }
+
+  $('atomTray').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]');
+    if (!b || pan.length >= 9) return;
+    const m = MISSIONS[mi];
+    if (eqMap(counts(pan), m.need)) return;
+    pan.push(b.dataset.a); L.pop(); drawScale();
+    M.spark($('scFx'), 200, 108, { color: '#7c3aed', r: 6 });
+    if (eqMap(counts(pan), m.need)) {
+      solved.add(mi); L.good();
+      M.burst($('scFx'), 200, 100, { colors: ['#22c55e', '#f59e0b', '#7c3aed'] });
+      L.say($('scOut'), `🎉 <b>${L.f(m.fm)} (${m.name}) সম্পূর্ণ!</b> ${m.why}`, 'good');
+      $('scNext').hidden = mi === MISSIONS.length - 1;
+      if (solved.size === MISSIONS.length) L.win('molmass', 'সব ৫টি অণুর আণবিক ভর নির্ণয় জয়!');
+      renderPips();
+    } else if (pan.length >= Object.values(m.need).reduce((a, b) => a + b, 0)) {
+      L.say($('scOut'), `💡 পরমাণুর সংখ্যা ঠিক হয়নি — “↺ নিক্তি খালি করো” চেপে ঠিক ${L.f(m.fm)}-এর পরমাণুগুলো নাও!`, 'warn');
+    }
+  });
+  $('scClear').onclick = () => { pan = []; L.pop(); $('scOut').hidden = true; $('scNext').hidden = true; drawScale(); };
+  $('scNext').onclick = () => { mi = (mi + 1) % MISSIONS.length; pan = []; L.pop(); $('scOut').hidden = true; $('scNext').hidden = true; drawScale(); };
+  drawScale();
+})();
+
+/* ---- 3. Gas Pair Balance Comparator ---- */
+(() => {
+  const PAIRS = [
+    { a: 'NH3', ma: 17, b: 'HCl', mb: 36.5, note: 'NH3 (১৭) অনেক হালকা বলে উপরে উঠে গেছে → তাই কাচনলে <b>NH3 দ্রুত</b> ছুটে HCl-এর কাছে সাদা ধোঁয়া বানায়!' },
+    { a: 'H2', ma: 2, b: 'He', mb: 4, note: 'H2 (২) সবচেয়ে হালকা গ্যাস — এমনকি হিলিয়াম He (৪)-এর চেয়েও দ্রুত ব্যাপিত হয়!' },
+    { a: 'N2', ma: 28, b: 'O2', mb: 32, note: 'বাতাসের প্রধান দুই গ্যাসের মধ্যে <b>N2 (২৮)</b>, O2 (৩২)-এর চেয়ে হালকা — তাই N2-এর ব্যাপন হার বেশি!' },
+    { a: 'O2', ma: 32, b: 'CO2', mb: 44, note: 'CO2 (৪৪) অনেক ভারী বলে নিচে নেমে গেছে — এর ব্যাপন হার সবচেয়ে কম!' }
+  ];
+  const seen = new Set([0]);
+  function drawBal(idx) {
+    seen.add(idx);
+    const p = PAIRS[idx];
+    const fmt = n => BN(Number.isInteger(n) ? n : n.toFixed(1));
+    $('balSvg').innerHTML = `
+      <rect x="12" y="10" width="376" height="184" rx="16" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+      <polygon points="200,118 182,166 218,166" fill="#7c3aed"/>
+      <g style="transform-origin:200px 116px;transform:rotate(11deg)">
+        <rect x="76" y="112" width="248" height="8" rx="4" fill="#4c1d95"/>
+        <circle cx="96" cy="84" r="26" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+        <text x="96" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">${L.f(p.a)}</text>
+        <text x="96" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">ভর: ${fmt(p.ma)}</text>
+        <circle cx="304" cy="84" r="28" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+        <text x="304" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">${L.f(p.b)}</text>
+        <text x="304" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">ভর: ${fmt(p.mb)}</text>
+      </g>
+      <rect x="34" y="18" width="134" height="24" rx="12" fill="#16a34a"/><text x="101" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">⚡ হালকা = দ্রুত ব্যাপন!</text>
+      <rect x="242" y="18" width="124" height="24" rx="12" fill="#dc2626"/><text x="304" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🐢 ভারী = ধীর ব্যাপন</text>
+      <text x="200" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">ব্যাপন হার: ${L.f(p.a)} (${fmt(p.ma)}) &gt; ${L.f(p.b)} (${fmt(p.mb)})</text>
+    `;
+    L.say($('balOut'), p.note, 'info');
+    document.querySelectorAll('#pairBtns button').forEach(b => b.classList.toggle('on', +b.dataset.p === idx));
+    if (seen.size === 4) L.win('balpair', 'দাঁড়িপাল্লা তুলনা জয়!');
+  }
+  $('pairBtns').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]');
+    if (!b) return;
+    L.pop(); drawBal(+b.dataset.p);
+  });
+  drawBal(0);
+})();
+
+/* ---- 4. Smart Quiz ---- */
+L.quiz($('quiz2b'), [
+  [
+    'মিথেন (CH4)-এর আণবিক ভর কত? (C = ১২, H = ১)',
+    ['১৬', '১৩', '১৭', '৪৪'],
+    '১টি C (১২) + ৪টি H (৪ × ১ = ৪) → ১২ + ৪ = ১৬!',
+    '১২-এর সাথে ৪টি হাইড্রোজেনের ভর (৪×১) যোগ করে দেখো!'
+  ],
+  [
+    'CH4 (১৬) এবং NH3 (১৭)-এর মধ্যে কোন গ্যাসটির ব্যাপন হার সামান্য বেশি?',
+    ['CH4 (মিথেন)', 'NH3 (অ্যামোনিয়া)', 'দুটোর সমান', 'কোনোটিই ব্যাপিত হয় না'],
+    'CH4-এর আণবিক ভর ১৬, যা NH3 (১৭) থেকে কম — তাই CH4-এর ব্যাপন হার বেশি!',
+    'আণবিক ভর যত কম, ব্যাপন হার তত বেশি — ১৬ আর ১৭-এর মধ্যে কোনটি ছোট?'
+  ],
+  [
+    'SO2 (সালফার ডাই-অক্সাইড)-এর আণবিক ভর কত? (S = ৩২, O = ১৬)',
+    ['৬৪', '৪৮', '৩২', '৯৮'],
+    '১টি S (৩২) + ২টি O (২ × ১৬ = ৩২) → ৩২ + ৩২ = ৬৪!',
+    '৩২-এর সাথে দুটি অক্সিজেনের ভর (১৬ + ১৬) যোগ করো!'
+  ],
+  [
+    'নিচের কোন গ্যাস জোড়ার ব্যাপন হার একই হবে? (C=১২, N=১৪, O=১৬)',
+    ['CO এবং N2 (দুটোরই আণবিক ভর ২৮!)', 'H2 এবং O2', 'NH3 এবং HCl', 'CO2 এবং He'],
+    'CO = ১২ + ১৬ = ২৮ এবং N2 = ১৪ × ২ = ২৮! আণবিক ভর সমান হওয়ায় এদের ব্যাপন হারও সমান!',
+    'কোন দুটি গ্যাসের পরমাণুগুলোর ভরের যোগফল সমান হয়? (CO = ১২+১৬, N2 = ১৪×২)'
+  ]
+], 'q2b', 'আণবিক ভর কুইজ জয়!');
+</script>
+</body>
+</html>

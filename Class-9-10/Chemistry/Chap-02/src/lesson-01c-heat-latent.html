@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভিত্তি ৩: তাপ, সুপ্ততাপ ও বায়ুচাপ (1 atm)</title>
+<!--#common-->
+<style>
+  .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .mode-row button { min-height: 46px; font-size: 0.88rem; }
+  @media (max-width: 520px) { .mode-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔥 ধাপ ১ · তাপ (Heat) আর তাপমাত্রা (Temperature) কি এক জিনিস?</span>
+  <h2>এক কাপ গরম চা বনাম এক বালতি কুসুম-গরম পানি!</h2>
+  <div class="coach">
+    <div class="coach-face">☕</div>
+    <div class="coach-body">
+      অনেকেই <b>তাপ</b> আর <b>তাপমাত্রা</b> গুলিয়ে ফেলে! কিন্তু এরা এক নয়:<br>
+      • <b>তাপমাত্রা (Temperature):</b> কণাগুলো কত জোরে ছুটছে তার <b>গড় মাপ</b> (থার্মোমিটার দিয়ে °C-এ মাপা হয়)।<br>
+      • <b>তাপ (Heat):</b> সব কণার <b>মোট শক্তি</b> (কণার সংখ্যা যত বেশি, মোট তাপশক্তিও তত বেশি!)।
+    </div>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <svg viewBox="0 0 400 185" aria-label="এক কাপ গরম চা বনাম এক বালতি গরম পানির তাপ ও তাপমাত্রা তুলনা">
+      <rect x="14" y="14" width="176" height="156" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2.2"/>
+      <text x="102" y="68" text-anchor="middle" font-size="38">☕</text>
+      <text x="102" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">এক কাপ গরম চা</text>
+      <text x="102" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">🌡️ তাপমাত্রা বেশি (৮০°C)</text>
+      <text x="102" y="146" text-anchor="middle" font-size="11" fill="#78350f">কিন্তু কণা কম → মোট তাপ কম</text>
+
+      <rect x="210" y="14" width="176" height="156" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+      <text x="298" y="68" text-anchor="middle" font-size="38">💧💧</text>
+      <text x="298" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">এক বালতি উষ্ণ পানি</text>
+      <text x="298" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">🌡️ তাপমাত্রা কম (৪০°C)</text>
+      <text x="298" y="146" text-anchor="middle" font-size="11" fill="#1e40af">কণা প্রচুর → মোট তাপ বেশি!</text>
+    </svg>
+  </div>
+  <div class="mn">🔑 মনে রাখো: <b>তাপ হলো কারণ (শক্তি)</b>, আর <b>তাপমাত্রা হলো তার ফলাফল (কণার গড় গতি)</b>!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔓 ধাপ ২ · সুপ্ততাপ (Latent Heat) ল্যাব</span>
+  <h2>বরফ গলার সময় তাপ দিলেও থার্মোমিটার ০°C-এ আটকে থাকে কেন?</h2>
+  <p>বার্নারের তাপশক্তি দুটি আলাদা পথে যেতে পারে — নিচের দুটি মোডে চাপ দিয়ে দেখো তাপশক্তি কখন থার্মোমিটার বাড়ায়, আর কখন শুধু <b>আকর্ষণ বন্ধন ভাঙে (সুপ্ততাপ)</b>!</p>
+  <div class="mode-row" id="latModes">
+    <button class="fill" data-m="sens">🌡️ মোড ১: তরল পানি গরম করা (২০°C→৮০°C)</button>
+    <button data-m="lat">🔓 মোড ২: বরফ গলানো / পানি ফোটানো (০°C বা ১০০°C স্থির!)</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="latPill">মোড ১: তাপশক্তি কণার গতিশক্তি বাড়াচ্ছে → থার্মোমিটার উঠছে!</div>
+    <svg id="latSvg" viewBox="0 0 400 230" aria-label="তাপশক্তি বনাম সুপ্ততাপ রাউটিং ল্যাব"></svg>
+  </div>
+  <div class="box info" id="latInfo"></div>
+</section>
+
+<section>
+  <span class="step-badge">🏔️ ধাপ ৩ · বইয়ে বারবার ‘১.০ বায়ুমণ্ডলীয় চাপে (1 atm)’ লেখা কেন?</span>
+  <h2>চাপ বদলালে পানির স্ফুটনাঙ্ক বদলে যায়!</h2>
+  <p>পানি ফুটে বাষ্প হয়ে উড়তে হলে বাতাসের চাপকে (বায়ুমণ্ডলীয় চাপ) ঠেলে উপরে উঠতে হয়! স্লাইডার সরিয়ে <b>এভারেস্টের চূড়া</b> থেকে <b>প্রেশার কুকার</b> পর্যন্ত ঘুরে এসো:</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="prPill">🌊 সমুদ্রপৃষ্ঠ (১.০ atm) · পানি ফোটে ঠিক ১০০°C-এ!</div>
+    <svg id="prSvg" viewBox="0 0 400 230" aria-label="বায়ুমণ্ডলীয় চাপ ও পানির স্ফুটনাঙ্কের সম্পর্ক"></svg>
+  </div>
+  <div class="box" style="padding:10px 14px">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.84rem">
+      <span class="blue">🏔️ এভারেস্ট (~০.৩৩ atm)</span>
+      <span class="green">🌊 সমুদ্রপৃষ্ঠ (১.০ atm)</span>
+      <span class="red">🍲 প্রেশার কুকার (~২.০ atm)</span>
+    </div>
+    <input type="range" id="prRange" min="0" max="2" step="1" value="1" aria-label="বায়ুচাপ পরিবর্তন">
+  </div>
+  <div class="box info" id="prInfo"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৪ · নিজেকে যাচাই করো</span>
+  <h2>তাপ, সুপ্ততাপ ও চাপ কুইজ!</h2>
+  <div id="quiz2c"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৫ · এবার তুমি শিক্ষক</span>
+  <h2>নিজে ব্যাখ্যা করে দেখো, তারপর কার্ড উল্টে মেলাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> গলন (0°C) ও স্ফুটনের (100°C) পুরো সময় তাপ দেওয়া সত্ত্বেও তাপমাত্রা বাড়ে না কেন?</div>
+    <div class="back">এই সময় প্রযুক্ত তাপশক্তি কণাগুলোর গড় গতিশক্তি (তাপমাত্রা) না বাড়িয়ে বরং <b>কণাগুলোর মধ্যকার আন্তঃকণা আকর্ষণ শক্তি দুর্বল বা ছিন্ন করে অবস্থার পরিবর্তন ঘটাতে</b> ব্যয় হয়! এই অদৃশ্য তাপকে <b>সুপ্ততাপ (Latent Heat)</b> বলে।</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> পাহাড়ের চূড়ায় (যেমন এভারেস্টে) পানি 100°C-এর আগেই ফুটে যায় কেন, আর প্রেশার কুকারে রান্না দ্রুত হয় কেন?</div>
+    <div class="back">পাহাড়ের চূড়ায় <b>বায়ুমণ্ডলীয় চাপ অনেক কম</b>, তাই পানির অণুগুলো কম তাপমাত্রাতেই (~70°C) বাষ্প হয়ে উড়তে পারে — ফলে পানি আগেই ফুটে যায়। উল্টোদিকে <b>প্রেশার কুকারে চাপ বেশি</b> হওয়ায় পানি ~120°C পর্যন্ত তরল থেকে অনেক বেশি তাপে খাবার দ্রুত সেদ্ধ করে!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🟣</div>
+    <div class="coach-body">
+      <b>অধ্যায় ২-এর ৩টি ভিত্তি পাঠই এখন একদম পাকা!</b><br>
+      এবার পরের পাঠে (পাঠ ২: ব্যাপন ল্যাব) চলো শুরু করি অধ্যায় ২-এর রোমাঞ্চকর পরীক্ষাগারগুলো — সুগন্ধি, KMnO4 আর গ্যাসের রেস!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f3', tag: 'ভিত্তি পাঠ ৩ / ৩', title: 'ভিত্তি ৩: তাপ, সুপ্ততাপ ও বায়ুচাপ', color: '#ea580c', maxStars: 3, next: 'lesson-02-diffusion-lab.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. Heat Energy Router (Sensible vs Latent Heat) ---- */
+(() => {
+  const seen = new Set(['sens']);
+  function drawLat(mode) {
+    seen.add(mode);
+    const isLat = mode === 'lat';
+    $('latSvg').innerHTML = `
+      <rect x="12" y="10" width="376" height="210" rx="16" fill="${isLat ? '#faf5ff' : '#fff7ed'}" stroke="${isLat ? '#c4b5fd' : '#fdba74'}" stroke-width="2"/>
+      <!-- Burner (Left) -->
+      <rect x="28" y="88" width="84" height="62" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="70" y="114" text-anchor="middle" font-size="22">🔥</text>
+      <text x="70" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">তাপশক্তি</text>
+
+      <!-- Route 1: Top (Kinetic Energy / Thermometer) -->
+      <path d="M114 106 Q168 62 222 62" fill="none" stroke="${!isLat ? '#ea580c' : '#cbd5e1'}" stroke-width="${!isLat ? 5 : 2.5}" stroke-dasharray="7 5" class="${!isLat ? 'flow-dash' : ''}"/>
+      <rect x="224" y="30" width="150" height="66" rx="14" fill="${!isLat ? '#ffedd5' : '#f1f5f9'}" stroke="${!isLat ? '#ea580c' : '#cbd5e1'}" stroke-width="2.5"/>
+      <text x="299" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="${!isLat ? '#9a3412' : '#64748b'}">⚡ কণার গতিশক্তি বাড়ানো</text>
+      <text x="299" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="${!isLat ? '#dc2626' : '#94a3b8'}">${!isLat ? '🌡️ থার্মোমিটার উপরে ওঠে!' : '(এই পথ এখন বন্ধ)'}</text>
+
+      <!-- Route 2: Bottom (Breaking Intermolecular Attraction / Latent Heat) -->
+      <path d="M114 132 Q168 164 222 164" fill="none" stroke="${isLat ? '#7c3aed' : '#cbd5e1'}" stroke-width="${isLat ? 5 : 2.5}" stroke-dasharray="7 5" class="${isLat ? 'flow-dash' : ''}"/>
+      <rect x="224" y="124" width="150" height="72" rx="14" fill="${isLat ? '#f3e8ff' : '#f1f5f9'}" stroke="${isLat ? '#7c3aed' : '#cbd5e1'}" stroke-width="2.5"/>
+      <text x="299" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="${isLat ? '#5b21b6' : '#64748b'}">🔓 আকর্ষণ বন্ধন ভাঙা</text>
+      <text x="299" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isLat ? '#7c3aed' : '#94a3b8'}">${isLat ? '(সুপ্ততাপ · Latent Heat)' : '(অবস্থা বদলাচ্ছে না)'}</text>
+      <text x="299" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isLat ? '#0284c7' : '#94a3b8'}">${isLat ? '🌡️ থার্মোমিটার স্থির!' : ''}</text>
+
+      <text x="200" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="${isLat ? '#5b21b6' : '#c2410c'}">${isLat ? 'AB (০°C) ও CD (১০০°C) রেখায় সব তাপ বন্ধন ভাঙতে খরচ হয়!' : 'একই অবস্থায় থাকলে তাপ কণার গতি (তাপমাত্রা) বাড়ায়!'}</text>
+    `;
+    $('latPill').textContent = isLat ? '🔓 মোড ২ (সুপ্ততাপ): তাপ বন্ধন ভাঙছে → থার্মোমিটার স্থির!' : '🌡️ মোড ১: তাপশক্তি গতিশক্তি বাড়াচ্ছে → থার্মোমিটার উঠছে!';
+    $('latPill').classList.toggle('done', seen.size === 2);
+    L.say($('latInfo'), isLat
+      ? '🔓 <b>সুপ্ততাপ (Latent Heat):</b> বরফ গলা (0°C) বা পানি ফোটার (100°C) সময় সমস্ত তাপ কণাগুলোর <b>আন্তঃকণা আকর্ষণ বন্ধন ভাঙতে</b> খরচ হয়। তাই তাপমাত্রা বাড়ে না — এটাই পাঠ ৬-এর গ্রাফে <b>AB ও CD সরলরেখা</b> আনুভূমিক হওয়ার আসল কারণ!'
+      : '🌡️ <b>তাপমাত্রা বৃদ্ধি:</b> শুধু বরফ (-40°C→0°C) বা শুধু পানি (0°C→100°C) গরম করলে তাপশক্তি কণাগুলোর <b>গতিশক্তি বাড়ায়</b>, ফলে থার্মোমিটারের পারদ উপরে ওঠে!', isLat ? 'good' : 'info');
+    document.querySelectorAll('#latModes button').forEach(b => b.classList.toggle('fill', b.dataset.m === mode));
+    if (seen.size === 2) L.win('latent', 'সুপ্ততাপের রহস্য জয়!');
+  }
+  $('latModes').addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    L.pop(); drawLat(b.dataset.m);
+  });
+  drawLat('sens');
+})();
+
+/* ---- 3. Pressure & Boiling Point Lab (Everest vs Sea Level vs Pressure Cooker) ---- */
+(() => {
+  const seen = new Set([1]);
+  const PLACES = [
+    {
+      pill: '🏔️ মাউন্ট এভারেস্ট (~০.৩৩ atm) · পানি ফোটে মাত্র ~৭০°C-এ!',
+      emo: '🏔️', place: 'মাউন্ট এভারেস্ট চূড়া', atm: '০.৩৩ atm (খুব কম চাপ)', bp: '~৭০°C', col: '#0284c7', arrows: 1,
+      info: '🏔️ <b>চাপ কমলে স্ফুটনাঙ্ক কমে!</b> এভারেস্টের চূড়ায় বাতাসের চাপ খুব কম, তাই পানির অণুগুলো সহজেই মাত্র ~৭০°C-এ বাষ্প হয়ে পালাতে পারে। তাপমাত্রা ৭০°C-এ আটকে যাওয়ায় সেখানে ডিম বা চাল সেদ্ধ হতে অনেক দেরি হয়!'
+    },
+    {
+      pill: '🌊 সমুদ্রপৃষ্ঠ (১.০ atm — প্রমাণ চাপ) · পানি ফোটে ঠিক ১০০°C-এ!',
+      emo: '🌊', place: 'সমুদ্রপৃষ্ঠ (প্রমাণ চাপ)', atm: '১.০ atm (স্বাভাবিক চাপ)', bp: '১০০°C', col: '#16a34a', arrows: 3,
+      info: '🌊 <b>প্রমাণ বায়ুমণ্ডলীয় চাপ (1.0 atm):</b> সমুদ্রপৃষ্ঠে স্বাভাবিক বাতাসের চাপকে বলে <b>1.0 atm</b>। এই চাপেই বিশুদ্ধ বরফ ঠিক <b>0°C</b>-এ গলে এবং বিশুদ্ধ পানি ঠিক <b>100°C</b>-এ ফোটে — এজন্য বইয়ের সব সংজ্ঞায় ‘1.0 বায়ুমণ্ডলীয় চাপে’ উল্লেখ থাকে!'
+    },
+    {
+      pill: '🍲 প্রেশার কুকার (~২.০ atm) · পানি ফোটে ~১২০°C-এ!',
+      emo: '🍲', place: 'প্রেশার কুকারের ভেতর', atm: '২.০ atm (উচ্চ চাপ)', bp: '~১২০°C', col: '#dc2626', arrows: 5,
+      info: '🍲 <b>চাপ বাড়লে স্ফুটনাঙ্ক বাড়ে!</b> প্রেশার কুকারে বাষ্প আটকে চাপ দ্বিগুণ হয়, ফলে পানি ১২০°C পর্যন্ত না ফুটে অনেক বেশি তাপ ধরে রাখতে পারে — তাই মাংস ও ডাল খুব দ্রুত সেদ্ধ হয়ে যায়!'
+    }
+  ];
+  function drawPr(i) {
+    seen.add(i);
+    const p = PLACES[i];
+    let downArrows = '';
+    for (let k = 0; k < p.arrows; k++) {
+      const x = 200 - ((p.arrows - 1) * 26) / 2 + k * 26;
+      downArrows += `<text x="${x}" y="82" text-anchor="middle" font-size="16" fill="${p.col}" class="float-y">⬇️</text>`;
+    }
+    $('prSvg').innerHTML = `
+      <rect x="12" y="10" width="376" height="210" rx="16" fill="#fff" stroke="${p.col}" stroke-width="2.2"/>
+      <text x="72" y="88" text-anchor="middle" font-size="42">${p.emo}</text>
+      <text x="72" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${p.place}</text>
+      <text x="72" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="${p.col}">${p.atm}</text>
+
+      <!-- Beaker with pressure arrows pushing down on water surface -->
+      ${downArrows}
+      <text x="200" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="${p.col}">উপরের বায়ুচাপ (${p.atm.split(' ')[0]} atm)</text>
+      <rect x="148" y="96" width="104" height="84" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+      <rect x="151" y="122" width="98" height="55" rx="5" fill="#38bdf8" opacity=".75"/>
+      <text x="200" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">ফুটন্ত পানি</text>
+
+      <!-- Boiling Point Badge -->
+      <rect x="274" y="86" width="102" height="78" rx="14" fill="${L.mix(p.col, '#ffffff', 0.88)}" stroke="${p.col}" stroke-width="2.5"/>
+      <text x="325" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">স্ফুটনাঙ্ক</text>
+      <text x="325" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="${p.col}">${p.bp}</text>
+
+      <text x="200" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="${p.col}">চাপ বাড়লে স্ফুটনাঙ্ক বাড়ে · চাপ কমলে স্ফুটনাঙ্ক কমে!</text>
+    `;
+    $('prPill').textContent = p.pill;
+    $('prPill').classList.toggle('done', seen.size === 3);
+    L.say($('prInfo'), p.info, i === 1 ? 'good' : 'info');
+    if (seen.size === 3) L.win('atm', 'বায়ুচাপ ও স্ফুটনাঙ্ক জয়!');
+  }
+  $('prRange').oninput = e => { L.pop(); drawPr(+e.target.value); };
+  drawPr(1);
+})();
+
+/* ---- 4. Smart Quiz ---- */
+L.quiz($('quiz2c'), [
+  [
+    'বরফ গলার (0°C) পুরো সময় বার্নার থেকে তাপ দেওয়া সত্ত্বেও থার্মোমিটারের তাপমাত্রা বাড়ে না কেন?',
+    ['তাপশক্তি আন্তঃকণা আকর্ষণ বন্ধন ভাঙতে (সুপ্ততাপ হিসেবে) ব্যয় হয়', 'থার্মোমিটারটি নষ্ট হয়ে যায়', 'বরফ কোনো তাপ শোষণ করে না', 'তাপ বাইরে পালিয়ে যায়'],
+    'অবস্থা পরিবর্তনের সময় প্রযুক্ত তাপ কণার গতিশক্তি না বাড়িয়ে আন্তঃকণা আকর্ষণ দুর্বল করতে খরচ হয় — এটাই সুপ্ততাপ!',
+    'মোড ২-এ তাপশক্তি থার্মোমিটারে না গিয়ে কোন পথে গিয়েছিল?'
+  ],
+  [
+    'মাউন্ট এভারেস্টের চূড়ায় (কম বায়ুচাপে) বিশুদ্ধ পানির স্ফুটনাঙ্ক কেমন হবে?',
+    ['100°C-এর চেয়ে অনেক কম (প্রায় 70°C)', 'ঠিক 100°C', '150°C-এর বেশি', '0°C'],
+    'পাহাড়ের চূড়ায় বায়ুমণ্ডলীয় চাপ কম, তাই পানি 100°C-এর অনেক আগেই ফুটে যায়!',
+    'উপর থেকে বাতাসের চাপ কম থাকলে পানির কণা সহজেই বাষ্প হতে পারবে, নাকি কঠিন হবে?'
+  ],
+  [
+    'প্রেশার কুকারে খাবার দ্রুত সেদ্ধ হওয়ার মূল বৈজ্ঞানিক কারণ কী?',
+    ['ভেতরে চাপ বেশি হওয়ায় পানির স্ফুটনাঙ্ক 100°C থেকে বেড়ে ~120°C হয়', 'পানি 50°C-এই ফুটে যায়', 'প্রেশার কুকারে কোনো পানি লাগে না', 'এতে চাপ শূন্য থাকে'],
+    'চাপ বেশি থাকলে পানি ~120°C পর্যন্ত তরল থেকে উচ্চ তাপে খাবার দ্রুত সেদ্ধ করে!',
+    'প্রেশার কুকারে চাপ বেশি — চাপ বাড়লে স্ফুটনাঙ্ক বাড়ে নাকি কমে?'
+  ],
+  [
+    'এক কাপ 80°C চা এবং এক বালতি 40°C পানির মধ্যে কার তাপমাত্রা বেশি এবং কার মোট তাপশক্তি বেশি?',
+    ['চায়ের তাপমাত্রা বেশি, কিন্তু বালতির পানির মোট তাপশক্তি বেশি', 'দুটোতেই চায়ের বেশি', 'দুটোতেই বালতির বেশি', 'দুটোরই সমান'],
+    'তাপমাত্রা = কণার গড় গতি (চা 80°C > 40°C), কিন্তু বালতিতে কণার সংখ্যা বহুগুণ বেশি বলে মোট তাপশক্তি বালতিতেই বেশি!',
+    'তাপমাত্রা নির্ভর করে গড় গতির ওপর, আর মোট তাপ নির্ভর করে কণার সংখ্যার ওপরও!'
+  ]
+], 'q2c', 'তাপ ও চাপ কুইজ জয়!');
+</script>
+</body>
+</html>
