@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: গলন, স্ফুটন ও বিশুদ্ধতা যাচাই</title>
+<!--#common-->
+<style>
+  .smp-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .smp-tabs button { min-height: 44px; font-size: 0.86rem; padding: 6px; }
+  .smp-tabs button.seen { background: #ecfdf5; border-color: #34d399; color: #14532d; }
+  .smp-tabs button.on { background: var(--c); color: #fff; border-color: var(--c-dark); }
+  @media (max-width: 520px) { .smp-tabs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌡️ ধাপ ১ · গলন, স্ফুটন ও ঘনীভবন (বই পৃ. ২৫)</span>
+  <h2>গলনাঙ্ক ও স্ফুটনাঙ্ক কী?</h2>
+  <div class="coach">
+    <div class="coach-face">🔥</div>
+    <div class="coach-body">
+      <b>১.০ বায়ুমণ্ডলীয় চাপে (1 atm)</b> প্রতিটি বিশুদ্ধ কঠিন পদার্থের একটি নির্দিষ্ট <b>গলনাঙ্ক</b> এবং প্রতিটি বিশুদ্ধ তরলের একটি নির্দিষ্ট <b>স্ফুটনাঙ্ক</b> থাকে!
+    </div>
+  </div>
+  <div class="cards">
+    <div class="flip"><div class="front"><span class="emo">🧊→💧</span>গলন ও গলনাঙ্ক</div><div class="back">তাপ প্রয়োগে কঠিন → তরল হওয়ার প্রক্রিয়া <b>গলন</b>। 1.0 atm চাপে যে নির্দিষ্ট তাপমাত্রায় কঠিন গলে তরল হয় তা <b>গলনাঙ্ক</b>। যেমন বরফের গলনাঙ্ক <b>0°C</b>।</div></div>
+    <div class="flip"><div class="front"><span class="emo">💧→💨</span>স্ফুটন ও স্ফুটনাঙ্ক</div><div class="back">তাপ প্রয়োগে তরল → গ্যাস হওয়ার প্রক্রিয়া <b>স্ফুটন</b>। 1.0 atm চাপে যে তাপমাত্রায় তরল গ্যাসে পরিণত হয় তা <b>স্ফুটনাঙ্ক</b>। যেমন পানির স্ফুটনাঙ্ক <b>100°C</b>।</div></div>
+    <div class="flip"><div class="front"><span class="emo">💨→💧</span>ঘনীভবন (বিপরীত!)</div><div class="back">স্ফুটনের বিপরীত প্রক্রিয়া হলো <b>ঘনীভবন</b> (বাষ্প → তরল)। স্ফুটনের জন্য <b>তাপ দিতে হয়</b>, আর ঘনীভবনের সময় <b>তাপ সরিয়ে নিতে হয়</b>!</div></div>
+  </div>
+  <div class="mn">🔑 বইয়ের ৪টি জরুরি তাপমাত্রা (1 atm): বরফ <b>0°C</b> · পানি <b>100°C</b> · বিশুদ্ধ সালফার <b>115°C</b> · বিশুদ্ধ ইউরিয়া <b>133°C</b></div>
+</section>
+
+<section>
+  <span class="step-badge">🕵️ ধাপ ২ · পরীক্ষা নং ৪: গলনাঙ্ক দিয়ে ভেজাল ধরো! (চিত্র ২.০৬–২.০৭)</span>
+  <h2>কোন নমুনা খাঁটি আর কোনটি ভেজাল?</h2>
+  <p>ত্রিপদী স্ট্যান্ডের তারজালির ওপর ওয়াচ গ্লাসে (অথবা মোমের ক্ষেত্রে পানির বিকারে ডোবানো কাচনলে) ৩টি নমুনা পরীক্ষা করে দেখো!</p>
+  <div class="smp-tabs" id="mpTabs">
+    <button class="on" data-s="urea">⚪ ইউরিয়া সার</button>
+    <button data-s="sulfur">💛 সালফার নমুনা</button>
+    <button data-s="wax">🕯️ গুঁড়া মোম</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="mpPill">নমুনা ১: ইউরিয়া সার · বার্নার জ্বালিয়ে গলনাঙ্ক মাপো!</div>
+    <svg id="mpSvg" viewBox="0 0 400 248" aria-label="গলনাঙ্ক নির্ণয় ও বিশুদ্ধতা যাচাই ল্যাব"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="heatMp">🔥 বার্নার জ্বালাও!</button>
+    <button id="resetMp">↺ ঠান্ডা করো</button>
+  </div>
+  <div class="box info" id="mpOut">👆 ৩টি নমুনাই গরম করে থার্মোমিটারের পাঠ লক্ষ করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">💧 ধাপ ৩ · পরীক্ষা নং ৫: পানির স্ফুটনাঙ্ক যাচাই (চিত্র ২.০৮, পৃ. ২৭–২৮)</span>
+  <h2>বিশুদ্ধ পানি বনাম ভেজাল পানি (অ্যালকোহল/লবণ মিশ্রিত)</h2>
+  <p>প্রতিটি বিশুদ্ধ তরলের স্ফুটনাঙ্ক নির্দিষ্ট — একাধিক তরলের একই স্ফুটনাঙ্ক হতে পারে না। দুটি বিকারে তাপ দিয়ে দেখো বিশুদ্ধ পানি ও ভেজাল পানির পার্থক্য:</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="bpPill">বামে বিশুদ্ধ পানি · ডানে ভেজাল (লবণ/অ্যালকোহল) মিশ্রিত পানি</div>
+    <svg id="bpSvg" viewBox="0 0 420 235" aria-label="বিশুদ্ধ ও ভেজাল পানির স্ফুটনাঙ্ক তুলনা"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="boilBtn">🔥 দুটিতেই বুনসেন বার্নার জ্বালাও!</button>
+    <button id="resetBp">↺ আবার</button>
+  </div>
+  <div class="box good" id="bpNote" hidden>
+    🎯 <b>বিশুদ্ধতা যাচাইয়ের গোল্ডেন নিয়ম (বই পৃ. ২৬–২৮):</b><br>
+    • <b>বিশুদ্ধ পদার্থ:</b> একটি নির্দিষ্ট তাপমাত্রায় গলে ও ফোটে (যেমন বিশুদ্ধ পানি ঠিক <b>100°C</b>-এ ফোটে; গলন ও স্ফুটনের পুরো সময় তাপমাত্রা স্থির থাকে!)।<br>
+    • <b>অবিশুদ্ধ/ভেজাল পদার্থ:</b> গলনাঙ্ক বিশুদ্ধ পদার্থ থেকে <b>কম হয়</b> (অথবা পরিসরে গলে), এবং স্ফুটনাঙ্ক বিশুদ্ধ পদার্থ থেকে <b>বেশি হয়</b> (অথবা পানিতে অ্যালকোহল যোগ করলে 100°C ছাড়া ভিন্ন তাপমাত্রায় ফোটে)!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧩 ধাপ ৪ · জোড়া মেলাও</span>
+  <h2>পদার্থ আর তার গলনাঙ্ক / স্ফুটনাঙ্ক মেলাও!</h2>
+  <div id="match5"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>গলন, স্ফুটন ও বিশুদ্ধতা কুইজ!</h2>
+  <div id="quiz5"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>বইয়ের দুটি খুব গুরুত্বপূর্ণ প্রশ্ন ঝালাই করো!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বইয়ের সংক্ষিপ্ত প্রশ্ন ৩, পৃ. ৩৪):</b> ‘পানির স্ফুটনাঙ্ক 100°C’ বলতে কী বোঝায়? ব্যাখ্যা করো।</div>
+    <div class="back">এর অর্থ হলো: <b>১.০ বায়ুমণ্ডলীয় (1 atm) চাপে</b> বিশুদ্ধ তরল পানিতে তাপ প্রয়োগ করলে <b>100°C তাপমাত্রায়</b> পানি ফুটতে শুরু করে এবং ওই স্থির 100°C তাপমাত্রাতেই সমস্ত তরল পানি জলীয় বাষ্পে পরিণত হয়!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২ (বইয়ের সৃজনশীল ২-খ, পৃ. ৩৪):</b> একই পদার্থের গলনাঙ্ক ও স্ফুটনাঙ্ক ভিন্ন কেন? ব্যাখ্যা করো।</div>
+    <div class="back">কঠিনকে তরল করতে (গলন) কণাগুলোর মধ্যকার আন্তঃকণা আকর্ষণ শক্তি <b>আংশিক দুর্বল</b> করলেই চলে — তাই কম তাপশক্তি ও কম তাপমাত্রা (<b>গলনাঙ্ক</b>) লাগে। কিন্তু তরলকে গ্যাসে পরিণত করতে (স্ফুটন) কণাগুলোর আন্তঃকণা আকর্ষণ শক্তি <b>প্রায় সম্পূর্ণ ছিন্ন</b> করতে হয় — তাই অনেক বেশি তাপশক্তি ও উচ্চ তাপমাত্রা (<b>স্ফুটনাঙ্ক</b>) লাগে! এজন্য একই পদার্থের গলনাঙ্ক ও স্ফুটনাঙ্ক ভিন্ন।</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">📈</div>
+    <div class="coach-body">
+      <b>পরের পাঠে গ্রাফের ম্যাজিক!</b><br>
+      বিশুদ্ধ বরফ গলার সময় তাপ দিলেও থার্মোমিটার <b>0°C-এ আটকে থাকে কেন</b>? পাঠ ৬-এ আমরা নিজের হাতে চালাব <b>তাপ প্রদান ও শীতলীকরণ লেখচিত্র (চিত্র ২.০৯ ও ২.১০)</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', tag: 'অধ্যায় ২ · পাঠ ৫ / ৮', title: 'পাঠ ৫: গলন, স্ফুটন ও বিশুদ্ধতা যাচাই', color: '#16a34a', maxStars: 4, next: 'lesson-06-heating-curve.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. Melting Point Purity Detective Lab (Exp 4, Fig 2.06 & 2.07) ---- */
+(() => {
+  const SAMPLES = {
+    urea: {
+      name: 'বিশুদ্ধ ইউরিয়া সার', col: '#e2e8f0', target: '১৩৩°C (স্থির!)', pure: true,
+      info: '✅ <b>বিশুদ্ধ পদার্থ!</b> ওয়াচ গ্লাসে ইউরিয়া সারকে তাপ দিলে ঠিক <b>133°C</b> তাপমাত্রায় গলতে শুরু করে এবং ওই নির্দিষ্ট 133°C তাপমাত্রাতেই সমস্ত ইউরিয়া গলে যায়!'
+    },
+    sulfur: {
+      name: 'সালফার নমুনা (ভেজালযুক্ত)', col: '#fde047', target: '১০৮°C (< ১১৫°C!)', pure: false,
+      info: '❌ <b>ভেজাল শনাক্ত!</b> 1.0 atm চাপে বিশুদ্ধ সালফারের গলনাঙ্ক <b>115°C</b>। কিন্তু এই নমুনা 115°C-এর চেয়ে <b>কম তাপমাত্রায় (108°C)</b> গলে গেছে — তাই এটি ভেজালযুক্ত সালফার!'
+    },
+    wax: {
+      name: 'গুঁড়া মোম (মিশ্র পদার্থ)', col: '#fed7aa', target: '৫০°C–৬২°C (পরিসর!)', pure: false,
+      info: '⚠️ <b>মিশ্র/অবিশুদ্ধ পদার্থ!</b> পানির বিকারে ডোবানো কাচনলে মোমকে ধীরে তাপ দিলে এটি কোনো নির্দিষ্ট তাপমাত্রায় না গলে একটি <b>তাপমাত্রার পরিসরে (Range)</b> গলতে থাকে — কারণ মোম বিভিন্ন হাইড্রোকার্বনের মিশ্রণ!'
+    }
+  };
+  let cur = 'urea', heated = false;
+  const tested = new Set();
+
+  function drawMp() {
+    const s = SAMPLES[cur];
+    $('mpSvg').innerHTML = `
+      <rect x="14" y="12" width="372" height="224" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Stand & Clamp -->
+      <rect x="52" y="198" width="66" height="12" rx="4" fill="#475569"/>
+      <rect x="78" y="34" width="8" height="164" fill="#64748b"/>
+      <rect x="78" y="54" width="128" height="7" rx="3" fill="#64748b"/>
+      <!-- Tripod & Wire gauze -->
+      <line x1="160" y1="146" x2="148" y2="208" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="248" y1="146" x2="260" y2="208" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="148" y="140" width="112" height="8" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+      <!-- Watch glass & sample -->
+      <path d="M168 128 Q204 146 240 128" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+      ${heated
+        ? `<ellipse cx="204" cy="132" rx="28" ry="6" fill="${s.col}" stroke="#64748b" stroke-width="1.5"/>`
+        : `<ellipse cx="204" cy="126" rx="22" ry="11" fill="${s.col}" stroke="#64748b" stroke-width="1.5"/>`}
+      <!-- Thermometer hanging into sample -->
+      <rect x="199" y="48" width="10" height="84" rx="5" fill="#fff" stroke="#334155" stroke-width="2"/>
+      <circle cx="204" cy="130" r="6" fill="#dc2626"/>
+      <rect x="202" y="${heated ? 64 : 104}" width="4" height="${heated ? 64 : 24}" fill="#dc2626"/>
+      <!-- Burner -->
+      <rect x="192" y="180" width="24" height="28" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+      ${heated ? '<path d="M196 180 Q204 148 212 180 Z" fill="#f97316"/><path d="M200 180 Q204 160 208 180 Z" fill="#fde047"/>' : ''}
+
+      <!-- Readout badge -->
+      <rect x="256" y="46" width="118" height="72" rx="14" fill="${heated ? (s.pure ? '#dcfce7' : '#fee2e2') : '#fff'}" stroke="${heated ? (s.pure ? '#16a34a' : '#dc2626') : '#94a3b8'}" stroke-width="2.5"/>
+      <text x="315" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">থার্মোমিটার পাঠ</text>
+      <text x="315" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="${heated ? (s.pure ? '#166534' : '#b91c1c') : '#1e293b'}">${heated ? s.target : '২৫°C (কঠিন)'}</text>
+      <text x="315" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="${heated ? (s.pure ? '#15803d' : '#dc2626') : '#64748b'}">${heated ? (s.pure ? '✅ বিশুদ্ধ!' : '❌ অবিশুদ্ধ/ভেজাল!') : 'তাপ দাও'}</text>
+
+      <text x="200" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${s.name} · ${heated ? 'গলন সম্পন্ন!' : 'তাপ দেওয়ার অপেক্ষায়...'}</text>
+      <g id="mpFx"></g>
+    `;
+    $('mpPill').textContent = heated ? `${s.name} → ${s.target}` : `নমুনা: ${s.name} · বার্নার জ্বালাও!`;
+    $('mpPill').classList.toggle('done', tested.size === 3);
+  }
+  $('mpTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-s]');
+    if (!b) return;
+    cur = b.dataset.s; heated = false; L.pop();
+    document.querySelectorAll('#mpTabs button').forEach(x => x.classList.toggle('on', x === b));
+    drawMp();
+  });
+  $('heatMp').onclick = () => {
+    heated = true; tested.add(cur); L.good();
+    document.querySelector(`#mpTabs button[data-s="${cur}"]`).classList.add('seen');
+    drawMp();
+    M.burst($('mpFx'), 204, 126, { colors: ['#f97316', '#fde047', '#16a34a'] });
+    L.say($('mpOut'), SAMPLES[cur].info, SAMPLES[cur].pure ? 'good' : 'warn');
+    if (tested.size === 3) L.win('purity', 'গলনাঙ্ক বিশুদ্ধতা যাচাই জয়!');
+  };
+  $('resetMp').onclick = () => { heated = false; L.pop(); drawMp(); };
+  drawMp();
+})();
+
+/* ---- 3. Boiling Point Comparison (Exp 5, Fig 2.08) ---- */
+(() => {
+  let boiled = false;
+  function drawBp() {
+    $('bpSvg').innerHTML = `
+      <rect x="14" y="12" width="184" height="210" rx="16" fill="#ecfdf5" stroke="#86efac" stroke-width="2"/>
+      <rect x="222" y="12" width="184" height="210" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+      <text x="106" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">✅ বিশুদ্ধ পানি (1 atm)</text>
+      <text x="314" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">⚠️ ভেজাল/মিশ্রিত পানি</text>
+
+      <!-- Left Beaker -->
+      <rect x="58" y="66" width="96" height="92" rx="8" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+      <rect x="61" y="92" width="90" height="63" rx="5" fill="#7dd3fc" opacity=".75"/>
+      ${boiled ? '<circle cx="86" cy="136" r="5" fill="#fff" class="float-y"/><circle cx="116" cy="122" r="6" fill="#fff" class="float-y"/><text x="106" y="60" text-anchor="middle" font-size="14" class="float-y">💨💨</text><text x="106" y="176" text-anchor="middle" font-size="12">🔥🔥</text>' : ''}
+      <rect x="44" y="186" width="124" height="24" rx="12" fill="${boiled ? '#16a34a' : '#e2e8f0'}"/><text x="106" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="${boiled ? '#fff' : '#475569'}">${boiled ? 'ঠিক ১০০°C-এ ফোটে!' : 'তাপমাত্রা: ২৫°C'}</text>
+
+      <!-- Right Beaker -->
+      <rect x="266" y="66" width="96" height="92" rx="8" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+      <rect x="269" y="92" width="90" height="63" rx="5" fill="#fde68a" opacity=".8"/>
+      ${boiled ? '<circle cx="294" cy="136" r="5" fill="#fff" class="float-y"/><circle cx="324" cy="122" r="6" fill="#fff" class="float-y"/><text x="314" y="60" text-anchor="middle" font-size="14" class="float-y">💨💨</text><text x="314" y="176" text-anchor="middle" font-size="12">🔥🔥</text>' : ''}
+      <rect x="242" y="186" width="144" height="24" rx="12" fill="${boiled ? '#dc2626' : '#e2e8f0'}"/><text x="314" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="${boiled ? '#fff' : '#475569'}">${boiled ? '১০০°C নয় (ভিন্ন মান!)' : 'তাপমাত্রা: ২৫°C'}</text>
+      <g id="bpFx"></g>
+    `;
+  }
+  $('boilBtn').onclick = () => {
+    if (boiled) return;
+    boiled = true; L.good(); drawBp();
+    M.burst($('bpFx'), 106, 80, { colors: ['#16a34a', '#38bdf8', '#fde047'] });
+    $('bpPill').textContent = '✅ বিশুদ্ধ পানি ঠিক ১০০°C-এ ফুটেছে, ভেজাল পানির স্ফুটনাঙ্ক ভিন্ন!';
+    $('bpPill').classList.add('done');
+    $('bpNote').hidden = false;
+    L.win('boil', 'স্ফুটনাঙ্ক ল্যাব জয়!');
+  };
+  $('resetBp').onclick = () => {
+    boiled = false; L.pop();
+    $('bpPill').classList.remove('done');
+    $('bpPill').textContent = 'বামে বিশুদ্ধ পানি · ডানে ভেজাল (লবণ/অ্যালকোহল) মিশ্রিত পানি';
+    $('bpNote').hidden = true;
+    drawBp();
+  };
+  drawBp();
+})();
+
+/* ---- 4. Match Drill ---- */
+L.match($('match5'), {
+  key: 'match5',
+  pairs: [
+    ['🧊 বরফের গলনাঙ্ক (1 atm)', '0°C'],
+    ['💧 পানির স্ফুটনাঙ্ক (1 atm)', '100°C'],
+    ['⚪ বিশুদ্ধ ইউরিয়ার গলনাঙ্ক', '133°C'],
+    ['💛 বিশুদ্ধ সালফারের গলনাঙ্ক', '115°C'],
+    ['🕯️ মোম (মিশ্র পদার্থ)', 'তাপমাত্রার পরিসরে (range) গলে']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz5'), [
+  [
+    '১.০ বায়ুমণ্ডলীয় চাপে বিশুদ্ধ ইউরিয়া সারের গলনাঙ্ক কত?',
+    ['133°C', '115°C', '100°C', '0°C'],
+    'বই পৃ. ২৬ (পরীক্ষা নং ৪): ইউরিয়া সার 133°C তাপমাত্রায় গলে যায়!',
+    'সালফারের গলনাঙ্ক 115°C — ইউরিয়ার গলনাঙ্ক এর চেয়েও একটু বেশি!'
+  ],
+  [
+    'কোনো সালফার নমুনার গলনাঙ্ক 115°C-এর চেয়ে কম (যেমন 108°C) পাওয়া গেল। এর অর্থ কী?',
+    ['সালফার নমুনাটি বিশুদ্ধ নয়, এতে ভেজাল আছে', 'এটি অতি বিশুদ্ধ সালফার', 'এটি আসলে পানি', 'থার্মোমিটারটি উল্টো'],
+    'বই পৃ. ২৭: বিশুদ্ধ সালফারের গলনাঙ্ক 115°C; এর চেয়ে কম তাপমাত্রায় গললে বুঝতে হবে এটি ভেজালযুক্ত সালফার!',
+    'অবিশুদ্ধ পদার্থের গলনাঙ্ক বিশুদ্ধ পদার্থ থেকে কম হয় নাকি বেশি?'
+  ],
+  [
+    'অবিশুদ্ধ বা ভেজালযুক্ত পদার্থের ক্ষেত্রে নিচের কোনটি সত্য?',
+    ['গলনাঙ্ক বিশুদ্ধ পদার্থ থেকে কম এবং স্ফুটনাঙ্ক বেশি হয়', 'গলনাঙ্ক বেশি এবং স্ফুটনাঙ্ক কম হয়', 'গলনাঙ্ক ও স্ফুটনাঙ্ক বদলায় না', 'অবিশুদ্ধ পদার্থ কখনো গলে না'],
+    'বই পৃ. ২৬: অবিশুদ্ধ পদার্থের গলনাঙ্ক বিশুদ্ধ পদার্থ থেকে কম এবং স্ফুটনাঙ্ক বেশি হয়!',
+    'ভেজাল মেশালে গলনাঙ্ক নিচে নামে আর স্ফুটনাঙ্ক উপরে ওঠে!'
+  ],
+  [
+    'স্ফুটনের বিপরীত প্রক্রিয়াটির নাম কী?',
+    ['ঘনীভবন', 'গলন', 'ব্যাপন', 'নিঃসরণ'],
+    'বই পৃ. ২৫: স্ফুটনের বিপরীত প্রক্রিয়াটির নাম ঘনীভবন (বাষ্প থেকে তাপ সরিয়ে তরলে রূপান্তর)!',
+    'জলীয় বাষ্প ঠান্ডা হয়ে ঘন হয়ে পানিতে পরিণত হওয়ার নাম কী?'
+  ]
+], 'q5', 'গলন ও স্ফুটন কুইজ জয়!');
+</script>
+</body>
+</html>

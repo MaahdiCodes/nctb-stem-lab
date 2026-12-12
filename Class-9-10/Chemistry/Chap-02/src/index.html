@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রসায়ন অধ্যায় ২: পদার্থের অবস্থা</title>
+<!--#common-->
+<style>
+  body { padding-bottom: 48px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 16px 14px 40px; }
+
+  .top-crumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .crumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.86rem;
+    box-shadow: 0 2px 0 var(--line);
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .crumb-link:hover { border-color: #0284c7; background: #e0f2fe; color: #0369a1; }
+
+  .hero-card {
+    background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 52%, #fef3c7 100%);
+    border-radius: 28px;
+    padding: 24px 22px 22px;
+    border: 2px solid rgba(2, 132, 199, 0.16);
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-art { width: 128px; height: 92px; margin: 0 auto 4px; }
+  .hero-card h1 {
+    font-size: 1.76rem;
+    margin: 4px 0 4px;
+    line-height: 1.25;
+    background: linear-gradient(90deg, #0284c7, #2563eb, #7c3aed, #ea580c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub { color: var(--muted); margin: 0 0 14px; font-size: 1rem; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 16px; }
+  .stat-pill {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 10px 8px;
+    box-shadow: 0 3px 0 #bae6fd;
+  }
+  .stat-pill b { display: block; font-size: 1.14rem; color: var(--ink); font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .stat-pill small { color: var(--muted); font-size: 0.78rem; }
+
+  .foundation-box {
+    background: #fff;
+    border: 1.5px solid #bae6fd;
+    border-radius: 18px;
+    padding: 12px 14px;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+  .foundation-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+
+  .go-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.08rem;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #075985, 0 10px 24px rgba(2, 132, 199, 0.25);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .go-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .go-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #075985; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 4px 10px; gap: 8px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: 1.18rem; color: var(--ink); }
+  .sec-head span { font-size: 0.85rem; color: var(--muted); }
+
+  .path { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+
+  .tile {
+    display: grid;
+    grid-template-columns: 58px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 20px;
+    background: #fff;
+    text-decoration: none;
+    color: var(--ink);
+    border: 2px solid var(--line);
+    border-left: 6px solid var(--tc);
+    box-shadow: 0 4px 0 #eae5f2;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .tile:hover, .tile:focus {
+    transform: translateY(-3px);
+    border-color: var(--tc);
+    box-shadow: 0 7px 16px rgba(30, 27, 46, 0.08), 0 4px 0 var(--tc);
+  }
+  .tile:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tc); }
+  .tile.done { background: linear-gradient(135deg, #f0fdf4, #ffffff); border-color: #86efac; border-left-color: #16a34a; }
+
+  .medallion {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    background: var(--tc-soft);
+    border: 2px solid var(--tc-ring);
+    position: relative;
+  }
+  .medallion i {
+    position: absolute;
+    bottom: -6px;
+    right: -6px;
+    font-style: normal;
+    font-size: 0.74rem;
+    background: var(--tc);
+    color: #fff;
+    border-radius: 99px;
+    min-width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    padding: 0 5px;
+    font-weight: 700;
+    border: 2px solid #fff;
+  }
+
+  .tile b { display: block; font-size: 1.02rem; line-height: 1.3; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .tile small { color: var(--muted); font-size: 0.84rem; line-height: 1.35; display: block; margin-top: 2px; }
+  .st {
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    text-align: right;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid #fcd34d;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .tile.done .st { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+  .foot {
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1.5px dashed var(--line);
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .foot button { font-size: 0.84rem; min-height: 38px; padding: 5px 14px; }
+
+  @media (max-width: 520px) {
+    .stats-row { gap: 6px; }
+    .hero-card h1 { font-size: 1.48rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-crumb">
+    <a class="crumb-link" href="../index.html">← রসায়ন · সব অধ্যায়</a>
+    <span style="font-size:0.84rem;color:var(--muted);font-weight:600">নবম-দশম · রসায়ন · পৃষ্ঠা ১৭–৩৪</span>
+  </div>
+
+  <div class="hero-card">
+    <svg class="hero-art" viewBox="0 0 150 96" aria-hidden="true">
+      <!-- Solid ice cube -->
+      <rect x="8" y="42" width="38" height="38" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+      <circle cx="20" cy="54" r="4" fill="#0369a1"/><circle cx="34" cy="54" r="4" fill="#0369a1"/>
+      <circle cx="20" cy="68" r="4" fill="#0369a1"/><circle cx="34" cy="68" r="4" fill="#0369a1"/>
+      <text x="27" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">কঠিন</text>
+      <!-- Liquid beaker -->
+      <path d="M58 46 Q75 38 92 46 L90 80 H60 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+      <circle cx="68" cy="60" r="3.5" fill="#fff"/><circle cx="80" cy="68" r="3.5" fill="#fff"/>
+      <text x="75" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb">তরল</text>
+      <!-- Gas floating particles -->
+      <circle class="float-y" cx="114" cy="30" r="5" fill="#f97316" stroke="#fff" stroke-width="1.5"/>
+      <circle class="float-y" cx="136" cy="46" r="5" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/>
+      <circle class="float-y" cx="118" cy="64" r="5" fill="#ec4899" stroke="#fff" stroke-width="1.5"/>
+      <circle class="float-y" cx="138" cy="24" r="4" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+      <text x="126" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">গ্যাসীয়</text>
+    </svg>
+
+    <h1>পদার্থের অবস্থা</h1>
+    <p class="hero-sub">নবম-দশম শ্রেণি · রসায়ন অধ্যায় ২ · কণার নাচ, ব্যাপন-নিঃসরণ, তাপীয় লেখচিত্র ও ঊর্ধ্বপাতন ল্যাব!</p>
+
+    <div class="stats-row">
+      <div class="stat-pill"><b id="total">⭐ ০</b><small>মোট অর্জিত তারা</small></div>
+      <div class="stat-pill"><b id="doneCount">০ / ৮</b><small>পাঠ সম্পন্ন</small></div>
+      <div class="stat-pill"><b id="rank">🌱 নবীন বিজ্ঞানী</b><small>তোমার পদবি</small></div>
+    </div>
+
+    <div class="foundation-box">
+      <div class="foundation-top">
+        <span>🚀 অধ্যায়ের অগ্রগতি মিটার</span>
+        <span id="foundPct" style="color:#0284c7">০%</span>
+      </div>
+      <div class="meter"><i id="foundBar" style="width:0%"></i></div>
+      <small style="color:var(--muted);display:block;margin-top:5px">আগে পাঠ ১-এ কণার গতিতত্ত্ব (আকর্ষণ বনাম গতিশক্তি) দেখে নিলে ব্যাপন, গলন, স্ফুটন ও ঊর্ধ্বপাতন একদম সহজ লাগবে!</small>
+    </div>
+
+    <a class="go-btn" id="go" href="lesson-01-kinetic-states.html">▶ শুরু করো: পাঠ ১</a>
+  </div>
+
+  <div class="sec-head">
+    <h2>🧱 ধাপ ১: মজবুত ভিত্তি</h2>
+    <span>কণার গতিতত্ত্ব দিয়ে কঠিন, তরল ও গ্যাস দেখা</span>
+  </div>
+  <div class="path" id="g1"></div>
+
+  <div class="sec-head">
+    <h2>🧪 ধাপ ২: অধ্যায় ২ — মূল পাঠ</h2>
+    <span>বই পৃষ্ঠা ২১–৩২ · ৬টি হাতে-কলমে পরীক্ষাগার</span>
+  </div>
+  <div class="path" id="g2"></div>
+
+  <div class="sec-head">
+    <h2>🎓 ধাপ ৩: পরীক্ষার প্রস্তুতি</h2>
+    <span>বই পৃষ্ঠা ৩২–৩৪ · নমুনা প্রশ্ন, সৃজনশীল ও ফ্ল্যাশকার্ড</span>
+  </div>
+  <div class="path" id="g3"></div>
+
+  <div class="foot">
+    <p>প্রতিটি পাঠে কণার তাপ বাড়াও, গ্যাসের রেস চালাও, লেখচিত্র আঁকো আর ⭐ জিতে নাও!</p>
+    <button id="reset">↺ সব অগ্রগতি মুছে নতুন করে শুরু</button>
+  </div>
+</div>
+
+<script>
+const PREFIX = window.NCTB_CHAPTER.storagePrefix;
+const LESSONS = [
+  [1, 'l1', 'lesson-01-kinetic-states.html', '🧊', '৩ অবস্থা ও কণার গতিতত্ত্ব', 'তাপ ও চাপ স্লাইডারে কঠিন-তরল-গ্যাস কণার নাচ!', '#0284c7'],
+  [2, 'l2', 'lesson-02-diffusion-lab.html', '🟣', 'ব্যাপন ও তাপমাত্রার প্রভাব', 'সুগন্ধি, ঠান্ডা-গরম পানিতে KMnO4 ও নীল ফোঁটা ল্যাব', '#db2777'],
+  [2, 'l3', 'lesson-03-gas-diffusion.html', '🏎️', 'গ্যাসের ব্যাপন ও আণবিক ভর', 'HCl বনাম NH3 কাচনলে সাদা ধোঁয়া ও ৫ গ্যাসের রেস!', '#7c3aed'],
+  [2, 'l4', 'lesson-04-effusion-candle.html', '🕯️', 'নিঃসরণ ও মোমের তিন অবস্থা', 'LPG সিলিন্ডার লিক টেস্ট ও জ্বলন্ত মোমের ৩ অবস্থা', '#ea580c'],
+  [2, 'l5', 'lesson-05-melting-boiling.html', '🌡️', 'গলন, স্ফুটন ও বিশুদ্ধতা যাচাই', 'ইউরিয়া (১৩৩°C), সালফার (১১৫°C) ও ভেজাল ডিটেকটিভ!', '#16a34a'],
+  [2, 'l6', 'lesson-06-heating-curve.html', '📈', 'তাপ প্রদান ও শীতলীকরণ লেখচিত্র', 'বরফ (-৪০°C → ১৪০°C) ও বাষ্প শীতলীকরণের লাইভ গ্রাফ', '#2563eb'],
+  [2, 'l7', 'lesson-07-sublimation.html', '☁️', 'পাতন ও ঊর্ধ্বপাতন', 'AlCl3 বরফ-ঢাকনা ল্যাব, ৬ উদ্বায়ী পদার্থ ও মিশ্রণ পৃথকীকরণ', '#0f766e'],
+  [3, 'l8', 'lesson-08-practice.html', '🎓', 'পরীক্ষার প্রস্তুতি', 'বইয়ের সব ৬ MCQ, ২ সৃজনশীল, ৩ সংক্ষিপ্ত প্রশ্ন ও ফ্ল্যাশকার্ড', '#4f46e5']
+];
+
+const BN = L.BN;
+let total = 0, doneLessons = 0, firstOpen = null;
+
+LESSONS.forEach(([g, id, href, emo, name, desc, col], i) => {
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem(PREFIX + id) || '[]'); } catch (e) {}
+  const done = got.includes('done'), stars = got.filter(x => x !== 'done').length;
+  total += stars;
+  if (done) doneLessons++;
+  if (!done && !firstOpen) firstOpen = [href, i + 1, name];
+
+  const a = document.createElement('a');
+  a.href = href;
+  a.className = 'tile' + (done ? ' done' : '');
+  a.style.setProperty('--tc', col);
+  a.style.setProperty('--tc-soft', L.mix(col, '#ffffff', 0.88));
+  a.style.setProperty('--tc-ring', L.mix(col, '#ffffff', 0.62));
+  a.innerHTML = `
+    <span class="medallion">${emo}<i>${BN(i + 1)}</i></span>
+    <span><b>পাঠ ${BN(i + 1)}: ${name}</b><small>${L.f(desc)}</small></span>
+    <span class="st">${done ? '✅ ' : ''}⭐ ${BN(stars)}</span>
+  `;
+  document.getElementById('g' + g).append(a);
+});
+
+document.getElementById('total').textContent = '⭐ ' + BN(total);
+document.getElementById('doneCount').textContent = `${BN(doneLessons)} / ${BN(LESSONS.length)}`;
+const pct = Math.round((doneLessons / LESSONS.length) * 100);
+document.getElementById('foundPct').textContent = BN(pct) + '%';
+requestAnimationFrame(() => { document.getElementById('foundBar').style.width = pct + '%'; });
+
+const rank = total >= 28 ? '🏆 রসায়ন মাস্টার' : total >= 16 ? '🧪 দক্ষ গবেষক' : total >= 5 ? '⚡ কৌতূহলী অভিযাত্রী' : '🌱 নবীন বিজ্ঞানী';
+document.getElementById('rank').textContent = rank;
+
+const go = document.getElementById('go');
+if (firstOpen) {
+  go.href = firstOpen[0];
+  go.textContent = (firstOpen[1] === 1 ? '▶ শুরু করো: ' : '▶ চালিয়ে যাও: ') + `পাঠ ${BN(firstOpen[1])} — ${firstOpen[2]}`;
+} else {
+  go.href = 'lesson-08-practice.html';
+  go.textContent = '🏆 সব শেষ! আবার রিভিশন দাও';
+}
+
+const reset = document.getElementById('reset');
+let armed = false;
+reset.onclick = () => {
+  if (!armed) {
+    armed = true;
+    reset.textContent = '⚠️ সব ⭐ আর ✅ মুছে যাবে। নিশ্চিত হলে আবার চাপো';
+    setTimeout(() => { armed = false; reset.textContent = '↺ সব অগ্রগতি মুছে নতুন করে শুরু'; }, 4000);
+    return;
+  }
+  try { Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+};
+</script>
+</body>
+</html>

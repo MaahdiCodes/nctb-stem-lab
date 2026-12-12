@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: ৩ অবস্থা ও কণার গতিতত্ত্ব</title>
+<!--#common-->
+<style>
+  .bars-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .bar-card { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 10px; font-size: 0.86rem; font-weight: 700; }
+  .bar-card .meter { height: 11px; margin-top: 5px; }
+  .tab3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .tab3 button { min-height: 42px; font-size: 0.9rem; }
+  @media (max-width: 520px) { .bars-2, .tab3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔍 ধাপ ১ · পদার্থ কী? (বই পৃ. ১৭–১৯)</span>
+  <h2>একই পদার্থ কীভাবে কঠিন, তরল ও গ্যাস হয়?</h2>
+  <div class="coach">
+    <div class="coach-face">🧊</div>
+    <div class="coach-body">
+      যে বস্তুর <b>নির্দিষ্ট ভর আছে</b> এবং যা <b>জায়গা (স্থান) দখল করে</b>, তাকেই <b>পদার্থ</b> বলে! যেমন— চেয়ার, বরফ, পানি, বাতাস। তাপমাত্রা বদলে একই পদার্থকে (যেমন পানি) কঠিন, তরল ও গ্যাসীয় — তিন অবস্থাতেই নেওয়া যায়!
+    </div>
+  </div>
+  <p>কক্ষ তাপমাত্রায় পদার্থের ৩ অবস্থার বইয়ের উদাহরণগুলো কার্ড উল্টে দেখে নাও:</p>
+  <div class="cards">
+    <div class="flip"><div class="front"><span class="emo">🧊</span>কঠিন পদার্থ (Solid)</div><div class="back"><b>উদাহরণ:</b> চিনি, খাদ্য লবণ, মার্বেল।<br>নির্দিষ্ট <b>ভর, আকার ও আয়তন</b> তিনটাই আছে!</div></div>
+    <div class="flip"><div class="front"><span class="emo">💧</span>তরল পদার্থ (Liquid)</div><div class="back"><b>উদাহরণ:</b> পানি, তেল, কেরোসিন।<br>নির্দিষ্ট <b>ভর ও আয়তন</b> আছে, কিন্তু <b>আকার নেই</b> (পাত্রের আকার নেয়)।</div></div>
+    <div class="flip"><div class="front"><span class="emo">💨</span>গ্যাসীয় পদার্থ (Gas)</div><div class="back"><b>উদাহরণ:</b> নাইট্রোজেন, অক্সিজেন, CO2।<br>নির্দিষ্ট <b>ভর</b> আছে, কিন্তু <b>আকার বা আয়তন নেই</b> (পাত্রের পুরো আয়তন দখল করে)!</div></div>
+  </div>
+  <div class="mn">🔑 মূল রহস্য: কঠিন, তরল ও গ্যাসের আসল পার্থক্য হলো <b>আন্তঃকণা আকর্ষণ শক্তি</b> বনাম <b>কণার গতিশক্তি</b>!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚛️ ধাপ ২ · কণার গতিতত্ত্ব ল্যাব (চিত্র ২.০১, পৃ. ২০)</span>
+  <h2>তাপ বাড়াও আর কণাদের নাচ দেখো!</h2>
+  <p>আন্তঃকণা আকর্ষণ শক্তি ও কণার গতিশক্তি দিয়ে পদার্থের তিন অবস্থা ব্যাখ্যা করার তত্ত্বই <b>কণার গতিতত্ত্ব</b>। স্লাইডার সরিয়ে ৩টি অবস্থাই পরীক্ষা করো:</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="kinPill">🧊 কঠিন অবস্থা (-২০°C) · কণাগুলো নিজ স্থানে কাঁপছে</div>
+    <svg id="kinSvg" viewBox="0 0 400 230" aria-label="কণার গতিতত্ত্ব অ্যানিমেটেড চেম্বার"></svg>
+  </div>
+  <div class="box" style="padding:10px 14px">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem">
+      <span class="blue">❄️ কঠিন (-২০°C)</span>
+      <span style="color:#0891b2">💧 তরল (৫০°C)</span>
+      <span class="red">🔥 গ্যাসীয় (১৪০°C)</span>
+    </div>
+    <input type="range" id="tempSlider" min="-20" max="150" step="5" value="-20" aria-label="তাপমাত্রা পরিবর্তন">
+  </div>
+  <div class="bars-2">
+    <div class="bar-card">
+      <div>🧲 আন্তঃকণা আকর্ষণ শক্তি: <span id="attTxt" class="blue">সর্বোচ্চ</span></div>
+      <div class="meter"><i id="attBar" style="width:95%;background:#2563eb"></i></div>
+    </div>
+    <div class="bar-card">
+      <div>⚡ কণার গতিশক্তি: <span id="keTxt" class="red">খুব কম</span></div>
+      <div class="meter"><i id="keBar" style="width:12%;background:#ea580c"></i></div>
+    </div>
+  </div>
+  <div class="box info" id="kinInfo"></div>
+</section>
+
+<section>
+  <span class="step-badge">⬇️ ধাপ ৩ · চাপ ও প্রসারণ পরীক্ষা (বই পৃ. ১৯–২০)</span>
+  <h2>পিস্টন ল্যাব: চাপ দিলে কার আয়তন কমে?</h2>
+  <p>আগে মনে মনে ভাবো — কঠিন, তরল নাকি গ্যাসের ওপর চাপ দিলে আয়তন অনেক কমে যায়? তিনটির ওপরই পিস্টন চেপে প্রমাণ করো!</p>
+  <div class="tab3" id="pTabs">
+    <button class="on" data-m="solid">🧊 কঠিন</button>
+    <button data-m="liquid">💧 তরল</button>
+    <button data-m="gas">💨 গ্যাসীয়</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="pPill">সিলিন্ডারে কঠিন পদার্থ · পিস্টন চেপে দেখো!</div>
+    <svg id="pSvg" viewBox="0 0 400 225" aria-label="পিস্টন দিয়ে সংকোচনশীলতা পরীক্ষা"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="pressBtn">⬇️ পিস্টনে চাপ দাও!</button>
+    <button id="relBtn">⬆️ চাপ ছেড়ে দাও</button>
+  </div>
+  <div class="box info" id="pOut">👆 তিন অবস্থাতেই চাপ দিয়ে দেখো কার আয়তন কমে আর কার কমে না!</div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৪ · ৩ অবস্থার বাছাই খেলা</span>
+  <h2>বৈশিষ্ট্য ও উদাহরণগুলো সঠিক অবস্থার ঘরে রাখো!</h2>
+  <div id="sort1"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>কণার গতিতত্ত্ব কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>নিজের ভাষায় ব্যাখ্যা করো, তারপর কার্ড উল্টে মেলাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> গ্যাসীয় পদার্থের নির্দিষ্ট আয়তন থাকে না কেন?</div>
+    <div class="back">গ্যাসীয় কণাগুলোর <b>গতিশক্তি খুব বেশি</b> এবং <b>আন্তঃকণা আকর্ষণ শক্তি প্রায় শূন্য</b>। তাই কণাগুলো মুক্ত হয়ে যেকোনো আয়তনের পাত্রের পুরো জায়গা জুড়ে বিক্ষিপ্তভাবে ছুটে বেড়ায় — পাত্রের আয়তনই গ্যাসের আয়তন হয়!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> কঠিনে তাপ দিলে তা তরল এবং আরও তাপ দিলে গ্যাসে পরিণত হয় কেন?</div>
+    <div class="back">তাপ দিলে কঠিন কণাগুলো তাপশক্তি নিয়ে জোরে কাঁপতে থাকে → <b>আন্তঃকণা আকর্ষণ শক্তি কমে</b> ও কিছুটা গতিশক্তি পেয়ে <b>তরল</b> হয়। আরও তাপ দিলে গতিশক্তি এত বেড়ে যায় যে কণাগুলো আকর্ষণ শক্তি থেকে প্রায় মুক্ত হয়ে বিক্ষিপ্তভাবে ছুটতে থাকে — অর্থাৎ <b>গ্যাসীয়</b> অবস্থায় পৌঁছায়!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🟣</div>
+    <div class="coach-body">
+      <b>পরের পাঠে কী দেখব?</b><br>
+      ঘরের এক কোণে আতর বা সুগন্ধির শিশি খুললেই সারা ঘরে গন্ধ ছড়িয়ে পড়ে কেন? পাঠ ২-এ আমরা হাতে-কলমে করব <b>ব্যাপন (Diffusion) ও KMnO4 ল্যাব</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l1', tag: 'ভিত্তি পাঠ ১ / ৮', title: 'পাঠ ১: ৩ অবস্থা ও কণার গতিতত্ত্ব', color: '#0284c7', maxStars: 4, next: 'lesson-02-diffusion-lab.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. Live Kinetic Theory Particle Chamber ---- */
+(() => {
+  const svg = $('kinSvg');
+  const N = 16;
+  const pts = Array.from({ length: N }, (_, i) => ({
+    gx: 138 + (i % 4) * 34,
+    gy: 108 + Math.floor(i / 4) * 26,
+    x: 138 + (i % 4) * 34,
+    y: 108 + Math.floor(i / 4) * 26,
+    vx: (Math.random() - 0.5) * 4,
+    vy: (Math.random() - 0.5) * 4
+  }));
+  let temp = -20;
+  const seenStates = new Set(['solid']);
+
+  function getState(t) { return t < 0 ? 'solid' : t < 100 ? 'liquid' : 'gas'; }
+
+  function updateUI() {
+    const st = getState(temp);
+    seenStates.add(st);
+    const att = st === 'solid' ? 95 : st === 'liquid' ? 52 : 8;
+    const ke = st === 'solid' ? 12 : st === 'liquid' ? 50 : Math.min(98, 78 + (temp - 100) * 0.4);
+    $('attBar').style.width = att + '%';
+    $('keBar').style.width = ke + '%';
+    $('attTxt').textContent = st === 'solid' ? 'সর্বোচ্চ' : st === 'liquid' ? 'মাঝারি' : 'খুবই কম';
+    $('keTxt').textContent = st === 'solid' ? 'খুব কম (শুধু কম্পন)' : st === 'liquid' ? 'মাঝারি (চলাচল)' : 'সর্বোচ্চ (দ্রুত ছোটাছুটি!)';
+    if (st === 'solid') {
+      $('kinPill').textContent = `🧊 কঠিন অবস্থা (${BN(temp)}°C) · কণাগুলো নিজ স্থানে কাঁপছে`;
+      L.say($('kinInfo'), '<b>কঠিন অবস্থা:</b> আন্তঃকণা আকর্ষণ বল সবচেয়ে বেশি! কণাগুলো খুব কাছাকাছি ও নির্দিষ্ট অবস্থানে থাকে — স্থান ত্যাগ করতে পারে না, কেবল নিজস্ব স্থানে <b>কম্পন</b> সৃষ্টি করে।', 'info');
+    } else if (st === 'liquid') {
+      $('kinPill').textContent = `💧 তরল অবস্থা (${BN(temp)}°C) · কণাগুলো গড়িয়ে চলছে`;
+      L.say($('kinInfo'), '<b>তরল অবস্থা:</b> তাপ পেয়ে কণার কম্পন বেড়েছে, আন্তঃকণা আকর্ষণ কমেছে ও গতিশক্তি বেড়েছে! কণাগুলো একে অপরের ওপর দিয়ে সরে যেতে পারে — তাই নির্দিষ্ট আয়তন আছে, কিন্তু <b>পাত্রের আকার</b> নেয়!', 'info');
+    } else {
+      $('kinPill').textContent = `💨 গ্যাসীয় অবস্থা (${BN(temp)}°C) · কণাগুলো পুরো পাত্রে ছুটছে!`;
+      L.say($('kinInfo'), '<b>গ্যাসীয় অবস্থা:</b> তাপশক্তি পেয়ে গতিশক্তি এত বেড়েছে যে কণাগুলো আকর্ষণ শক্তি থেকে প্রায় মুক্ত হয়ে <b>পুরো পাত্রে বিক্ষিপ্তভাবে ছুটছে</b>! আরও তাপ বাড়ালে গতিশক্তি আরও বেড়ে যায়!', 'warn');
+    }
+    if (seenStates.size === 3) {
+      $('kinPill').classList.add('done');
+      L.win('kinetic', 'কণার গতিতত্ত্ব জয়!');
+    }
+  }
+
+  // Build static SVG frame once, animate circles cleanly
+  svg.innerHTML = `
+    <rect x="40" y="22" width="320" height="176" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+    <rect id="liqBg" x="42" y="124" width="316" height="72" rx="12" fill="#bae6fd" opacity="0"/>
+    <g id="kinBalls"></g>
+    <text id="kinCap" x="200" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1"></text>
+  `;
+  const ballsG = $('kinBalls');
+  const circles = pts.map(() => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '10');
+    c.setAttribute('stroke', '#fff');
+    c.setAttribute('stroke-width', '1.8');
+    ballsG.appendChild(c);
+    return c;
+  });
+
+  function tick() {
+    if (L.visible(svg)) {
+      const st = getState(temp);
+      const col = st === 'solid' ? '#0284c7' : st === 'liquid' ? '#0891b2' : '#ea580c';
+      $('liqBg').setAttribute('opacity', st === 'liquid' ? '0.45' : '0');
+      $('kinCap').textContent = st === 'solid'
+        ? 'নির্দিষ্ট আকার ও আয়তন · নিজস্ব স্থানে কম্পন'
+        : st === 'liquid'
+        ? 'পাত্রের নিচে ছড়িয়ে তরল · নির্দিষ্ট আয়তন, আকার নেই'
+        : 'ধারক পাত্রের পুরো আয়তন দখল করে দ্রুত ছুটছে!';
+      pts.forEach((p, i) => {
+        if (st === 'solid') {
+          const vib = 1.2 + ((temp + 20) / 20) * 1.4;
+          p.x += (p.gx + (Math.random() - 0.5) * vib * 2 - p.x) * 0.45;
+          p.y += (p.gy + (Math.random() - 0.5) * vib * 2 - p.y) * 0.45;
+        } else if (st === 'liquid') {
+          const spd = 1.1 + (temp / 100) * 1.1;
+          p.x += p.vx * 0.35 * spd;
+          p.y += p.vy * 0.25 * spd + 0.35;
+          if (p.x < 56) { p.x = 56; p.vx = Math.abs(p.vx); }
+          if (p.x > 344) { p.x = 344; p.vx = -Math.abs(p.vx); }
+          if (p.y < 130) { p.y = 130; p.vy = Math.abs(p.vy); }
+          if (p.y > 184) { p.y = 184; p.vy = -Math.abs(p.vy); }
+        } else {
+          const spd = 1.6 + ((temp - 100) / 50) * 1.4;
+          p.x += p.vx * 0.75 * spd;
+          p.y += p.vy * 0.75 * spd;
+          if (p.x < 54) { p.x = 54; p.vx = Math.abs(p.vx); }
+          if (p.x > 346) { p.x = 346; p.vx = -Math.abs(p.vx); }
+          if (p.y < 36) { p.y = 36; p.vy = Math.abs(p.vy); }
+          if (p.y > 184) { p.y = 184; p.vy = -Math.abs(p.vy); }
+        }
+        circles[i].setAttribute('cx', p.x.toFixed(1));
+        circles[i].setAttribute('cy', p.y.toFixed(1));
+        circles[i].setAttribute('fill', col);
+      });
+    }
+    requestAnimationFrame(tick);
+  }
+  $('tempSlider').oninput = e => { temp = +e.target.value; updateUI(); };
+  updateUI();
+  requestAnimationFrame(tick);
+})();
+
+/* ---- 3. Piston Compressibility Lab ---- */
+(() => {
+  let mode = 'solid', pressed = false;
+  const tested = new Set();
+  function drawPiston() {
+    const py = pressed ? (mode === 'gas' ? 128 : 74) : 70;
+    const fill = mode === 'solid' ? '#93c5fd' : mode === 'liquid' ? '#38bdf8' : '#fed7aa';
+    const label = mode === 'solid'
+      ? (pressed ? '🧱 একটুও সংকুচিত হয়নি! (কণাগুলো গায়ে গায়ে লেগে আছে)' : 'কঠিন পদার্থ (চিনি/লোহা)')
+      : mode === 'liquid'
+      ? (pressed ? '💧 চাপ দিলেও আয়তন কমেনি! (তরল অসংকোচনীয়)' : 'তরল পদার্থ (পানি/তেল)')
+      : (pressed ? '💨 দারুণ! গ্যাসের আয়তন অনেক কমে গেছে! (মাঝে প্রচুর ফাঁকা জায়গা)' : 'গ্যাসীয় পদার্থ (বাতাস/অক্সিজেন)');
+    let dots = '';
+    if (mode === 'solid') {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) dots += `<circle cx="${132 + c * 26}" cy="${120 + r * 24}" r="10" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>`;
+    } else if (mode === 'liquid') {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) dots += `<circle cx="${130 + c * 27 + (r % 2) * 6}" cy="${118 + r * 25}" r="9.5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>`;
+    } else {
+      const ys = pressed ? [152, 168, 178, 156, 174, 162] : [96, 118, 146, 168, 108, 176];
+      const xs = [132, 184, 242, 158, 224, 266];
+      for (let i = 0; i < 6; i++) dots += `<circle cx="${xs[i]}" cy="${ys[i]}" r="8" fill="#ea580c" stroke="#fff" stroke-width="1.5"/>`;
+    }
+    $('pSvg').innerHTML = `
+      <rect x="108" y="64" width="184" height="128" rx="10" fill="#fff" stroke="#334155" stroke-width="3.5"/>
+      <rect x="111" y="${py + 16}" width="178" height="${189 - (py + 16)}" rx="6" fill="${fill}" opacity=".45"/>
+      ${dots}
+      <!-- Piston -->
+      <rect x="192" y="14" width="16" height="${py - 14}" fill="#64748b"/>
+      <rect x="160" y="10" width="80" height="12" rx="5" fill="#334155"/>
+      <rect x="112" y="${py}" width="176" height="16" rx="4" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+      ${pressed ? `<text x="200" y="${py - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">⬇️ প্রচণ্ড চাপ</text>` : ''}
+      <text x="200" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="${mode === 'gas' && pressed ? '#c2410c' : '#1e293b'}">${label}</text>
+      <g id="pFx"></g>
+    `;
+    $('pPill').textContent = pressed ? (mode === 'gas' ? '✅ গ্যাস সংকুচিত হয়েছে!' : '⛔ সংকুচিত হয়নি!') : `সিলিন্ডারে ${mode === 'solid' ? 'কঠিন' : mode === 'liquid' ? 'তরল' : 'গ্যাসীয়'} পদার্থ`;
+    $('pPill').classList.toggle('done', tested.size === 3);
+  }
+  $('pTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    mode = b.dataset.m; pressed = false; L.pop();
+    document.querySelectorAll('#pTabs button').forEach(x => x.classList.toggle('on', x === b));
+    drawPiston();
+  });
+  $('pressBtn').onclick = () => {
+    pressed = true; tested.add(mode); L.good(); drawPiston();
+    if (mode === 'gas') M.burst($('pFx'), 200, 155, { colors: ['#f97316', '#fde047', '#38bdf8'] });
+    L.say($('pOut'), mode === 'solid'
+      ? '🧱 <b>কঠিন পদার্থ:</b> চাপে সংকুচিত হয় না! আর তাপ দিলে আয়তন খুবই কম বাড়ে।'
+      : mode === 'liquid'
+      ? '💧 <b>তরল পদার্থ:</b> চাপে আয়তন কমে না! তবে তাপ দিলে কঠিনের চেয়ে বেশি আয়তন বাড়ে।'
+      : '💨 <b>গ্যাসীয় পদার্থ:</b> কণাগুলো অনেক দূরে দূরে থাকে, তাই <b>চাপ প্রয়োগ করলে আয়তন অনেক কমে যায়</b> এবং তাপ দিলে আয়তন অনেক বেড়ে যায়!', mode === 'gas' ? 'good' : 'info');
+    if (tested.size === 3) L.win('piston', 'সংকোচনশীলতা পরীক্ষা জয়!');
+  };
+  $('relBtn').onclick = () => { pressed = false; L.pop(); drawPiston(); };
+  drawPiston();
+})();
+
+/* ---- 4. Sort Drill ---- */
+L.sort($('sort1'), {
+  key: 'sort1',
+  starLabel: '৩ অবস্থার বাছাই জয়!',
+  buckets: [
+    ['s', '🧊 কঠিন', '#0284c7'],
+    ['l', '💧 তরল', '#0891b2'],
+    ['g', '💨 গ্যাসীয়', '#ea580c']
+  ],
+  items: [
+    ['নির্দিষ্ট ভর, আকার ও আয়তন তিনটাই আছে', 's', 'কঠিন পদার্থের কণাগুলো শক্ত আকর্ষণে নির্দিষ্ট অবস্থানে থাকে।'],
+    ['চিনি, খাদ্য লবণ ও মার্বেল', 's', 'কক্ষ তাপমাত্রায় এগুলো কঠিন!'],
+    ['কণাগুলো শুধু নিজস্ব স্থানে কম্পন করে', 's', 'কঠিন কণা স্থান ত্যাগ করতে পারে না।'],
+    ['নির্দিষ্ট আয়তন আছে, কিন্তু পাত্রের আকার নেয়', 'l', 'তরলের নির্দিষ্ট আকার নেই, আয়তন নির্দিষ্ট!'],
+    ['পানি, তেল ও কেরোসিন', 'l', 'কক্ষ তাপমাত্রায় এগুলো তরল!'],
+    ['চাপ প্রয়োগে আয়তন অনেক কমে যায়', 'g', 'গ্যাসের কণার মাঝে প্রচুর ফাঁকা জায়গা থাকায় চাপে সংকুচিত হয়!'],
+    ['ধারক পাত্রের পুরো আয়তন দখল করে', 'g', 'গ্যাসের নির্দিষ্ট আকার বা আয়তন নেই!'],
+    ['নাইট্রোজেন, অক্সিজেন ও CO2', 'g', 'কক্ষ তাপমাত্রায় এগুলো গ্যাসীয়!']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'কোন অবস্থার পদার্থে আন্তঃকণা আকর্ষণ বল সবচেয়ে বেশি?',
+    ['কঠিন অবস্থা', 'তরল অবস্থা', 'গ্যাসীয় অবস্থা', 'সব অবস্থায় সমান'],
+    'কঠিন পদার্থে কণাগুলো সবচেয়ে কাছাকাছি ও শক্ত আকর্ষণে আবদ্ধ থাকে, তাই নির্দিষ্ট আকার হয়!',
+    'কোন অবস্থার পদার্থের নির্দিষ্ট আকার থাকে এবং সহজে ভাঙে না?'
+  ],
+  [
+    'গ্যাসীয় অবস্থায় পৌঁছানোর পর পদার্থে আরও তাপ প্রয়োগ করলে কণাগুলোর কী পরিবর্তন হয়?',
+    ['কণাগুলো আরও জোরে ছুটতে থাকে অর্থাৎ গতিশক্তি আরও বেড়ে যায়', 'আন্তঃকণা আকর্ষণ শক্তি বেড়ে যায়', 'কণাগুলো থেমে যায়', 'গ্যাস সাথে সাথে কঠিন হয়ে যায়'],
+    'বই পৃ. ২০: গ্যাসীয় অবস্থায় আরও তাপ দিলে কণার গতিশক্তি আরও বেড়ে যায় এবং তারা আরও জোরে ছোটাছুটি করে!',
+    'তাপশক্তি পেলে কণার গতি বাড়ে নাকি কমে?'
+  ],
+  [
+    'জলীয় বাষ্পকে ঘনীভবন করার পর কণাসমূহের ক্ষেত্রে কী ঘটবে?',
+    ['গতিশক্তি হ্রাস পাবে', 'আন্তঃকণা আকর্ষণ হ্রাস পাবে', 'কণার আকার সংকুচিত হবে', 'গতিশক্তি বৃদ্ধি পাবে'],
+    'বইয়ের নমুনা প্রশ্ন ২: ঘনীভবনে তাপ সরিয়ে নেওয়া হয়, তাই কণাগুলো ধীরে চলে — গতিশক্তি হ্রাস পায় এবং আকর্ষণ বল বাড়ে!',
+    'বাষ্প ঠান্ডা হয়ে তরল হওয়ার সময় তাপ সরে যায় — ফলে কণার গতি বাড়ে নাকি কমে?'
+  ],
+  [
+    'কোনটির নির্দিষ্ট ভর ও আয়তন থাকলেও নির্দিষ্ট আকার নেই?',
+    ['তরল পদার্থ (যেমন তেল, পানি)', 'কঠিন পদার্থ (যেমন মার্বেল)', 'গ্যাসীয় পদার্থ (যেমন অক্সিজেন)', 'কোনোটিই নয়'],
+    'তরল পদার্থের নির্দিষ্ট ভর ও আয়তন আছে, কিন্তু যে পাত্রে রাখা হয় সেই পাত্রের আকার ধারণ করে।',
+    'গ্লাস থেকে বাটিতে ঢাললে আয়তন একই থাকে কিন্তু আকার বদলায় কার?'
+  ]
+], 'q1', 'কণার গতিতত্ত্ব কুইজ জয়!');
+</script>
+</body>
+</html>
