@@ -1932,7 +1932,7 @@ const $ = L.$, BN = L.BN;
     $('subTabs').innerHTML = '';
     DATA[tab].forEach((d, i) => {
       const b = L.h('button', i === sub ? 'on' : '', d.label);
-      b.onclick = () => { if (ch) ch.stop(); sub = i; L.pop(); renderSubs(); drawState(false); };
+      b.onclick = () => { if (ch) ch.clear(); sub = i; L.pop(); renderSubs(); drawState(false); };
       $('subTabs').append(b);
     });
   }
@@ -1999,7 +1999,7 @@ const $ = L.$, BN = L.BN;
   }
 
   $('runSim').onclick = () => {
-    if (ch) ch.stop();
+    if (ch) ch.clear();
     const d = DATA[tab][sub];
     drawState(false);
     L.pop();
@@ -2044,9 +2044,9 @@ const $ = L.$, BN = L.BN;
     }
   };
 
-  $('rstSim').onclick = () => { if (ch) ch.stop(); L.pop(); drawState(false); };
+  $('rstSim').onclick = () => { if (ch) ch.clear(); L.pop(); drawState(false); };
   document.querySelectorAll('#simTabs button').forEach(b => b.onclick = () => {
-    if (ch) ch.stop();
+    if (ch) ch.clear();
     tab = b.dataset.s; sub = 0;
     document.querySelectorAll('#simTabs button').forEach(x => x.classList.toggle('on', x === b));
     L.pop(); renderSubs(); drawState(false);

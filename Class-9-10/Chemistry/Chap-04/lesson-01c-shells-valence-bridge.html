@@ -1803,7 +1803,7 @@ const L = (() => {
   </div>
   <div class="grp-tabs" id="gTabs">
     <button class="on" data-g="g1">⚡ গ্রুপ ১ (শেষ স্তরে ১টি e⁻)</button>
-    <button data-g="g2">🪨 গ্রুপ ২ (শেষ স্তরে ২টি e⁻)</button>
+    <button data-g="g2">⛰️ গ্রুপ ২ (শেষ স্তরে ২টি e⁻)</button>
     <button data-g="g17">🧂 গ্রুপ ১৭ (শেষ স্তরে ৭টি e⁻)</button>
     <button data-g="g18">🎈 গ্রুপ ১৮ (শেষ স্তর পূর্ণ!)</button>
   </div>
@@ -2046,7 +2046,7 @@ const $ = L.$, BN = L.BN;
   }
 
   function runAnim() {
-    if (ch) ch.stop();
+    if (ch) ch.clear();
     if (doneState) drawScene(false);
     L.pop();
     const isNa = mode === 'na';
@@ -2084,13 +2084,13 @@ const $ = L.$, BN = L.BN;
   }
 
   document.querySelectorAll('#ionTabs button').forEach(b => b.onclick = () => {
-    if (ch) ch.stop();
+    if (ch) ch.clear();
     mode = b.dataset.m;
     document.querySelectorAll('#ionTabs button').forEach(x => x.classList.toggle('on', x === b));
     L.pop(); drawScene(false);
   });
   $('runIon').onclick = runAnim;
-  $('rstIon').onclick = () => { if (ch) ch.stop(); L.pop(); drawScene(false); };
+  $('rstIon').onclick = () => { if (ch) ch.clear(); L.pop(); drawScene(false); };
   drawScene(false);
 })();
 

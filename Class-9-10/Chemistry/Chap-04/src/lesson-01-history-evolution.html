@@ -19,7 +19,7 @@
   }
   .pkey small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
   .pkey.hi, .pkey.hi:hover:not(:disabled) { background: #fef3c7; border-color: #f59e0b; color: #92400e; transform: translateY(-2px); }
-  .pkey.match, .pkey.match:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .pkey.twin, .pkey.twin:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #166534; }
   .slow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 0.86rem; cursor: pointer; color: var(--ink); }
   .slow-pill.on, .slow-pill.on:hover:not(:disabled) { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
   @media (max-width: 560px) {
@@ -61,7 +61,7 @@
   <div class="tri-tabs" id="triTabs">
     <button class="on" data-t="0">🧪 Cl – Br – I (প্রথম ত্রয়ী!)</button>
     <button data-t="1">⚡ Li – Na – K</button>
-    <button data-t="2">🪨 Ca – Sr – Ba</button>
+    <button data-t="2">⛰️ Ca – Sr – Ba</button>
   </div>
   <div class="lab-stage" style="text-align:center">
     <div class="stage-pill" id="triPill">⚖️ প্রথম ত্রয়ী: (Cl + I) ÷ ২ ≈ Br!</div>
@@ -217,8 +217,8 @@ const $ = L.$, BN = L.BN;
     $('eraPill').textContent = `🕰️ ${e.year} সাল · ${e.name} (${e.count})`;
     $('eraSvg').innerHTML = `
       <rect x="10" y="10" width="380" height="185" rx="18" fill="${e.bg}" stroke="${e.col}" stroke-width="2"/>
-      <rect x="75" y="18" width="250" height="24" rx="12" fill="${e.col}"/>
-      <text x="200" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${e.year} · ${e.name} — ${e.rule}</text>
+      <rect x="22" y="18" width="356" height="24" rx="12" fill="${e.col}"/>
+      <text x="200" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#fff">${e.year} · ${e.name} — ${e.rule}</text>
       ${e.art}
       <text x="200" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">দেখা হয়েছে: ${BN(seen.size)} / ৫ জন বিজ্ঞানী</text>`;
     L.say($('eraOut'), e.detail, seen.size === 5 ? 'good' : 'info');
@@ -280,10 +280,10 @@ const $ = L.$, BN = L.BN;
   const btns = OCT.map(([sym, note, m], idx) => {
     const b = L.h('button', 'pkey', `${sym}<small>${note}</small>`);
     b.onclick = () => {
-      btns.forEach(x => x.classList.remove('hi', 'match'));
+      btns.forEach(x => x.classList.remove('hi', 'twin'));
       const pair = idx < 7 ? idx + 7 : idx - 7;
       b.classList.add('hi');
-      btns[pair].classList.add('match');
+      btns[pair].classList.add('twin');
       L.tone([NOTES[idx % 7], NOTES[(idx % 7) + 1] || 523], 'triangle', 0.1, 0.11);
       const a = OCT[Math.min(idx, pair)], c = OCT[Math.max(idx, pair)];
       L.say($('octOut'), `🎹 <b>নিউল্যান্ডের অষ্টক মিল!</b> <b>${a[0]}</b> (ভর ${BN(a[2])}) থেকে গুনে ৮ম মৌল <b>${c[0]}</b> (ভর ${BN(c[2])}) — দুজনের রাসায়নিক ধর্ম একই রকম! (তখন নিষ্ক্রিয় গ্যাস He, Ne, Ar আবিষ্কৃত হয়নি!)`, 'good');
@@ -344,7 +344,7 @@ const $ = L.$, BN = L.BN;
   }
 
   function runSwap(targetMode) {
-    if (anim) anim.stop();
+    if (anim) anim.clear();
     if (targetMode === mode) { renderStatic(targetMode); return; }
     const fx = svg.querySelector('#arkFx'), cL = svg.querySelector('#cardL'), cR = svg.querySelector('#cardR');
     if (!cL || !cR) { renderStatic(targetMode); return; }
