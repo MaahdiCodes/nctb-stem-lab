@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৯: ল্যাব প্র্যাকটিক্যাল, সমীকরণ সমতা ও টেক্সটাইল ETP কেস স্টাডি</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #e9d5ff; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #9333ea; color: #fff; border-color: #6b21a8; }
+  .etp-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 8px; margin: 10px 0; }
+  .etp-card { background: #fff; border: 2px solid #e9d5ff; border-radius: 14px; padding: 10px; font-size: 0.85rem; }
+  .etp-card b { display: block; color: #6b21a8; margin-bottom: 3px; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔬 পাতা ১ · বইয়ের একক কাজ (পৃ. ২১৭): চোখে দেখা পরিবর্তন ও আয়নিক সমীকরণ!</span>
+  <h2>ল্যাবের ৩টি চমৎকার পরীক্ষা — চোখে কী দেখবে আর আয়নিক সমীকরণ কী?</h2>
+  <p>বই পৃ. ২১৭-এর একক কাজে ৩টি দারুণ পরীক্ষা দেওয়া আছে। নিচে প্রতিটিতে চাপ দিয়ে চোখে দেখা পরিবর্তন ও মূল আয়নিক সমীকরণ দেখে নাও:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="t1">১. লঘু H₂SO₄ + লোহার গুঁড়া</button>
+      <button class="pill-btn" id="t2">২. লঘু HCl + কঠিন Na₂CO₃</button>
+      <button class="pill-btn" id="t3">৩. CuSO₄ + অ্যামোনিয়া (NH₃) দ্রবণ</button>
+    </div>
+    <svg id="actSvg" viewBox="0 0 380 184" aria-label="বই পৃ. ২১৭ একক কাজ ৩টি পরীক্ষা"></svg>
+  </div>
+  <div class="box good" id="actOut"></div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ২ · অধ্যায় ৯-এর ৫টি মূল সমীকরণ ব্যালেন্সার!</span>
+  <h2>পরমাণুর দাঁড়িপাল্লা সমান করো — প্রশমন, অধঃক্ষেপ ও অ্যামোনিয়া সমীকরণ!</h2>
+  <p>সামনের সংখ্যাগুলো (▲▼) বাড়িয়ে-কমিয়ে অধ্যায় ৯-এর সবচেয়ে গুরুত্বপূর্ণ ৫টি সমীকরণ নিজে সমতা করো:</p>
+  <div id="bal9"></div>
+</section>
+
+<section>
+  <span class="step-badge">🏭 পাতা ৩ · টেক্সটাইল ও ডায়িং মিল ETP কেস স্টাডি (সৃজনশীল ২, পৃ. ২৩২!)</span>
+  <h2>রং ও H₂SO₄-যুক্ত বর্জ্য জলাশয়ে পড়ছে — তুমি রসায়নবিদ হিসেবে কী পরামর্শ দেবে?</h2>
+  <p>বইয়ের সৃজনশীল ২ (পৃ. ২৩২): একটি টেক্সটাইল মিল ও ডায়িং শিল্প রং এবং <b>সালফিউরিক এসিডযুক্ত বর্জ্য</b> সরাসরি নিকটস্থ জলাশয়ে ফেলছে, ফলে মাছ ও জলজ প্রাণী বাঁচতে পারছে না! ETP-র ৪টি ধাপ চালিয়ে জলাশয়কে বাঁচাও:</p>
+
+  <div class="lab-stage" style="text-align:center">
+    <svg id="etpSvg" viewBox="0 0 380 148" aria-label="টেক্সটাইল ETP এসিড প্রশমন প্ল্যান্ট"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="runEtp">🧪 ETP চালু করো (CaO / CaCO₃ দিয়ে H₂SO₄ প্রশমন!)</button>
+      <button id="rstEtp">↺ কাঁচা এসিড বর্জ্য (pH ২.০)</button>
+    </div>
+  </div>
+  <div class="box info" id="etpNote">👆 «🧪 ETP চালু করো» চেপে দেখো কীভাবে pH ২.০-এর মারাত্মক অম্লীয় বর্জ্যকে pH ৭.০-এর নিরাপদ পানিতে রূপান্তর করা হয়!</div>
+
+  <div class="etp-steps">
+    <div class="etp-card"><b>১. এসিড প্রশমন</b>বর্জ্যের H2SO4-কে চুন (CaO) বা চুনাপাথর (CaCO3) দিয়ে প্রশমিত করে pH 6.5–8.5-এ আনা।</div>
+    <div class="etp-card"><b>২. রং ও ভারী ধাতু দূরীকরণ</b>ফিটকিরি ও শোষণ ফিল্টার দিয়ে রং ও বিষাক্ত ভারী ধাতু (Cr, Pb) অধঃক্ষিপ্ত করে ছাঁকন।</div>
+    <div class="etp-card"><b>৩. তাপমাত্রা ও BOD কমানো</b>কুলিং ট্যাঙ্কে ঠান্ডা করে ও অক্সিজেন (Aeration) চালিয়ে BOD/COD নিরাপদ মাত্রায় আনা।</div>
+    <div class="etp-card"><b>৪. চিমনি স্ক্রাবার</b>কারখানার ধোঁয়ার SO2/NO2 শোধন করে আশেপাশে এসিড বৃষ্টি (pH ≤ 4) প্রতিরোধ করা!</div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (প্রাকৃতিক নির্দেশক ও ETP সমীকরণ)</span>
+  <h2>নিজে যাচাই করো!</h2>
+  <div id="solve9"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>ল্যাব মাস্টারি কুইজ!</h2>
+  <div id="q9"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: প্রাকৃতিক ফুল-সবজির (লাল বাঁধাকপি, জবা) রস কীভাবে pH পেপারের মতো রঙ বদলায়?</summary>
+    <p>লাল বাঁধাকপি, বিট, লালশাক ও রক্তজবা ফুলে থাকে <b>অ্যান্থোসায়ানিন (Anthocyanin)</b> নামক প্রাকৃতিক জৈব রঞ্জক! এসিড দ্রবণে (H^+ বেশি) এর অণুর গঠন বদলে <b>লাল/গোলাপি</b> হয়, নিরপেক্ষ পানিতে <b>বেগুনি</b> থাকে এবং ক্ষারীয় দ্রবণে (OH^- বেশি) তা <b>নীল-সবুজ বা হলুদ</b> হয়ে যায়! ঠিক একই নীতিতে ল্যাবের ফেনলফথ্যালিন ও মিথাইল অরেঞ্জও কাজ করে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>সৃজনশীল ২গ (পৃ. ২৩২): <b>“টেক্সটাইল ও ডায়িং শিল্পের বর্জ্য পরিশোধনাগারে (ETP) এসিড দূষণ নিয়ন্ত্রণে তোমার যৌক্তিক পরামর্শ দাও।”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (সৃজনশীল ২গ):</b><br>
+      ১. সরাসরি জলাশয়ে না ফেলে বাধ্যতামূলক <b>ETP ট্যাঙ্কে</b> সংগ্রহ করতে হবে।<br>
+      ২. বর্জ্যের H2SO4-কে সস্তা ক্ষারক যেমন <b>চুন (CaO) বা চুনাপাথর (CaCO3)</b> দিয়ে প্রশমিত করতে হবে: <b>H2SO4 + CaO -> CaSO4 + H2O</b> (অথবা <b>H2SO4 + CaCO3 -> CaSO4 + H2O + CO2</b>), যাতে pH নিরপেক্ষ (6.5–8.0) হয়।<br>
+      ৩. ফিটকিরি/ছাঁকনে রং ও ভারী ধাতু সরিয়ে, ঠান্ডা করে এবং pH মিটার ও BOD/COD পরীক্ষা করে নিরাপদ হলে তবেই জলাশয়ে ছাড়তে হবে!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-08-practice.html">পরের পাঠ: পরীক্ষার প্রস্তুতি (বইয়ের সব MCQ, CQ ও ফ্ল্যাশকার্ড) →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l7', title: 'ল্যাব প্র্যাকটিক্যাল, সমীকরণ সমতা ও টেক্সটাইল ETP কেস স্টাডি', tag: 'অধ্যায় ৯ · মূল পাঠ ৯ (পৃ. ২১৭, ২২০, ২২৯–২৩০)', color: '#9333ea', maxStars: 4, next: 'lesson-08-practice.html' });
+
+/* Page 1: Textbook p.217 Individual Activities */
+const ACTS = {
+  t1: {
+    title: '১. Fe(s) + H₂SO₄(aq) → FeSO₄(aq) + H₂(g)↑',
+    col: '#16a34a', liq: '#bbf7d0', bub: '#4ade80',
+    visual: 'হালকা সবুজ দ্রবণ + H₂ বুদ্বুদ!',
+    out: '🧪 <b>চোখে দেখা পরিবর্তন:</b> বর্ণহীন H2SO4-এ লোহার গুঁড়া দিলে প্রবল <b>বুদ্বুদ (H2 গ্যাস)</b> ওঠে এবং দ্রবণটি <b>হালকা সবুজ (FeSO4)</b> হয়ে যায়!<br>⚡ <b>আয়নিক সমীকরণ:</b> <b>Fe(s) + 2H^+(aq) -> Fe^2+(aq) + H2(g)↑</b>'
+  },
+  t2: {
+    title: '২. Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O + CO₂(g)↑',
+    col: '#dc2626', liq: '#fee2e2', bub: '#94a3b8',
+    visual: 'তীব্র ফেনাসহ CO₂ বুদ্বুদ!',
+    out: '🫧 <b>চোখে দেখা পরিবর্তন:</b> কঠিন Na2CO3 দ্রুত দ্রবীভূত হয়ে তীব্র বুদ্বুদ আকারে বর্ণহীন <b>CO2 গ্যাস</b> বের হয় (যা চুনের পানিকে ঘোলা করে)!<br>⚡ <b>আয়নিক সমীকরণ:</b> <b>CO3^2-(s) + 2H^+(aq) -> H2O(l) + CO2(g)↑</b>'
+  },
+  t3: {
+    title: '৩. CuSO₄(aq) + 2NH₄OH(aq) → Cu(OH)₂↓ + (NH₄)₂SO₄(aq)',
+    col: '#2563eb', liq: '#bae6fd', bub: '#38bdf8',
+    visual: 'হালকা নীল Cu(OH)₂↓ অধঃক্ষেপ!',
+    out: '🎨 <b>চোখে দেখা পরিবর্তন:</b> নীল CuSO4 দ্রবণে অল্প NH3 দ্রবণ দিলে <b>হালকা নীল Cu(OH)2↓ অধঃক্ষেপ</b> পড়ে (আর অতিরিক্ত NH3 দিলে তা দ্রবীভূত হয়ে গাঢ় নীল [Cu(NH3)4]^2+ হয়)!<br>⚡ <b>আয়নিক সমীকরণ:</b> <b>Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s)↓</b>'
+  }
+};
+const actSvg = L.$('actSvg'), actOut = L.$('actOut');
+const seenAct = new Set();
+
+function showAct(k) {
+  seenAct.add(k);
+  const a = ACTS[k];
+  ['t1', 't2', 't3'].forEach(x => L.$(x).classList.toggle('on', x === k));
+  actSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="172" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+    <rect x="28" y="10" width="324" height="22" rx="11" fill="${a.col}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#fff">${a.title}</text>
+    <rect x="136" y="76" width="108" height="78" rx="18" fill="${a.liq}"/>
+    ${k === 't3' ? `<ellipse cx="190" cy="144" rx="44" ry="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>` : ''}
+    <path d="M134 52 V136 A56 24 0 0 0 246 136 V52" fill="none" stroke="#334155" stroke-width="3"/>
+    <text x="190" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">${a.visual}</text>
+    <g id="aFx"></g>
+  `;
+  if (k !== 't3') {
+    for (let i = 0; i < 6; i++) M.rise(actSvg.querySelector('#aFx'), 154 + i * 14, 134, { dy: -54, r: 4, color: a.bub, dur: 700 + i * 110 });
+  }
+  actOut.innerHTML = a.out;
+  L.fmtTree(actOut);
+  if (seenAct.size === 3) L.star('act3', 'একক কাজের ৩ পরীক্ষা জয়!');
+}
+['t1', 't2', 't3'].forEach(k => { L.$(k).onclick = () => { L.pop(); showAct(k); }; });
+showAct('t1');
+
+/* Page 2: Interactive Equation Balancer */
+L.balancer(L.$('bal9'), [
+  { title: 'এন্টাসিড প্রশমন (পৃ. ২২৩)', L: ['Al(OH)3', 'HCl'], R: ['AlCl3', 'H2O'], hint: 'ডানে ৩টি Cl আছে, তাই HCl-এর সামনে 3 দাও এবং H2O-এর সামনে 3!', done: 'Al(OH)3 + 3HCl → AlCl3 + 3H2O!' },
+  { title: 'লালচে বাদামি অধঃক্ষেপ (পৃ. ২১৬)', L: ['Fe(NO3)3', 'NaOH'], R: ['Fe(OH)3', 'NaNO3'], hint: '৩টি OH⁻ ও ৩টি NO₃⁻ মেলাতে NaOH ও NaNO₃-এর সামনে 3 বসাও!', done: 'Fe(NO3)3 + 3NaOH → Fe(OH)3↓ + 3NaNO3!' },
+  { title: 'অ্যামোনিয়া গ্যাস প্রস্তুতি (পৃ. ২১৭)', L: ['NH4Cl', 'CaO'], R: ['NH3', 'CaCl2', 'H2O'], hint: 'CaCl₂-এ ২টি Cl আছে, তাই NH₄Cl ও NH₃-এর সামনে 2 দাও!', done: '2NH4Cl + CaO → 2NH3↑ + CaCl2 + H2O!' },
+  { title: 'সালফিউরিক এসিড প্রশমন (পৃ. ২২৩)', L: ['H2SO4', 'NaOH'], R: ['Na2SO4', 'H2O'], hint: 'Na₂SO₄-এ ২টি Na, তাই NaOH ও H₂O-এর সামনে 2 বসাও!', done: 'H2SO4 + 2NaOH → Na2SO4 + 2H2O!' },
+  { title: 'বাইকার্বনেট + H2SO4 (পৃ. ২১১)', L: ['NaHCO3', 'H2SO4'], R: ['Na2SO4', 'H2O', 'CO2'], hint: 'Na₂SO₄-এর জন্য 2NaHCO₃, আর তা থেকে 2H₂O ও 2CO₂!', done: '2NaHCO3 + H2SO4 → Na2SO4 + 2H2O + 2CO2↑!' }
+], 'bal9_');
+
+/* Page 3: Textile ETP Interactive Plant */
+const etpSvg = L.$('etpSvg'), etpNote = L.$('etpNote');
+function drawEtp(clean) {
+  etpSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="136" rx="14" fill="${clean ? '#f0fdf4' : '#fef2f2'}" stroke="${clean ? '#86efac' : '#fca5a5'}" stroke-width="1.5"/>
+    <!-- Factory -->
+    <rect x="18" y="42" width="76" height="68" rx="8" fill="#475569"/>
+    <text x="56" y="70" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">টেক্সটাইল ও</text>
+    <text x="56" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">ডায়িং মিল</text>
+    <text x="56" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#fca5a5">H₂SO₄ + রং</text>
+
+    <!-- Pipe to ETP -->
+    <line x1="94" y1="76" x2="132" y2="76" stroke="#dc2626" stroke-width="6" stroke-dasharray="5 3" class="flow-dash"/>
+
+    <!-- ETP Tank -->
+    <rect x="132" y="34" width="112" height="84" rx="12" fill="${clean ? '#dcfce7' : '#fee2e2'}" stroke="${clean ? '#16a34a' : '#dc2626'}" stroke-width="2.2"/>
+    <text x="188" y="54" text-anchor="middle" font-size="9.8" font-weight="800" fill="${clean ? '#166534' : '#991b1b'}">ETP পরিশোধনাগার</text>
+    <text x="188" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">${clean ? 'CaO + H₂SO₄ → CaSO₄' : '⚠️ ETP বন্ধ!'}</text>
+    <text x="188" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="${clean ? '#16a34a' : '#dc2626'}">pH: ${clean ? '৭.০ (নিরাপদ ✅)' : '২.০ (মারাত্মক অম্লীয়!)'}</text>
+
+    <!-- Pipe to River -->
+    <line x1="244" y1="76" x2="278" y2="76" stroke="${clean ? '#16a34a' : '#dc2626'}" stroke-width="6" stroke-dasharray="5 3" class="flow-dash"/>
+
+    <!-- River -->
+    <rect x="278" y="42" width="84" height="68" rx="10" fill="${clean ? '#bae6fd' : '#fecaca'}" stroke="${clean ? '#0284c7' : '#dc2626'}" stroke-width="2"/>
+    <text x="320" y="74" text-anchor="middle" font-size="20">${clean ? '🐟🌿' : '☠️'}</text>
+    <text x="320" y="98" text-anchor="middle" font-size="9" font-weight="800" fill="${clean ? '#0369a1' : '#991b1b'}">${clean ? 'মাছ নিরাপদ!' : 'মাছ মারা যাচ্ছে!'}</text>
+
+    <text x="190" y="132" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">${clean ? 'সৃজনশীল ২(গ): ETP-তে CaO/CaCO₃ দিয়ে এসিড প্রশমন ও ছাঁকনে জলাশয় রক্ষা পায়!' : 'pH < ৪.৫ হওয়ায় জলাশয় জলজ প্রাণীর বসবাসের অযোগ্য হয়ে পড়েছে!'}</text>
+  `;
+}
+L.$('runEtp').onclick = () => {
+  L.win('etp', 'টেক্সটাইল ETP ডিজাইন জয়!'); drawEtp(true);
+  L.say(etpNote, '✅ <b>অভিনন্দন!</b> ETP-তে চুন (CaO) বা CaCO3 দিয়ে H2SO4 প্রশমিত করে pH ৭.০ করায় নদীর মাছ ও জলজ প্রাণী নিরাপদ হয়েছে!', 'good');
+};
+L.$('rstEtp').onclick = () => { L.pop(); drawEtp(false); };
+drawEtp(false);
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve9'), [
+  {
+    q: 'রসায়ন বইয়ের সৃজনশীল ১(ক) (পৃ. ২৩২): নাইট্রোজেন ডাই-অক্সাইড (<b>NO2</b>) গ্যাসের বর্ণ কী (বাংলায় লেখো)?',
+    ans: 'লালচে বাদামি', accept: ['বাদামি', 'লালচেবাদামি', 'লালচে-বাদামি'], placeholder: 'যেমন: লালচে বাদামি',
+    hint: 'লালচে বাদামি বর্ণের ঝাঁজালো গ্যাস!',
+    work: 'NO2 গ্যাসের বর্ণ <b>লালচে বাদামি</b> (Reddish brown)!'
+  },
+  {
+    q: '<b>H2SO4 + CaO -> CaSO4 + H2O</b> — টেক্সটাইল ETP-তে <b>1 মোল H2SO4</b> প্রশমিত করতে কত মোল <b>CaO</b> লাগে?',
+    ans: 1, unit: 'মোল CaO', placeholder: 'সংখ্যা লেখো',
+    hint: 'সমীকরণটি ইতিমধ্যেই ১ : ১ অনুপাতে সমতাকৃত!',
+    work: '১ মোল H2SO4 প্রশমিত করতে ঠিক <b>1 মোল CaO</b> লাগে!'
+  }
+], 'sol9', 'ল্যাব ও ETP যাচাই জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q9'), [
+  [
+    'লঘু সালফিউরিক এসিডে আয়রন গুঁড়া (Fe) যোগ করলে কোন গ্যাস ও কোন রঙের দ্রবণ উৎপন্ন হয়?',
+    ['হাইড্রোজেন গ্যাস (H2↑) ও হালকা সবুজ FeSO4 দ্রবণ', 'CO2 গ্যাস ও লাল দ্রবণ', 'NH3 গ্যাস ও নীল দ্রবণ', 'কোনো বিক্রিয়া হয় না'],
+    'বই পৃ. ২১৭ একক কাজ: Fe + H2SO4 → FeSO4 (হালকা সবুজ) + H2↑!',
+    'সক্রিয় ধাতু + লঘু এসিড = লবণ + কোন গ্যাস?'
+  ],
+  [
+    'নিচের কোন ফুল বা সবজি দিয়ে সহজেই বাড়িতে প্রাকৃতিক pH পেপার তৈরি করা যায়? (বই পৃ. ২৩০)',
+    ['লালশাক, লাল বাঁধাকপি, বিট, রক্তজবা, লাল গোলাপ বা ডালিয়া', 'সাদা চাল ও চিনি', 'শুধু লবণ ও তেল', 'বালি ও চুনাপাথর'],
+    'বই পৃ. ২৩০: রঙিন শাকসবজি (লালশাক, লাল বাঁধাকপি, বিট) বা রঙিন ফুল (রক্তজবা, লাল গোলাপ, ডালিয়া) সিদ্ধ নির্যাসে ফিল্টার পেপার ডুবিয়ে pH পেপার বানানো যায়!',
+    'রঙিন শাকসবজি ও ফুলের নির্যাসে অ্যান্থোসায়ানিন রঞ্জক থাকে!'
+  ],
+  [
+    'টেক্সটাইল ও ডায়িং মিলের সালফিউরিক এসিডযুক্ত বর্জ্য সরাসরি জলাশয়ে পড়লে জলাশয়ের পানির pH কেমন হবে?',
+    ['4.5 এর চেয়ে অনেক কম (তীব্র অম্লীয়)', '7.0 (নিরপেক্ষ)', '11.0 (ক্ষারীয়)', '14.0 (অতি ক্ষারীয়)'],
+    'H2SO4 তীব্র এসিড হওয়ায় জলাশয়ের পানির pH 4.5-এর নিচে নেমে যায় এবং মাছ ও জলজ প্রাণী মারা যায়!',
+    'তীব্র এসিড মেশালে pH বাড়ে না কমে?'
+  ]
+], 'quiz9', 'পাঠ ৯ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

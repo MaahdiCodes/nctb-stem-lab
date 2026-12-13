@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৮: পানিদূষণ, BOD-COD ও পানি বিশুদ্ধকরণের ৪ পদ্ধতি</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #99f6e4; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #0f766e; color: #fff; border-color: #115e59; }
+  .pur-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 10px 0; }
+  .pur-card { background: #fff; border: 2px solid #99f6e4; border-radius: 15px; padding: 11px; font-size: 0.86rem; }
+  .pur-card b { display: block; color: #0f766e; font-size: 0.95rem; margin-bottom: 3px; }
+  .sl-row { display: flex; align-items: center; gap: 10px; margin: 6px 8px; font-size: 0.88rem; font-weight: 700; }
+  .sl-row input { flex: 1; accent-color: #0f766e; }
+  @media (max-width: 540px) { .pur-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">☠️ পাতা ১ · পানিদূষণ, ভারী ধাতু ও আর্সেনিক সতর্কতা (বই পৃ. ২২৬–২২৭)</span>
+  <h2>এক ফোঁটা দূষিত পানি কীভাবে নদী, মাছ আর মানুষের জীবন বিপন্ন করে?</h2>
+  <p>গৃহস্থালি ও পয়ঃবর্জ্য, হাসপাতালের বর্জ্য, কৃষি সার-কীটনাশক এবং কলকারখানার রাসায়নিক বর্জ্য পানিকে দূষিত করছে:</p>
+
+  <div class="box warn">
+    ☠️ <b>২টি প্রাণঘাতী পানিদূষক (পৃ. ২২৭):</b><br>
+    ১. <b>ভারী ধাতু:</b> শিল্পবর্জ্যে থাকা <b>লেড (Pb), ক্যাডমিয়াম (Cd), মার্কারি (Hg), ক্রোমিয়াম (Cr)</b> মানুষের শরীরে <b>ক্যান্সারের</b> মতো কঠিন রোগ সৃষ্টি করে!<br>
+    ২. <b>আর্সেনিক (As):</b> অগভীর নলকূপে অতিরিক্ত পানি উত্তোলন ও খননের ফলে ভূ-গর্ভস্থ পানিতে বিষাক্ত <b>আর্সেনিক</b> পাওয়া যায় — মাত্রার অতিরিক্ত আর্সেনিকযুক্ত পানি পান করলে <b>মৃত্যু</b> পর্যন্ত হতে পারে!
+  </div>
+
+  <div class="box tip">
+    ♻️ <b>দূষণ নিয়ন্ত্রণের ৩টি উপায় (পৃ. ২২৭):</b><br>
+    • পচনশীল গৃহস্থালি ও পয়ঃবর্জ্য থেকে <b>বায়োগ্যাস প্ল্যান্ট</b> স্থাপন → জ্বালানি গ্যাস + জৈব সার!<br>
+    • পরিবেশ অধিদপ্তরের আইনে প্রতিটি শিল্পকারখানায় <b>বর্জ্য পরিশোধনাগার (ETP)</b> বাধ্যতামূলক!<br>
+    • সবচেয়ে কার্যকর উপায়: <b>সংগঠিত জনসচেতনতা ও জনমত</b>!
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (জীবনরক্ষাকারী সতর্কতা, পৃ. ২২৮!):</b> তুমি জানতে পারলে একটি নলকূপের পানিতে <b>আর্সেনিক</b> আছে। ১৫–২০ মিনিট ধরে ফুটালে কি সেই পানি পান করার জন্য নিরাপদ হবে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">কখনই না! আর্সেনিকযুক্ত পানি ফুটালে তা আরও ক্ষতিকর হয়!</button>
+      <button id="g2">হ্যাঁ, ২০ মিনিট ফুটালে আর্সেনিক উড়ে যাবে!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · পানির বিশুদ্ধতা, তাপদূষণ, pH ও BOD-COD ল্যাব (পৃ. ২২৭–২২৮)</span>
+  <h2>একই পানির নমুনায় কেন সর্বদা COD &gt; BOD হয়? — লাইভ অক্সিজেন মিটার!</h2>
+  <p><b>BOD (Biological Oxygen Demand):</b> ১ লিটার পানির শুধু <b>পচনযোগ্য জৈব দূষক</b> অণুজীব দ্বারা ভাঙতে প্রয়োজনীয় অক্সিজেন।<br>
+  <b>COD (Chemical Oxygen Demand):</b> ১ লিটার পানির <b>সকল জৈব ও অজৈব দূষক</b> রাসায়নিকভাবে সম্পূর্ণ জারিত করতে প্রয়োজনীয় অক্সিজেন! <b>BOD ও COD যত বেশি, পানি তত বেশি দূষিত!</b></p>
+
+  <div class="lab-stage">
+    <svg id="bodSvg" viewBox="0 0 380 210" aria-label="BOD ও COD অক্সিজেন চাহিদা মিটার"></svg>
+    <div class="sl-row"><span>জৈব দূষক (পচনযোগ্য):</span><input type="range" id="slOrg" min="2" max="50" value="12"><b id="vOrg" style="min-width:66px;text-align:right">১২ mg/L</b></div>
+    <div class="sl-row"><span>অজৈব/রাসায়নিক দূষক:</span><input type="range" id="slInorg" min="2" max="50" value="15"><b id="vInorg" style="min-width:66px;text-align:right">১৫ mg/L</b></div>
+  </div>
+  <div class="box info" id="bodNote">👆 দুটি স্লাইডার বদলে দেখো — যেকোনো পানিতে <b>COD</b> সর্বদা <b>BOD</b> অপেক্ষা বড় হয়!</div>
+
+  <div class="box tip" style="margin-top:10px;font-size:0.88rem">
+    🌡️ <b>তাপদূষণ ও পানির নিরাপদ pH (পৃ. ২২৭–২২৮):</b><br>
+    • গ্রীষ্মকালে পানির তাপমাত্রা সাধারণত <b>30–35°C</b> (কখনো 40°C)। বিদ্যুৎকেন্দ্র বা বয়লারের গরম পানি জলাশয়ে ছাড়লে তাপমাত্রা কয়েক ডিগ্রি বেড়ে <b>তাপদূষণ</b> ঘটে!<br>
+    • পানির pH <b>4.5 এর কম</b> বা <b>9.5 এর বেশি</b> হলে তা জলজ জীবের বসবাসের অযোগ্য হয়ে পড়ে!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🚰 পাতা ৩ · পানি বিশুদ্ধকরণের ৪টি পদ্ধতি (পৃ. ২২৮–২২৯)</span>
+  <h2>বইয়ের ৪টি বিশুদ্ধকরণ পদ্ধতি (ক্লিক করে পরীক্ষা করো!)</h2>
+  <div class="pur-grid">
+    <div class="pur-card"><b>১. ক্লোরিনেশন (Chlorination)</b>পানিকে জীবাণুমুক্ত করার <b>সবচেয়ে সহজ উপায়</b>! ব্লিচিং পাউডার যোগ করলে উৎপন্ন ক্লোরিন জারণের মাধ্যমে জীবাণু ধ্বংস করে; পরে ছেঁকে নিতে হয়।</div>
+    <div class="pur-card"><b>২. ফুটানো (Boiling)</b>কমপক্ষে <b>১৫ থেকে ২০ মিনিট</b> ফুটালে পানি জীবাণুমুক্ত হয়। <span style="color:#b91c1c"><b>সতর্কতা: আর্সেনিকযুক্ত পানি ফুটালে আরও ক্ষতিকর হয়!</b></span></div>
+    <div class="pur-card"><b>৩. থিতানো (Sedimentation)</b>১ বালতি পানিতে <b>১ চামচ ফিটকিরি [K2SO4·Al2(SO4)3·24H2O]</b> গুঁড়া দিয়ে আধা ঘণ্টা রাখলে অদ্রবণীয় ময়লা তলায় জমে!</div>
+    <div class="pur-card"><b>৪. ছাঁকন (Filtration)</b>বাজারে প্রচলিত আধুনিক ফিল্টার দিয়ে ছেঁকে জীবাণু, <b>আর্সেনিক</b> ও অন্যান্য দূষক দূর করে বিশুদ্ধ পানি পাওয়া যায়!</div>
+  </div>
+
+  <div id="sortPur"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (BOD/COD ও পানির মানদণ্ড)</span>
+  <h2>নিজে হিসাব ও যাচাই করো!</h2>
+  <div id="solve8"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>পানিদূষণ ও বিশুদ্ধকরণ চ্যালেঞ্জ!</h2>
+  <div id="q8"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ফিটকিরি (Al³⁺) কীভাবে ঘোলা ময়লা থিতিয়ে দেয় (কোয়াগুলেশন) ও DO কী?</summary>
+    <p>নদীর ঘোলা পানির সূক্ষ্ম কাদামাটির কণাগুলো ঋণাত্মক চার্জযুক্ত থাকায় একে অপরকে বিকর্ষণ করে ভেসে থাকে। ফিটকিরির <b>Al^3+</b> আয়ন সেই ঋণাত্মক চার্জ প্রশমিত করে কণাগুলোকে একত্রে ভারী দলা (Coagulation/Flocculation) বানিয়ে আধা ঘণ্টায় বালতির তলায় নামিয়ে আনে! আর পানিতে দ্রবীভূত অক্সিজেনকে বলে <b>DO (Dissolved Oxygen)</b> — মাছ বাঁচার জন্য DO কমপক্ষে <b>4–6 mg/L</b> থাকা জরুরি (BOD বাড়লে DO কমে মাছ মারা যায়!)।</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>একজন ছাত্র বলল: <b>“একই পুকুরের পানির BOD হলো 18 mg/L এবং COD হলো 10 mg/L!”</b> তার পরিমাপে কোথায় ভুল আছে বুঝিয়ে বলো!</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (বই পৃ. ২২৮):</b><br>
+      এই মান অসম্ভব! কারণ <b>BOD</b> মাপে কেবল অণুজীব দ্বারা পচনযোগ্য <b>জৈব দূষক</b> ভাঙতে প্রয়োজনীয় অক্সিজেন; কিন্তু <b>COD</b> মাপে পচনযোগ্য ও অপচনযোগ্য <b>সকল জৈব ও অজৈব দূষক</b> রাসায়নিকভাবে সম্পূর্ণ জারিত করতে প্রয়োজনীয় অক্সিজেন! তাই একই পানির নমুনার জন্য <b>সর্বদা COD &gt; BOD</b> হবে (কখনই BOD &gt; COD হতে পারে না)!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-07-acid-base-lab-mastery.html">পরের পাঠ: ল্যাব প্র্যাকটিক্যাল, সমীকরণ সমতা ও টেক্সটাইল ETP কেস স্টাডি →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l6', title: 'পানিদূষণ, BOD-COD ও পানি বিশুদ্ধকরণের ৪ পদ্ধতি', tag: 'অধ্যায় ৯ · মূল পাঠ ৮ (পৃ. ২২৬–২২৯)', color: '#0f766e', maxStars: 4, next: 'lesson-07-acid-base-lab-mastery.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! বই পৃ. ২২৮: পানি ফুটালে জীবাণু মরে ঠিকই, কিন্তু পানি বাষ্প হয়ে উড়ে যাওয়ায় অবশিষ্ট পানিতে আর্সেনিকের ঘনমাত্রা আরও বেড়ে যায় — ফলে <b>আর্সেনিকযুক্ত পানি ফুটালে আরও ক্ষতিকর হয়!</b>', 'good');
+};
+L.$('g2').onclick = () => {
+  L.bad();
+  L.say(gOut, '⚠️ খুব বিপজ্জনক ভুল! আর্সেনিক ফুটালে উড়ে যায় না, বরং পানি কমে গিয়ে আর্সেনিক আরও ঘন ও ক্ষতিকর হয়ে যায়! আর্সেনিক সরাতে বিশেষ <b>ফিল্টার</b> দরকার!', 'warn');
+};
+
+/* Page 2: BOD vs COD Live Meter */
+const bodSvg = L.$('bodSvg'), slOrg = L.$('slOrg'), slInorg = L.$('slInorg'), vOrg = L.$('vOrg'), vInorg = L.$('vInorg'), bodNote = L.$('bodNote');
+let bodMoves = 0;
+
+function drawBod() {
+  const org = +slOrg.value, inorg = +slInorg.value;
+  const bod = org, cod = org + inorg;
+  vOrg.textContent = L.BN(org) + ' mg/L';
+  vInorg.textContent = L.BN(inorg) + ' mg/L';
+
+  const status = cod <= 20 ? { t: '✅ তুলনামূলক পরিষ্কার পানি (মাছের জন্য ভালো)', c: '#16a34a' }
+    : cod <= 55 ? { t: '⚠️ মাঝারি দূষিত পানি (অক্সিজেন কমছে!)', c: '#d97706' }
+    : { t: '☠️ মারাত্মক দূষিত পানি (BOD ও COD অত্যন্ত বেশি!)', c: '#dc2626' };
+
+  const wBod = Math.min(220, bod * 2.1);
+  const wCod = Math.min(220, cod * 2.1);
+
+  bodSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="198" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+    <rect x="26" y="10" width="328" height="22" rx="11" fill="${status.c}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">${status.t}</text>
+
+    <!-- BOD Bar -->
+    <text x="24" y="64" font-size="10.5" font-weight="800" fill="#0f766e">BOD (শুধু জৈব দূষক):</text>
+    <rect x="24" y="72" width="230" height="24" rx="8" fill="#e2e8f0"/>
+    <rect x="24" y="72" width="${wBod}" height="24" rx="8" fill="#0d9488"/>
+    <text x="264" y="88" font-size="12" font-weight="800" fill="#0f766e">${L.BN(bod)} mg/L</text>
+
+    <!-- COD Bar -->
+    <text x="24" y="122" font-size="10.5" font-weight="800" fill="#b91c1c">COD (সব জৈব + অজৈব দূষক):</text>
+    <rect x="24" y="130" width="230" height="24" rx="8" fill="#e2e8f0"/>
+    <rect x="24" y="130" width="${wBod}" height="24" rx="8" fill="#0d9488"/>
+    <rect x="${24 + wBod}" y="130" width="${Math.max(4, wCod - wBod)}" height="24" rx="6" fill="#dc2626"/>
+    <text x="264" y="146" font-size="12" font-weight="800" fill="#b91c1c">${L.BN(cod)} mg/L</text>
+
+    <rect x="34" y="166" width="312" height="26" rx="10" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="190" y="183" text-anchor="middle" font-size="10.5" font-weight="800" fill="#115e59">সর্বদা COD (${L.BN(cod)}) &gt; BOD (${L.BN(bod)}) · মান যত বেশি, দূষণ তত বেশি!</text>
+  `;
+}
+
+function onSl() {
+  bodMoves++;
+  drawBod();
+  if (bodMoves >= 3) {
+    L.star('bod', 'BOD ও COD ল্যাব জয়!');
+    L.say(bodNote, '✅ দারুণ! মনে রাখো: একই পানিতে <b>COD সর্বদা BOD অপেক্ষা বেশি</b> হয়, কারণ COD-তে জৈব ও অজৈব সব দূষকই অন্তর্ভুক্ত!', 'good');
+  }
+}
+slOrg.oninput = onSl; slInorg.oninput = onSl;
+drawBod();
+
+/* Page 3: Purification Sorter */
+L.sort(L.$('sortPur'), {
+  buckets: [
+    ['cl', '🧪 ক্লোরিনেশন / ফুটানো', '#0284c7'],
+    ['al', '🪨 ফিটকিরি থিতানো / ছাঁকন', '#16a34a']
+  ],
+  items: [
+    ['ব্লিচিং পাউডার দিয়ে জীবাণু ধ্বংস', 'cl', 'ক্লোরিনেশন — জীবাণুমুক্ত করার সবচেয়ে সহজ উপায়!', 'এতে ক্লোরিন জারণ ঘটিয়ে জীবাণু মারে!'],
+    ['১৫–২০ মিনিট ধরে ফুটিয়ে জীবাণু নাশ', 'cl', 'ফুটানো — জীবাণু মারে (তবে আর্সেনিকযুক্ত পানি নয়!)।', 'তাপ দিয়ে জীবাণু ধ্বংস!'],
+    ['১ বালতি পানিতে ১ চামচ ফিটকিরি (আধা ঘণ্টা)', 'al', 'থিতানো (Sedimentation) — অদ্রবণীয় ময়লা নিচে জমিয়ে দেয়!', 'ফিটকিরির সংকেত K₂SO₄·Al₂(SO₄)₃·24H₂O।'],
+    ['বিশেষ ফিল্টার দিয়ে আর্সেনিক ও জীবাণু দূরীকরণ', 'al', 'ছাঁকন (Filtration) — আর্সেনিক দূর করার নিরাপদ উপায়!', 'ফিল্টারে ছেঁকে নেওয়া হয়।']
+  ],
+  key: 'purSort',
+  starLabel: 'পানি বিশুদ্ধকরণ বাছাই জয়!'
+});
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve8'), [
+  {
+    q: 'পানিতে জীবাণু ধ্বংস করতে কমপক্ষে কত থেকে কত মিনিট ফুটাতে হয় — সর্বোচ্চ সংখ্যাটি লেখো (১৫ থেকে <b>?</b> মিনিট)?',
+    ans: 20, unit: 'মিনিট', placeholder: 'যেমন: 20',
+    hint: 'বই পৃ. ২২৮: কমপক্ষে ১৫ থেকে ২০ মিনিট!',
+    work: 'পানিকে কমপক্ষে <b>১৫ থেকে ২০ মিনিট</b> ধরে ফুটালে জীবাণুমুক্ত হয়!'
+  },
+  {
+    q: 'বই পৃ. ২২৮ অনুযায়ী পানির pH মান কত-এর কম হলে (<b>4.5</b>) এবং কত-এর বেশি হলে (<b>?</b>) তা জীবের বসবাসের অযোগ্য হয়ে পড়ে?',
+    ans: 9.5, tol: 0.1, placeholder: 'যেমন: 9.5',
+    hint: '4.5 থেকে 9.5 হলো নিরাপদ পরিসর!',
+    work: 'পানির pH <b>4.5</b>-এর কম এবং <b>9.5</b>-এর বেশি হলে জলজ জীব বাঁচতে পারে না!'
+  },
+  {
+    q: 'ফিটকিরির সংকেত <b>K2SO4·Al2(SO4)3·?H2O</b>-তে মোট কত অণু কেলাস পানি থাকে (বই পৃ. ২২৮)?',
+    ans: 24, unit: 'অণু H₂O', placeholder: 'যেমন: 24',
+    hint: 'চুবি্বশ অণু কেলাস পানি!',
+    work: 'ফিটকিরি = <b>K2SO4·Al2(SO4)3·24H2O</b> — এতে <b>24 অণু</b> কেলাস পানি থাকে!'
+  }
+], 'sol8', 'পানির বিশুদ্ধতা যাচাই জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q8'), [
+  [
+    'একই পানির নমুনার জন্য BOD এবং COD-এর মধ্যে সঠিক সম্পর্ক কোনটি?',
+    ['COD > BOD (COD সর্বদা বেশি)', 'BOD > COD', 'BOD = 0 হলে COD = 0', 'এদের কোনো সম্পর্ক নেই'],
+    'বই পৃ. ২২৮: BOD শুধু পচনযোগ্য জৈব দূষক মাপে, কিন্তু COD সকল জৈব ও অজৈব দূষক মাপে — তাই একই পানিতে COD > BOD!',
+    'কোনটি জৈব ও অজৈব উভয় দূষককেই জারিত করে?'
+  ],
+  [
+    'পানিকে জীবাণুমুক্ত করার সবচেয়ে সহজ উপায় কোনটি? (বই পৃ. ২২৮)',
+    ['ক্লোরিনেশন (ব্লিচিং পাউডার যোগ)', 'শুধু থিতানো', 'গরম পানি মেশানো', 'Na2CO3 যোগ করা'],
+    'বই পৃ. ২২৮: পানিকে জীবাণুমুক্ত করার সবচেয়ে সহজ উপায় হলো ক্লোরিনেশন — ব্লিচিং পাউডারের ক্লোরিন জীবাণু জারিত করে ধ্বংস করে!',
+    'বই পৃ. ২২৮-এ পানি বিশুদ্ধকরণের প্রথম পদ্ধতিটি কী?'
+  ],
+  [
+    'শিল্পকারখানার বর্জ্যে থাকা কোন ভারী ধাতুগুলো পানিতে মিশে ক্যান্সার সৃষ্টি করতে পারে?',
+    ['লেড (Pb), ক্যাডমিয়াম (Cd), মার্কারি (Hg), ক্রোমিয়াম (Cr)', 'সোডিয়াম ও পটাশিয়াম', 'ক্যালসিয়াম ও ম্যাগনেসিয়াম', 'হাইড্রোজেন ও হিলিয়াম'],
+    'বই পৃ. ২২৭: শিল্পবর্জ্যের Pb, Cd, Hg, Cr ভারী ধাতু মানবদেহে ক্যান্সারের মতো মারাত্মক রোগ সৃষ্টি করে!',
+    'বই পৃ. ২২৭-এর প্রথম অনুচ্ছেদের ৪টি ভারী ধাতু মনে করো!'
+  ],
+  [
+    'বিদ্যুৎ কেন্দ্রের যন্ত্রপাতি ঠান্ডা করার পানি বা বয়লারের গরম পানি সরাসরি জলাশয়ে ছাড়লে কোন দূষণ হয়?',
+    ['তাপদূষণ (Thermal Pollution)', 'শব্দদূষণ', 'আর্সেনিক দূষণ', 'প্লাস্টিক দূষণ'],
+    'বই পৃ. ২২৭–২২৮: জলাশয়ে গরম পানি ছাড়লে তাপমাত্রা কয়েক ডিগ্রি বেড়ে গিয়ে তাপদূষণ ঘটে এবং জলজ প্রাণীর ক্ষতি হয়!',
+    'গরম পানির কারণে পানির তাপমাত্রা বেড়ে যায়!'
+  ]
+], 'quiz8', 'পাঠ ৮ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

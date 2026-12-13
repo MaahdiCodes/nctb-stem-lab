@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: রাসায়নিক শক্তির রূপান্তর, পরিবেশ ও ইথানল জ্বালানি</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #bbf7d0; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #16a34a; color: #fff; border-color: #166534; }
+  .rx-card { background: #fff; border: 2px solid #86efac; border-radius: 16px; padding: 11px 13px; margin: 8px 0; font-size: 0.92rem; }
+  .acid-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .ac-item { background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 14px; padding: 10px; font-size: 0.86rem; }
+  .ac-item b { color: #991b1b; display: block; margin-bottom: 3px; }
+  @media (max-width: 540px) { .acid-list { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌿 পাতা ১ · রাসায়নিক শক্তির রূপান্তর ও সালোকসংশ্লেষণ (বই পৃ. ১৭৬–১৭৮)</span>
+  <h2>আতশবাজি, গাড়ি, টর্চ আর সবুজ পাতা — সবকিছুর মূলে রাসায়নিক শক্তি!</h2>
+  <p>পৃথিবীতে সকল প্রকার শক্তির মধ্যে <b>রাসায়নিক শক্তি</b> সবচেয়ে বেশি ব্যবহৃত হয়। এটি তাপ, আলো, বিদ্যুৎ, শব্দ ও যান্ত্রিক শক্তিতে রূপান্তরিত হয়:</p>
+
+  <div class="rx-card">
+    • <b>জ্বালানি পোড়ানো (CH4 + 2O2):</b> রাসায়নিক শক্তি → <b>তাপ + আলো</b> (তাপ ইঞ্জিনে → যান্ত্রিক শক্তি: গাড়ি, জাহাজ, বিমান, রেলগাড়ি!)<br>
+    • <b>আতশবাজি:</b> রাসায়নিক শক্তি → <b>আলো + শব্দ</b><br>
+    • <b>ড্রাই সেল ও ডেনিয়েল কোষ (Zn + CuSO4 -> ZnSO4 + Cu):</b> রাসায়নিক শক্তি → <b>বিদ্যুৎ শক্তি</b><br>
+    • <b>সালোকসংশ্লেষণ (চিত্র ৮.০৩):</b> সূর্যালোক → গ্লুকোজ (<b>C6H12O6</b>)-এ <b>রাসায়নিক শক্তি</b> হিসেবে সঞ্চিত হয়!
+  </div>
+
+  <div class="box good" style="text-align:center">
+    ☀️ <b>চিত্র ৮.০৩ — সালোকসংশ্লেষণ প্রক্রিয়া (পৃ. ১৭৭):</b><br>
+    <b>6CO2 + 12H2O —(সূর্যালোক / ক্লোরোফিল)⟶ C6H12O6 (গ্লুকোজ) + 6O2 + 6H2O</b><br>
+    <small>উদ্ভিদ ও প্রাণীদেহ হলো জীবন্ত <b>রাসায়নিক যন্ত্র</b> — শর্করা, প্রোটিন ও চর্বি থেকে জৈবিক শক্তি পায়!</small>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো:</b> প্রতি বছর বিশ্বজুড়ে জীবাশ্ম জ্বালানি (কয়লা, পেট্রোলিয়াম, প্রাকৃতিক গ্যাস) পোড়ানোর ফলে প্রায় কত বিলিয়ন টন <b>CO2</b> গ্যাস বাতাসে মিশছে (বই পৃ. ১৭৮ ও ১৮০)?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">২১.৩ বিলিয়ন টন</button>
+      <button id="g2">২.১ বিলিয়ন টন</button>
+      <button id="g3">১০০ বিলিয়ন টন</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🌍 পাতা ২ · সিটি-স্কাই এনার্জি ও পরিবেশ সিমুলেটর (পৃ. ১৭৮–১৮০)</span>
+  <h2>জ্বালানির ধরন বদলাও — আকাশ, বৃষ্টি আর সমুদ্রপৃষ্ঠে কী ঘটে দেখো!</h2>
+  <p>নিচের ৪টি পরিবেশ মোডে চাপ দিয়ে দেখো অবিশুদ্ধ জীবাশ্ম জ্বালানি কীভাবে <b>এসিড বৃষ্টি</b>, <b>ফটোকেমিক্যাল স্মগ</b> ও <b>বৈশ্বিক উষ্ণায়ন (সমুদ্রপৃষ্ঠ বৃদ্ধি)</b> ঘটায় — আর সবুজ <b>ইথানল (E10)</b> কীভাবে চাপ কমায়!</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="envBtns"></div>
+    <svg id="envSvg" viewBox="0 0 380 218" aria-label="জ্বালানি ও পরিবেশ সিমুলেটর"></svg>
+  </div>
+  <div class="box info" id="envNote">👆 চারটি মোডেই চাপ দিয়ে গ্রিনহাউস প্রভাব, এসিড বৃষ্টি, ফটোকেমিক্যাল স্মগ ও ইথানল জ্বালানি তুলনা করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">🌧️ পাতা ৩ · জ্বালানির বিশুদ্ধতা, এসিড বৃষ্টি ও ইথানল (পৃ. ১৭৯–১৮০)</span>
+  <h2>বইয়ের এসিড বৃষ্টির ৪টি বিক্রিয়া ও ইথানল জ্বালানি (E10)</h2>
+  <p>প্রাকৃতিক অবিশুদ্ধ জ্বালানিতে <b>নাইট্রোজেন (N), সালফার (S), ফসফরাস (P)</b> মিশ্রিত থাকে। বিশুদ্ধ না করে পোড়ালে এদের অক্সাইড বৃষ্টির পানির সাথে মিশে <b>এসিড বৃষ্টি</b> ঘটায় — যা গাছপালা ও জলজ প্রাণী ধ্বংস করে!</p>
+
+  <div class="acid-list">
+    <div class="ac-item"><b>১. কার্বনিক এসিড</b>CO2 + H2O -> H2CO3</div>
+    <div class="ac-item"><b>২. সালফার ট্রাইঅক্সাইড</b>2SO2 + O2 -> 2SO3</div>
+    <div class="ac-item"><b>৩. সালফিউরিক এসিড</b>2SO3 + 2H2O -> 2H2SO4</div>
+    <div class="ac-item"><b>৪. নাইট্রিক এসিড</b>4NO2 + 2H2O + O2 -> 4HNO3</div>
+  </div>
+
+  <div class="box tip">
+    ⛽ <b>ইথানলকে জ্বালানি হিসেবে ব্যবহার (৮.২.৬, পৃ. ১৮০):</b><br>
+    ইথানলের (ইথাইল অ্যালকোহল) সংকেত <b>CH3-CH2-OH</b>। উত্তর আমেরিকাসহ অনেক দেশে পেট্রলের সাথে ইথানল মিশিয়ে গাড়ি চালানো হয় — <b>যুক্তরাষ্ট্রের সব গাড়িতে পেট্রলের সাথে শতকরা ১০ ভাগ (১০%) ইথানল</b> মিশিয়ে ব্যবহার করা হয়! এতে জীবাশ্ম জ্বালানির ওপর চাপ কমে।
+  </div>
+
+  <div id="sortEnv"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে তথ্য ও সমীকরণ যাচাই</span>
+  <h2>বইয়ের গুরুত্বপূর্ণ সংখ্যা ও সংকেত নিজে লেখো!</h2>
+  <div id="solve4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার পরিবেশ-রসায়ন জ্ঞান!</h2>
+  <div id="q4"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: CO₂ কীভাবে তাপ ধরে রাখে (গ্রিনহাউস প্রভাব) ও ফটোকেমিক্যাল স্মগ কী?</summary>
+    <p>সূর্য থেকে আসা উচ্চ শক্তির দৃশ্যমান আলো বায়ুমণ্ডল ভেদ করে ভূপৃষ্ঠকে উত্তপ্ত করে। পৃথিবী যখন সেই তাপ নিম্ন শক্তির <b>অবলোহিত রশ্মি (IR)</b> হিসেবে ফিরিয়ে দেয়, তখন বায়ুমণ্ডলের নিচের স্তরে থাকা ভারী <b>CO2</b> অণুগুলোর C=O বন্ধন সেই IR রশ্মি শোষণ করে কাঁপতে থাকে এবং তাপ পৃথিবীতেই আটকে রাখে! আর যানবাহনের ধোঁয়ার <b>CO, নাইট্রাস অক্সাইড ও অব্যবহৃত মিথেন</b> সূর্যালোকে বিক্রিয়া করে <b>ওজোন (O3) ও PAN</b>-সমৃদ্ধ বিষাক্ত <b>ফটোকেমিক্যাল স্মগ</b> তৈরি করে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>কেউ জিজ্ঞেস করল: <b>“বাজারে জ্বালানি তেল ছাড়ার আগে তা বিশুদ্ধ করে নেওয়া কেন এত জরুরি?”</b> এসিড বৃষ্টির সমীকরণসহ বোঝাও!</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b><br>
+      ১. অবিশুদ্ধ জ্বালানিতে <b>S, N, P</b>-এর যৌগ মিশে থাকে। পোড়ালে SO2, NO2 বাতাসে মিশে বৃষ্টির পানির সাথে বিক্রিয়া করে <b>H2SO4</b> (2SO2+O2→2SO3; 2SO3+2H2O→2H2SO4) ও <b>HNO3</b> (4NO2+2H2O+O2→4HNO3) তৈরি করে <b>এসিড বৃষ্টি</b> ঘটায়!<br>
+      ২. এতে গাছপালা মরে যায়, জলাশয়ের পানি অম্লযুক্ত হয়ে মাছ ও জলজ প্রাণীর অস্তিত্ব হুমকির মুখে পড়ে। এছাড়া স্বল্প বায়ুতে অসম্পূর্ণ দহনে বিষাক্ত <b>CO</b> ও ফটোকেমিক্যাল স্মগ সৃষ্টি হয়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-03-electrolysis-series.html">পরের পাঠ: তড়িৎ বিশ্লেষণ, ব্রাইন, পানি ও তড়িৎ রাসায়নিক সারি →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l2', title: 'রাসায়নিক শক্তির রূপান্তর, পরিবেশ ও ইথানল জ্বালানি', tag: 'অধ্যায় ৮ · মূল পাঠ ৪ (পৃ. ১৭৬–১৮০)', color: '#16a34a', maxStars: 4, next: 'lesson-03-electrolysis-series.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম ঠিক! বই পৃ. ১৭৮ ও ১৮০ অনুযায়ী প্রতি বছর জীবাশ্ম জ্বালানি পুড়িয়ে <b>২১.৩ বিলিয়ন টন CO2</b> উৎপন্ন হচ্ছে — যার ফলে বৈশ্বিক উষ্ণায়ন বাড়ছে!', 'good');
+};
+L.$('g2').onclick = () => { L.bad(); L.say(gOut, '🧐 অনেক কম বললে! সংখ্যাটি আসলে <b>২১.৩ বিলিয়ন টন</b> — ভাবো কত বিশাল!', 'warn'); };
+L.$('g3').onclick = () => { L.bad(); L.say(gOut, '🧐 এতটা নয় — বইয়ে উল্লিখিত সঠিক সংখ্যাটি <b>২১.৩ বিলিয়ন টন</b>!', 'warn'); };
+
+/* Page 2: City & Sky Simulator */
+const ENVS = [
+  {
+    id: 'green', label: '🌿 সালোকসংশ্লেষণ + E10', sky: '#bae6fd', cloud: '#fff', seaY: 168, co2: '৩৮০ ppm (স্থিতিশীল)', temp: '+0.4°C',
+    badge: '#16a34a', title: '🌿 সবুজ ভারসাম্য: গাছ + ১০% ইথানল (CH₃-CH₂-OH)',
+    rain: false, smog: false,
+    msg: '🌿 <b>সবুজ ভারসাম্য:</b> গাছপালা সালোকসংশ্লেষণে CO2 শোষণ করে গ্লুকোজ ও O2 তৈরি করে, আর পেট্রলে ১০% ইথানল (CH3-CH2-OH) মেশালে জীবাশ্ম জ্বালানির চাপ ও দূষণ কমে!'
+  },
+  {
+    id: 'ghg', label: '🔥 অতিরিক্ত জীবাশ্ম জ্বালানি', sky: '#fed7aa', cloud: '#cbd5e1', seaY: 146, co2: '২১.৩ বিলিয়ন টন/বছর!', temp: '+2.6°C 🌡️',
+    badge: '#dc2626', title: '🌡️ গ্রিনহাউস প্রভাব ও বৈশ্বিক উষ্ণায়ন (সমুদ্রপৃষ্ঠ বৃদ্ধি!)',
+    rain: false, smog: false,
+    msg: '🔥 <b>গ্রিনহাউস প্রভাব:</b> ভারী CO2 গ্যাস বায়ুমণ্ডলের নিচের স্তরে জমে প্রচুর তাপ ধরে রাখে → মেরুর বরফ গলে সমুদ্রের উচ্চতা বাড়ে → <b>বাংলাদেশসহ অনেক দেশের নিচু অঞ্চল তলিয়ে যাওয়ার ঝুঁকি!</b>'
+  },
+  {
+    id: 'acid', label: '🌧️ অবিশুদ্ধ জ্বালানি (এসিড বৃষ্টি)', sky: '#cbd5e1', cloud: '#64748b', seaY: 164, co2: 'SO₂ + NO₂ + CO₂', temp: 'pH < 4.5 ☠️',
+    badge: '#7c3aed', title: '🌧️ এসিড বৃষ্টি: H₂CO₃, H₂SO₄ ও HNO₃ বর্ষণ!',
+    rain: true, smog: false,
+    msg: '🌧️ <b>এসিড বৃষ্টি:</b> অবিশুদ্ধ জ্বালানির S ও N পুড়ে SO2, NO2 তৈরি করে যা বৃষ্টির পানিতে <b>H2SO4 ও HNO3</b> গঠন করে! এতে গাছপালা মরে যায় ও জলাশয়ের মাছ মারা যায়!'
+  },
+  {
+    id: 'smog', label: '💨 যানবাহন (ফটোকেমিক্যাল স্মগ)', sky: '#fde68a', cloud: '#a16207', seaY: 166, co2: 'CO + N₂O + CH₄ + সূর্য', temp: 'ধোঁয়াশা 😷',
+    badge: '#b45309', title: '💨 ফটোকেমিক্যাল ধোঁয়া (Photochemical Smog)',
+    rain: false, smog: true,
+    msg: '😷 <b>ফটোকেমিক্যাল স্মগ:</b> যানবাহনের ধোঁয়ায় থাকা <b>CO, নাইট্রাস অক্সাইড ও অব্যবহৃত মিথেন</b> সূর্যের আলোর উপস্থিতিতে বিক্রিয়া করে বিষাক্ত ধোঁয়াশা তৈরি করে যা স্বাস্থ্যের জন্য মারাত্মক ক্ষতিকর!'
+  }
+];
+
+const envBtns = L.$('envBtns'), envSvg = L.$('envSvg'), envNote = L.$('envNote');
+const seenEnv = new Set();
+
+function renderEnv(e) {
+  seenEnv.add(e.id);
+  let drops = '';
+  if (e.rain) {
+    for (let i = 0; i < 10; i++) {
+      drops += `<line x1="${56 + i * 28}" y1="${78 + (i % 2) * 14}" x2="${50 + i * 28}" y2="${96 + (i % 2) * 14}" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>`;
+    }
+  }
+  const treeCol = e.id === 'acid' ? '#a16207' : '#16a34a';
+
+  envSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="206" rx="14" fill="${e.sky}" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="24" y="12" width="332" height="22" rx="11" fill="${e.badge}"/>
+    <text x="190" y="26.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${e.title}</text>
+
+    <!-- Sun -->
+    <circle cx="332" cy="60" r="16" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+
+    <!-- Clouds -->
+    <g fill="${e.cloud}" opacity="0.92">
+      <circle cx="96" cy="64" r="18"/><circle cx="118" cy="58" r="22"/><circle cx="142" cy="64" r="16"/>
+      <circle cx="222" cy="66" r="16"/><circle cx="244" cy="60" r="20"/><circle cx="266" cy="66" r="15"/>
+    </g>
+    ${drops}
+    ${e.smog ? `<rect x="16" y="84" width="348" height="72" rx="12" fill="#d97706" opacity="0.28"/><text x="190" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#78350f">☠️ বিষাক্ত ফটোকেমিক্যাল স্মগ (CO + N₂O + CH₄ + ☀️)</text>` : ''}
+
+    <!-- Land & Factory / Trees -->
+    <rect x="6" y="152" width="234" height="60" fill="#d9f99d"/>
+    <!-- Factory -->
+    <rect x="28" y="124" width="44" height="32" fill="#475569" rx="3"/>
+    <rect x="34" y="100" width="10" height="26" fill="#334155"/>
+    <rect x="52" y="106" width="10" height="20" fill="#334155"/>
+    <!-- Trees -->
+    <rect x="122" y="136" width="8" height="20" fill="#78350f"/>
+    <circle cx="126" cy="128" r="16" fill="${treeCol}"/>
+    <rect x="168" y="138" width="8" height="18" fill="#78350f"/>
+    <circle cx="172" cy="130" r="14" fill="${treeCol}"/>
+
+    <!-- Sea Level (Right side) -->
+    <rect x="240" y="${e.seaY}" width="134" height="${212 - e.seaY}" fill="#0284c7" opacity="0.82"/>
+    <text x="307" y="${e.seaY + 20}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">সমুদ্রপৃষ্ঠ ${e.id === 'ghg' ? '▲ বিপৎসীমা!' : '(স্বাভাবিক)'}</text>
+
+    <!-- HUD strip -->
+    <rect x="14" y="182" width="352" height="24" rx="8" fill="#ffffffdd"/>
+    <text x="115" y="198" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">বায়ু: ${e.co2}</text>
+    <text x="285" y="198" text-anchor="middle" font-size="9.5" font-weight="800" fill="${e.badge}">সূচক: ${e.temp}</text>
+  `;
+  L.say(envNote, e.msg, e.id === 'green' ? 'good' : 'warn');
+  if (seenEnv.size >= 3) L.star('envsim', 'পরিবেশ সিমুলেটর জয়!');
+}
+
+ENVS.forEach((e, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), e.label);
+  b.onclick = () => {
+    envBtns.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop(); renderEnv(e);
+  };
+  envBtns.append(b);
+});
+renderEnv(ENVS[0]);
+
+/* Page 3: Energy transformation sorter */
+L.sort(L.$('sortEnv'), {
+  buckets: [
+    ['ht', '🔥 তাপ/আলো/শব্দে রূপান্তর', '#ea580c'],
+    ['el', '⚡ বিদ্যুৎ শক্তিতে রূপান্তর', '#2563eb'],
+    ['ch', '🌿 রাসায়নিক শক্তিতে সঞ্চয়', '#16a34a']
+  ],
+  items: [
+    ['আতশবাজি ফোটানো', 'ht', 'আতশবাজিতে রাসায়নিক শক্তি আলো ও শব্দ শক্তিতে রূপান্তরিত হয়!', 'আতশবাজি থেকে কী পাওয়া যায়?'],
+    ['মিথেন (CH4) গ্যাসের দহন', 'ht', 'দহনে রাসায়নিক শক্তি তাপ ও আলোক শক্তিতে রূপান্তরিত হয়!', 'চুলায় গ্যাস জ্বালালে কী হয়?'],
+    ['ড্রাই সেল (পেন্সিল ব্যাটারি)', 'el', 'ড্রাই সেলের রাসায়নিক বিক্রিয়ায় সরাসরি বিদ্যুৎ উৎপন্ন হয়!', 'টর্চলাইটে ব্যাটারি কী দেয়?'],
+    ['ডেনিয়েল কোষ (Zn + CuSO4)', 'el', 'Zn + CuSO4 → ZnSO4 + Cu বিক্রিয়ায় রাসায়নিক শক্তি বিদ্যুৎ শক্তিতে রূপান্তরিত হয়!', 'ডেনিয়েল কোষ একটি গ্যালভানিক কোষ।'],
+    ['সালোকসংশ্লেষণ (6CO2 + 12H2O)', 'ch', 'উদ্ভিদ সূর্যালোক ব্যবহার করে গ্লুকোজের (C6H12O6) মধ্যে রাসায়নিক শক্তি সঞ্চয় করে!', 'গাছ সূর্যের আলো কোথায় জমিয়ে রাখে?']
+  ],
+  key: 'sort4',
+  starLabel: 'শক্তির রূপান্তর জয়!'
+});
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve4'), [
+  {
+    q: 'যুক্তরাষ্ট্রের সব গাড়িতে পেট্রলের সাথে শতকরা কত ভাগ (<b>%</b>) ইথানল মিশিয়ে জ্বালানি হিসেবে ব্যবহার করা হয়?',
+    ans: 10, unit: '%', placeholder: 'যেমন: 10',
+    hint: 'বই পৃ. ১৮০ (অনুচ্ছেদ ৮.২.৬): দশ ভাগ!',
+    work: 'যুক্তরাষ্ট্রের সব গাড়িতে পেট্রলের সাথে শতকরা <b>১০ ভাগ (10%)</b> ইথানল মেশানো হয়!'
+  },
+  {
+    q: 'ইথানল (ইথাইল অ্যালকোহল)-এর রাসায়নিক সংকেত লেখো (যেমন <code>CH3-CH2-OH</code> বা <code>C2H5OH</code>):',
+    ans: 'CH3-CH2-OH', accept: ['C2H5OH', 'CH3CH2OH'], placeholder: 'সংকেত লেখো',
+    hint: 'দুই কার্বনের অ্যালকোহল: CH₃-CH₂-OH।',
+    work: 'ইথানলের সংকেত <b>CH3-CH2-OH</b> (বা C2H5OH)!'
+  },
+  {
+    q: '<b>4NO2 + 2H2O + O2 -> ? HNO3</b> — এসিড বৃষ্টির এই সমীকরণে কত মোল <b>HNO3</b> উৎপন্ন হয়?',
+    ans: 4, unit: 'মোল', placeholder: 'সংখ্যা লেখো',
+    hint: 'বামপাশে ৪টি N পরমাণু আছে!',
+    work: '4NO2 + 2H2O + O2 → <b>4</b>HNO3 (নাইট্রিক এসিড)!'
+  }
+], 'sol4', 'পরিবেশ ও জ্বালানি যাচাই জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q4'), [
+  [
+    'নিচের কোন গ্যাসটি বৈশ্বিক উষ্ণায়ন বা গ্রিনহাউস প্রভাবের জন্য সবচেয়ে বেশি দায়ী?',
+    ['কার্বন ডাই-অক্সাইড (CO2)', 'অক্সিজেন (O2)', 'নাইট্রোজেন (N2)', 'আর্গন (Ar)'],
+    'বই পৃ. ১৮০: ভারী CO2 গ্যাস বায়ুমণ্ডলের নিচের স্তরে থেকে প্রচুর তাপ ধরে রাখে — গ্রিনহাউস প্রভাবে এর ভূমিকা সবচেয়ে বেশি!',
+    'প্রতি বছর ২১.৩ বিলিয়ন টন কোন গ্যাস নির্গত হচ্ছে?'
+  ],
+  [
+    'অবিশুদ্ধ জ্বালানি পোড়ালে কোন কোন এসিড বৃষ্টির পানিতে মিশে এসিড বৃষ্টি ঘটায়?',
+    ['H2CO3, H2SO4 এবং HNO3', 'শুধু HCl ও NaOH', 'শুধু CH3COOH', 'শুধু NH4OH'],
+    'বই পৃ. ১৭৯: CO2 → H2CO3, SO2/SO3 → H2SO4 এবং NO2 → HNO3 তৈরি করে এসিড বৃষ্টি ঘটায়!',
+    'পাতা ৩-এর ৪টি এসিড বৃষ্টির সমীকরণ দেখো!'
+  ],
+  [
+    'ফটোকেমিক্যাল ধোঁয়া (Photochemical Smog) তৈরির জন্য সূর্যালোকের সাথে কোনগুলো দায়ী?',
+    ['যানবাহনের ধোঁয়ার CO, নাইট্রাস অক্সাইড ও অব্যবহৃত মিথেন', 'শুধু বিশুদ্ধ জলীয় বাষ্প', 'অক্সিজেন ও হিলিয়াম', 'লবণ ও বালি'],
+    'বই পৃ. ১৭৯: যানবাহন থেকে নির্গত CO, নাইট্রাস অক্সাইড ও অব্যবহৃত জ্বালানি (মিথেন) সূর্যালোকে বিক্রিয়া করে বিষাক্ত ফটোকেমিক্যাল স্মগ তৈরি করে!',
+    'বই পৃ. ১৭৯-এর শেষ অনুচ্ছেদটি মনে করো।'
+  ],
+  [
+    'সালোকসংশ্লেষণ প্রক্রিয়ায় ১ মোল গ্লুকোজ (C6H12O6) তৈরির সময় কত মোল অক্সিজেন (O2) উৎপন্ন হয়?',
+    ['৬ মোল O2', '১ মোল O2', '১২ মোল O2', '৩ মোল O2'],
+    'চিত্র ৮.০৩: 6CO2 + 12H2O → C6H12O6 + 6O2 + 6H2O — ৬ মোল O2 বাতাসে মিশে যায়!',
+    'সমীকরণে 6CO₂ থেকে কত মোল O₂ হয়?'
+  ]
+], 'quiz4', 'পাঠ ৪ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

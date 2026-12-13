@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: pH স্কেল, pH = −log[H⁺] গণনা ও নির্দেশক</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #ddd6fe; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #7c3aed; color: #fff; border-color: #5b21b6; }
+  .ph-sl { width: 100%; accent-color: #7c3aed; margin: 6px 0; }
+  .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+  .tool-card { background: #fff; border: 2px solid #ddd6fe; border-radius: 14px; padding: 10px; font-size: 0.85rem; }
+  .tool-card b { display: block; color: #5b21b6; font-size: 0.94rem; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌈 পাতা ১ · শুরুতে ভাবো (বই পৃ. ২১৯–২২০)</span>
+  <h2>H⁺ আয়ন ১০ গুণ বাড়লে pH কমে যায় কেন?!</h2>
+  <p>কোনো জলীয় দ্রবণ কতটা অম্লীয়, ক্ষারীয় নাকি নিরপেক্ষ তা মাপার জাদুর একক হলো <b>pH</b> (মনে রাখো: <b>p ছোট হাতের, H বড় হাতের</b>!)। সংজ্ঞা অনুযায়ী কোনো দ্রবণের pH হলো ঐ দ্রবণে উপস্থিত হাইড্রোজেন আয়নের মোলার ঘনমাত্রা <b>[H^+]</b>-এর <b>ঋণাত্মক লগারিদম</b>:</p>
+
+  <div class="box good" style="text-align:center;font-size:1.05rem">
+    <b>pH = −log[H^+]</b><br>
+    <small>বিশুদ্ধ পানিতে [H^+] = <span class="raw">10<sup>−7</sup></span> mol/L ⇒ <b>pH = −log(10<sup>−7</sup>) = 7</b> (নিরপেক্ষ)!</small>
+  </div>
+
+  <div class="box tip">
+    ⚡ <b>ঋণাত্মক (−) চিহ্নের মজার জাদু:</b><br>
+    • এসিড যোগে [H^+] <b>১০ গুণ বেড়ে</b> <span class="raw">10<sup>−6</sup></span> M হলে ⇒ <b>pH = 6</b> (<b>pH ১ কমে গেছে!</b>)<br>
+    • ক্ষার যোগে [H^+] <b>কমে</b> <span class="raw">10<sup>−10</sup></span> M হলে ⇒ <b>pH = 10</b> (<b>pH বেড়েছে!</b>)<br>
+    অর্থাৎ <b>[H^+] যত বেশি, pH তত কম</b>! ব্যবহারিক স্কেল: <b>0 থেকে 14</b> (0 = তীব্রতম এসিড, 7 = নিরপেক্ষ, 14 = তীব্রতম ক্ষার)!
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (বই MCQ ৪-এর মূল ধারণা!):</b> ইথানয়িক এসিড দ্রবণের <b>pH = 4</b>। এই দ্রবণের pH বাড়াতে (৪ থেকে ৬–৮ করতে) এতে কী যোগ করতে হবে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">অ্যামোনিয়া দ্রবণ বা ম্যাগনেসিয়াম কার্বনেট (ক্ষারীয় পদার্থ!)</button>
+      <button id="g2">আরও হাইড্রোক্লোরিক এসিড (HCl)!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · রঙিন ইউনিভার্সাল ইন্ডিকেটর ও pH মিটার ল্যাব (চিত্র ৯.০১–৯.০৩)</span>
+  <h2>pH স্লাইডার সরাও — রঙ, [H⁺], লিটমাস ও ডিজিটাল মিটার বদলে যেতে দেখো!</h2>
+  <div class="lab-stage">
+    <div class="pill-row" id="phPre"></div>
+    <svg id="phSvg" viewBox="0 0 380 218" aria-label="pH স্কেল ও ইউনিভার্সাল নির্দেশক ল্যাব"></svg>
+    <div style="padding:4px 10px">
+      <input type="range" class="ph-sl" id="phSl" min="0" max="14" step="1" value="7">
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:var(--muted)">
+        <span style="color:#dc2626">০ (তীব্র এসিড)</span>
+        <span style="color:#16a34a">৭ (নিরপেক্ষ)</span>
+        <span style="color:#4f46e5">১৪ (তীব্র ক্ষার)</span>
+      </div>
+    </div>
+  </div>
+  <div class="box info" id="phNote">👆 স্লাইডার নাড়িয়ে বা প্রিসেটে চাপ দিয়ে অম্লীয় (০–৬), নিরপেক্ষ (৭) ও ক্ষারীয় (৮–১৪) তিনটি অঞ্চলই পরীক্ষা করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">🍎 পাতা ৩ · pH মাপার ৪টি উপায় ও আপেল-ভাত-শসা প্র্যাকটিক্যাল (পৃ. ২২১–২২২, ২২৯–২৩০)</span>
+  <h2>ল্যাবের ৪টি pH যন্ত্র ও বইয়ের খাদ্য-লিটমাস পরীক্ষণ!</h2>
+  <div class="tool-grid">
+    <div class="tool-card"><b>🌈 ইউনিভার্সাল নির্দেশক</b>বিভিন্ন নির্দেশকের মিশ্রণ; প্রতিটি pH-এ আলাদা রঙ দেয় — কালার চার্ট মিলিয়ে pH জানা যায়!</div>
+    <div class="tool-card"><b>📄 pH পেপার (চিত্র ৯.০২)</b>দ্রবণে ডোবালে রঙ বদলায়; স্ট্যান্ডার্ড কালার চার্টের সাথে মিলিয়ে pH মাপা হয়।</div>
+    <div class="tool-card"><b>📟 pH মিটার (চিত্র ৯.০৩)</b>ইলেকট্রোড দ্রবণে ডুবালেই ডিজিটাল ডিসপ্লেতে সবচেয়ে নির্ভুল pH মান দেখায়!</div>
+    <div class="tool-card"><b>🔴🔵 লিটমাস পেপার</b>সস্তা ও সহজলভ্য; pH &lt; 7 হলে লাল, pH &gt; 7 হলে নীল হয়!</div>
+  </div>
+
+  <div class="lab-stage" style="text-align:center">
+    <div style="font-size:0.88rem;font-weight:700;color:#5b21b6;margin-bottom:6px">🧪 বইয়ের পরীক্ষণ ও একক কাজ (পৃ. ২২৯–২৩০): খাদ্যের পেস্ট + 10 mL পানি ছেঁকে লিটমাস ডোবাও!</div>
+    <div class="pill-row">
+      <button class="pill-btn on" id="fdApple">🍎 আপেল কুচি</button>
+      <button class="pill-btn" id="fdRice">🍚 ভাত</button>
+      <button class="pill-btn" id="fdCuc">🥒 শসা</button>
+    </div>
+    <div class="box good" id="fdOut" style="text-align:left"></div>
+  </div>
+  <div class="box tip">🌺 <b>নিজের pH পেপার বানাও (একক কাজ, পৃ. ২৩০):</b> রঙিন শাকসবজি (<b>লালশাক, লাল বাঁধাকপি, বিট</b>) বা রঙিন ফুল (<b>রক্তজবা, লাল গোলাপ, ডালিয়া</b>) হালকা ভাপে সিদ্ধ করে রঙিন নির্যাসে ফিল্টার পেপার ডুবিয়ে শুকালেই তৈরি হয় প্রাকৃতিক pH পেপার!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (pH = −log[H⁺] ফরওয়ার্ড ও রিভার্স!)</span>
+  <h2>লগারিদম দিয়ে নিজে pH ও [H⁺] হিসাব করো!</h2>
+  <div id="solve3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>pH স্কেল মাস্টারি কুইজ!</h2>
+  <div id="q3"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: pOH = −log[OH⁻], pH + pOH = 14 এবং বাফার দ্রবণ!</summary>
+    <p>২৫°C তাপমাত্রায় বিশুদ্ধ পানির আয়নিক গুণফল <b>Kw = [H^+][OH^-] = <span class="raw">10<sup>−14</sup></span></b>! উভয় পাশে −log নিলে পাওয়া যায় দারুণ সুন্দর সূত্র: <b>pH + pOH = 14</b>! যেমন 0.01 M NaOH-এ [OH^-] = <span class="raw">10<sup>−2</sup></span> M ⇒ pOH = 2 ⇒ <b>pH = 14 − 2 = 12</b>! আর আমাদের রক্তের pH যেন 7.43–7.45 থেকে বদলে না যায়, সেজন্য রক্তে প্রাকৃতিক <b>কার্বনিক এসিড–বাইকার্বনেট (H2CO3/HCO3^-) বাফার দ্রবণ</b> কাজ করে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সৃজনশীল ১খ (পৃ. ২৩২): <b>“চুনের পানির pH-এর মান 7 থেকে বেশি না কম হবে? ব্যাখ্যা করো।”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (সৃজনশীল ১খ):</b><br>
+      চুনের পানির রাসায়নিক নাম <b>ক্যালসিয়াম হাইড্রোক্সাইড [Ca(OH)2]</b>, যা একটি ক্ষারীয় দ্রবণ! পানিতে এটি বিয়োজিত হয়ে প্রচুর <b>OH^- আয়ন</b> তৈরি করে (Ca(OH)2 → Ca^2+ + 2OH^-)| এই OH^- আয়ন পানির H^+ আয়নের সাথে যুক্ত হওয়ায় দ্রবণে H^+ আয়নের ঘনমাত্রা বিশুদ্ধ পানির (<span class="raw">10<sup>−7</sup></span> M) চেয়ে কমে যায় — ফলে <b>pH = −log[H^+]</b>-এর মান <b>7 থেকে বেশি</b> (ক্ষারীয়) হয়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-02-acid-reactions-conc.html">পরের পাঠ: লঘু এসিডের বিক্রিয়া, চুনের পানি ও গাঢ় এসিড →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f3', title: 'pH স্কেল, pH = −log[H⁺] গণনা ও নির্দেশক', tag: 'অধ্যায় ৯ · ভিত্তি ৩ (পৃ. ২১৯–২২২, ২২৯–২৩০)', color: '#7c3aed', maxStars: 4, next: 'lesson-02-acid-reactions-conc.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! এটাই বই MCQ ৪ (পৃ. ২৩১): pH = 4 থেকে বাড়াতে হলে এসিডকে প্রশমিত করতে হবে — তাই ক্ষারীয় <b>অ্যামোনিয়া দ্রবণ (i)</b> ও <b>ম্যাগনেসিয়াম কার্বনেট (iii)</b> যোগ করতে হবে! HCl দিলে pH আরও কমে যাবে!', 'good');
+};
+L.$('g2').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 উল্টো হয়ে গেছে! HCl যোগ করলে H^+ আরও বাড়বে এবং <b>pH আরও কমে যাবে</b> (৪ → ১)! pH বাড়াতে ক্ষারীয় পদার্থ (NH3 বা MgCO3) লাগবে!', 'warn');
+};
+
+/* Page 2: Rainbow Universal Indicator & pH Scale Lab */
+const PH_COLS = ['#dc2626','#ea580c','#f59e0b','#eab308','#a3e635','#84cc16','#22c55e','#16a34a','#10b981','#06b6d4','#0284c7','#2563eb','#4f46e5','#6d28d9','#581c87'];
+const PH_EX = [
+  'তীব্রতম HCl (pH 0)', 'পাকস্থলীর রস (pH 1)', 'লেবুর রস (pH 2)', 'ভিনেগার / আপেল (pH 3)',
+  'ইথানয়িক এসিড / এসিড বৃষ্টি (pH 4)', 'ত্বক ও প্রসাধনী (pH 4.8–5.5)', 'মূত্র / স্বাভাবিক বৃষ্টি (pH 6)',
+  'বিশুদ্ধ পানি / ভাত (pH 7)', 'অগ্ন্যাশয় রস / সমুদ্রের পানি (pH 8)', 'বেকিং সোডা (pH 9)',
+  'মিল্ক অব ম্যাগনেসিয়া (pH 10)', 'অ্যামোনিয়া / গ্লাস ক্লিনার (pH 11)', 'সাবান পানি / চুনের পানি (pH 12)',
+  'ব্লিচিং দ্রবণ (pH 13)', 'তীব্রতম NaOH (pH 14)'
+];
+const PRESETS = [
+  ['পাকস্থলী (1)', 1], ['ভিনেগার (3)', 3], ['বিশুদ্ধ পানি (7)', 7], ['রক্ত (7.4→8)', 8], ['চুনের পানি (12)', 12], ['তীব্র NaOH (14)', 14]
+];
+
+const phSvg = L.$('phSvg'), phSl = L.$('phSl'), phNote = L.$('phNote'), phPre = L.$('phPre');
+let seenAcid = false, seenNeut = false, seenBase = false;
+
+function drawPh(v) {
+  if (v < 7) seenAcid = true;
+  else if (v === 7) seenNeut = true;
+  else seenBase = true;
+
+  const col = PH_COLS[v];
+  const nature = v < 7 ? 'অম্লীয় (Acidic)' : v === 7 ? 'নিরপেক্ষ (Neutral)' : 'ক্ষারীয় (Alkaline)';
+  const litmus = v < 7 ? 'নীল লিটমাস → লাল 🔴' : v === 7 ? 'লিটমাসের রঙ বদলায় না ⚪' : 'লাল লিটমাস → নীল 🔵';
+
+  let strip = '';
+  for (let i = 0; i <= 14; i++) {
+    const x = 18 + i * 23, sel = i === v;
+    strip += `<rect x="${x}" y="${sel ? 38 : 44}" width="21" height="${sel ? 40 : 28}" rx="3" fill="${PH_COLS[i]}" stroke="${sel ? '#0f172a' : 'none'}" stroke-width="2.2"/>
+              <text x="${x + 10.5}" y="${sel ? 62 : 61}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${L.BN(i)}</text>`;
+  }
+
+  phSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="206" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="44" y="10" width="292" height="22" rx="11" fill="${col}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">pH = ${L.BN(v)} · ${nature}</text>
+
+    ${strip}
+
+    <!-- Beaker with Universal Indicator color -->
+    <rect x="34" y="102" width="106" height="76" rx="8" fill="${col}" opacity="0.28"/>
+    <rect x="34" y="122" width="106" height="56" rx="6" fill="${col}" opacity="0.8"/>
+    <path d="M32 98 V174 Q32 180 38 180 H136 Q142 180 142 174 V98" fill="none" stroke="#334155" stroke-width="2.6"/>
+    <text x="87" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">ইউনিভার্সাল বর্ণ</text>
+
+    <!-- Digital pH Meter -->
+    <rect x="164" y="96" width="194" height="84" rx="14" fill="#fff" stroke="${col}" stroke-width="2.2"/>
+    <text x="261" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">ডিজিটাল pH মিটার ও [H⁺] ঘনমাত্রা</text>
+    <text x="261" y="140" text-anchor="middle" font-size="18" font-weight="800" fill="${col}">pH ${L.BN(v)}.০ · [H⁺] = 10⁻${v} M</text>
+    <text x="261" y="162" text-anchor="middle" font-size="9.6" font-weight="800" fill="#334155">${litmus}</text>
+    <text x="261" y="175" text-anchor="middle" font-size="8.6" font-weight="700" fill="#64748b">${PH_EX[v]}</text>
+
+    <text x="190" y="201" text-anchor="middle" font-size="9.6" font-weight="800" fill="#4c1d95">pH = −log[H⁺] = −log(10⁻${v}) = ${L.BN(v)}</text>
+  `;
+
+  if (seenAcid && seenNeut && seenBase) {
+    L.star('phlab', 'pH স্কেল ল্যাব জয়!');
+    L.say(phNote, '✅ চমৎকার! তিনটি অঞ্চলই দেখেছ: <b>pH &lt; 7 অম্লীয়</b>, <b>pH = 7 নিরপেক্ষ</b>, <b>pH &gt; 7 ক্ষারীয়</b> — আর [H^+] যত বেশি, pH তত কম!', 'good');
+  }
+}
+
+PRESETS.forEach(([lbl, val]) => {
+  const b = L.h('button', 'pill-btn', lbl);
+  b.onclick = () => { phSl.value = val; L.pop(); drawPh(val); };
+  phPre.append(b);
+});
+phSl.oninput = () => drawPh(+phSl.value);
+drawPh(7);
+
+/* Page 3: Apple, Rice, Cucumber Practical (p.229-230) */
+const FD = {
+  apple: '🍎 <b>আপেল (বইয়ের পরীক্ষণ, পৃ. ২২৯–২৩০):</b> আপেলের পেস্ট + 10 mL পানি ছেঁকে টেস্টটিউবে <b>নীল লিটমাস</b> ডোবালে তা <b>লাল</b> হয়, লাল লিটমাস অপরিবর্তিত থাকে ⇒ <b>আপেল অম্লীয় প্রকৃতির খাদ্য</b> (ম্যালিক এসিড থাকে)!',
+  rice: '🍚 <b>ভাত (একক কাজ, পৃ. ২৩০):</b> ভাতের জলীয় নির্যাসে লাল লিটমাস ও নীল লিটমাস <b>কোনোটিরই রঙ পরিবর্তন হয় না</b> ⇒ <b>ভাত নিরপেক্ষ প্রকৃতির খাদ্য (pH ≈ 7)</b>!',
+  cuc: '🥒 <b>শসা (একক কাজ, পৃ. ২৩০):</b> শসার নির্যাসে <b>লাল লিটমাস নীল</b> হয়ে যায় ⇒ <b>শসা ক্ষারীয় প্রকৃতির খাদ্য</b>!'
+};
+const fdOut = L.$('fdOut');
+function setFd(k, btnId) {
+  ['fdApple', 'fdRice', 'fdCuc'].forEach(x => L.$(x).classList.remove('on'));
+  L.$(btnId).classList.add('on');
+  fdOut.innerHTML = FD[k];
+  L.fmtTree(fdOut);
+}
+L.$('fdApple').onclick = () => { L.pop(); setFd('apple', 'fdApple'); };
+L.$('fdRice').onclick = () => { L.pop(); setFd('rice', 'fdRice'); };
+L.$('fdCuc').onclick = () => { L.pop(); setFd('cuc', 'fdCuc'); };
+setFd('apple', 'fdApple');
+
+/* Page 4: Solve-It-Yourself pH = -log[H+] */
+L.solve(L.$('solve3'), [
+  {
+    q: 'কোনো জলীয় দ্রবণে <b>[H^+] = <span class="raw">10<sup>−3</sup></span> mol/L</b> হলে, দ্রবণটির <b>pH</b> মান কত?',
+    ans: 3, placeholder: 'যেমন: 3',
+    hint: 'pH = −log(10⁻³) = −(−3) = 3।',
+    work: 'pH = −log(<span class="raw">10<sup>−3</sup></span>) = <b>3</b> (অম্লীয় দ্রবণ)!'
+  },
+  {
+    q: 'বিশুদ্ধ পানিতে ক্ষার যোগ করার ফলে <b>[H^+]</b> কমে <b><span class="raw">10<sup>−10</sup></span> mol/L</b> হলো (বই পৃ. ২২০ উদাহরণ)। দ্রবণটির <b>pH</b> কত?',
+    ans: 10, placeholder: 'যেমন: 10',
+    hint: 'pH = −log(10⁻¹⁰)।',
+    work: 'pH = −log(<span class="raw">10<sup>−10</sup></span>) = <b>10</b> (ক্ষারীয় দ্রবণ)!'
+  },
+  {
+    q: '<b>রিভার্স চ্যালেঞ্জ:</b> একটি দ্রবণের <b>pH = 5</b> হলে, এতে [H^+] = <span class="raw">10<sup>−x</sup></span> mol/L। এখানে <b>x</b>-এর মান কত?',
+    ans: 5, placeholder: 'যেমন: 5',
+    hint: 'pH = 5 ⇒ [H⁺] = 10⁻⁵ mol/L।',
+    work: 'pH = −log[H^+] = 5 ⇒ [H^+] = <span class="raw">10<sup>−5</sup></span> M ⇒ <b>x = 5</b>!'
+  },
+  {
+    q: 'কোনো এসিড দ্রবণের pH <b>6 থেকে কমে 4</b> হলো (২ একক কমল)। দ্রবণে H^+ আয়নের ঘনমাত্রা কত <b>গুণ</b> বেড়েছে?',
+    ans: 100, unit: 'গুণ', placeholder: 'যেমন: 100',
+    hint: 'প্রতি ১ একক pH কমলে H⁺ বাড়ে ১০ গুণ; ২ একক কমলে 10² = ?',
+    work: '<span class="raw">10<sup>−4</sup> ÷ 10<sup>−6</sup> = 10<sup>2</sup> = <b>100 গুণ</b></span> বেড়েছে!'
+  }
+], 'sol3', 'pH গণনা জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q3'), [
+  [
+    'ইথানয়িক এসিড দ্রবণের pH এর মান 4। দ্রবণের pH বৃদ্ধি করতে যোগ করতে হবে— (i) অ্যামোনিয়া দ্রবণ (ii) হাইড্রোক্লোরিক এসিড (iii) ম্যাগনেসিয়াম কার্বনেট। কোনটি সঠিক? (NCTB বই MCQ ৪)',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'বই পৃ. ২৩১: অ্যামোনিয়া দ্রবণ (ক্ষার) ও MgCO3 (কার্বনেট লবণ) এসিডকে প্রশমিত করে pH বাড়ায়; কিন্তু HCl (তীব্র এসিড) pH আরও কমিয়ে দেয়!',
+    'এসিডকে প্রশমিত করে pH বাড়াতে পারে কোন দুটি?'
+  ],
+  [
+    'কোনো দ্রবণের সঠিক pH মান সবচেয়ে নির্ভুলভাবে পরিমাপ করতে কোনটি ব্যবহার করা হয়?',
+    ['pH মিটার (ডিজিটাল ডিসপ্লে)', 'লাল লিটমাস পেপার', 'নীল লিটমাস পেপার', 'ছাঁকন কাগজ'],
+    'বই পৃ. ২২১: pH মিটারের ইলেকট্রোড দ্রবণে ডুবিয়ে ডিজিটাল ডিসপ্লে থেকে সরাসরি নির্ভুল pH মান জানা যায়!',
+    'চিত্র ৯.০৩-এ কোন ডিজিটাল যন্ত্রটি দেখানো হয়েছে?'
+  ],
+  [
+    'বইয়ের একক কাজ (পৃ. ২৩০) অনুযায়ী আপেল, ভাত ও শসার প্রকৃতি যথাক্রমে কী?',
+    ['আপেল অম্লীয়, ভাত নিরপেক্ষ, শসা ক্ষারীয়', 'তিনটিই অম্লীয়', 'আপেল ক্ষারীয়, ভাত অম্লীয়, শসা নিরপেক্ষ', 'তিনটিই নিরপেক্ষ'],
+    'বই পৃ. ২৩০: আপেল নীল লিটমাসকে লাল করে (অম্লীয়), ভাত কোনো পরিবর্তন করে না (নিরপেক্ষ) এবং শসা লাল লিটমাসকে নীল করে (ক্ষারীয়)!',
+    'পাতা ৩-এর খাদ্য লিটমাস পরীক্ষাটি দেখো!'
+  ],
+  [
+    'ব্যবহারিক pH স্কেলে সবচেয়ে শক্তিশালী এসিড ও সবচেয়ে শক্তিশালী ক্ষারের pH মান যথাক্রমে কত?',
+    ['0 এবং 14', '1 এবং 7', '7 এবং 14', '0 এবং 7'],
+    'বই পৃ. ২২০: ব্যবহারিক pH স্কেল 0 থেকে 14 — সবচেয়ে শক্তিশালী এসিডের pH = 0, নিরপেক্ষ = 7 এবং সবচেয়ে শক্তিশালী ক্ষারের pH = 14!',
+    'স্কেলের দুই প্রান্তের সংখ্যা দুটি কী?'
+  ]
+], 'quiz3', 'পাঠ ৩ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

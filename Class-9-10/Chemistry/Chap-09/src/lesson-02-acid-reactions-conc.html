@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: লঘু এসিডের বিক্রিয়া, চুনের পানি পরীক্ষা ও গাঢ় এসিড</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #fecaca; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #dc2626; color: #fff; border-color: #991b1b; }
+  .rx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .rx-card { background: #fff; border: 2px solid #fecaca; border-radius: 14px; padding: 10px; font-size: 0.85rem; }
+  .rx-card b { display: block; color: #991b1b; margin-bottom: 4px; font-size: 0.92rem; }
+  .conc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(186px, 1fr)); gap: 9px; margin: 10px 0; }
+  .conc-card { background: #fffbeb; border: 2px solid #fcd34d; border-radius: 15px; padding: 10px; font-size: 0.86rem; }
+  .conc-card b { display: block; color: #92400e; margin-bottom: 3px; font-size: 0.94rem; }
+  @media (max-width: 540px) { .rx-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🫧 পাতা ১ · শুরুতে ভাবো (বই পৃ. ২০৯–২১১)</span>
+  <h2>চুনাপাথরে এসিড ঢাললে বুদ্বুদ ওঠে — আর সেই গ্যাস চুনের পানিকে ঘোলা করে কেন?</h2>
+  <p>লঘু এসিডগুলোর ৫টি সুপার-গুরুত্বপূর্ণ রাসায়নিক বিক্রিয়া আছে, যেগুলো বোর্ড পরীক্ষায় বারবার আসে:</p>
+
+  <div class="rx-grid">
+    <div class="rx-card"><b>১. সক্রিয় ধাতু + এসিড → লবণ + H2↑</b>2Na + 2HCl → 2NaCl + H2↑<br>Mg + H2SO4 → MgSO4 + H2↑</div>
+    <div class="rx-card"><b>২. ধাতব কার্বনেট + এসিড → লবণ + পানি + CO2↑</b>CaCO3 + 2HCl → CaCl2 + H2O + CO2↑<br>CaCO3 + 2HNO3 → Ca(NO3)2 + H2O + CO2↑<br>Na2CO3 + H2SO4 → Na2SO4 + H2O + CO2↑</div>
+    <div class="rx-card"><b>৩. বাইকার্বনেট + এসিড → লবণ + পানি + CO2↑</b>Ca(HCO3)2 + 2HCl → CaCl2 + 2H2O + 2CO2↑<br>2NaHCO3 + H2SO4 → Na2SO4 + 2H2O + 2CO2↑<br>NaHCO3 + HNO3 → NaNO3 + H2O + CO2↑</div>
+    <div class="rx-card"><b>৪. ক্ষার / ধাতব অক্সাইড + এসিড → লবণ + পানি</b>NaOH + HCl → NaCl + H2O<br>CaO + 2HCl → CaCl2 + H2O<br>CuO + H2SO4 → CuSO4 + H2O</div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (সরাসরি বই MCQ ১ ও ৫, পৃ. ২৩১!):</b> চুনাপাথর (<b>CaCO3</b>) ও লঘু নাইট্রিক এসিডের (<b>HNO3</b>) বিক্রিয়ায় কোন গ্যাসটি উৎপন্ন হয় — যা পরিষ্কার চুনের পানিকে ঘোলা করে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">CO2 (কার্বন ডাই-অক্সাইড)</button>
+      <button id="g2">NO2 (নাইট্রোজেন ডাই-অক্সাইড)</button>
+      <button id="g3">SO2 (সালফার ডাই-অক্সাইড)</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · ২-ধাপের চুনের পানি (Ca(OH)₂) ও CO₂ ল্যাব (পৃ. ২১০)</span>
+  <h2>চুনের পানিতে CO₂ চালনা করো → ঘোলা হলো → অতিরিক্ত CO₂ দাও → আবার স্বচ্ছ!!</h2>
+  <p>বই পৃ. ২১০-এর এই ২-ধাপের পরীক্ষাটি এসএসসি-র সবচেয়ে বিখ্যাত প্রশ্ন! নিচের বাটনগুলোতে ধাপে ধাপে চাপ দিয়ে টেস্টটিউবের জাদু দেখো:</p>
+
+  <div class="lab-stage">
+    <svg id="limeSvg" viewBox="0 0 380 218" aria-label="চুনের পানি ও CO2 ২-ধাপের পরীক্ষা"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="st1">🫧 ধাপ ১: CO₂ চালনা করো (ঘোলা!)</button>
+      <button class="fill" id="st2" style="background:#0284c7" disabled>🫧🫧 ধাপ ২: অতিরিক্ত CO₂ দাও (আবার স্বচ্ছ!)</button>
+      <button id="st0">↺ নতুন পরিষ্কার চুনের পানি</button>
+    </div>
+  </div>
+  <div class="box info" id="limeNote">👆 আগে «ধাপ ১» চাপো, তারপর «ধাপ ২» চাপো — দেখো কেন অদ্রবণীয় CaCO3 পরে দ্রবণীয় Ca(HCO3)2 হয়ে স্বচ্ছ হয়ে যায়!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚠️ পাতা ৩ · গাঢ় এসিড প্রস্তুতি, বাদামি বোতল রহস্য ও ল্যাব নিরাপত্তা (পৃ. ২১৩, ২১৮)</span>
+  <h2>কেন গাঢ় HNO₃ বাদামি বোতলে রাখা হয়? আর পানিতে এসিড মেশানোর নিয়ম কী?</h2>
+
+  <div class="conc-grid">
+    <div class="conc-card">
+      <b>🧪 গাঢ় HCl</b>
+      HCl(g) + H2O(l) → HCl(aq)<br>
+      বোতলের মুখ খুললে <b>হালকা কুয়াশা ও তীব্র ঝাঁজালো গন্ধ</b> বের হয়! মাস্ক ও চশমা বাধ্যতামূলক।
+    </div>
+    <div class="conc-card" style="background:#fef2f2;border-color:#fca5a5">
+      <b style="color:#991b1b">🟤 গাঢ় HNO3 (বাদামি বোতল!)</b>
+      3NO2 + H2O → 2HNO3 + NO<br>
+      <b>আলো প্রবেশ করলে HNO3 ভেঙে যায়!</b> তাই আলো ঠেকাতে HNO3 সর্বদা <b>বাদামি কাচের বোতলে</b> রাখা হয়!
+    </div>
+    <div class="conc-card">
+      <b>⚗️ গাঢ় H2SO4</b>
+      SO3 + H2O → H2SO4<br>
+      কম পানিতে অধিক SO3 দ্রবীভূত করে তৈরি হয়; অত্যন্ত ক্ষয়কারী!
+    </div>
+  </div>
+
+  <div class="box warn">
+    🦺 <b>ল্যাব নিরাপত্তার ২টি জীবনরক্ষাকারী নিয়ম (পৃ. ২১৩ ও ২১৮):</b><br>
+    ১. গাঢ় এসিড বা ক্ষার লঘু করতে হলে <b>সর্বদা বেশি পানির মধ্যে অল্প অল্প করে গাঢ় এসিড বা ক্ষার যোগ করতে হয়</b> (কখনোই গাঢ় এসিডে পানি ঢালা যাবে না!)।<br>
+    ২. গ্লাভস, গগলস, মাস্ক ও অ্যাপ্রোন পরতে হবে; অসাবধানতাবশত শরীরে লাগলে <b>বারবার প্রচুর পানি দিয়ে ধুয়ে</b> শিক্ষককে জানাতে হবে!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (বিক্রিয়া ও সমতা যাচাই)</span>
+  <h2>সমীকরণের উৎপাদ ও সহগ নিজে যাচাই করো!</h2>
+  <div id="solve4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>লঘু ও গাঢ় এসিড চ্যালেঞ্জ!</h2>
+  <div id="q4"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গাঢ় HNO₃ আলোতে কীভাবে ভাঙে এবং কেন গাঢ় H₂SO₄-এ পানি ঢালা বিপজ্জনক?</summary>
+    <p>সূর্যালোকে গাঢ় HNO3 বিয়োজিত হয়ে <b>4HNO3 —আলো→ 4NO2(লালচে বাদামি গ্যাস) + 2H2O + O2</b> তৈরি করে, ফলে বর্ণহীন HNO3 হলুদ হয়ে যায় — তাই বাদামি বোতল দরকার! আর গাঢ় H2SO4 পানির সাথে মেশার সময় প্রচণ্ড তাপ (তাপোৎপাদী দ্রবণ তাপ) নির্গত হয়; গাঢ় এসিডে পানি ঢাললে উপরের স্তরের পানি মুহূর্তেই ফুটে বাষ্প হয়ে এসিডসহ মুখে ছিটকে আসতে পারে — তাই সর্বদা <b>পানিতে ফোঁটায় ফোঁটায় এসিড (Acid-to-Water)</b> ঢালতে হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বন্ধু জিজ্ঞেস করল: <b>“চুনের পানিতে CO2 পাঠালে প্রথমে ঘোলা হয়, কিন্তু বেশিক্ষণ ধরে CO2 পাঠাতে থাকলে আবার পরিষ্কার হয়ে যায় কেন?”</b> দুটি সমীকরণসহ বুঝিয়ে বলো!</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (বই পৃ. ২১০):</b><br>
+      ১. প্রথমে পরিষ্কার চুনের পানি Ca(OH)2-এর সাথে CO2 বিক্রিয়া করে <b>পানিতে অদ্রবণীয় CaCO3</b> তৈরি করে, তাই দ্রবণ ঘোলা দেখায়: <b>Ca(OH)2 + CO2 -> CaCO3↓ + H2O</b>।<br>
+      ২. অতিরিক্ত CO2 চালনা করলে সেই অদ্রবণীয় CaCO3 আরও CO2 ও পানির সাথে বিক্রিয়া করে <b>পানিতে দ্রবণীয় ক্যালসিয়াম বাইকার্বনেট [Ca(HCO3)2]</b> গঠন করে, তাই ঘোলা চুনের পানি আবার স্বচ্ছ হয়ে যায়: <b>CaCO3 + CO2 + H2O -> Ca(HCO3)2</b>!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-03-base-precipitates-nh3.html">পরের পাঠ: ধাতব লবণে ক্ষারের রঙিন অধঃক্ষেপ ও NH₃ গ্যাস ল্যাব →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l2', title: 'লঘু এসিডের বিক্রিয়া, চুনের পানি পরীক্ষা ও গাঢ় এসিড', tag: 'অধ্যায় ৯ · মূল পাঠ ৪ (পৃ. ২০৯–২১১, ২১৩, ২১৮)', color: '#dc2626', maxStars: 4, next: 'lesson-03-base-precipitates-nh3.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! <b>CaCO3 + 2HNO3 -> Ca(NO3)2 + H2O + CO2↑</b> — এবং এই <b>CO2</b> গ্যাসই পরিষ্কার চুনের পানিকে ঘোলা করে! (এতে বইয়ের MCQ ১ ও MCQ ৫ দুটোই পাকা হলো!)', 'good');
+};
+['g2', 'g3'].forEach(id => {
+  L.$(id).onclick = () => {
+    L.bad();
+    L.say(gOut, '🧐 না! যেকোনো ধাতব কার্বনেট (CaCO3) লঘু এসিডের সাথে বিক্রিয়া করলে সর্বদা <b>CO2</b> গ্যাস উৎপন্ন হয়!', 'warn');
+  };
+});
+
+/* Page 2: 2-Stage Limewater CO2 Lab */
+const limeSvg = L.$('limeSvg'), limeNote = L.$('limeNote'), st1 = L.$('st1'), st2 = L.$('st2');
+let stage = 0;
+
+function drawLime() {
+  const liqCol = stage === 0 ? '#e0f2fe' : stage === 1 ? '#f8fafc' : '#e0f2fe';
+  const op = stage === 1 ? 0.95 : 0.72;
+  const col = stage === 0 ? '#0284c7' : stage === 1 ? '#d97706' : '#16a34a';
+  const title = stage === 0 ? '💧 পরিষ্কার চুনের পানি: Ca(OH)₂(aq)'
+    : stage === 1 ? '☁️ ধাপ ১: ঘোলা চুনের পানি! (অদ্রবণীয় CaCO₃↓)'
+    : '✨ ধাপ ২: আবার স্বচ্ছ! (দ্রবণীয় Ca(HCO₃)₂)';
+  const eq = stage === 0 ? 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑ (CO₂ পাঠাতে প্রস্তুত!)'
+    : stage === 1 ? 'Ca(OH)₂ + CO₂ → CaCO₃↓ (সাদা ঘোলা) + H₂O'
+    : 'CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂ (পানিতে দ্রবণীয় ⇒ স্বচ্ছ!)';
+
+  let cloudDots = '';
+  if (stage === 1) {
+    for (let i = 0; i < 24; i++) {
+      const cx = 136 + ((i * 37) % 108), cy = 114 + ((i * 23) % 62);
+      cloudDots += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8"/>`;
+    }
+  }
+
+  limeSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="206" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <rect x="34" y="10" width="312" height="22" rx="11" fill="${col}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">${title}</text>
+
+    <!-- Gas delivery tube from left -->
+    <path d="M36 74 H176 V152" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+    <path d="M36 74 H176 V152" fill="none" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+    <rect x="18" y="62" width="66" height="24" rx="8" fill="#dc2626"/>
+    <text x="51" y="77.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">CO₂ গ্যাস →</text>
+
+    <!-- Beaker of Limewater -->
+    <rect x="128" y="102" width="124" height="82" rx="8" fill="${liqCol}" opacity="${op}"/>
+    ${cloudDots}
+    <path d="M126 84 V180 Q126 186 132 186 H248 Q254 186 254 180 V84" fill="none" stroke="#334155" stroke-width="3"/>
+    <text x="190" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">${stage === 0 ? 'স্বচ্ছ Ca(OH)₂' : stage === 1 ? 'ঘোলা CaCO₃↓' : 'স্বচ্ছ Ca(HCO₃)₂'}</text>
+
+    <g id="limeFx"></g>
+    <text x="190" y="203" text-anchor="middle" font-size="9.8" font-weight="800" fill="#7f1d1d">${eq}</text>
+  `;
+
+  if (stage > 0) {
+    const fx = limeSvg.querySelector('#limeFx');
+    for (let i = 0; i < 6; i++) {
+      M.rise(fx, 176 + (i - 2.5) * 6, 152, { dy: -46, r: 4, color: '#64748b', dur: 750 + i * 110 });
+    }
+  }
+}
+
+st1.onclick = () => {
+  stage = 1; st2.disabled = false; L.pop(); drawLime();
+  L.say(limeNote, '☁️ <b>চুনের পানি ঘোলা হয়ে গেছে!</b> কারণ অদ্রবণীয় <b>CaCO3</b> তৈরি হয়েছে। এবার «ধাপ ২: অতিরিক্ত CO2 দাও» চাপো!', 'warn');
+};
+st2.onclick = () => {
+  stage = 2; L.win('lime2', 'চুনের পানি ২-ধাপ পরীক্ষা জয়!'); drawLime();
+  L.say(limeNote, '✨ <b>ম্যাজিক! আবার স্বচ্ছ হয়ে গেছে!</b> অদ্রবণীয় CaCO3 অতিরিক্ত CO2 ও পানির সাথে বিক্রিয়া করে <b>পানিতে দ্রবণীয় Ca(HCO3)2</b> বানিয়েছে!', 'good');
+};
+L.$('st0').onclick = () => { stage = 0; st2.disabled = true; L.pop(); drawLime(); };
+drawLime();
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve4'), [
+  {
+    q: '<b>3NO2 + H2O -> ? HNO3 + NO</b> — গাঢ় নাইট্রিক এসিড প্রস্তুতির এই সমীকরণে কত মোল <b>HNO3</b> তৈরি হয় (বই পৃ. ২১৩)?',
+    ans: 2, unit: 'মোল', placeholder: 'সংখ্যা লেখো',
+    hint: 'বামপাশে ৩টি N; ডানে ১টি NO-তে, তাহলে বাকি কয়টি HNO₃-এ?',
+    work: '3NO2 + H2O → <b>2</b>HNO3 + NO!'
+  },
+  {
+    q: '<b>CaCO3 + 2HNO3 -> Ca(NO3)2 + H2O + ?</b> — এখানে কোন গ্যাসটি (সংকেত লেখো) বুদ্বুদ আকারে বের হয়?',
+    ans: 'CO2', accept: ['কার্বন ডাই-অক্সাইড'], placeholder: 'যেমন: CO2',
+    hint: 'বই MCQ ১ (পৃ. ২৩১)!',
+    work: '<b>CO2</b> (কার্বন ডাই-অক্সাইড) গ্যাস!'
+  },
+  {
+    q: 'গাঢ় নাইট্রিক এসিড (HNO3)-কে আলোর প্রভাবে ভেঙে যাওয়া থেকে রক্ষা করতে কোন রঙের কাচের বোতলে রাখা হয়?',
+    ans: 'বাদামি', accept: ['বাদামী', 'brown'], placeholder: 'যেমন: বাদামি',
+    hint: 'বাদামি রঙের বোতলে আলো প্রবেশ করতে পারে না (বই পৃ. ২১৩)!',
+    work: '<b>বাদামি</b> রঙের কাচের বোতলে!'
+  }
+], 'sol4', 'এসিড বিক্রিয়া ও নিরাপত্তা জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q4'), [
+  [
+    'চুনাপাথর ও লঘু নাইট্রিক এসিডের বিক্রিয়ায় কোনটি উৎপন্ন হয়? (NCTB বই MCQ ১)',
+    ['CO2', 'NO2', 'SO2', 'NH3'],
+    'বই পৃ. ২১০ ও ২৩১: CaCO3 + 2HNO3 → Ca(NO3)2 + H2O + CO2↑!',
+    'ধাতব কার্বনেট + যেকোনো লঘু এসিড = লবণ + পানি + কোন গ্যাস?'
+  ],
+  [
+    'কোনটি পরিষ্কার চুনের পানিকে ঘোলা করে? (NCTB বই MCQ ৫)',
+    ['CO2', 'CaO', 'HCl', 'SO2'],
+    'বই পৃ. ২১০ ও ২৩১: Ca(OH)2 + CO2 → CaCO3↓ + H2O (অদ্রবণীয় CaCO3-এর কারণে ঘোলা হয়)!',
+    'পাতা ২-এর চুনের পানি ল্যাবে কোন গ্যাস পাঠিয়েছিলাম?'
+  ],
+  [
+    'ঘোলা চুনের পানিতে অতিরিক্ত CO2 চালনা করলে কোন দ্রবণীয় যৌগ তৈরির কারণে তা আবার স্বচ্ছ হয়?',
+    ['ক্যালসিয়াম বাইকার্বনেট [Ca(HCO3)2]', 'ক্যালসিয়াম অক্সাইড (CaO)', 'ক্যালসিয়াম ক্লোরাইড (CaCl2)', 'সোডিয়াম কার্বনেট (Na2CO3)'],
+    'বই পৃ. ২১০: CaCO3 + CO2 + H2O → Ca(HCO3)2 (পানিতে দ্রবণীয়)!',
+    'ধাপ ২-এর সমীকরণটি মনে করো!'
+  ],
+  [
+    'ল্যাবরেটরিতে গাঢ় H2SO4 থেকে লঘু দ্রবণ তৈরি করার সঠিক ও নিরাপদ নিয়ম কোনটি?',
+    ['বেশি পানির মধ্যে অল্প অল্প করে গাঢ় এসিড যোগ করা', 'গাঢ় এসিডের মধ্যে দ্রুত পানি ঢালা', 'খালি হাতে বোতল ঝাঁকানো', 'মুখে দিয়ে স্বাদ পরীক্ষা করা'],
+    'বই পৃ. ২১৮: পানির মধ্যে গাঢ় এসিড বা গাঢ় ক্ষার অল্প অল্প করে যোগ করে লঘু দ্রবণ তৈরি করতে হয়!',
+    'অধিক পানিতে অল্প এসিড — নাকি এসিডে পানি?'
+  ]
+], 'quiz4', 'পাঠ ৪ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

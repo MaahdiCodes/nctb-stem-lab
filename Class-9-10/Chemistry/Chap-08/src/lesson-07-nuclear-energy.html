@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৯: নিউক্লিয়ার বিক্রিয়া (ফিশন, ফিউশন, চেইন) ও পারমাণবিক বিদ্যুৎ</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #e9d5ff; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #9333ea; color: #fff; border-color: #6b21a8; }
+  .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .card-mini { background: #fff; border: 2px solid #e9d5ff; border-radius: 16px; padding: 12px; font-size: 0.88rem; }
+  .card-mini h4 { margin: 0 0 6px; font-size: 0.98rem; }
+  .rod-row { display: flex; align-items: center; gap: 10px; margin: 8px 6px 2px; font-size: 0.88rem; font-weight: 700; }
+  .rod-row input { flex: 1; accent-color: #9333ea; }
+  @media (max-width: 540px) { .dual { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">☢️ পাতা ১ · শুরুতে ভাবো (বই পৃ. ১৯৭–১৯৮)</span>
+  <h2>রাসায়নিক বিক্রিয়া আর নিউক্লিয়ার বিক্রিয়ার আসল পার্থক্য কোথায়?</h2>
+  <p>সাধারণ রাসায়নিক বিক্রিয়ায় (যেমন কয়লা বা গ্যাস পোড়ানো) কেবল পরমাণুর <b>সর্ববহিঃস্থ শক্তিস্তরের ইলেকট্রনের</b> আদান-প্রদান ঘটে — নিউক্লিয়াস অক্ষত থাকে এবং নতুন মৌল তৈরি হয় না। কিন্তু <b>নিউক্লিয়ার বিক্রিয়ায় (Nuclear Reaction)</b> পরমাণুর <b>নিউক্লিয়াসেরই পরিবর্তন</b> ঘটে (এখানে ইলেকট্রনের কোনো ভূমিকা নেই!) এবং <b>নতুন মৌলের নিউক্লিয়াস</b> ও অকল্পনীয় শক্তি উৎপন্ন হয়!</p>
+
+  <div class="dual">
+    <div class="card-mini" style="border-color:#fca5a5;background:#fef2f2">
+      <h4 style="color:#b91c1c">💥 ১. নিউক্লিয়ার ফিশন (Fission = ভাঙন)</h4>
+      <p style="margin:0">ভারী নিউক্লিয়াস (<b><span class="raw"><sup>235</sup><sub>92</sub>U</span></b>)-কে স্বল্পগতির <b>নিউট্রন (<span class="raw"><sup>1</sup><sub>0</sub>n</span>)</b> দিয়ে আঘাত করলে ভেঙে ছোট দুটি নিউক্লিয়াস (<b><span class="raw"><sup>141</sup><sub>56</sub>Ba</span></b> ও <b><span class="raw"><sup>92</sup><sub>36</sub>Kr</span></b>), <b>৩টি নিউট্রন</b> ও প্রচুর শক্তি তৈরি হয়! (পারমাণবিক বিদ্যুৎ চুল্লি)</p>
+    </div>
+    <div class="card-mini" style="border-color:#93c5fd;background:#eff6ff">
+      <h4 style="color:#1d4ed8">☀️ ২. নিউক্লিয়ার ফিউশন (Fusion = জোড়া)</h4>
+      <p style="margin:0">ছোট ছোট নিউক্লিয়াস (<b><span class="raw"><sup>2</sup><sub>1</sub>H</span> + <span class="raw"><sup>3</sup><sub>1</sub>H</span></b>) একত্র হয়ে বড় নিউক্লিয়াস (<b><span class="raw"><sup>4</sup><sub>2</sub>He</span></b>), <b>১টি নিউট্রন</b> ও প্রচুর শক্তি তৈরি করে! (সূর্য ও হাইড্রোজেন বোমা!)</p>
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (সরাসরি বইয়ের MCQ ৬, পৃ. ২০৪!):</b> নিউক্লিয়ার ফিশন বিক্রিয়ায় ভারী নিউক্লিয়াসকে (যেমন U-235) সাধারণত কোন কণাটি দিয়ে আঘাত করা হয়?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">নিউট্রন (চার্জহীন বলে নিউক্লিয়াস বিকর্ষণ করে না!)</button>
+      <button id="g2">প্রোটন</button>
+      <button id="g3">ইলেকট্রন</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚛️ পাতা ২ · স্লো-মোশন নিউক্লিয়ার ফিশন, ফিউশন ও রূপপুর চুল্লি ল্যাব (চিত্র ৮.১৩–৮.১৫)</span>
+  <h2>ফিশন ফায়ার করো, ফিউশন জোড়া লাগাও এবং পারমাণবিক চুল্লি নিয়ন্ত্রণ করো!</h2>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="tabFis">💥 ১. ফিশন (চিত্র ৮.১৩)</button>
+      <button class="pill-btn" id="tabFus">☀️ ২. ফিউশন (চিত্র ৮.১৪)</button>
+      <button class="pill-btn" id="tabPwr">🏭 ৩. রূপপুর চুল্লি (চিত্র ৮.১৫)</button>
+    </div>
+    <svg id="nucSvg" viewBox="0 0 380 222" aria-label="নিউক্লিয়ার বিক্রিয়া ও বিদ্যুৎ চুল্লি ল্যাব"></svg>
+    <div class="rod-row" id="rodWrap" hidden>
+      <span>কন্ট্রোল রড প্রবেশ:</span>
+      <input type="range" id="rodSl" min="0" max="100" value="55">
+      <b id="rodVal" style="min-width:94px;text-align:right">নিয়ন্ত্রিত ✅</b>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="nucGo">⚡ বিক্রিয়া চালাও!</button>
+      <button id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+    </div>
+  </div>
+  <div class="box info" id="nucNote">👆 তিনটি ট্যাবেই চাপ দিয়ে ফিশন, ফিউশন এবং পাবনার রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্রের কার্যপ্রণালি দেখো!</div>
+</section>
+
+<section>
+  <span class="step-badge">⛓️ পাতা ৩ · নিউক্লিয়ার চেইন বিক্রিয়া ও পারমাণবিক বিদ্যুৎ উৎপাদন (পৃ. ১৯৮–২০০)</span>
+  <h2>একটি নিউট্রন → ৩টি নিউট্রন → ৯টি → ২৭টি... (চেইন বিক্রিয়া!)</h2>
+  <p>যে নিউক্লিয়ার ফিশন বিক্রিয়া একবার শুরু হলে তা চালু রাখার জন্য অতিরিক্ত কোনো শক্তির প্রয়োজন হয় না — উৎপন্ন ৩টি নিউট্রনের গতি কমিয়ে আবার নতুন U-235-কে আঘাত করে চলতেই থাকে — তাকে <b>নিউক্লিয়ার চেইন বিক্রিয়া (Chain Reaction)</b> বলে!</p>
+  <div class="box tip">
+    🏭 <b>পারমাণবিক বিদ্যুৎ কেন্দ্রের ৪ ধাপ (পাবনার রূপপুর, পৃ. ১৯৯–২০০):</b><br>
+    <b>১. পারমাণবিক চুল্লি:</b> নিয়ন্ত্রিত ফিশন চেইন বিক্রিয়ায় উচ্চগতির ক্ষুদ্র নিউক্লিয়াসগুলো চুল্লির দেয়ালে ও একে অপরকে আঘাত করে প্রচণ্ড <b>তাপশক্তি</b> উৎপন্ন করে।<br>
+    <b>২. বাষ্প উৎপাদন প্রকোষ্ঠ:</b> সেই তাপ দিয়ে পানিকে উচ্চচাপের <b>বাষ্পে</b> পরিণত করা হয়।<br>
+    <b>৩. টারবাইন:</b> প্রবল বাষ্পের ধাক্কায় <b>টারবাইন</b> ঘোরে (যান্ত্রিক শক্তি)।<br>
+    <b>৪. জেনারেটর:</b> টারবাইনের ঘূর্ণন থেকে <b>বিদ্যুৎ শক্তি</b> উৎপন্ন হয়! <small>(বাংলাদেশ সরকার পাবনা জেলার <b>রূপপুরে</b> পারমাণবিক বিদ্যুৎ কেন্দ্র স্থাপন করেছে!)</small>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে নিউক্লিয়ার সমীকরণ ব্যালেন্স (ভরসংখ্যা A ও প্রোটন Z)</span>
+  <h2>নিউক্লিয়ার সমীকরণে বাম ও ডানের মোট A এবং Z সর্বদা সমান থাকে!</h2>
+  <p>নিজে যোগ-বিয়োগ করে অজানা সংখ্যাগুলো বের করো:</p>
+  <div id="solve9"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>নিউক্লিয়ার শক্তি চ্যালেঞ্জ!</h2>
+  <div id="q9"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: এই বিপুল নিউক্লিয়ার শক্তি আসে কোথা থেকে? (আইনস্টাইনের E = Δmc²)</summary>
+    <p>ফিশন বা ফিউশন বিক্রিয়ায় উৎপাদগুলোর মোট ভর বিক্রিয়কগুলোর মোট ভরের চেয়ে সামান্য কম হয় — এই হারিয়ে যাওয়া ভরকে <b>ভরত্রুটি (Mass Defect, Δm)</b> বলে! আলবার্ট আইনস্টাইনের বিখ্যাত সূত্র <b>E = Δmc²</b> (যেখানে c = <span class="raw">3×10<sup>8</sup></span> m/s) অনুযায়ী, মাত্র <b>১ গ্রাম</b> ভর শক্তিতে রূপান্তরিত হলে প্রায় <span class="raw">9×10<sup>13</sup></span> জুল শক্তি (প্রায় ৩,০০০ টন কয়লা পোড়ানোর সমান!) উৎপন্ন হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সৃজনশীল ১গ (পৃ. ২০৫): <b>“উদ্দীপকের দ্বিতীয় বিক্রিয়াটি (<span class="raw"><sup>238</sup>U + <sup>1</sup><sub>0</sub>n → <sub>56</sub>Ba + <sub>36</sub>Kr + 3<sup>1</sup><sub>0</sub>n + শক্তি</span>) রাসায়নিক বিক্রিয়া নয় — ব্যাখ্যা করো।”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (সৃজনশীল ১গ):</b><br>
+      ১. সাধারণ রাসায়নিক বিক্রিয়ায় কেবল পরমাণুর সর্ববহিঃস্থ কক্ষপথের <b>ইলেকট্রনের</b> আদান-প্রদান বা শেয়ার ঘটে; পরমাণুর নিউক্লিয়াসের কোনো পরিবর্তন হয় না এবং কোনো নতুন মৌলের সৃষ্টি হয় না।<br>
+      ২. কিন্তু উদ্দীপকের বিক্রিয়াটিতে ভারী ইউরেনিয়াম পরমাণুর <b>নিউক্লিয়াস ভেঙে সম্পূর্ণ নতুন দুটি মৌল</b> (বেরিয়াম <sub>56</sub>Ba ও ক্রিপ্টন <sub>36</sub>Kr), ৩টি নিউট্রন ও বিপুল শক্তি উৎপন্ন হয়েছে! এখানে ইলেকট্রনের কোনো ভূমিকা নেই — তাই এটি রাসায়নিক বিক্রিয়া নয়, বরং একটি <b>নিউক্লিয়ার ফিশন বিক্রিয়া</b>!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-08-practice.html">পরের পাঠ: পরীক্ষার প্রস্তুতি (বইয়ের সব MCQ, CQ ও ফ্ল্যাশকার্ড) →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l7', title: 'নিউক্লিয়ার বিক্রিয়া (ফিশন, ফিউশন, চেইন) ও পারমাণবিক বিদ্যুৎ', tag: 'অধ্যায় ৮ · মূল পাঠ ৯ (পৃ. ১৯৭–২০০)', color: '#9333ea', maxStars: 4, next: 'lesson-08-practice.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! নিউট্রন চার্জ-নিরপেক্ষ (0 চার্জ) হওয়ায় ধনাত্মক নিউক্লিয়াস তাকে বিকর্ষণ করে না — তাই স্বল্পগতির <b>নিউট্রন</b> সহজেই নিউক্লিয়াসে ঢুকে ভাঙন ঘটাতে পারে! (বই MCQ ৬!)', 'good');
+};
+L.$('g2').onclick = () => { L.bad(); L.say(gOut, '🧐 প্রোটন ধনাত্মক (+) চার্জযুক্ত, তাই ধনাত্মক নিউক্লিয়াস তাকে প্রবলভাবে বিকর্ষণ করে! সঠিক উত্তর চার্জহীন <b>নিউট্রন</b>!', 'warn'); };
+L.$('g3').onclick = () => { L.bad(); L.say(gOut, '🧐 ইলেকট্রন খুবই হালকা ও ঋণাত্মক — নিউক্লিয়াস ভাঙতে চার্জহীন <b>নিউট্রন</b> ব্যবহার করা হয়!', 'warn'); };
+
+/* Page 2: Interactive Nuclear Lab */
+let mode = 'fis', isSlow = false, fired = false, rodPct = 55;
+const seenModes = new Set(['fis']);
+const nucSvg = L.$('nucSvg'), nucNote = L.$('nucNote'), rodWrap = L.$('rodWrap'), rodSl = L.$('rodSl'), rodVal = L.$('rodVal');
+const ch = M.choreo(() => isSlow);
+
+function drawNuc() {
+  rodWrap.hidden = mode !== 'pwr';
+  L.$('nucGo').hidden = mode === 'pwr';
+
+  if (mode === 'fis') {
+    nucSvg.innerHTML = `
+      <rect x="6" y="6" width="368" height="210" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+      <rect x="38" y="12" width="304" height="22" rx="11" fill="#9333ea"/>
+      <text x="190" y="26.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">💥 নিউক্লিয়ার ফিশন: ²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹₀n + শক্তি</text>
+
+      <!-- Slow neutron -->
+      <g id="nBullet">
+        <circle cx="44" cy="112" r="11" fill="#22c55e" stroke="#166534" stroke-width="2"/>
+        <text x="44" y="116" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">¹₀n</text>
+      </g>
+
+      ${!fired ? `
+        <circle cx="186" cy="112" r="34" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="186" y="109" text-anchor="middle" font-size="14" font-weight="800" fill="#713f12">²³⁵U</text>
+        <text x="186" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">Z = 92</text>
+      ` : `
+        <circle cx="288" cy="68" r="24" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2"/>
+        <text x="288" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0c4a6e">¹⁴¹Ba</text>
+        <text x="288" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Z = 56</text>
+
+        <circle cx="288" cy="156" r="22" fill="#fbcfe8" stroke="#db2777" stroke-width="2.2"/>
+        <text x="288" y="155" text-anchor="middle" font-size="11.5" font-weight="800" fill="#831843">⁹²Kr</text>
+        <text x="288" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#9d174d">Z = 36</text>
+
+        <circle cx="242" cy="96" r="9" fill="#22c55e"/><text x="242" y="99.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">n</text>
+        <circle cx="256" cy="112" r="9" fill="#22c55e"/><text x="256" y="115.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">n</text>
+        <circle cx="242" cy="128" r="9" fill="#22c55e"/><text x="242" y="131.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">n</text>
+        <text x="174" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">⚡ প্রচুর শক্তি!</text>
+      `}
+      <g id="nucFx"></g>
+      <text x="190" y="204" text-anchor="middle" font-size="9.6" font-weight="700" fill="#581c87">${fired ? 'নতুন ৩টি নিউট্রন আরও ৩টি U-235-কে ভেঙে চেইন বিক্রিয়া চালায়!' : '«⚡ বিক্রিয়া চালাও!» চেপে স্বল্পগতির নিউট্রন ছুড়ে মারো!'}</text>
+    `;
+  } else if (mode === 'fus') {
+    nucSvg.innerHTML = `
+      <rect x="6" y="6" width="368" height="210" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+      <rect x="48" y="12" width="284" height="22" rx="11" fill="#2563eb"/>
+      <text x="190" y="26.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">☀️ নিউক্লিয়ার ফিউশন: ²₁H + ³₁H → ⁴₂He + ¹₀n + প্রচুর শক্তি</text>
+
+      ${!fired ? `
+        <g id="h2G">
+          <circle cx="76" cy="112" r="22" fill="#fed7aa" stroke="#ea580c" stroke-width="2.2"/>
+          <text x="76" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">²₁H</text>
+        </g>
+        <g id="h3G">
+          <circle cx="304" cy="112" r="24" fill="#fecaca" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="304" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">³₁H</text>
+        </g>
+        <text x="190" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">⟶ জোড়া লাগবে ⟵</text>
+      ` : `
+        <circle cx="176" cy="112" r="30" fill="#fde047" stroke="#ca8a04" stroke-width="2.6"/>
+        <text x="176" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="#713f12">⁴₂He</text>
+        <text x="176" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#854d0e">হিলিয়াম</text>
+
+        <circle cx="292" cy="96" r="12" fill="#22c55e" stroke="#166534" stroke-width="2"/>
+        <text x="292" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">¹₀n</text>
+        <text x="284" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">☀️ বিপুল শক্তি!</text>
+      `}
+      <g id="nucFx"></g>
+      <text x="190" y="204" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1e3a8a">ছোট দুটি নিউক্লিয়াস যুক্ত হয়ে বড় ⁴₂He নিউক্লিয়াস তৈরি হয় — হাইড্রোজেন বোমা ও সূর্যের উৎস!</text>
+    `;
+  } else {
+    const heat = 100 - rodPct;
+    const status = rodPct < 25 ? { t: '⚠️ অতি উত্তপ্ত (নিয়ন্ত্রণহীন!)', c: '#dc2626' }
+      : rodPct > 85 ? { t: '💤 চুল্লি বন্ধ (বিদ্যুৎ কম)', c: '#64748b' }
+      : { t: '✅ নিয়ন্ত্রিত চেইন বিক্রিয়া (বিদ্যুৎ চালু!)', c: '#16a34a' };
+    rodVal.textContent = rodPct < 25 ? 'বিপৎসীমা ⚠️' : rodPct > 85 ? 'বন্ধ 💤' : 'নিয়ন্ত্রিত ✅';
+    const rodY = 58 + rodPct * 0.42;
+
+    nucSvg.innerHTML = `
+      <rect x="6" y="6" width="368" height="210" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="26" y="12" width="328" height="22" rx="11" fill="${status.c}"/>
+      <text x="190" y="26.5" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">${status.t}</text>
+
+      <!-- 1. Reactor Core -->
+      <rect x="20" y="54" width="96" height="114" rx="12" fill="${rodPct < 25 ? '#fecaca' : '#fef3c7'}" stroke="#b45309" stroke-width="2.2"/>
+      <rect x="44" y="${rodY}" width="8" height="54" rx="2" fill="#334155"/>
+      <rect x="64" y="${rodY}" width="8" height="54" rx="2" fill="#334155"/>
+      <rect x="84" y="${rodY}" width="8" height="54" rx="2" fill="#334155"/>
+      <text x="68" y="182" text-anchor="middle" font-size="9" font-weight="800" fill="#78350f">১. পারমাণবিক চুল্লি</text>
+
+      <!-- Pipe 1 -> 2 -->
+      <line x1="116" y1="108" x2="144" y2="108" stroke="#ef4444" stroke-width="4" stroke-dasharray="5 3" class="flow-dash"/>
+
+      <!-- 2. Steam Generator -->
+      <rect x="144" y="64" width="74" height="94" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="181" y="106" text-anchor="middle" font-size="18">💨</text>
+      <text x="181" y="126" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">তাপ → বাষ্প</text>
+      <text x="181" y="182" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">২. বাষ্প প্রকোষ্ঠ</text>
+
+      <!-- Pipe 2 -> 3 -->
+      <line x1="218" y1="108" x2="246" y2="108" stroke="#0284c7" stroke-width="4" stroke-dasharray="5 3" class="flow-dash"/>
+
+      <!-- 3. Turbine & Generator -->
+      <rect x="246" y="64" width="114" height="94" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="303" y="102" text-anchor="middle" font-size="22">${rodPct > 85 ? '⚫' : '⚡'}</text>
+      <text x="303" y="124" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">টারবাইন → বিদ্যুৎ</text>
+      <text x="303" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">আউটপুট: ${L.BN(Math.round(heat * 24))} MW</text>
+      <text x="303" y="182" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">৩. রূপপুর বিদ্যুৎ গ্রিড</text>
+
+      <text x="190" y="204" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">কন্ট্রোল রড অতিরিক্ত নিউট্রন শোষণ করে চেইন বিক্রিয়া নিরাপদ রাখে (পাবনার রূপপুর)!</text>
+    `;
+  }
+}
+
+['tabFis', 'tabFus', 'tabPwr'].forEach((tid, i) => {
+  const m = ['fis', 'fus', 'pwr'][i];
+  L.$(tid).onclick = () => {
+    ch.clear(); mode = m; fired = false; seenModes.add(m);
+    ['tabFis', 'tabFus', 'tabPwr'].forEach(x => L.$(x).classList.remove('on'));
+    L.$(tid).classList.add('on');
+    L.pop(); drawNuc();
+    if (seenModes.size === 3) L.star('nuc3', 'সব ৩টি নিউক্লিয়ার ল্যাব জয়!');
+  };
+});
+
+L.$('nucGo').onclick = () => {
+  ch.clear(); fired = false; drawNuc(); L.pop();
+  const fx = nucSvg.querySelector('#nucFx');
+  if (mode === 'fis') {
+    const nb = nucSvg.querySelector('#nBullet');
+    ch.track(M.flyArc(nb, { x: 0, y: 0 }, { x: 112, y: 0 }, {
+      duration: 800, arc: 0, trail: fx, color: '#22c55e', slow: isSlow,
+      onDone: () => {
+        fired = true; drawNuc();
+        M.burst(nucSvg.querySelector('#nucFx'), 190, 112, { count: 16, dist: 50, colors: ['#f59e0b', '#ef4444', '#22c55e', '#38bdf8'] });
+        L.good();
+        L.say(nucNote, '💥 <b>ফিশন সম্পন্ন!</b> ১টি U-235 ভেঙে Ba-141, Kr-92 ও <b>৩টি নিউট্রন</b> তৈরি হয়েছে (ভর: 235+1 = 141+92+3 = 236)!', 'good');
+      }
+    }));
+  } else if (mode === 'fus') {
+    const h2 = nucSvg.querySelector('#h2G'), h3 = nucSvg.querySelector('#h3G');
+    ch.track(M.flyArc(h2, { x: 0, y: 0 }, { x: 96, y: 0 }, { duration: 850, arc: -12, trail: fx, color: '#ea580c', slow: isSlow }));
+    ch.track(M.flyArc(h3, { x: 0, y: 0 }, { x: -96, y: 0 }, {
+      duration: 850, arc: -12, trail: fx, color: '#dc2626', slow: isSlow,
+      onDone: () => {
+        fired = true; drawNuc();
+        M.burst(nucSvg.querySelector('#nucFx'), 190, 112, { count: 18, dist: 54, colors: ['#fde047', '#f97316', '#38bdf8'] });
+        L.good();
+        L.say(nucNote, '☀️ <b>ফিউশন সম্পন্ন!</b> ডিউটেরিয়াম (²₁H) + ট্রিটিয়াম (³₁H) যুক্ত হয়ে হিলিয়াম (⁴₂He) + ¹₀n এবং বিপুল শক্তি তৈরি করেছে!', 'good');
+      }
+    }));
+  }
+};
+
+rodSl.oninput = () => { rodPct = +rodSl.value; drawNuc(); };
+L.$('slowBtn').onclick = () => {
+  isSlow = !isSlow; L.pop();
+  L.$('slowBtn').textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+};
+drawNuc();
+
+/* Page 4: Nuclear Mass & Atomic Number Balance Drills */
+L.solve(L.$('solve9'), [
+  {
+    q: '<b><span class="raw"><sup>235</sup><sub>92</sub>U + <sup>1</sup><sub>0</sub>n → <sup>141</sup><sub>56</sub>Ba + <sup>A</sup><sub>36</sub>Kr + 3<sup>1</sup><sub>0</sub>n</span></b> — ক্রিপ্টনের ভরসংখ্যা <b>A</b> কত?',
+    ans: 92, placeholder: 'যেমন: 92',
+    hint: 'বামপাশে মোট ভরসংখ্যা = 235 + 1 = 236; ডানে = 141 + A + 3(1) = 144 + A ⇒ A = 236 − 144।',
+    work: '235 + 1 = 141 + A + 3 ⇒ A = 236 − 144 = <b>92</b> (<sup>92</sup><sub>36</sub>Kr)!'
+  },
+  {
+    q: 'একই ফিশন বিক্রিয়ায় বামপাশের মোট পারমাণবিক সংখ্যা <b>92 + 0 = 92</b>। Ba-এর পারমাণবিক সংখ্যা <b>56</b> হলে, Kr-এর পারমাণবিক সংখ্যা <b>Z</b> কত?',
+    ans: 36, placeholder: 'যেমন: 36',
+    hint: '92 − 56 = ?',
+    work: '56 + Z + 3(0) = 92 ⇒ Z = 92 − 56 = <b>36</b>!'
+  },
+  {
+    q: '<b><span class="raw"><sup>2</sup><sub>1</sub>H + <sup>3</sup><sub>1</sub>H → <sup>4</sup><sub>2</sub>He + <sup>x</sup><sub>0</sub>n</span></b> — ফিউশন বিক্রিয়ায় উৎপন্ন নিউট্রনের ভরসংখ্যা <b>x</b> কত?',
+    ans: 1, placeholder: 'যেমন: 1',
+    hint: 'বামে 2 + 3 = 5; ডানে 4 + x = 5।',
+    work: '2 + 3 = 4 + x ⇒ <b>x = 1</b> (<sup>1</sup><sub>0</sub>n)!'
+  }
+], 'sol9', 'নিউক্লিয়ার ব্যালেন্স জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q9'), [
+  [
+    'নিউক্লিয় বিক্রিয়ার সময় নিউক্লিয়াসকে আঘাত করা হয় সাধারণত কোনটি দ্বারা? (NCTB বই MCQ ৬)',
+    ['নিউট্রন', 'প্রোটন', 'ইলেকট্রন', 'পজিট্রন'],
+    'বই পৃ. ১৯৮ ও ২০৪: স্বল্পগতির চার্জহীন নিউট্রন (¹₀n) দিয়ে ভারী U-235 নিউক্লিয়াসকে আঘাত করা হয়!',
+    'চার্জহীন কোন কণা নিউক্লিয়াসের বিকর্ষণ ছাড়াই ভেতরে ঢুকতে পারে?'
+  ],
+  [
+    'হাইড্রোজেন বোমা কোন ধরনের নিউক্লিয়ার বিক্রিয়ার সাহায্যে তৈরি করা হয়?',
+    ['নিউক্লিয়ার ফিউশন বিক্রিয়া', 'নিউক্লিয়ার ফিশন বিক্রিয়া', 'দহন বিক্রিয়া', 'প্রশমন বিক্রিয়া'],
+    'বই পৃ. ১৯৮: ছোট নিউক্লিয়াস যুক্ত হয়ে বড় নিউক্লিয়াস গঠনের নিউক্লিয়ার ফিউশন বিক্রিয়ার সাহায্যে হাইড্রোজেন বোমা তৈরি করা হয়!',
+    'বই পৃ. ১৯৮-এ ফিউশন সমীকরণের ঠিক নিচের বাক্যটি মনে করো!'
+  ],
+  [
+    'বাংলাদেশের কোন জেলার রূপপুরে পারমাণবিক বিদ্যুৎ কেন্দ্র স্থাপন করা হয়েছে?',
+    ['পাবনা জেলায়', 'খুলনা জেলায়', 'সিলেট জেলায়', 'চট্টগ্রাম জেলায়'],
+    'বই পৃ. ২০০: বাংলাদেশ সরকার পাবনা জেলার রূপপুরে পারমাণবিক বিদ্যুৎ উৎপাদনের প্রকল্প গ্রহণ করেছে!',
+    'বই পৃ. ২০০-এর প্রথম লাইনটি মনে করো!'
+  ],
+  [
+    'পারমাণবিক বিদ্যুৎ কেন্দ্রে চুল্লির তাপশক্তি থেকে সরাসরি কোনটির মাধ্যমে টারবাইন ঘোরানো হয়?',
+    ['উচ্চচাপের জলীয় বাষ্পের সাহায্যে', 'লবণ সেতুর সাহায্যে', 'ইথানল জ্বালানির সাহায্যে', 'ড্রাই সেলের সাহায্যে'],
+    'বই পৃ. ১৯৯: চুল্লির তাপ বাষ্প উৎপাদন প্রকোষ্ঠে নিয়ে বাষ্প তৈরি করা হয়, এবং সেই বাষ্প দিয়ে টারবাইন চালিয়ে বিদ্যুৎ উৎপাদন করা হয়!',
+    'তাপশক্তি দিয়ে পানিকে কী বানিয়ে টারবাইনে পাঠানো হয়?'
+  ]
+], 'quiz9', 'পাঠ ৯ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

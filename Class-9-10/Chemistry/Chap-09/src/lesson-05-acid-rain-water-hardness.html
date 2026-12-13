@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: এসিড বৃষ্টি, পানির খরতা ও মৃদু করার কৌশল</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #fde68a; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #d97706; color: #fff; border-color: #92400e; }
+  .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .mini { background: #fff; border: 2px solid #fde68a; border-radius: 16px; padding: 11px; font-size: 0.88rem; }
+  .mini h4 { margin: 0 0 5px; font-size: 0.98rem; }
+  @media (max-width: 520px) { .dual { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌧️ পাতা ১ · এসিড বৃষ্টি (বই পৃ. ২২৪–২২৫)</span>
+  <h2>স্বাভাবিক বৃষ্টির pH ৫–৬, কিন্তু এসিড বৃষ্টির pH ৪ বা তারও কম হয় কেন?</h2>
+  <p>বাতাসের স্বাভাবিক CO2 ও <b>বজ্রপাতের সময় ৩০০০°C তাপমাত্রায়</b> তৈরি NO → NO2 বৃষ্টির পানিতে মিশে সামান্য এসিড তৈরি করে:</p>
+  <div class="box info" style="font-size:0.9rem">
+    ⚡ <b>CO2(g) + H2O(l) -> H2CO3(aq)</b><br>
+    ⚡ <b>2NO2(g) + H2O(l) -> HNO2(aq) + HNO3(aq)</b> (নাইট্রাস এসিড ও নাইট্রিক এসিড!)<br>
+    ফলে স্বাভাবিক বৃষ্টির পানির pH থাকে <b>5 থেকে 6</b>। কিন্তু যানবাহন, বিদ্যুৎকেন্দ্র, ইটভাটা ও কলকারখানার প্রচুর SO2, NO2 ও CO2 মিশে বৃষ্টির পানির <b>pH কমে 4 বা তারও কম</b> হলে তাকে <b>এসিড বৃষ্টি</b> বলে! এতে মাটি ও জলাশয়ের pH কমে ফসল ও মাছ মারা যায় এবং <b>দালানকোঠা, ধাতব স্থাপনা ও মার্বেল পাথরের ভাস্কর্য</b> ক্ষয় হয়!
+  </div>
+
+  <div class="box warn">
+    🤔 <b>আগে অনুমান করো (পানির খরতা, পৃ. ২২৫–২২৬):</b> টিউবওয়েলের পানিতে <b>Ca(HCO3)2</b> (অস্থায়ী খরতা) ও <b>CaCl2</b> (স্থায়ী খরতা) আছে। শুধু <b>ফুটালে</b> কোন খরতা দূর হবে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">শুধু অস্থায়ী খরতা Ca(HCO3)2 দূর হবে!</button>
+      <button id="g2">শুধু স্থায়ী খরতা CaCl2 দূর হবে!</button>
+      <button id="g3">দুটোই ফুটালে দূর হবে!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🫧 পাতা ২ · পানির খরতা ও সফটনার ল্যাব (পৃ. ২২৫–২২৬)</span>
+  <h2>সাবান দাও → ফেনা হচ্ছে না! এবার ফুটাও অথবা Na₂CO₃ দিয়ে পানি মৃদু করো!</h2>
+  <p>সাবান হলো উচ্চতর জৈব এসিডের সোডিয়াম/পটাশিয়াম লবণ — যেমন <b>সোডিয়াম স্টিয়ারেট (C17H35COONa)</b>। খর পানিতে থাকা Ca^2+ / Mg^2+ সাবানের সাথে অদ্রবণীয় গাদ <b>(C17H35COO)2Ca↓</b> তৈরি করে সাবান নষ্ট করে! নিচে দুটি খর পানিকেই মৃদু করে সাবানের ফেনা তৈরি করো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="wTemp">💧 ১. অস্থায়ী খর পানি: Ca(HCO₃)₂</button>
+      <button class="pill-btn" id="wPerm">🪨 ২. স্থায়ী খর পানি: CaCl₂ / MgSO₄</button>
+    </div>
+    <svg id="hardSvg" viewBox="0 0 380 216" aria-label="খর পানি মৃদু করার ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="actBoil" style="background:#dc2626">🔥 পানি উত্তপ্ত করো (Δ)</button>
+      <button class="fill" id="actSoda" style="background:#0284c7">🧂 Na₂CO₃ যোগ করো</button>
+      <button id="actSoap">🧼 সাবান দিয়ে ফেনা পরীক্ষা</button>
+    </div>
+  </div>
+  <div class="box info" id="hardNote">👆 অস্থায়ী খর পানি (ফুটিয়ে) এবং স্থায়ী খর পানি (Na2CO3 দিয়ে) — উভয়কেই মৃদু করে সাবানের ফেনা তৈরি করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚙️ পাতা ৩ · খর পানির ক্ষতি ও মৃদু পানির উৎস (পৃ. ২২৫–২২৬)</span>
+  <h2>সাবান অপচয় ছাড়াও বয়লার বিস্ফোরণের ঝুঁকি!</h2>
+
+  <div class="dual">
+    <div class="mini" style="border-color:#fca5a5;background:#fef2f2">
+      <h4 style="color:#b91c1c">⚠️ খর পানির অর্থনৈতিক ক্ষতি</h4>
+      <p style="margin:0">১. <b>সাবান অপচয়:</b> 2C17H35COONa + CaCl2 → (C17H35COO)2Ca↓ + 2NaCl — Ca^2+/Mg^2+ শেষ না হওয়া পর্যন্ত ফেনা হয় না!<br>
+      ২. <b>পাইপ ও বয়লার:</b> খনিজ লবণের মোটা আস্তরণ জমে পাইপে প্রবাহ বাধা পায়, বয়লারে তাপ অপচয় হয় — এমনকি <b>বয়লার ফেটে বিস্ফোরণ</b> পর্যন্ত ঘটতে পারে!</p>
+    </div>
+    <div class="mini" style="border-color:#86efac;background:#f0fdf4">
+      <h4 style="color:#166534">🌧️ অস্থায়ী বনাম স্থায়ী খরতা ও মৃদু পানি</h4>
+      <p style="margin:0">• <b>অস্থায়ী খরতা:</b> Ca, Mg, Fe-এর <b>বাইকার্বনেট (HCO3^-)</b> → ফুটালে দূর হয়!<br>
+      • <b>স্থায়ী খরতা:</b> Ca, Mg, Fe-এর <b>ক্লোরাইড (Cl^-) ও সালফেট (SO4^2-)</b> → <b>Na2CO3</b> যোগে দূর হয়!<br>
+      • <b>মৃদু পানি:</b> বৃষ্টির পানি ও বদ্ধ জলাশয়ের (পুকুর, ডোবা) পানি সাধারণত মৃদু হয়!</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (সংকেত ও খরতা দূরকরণ)</span>
+  <h2>নিজে যাচাই করো!</h2>
+  <div id="solve7"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>এসিড বৃষ্টি ও পানির খরতা চ্যালেঞ্জ!</h2>
+  <div id="q7"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আয়ন বিনিময় রেজিন (Ion-Exchange) ও খর পানির সুবিধা!</summary>
+    <p>বইয়ের শিখনফলেও আছে: খর পানি কাপড় কাচা ও বয়লারের জন্য ক্ষতিকর হলেও <b>পান করার জন্য মৃদু খর পানির কিছু সুবিধা</b> আছে — এতে দ্রবীভূত <b>Ca^2+ ও Mg^2+</b> আয়ন আমাদের হাড় ও দাঁতের গঠনে সাহায্য করে এবং পানিকে সুস্বাদু করে! আর আধুনিক শিল্পকারখানায় Na2CO3 ছাড়াও <b>পারমুটিট / আয়ন বিনিময় রেজিন</b> ব্যবহার করে Ca^2+/Mg^2+-কে Na^+ দিয়ে বদলে বড় আকারে পানি মৃদু করা হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>কেউ জিজ্ঞেস করল: <b>“সাবানের সংকেত C17H35COONa। খর পানিতে সাবান ঘষলে কেন ফেনা হয় না এবং স্থায়ী খরতা কীভাবে দূর করব?”</b> দুটি সমীকরণসহ বোঝাও!</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (পৃ. ২২৫–২২৬):</b><br>
+      ১. খর পানির CaCl2 বা MgSO4 সাবান (C17H35COONa)-এর সাথে বিক্রিয়া করে <b>অদ্রবণীয় ক্যালসিয়াম স্টিয়ারেট</b> তৈরি করে সাবানকে নষ্ট করে: <b>2C17H35COONa + CaCl2 -> (C17H35COO)2Ca↓ + 2NaCl</b> — ফলে ফেনা হয় না।<br>
+      ২. স্থায়ী খরতা দূর করতে <b>সোডিয়াম কার্বনেট (Na2CO3)</b> যোগ করলে অদ্রবণীয় CaCO3 অধঃক্ষিপ্ত হয়ে নিচে জমে: <b>CaCl2 + Na2CO3 -> CaCO3↓ + 2NaCl</b>। ছেঁকে নিলেই পানি মৃদু হয়ে যায়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-06-water-pollution-bod-cod-purification.html">পরের পাঠ: পানিদূষণ, BOD-COD ও পানি বিশুদ্ধকরণের ৪ পদ্ধতি →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', title: 'এসিড বৃষ্টি, পানির খরতা ও মৃদু করার কৌশল', tag: 'অধ্যায় ৯ · মূল পাঠ ৭ (পৃ. ২২৪–২২৬)', color: '#d97706', maxStars: 4, next: 'lesson-06-water-pollution-bod-cod-purification.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! অস্থায়ী খরতার <b>Ca(HCO3)2 —Δ→ CaCO3↓ + CO2↑ + H2O</b> ফুটালেই অদ্রবণীয় CaCO3 হয়ে তলায় জমে যায়! কিন্তু স্থায়ী খরতা (CaCl2) শুধু ফুটালে দূর হয় না — তার জন্য <b>Na2CO3</b> লাগে!', 'good');
+};
+['g2', 'g3'].forEach(id => {
+  L.$(id).onclick = () => {
+    L.bad();
+    L.say(gOut, '🧐 না! স্থায়ী খরতা (CaCl2, MgSO4) শুধু ফুটালে ভাঙে না! শুধু <b>অস্থায়ী খরতা [Ca(HCO3)2]</b> ফুটালে দূর হয়!', 'warn');
+  };
+});
+
+/* Page 2: Water Softener Lab */
+let wMode = 'temp', soft = false, soapTested = false;
+const fixedModes = new Set();
+const hardSvg = L.$('hardSvg'), hardNote = L.$('hardNote');
+
+function drawHard() {
+  const isT = wMode === 'temp';
+  const col = soft ? '#16a34a' : '#d97706';
+  const badge = soft ? '✨ পানি মৃদু হয়েছে! (অদ্রবণীয় CaCO₃↓ তলায়)' : (isT ? '💧 অস্থায়ী খর পানি: Ca(HCO₃)₂ দ্রবীভূত' : '🪨 স্থায়ী খর পানি: CaCl₂ দ্রবীভূত');
+  const eq = isT
+    ? (soft ? 'Ca(HCO₃)₂ —Δ→ CaCO₃(s)↓ + CO₂(g)↑ + H₂O(l)' : 'Ca(HCO₃)₂ — ফুটালে (Δ) অদ্রবণীয় CaCO₃↓ হয়ে পৃথক হবে!')
+    : (soft ? 'CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl (স্থায়ী খরতা দূর!)' : 'CaCl₂ — শুধু ফুটালে যাবে না, Na₂CO₃ যোগ করো!');
+
+  let foam = '';
+  if (soapTested && soft) {
+    for (let i = 0; i < 11; i++) {
+      foam += `<circle cx="${126 + i * 13}" cy="${98 + (i % 2) * 5}" r="${8 + (i % 3) * 2}" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>`;
+    }
+  }
+
+  hardSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="204" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+    <rect x="34" y="10" width="312" height="22" rx="11" fill="${col}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${badge}</text>
+
+    <!-- Beaker -->
+    <rect x="116" y="100" width="148" height="82" rx="8" fill="${soft ? '#dbeafe' : '#fef3c7'}"/>
+    ${foam}
+    ${soft ? `<ellipse cx="190" cy="174" rx="56" ry="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><text x="190" y="177" text-anchor="middle" font-size="8.2" font-weight="800" fill="#334155">তলানি: CaCO₃↓ (ছেঁকে নাও)</text>` : ''}
+    ${(soapTested && !soft) ? `<text x="190" y="140" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">❌ ফেনা নেই! সাবানের গাদ (C₁₇H₃₅COO)₂Ca↓</text>` : `<text x="190" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">${soft ? (soapTested ? '🫧 প্রচুর সাবানের ফেনা!' : 'মৃদু পানি প্রস্তুত!') : (isT ? 'Ca²⁺ + 2HCO₃⁻' : 'Ca²⁺ + 2Cl⁻')}</text>`}
+    <path d="M114 82 V178 Q114 184 120 184 H260 Q266 184 266 178 V82" fill="none" stroke="#334155" stroke-width="3"/>
+
+    <g id="hFx"></g>
+    <text x="190" y="201" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f">${eq}</text>
+  `;
+}
+
+L.$('wTemp').onclick = () => {
+  wMode = 'temp'; soft = false; soapTested = false;
+  L.$('wTemp').classList.add('on'); L.$('wPerm').classList.remove('on');
+  L.pop(); drawHard();
+};
+L.$('wPerm').onclick = () => {
+  wMode = 'perm'; soft = false; soapTested = false;
+  L.$('wPerm').classList.add('on'); L.$('wTemp').classList.remove('on');
+  L.pop(); drawHard();
+};
+
+L.$('actBoil').onclick = () => {
+  if (wMode === 'temp') {
+    soft = true; fixedModes.add('temp'); L.good(); drawHard();
+    for (let i = 0; i < 5; i++) M.rise(hardSvg.querySelector('#hFx'), 145 + i * 22, 160, { dy: -55, r: 4, color: '#ef4444', dur: 750 + i * 100 });
+    L.say(hardNote, '🔥 <b>অস্থায়ী খরতা দূর হয়েছে!</b> Ca(HCO3)2 ভেঙে অদ্রবণীয় CaCO3↓ নিচে জমে গেছে। এবার «🧼 সাবান দিয়ে ফেনা পরীক্ষা» চাপো!', 'good');
+  } else {
+    L.bad(); drawHard();
+    L.say(hardNote, '❌ <b>ফুটিয়ে কাজ হলো না!</b> CaCl2-এর স্থায়ী খরতা শুধু উত্তপ্ত করলে দূর হয় না — «🧂 Na2CO3 যোগ করো» চাপো!', 'bad');
+  }
+};
+L.$('actSoda').onclick = () => {
+  soft = true; fixedModes.add(wMode); L.good(); drawHard();
+  M.burst(hardSvg.querySelector('#hFx'), 190, 150, { count: 10, dist: 30, colors: ['#0284c7', '#16a34a'] });
+  L.say(hardNote, '🧂 <b>Na2CO3 কাজ করেছে!</b> CaCl2 + Na2CO3 → CaCO3↓ + 2NaCl — Ca^2+ অধঃক্ষিপ্ত হয়ে স্থায়ী খরতা দূর হয়েছে! এবার সাবান পরীক্ষা করো!', 'good');
+};
+L.$('actSoap').onclick = () => {
+  soapTested = true; drawHard();
+  if (soft) {
+    L.good();
+    if (fixedModes.size >= 2) L.win('soft2', 'অস্থায়ী ও স্থায়ী খরতা জয়!');
+    L.say(hardNote, '🫧 <b>দারুণ ফেনা উঠেছে!</b> মৃদু পানিতে Ca^2+/Mg^2+ না থাকায় সাবান বিনা অপচয়ে ময়লা পরিষ্কার করে!', 'good');
+  } else {
+    L.bad();
+    L.say(hardNote, '❌ <b>ফেনা হচ্ছে না!</b> খর পানির Ca^2+ সাবানকে (C17H35COONa) অদ্রবণীয় গাদে পরিণত করে নষ্ট করছে! আগে পানি মৃদু করো!', 'warn');
+  }
+};
+drawHard();
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve7'), [
+  {
+    q: 'বজ্রপাতের স্থানে বায়ুর তাপমাত্রা কত ডিগ্রি সেলসিয়াস (°C) সৃষ্টি হয়, যেখানে N2 ও O2 বিক্রিয়া করে NO তৈরি করে (বই পৃ. ২২৪)?',
+    ans: 3000, unit: '°C', placeholder: 'যেমন: 3000',
+    hint: 'তিন হাজার ডিগ্রি সেলসিয়াস!',
+    work: 'বজ্রপাতের স্থানে <b>3000°C</b> তাপমাত্রা সৃষ্টি হয় — এতে N2 + O2 → 2NO এবং পরে NO2 → HNO2 + HNO3 হয়!'
+  },
+  {
+    q: 'বৃষ্টির পানির pH মান কত বা তার কম হলে সেই বৃষ্টিকে <b>এসিড বৃষ্টি</b> বলে (বই পৃ. ২২৫)?',
+    ans: 4, placeholder: 'যেমন: 4',
+    hint: 'স্বাভাবিক বৃষ্টি ৫–৬, কিন্তু এসিড বৃষ্টি ৪ বা তারও কম!',
+    work: 'বৃষ্টির পানির pH কমে <b>4</b> বা তারও কম হলে তাকে এসিড বৃষ্টি বলে!'
+  },
+  {
+    q: 'পানির <b>স্থায়ী খরতা</b> (CaCl2) দূর করতে কোন সোডিয়াম লবণটি যোগ করা হয় (সংকেত লেখো)?',
+    ans: 'Na2CO3', accept: ['সোডিয়াম কার্বনেট'], placeholder: 'যেমন: Na2CO3',
+    hint: 'সোডিয়াম কার্বনেট (বই পৃ. ২২৬)!',
+    work: '<b>Na2CO3</b> যোগ করলে CaCl2 + Na2CO3 → CaCO3↓ + 2NaCl হয়ে স্থায়ী খরতা দূর হয়!'
+  }
+], 'sol7', 'এসিড বৃষ্টি ও খরতা জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q7'), [
+  [
+    'স্বাভাবিক বৃষ্টির পানির pH মান সাধারণত কত থাকে?',
+    ['5 থেকে 6 এর মধ্যে', '1 থেকে 2 এর মধ্যে', '8 থেকে 10 এর মধ্যে', '12 থেকে 14 এর মধ্যে'],
+    'বই পৃ. ২২৪: বায়ুর স্বাভাবিক CO2 ও বজ্রপাতের NO2-এর কারণে স্বাভাবিক বৃষ্টির pH 5–6 হয়; কিন্তু pH ≤ 4 হলে তা এসিড বৃষ্টি!',
+    'বাতাসে সামান্য CO₂ থাকায় স্বাভাবিক বৃষ্টি সামান্য অম্লীয়।'
+  ],
+  [
+    'পানির অস্থায়ী খরতার জন্য নিচের কোন লবণটি দায়ী?',
+    ['ক্যালসিয়াম বাইকার্বনেট [Ca(HCO3)2]', 'ক্যালসিয়াম ক্লোরাইড (CaCl2)', 'ম্যাগনেসিয়াম সালফেট (MgSO4)', 'সোডিয়াম ক্লোরাইড (NaCl)'],
+    'বই পৃ. ২২৬: Ca, Mg, Fe-এর বাইকার্বনেট (HCO3^-) লবণের কারণে অস্থায়ী খরতা হয়, যা ফুটালেই দূর হয়!',
+    'কোন লবণটি উত্তপ্ত করলেই ভেঙে CaCO₃↓ হয়ে যায়?'
+  ],
+  [
+    'সাবান হিসেবে ব্যবহৃত সোডিয়াম স্টিয়ারেটের রাসায়নিক সংকেত কোনটি?',
+    ['C17H35COONa', 'CH3COONa', 'Na2CO3', 'Ca(HCO3)2'],
+    'বই পৃ. ২২৫: সোডিয়াম স্টিয়ারেট (C17H35COONa) হলো স্টিয়ারিক এসিডের সোডিয়াম লবণ!',
+    'উচ্চতর জৈব এসিডে ১৭টি কার্বন-শিকল থাকে!'
+  ],
+  [
+    'নিচের কোন পানির উৎসটি সাধারণত মৃদু পানি হয়?',
+    ['বৃষ্টির পানি ও পুকুর-ডোবার বদ্ধ পানি', 'অগভীর টিউবওয়েলের CaCl2-যুক্ত পানি', 'সমুদ্রের লবণাক্ত পানি', 'Ca(HCO3)2-যুক্ত খর পানি'],
+    'বই পৃ. ২২৬: বদ্ধ জলাশয় (পুকুর, ডোবা) ও বৃষ্টির পানিতে Ca/Mg লবণ খুব কম থাকে বলে তা সাধারণত মৃদু পানি হয়!',
+    'বই পৃ. ২২৬-এ কোন পানিকে মৃদু বলা হয়েছে?'
+  ]
+], 'quiz7', 'পাঠ ৭ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

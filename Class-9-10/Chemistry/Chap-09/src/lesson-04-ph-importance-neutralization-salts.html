@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: pH-এর গুরুত্ব (টেবিল ৯.০১), প্রশমন ও লবণের প্রকৃতি</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #fed7aa; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #ea580c; color: #fff; border-color: #9a3412; }
+  .body-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; margin: 10px 0; }
+  .b-card { background: #fff; border: 2px solid #fed7aa; border-radius: 14px; padding: 10px; text-align: center; }
+  .b-card b { display: block; color: #9a3412; font-size: 1.05rem; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .b-card small { display: block; color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+  .salt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(186px, 1fr)); gap: 9px; margin: 10px 0; }
+  .s-card { background: #fff; border: 2px solid #cbd5e1; border-radius: 15px; padding: 11px; font-size: 0.86rem; }
+  .s-card b { display: block; font-size: 0.94rem; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧬 পাতা ১ · টেবিল ৯.০১: শরীর ও প্রসাধনীতে pH (বই পৃ. ২২২)</span>
+  <h2>আমাদের পাকস্থলীতে pH ১, কিন্তু রক্তে ঠিক ৭.৪৩–৭.৪৫ কেন?</h2>
+  <p>জীবদেহের প্রতিটি অঙ্গে নির্দিষ্ট জৈব রাসায়নিক বিক্রিয়া চালানোর জন্য ঠিক নির্দিষ্ট pH দরকার! বইয়ের <b>টেবিল ৯.০১</b> একদম মুখস্থ করে ফেলো:</p>
+
+  <div class="body-grid">
+    <div class="b-card" style="border-color:#fca5a5;background:#fef2f2"><div style="font-size:1.4rem">🔥</div><b>pH 1</b><small>পাকস্থলী (HCl)</small></div>
+    <div class="b-card" style="border-color:#fde68a;background:#fffbeb"><div style="font-size:1.4rem">🧴</div><b>pH 4.8–5.5</b><small>মানুষের ত্বক ও প্রসাধনী</small></div>
+    <div class="b-card" style="border-color:#bbf7d0;background:#f0fdf4"><div style="font-size:1.4rem">💧</div><b>pH 6</b><small>মূত্র (Urine)</small></div>
+    <div class="b-card" style="border-color:#93c5fd;background:#eff6ff"><div style="font-size:1.4rem">🩸</div><b>pH 7.43–7.45</b><small>রক্ত (অতি সূক্ষ্ম!)</small></div>
+    <div class="b-card" style="border-color:#c4b5fd;background:#f5f3ff"><div style="font-size:1.4rem">🧪</div><b>pH 8.1</b><small>অগ্ন্যাশয় রস</small></div>
+  </div>
+
+  <div class="box tip">
+    🧴 <b>প্রসাধনীর (Cosmetics) pH কেন 4.8–5.5 হওয়া ভালো?</b><br>
+    আমাদের ত্বকের স্বাভাবিক pH হলো <b>4.8 থেকে 5.5</b> (সামান্য অম্লীয়), যা ত্বকে ক্ষতিকর <b>জীবাণুর আক্রমণ ও বংশবৃদ্ধি প্রতিরোধ</b> করে! তাই সাবান, শ্যাম্পু ও ক্রিমের pH 4.8–5.5 এর মধ্যে থাকা সবচেয়ে ভালো!
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (সরাসরি বই সংক্ষিপ্ত প্রশ্ন ৩, পৃ. ২৩২!):</b> একটি কৃষিজমির মাটির <b>pH = 12.5</b> (অত্যন্ত ক্ষারীয়!)। জমির উর্বরতা ফিরিয়ে আনতে (pH কমিয়ে 6–8 করতে) তুমি মাটিতে কী প্রয়োগ করবে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">অ্যামোনিয়াম সালফেট (NH4)2SO4 বা অ্যামোনিয়াম ফসফেট (NH4)3PO4 সার!</button>
+      <button id="g2">চুন (CaO)!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🌱 পাতা ২ · মাটির pH ডক্টর ল্যাব (বই পৃ. ২২২ ও ২২৪)</span>
+  <h2>কৃষকের জমির pH পরীক্ষা করো ও সঠিক চিকিৎসা দাও!</h2>
+  <p>উদ্ভিদের পুষ্টি শোষণের জন্য মাটির সেরা pH হলো <b>6.0 থেকে 8.0</b>। মাটির pH <b>3.0 এর কম</b> বা <b>10 এর বেশি</b> হলে উপকারী অণুজীব মারা যায়! নিচে জমির pH স্লাইডার বদলে সঠিক চিকিৎসা বেছে নাও:</p>
+
+  <div class="lab-stage">
+    <svg id="soilSvg" viewBox="0 0 380 198" aria-label="মাটির pH ডক্টর ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="treatCao" style="background:#16a34a">🧱 চুন (CaO) প্রয়োগ করো</button>
+      <button class="fill" id="treatNh4" style="background:#7c3aed">🌿 (NH₄)₂SO₄ / (NH₄)₃PO₄ সার দাও</button>
+      <button id="nextSoil">🎲 নতুন জমির নমুনা</button>
+    </div>
+  </div>
+  <div class="box info" id="soilNote">👆 অম্লীয় জমি (pH &lt; 6) এবং ক্ষারীয় জমি (pH &gt; 8, যেমন pH = 12.5) — উভয় জমিরই সঠিক চিকিৎসা করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ৩ · প্রশমন বিক্রিয়া ও লবণের ৩ প্রকৃতি (পৃ. ২২২–২২৪)</span>
+  <h2>দৈনন্দিন প্রশমন (এন্টাসিড, টুথপেস্ট, চুন) ও লবণ কীভাবে অম্লীয়-ক্ষারীয় হয়!</h2>
+
+  <div class="box good" style="font-size:0.9rem">
+    💊 <b>এন্টাসিড (পরিপাক):</b> পাকস্থলীর অতিরিক্ত HCl প্রশমিত করতে <b>Al(OH)3</b> ও <b>Mg(OH)2</b>:<br>
+    <b>Al(OH)3 + 3HCl -> AlCl3 + 3H2O</b> &nbsp;·&nbsp; <b>Mg(OH)2 + 2HCl -> MgCl2 + 2H2O</b><br>
+    🦷 <b>দাঁতের যত্ন:</b> মুখের ব্যাকটেরিয়া মিষ্টি খাবার থেকে জৈব এসিড বানিয়ে ক্যালসিয়াম-সমৃদ্ধ এনামেল ক্ষয় করে — <b>টুথপেস্টের ক্ষার</b> তা প্রশমিত করে!<br>
+    🌾 <b>কৃষি:</b> গাছ মাটি থেকে <b>Fe^2+, Mg^2+, Ca^2+, K^+</b> শোষণ করলে মাটি অম্লীয় হয় — তখন চুন (<b>CaO</b>) দিয়ে প্রশমিত করা হয়!
+  </div>
+
+  <p style="margin-top:10px">লবণের ধনাত্মক আয়ন ক্ষার থেকে আসে (<b>ক্ষারীয় মূলক / Basic radical</b>) এবং ঋণাত্মক আয়ন এসিড থেকে আসে (<b>অম্লীয় মূলক / Acid radical</b>)। কোনটি শক্তিশালী তার ওপর নির্ভর করে লবণের জলীয় দ্রবণের প্রকৃতি (পৃ. ২২৪):</p>
+
+  <div class="salt-grid">
+    <div class="s-card" style="border-color:#86efac;background:#f0fdf4">
+      <b style="color:#166534">🟢 নিরপেক্ষ লবণ (pH = 7)</b>
+      সবল এসিড + সবল ক্ষার<br>
+      যেমন: <b>NaCl</b> (HCl+NaOH), <b>Na2SO4</b> (H2SO4+NaOH)
+    </div>
+    <div class="s-card" style="border-color:#fca5a5;background:#fef2f2">
+      <b style="color:#b91c1c">🔴 অম্লীয় লবণ (pH &lt; 7)</b>
+      সবল এসিড + দুর্বল ক্ষার<br>
+      যেমন: <b>FeCl3</b> (সংক্ষিপ্ত ২!), <b>Zn(NO3)2</b>
+    </div>
+    <div class="s-card" style="border-color:#93c5fd;background:#eff6ff">
+      <b style="color:#1d4ed8">🔵 ক্ষারীয় লবণ (pH &gt; 7)</b>
+      দুর্বল এসিড + সবল ক্ষার<br>
+      যেমন: <b>Na2CO3</b>, <b>CH3COONa</b> (সোডিয়াম ইথানয়েট)
+    </div>
+  </div>
+
+  <div id="sortSalt"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (প্রশমন মোল অনুপাত ও টেবিল ৯.০১)</span>
+  <h2>নিজে হিসাব করো!</h2>
+  <div id="solve6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>প্রশমন ও লবণ মাস্টারি কুইজ!</h2>
+  <div id="q6"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: FeCl₃ পানিতে অম্লীয় হয় কেন? (লবণের আর্দ্র বিশ্লেষণ বা Salt Hydrolysis!)</summary>
+    <p>পানিতে <b>FeCl3</b> আর্দ্র বিশ্লেষিত হয়ে দুর্বল ক্ষার <b>Fe(OH)3</b> (খুব অল্প OH^- দেয়) এবং তীব্র এসিড <b>HCl</b> (সম্পূর্ণ ভেঙে প্রচুর H^+ দেয়) তৈরি করে: <b>FeCl3 + 3H2O ⇌ Fe(OH)3 + 3HCl</b>! দ্রবণে H^+ আয়নের আধিক্য থাকে বলেই FeCl3-এর জলীয় দ্রবণ <b>অম্লীয় (pH &lt; 7)</b> হয় এবং নীল লিটমাসকে লাল করে! একইভাবে Na2CO3 পানিতে তীব্র ক্ষার NaOH ও দুর্বল এসিড H2CO3 দেয় বলে ক্ষারীয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সংক্ষিপ্ত প্রশ্ন ২ ও ৩ (পৃ. ২৩২): <b>“(২) FeCl3-এর জলীয় দ্রবণ কোন প্রকৃতির? (৩) pH = 12.5 মান বিশিষ্ট জমির উর্বরতা কীভাবে বৃদ্ধি করা যায়?”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b><br>
+      • <b>সংক্ষিপ্ত ২:</b> FeCl3 লবণটি তীব্র এসিড (HCl) ও মৃদু ক্ষারক [Fe(OH)3]-এর বিক্রিয়ায় উৎপন্ন; জলীয় দ্রবণে H^+ আয়নের আধিক্য সৃষ্টি হয় বলে <b>FeCl3-এর জলীয় দ্রবণ অম্লীয় প্রকৃতির (pH &lt; 7)</b>!<br>
+      • <b>সংক্ষিপ্ত ৩:</b> pH = 12.5 মানে জমিটি অত্যন্ত ক্ষারীয় (উপকারী অণুজীব বাঁচে না)। জমির pH কমিয়ে উত্তম পরিসর 6.0–8.0-এ আনতে মাটিতে পরিমাণমতো অম্লীয় সার যেমন <b>অ্যামোনিয়াম সালফেট [(NH4)2SO4]</b> বা <b>অ্যামোনিয়াম ফসফেট [(NH4)3PO4]</b> প্রয়োগ করতে হবে!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-05-acid-rain-water-hardness.html">পরের পাঠ: এসিড বৃষ্টি, পানির খরতা ও মৃদু করার কৌশল →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l4', title: 'pH-এর গুরুত্ব (টেবিল ৯.০১), প্রশমন ও লবণের প্রকৃতি', tag: 'অধ্যায় ৯ · মূল পাঠ ৬ (পৃ. ২২২–২২৪)', color: '#ea580c', maxStars: 4, next: 'lesson-05-acid-rain-water-hardness.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! pH = 12.5 হলো অত্যন্ত ক্ষারীয় মাটি — এর pH কমাতে <b>(NH4)2SO4</b> বা <b>(NH4)3PO4</b> প্রয়োগ করতে হয়! (বই সংক্ষিপ্ত ৩!)', 'good');
+};
+L.$('g2').onclick = () => {
+  L.bad();
+  L.say(gOut, '⚠️ সাবধান! চুন (CaO) নিজেই ক্ষারক — এটি <b>অম্লীয় মাটিতে (pH &lt; 6)</b> দেওয়া হয়! ক্ষারীয় মাটিতে (pH = 12.5) চুন দিলে pH আরও বেড়ে যাবে! দিতে হবে <b>(NH4)2SO4</b> বা <b>(NH4)3PO4</b>!', 'warn');
+};
+
+/* Page 2: Soil pH Doctor Lab */
+const SOILS = [
+  { ph: 4.2, need: 'cao', desc: 'অম্লীয় জমি (pH ৪.২): ফসল ধাতব আয়ন শোষণ করায় মাটি অম্লীয় হয়েছে!' },
+  { ph: 12.5, need: 'nh4', desc: 'অতি ক্ষারীয় জমি (pH ১২.৫ — বই সংক্ষিপ্ত ৩!): pH > ১০ হওয়ায় উপকারী অণুজীব মারা যাচ্ছে!' },
+  { ph: 2.8, need: 'cao', desc: 'অতি অম্লীয় জমি (pH ২.৮): pH < ৩ হওয়ায় মাটির অণুজীব মারা যাচ্ছে!' }
+];
+let si = 0, fixed = false, solvedSoils = 0;
+const soilSvg = L.$('soilSvg'), soilNote = L.$('soilNote');
+
+function drawSoil() {
+  const s = SOILS[si];
+  const showPh = fixed ? 7.0 : s.ph;
+  const col = fixed ? '#16a34a' : s.ph < 6 ? '#dc2626' : '#7c3aed';
+  const plant = fixed ? '🌾🌱🌾' : '🥀';
+  soilSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="186" rx="14" fill="${fixed ? '#f0fdf4' : '#fff7ed'}" stroke="${col}" stroke-opacity="0.4" stroke-width="1.5"/>
+    <rect x="44" y="10" width="292" height="22" rx="11" fill="${col}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${fixed ? '✅ সুস্থ উর্বর মাটি! (pH ৭.০ · আদর্শ ৬.০–৮.০)' : `⚠️ রোগী জমি #${L.BN(si + 1)} · মাটির pH = ${L.BN(s.ph)}`}</text>
+
+    <!-- Crops -->
+    <text x="190" y="96" text-anchor="middle" font-size="36">${plant}</text>
+    <!-- Soil bed -->
+    <rect x="24" y="112" width="332" height="52" rx="10" fill="${fixed ? '#78350f' : s.ph < 6 ? '#991b1b' : '#581c87'}" opacity="0.85"/>
+    <text x="190" y="136" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">মাটির pH = ${L.BN(showPh)} ${fixed ? '(উপকারী অণুজীব সক্রিয়!)' : (s.ph < 6 ? '(অম্লীয়!)' : '(ক্ষারীয়!)')}</text>
+    <text x="190" y="153" text-anchor="middle" font-size="9" font-weight="700" fill="#fde68a">আদর্শ কৃষি pH পরিসর: ৬.০ – ৮.০</text>
+
+    <text x="190" y="182" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">${fixed ? 'সঠিক চিকিৎসায় ফসল আবার সতেজ হয়ে উঠেছে! «🎲 নতুন জমির নমুনা» চাপো!' : s.desc}</text>
+  `;
+}
+
+function treat(kind) {
+  if (fixed) return;
+  const s = SOILS[si];
+  if (kind === s.need) {
+    fixed = true; solvedSoils++; L.good(); drawSoil();
+    L.say(soilNote, kind === 'cao'
+      ? '✅ <b>সঠিক চিকিৎসা!</b> অম্লীয় মাটিতে ক্ষারকীয় <b>চুন (CaO)</b> প্রয়োগে অতিরিক্ত এসিড প্রশমিত হয়ে pH ৬.০–৮.০-এ ফিরে এসেছে!'
+      : '✅ <b>সঠিক চিকিৎসা!</b> ক্ষারীয় মাটিতে (pH ১২.৫) <b>(NH4)2SO4 / (NH4)3PO4</b> প্রয়োগে pH কমে উর্বরতা ফিরে এসেছে!', 'good');
+    if (solvedSoils >= 2) L.win('soil', 'মাটির pH ডক্টর জয়!');
+  } else {
+    L.bad();
+    L.say(soilNote, kind === 'cao'
+      ? '❌ ভুল ওষুধ! ক্ষারীয় মাটিতে (pH > 8) চুন (CaO) দিলে pH আরও বেড়ে যাবে! অ্যামোনিয়াম সার দাও!'
+      : '❌ ভুল ওষুধ! অম্লীয় মাটিতে (pH < 6) অ্যামোনিয়াম সার দিলে pH আরও কমে যাবে! চুন (CaO) দাও!', 'bad');
+  }
+}
+L.$('treatCao').onclick = () => treat('cao');
+L.$('treatNh4').onclick = () => treat('nh4');
+L.$('nextSoil').onclick = () => { si = (si + 1) % SOILS.length; fixed = false; L.pop(); drawSoil(); };
+drawSoil();
+
+/* Page 3: Salt Nature Sorter */
+L.sort(L.$('sortSalt'), {
+  buckets: [
+    ['ne', '🟢 নিরপেক্ষ (pH = 7)', '#16a34a'],
+    ['ac', '🔴 অম্লীয় (pH < 7)', '#dc2626'],
+    ['ba', '🔵 ক্ষারীয় (pH > 7)', '#2563eb']
+  ],
+  items: [
+    ['NaCl (খাবার লবণ)', 'ne', 'সবল HCl + সবল NaOH → নিরপেক্ষ লবণ!', 'HCl আর NaOH দুটোই সবল!'],
+    ['Na2SO4 (সোডিয়াম সালফেট)', 'ne', 'সবল H2SO4 + সবল NaOH → নিরপেক্ষ লবণ!', 'বই পৃ. ২২৪ উদাহরণ।'],
+    ['FeCl3 (ফেরিক ক্লোরাইড)', 'ac', 'সবল HCl + দুর্বল Fe(OH)3 → অম্লীয় দ্রবণ! (সংক্ষিপ্ত ২)', 'Fe(OH)₃ দুর্বল ক্ষারক, HCl সবল এসিড!'],
+    ['Zn(NO3)2 (জিংক নাইট্রেট)', 'ac', 'সবল HNO3 + দুর্বল Zn(OH)2 → অম্লীয় দ্রবণ!', 'HNO₃ সবল, Zn(OH)₂ দুর্বল!'],
+    ['Na2CO3 (সোডিয়াম কার্বনেট)', 'ba', 'দুর্বল H2CO3 + সবল NaOH → ক্ষারীয় দ্রবণ!', 'NaOH সবল ক্ষার, H₂CO₃ দুর্বল এসিড!'],
+    ['CH3COONa (সোডিয়াম ইথানয়েট)', 'ba', 'দুর্বল CH3COOH + সবল NaOH → ক্ষারীয় দ্রবণ!', 'ইথানয়িক এসিড দুর্বল, NaOH সবল!']
+  ],
+  key: 'saltSort',
+  starLabel: 'লবণের প্রকৃতি বাছাই জয়!'
+});
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve6'), [
+  {
+    q: '<b>H2SO4 + 2NaOH -> Na2SO4 + 2H2O</b> — ১ মোল H2SO4-কে সম্পূর্ণ প্রশমিত করতে ২ মোল NaOH লাগে। তাহলে <b>3 মোল H2SO4</b>-কে সম্পূর্ণ প্রশমিত করতে কত মোল <b>NaOH</b> লাগবে?',
+    ans: 6, unit: 'মোল NaOH', placeholder: 'যেমন: 6',
+    hint: '3 × 2 = ?',
+    work: '১ মোল H2SO4 : ২ মোল NaOH ⇒ ৩ মোল H2SO4-এর জন্য 3 × 2 = <b>6 মোল NaOH</b>!'
+  },
+  {
+    q: '<b>Al(OH)3 + 3HCl -> AlCl3 + 3H2O</b> — এন্টাসিডের <b>2 মোল Al(OH)3</b> পাকস্থলীর কত মোল <b>HCl</b>-কে প্রশমিত করতে পারবে?',
+    ans: 6, unit: 'মোল HCl', placeholder: 'যেমন: 6',
+    hint: '১ মোল Al(OH)₃ প্রশমিত করে ৩ মোল HCl।',
+    work: '2 × 3 = <b>6 মোল HCl</b>!'
+  },
+  {
+    q: 'বইয়ের টেবিল ৯.০১ অনুযায়ী মানবদেহের <b>পাকস্থলীর pH</b> মান কত?',
+    ans: 1, placeholder: 'সংখ্যা লেখো',
+    hint: 'টেবিল ৯.০১-এর প্রথম সারিটি দেখো!',
+    work: 'পাকস্থলীর pH = <b>1</b> (অত্যন্ত অম্লীয়, HCl-এর কারণে)!'
+  }
+], 'sol6', 'প্রশমন ও pH গণনা জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q6'), [
+  [
+    'টেবিল ৯.০১ অনুযায়ী মানুষের রক্ত ও অগ্ন্যাশয় রসের pH যথাক্রমে কত?',
+    ['রক্ত 7.43–7.45 এবং অগ্ন্যাশয় রস 8.1', 'রক্ত 1 এবং অগ্ন্যাশয় রস 6', 'রক্ত 4.8–5.5 এবং অগ্ন্যাশয় রস 7', 'রক্ত 8.1 এবং অগ্ন্যাশয় রস 7.43'],
+    'টেবিল ৯.০১ (পৃ. ২২২): রক্ত = 7.43–7.45, অগ্ন্যাশয় রস = 8.1, ত্বক = 4.8–5.5, মূত্র = 6, পাকস্থলী = 1!',
+    'রক্ত সামান্য ক্ষারীয় (৭-এর একটু বেশি)!'
+  ],
+  [
+    'মানুষের ত্বকের সুস্থতার জন্য প্রসাধনীর (Cosmetics) pH কত থাকা ভালো?',
+    ['4.8 থেকে 5.5', '1 থেকে 2', '9 থেকে 11', '12 থেকে 14'],
+    'বই পৃ. ২২২: ত্বকের pH 4.8–5.5 অম্লীয় হওয়ায় জীবাণু প্রতিরোধ করে, তাই প্রসাধনীর pH 4.8–5.5 থাকা ভালো!',
+    'মানুষের ত্বকের স্বাভাবিক pH কত?'
+  ],
+  [
+    'লবণের ধনাত্মক আয়ন ও ঋণাত্মক আয়নকে যথাক্রমে কী মূলক বলে?',
+    ['ক্ষারীয় মূলক (Basic radical) ও অম্লীয় মূলক (Acid radical)', 'অম্লীয় মূলক ও ক্ষারীয় মূলক', 'উভয়ই অম্লীয় মূলক', 'উভয়ই নিরপেক্ষ মূলক'],
+    'বই পৃ. ২২৪: ধনাত্মক আয়ন ক্ষার থেকে আসে বলে ক্ষারীয় মূলক, আর ঋণাত্মক আয়ন এসিড থেকে আসে বলে অম্লীয় মূলক!',
+    'NaCl-এ Na⁺ এসেছে NaOH (ক্ষার) থেকে, আর Cl⁻ এসেছে HCl (এসিড) থেকে!'
+  ],
+  [
+    'এন্টাসিড ওষুধে কোন দুটি ক্ষারকীয় পদার্থ থাকে যা পাকস্থলীর অতিরিক্ত HCl প্রশমিত করে?',
+    ['Al(OH)3 ও Mg(OH)2', 'NaOH ও KOH', 'H2SO4 ও HNO3', 'NaCl ও CaCl2'],
+    'বই পৃ. ২২৩: এন্টাসিডে মৃদু ক্ষারক Al(OH)3 ও Mg(OH)2 থাকে, যা অতিরিক্ত HCl-কে প্রশমিত করে!',
+    'পাতা ৩-এর এন্টাসিডের দুটি সমীকরণ দেখো!'
+  ]
+], 'quiz6', 'পাঠ ৬ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>
