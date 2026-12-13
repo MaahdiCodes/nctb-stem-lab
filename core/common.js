@@ -697,5 +697,116 @@ const L = (() => {
     reset();
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Solve-It-Yourself Interactive Numeric / Short-Answer Drill ---------- */
+  const SUP_TO_ASCII = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '-', '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  const toAsciiNum = s => String(s || '')
+    .replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d))
+    .replace(/[−–—]/g, '-')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉]/g, c => SUP_TO_ASCII[c] || c)
+    .trim();
+  const normStr = s => toAsciiNum(s).toLowerCase().replace(/\s+/g, '');
+
+  function solve(box, problems, key, starLabel) {
+    box.innerHTML = '';
+    let doneCount = 0;
+    const head = h('div', 'quiz-head', `<span style="font-weight:700;color:var(--muted)">হাতে-কলমে সমাধান: ${BN(0)} / ${BN(problems.length)}</span><span class="streak"></span>`);
+    const bar = h('div', 'meter', '<i style="width:0%"></i>');
+    const wrap = h('div', 'solve-wrap');
+    const foot = h('div', 'box'); foot.hidden = true;
+    box.append(head, bar, wrap, foot);
+    const statEl = head.firstElementChild, barFill = bar.querySelector('i');
+
+    problems.forEach((p, idx) => {
+      const card = h('div', 'solve-card');
+      const qEl = h('p', 'solve-q', `<span class="q-num">${BN(idx + 1)}</span>${p.q}`);
+      const row = h('div', 'solve-row');
+      const inp = h('input', 'solve-in');
+      inp.type = 'text';
+      inp.inputMode = typeof p.ans === 'number' ? 'decimal' : 'text';
+      inp.placeholder = p.placeholder || 'উত্তর লেখো...';
+      inp.setAttribute('aria-label', `সমস্যা ${BN(idx + 1)}-এর উত্তর`);
+      const chkBtn = h('button', 'fill solve-btn', '✓ যাচাই করো');
+      const revBtn = h('button', 'solve-reveal', '👁️ ধাপে ধাপে সমাধান');
+      revBtn.hidden = true;
+      row.append(inp);
+      if (p.unit) row.append(h('span', 'solve-unit', p.unit));
+      row.append(chkBtn, revBtn);
+      const fb = h('div', 'box'); fb.hidden = true;
+      card.append(qEl, row, fb);
+      wrap.append(card);
+
+      let tries = 0, solved = false;
+      const isMatch = raw => {
+        const cleaned = toAsciiNum(raw);
+        if (!cleaned) return false;
+        if (typeof p.ans === 'number') {
+          const v = parseFloat(cleaned.replace(/,/g, ''));
+          if (isNaN(v)) return false;
+          const tol = p.tol != null ? p.tol : (Number.isInteger(p.ans) ? 0.01 : 0.06);
+          return Math.abs(v - p.ans) <= tol;
+        }
+        const candidates = [p.ans, ...(p.accept || [])];
+        const target = normStr(cleaned);
+        return candidates.some(c => typeof c === 'function' ? c(cleaned) : normStr(c) === target);
+      };
+
+      const check = () => {
+        if (solved) return;
+        const val = inp.value;
+        if (!val.trim()) { bad(); shake(inp); say(fb, '✍️ আগে ঘরটিতে তোমার উত্তর লেখো!', 'warn'); return; }
+        tries++;
+        if (isMatch(val)) {
+          solved = true; doneCount++;
+          card.classList.add('ok');
+          inp.disabled = true; chkBtn.disabled = true; revBtn.hidden = true;
+          good();
+          say(fb, '✅ <b>একদম ঠিক!</b> ' + (p.work || ''), 'good');
+          statEl.textContent = `হাতে-কলমে সমাধান: ${BN(doneCount)} / ${BN(problems.length)}`;
+          barFill.style.width = (doneCount / problems.length * 100) + '%';
+          if (doneCount === problems.length) {
+            win(key, starLabel || 'হাতে-কলমে গণিত জয়!');
+            say(foot, `🏆 অসাধারণ! সব ${BN(problems.length)}টি সমস্যাই নিজে হাতে সমাধান করেছ — তোমার ভিত্তি এখন দারুণ মজবুত!`, 'good');
+          }
+        } else {
+          bad(); shake(inp);
+          if (tries >= 2 && p.work) revBtn.hidden = false;
+          say(fb, '❌ এখনো মেলেনি, আরেকবার হিসাব করো!' + (p.hint ? `<br>💡 <b>ইঙ্গিত:</b> ${p.hint}` : ''), 'bad');
+        }
+      };
+
+      chkBtn.onclick = check;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+      revBtn.onclick = () => {
+        pop();
+        say(fb, '📖 <b>ধাপে ধাপে সমাধান:</b> ' + p.work + '<br><small>এবার উত্তরটি উপরের ঘরে লিখে যাচাই করো!</small>', 'info');
+      };
+    });
+    fmtTree(box);
+  }
+
+  /* ---------- Pre-Exam Rapid Foundation Check ---------- */
+  function rapidCheck(box, items, title = '⚡ পরীক্ষার আগে ৩-মিনিট ফাউন্ডেশন চেক') {
+    box.className = 'rapid-box';
+    let checked = 0;
+    const head = h('div', 'rapid-head', `<h3>${title}</h3><span class="pill" id="rcCount">০ / ${BN(items.length)} ঝালাই</span>`);
+    const list = h('div', 'rapid-list');
+    items.forEach(txt => {
+      const b = h('button', 'rapid-item', `<span class="rapid-tick">⬜</span><span>${txt}</span>`);
+      b.onclick = () => {
+        const on = b.classList.toggle('chk');
+        b.firstElementChild.textContent = on ? '✅' : '⬜';
+        checked += on ? 1 : -1;
+        pop();
+        const p = head.querySelector('.pill');
+        p.textContent = `${BN(checked)} / ${BN(items.length)} ঝালাই`;
+        p.classList.toggle('done', checked === items.length);
+        if (checked === items.length) { fanfare(); showToast('🏆 সব ভিত্তি ঝালাই সম্পন্ন!'); }
+      };
+      list.append(b);
+    });
+    box.append(head, list);
+    fmtTree(box);
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
 })();

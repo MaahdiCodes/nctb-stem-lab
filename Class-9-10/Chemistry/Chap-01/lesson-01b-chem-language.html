@@ -192,7 +192,7 @@ h1, h2, h3, .step-badge, .stars, .cheat-pill, .nav-mid, .dot-btn, .toast, button
 }
 .dot-btn:hover { border-color: var(--c); color: var(--c); background: #fff; }
 .dot-btn.seen { background: #f0fdf4; border-color: #86efac; color: #166534; }
-.dot-btn.cur {
+.dot-btn.cur, .dot-btn.cur:hover:not(:disabled) {
   background: var(--c);
   border-color: var(--c);
   color: #fff;
@@ -269,7 +269,7 @@ button.fill {
 }
 button.fill:hover:not(:disabled) { filter: brightness(1.06); background: var(--c); }
 button.fill:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--c-dark); }
-button.on { background: var(--c); color: #fff; border-color: var(--c-dark); }
+button.on, button.on:hover:not(:disabled) { background: var(--c); color: #fff; border-color: var(--c-dark); }
 button:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
 
 /* ---------- Floating Bottom Navigation ---------- */
@@ -648,6 +648,139 @@ th { background: var(--c-soft); color: var(--c-dark); }
 
 .confetti { position: fixed; top: -28px; z-index: 90; pointer-events: none; font-size: 20px; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(112vh) rotate(720deg); } }
+
+/* ---------- College & University Bridge (HSC / Uni Deep-Why Card) ---------- */
+details.bridge {
+  margin: 14px 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 65%, #fffbeb 100%);
+  border: 2px solid #818cf8;
+  box-shadow: 0 4px 0 #c7d2fe;
+  overflow: hidden;
+}
+details.bridge > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #312e81;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  user-select: none;
+}
+details.bridge > summary::-webkit-details-marker { display: none; }
+details.bridge > summary::after {
+  content: "খোলো ▾";
+  font-size: 0.78rem;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #4f46e5;
+  color: #fff;
+  white-space: nowrap;
+}
+details.bridge[open] > summary::after { content: "বন্ধ ▴"; background: #312e81; }
+details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
+.bridge-body {
+  padding: 0 15px 14px;
+  font-size: 0.94rem;
+  color: var(--ink);
+  border-top: 1.5px dashed #c7d2fe;
+  padding-top: 10px;
+}
+.bridge-body b { color: #312e81; }
+.bridge-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  margin-right: 6px;
+}
+
+/* ---------- Solve-It-Yourself Active Numeric / Production Drill ---------- */
+.solve-wrap { display: flex; flex-direction: column; gap: 11px; margin: 10px 0; }
+.solve-card {
+  background: #faf9fd;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 13px 14px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.solve-card.ok { background: #f0fdf4; border-color: #86efac; }
+.solve-q { margin: 0 0 9px; font-weight: 600; font-size: 0.98rem; }
+.solve-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.solve-in {
+  flex: 1;
+  min-width: 150px;
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.solve-in:focus { outline: none; border-color: var(--c); box-shadow: 0 0 0 3px var(--c-soft); }
+.solve-unit { font-weight: 700; color: var(--muted); font-size: 0.92rem; }
+.solve-btn { min-height: 40px; padding: 6px 14px; font-size: 0.92rem; }
+.solve-reveal { min-height: 36px; padding: 4px 11px; font-size: 0.84rem; border-color: #94a3b8; color: #475569; box-shadow: none; }
+
+/* ---------- Pre-Exam 3-Minute Rapid Foundation Check ---------- */
+.rapid-box {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #f59e0b;
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.rapid-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.rapid-head h3 { margin: 0; color: #92400e; font-size: 1.04rem; }
+.rapid-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.rapid-item {
+  background: #fff;
+  border: 1.5px solid #fcd34d;
+  border-radius: 13px;
+  padding: 9px 11px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  min-height: 0;
+  box-shadow: none;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.rapid-item:hover:not(:disabled) { background: #fffbeb; border-color: #d97706; }
+.rapid-item.chk, .rapid-item.chk:hover:not(:disabled) { background: #f0fdf4; border-color: #22c55e; color: #14532d; }
+.rapid-tick { font-size: 1.05rem; line-height: 1.3; flex-shrink: 0; }
+.hub-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.rapid-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #78350f;
+  border: 2px solid #f59e0b;
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #d97706;
+  font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.rapid-btn:hover { filter: brightness(1.03); transform: translateY(-1px); }
+.rapid-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #d97706; }
 
 @media (max-width: 520px) {
   main { padding: 10px 10px 98px; }
@@ -1591,7 +1724,118 @@ const L = (() => {
     reset();
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Solve-It-Yourself Interactive Numeric / Short-Answer Drill ---------- */
+  const SUP_TO_ASCII = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '-', '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  const toAsciiNum = s => String(s || '')
+    .replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d))
+    .replace(/[−–—]/g, '-')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉]/g, c => SUP_TO_ASCII[c] || c)
+    .trim();
+  const normStr = s => toAsciiNum(s).toLowerCase().replace(/\s+/g, '');
+
+  function solve(box, problems, key, starLabel) {
+    box.innerHTML = '';
+    let doneCount = 0;
+    const head = h('div', 'quiz-head', `<span style="font-weight:700;color:var(--muted)">হাতে-কলমে সমাধান: ${BN(0)} / ${BN(problems.length)}</span><span class="streak"></span>`);
+    const bar = h('div', 'meter', '<i style="width:0%"></i>');
+    const wrap = h('div', 'solve-wrap');
+    const foot = h('div', 'box'); foot.hidden = true;
+    box.append(head, bar, wrap, foot);
+    const statEl = head.firstElementChild, barFill = bar.querySelector('i');
+
+    problems.forEach((p, idx) => {
+      const card = h('div', 'solve-card');
+      const qEl = h('p', 'solve-q', `<span class="q-num">${BN(idx + 1)}</span>${p.q}`);
+      const row = h('div', 'solve-row');
+      const inp = h('input', 'solve-in');
+      inp.type = 'text';
+      inp.inputMode = typeof p.ans === 'number' ? 'decimal' : 'text';
+      inp.placeholder = p.placeholder || 'উত্তর লেখো...';
+      inp.setAttribute('aria-label', `সমস্যা ${BN(idx + 1)}-এর উত্তর`);
+      const chkBtn = h('button', 'fill solve-btn', '✓ যাচাই করো');
+      const revBtn = h('button', 'solve-reveal', '👁️ ধাপে ধাপে সমাধান');
+      revBtn.hidden = true;
+      row.append(inp);
+      if (p.unit) row.append(h('span', 'solve-unit', p.unit));
+      row.append(chkBtn, revBtn);
+      const fb = h('div', 'box'); fb.hidden = true;
+      card.append(qEl, row, fb);
+      wrap.append(card);
+
+      let tries = 0, solved = false;
+      const isMatch = raw => {
+        const cleaned = toAsciiNum(raw);
+        if (!cleaned) return false;
+        if (typeof p.ans === 'number') {
+          const v = parseFloat(cleaned.replace(/,/g, ''));
+          if (isNaN(v)) return false;
+          const tol = p.tol != null ? p.tol : (Number.isInteger(p.ans) ? 0.01 : 0.06);
+          return Math.abs(v - p.ans) <= tol;
+        }
+        const candidates = [p.ans, ...(p.accept || [])];
+        const target = normStr(cleaned);
+        return candidates.some(c => typeof c === 'function' ? c(cleaned) : normStr(c) === target);
+      };
+
+      const check = () => {
+        if (solved) return;
+        const val = inp.value;
+        if (!val.trim()) { bad(); shake(inp); say(fb, '✍️ আগে ঘরটিতে তোমার উত্তর লেখো!', 'warn'); return; }
+        tries++;
+        if (isMatch(val)) {
+          solved = true; doneCount++;
+          card.classList.add('ok');
+          inp.disabled = true; chkBtn.disabled = true; revBtn.hidden = true;
+          good();
+          say(fb, '✅ <b>একদম ঠিক!</b> ' + (p.work || ''), 'good');
+          statEl.textContent = `হাতে-কলমে সমাধান: ${BN(doneCount)} / ${BN(problems.length)}`;
+          barFill.style.width = (doneCount / problems.length * 100) + '%';
+          if (doneCount === problems.length) {
+            win(key, starLabel || 'হাতে-কলমে গণিত জয়!');
+            say(foot, `🏆 অসাধারণ! সব ${BN(problems.length)}টি সমস্যাই নিজে হাতে সমাধান করেছ — তোমার ভিত্তি এখন দারুণ মজবুত!`, 'good');
+          }
+        } else {
+          bad(); shake(inp);
+          if (tries >= 2 && p.work) revBtn.hidden = false;
+          say(fb, '❌ এখনো মেলেনি, আরেকবার হিসাব করো!' + (p.hint ? `<br>💡 <b>ইঙ্গিত:</b> ${p.hint}` : ''), 'bad');
+        }
+      };
+
+      chkBtn.onclick = check;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+      revBtn.onclick = () => {
+        pop();
+        say(fb, '📖 <b>ধাপে ধাপে সমাধান:</b> ' + p.work + '<br><small>এবার উত্তরটি উপরের ঘরে লিখে যাচাই করো!</small>', 'info');
+      };
+    });
+    fmtTree(box);
+  }
+
+  /* ---------- Pre-Exam Rapid Foundation Check ---------- */
+  function rapidCheck(box, items, title = '⚡ পরীক্ষার আগে ৩-মিনিট ফাউন্ডেশন চেক') {
+    box.className = 'rapid-box';
+    let checked = 0;
+    const head = h('div', 'rapid-head', `<h3>${title}</h3><span class="pill" id="rcCount">০ / ${BN(items.length)} ঝালাই</span>`);
+    const list = h('div', 'rapid-list');
+    items.forEach(txt => {
+      const b = h('button', 'rapid-item', `<span class="rapid-tick">⬜</span><span>${txt}</span>`);
+      b.onclick = () => {
+        const on = b.classList.toggle('chk');
+        b.firstElementChild.textContent = on ? '✅' : '⬜';
+        checked += on ? 1 : -1;
+        pop();
+        const p = head.querySelector('.pill');
+        p.textContent = `${BN(checked)} / ${BN(items.length)} ঝালাই`;
+        p.classList.toggle('done', checked === items.length);
+        if (checked === items.length) { fanfare(); showToast('🏆 সব ভিত্তি ঝালাই সম্পন্ন!'); }
+      };
+      list.append(b);
+    });
+    box.append(head, list);
+    fmtTree(box);
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1679,6 +1923,21 @@ const L = (() => {
   </div>
   <div class="box info" id="litInfo"></div>
   <div class="mn">🎨 লিটমাস মনে রাখার শর্টকাট: <b>এসিড = নী-লা</b> (নীল লিটমাস → <b>লা</b>ল) · <b>ক্ষার = লা-নী</b> (লাল লিটমাস → <b>নী</b>ল)!</div>
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: এসিড-ক্ষারের আধুনিক সংজ্ঞা (H⁺ দাতা) ও pH স্কেল!</summary>
+    <div class="bridge-body">
+      <span class="bridge-tag">HSC অধ্যায় ৪ ও ভার্সিটি</span>
+      • <b>আরহেনিয়াস ও ব্রনস্টেড-লাউরি ধারণা:</b> পানিতে যে পদার্থ <b>H⁺ আয়ন (প্রোটন) দান</b> করে সে এসিড (যেমন HCl → H⁺ + Cl⁻), আর যে <b>OH⁻ দেয় বা H⁺ গ্রহণ করে</b> সে ক্ষারক!<br>
+      • <b>pH স্কেল (০ থেকে ১৪):</b> দ্রবণে H⁺-এর ঘনমাত্রার ঋণাত্মক লগারিদম <b>pH = −log[H⁺]</b>! pH &lt; 7 হলে এসিড (পাকস্থলীর HCl ≈ 1.5–2), pH = 7 নিরপেক্ষ (বিশুদ্ধ পানি), pH &gt; 7 ক্ষারীয়! প্রশমনে H⁺ + OH⁻ ⟶ H₂O তৈরি হয়!
+    </div>
+  </details>
+</section>
+
+<section>
+  <span class="step-badge">🧮 ধাপ ৪খ · হাতে-কলমে ব্র্যাকেট পরমাণু গণনা</span>
+  <h2>কঠিন সংকেতের মোট পরমাণু নিজে গুনে লেখো!</h2>
+  <p>কলেজ ও বোর্ড পরীক্ষায় ব্র্যাকেটযুক্ত সংকেতের পরমাণু গুনতে পারা খুব জরুরি — নিচের ৩টি সংকেতের মোট পরমাণু বের করো:</p>
+  <div id="solve1b"></div>
 </section>
 
 <section>
@@ -1715,7 +1974,7 @@ const L = (() => {
 
 </main>
 <script>
-L.init({ id: 'f2', tag: 'ভিত্তি পাঠ ২ / ৩', title: 'ভিত্তি ২: রসায়নের বর্ণমালা ও এসিড-ক্ষার', color: '#0284c7', maxStars: 4, next: 'lesson-01c-lab-tools.html' });
+L.init({ id: 'f2', tag: 'ভিত্তি পাঠ ২ / ৩', title: 'ভিত্তি ২: রসায়নের বর্ণমালা ও এসিড-ক্ষার', color: '#0284c7', maxStars: 5, next: 'lesson-01c-lab-tools.html' });
 const $ = L.$, BN = L.BN;
 
 /* ---- 3. Formula Atom-Counter Decoder Lab ---- */
@@ -1873,6 +2132,27 @@ L.quiz($('quiz1b'), [
     'S আর n — দুটো অক্ষরই আছে কোন ল্যাটিন নামে?'
   ]
 ], 'q1b', 'রসায়নের বর্ণমালা কুইজ জয়!');
+
+L.solve($('solve1b'), [
+  {
+    q: 'এন্টাসিডের উপাদান <b>Mg(OH)2</b>-এর একটি অণুতে মোট কয়টি পরমাণু আছে?',
+    ans: 5, unit: 'টি পরমাণু', placeholder: 'সংখ্যা লেখো',
+    hint: 'Mg = 1, ব্র্যাকেটের বাইরের 2 দিয়ে O ও H গুণ করো: 1 + 2 + 2!',
+    work: 'Mg(1) + O(2) + H(2) = <b>5টি পরমাণু</b>!'
+  },
+  {
+    q: '<b>Al2(SO4)3</b> (অ্যালুমিনিয়াম সালফেট)-এর একটি অণুতে মোট কয়টি <b>অক্সিজেন (O)</b> পরমাণু আছে?',
+    ans: 12, unit: 'টি O', placeholder: 'সংখ্যা লেখো',
+    hint: 'ব্র্যাকেটের ভেতরে O আছে 4টি, বাইরে আছে 3 → 4 × 3!',
+    work: 'O-এর সংখ্যা = 4 × 3 = <b>12টি</b> (আর মোট পরমাণু = 2 Al + 3 S + 12 O = 17টি)!'
+  },
+  {
+    q: '<b>Ca3(PO4)2</b> (ক্যালসিয়াম ফসফেট)-এর একটি অণুতে <b>মোট</b> কয়টি পরমাণু আছে?',
+    ans: 13, unit: 'টি পরমাণু', placeholder: 'সংখ্যা লেখো',
+    hint: 'Ca = 3, P = 1×2 = 2, O = 4×2 = 8 → সব যোগ করো!',
+    work: '3 Ca + 2 P + 8 O = <b>13টি পরমাণু</b>! এই ব্র্যাকেট নিয়ম পারলে মোল ও আণবিক ভরের অঙ্ক আর কখনো ভুল হবে না!'
+  }
+], 'solve1b', 'সংকেত গণনা মাস্টার!');
 </script>
 </body>
 </html>
