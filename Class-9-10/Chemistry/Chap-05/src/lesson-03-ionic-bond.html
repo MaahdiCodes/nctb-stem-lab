@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: আয়নিক বা তড়িৎযোজী বন্ধন</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .m-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #99f6e4; background: #fff;
+    color: #1e1b2e; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .m-btn.on, .m-btn.on:hover:not(:disabled) { background: #0f766e; color: #fff; border-color: #115e59; }
+  .slow-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff;
+    color: #1e293b; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .slow-btn.on, .slow-btn.on:hover:not(:disabled) { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .half-eq {
+    background: #f0fdfa; border: 1.5px solid #5eead4; border-radius: 14px; padding: 10px 12px;
+    margin-top: 8px; font-size: 0.94rem; text-align: center;
+  }
+  .half-eq div { margin: 3px 0; font-weight: 700; color: #134e4a; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧲 পাতা ১ · ইলেকট্রন দান-গ্রহণ ও স্থির বৈদ্যুতিক আকর্ষণ (৫.১০, পৃ. ৯৪–৯৫)</span>
+  <h2>আয়নিক বা তড়িৎযোজী বন্ধন কী?</h2>
+  <p>ধাতব ও অধাতব পরমাণুর রাসায়নিক সংযোগের সময় <b>ধাতব পরমাণু</b> তার সর্বশেষ শক্তিস্তরের এক বা একাধিক ইলেকট্রন <b>অধাতব পরমাণুর</b> সর্বশেষ শক্তিস্তরে স্থানান্তর করে ধনাত্মক ক্যাটায়ন ও ঋণাত্মক অ্যানায়ন সৃষ্টি করে।</p>
+  <div class="box info">
+    🧲 বিপরীত আধানের ক্যাটায়ন (+) ও অ্যানায়ন (−)-এর মধ্যে যে প্রবল <b>স্থির বৈদ্যুতিক আকর্ষণ বল (ইলেকট্রোস্ট্যাটিক বা কুলম্ব আকর্ষণ বল)</b> কাজ করে, তাকেই <b>আয়নিক বা তড়িৎযোজী বন্ধন</b> বলে! আর এই বন্ধনযুক্ত যৌগকে বলে <b>আয়নিক যৌগ</b>।
+  </div>
+  <div class="box tip">📌 <b>কারা আয়নিক বন্ধন গড়ে? (পৃ. ৯৬–৯৭):</b> সাধারণত <b>গ্রুপ ১ ও ২</b>-এর ধাতব মৌল এবং <b>গ্রুপ ১৬ ও ১৭</b>-এর অধাতব মৌল আয়নিক বন্ধন তৈরি করে।<br>
+  ⚠️ <b>বইয়ের ব্যতিক্রম:</b> <b>গ্রুপ ১৩</b>-এর <b>অ্যালুমিনিয়াম (Al)</b> গ্রুপ ১ বা ২-এর না হওয়া সত্ত্বেও আয়নিক বন্ধন তৈরি করে (যেমন Al2O3, AlF3)!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · ইলেকট্রন স্থানান্তর স্লো-মোশন ল্যাব (চিত্র ৫.০৬ ও ৫.০৭)</span>
+  <h2>বইয়ের সব ৪টি আয়নিক যৌগ নিজে তৈরি করো!</h2>
+  <p><b>NaCl</b> (চিত্র ৫.০৬), <b>MgO</b> (চিত্র ৫.০৭), <b>NaH</b> (সোডিয়াম হাইড্রাইড) ও <b>CaO</b> — যেকোনোটি বেছে নিয়ে ইলেকট্রন স্থানান্তর দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="icBtns"></div>
+    <svg id="icSvg" viewBox="0 0 380 225" aria-label="আয়নিক বন্ধন ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="icRun">⚡ ইলেকট্রন স্থানান্তর করো!</button>
+      <button class="slow-btn" id="slowBtn">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="half-eq" id="icEq"></div>
+  </div>
+  <div class="box good" id="icOut">👆 বইয়ের সব ৪টি যৌগের মধ্যে অন্তত ৩টি তৈরি করে ⭐ জিতে নাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔍 পাতা ৩ · পরীক্ষার হট ট্রিক: কোন যৌগে উভয় আয়নই নিয়নের মতো?</span>
+  <h2>বইয়ের নমুনা MCQ #২-এর রহস্য সমাধান!</h2>
+  <p>এসএসসি পরীক্ষায় প্রায়ই আসে: <i>«নিচের কোন যৌগটি গঠনকালে প্রতিটি পরমাণুই নিয়নের (Ne, 10) ইলেকট্রন বিন্যাস অর্জন করে?»</i> চলো চারটি যৌগের আয়ন মিলিয়ে দেখি:</p>
+  <div class="box info">
+    • <b>MgO:</b> Mg(12) − 2e⁻ → <b>Mg^2+ (10 = Ne)</b> · O(8) + 2e⁻ → <b>O^2- (10 = Ne)</b> ⇒ <b>উভয়ই নিয়ন! ✅</b><br>
+    • <b>NaCl:</b> Na^+ (10 = Ne) · Cl^- (18 = Ar) ⇒ আলাদা!<br>
+    • <b>KF:</b> K^+ (18 = Ar) · F^- (10 = Ne) ⇒ আলাদা!<br>
+    • <b>CaS:</b> Ca^2+ (18 = Ar) · S^2- (18 = Ar) ⇒ উভয়ই আর্গন (Ar)!<br>
+    • <b>NaH:</b> Na^+ (10 = Ne) · H^- (2 = He) ⇒ আলাদা (তবে H এখানে হাইড্রাইড অ্যানায়ন!)।
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে আয়নিক গণনা!</span>
+  <h2>কয়টি ইলেকট্রন স্থানান্তর হলো?</h2>
+  <div id="solve5"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার আয়নিক বন্ধন দক্ষতা!</h2>
+  <div id="q5"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আয়নিক বন্ধন এত শক্তিশালী কেন? (ল্যাটিস শক্তি)</summary>
+    <p>আয়নিক যৌগে একটি মাত্র Na^+ আর একটি Cl^- একা থাকে না — বরং কোটি কোটি Na^+ ও Cl^- ত্রিমাত্রিক জালক (Crystal Lattice) গড়ে তোলে। কুলম্বের সূত্র অনুযায়ী চার্জ (q₁, q₂) যত বেশি হয় এবং আয়নদ্বয়ের দূরত্ব (r) যত কম হয়, <b>ল্যাটিস শক্তি (U ∝ q₁q₂ / r)</b> তত বিশাল হয়! এজন্য <b>MgO</b> (+২, −২)-এর গলনাঙ্ক (~২৮৫২°C) <b>NaCl</b> (+১, −১; ~৮০১°C)-এর চেয়েও অনেক বেশি!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার বন্ধুকে ৩ লাইনে সমীকরণসহ বুঝিয়ে বলো: <b>“MgO যৌগে কীভাবে আয়নিক বন্ধন গঠিত হয়?”</b> (এটি অধ্যায় ৫-এর সৃজনশীল প্রশ্ন ১গ-এর আসল উত্তর!)</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি সমীকরণসহ বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> Mg(12) শেষ স্তরের ২টি e⁻ ত্যাগ করে Ne-এর বিন্যাস নিয়ে <b>Mg^2+</b> হয় (<b>Mg -> Mg^2+ + 2e-</b>), আর O(8) সেই ২টি e⁻ গ্রহণ করে Ne-এর বিন্যাস নিয়ে <b>O^2-</b> হয় (<b>O + 2e- -> O^2-</b>)। অতঃপর Mg^2+ ও O^2- প্রবল স্থির বৈদ্যুতিক আকর্ষণে যুক্ত হয়ে আয়নিক যৌগ <b>MgO</b> গঠন করে!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-04-covalent-bond.html">পরের পাঠ: সমযোজী বন্ধন ও ভ্যান্ডারওয়ালস বল →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l3', title: 'আয়নিক বা তড়িৎযোজী বন্ধন', tag: 'অধ্যায় ৫ · মূল পাঠ ৫ (পৃ. ৯৪–৯৭)', color: '#0f766e', maxStars: 4 });
+
+const BONDS = [
+  {
+    name: 'NaCl', m: 'Na', nm: 'Cl', mIon: 'Na^+', nmIon: 'Cl^-', nE: 1,
+    mB: [2, 8, 1], mA: [2, 8], nmB: [2, 8, 7], nmA: [2, 8, 8],
+    mNoble: 'Ne', nmNoble: 'Ar',
+    eq1: 'Na -> Na^+ + e-', eq2: 'Cl + e- -> Cl^-', eq3: 'Na + Cl -> Na^+ + Cl^- = NaCl',
+    note: 'চিত্র ৫.০৬: Na ১টি e⁻ Cl-কে দিয়ে Na^+ (Ne) ও Cl^- (Ar) তৈরি করে স্থির বৈদ্যুতিক আকর্ষণে NaCl গড়ে!'
+  },
+  {
+    name: 'MgO', m: 'Mg', nm: 'O', mIon: 'Mg^2+', nmIon: 'O^2-', nE: 2,
+    mB: [2, 8, 2], mA: [2, 8], nmB: [2, 6], nmA: [2, 8],
+    mNoble: 'Ne', nmNoble: 'Ne',
+    eq1: 'Mg -> Mg^2+ + 2e-', eq2: 'O + 2e- -> O^2-', eq3: 'Mg + O -> Mg^2+ + O^2- = MgO',
+    note: 'চিত্র ৫.০৭: Mg ২টি e⁻ O-কে দেয় — ফলে Mg^2+ এবং O^2- উভয়ই নিয়নের (Ne) স্থিতিশীল বিন্যাস অর্জন করে!'
+  },
+  {
+    name: 'NaH', m: 'Na', nm: 'H', mIon: 'Na^+', nmIon: 'H^-', nE: 1,
+    mB: [2, 8, 1], mA: [2, 8], nmB: [1], nmA: [2],
+    mNoble: 'Ne', nmNoble: 'He',
+    eq1: 'Na -> Na^+ + e-', eq2: 'H + e- -> H^-', eq3: 'Na + H -> Na^+ + H^- = NaH',
+    note: 'পৃষ্ঠা ৯৬: Na ১টি e⁻ দান করে Na^+ (Ne) হয় এবং H সেই e⁻ গ্রহণ করে দ্বিত্ব পূর্ণ করে H^- (He) হয় — এভাবে আয়নিক NaH গড়ে!'
+  },
+  {
+    name: 'CaO', m: 'Ca', nm: 'O', mIon: 'Ca^2+', nmIon: 'O^2-', nE: 2,
+    mB: [2, 8, 8, 2], mA: [2, 8, 8], nmB: [2, 6], nmA: [2, 8],
+    mNoble: 'Ar', nmNoble: 'Ne',
+    eq1: 'Ca -> Ca^2+ + 2e-', eq2: 'O + 2e- -> O^2-', eq3: 'Ca + O -> Ca^2+ + O^2- = CaO',
+    note: 'পৃষ্ঠা ৯৬: Ca ২টি e⁻ ত্যাগ করে Ca^2+ (Ar) ও O ২টি e⁻ গ্রহণ করে O^2- (Ne) হয়ে আয়নিক CaO গড়ে!'
+  }
+];
+let curB = 0, slow = false, busy = false;
+const icBtns = L.$('icBtns'), icSvg = L.$('icSvg'), seenB = new Set();
+
+function miniAtom(cx, cy, label, shells, col, subTxt) {
+  const rads = shells.length === 4 ? [16, 28, 40, 52] : [20, 35, 50];
+  let g = '';
+  shells.forEach((cnt, si) => {
+    const r = rads[si], outer = si === shells.length - 1;
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${outer ? col : '#cbd5e1'}" stroke-width="${outer ? 2.1 : 1.3}"/>`;
+    for (let k = 0; k < cnt; k++) {
+      const a = -Math.PI / 2 + (k * 2 * Math.PI) / cnt;
+      g += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${outer ? 4.3 : 3.2}" fill="${outer ? col : '#64748b'}" stroke="#fff" stroke-width="1"/>`;
+    }
+  });
+  g += `<circle cx="${cx}" cy="${cy}" r="13" fill="#fff" stroke="${col}" stroke-width="2"/>`;
+  g += `<text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e1b2e">${L.f(label)}</text>`;
+  g += `<text x="${cx}" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="${col}">${subTxt}</text>`;
+  return g;
+}
+
+function renderBond(bonded) {
+  const b = BONDS[curB];
+  [...icBtns.children].forEach((el, i) => el.classList.toggle('on', i === curB));
+  const lx = bonded ? 132 : 95, rx = bonded ? 248 : 285;
+  let s = `<rect x="8" y="8" width="364" height="209" rx="16" fill="#fff" stroke="#99f6e4" stroke-width="1.5"/>`;
+  s += `<text x="190" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">${bonded ? `🧲 ${b.name} আয়নিক বন্ধন গঠিত!` : `${b.m} (ধাতু) + ${b.nm} (অধাতু) → ${b.name}`}</text>`;
+
+  if (bonded) {
+    s += `<line x1="168" y1="108" x2="212" y2="108" stroke="#0f766e" stroke-width="4" stroke-dasharray="5 4"/>`;
+    s += `<text x="190" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">কুলম্ব আকর্ষণ</text>`;
+  } else {
+    s += `<path d="M148 76 Q190 48 232 76" fill="none" stroke="#db2777" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s += `<text x="190" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#db2777">${L.BN(b.nE)}টি e⁻ স্থানান্তর</text>`;
+  }
+
+  s += miniAtom(lx, 108, bonded ? b.mIon : b.m, bonded ? b.mA : b.mB, bonded ? '#dc2626' : '#ea580c', bonded ? `${L.f(b.mIon)} (${b.mNoble}-এর মতো)` : `ধাতু (${b.mB.map(L.BN).join(',')})`);
+  s += miniAtom(rx, 108, bonded ? b.nmIon : b.nm, bonded ? b.nmA : b.nmB, bonded ? '#2563eb' : '#0f766e', bonded ? `${L.f(b.nmIon)} (${b.nmNoble}-এর মতো)` : `অধাতু (${b.nmB.map(L.BN).join(',')})`);
+
+  s += `<text x="190" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${bonded ? 'স্থির বৈদ্যুতিক আকর্ষণে অত্যন্ত শক্তিশালী আয়নিক যৌগ!' : '👆 নিচের বোতামে চাপ দিয়ে ইলেকট্রন স্থানান্তর দেখো'}</text>`;
+  icSvg.innerHTML = s;
+  L.$('icEq').innerHTML = `<div>${L.f(b.eq1)}</div><div>${L.f(b.eq2)}</div><div style="color:#0f766e">${L.f(b.eq3)}</div>`;
+}
+
+BONDS.forEach((b, i) => {
+  const btn = L.h('button', 'm-btn', b.name);
+  btn.onclick = () => { if (busy) return; curB = i; L.pop(); renderBond(false); };
+  icBtns.append(btn);
+});
+renderBond(false);
+
+L.$('slowBtn').onclick = function () { slow = !slow; this.classList.toggle('on', slow); L.pop(); };
+
+L.$('icRun').onclick = () => {
+  if (busy) return;
+  busy = true;
+  const b = BONDS[curB];
+  L.pop();
+  renderBond(false);
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  const lbl = b.nE > 1 ? L.BN(b.nE) + 'e⁻' : 'e⁻';
+  g.innerHTML = `<circle cx="0" cy="0" r="11" fill="#db2777" stroke="#fff" stroke-width="1.8"/><text x="0" y="3.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${lbl}</text>`;
+  icSvg.appendChild(g);
+  M.flyArc(g, { x: 142, y: 92 }, { x: 238, y: 92 }, {
+    duration: 720, arc: 44, trail: icSvg, color: '#db2777', endColor: '#0f766e', slow,
+    onDone: () => {
+      g.remove();
+      renderBond(true);
+      M.burst(icSvg, 190, 108, { count: 16, colors: ['#0f766e', '#db2777', '#facc15'] });
+      L.good();
+      L.say(L.$('icOut'), '🧲 ' + L.f(b.note), 'good');
+      seenB.add(b.name);
+      if (seenB.size >= 3) L.star('ionic', 'আয়নিক ল্যাব জয়!');
+      busy = false;
+    }
+  });
+};
+
+/* Page 4: Solve Drill */
+L.solve(L.$('solve5'), [
+  { q: 'MgO অণু গঠনে ১টি ম্যাগনেসিয়াম পরমাণু অক্সিজেনকে কয়টি ইলেকট্রন দান করে?', ans: 2, placeholder: 'সংখ্যা লেখো', hint: 'Mg(2,8,2) → Mg^2+ + ?e⁻', work: 'Mg ২টি ইলেকট্রন ত্যাগ করে O-কে দেয়।' },
+  { q: 'NaH যৌগে হাইড্রোজেন (H) ইলেকট্রন গ্রহণ করে কোন নিষ্ক্রিয় গ্যাসের বিন্যাস পায়? (প্রতীক লেখো)', ans: 'He', accept: ['হিলিয়াম'], placeholder: 'যেমন He', hint: 'H(1) + 1e⁻ = ২টি ইলেকট্রন!', work: 'H^- আয়নে ২টি ইলেকট্রন → হিলিয়াম (He)-এর দ্বিত্ব বিন্যাস!' },
+  { q: 'গ্রুপ ১ ও ২ ছাড়া পর্যায় সারণির কোন গ্রুপের মৌল অ্যালুমিনিয়াম (Al) আয়নিক বন্ধন তৈরি করে? (গ্রুপ নম্বর লেখো)', ans: 13, placeholder: 'গ্রুপ নম্বর', hint: 'বইয়ের পৃষ্ঠা ৯৭-এর ব্যতিক্রমটা দেখো!', work: 'গ্রুপ ১৩-এর অ্যালুমিনিয়াম (Al) ব্যতিক্রম হিসেবে আয়নিক বন্ধন তৈরি করে।' }
+], 'solve', 'আয়নিক গণনা জয়!');
+
+/* Page 5: Quiz + Teach */
+L.quiz(L.$('q5'), [
+  [
+    'নিচের কোন যৌগটি গঠনকালে প্রতিটি পরমাণুই নিয়নের (Ne) ইলেকট্রন বিন্যাস অর্জন করে? (বই নমুনা MCQ ২)',
+    ['MgO', 'KF', 'CaS', 'NaCl'],
+    'Mg^2+ (১২−২=১০) এবং O^2- (৮+২=১০) — উভয়ই নিয়ন (Ne)-এর ইলেকট্রন বিন্যাস লাভ করে!',
+    'কোন যৌগে ধাতব আয়ন ও অধাতব আয়ন দুটোরই মোট ইলেকট্রন ১০টি?'
+  ],
+  [
+    'আয়নিক বন্ধনে ক্যাটায়ন ও অ্যানায়ন কোন বলের মাধ্যমে একে অপরের সাথে যুক্ত থাকে?',
+    ['স্থির বৈদ্যুতিক বা কুলম্ব আকর্ষণ বল', 'ভ্যান্ডারওয়ালস বল', 'মহাকর্ষ বল', 'নিউক্লীয় বল'],
+    'বিপরীত আধানবিশিষ্ট ক্যাটায়ন ও অ্যানায়ন স্থির বৈদ্যুতিক (ইলেকট্রোস্ট্যাটিক বা কুলম্ব) আকর্ষণ বলে আবদ্ধ থাকে।',
+    'বিপরীত চার্জ (+) ও (−)-এর মধ্যে যে বৈদ্যুতিক টান কাজ করে!'
+  ],
+  [
+    'সাধারণত পর্যায় সারণির কোন কোন গ্রুপের মৌলগুলো আয়নিক বন্ধন তৈরি করে?',
+    ['গ্রুপ ১, ২ ও গ্রুপ ১৬, ১৭', 'গ্রুপ ১৪ ও ১৫', 'গ্রুপ ১৮ ও ১৭', 'শুধু গ্রুপ ১৩ ও ১৪'],
+    'গ্রুপ ১ ও ২-এর ধাতু এবং গ্রুপ ১৬ ও ১৭-এর অধাতু সাধারণত আয়নিক বন্ধন তৈরি করে (ব্যতিক্রম: গ্রুপ ১৩-এর Al)।',
+    'বামের সক্রিয় ধাতু আর ডানের সক্রিয় অধাতু!'
+  ]
+], 'quiz', 'পাঠ ৫ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('done', 'পাঠ ৫ সম্পন্ন!');
+};
+</script>
+</body>
+</html>

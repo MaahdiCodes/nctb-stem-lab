@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৮: বিদ্যুৎ পরিবাহিতা, কেলাস ও শনাক্তকরণ ল্যাব</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .e-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #bbf7d0; background: #fff;
+    color: #1e1b2e; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .e-btn.on, .e-btn.on:hover:not(:disabled) { background: #16a34a; color: #fff; border-color: #15803d; }
+  .home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 10px 0; }
+  .home-card {
+    background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 11px;
+    text-align: center; cursor: pointer; transition: transform .12s, border-color .12s;
+  }
+  .home-card:hover { transform: translateY(-2px); border-color: #16a34a; }
+  .home-card.ionic { background: #f0fdf4; border-color: #86efac; }
+  .home-card.cov { background: #eff6ff; border-color: #93c5fd; }
+  @media (max-width: 520px) { .home-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">💡 পাতা ১ · বিদ্যুৎ পরিবাহিতা সার্কিট ল্যাব (৫.১২c, চিত্র ৫.১২, পৃ. ১০২–১০৩)</span>
+  <h2>লবণের পানিতে বাল্ব জ্বলে, কিন্তু চিনির পানিতে জ্বলে না কেন?</h2>
+  <p>দ্রবণে বিদ্যুৎ পরিবহনের জন্য প্রয়োজন <b>বিচ্ছিন্ন ও মুক্ত ধনাত্মক (+) ও ঋণাত্মক (−) আয়ন</b>! নিচে ৬টি নমুনা বেছে নিয়ে ব্যাটারি ও বাল্বের সার্কিট চালিয়ে পরীক্ষা করো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="condBtns"></div>
+    <svg id="condSvg" viewBox="0 0 380 225" aria-label="বিদ্যুৎ পরিবাহিতা ল্যাব"></svg>
+  </div>
+  <div class="box good" id="condOut">👆 অন্তত ৩টি দ্রবণ/অবস্থা পরীক্ষা করে দেখো কোনটিতে বাল্ব জ্বলে আর কোনটিতে জ্বলে না!</div>
+</section>
+
+<section>
+  <span class="step-badge">💎 পাতা ২ · কেলাস গঠন (চিত্র ৫.১৩) ও ঘরোয়া শনাক্তকরণ (একক কাজ, পৃ. ১০৬)</span>
+  <h2>সুতায় কেলাস জমা + ঘরোয়া জিনিসে আয়নিক-সমযোজী শনাক্ত!</h2>
+  <div class="box info">
+    💎 <b>দলীয় কাজ — কেলাস গঠন (পৃ. ১০৩, চিত্র ৫.১৩):</b> দুটি বিকারে অল্প তাপ দিয়ে খাদ্য লবণ (<b>NaCl</b>) ও চিনি (<b>C12H22O11</b>) পানিতে যতটুকু সম্ভব দ্রবীভূত করে সুতা ঝুলিয়ে কয়েক দিন রাখলে সুতার ওপর সুন্দর <b>কেলাস (Crystal)</b> জমে!<br>
+    📌 <b>সিদ্ধান্ত:</b> সাধারণত <b>সকল আয়নিক যৌগ</b> কেলাস আকারে থাকে। অপরদিকে কিছু কিছু সমযোজী যৌগ (যেমন <b>চিনি</b>) কেলাস তৈরি করলেও <b>বেশির ভাগ সমযোজী যৌগ কেলাস তৈরি করে না</b>।
+  </div>
+
+  <p class="tip">🧪 <b>একক কাজ (পৃ. ১০৬):</b> নিচের ৪টি স্থানীয়ভাবে সহজলভ্য দ্রব্যের ওপর চাপ দিয়ে পানিতে গুলিয়ে যাচাই করো — কোনটি <b>আয়নিক</b> আর কোনটি <b>সমযোজী</b>!</p>
+  <div class="home-grid" id="homeGrid"></div>
+  <div class="box info" id="homeOut">👆 চারটি ঘরোয়া দ্রব্যের সবকটি পরীক্ষা করে ⭐ জিতে নাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · হাতে-কলমে আয়ন ও পরিবাহিতা যাচাই!</span>
+  <h2>দ্রবণে কোন কোন আয়ন বিদ্যুৎ পরিবহন করে?</h2>
+  <div id="solve8"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৪ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার ল্যাব জ্ঞান!</h2>
+  <div id="q8"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: HCl তো সমযোজী গ্যাস — তবু জলীয় দ্রবণে বিদ্যুৎ পরিবহন করে কেন?</summary>
+    <p>বইয়ের পৃষ্ঠা ১০৩-এ দেখা গেছে <b>HCl দ্রবণে H^+ ও Cl^-</b> থাকায় এটি বিদ্যুৎ পরিবহন করে! কারণ HCl একটি অত্যন্ত <b>পোলার সমযোজী</b> অণু। পানিতে মেশালে পোলার পানির অণু H—Cl বন্ধনটি ভেঙে একে <b>H^+ (আসলে H3O^+)</b> ও <b>Cl^-</b> আয়নে আয়নিত করে ফেলে! কিন্তু গ্লুকোজ বা চিনি পানিতে দ্রবীভূত হলেও কোনো আয়ন তৈরি করে না — তাই বাল্ব জ্বলে না!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সংক্ষিপ্ত প্রশ্ন ৩ (পৃ. ১০৮): <b>“গলিত NaCl বিদ্যুৎ পরিবাহী কেন? (আর কঠিন NaCl অপরিবাহী কেন?)”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি ব্যাখ্যা করেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> কঠিন অবস্থায় NaCl-এর Na^+ ও Cl^- আয়নগুলো ত্রিমাত্রিক স্ফটিকে স্থিরভাবে আটকে থাকে (চলাচল করতে পারে না), তাই বিদ্যুৎ পরিবহন করে না। কিন্তু <b>গলিত (বা জলীয়) অবস্থায়</b> আয়নগুলোর মধ্যকার বন্ধন ভেঙে গিয়ে <b>মুক্ত ও বিচ্ছিন্ন Na^+ ও Cl^- আয়ন</b> চলাচল করতে পারে — তাই গলিত NaCl বিদ্যুৎ পরিবাহী!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-07-metallic-bond.html">পরের পাঠ: ধাতব বন্ধন, বিদ্যুৎ ও তাপ পরিবাহিতা →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l6', title: 'বিদ্যুৎ পরিবাহিতা, কেলাস ও শনাক্তকরণ', tag: 'অধ্যায় ৫ · মূল পাঠ ৮ (পৃ. ১০২–১০৩, ১০৬)', color: '#16a34a', maxStars: 4 });
+
+/* Page 1: Electrical Conductivity Circuit Lab (Fig 5.12) */
+const SAMPLES = [
+  { name: 'NaCl (জলীয়)', glows: true, pos: 'Na⁺', neg: 'Cl⁻', col: '#e0f2fe', note: 'চিত্র ৫.১২: জলীয় NaCl-এ মুক্ত Na^+ ও Cl^- আয়ন বিপরীত তড়িৎদ্বারে ছুটে যায় → বাল্ব উজ্জ্বলভাবে জ্বলে! 💡' },
+  { name: 'গলিত NaCl', glows: true, pos: 'Na⁺', neg: 'Cl⁻', col: '#ffedd5', note: 'সংক্ষিপ্ত প্রশ্ন ৩: গলিত NaCl-এও আয়নিক স্ফটিক ভেঙে মুক্ত Na^+ ও Cl^- আয়ন চলাচল করে → বাল্ব জ্বলে! 💡' },
+  { name: 'কঠিন NaCl', glows: false, pos: 'Na⁺', neg: 'Cl⁻', col: '#f1f5f9', note: 'কঠিন NaCl-এ আয়ন আছে, কিন্তু তারা স্ফটিকে শক্তভাবে আটকে থাকায় নড়তে পারে না → বাল্ব জ্বলে না!' },
+  { name: 'CaCl2 (জলীয়)', glows: true, pos: 'Ca²⁺', neg: 'Cl⁻', col: '#dcfce7', note: 'পৃষ্ঠা ১০৩: CaCl2 জলীয় দ্রবণে Ca^2+ ও Cl^- আয়ন তৈরি করে → বিদ্যুৎ পরিবহন করে! 💡' },
+  { name: 'HCl (জলীয়)', glows: true, pos: 'H⁺', neg: 'Cl⁻', col: '#fef3c7', note: 'পৃষ্ঠা ১০৩: HCl পোলার সমযোজী হলেও জলীয় দ্রবণে H^+ ও Cl^- আয়নে ভেঙে যায় → বিদ্যুৎ পরিবহন করে! 💡' },
+  { name: 'গ্লুকোজ / চিনি (জলীয়)', glows: false, pos: null, neg: null, col: '#f3e8ff', note: 'বই নমুনা MCQ ৬: গ্লুকোজ (C6H12O6) বা চিনি সমযোজী — দ্রবণে কোনো আয়ন তৈরি করে না, তাই বাল্ব জ্বলে না!' }
+];
+const condBtns = L.$('condBtns'), condSvg = L.$('condSvg'), seenCond = new Set();
+
+function drawCond(idx) {
+  const d = SAMPLES[idx];
+  [...condBtns.children].forEach((b, i) => b.classList.toggle('on', i === idx));
+  let s = `<rect x="8" y="8" width="364" height="209" rx="16" fill="#fff" stroke="#bbf7d0" stroke-width="1.5"/>`;
+
+  // Battery & Bulb circuit on top
+  s += `<polyline points="122,92 122,34 166,34" fill="none" stroke="#dc2626" stroke-width="2.6" ${d.glows ? 'stroke-dasharray="6 4" class="flow-dash"' : ''}/>`;
+  s += `<polyline points="258,92 258,34 214,34" fill="none" stroke="#1e293b" stroke-width="2.6" ${d.glows ? 'stroke-dasharray="6 4" class="flow-dash"' : ''}/>`;
+  // Bulb
+  if (d.glows) s += `<circle cx="190" cy="34" r="22" fill="#fde047" opacity=".42"/>`;
+  s += `<circle cx="190" cy="34" r="13" fill="${d.glows ? '#facc15' : '#e2e8f0'}" stroke="#475569" stroke-width="2"/>`;
+  s += `<text x="190" y="38.5" text-anchor="middle" font-size="13">${d.glows ? '💡' : '⚪'}</text>`;
+  s += `<text x="108" y="38" font-size="12" font-weight="800" fill="#dc2626">+</text>`;
+  s += `<text x="266" y="38" font-size="13" font-weight="800" fill="#1e293b">−</text>`;
+
+  // Beaker + Graphite Electrodes
+  s += `<rect x="78" y="96" width="224" height="94" rx="10" fill="${d.col}" stroke="#64748b" stroke-width="2.2"/>`;
+  s += `<rect x="115" y="76" width="14" height="98" rx="3" fill="#334155"/>`;
+  s += `<rect x="251" y="76" width="14" height="98" rx="3" fill="#334155"/>`;
+  s += `<text x="122" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">অ্যানোড (+)</text>`;
+  s += `<text x="258" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">ক্যাথোড (−)</text>`;
+
+  if (d.glows) {
+    // Moving cations -> cathode (right), anions -> anode (left)
+    s += `<circle cx="196" cy="124" r="14" fill="#2563eb"/><text x="196" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${d.pos}</text>`;
+    s += `<text x="224" y="128" font-size="14" font-weight="800" fill="#2563eb">→</text>`;
+    s += `<circle cx="184" cy="160" r="14" fill="#dc2626"/><text x="184" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${d.neg}</text>`;
+    s += `<text x="150" y="164" font-size="14" font-weight="800" fill="#dc2626">←</text>`;
+  } else if (d.pos) {
+    // Solid locked crystal
+    s += `<rect x="158" y="122" width="64" height="44" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>`;
+    s += `<text x="190" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">🔒 স্থির স্ফটিক</text>`;
+  } else {
+    s += `<circle cx="170" cy="134" r="12" fill="#9333ea" opacity=".75"/><text x="170" y="138" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">অণু</text>`;
+    s += `<circle cx="212" cy="154" r="12" fill="#9333ea" opacity=".75"/><text x="212" y="158" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">অণু</text>`;
+    s += `<text x="190" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">কোনো মুক্ত আয়ন নেই!</text>`;
+  }
+
+  s += `<text x="190" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="${d.glows ? '#166534' : '#dc2626'}">${d.glows ? '✅ বাল্ব জ্বলছে! (বিদ্যুৎ পরিবাহী)' : '❌ বাল্ব জ্বলছে না! (বিদ্যুৎ অপরিবাহী)'}</text>`;
+  condSvg.innerHTML = s;
+  L.say(L.$('condOut'), (d.glows ? '💡 ' : '🚫 ') + L.f(d.note), d.glows ? 'good' : 'warn');
+
+  seenCond.add(d.name);
+  if (seenCond.size >= 3) L.star('cond', 'পরিবাহিতা সার্কিট জয়!');
+}
+
+SAMPLES.forEach((d, i) => {
+  const b = L.h('button', 'e-btn', L.f(d.name));
+  b.onclick = () => { L.pop(); drawCond(i); };
+  condBtns.append(b);
+});
+drawCond(0);
+
+/* Page 2: Household Ionic vs Covalent Identification (p.106 Individual Activity) */
+const HOME = [
+  { emo: '🧂', name: 'খাদ্য লবণ (NaCl)', ionic: true, why: 'পানিতে সম্পূর্ণ দ্রবীভূত হয় → আয়নিক যৌগ!' },
+  { emo: '🧼', name: 'কাপড়কাচা সোডা (Na2CO3·10H2O)', ionic: true, why: 'পানিতে দ্রবীভূত হয় → আয়নিক যৌগ!' },
+  { emo: '🕯️', name: 'কর্পূর', ionic: false, why: 'পানিতে দ্রবীভূত হয় না → সমযোজী যৌগ!' },
+  { emo: '⚪', name: 'ন্যাপথালিন (C10H8)', ionic: false, why: 'পানিতে দ্রবীভূত হয় না → সমযোজী যৌগ!' }
+];
+const homeGrid = L.$('homeGrid'), seenHome = new Set();
+HOME.forEach(item => {
+  const c = L.h('div', 'home-card', `<div style="font-size:1.5rem">${item.emo}</div><b>${L.f(item.name)}</b><small style="display:block;color:var(--muted)">পানিতে গুলিয়ে দেখো</small>`);
+  c.onclick = () => {
+    L.pop();
+    c.classList.add(item.ionic ? 'ionic' : 'cov');
+    c.querySelector('small').textContent = item.ionic ? '✅ দ্রবণীয় → আয়নিক' : '❌ অদ্রবণীয় → সমযোজী';
+    L.say(L.$('homeOut'), `${item.emo} <b>${L.f(item.name)}:</b> ${item.why}`, item.ionic ? 'good' : 'info');
+    seenHome.add(item.name);
+    if (seenHome.size === HOME.length) L.star('home', 'ঘরোয়া শনাক্তকরণ জয়!');
+  };
+  homeGrid.append(c);
+});
+
+/* Page 3: Solve Drill */
+L.solve(L.$('solve8'), [
+  { q: 'CaCl2-এর জলীয় দ্রবণে ধনাত্মক আয়ন হিসেবে কোন আয়নটি বিদ্যুৎ পরিবহন করে? (যেমন Ca^2+ বা Ca2+)', ans: 'Ca2+', accept: ['Ca^2+'], placeholder: 'যেমন Ca2+', hint: 'ক্যালসিয়ামের যোজনী ২!', work: 'CaCl2 দ্রবণে Ca^2+ ও Cl^- আয়নে বিচ্ছিন্ন হয়।' },
+  { q: 'খাদ্য লবণের জলীয় দ্রবণে ঋণাত্মক আয়ন হিসেবে কোন আয়নটি বিদ্যুৎ পরিবহন করে? (সংকেত লেখো)', ans: 'Cl-', accept: ['Cl^-'], placeholder: 'যেমন Cl-', hint: 'NaCl → Na^+ + ?', work: 'NaCl দ্রবণে Na^+ ও Cl^- বিদ্যুৎ পরিবহন করে।' },
+  { q: 'কর্পূর ও ন্যাপথালিন পানিতে অদ্রবণীয় — তাই এরা কোন ধরনের যৌগ? (আয়নিক / সমযোজী)', ans: 'সমযোজী', accept: ['covalent'], placeholder: 'আয়নিক বা সমযোজী', hint: 'পৃষ্ঠা ১০৬-এর একক কাজটা দেখো!', work: 'পানিতে অদ্রবণীয় হওয়ায় কর্পূর ও ন্যাপথালিন সমযোজী যৌগ।' }
+], 'solve', 'পরিবাহিতা গণনা জয়!');
+
+/* Page 4: Quiz + Teach */
+L.quiz(L.$('q8'), [
+  [
+    'কোন যৌগটি জলীয় দ্রবণে বিদ্যুৎ পরিবহন করে না? (বই নমুনা MCQ ৬)',
+    ['C6H12O6 (গ্লুকোজ)', 'NaCl', 'CaCl2', 'HCl'],
+    'গ্লুকোজ (C6H12O6) সমযোজী যৌগ এবং পানিতে আয়ন আকারে বিভক্ত হয় না — তাই বিদ্যুৎ পরিবহন করে না!',
+    'কোনটি জলীয় দ্রবণে কোনো আয়ন তৈরি করে না?'
+  ],
+  [
+    'কোন সমযোজী যৌগটি ব্যতিক্রম হিসেবে কেলাস (Crystal) গঠন করে?',
+    ['চিনি (C12H22O11)', 'মিথেন', 'কেরোসিন', 'অক্সিজেন'],
+    'বেশির ভাগ সমযোজী যৌগ কেলাস গড়ে না, তবে চিনি (C12H22O11) সুন্দর কেলাস গঠন করে!',
+    'চিত্র ৫.১৩-এর দলীয় কাজে লবণের সাথে আর কোনটির কেলাস সুতায় জমেছিল?'
+  ],
+  [
+    'বিদ্যুৎ পরিবহনের জন্য দ্রবণে কী থাকা আবশ্যক?',
+    ['বিচ্ছিন্ন ধনাত্মক ও ঋণাত্মক আয়ন', 'নিরপেক্ষ অণু', 'কেবল পানি', 'শুধু কঠিন স্ফটিক'],
+    'জলীয় বা গলিত অবস্থায় বিচ্ছিন্ন ধনাত্মক ও ঋণাত্মক আয়ন থাকলেই কেবল বিদ্যুৎ পরিবহন সম্ভব।',
+    'মুক্ত চার্জ না থাকলে বিদ্যুৎ প্রবাহিত হতে পারে না!'
+  ]
+], 'quiz', 'পাঠ ৮ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('done', 'পাঠ ৮ সম্পন্ন!');
+};
+</script>
+</body>
+</html>

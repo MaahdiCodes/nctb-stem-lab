@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: যৌগমূলক, সংকেত ও গাঠনিক সংকেত</title>
+<!--#common-->
+<style>
+  .rad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin: 10px 0; }
+  .rad-card {
+    background: #fff; border: 2px solid #e9d5ff; border-radius: 14px; padding: 9px 8px;
+    text-align: center; cursor: pointer; transition: transform .12s, border-color .12s;
+  }
+  .rad-card:hover { transform: translateY(-2px); border-color: #9333ea; }
+  .rad-card.pos { border-left: 5px solid #2563eb; }
+  .rad-card.neg { border-left: 5px solid #db2777; }
+  .rad-card.seen { background: #faf5ff; }
+  .rad-sym { font-size: 1.15rem; font-weight: 800; color: #1e1b2e; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .rad-name { font-size: 0.82rem; color: var(--muted); margin: 2px 0; }
+  .rad-meta { font-size: 0.78rem; font-weight: 700; color: #6b21a8; }
+  .pick-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 6px 0; }
+  .p-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #ddd6fe; background: #fff;
+    color: #1e1b2e; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .p-btn.on, .p-btn.on:hover:not(:disabled) { background: #9333ea; color: #fff; border-color: #6b21a8; }
+  .rule-list { background: #faf5ff; border: 1.5px solid #ddd6fe; border-radius: 16px; padding: 12px 14px; margin: 10px 0; font-size: 0.94rem; }
+  .rule-list li { margin: 5px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧩 পাতা ১ · যৌগমূলকের কোষাগার (৫.৩, পৃ. ৮৭)</span>
+  <h2>একদল পরমাণু মিলে যখন «একটি আয়নের» মতো আচরণ করে!</h2>
+  <p>একাধিক মৌলের কতিপয় পরমাণু বা আয়ন পরস্পরের সাথে মিলিত হয়ে ধনাত্মক বা ঋণাত্মক আধানবিশিষ্ট একটি পরমাণুগুচ্ছ তৈরি করে এবং একটি মৌলের আয়নের মতো আচরণ করে — একেই <b>যৌগমূলক (Radical)</b> বলে।</p>
+  <div class="box warn">⚠️ <b>খুবই জরুরি পার্থক্য:</b> আধান (চার্জ) ধনাত্মক বা ঋণাত্মক হয় (যেমন +১, −২), কিন্তু <b>যোজনী শুধু একটি সংখ্যা — এর কোনো + বা − চিহ্ন নেই!</b></div>
+
+  <p class="tip">👇 টেবিল ৫.০৪-এর সব <b>১১টি যৌগমূলক</b> — যেকোনো ৪টিতে চাপ দিয়ে বিস্তারিত দেখো (নীল = ধনাত্মক, গোলাপি = ঋণাত্মক):</p>
+  <div class="rad-grid" id="radGrid"></div>
+  <div class="box info" id="radOut">👆 উপরের যেকোনো যৌগমূলকে চাপ দাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔀 পাতা ২ · ক্রিস-ক্রস সংকেত ফ্যাক্টরি (৫.৪, পৃ. ৮৭–৮৯)</span>
+  <h2>মৌল বা যৌগমূলক থেকে রাসায়নিক সংকেত লেখার ৩ নিয়ম!</h2>
+  <ol class="rule-list">
+    <li><b>নিয়ম (a) — একক মৌলের অণু:</b> যতগুলো পরমাণু থাকে তা নিচে ডানে (Subscript) লেখো — যেমন <b>N2, O3</b>। তবে সব ধাতু (<b>Fe, Na</b>) ও নিষ্ক্রিয় গ্যাস (<b>He, Ne</b>) অণু গঠন করে না, শুধু প্রতীক লেখা হয়।</li>
+    <li><b>নিয়ম (b) — কোণাকুণি বদল (Criss-Cross):</b> যোজনী দুটো সাধারণ সংখ্যা দিয়ে ভাগ না গেলে একটার যোজনী অন্যটার নিচে লেখো! ১ লেখার দরকার নেই। যৌগমূলক একাধিক হলে <b>প্রথম বন্ধনী ( )</b> দাও — যেমন <b>Mg3(PO4)2</b>, <b>(NH4)3PO4</b>, <b>Al2(SO4)3</b>।</li>
+    <li><b>নিয়ম (c) — সাধারণ গুণনীয়ক দিয়ে ভাগ (GCD):</b> দুই যোজনী একই সংখ্যা দিয়ে ভাগ গেলে ভাগ করে ছোট করে লেখো — যেমন C(4) + O(2) → ভাগ ২ → <b>CO2</b>; Fe(2) + SO4(2) → <b>FeSO4</b>; B(3) + N(3) → <b>BN</b>!</li>
+  </ol>
+
+  <div class="lab-stage">
+    <p class="tip" style="margin:0 0 6px">🏭 <b>বইয়ের উদাহরণ বেছে নিয়ে ক্রিস-ক্রস অ্যানিমেশন দেখো:</b></p>
+    <div class="pick-row" id="ccBtns"></div>
+    <svg id="ccSvg" viewBox="0 0 380 210" aria-label="ক্রিস-ক্রস সংকেত ফ্যাক্টরি"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="ccRun">🔀 কোণাকুণি সংকেত বানাও!</button>
+    </div>
+  </div>
+  <div class="box good" id="ccOut" hidden></div>
+</section>
+
+<section>
+  <span class="step-badge">🧬 পাতা ৩ · আণবিক বনাম গাঠনিক সংকেত (৫.৫, পৃ. ৮৯–৯০)</span>
+  <h2>পরমাণুগুলো কীভাবে সাজানো থাকে?</h2>
+  <p><b>আণবিক সংকেত</b> বলে অণুতে কোন পরমাণু কয়টি আছে (যেমন <b>C3H8</b>)। আর <b>গাঠনিক সংকেত</b> প্রতিটি বন্ধনকে রেখা (—) দিয়ে দেখিয়ে বলে পরমাণুগুলো কীভাবে যুক্ত আছে!</p>
+
+  <div class="lab-stage">
+    <div class="pick-row" id="sfBtns"></div>
+    <svg id="sfSvg" viewBox="0 0 380 205" aria-label="গাঠনিক সংকেত ল্যাব"></svg>
+  </div>
+  <div class="box info" id="sfOut">👆 প্রোপেন (C3H8), পানি (H2O) ও মিথেন (CH4)-এর গাঠনিক সংকেত দেখো!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সংকেত লেখো!</span>
+  <h2>নিজেই রাসায়নিক সংকেত তৈরি করো</h2>
+  <p>সাধারণ ইংরেজি অক্ষর ও সংখ্যা ব্যবহার করে লেখো (যেমন <code class="raw">Al2O3</code> বা <code class="raw">Mg3(PO4)2</code>):</p>
+  <div id="solve2"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার সংকেত দক্ষতা!</h2>
+  <div id="q2"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: NH4⁺-এ ৩টি H আর ১টি H⁺ কীভাবে যুক্ত হলো?</summary>
+    <p>অ্যামোনিয়া (<b>NH3</b>) অণুতে নাইট্রোজেনের মাথায় ১ জোড়া মুক্তজোড় ইলেকট্রন (Lone Pair) থাকে। যখন একটি ইলেকট্রনহীন <b>H⁺</b> আয়ন কাছে আসে, নাইট্রোজেন তার ওই এক জোড়া ইলেকট্রন একাই শেয়ার করে <b>সন্নিবেশ সমযোজী বন্ধন (Coordinate Covalent Bond)</b> তৈরি করে! এভাবেই <b>NH4⁺</b> (এবং ফসফিনের ক্ষেত্রে <b>PH4⁺</b>) যৌগমূলক গঠিত হয়।</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার বন্ধুকে বুঝিয়ে বলো: <b>“ক্যালসিয়াম অক্সাইড (CaO) ও কার্বন ডাই-অক্সাইড (CO2)-এর সংকেতে কেন Ca2O2 বা C2O4 লেখা হয় না?”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ ব্যাখ্যা:</b> সংকেত লেখার নিয়ম (c) অনুযায়ী, দুটি মৌলের যোজনী কোনো সাধারণ সংখ্যা দিয়ে বিভাজ্য হলে আগে ভাগ করে সবচেয়ে ছোট অনুপাত নিতে হয়। C(4) ও O(2)-কে ২ দিয়ে ভাগ করলে ২ ও ১ পাই → কোণাকুণি বসালে হয় <b>CO2</b>!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-01c-octet-duet-inert.html">পরের পাঠ: অষ্টক, দুই-এর নিয়ম ও নিষ্ক্রিয় গ্যাস →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f2', title: 'যৌগমূলক, সংকেত ও গাঠনিক সংকেত', tag: 'অধ্যায় ৫ · ভিত্তি ২ (পৃ. ৮৭–৯০)', color: '#9333ea', maxStars: 4 });
+
+/* Page 1: 11 Radicals Vault (Table 5.04) */
+const RADS = [
+  { name: 'অ্যামোনিয়াম', sym: 'NH4^+', chg: '+১', val: '১', pos: true, ex: 'NH4Cl, (NH4)3PO4' },
+  { name: 'ফসফোনিয়াম', sym: 'PH4^+', chg: '+১', val: '১', pos: true, ex: 'PH4I' },
+  { name: 'কার্বনেট', sym: 'CO3^2-', chg: '−২', val: '২', pos: false, ex: 'Na2CO3, CaCO3' },
+  { name: 'হাইড্রোজেন কার্বনেট', sym: 'HCO3^-', chg: '−১', val: '১', pos: false, ex: 'NaHCO3 (বেকিং সোডা)' },
+  { name: 'সালফেট', sym: 'SO4^2-', chg: '−২', val: '২', pos: false, ex: 'FeSO4, Al2(SO4)3' },
+  { name: 'হাইড্রোজেন সালফেট', sym: 'HSO4^-', chg: '−১', val: '১', pos: false, ex: 'NaHSO4' },
+  { name: 'সালফাইট', sym: 'SO3^2-', chg: '−২', val: '২', pos: false, ex: 'Na2SO3' },
+  { name: 'নাইট্রেট', sym: 'NO3^-', chg: '−১', val: '১', pos: false, ex: 'NaNO3, KNO3' },
+  { name: 'নাইট্রাইট', sym: 'NO2^-', chg: '−১', val: '১', pos: false, ex: 'NaNO2' },
+  { name: 'ফসফেট', sym: 'PO4^3-', chg: '−৩', val: '৩', pos: false, ex: 'Mg3(PO4)2, (NH4)3PO4' },
+  { name: 'হাইড্রোক্সাইড', sym: 'OH^-', chg: '−১', val: '১', pos: false, ex: 'NaOH, Ca(OH)2' }
+];
+const radGrid = L.$('radGrid'), radSeen = new Set();
+RADS.forEach(r => {
+  const c = L.h('div', 'rad-card ' + (r.pos ? 'pos' : 'neg'), `
+    <div class="rad-sym">${L.f(r.sym)}</div>
+    <div class="rad-name">${r.name}</div>
+    <div class="rad-meta">আধান ${r.chg} · যোজনী ${r.val}</div>
+  `);
+  c.onclick = () => {
+    L.pop();
+    c.classList.add('seen');
+    radSeen.add(r.sym);
+    L.say(L.$('radOut'), `🧩 <b>${r.name} (${L.f(r.sym)}):</b> আধান <b>${r.chg}</b>, কিন্তু যোজনী শুধু <b>${r.val}</b> (চিহ্ন নেই)। উদাহরণ যৌগ: <b>${L.f(r.ex)}</b>।`, 'info');
+    if (radSeen.size >= 4) L.star('rads', 'যৌগমূলক কোষাগার জয়!');
+  };
+  radGrid.append(c);
+});
+
+/* Page 2: Criss-Cross Formula Factory */
+const CASES = [
+  { label: 'Al + O', a: 'Al', va: 3, b: 'O', vb: 2, gcd: 1, res: 'Al2O3', rule: 'নিয়ম (b): ৩ ও ২ বিভাজ্য নয় → কোণাকুণি বসিয়ে Al2O3।' },
+  { label: 'Ca + Cl', a: 'Ca', va: 2, b: 'Cl', vb: 1, gcd: 1, res: 'CaCl2', rule: 'নিয়ম (b): Ca1Cl2-এ ১ লেখা হয় না → CaCl2।' },
+  { label: 'Mg + PO4', a: 'Mg', va: 2, b: 'PO4', vb: 3, gcd: 1, res: 'Mg3(PO4)2', rule: 'নিয়ম (b): যৌগমূলক PO4 একাধিক (২টি) বলে প্রথম বন্ধনী → Mg3(PO4)2।' },
+  { label: 'Al + SO4', a: 'Al', va: 3, b: 'SO4', vb: 2, gcd: 1, res: 'Al2(SO4)3', rule: 'নিয়ম (b): Al-এর যোজনী ৩ গিয়ে (SO4)-এর বাইরে বসবে → Al2(SO4)3।' },
+  { label: 'C + O', a: 'C', va: 4, b: 'O', vb: 2, gcd: 2, res: 'CO2', rule: 'নিয়ম (c): ৪ ও ২-কে ২ দিয়ে ভাগ করে পাই ২ ও ১ → কোণাকুণি বসিয়ে CO2!' },
+  { label: 'Fe + SO4', a: 'Fe', va: 2, b: 'SO4', vb: 2, gcd: 2, res: 'FeSO4', rule: 'নিয়ম (c): ২ ও ২-কে ২ দিয়ে ভাগ করে পাই ১ ও ১ → ফেরাস সালফেট FeSO4!' },
+  { label: 'B + N', a: 'B', va: 3, b: 'N', vb: 3, gcd: 3, res: 'BN', rule: 'নিয়ম (c): ৩ ও ৩-কে ৩ দিয়ে ভাগ করে পাই ১ ও ১ → বোরন নাইট্রাইড BN!' }
+];
+let curCase = 0, ccBusy = false;
+const ccBtns = L.$('ccBtns'), ccSvg = L.$('ccSvg'), ccSeen = new Set();
+
+function renderCC(done) {
+  const c = CASES[curCase];
+  [...ccBtns.children].forEach((b, i) => b.classList.toggle('on', i === curCase));
+  const sa = c.va / c.gcd, sb = c.vb / c.gcd;
+  let s = `<rect x="8" y="8" width="364" height="194" rx="16" fill="#faf5ff" stroke="#ddd6fe" stroke-width="1.5"/>`;
+  s += `<text x="190" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#6b21a8">${c.gcd > 1 ? `সাধারণ গুণনীয়ক ${L.BN(c.gcd)} দিয়ে ভাগ করে ছোট করো` : 'যোজনী কোণাকুণি বদল (Criss-Cross)'}</text>`;
+
+  // Top boxes: A and B with valencies
+  s += `<rect x="74" y="46" width="84" height="44" rx="12" fill="#fff" stroke="#9333ea" stroke-width="2"/>`;
+  s += `<text x="116" y="74" text-anchor="middle" font-size="20" font-weight="800" fill="#1e1b2e">${L.f(c.a)}</text>`;
+  s += `<circle cx="148" cy="48" r="13" fill="#db2777"/><text x="148" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${L.BN(c.va)}</text>`;
+
+  s += `<rect x="222" y="46" width="84" height="44" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>`;
+  s += `<text x="264" y="74" text-anchor="middle" font-size="20" font-weight="800" fill="#1e1b2e">${L.f(c.b)}</text>`;
+  s += `<circle cx="296" cy="48" r="13" fill="#2563eb"/><text x="296" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${L.BN(c.vb)}</text>`;
+
+  // Crossing dashed guides
+  s += `<path d="M148 64 Q190 105 244 134" fill="none" stroke="#db2777" stroke-width="2" stroke-dasharray="5 4" opacity="${done ? 1 : .45}"/>`;
+  s += `<path d="M296 64 Q220 105 142 134" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4" opacity="${done ? 1 : .45}"/>`;
+
+  if (done) {
+    s += `<rect x="96" y="132" width="188" height="52" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>`;
+    s += `<text x="190" y="165" text-anchor="middle" font-size="24" font-weight="800" fill="#166534">${L.f(c.res)}</text>`;
+  } else {
+    s += `<rect x="112" y="136" width="156" height="44" rx="14" fill="#fff" stroke="#cbd5e1" stroke-dasharray="4 4"/>`;
+    s += `<text x="190" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">❓ নিচের বোতামে চাপো</text>`;
+  }
+  ccSvg.innerHTML = s;
+}
+
+CASES.forEach((c, i) => {
+  const b = L.h('button', 'p-btn', L.f(c.label));
+  b.onclick = () => { if (ccBusy) return; curCase = i; L.pop(); L.$('ccOut').hidden = true; renderCC(false); };
+  ccBtns.append(b);
+});
+renderCC(false);
+
+function flyBadge(svg, from, to, color, label, onDone) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const g = document.createElementNS(ns, 'g');
+  g.innerHTML = `<circle cx="0" cy="0" r="11" fill="${color}" stroke="#fff" stroke-width="1.8"/><text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${label}</text>`;
+  svg.appendChild(g);
+  M.flyArc(g, from, to, { duration: 680, arc: 28, trail: svg, color, endColor: '#16a34a', onDone: () => { g.remove(); onDone && onDone(); } });
+}
+
+L.$('ccRun').onclick = () => {
+  if (ccBusy) return;
+  ccBusy = true;
+  const c = CASES[curCase];
+  L.pop();
+  const sa = c.va / c.gcd, sb = c.vb / c.gcd;
+  flyBadge(ccSvg, { x: 148, y: 54 }, { x: 244, y: 150 }, '#db2777', L.BN(sa));
+  flyBadge(ccSvg, { x: 296, y: 54 }, { x: 142, y: 150 }, '#2563eb', L.BN(sb), () => {
+    renderCC(true);
+    M.burst(ccSvg, 190, 156, { count: 12, colors: ['#16a34a', '#facc15', '#db2777'] });
+    L.good();
+    L.say(L.$('ccOut'), '✅ ' + L.f(c.rule), 'good');
+    ccSeen.add(c.res);
+    if (ccSeen.size >= 3) L.star('cc', 'সংকেত ফ্যাক্টরি জয়!');
+    ccBusy = false;
+  });
+};
+
+/* Page 3: Molecular vs Structural Formula Visualizer */
+const STRUCTS = [
+  {
+    name: 'প্রোপেন (C3H8)',
+    note: 'প্রোপেনের আণবিক সংকেত C3H8। ৩টি কার্বন পরমাণু শিকল আকারে যুক্ত হয়ে প্রতিটি কার্বনের ৪টি যোজনী হাইড্রোজেন দিয়ে পূর্ণ করেছে!',
+    svg: `<rect x="8" y="8" width="364" height="189" rx="16" fill="#fff" stroke="#ddd6fe" stroke-width="1.5"/>
+      <text x="190" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#6b21a8">প্রোপেন · আণবিক: C₃H₈ · প্রতিটি C-এর ৪টি বন্ধন</text>
+      <line x1="76" y1="106" x2="304" y2="106" stroke="#334155" stroke-width="3.2"/>
+      <line x1="126" y1="56" x2="126" y2="156" stroke="#334155" stroke-width="3"/>
+      <line x1="190" y1="56" x2="190" y2="156" stroke="#334155" stroke-width="3"/>
+      <line x1="254" y1="56" x2="254" y2="156" stroke="#334155" stroke-width="3"/>
+      ${L.ball('C', 126, 106, 17)}${L.ball('C', 190, 106, 17)}${L.ball('C', 254, 106, 17)}
+      ${L.ball('H', 66, 106, 13)}${L.ball('H', 314, 106, 13)}
+      ${L.ball('H', 126, 52, 13)}${L.ball('H', 190, 52, 13)}${L.ball('H', 254, 52, 13)}
+      ${L.ball('H', 126, 160, 13)}${L.ball('H', 190, 160, 13)}${L.ball('H', 254, 160, 13)}`
+  },
+  {
+    name: 'পানি (H2O)',
+    note: 'পানির আণবিক সংকেত H2O। অক্সিজেনের যোজনী ২ বলে এটি দুটি একক সমযোজী বন্ধনে দুটি H-এর সাথে যুক্ত।',
+    svg: `<rect x="8" y="8" width="364" height="189" rx="16" fill="#fff" stroke="#ddd6fe" stroke-width="1.5"/>
+      <text x="190" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#6b21a8">পানি · আণবিক: H₂O · অক্সিজেনের ২টি বন্ধন</text>
+      <line x1="190" y1="84" x2="132" y2="144" stroke="#334155" stroke-width="3.5"/>
+      <line x1="190" y1="84" x2="248" y2="144" stroke="#334155" stroke-width="3.5"/>
+      ${L.ball('O', 190, 84, 22)}${L.ball('H', 132, 144, 15)}${L.ball('H', 248, 144, 15)}`
+  },
+  {
+    name: 'মিথেন (CH4)',
+    note: 'মিথেনের আণবিক সংকেত CH4। একটি কার্বন ৪টি সমযোজী বন্ধনে ৪টি হাইড্রোজেনকে ধরে আছে।',
+    svg: `<rect x="8" y="8" width="364" height="189" rx="16" fill="#fff" stroke="#ddd6fe" stroke-width="1.5"/>
+      <text x="190" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#6b21a8">মিথেন · আণবিক: CH₄ · কার্বনের ৪টি বন্ধন</text>
+      <line x1="190" y1="54" x2="190" y2="162" stroke="#334155" stroke-width="3.2"/>
+      <line x1="136" y1="108" x2="244" y2="108" stroke="#334155" stroke-width="3.2"/>
+      ${L.ball('C', 190, 108, 20)}
+      ${L.ball('H', 190, 52, 14)}${L.ball('H', 190, 164, 14)}${L.ball('H', 134, 108, 14)}${L.ball('H', 246, 108, 14)}`
+  }
+];
+const sfBtns = L.$('sfBtns'), sfSvg = L.$('sfSvg');
+function showSF(i) {
+  [...sfBtns.children].forEach((b, k) => b.classList.toggle('on', k === i));
+  sfSvg.innerHTML = STRUCTS[i].svg;
+  L.say(L.$('sfOut'), '🧬 ' + L.f(STRUCTS[i].note), 'info');
+}
+STRUCTS.forEach((st, i) => {
+  const b = L.h('button', 'p-btn', L.f(st.name));
+  b.onclick = () => { L.pop(); showSF(i); };
+  sfBtns.append(b);
+});
+showSF(0);
+
+/* Page 4: Solve Drill */
+L.solve(L.$('solve2'), [
+  { q: 'অ্যালুমিনিয়াম (যোজনী ৩) ও সালফেট (SO4, যোজনী ২)-এর যৌগের সংকেত কী?', ans: 'Al2(SO4)3', placeholder: 'যেমন Al2(SO4)3', hint: 'SO4 একাধিক হলে প্রথম বন্ধনী ( ) দিতে ভুলো না!', work: 'Al(3) + SO4(2) → কোণাকুণি বসিয়ে Al2(SO4)3।' },
+  { q: 'অ্যামোনিয়াম (NH4, যোজনী ১) ও ফসফেট (PO4, যোজনী ৩)-এর সংকেত কী?', ans: '(NH4)3PO4', placeholder: 'যেমন (NH4)3PO4', hint: 'NH4 হবে ৩টি, আর PO4 হবে ১টি (১ লেখার দরকার নেই)।', work: 'NH4(1) + PO4(3) → (NH4)3PO4।' },
+  { q: 'বোরন (যোজনী ৩) ও নাইট্রোজেন (যোজনী ৩)-এর যৌগ বোরন নাইট্রাইডের সংকেত কী?', ans: 'BN', placeholder: 'সংকেত লেখো', hint: 'দুটোরই যোজনী ৩ — আগে ৩ দিয়ে ভাগ করে ছোট করো!', work: '৩ ও ৩-কে ৩ দিয়ে ভাগ করলে ১ ও ১ হয় → B1N1 = BN।' },
+  { q: 'ফসফেট (PO4^3-) যৌগমূলকের যোজনী কত?', ans: 3, placeholder: 'সংখ্যা লেখো', hint: 'আধান −৩, তবে যোজনী চিহ্নহীন সংখ্যা।', work: 'PO4^3--এর আধান −৩ ⇒ যোজনী ৩।' }
+], 'solve', 'সংকেত রচনায় সেরা!');
+
+/* Page 5: Quiz + Teach */
+L.quiz(L.$('q2'), [
+  [
+    'নিচের কোন যৌগমূলকটি ধনাত্মক (+১) আধানবিশিষ্ট?',
+    ['PH4^+', 'NO3^-', 'HCO3^-', 'OH^-'],
+    'ফসফোনিয়াম (PH4^+) ও অ্যামোনিয়াম (NH4^+) উভয়ই +১ আধানবিশিষ্ট ধনাত্মক যৌগমূলক।',
+    'টেবিল ৫.০৪-এ মাত্র দুটি ধনাত্মক যৌগমূলক আছে: NH4^+ এবং PH4^+!'
+  ],
+  [
+    'কোন মৌলটি অণু গঠন না করায় শুধু প্রতীক দিয়েই প্রকাশ করা হয়?',
+    ['আয়রন ও হিলিয়াম', 'নাইট্রোজেন', 'ওজোন', 'ক্লোরিন'],
+    'সব ধাতু (Fe) এবং নিষ্ক্রিয় গ্যাস (He) অণু গঠন করে না, তাই শুধু প্রতীক লেখা হয়।',
+    'নিয়ম (a): সকল ধাতু ও নিষ্ক্রিয় গ্যাস একক পরমাণু হিসেবে থাকে।'
+  ],
+  [
+    'ম্যাগনেসিয়াম (যোজনী ২) ও ফসফেট (যোজনী ৩)-এর সঠিক সংকেত কোনটি?',
+    ['Mg3(PO4)2', 'MgPO4', 'Mg2(PO4)3', 'Mg3PO4'],
+    'কোণাকুণি যোজনী বসালে এবং PO4-কে বন্ধনীতে রাখলে হয় Mg3(PO4)2।',
+    'Mg-এর নিচে PO4-এর যোজনী (৩), আর PO4-এর বাইরে Mg-এর যোজনী (২) বসবে।'
+  ]
+], 'quiz', 'ভিত্তি ২ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('done', 'পাঠ ২ সম্পন্ন!');
+};
+</script>
+</body>
+</html>

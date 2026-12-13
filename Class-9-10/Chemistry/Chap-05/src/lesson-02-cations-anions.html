@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: ক্যাটায়ন ও অ্যানায়ন গঠন</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .i-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #fed7aa; background: #fff;
+    color: #1e1b2e; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .i-btn.on, .i-btn.on:hover:not(:disabled) { background: #ea580c; color: #fff; border-color: #c2410c; }
+  .slow-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff;
+    color: #1e293b; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .slow-btn.on, .slow-btn.on:hover:not(:disabled) { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .cmp-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cmp-col { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px; }
+  .cmp-col.cat { border-top: 5px solid #dc2626; }
+  .cmp-col.ani { border-top: 5px solid #2563eb; }
+  .cmp-col h4 { margin: 0 0 6px; font-size: 0.98rem; }
+  @media (max-width: 520px) { .cmp-box { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚡ পাতা ১ · চার্জ নিরপেক্ষ থেকে আয়ন! (৫.৯, পৃ. ৯২)</span>
+  <h2>ইলেকট্রন গেলে (+), আর ইলেকট্রন এলে (−) কেন হয়?</h2>
+  <p>সাধারণ অবস্থায় পরমাণুর নিউক্লিয়াসে যতগুলো ধনাত্মক <b>প্রোটন (p⁺)</b> থাকে, বাইরের কক্ষপথে ঠিক ততগুলো ঋণাত্মক <b>ইলেকট্রন (e⁻)</b> থাকে — তাই পরমাণু <b>আধান নিরপেক্ষ</b>!</p>
+  <div class="box info">
+    💡 <b>সহজ হিসাব:</b> সোডিয়ামের (Na) ১১টি প্রোটন (+১১) আর ১১টি ইলেকট্রন (−১১) → মোট চার্জ = <b>০</b>।<br>
+    এবার বাইরে থেকে ১টি ইলেকট্রন চলে গেলে থাকে ১১টি প্রোটন (+১১) আর ১০টি ইলেকট্রন (−১০) → মোট চার্জ = <b>+১ (Na^+)</b>!<br>
+    আবার ক্লোরিন (Cl, ১৭p⁺, ১৭e⁻) ১টি ইলেকট্রন গ্রহণ করলে হয় ১৭p⁺ ও ১৮e⁻ → মোট চার্জ = <b>−১ (Cl^-)</b>!
+  </div>
+  <div class="box tip">📌 <b>মনে রাখার কৌশল:</b> ঋণাত্মক জিনিস (e⁻) ঝেড়ে ফেললে মন পজিটিভ হয় = <b>ক্যাটায়ন (+)</b>! আর ঋণাত্মক জিনিস (e⁻) ধার নিলে চার্জ নেগেটিভ হয় = <b>অ্যানায়ন (−)</b>!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · স্লো-মোশন আয়ন চেম্বার (চিত্র ৫.০৩, ৫.০৪, ৫.০৫)</span>
+  <h2>নিজে হাতে ক্যাটায়ন ও অ্যানায়ন বানাও!</h2>
+  <p>বইয়ের <b>Li^+</b>, <b>Na^+</b>, <b>Cl^-</b> এবং অতিরিক্ত <b>Mg^2+</b>, <b>O^2-</b> বেছে নিয়ে ইলেকট্রন বর্জন বা গ্রহণের লাইভ অ্যানিমেশন দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="ionBtns"></div>
+    <svg id="ionSvg" viewBox="0 0 380 225" aria-label="ক্যাটায়ন ও অ্যানায়ন অ্যানিমেশন"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="ionRun">⚡ আয়ন তৈরি করো!</button>
+      <button class="slow-btn" id="slowToggle">🐢 ধীরগতিতে</button>
+    </div>
+  </div>
+  <div class="box good" id="ionOut">👆 যেকোনো ৩টি আয়ন তৈরি করে দেখো — প্রোটন সংখ্যা বদলায় না, শুধু বাইরের ইলেকট্রন বদলায়!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ৩ · ধাতু কেন ক্যাটায়ন, আর অধাতু কেন অ্যানায়ন? (পৃ. ৯৩–৯৪)</span>
+  <h2>পর্যায় সারণির বাম বনাম ডানের আসল যুক্তি!</h2>
+  <p>বইয়ের পৃষ্ঠা ৯৩–৯৪-এ একটি দারুণ প্রশ্ন আছে: <b>ধাতুসমূহ কেন ক্যাটায়ন তৈরি করে, কিন্তু অধাতুসমূহ কেন ক্যাটায়ন তৈরি না করে অ্যানায়ন তৈরি করে?</b></p>
+  <div class="cmp-box">
+    <div class="cmp-col cat">
+      <h4 style="color:#dc2626">🔥 ধাতু → ক্যাটায়ন (+)</h4>
+      <ul style="margin:0;padding-left:18px;font-size:0.9rem">
+        <li>পর্যায় সারণির <b>বামে</b> থাকে, শেষ স্তরে <b>১, ২ বা ৩টি</b> e⁻।</li>
+        <li>একই পর্যায়ে এদের <b>পারমাণবিক আকার বড়</b>।</li>
+        <li>ফলে বাইরের e⁻-এর ওপর নিউক্লিয়াসের আকর্ষণ <b>দুর্বল</b>।</li>
+        <li><b>আয়নীকরণ শক্তি অনেক কম</b> → সামান্য শক্তিতেই e⁻ ত্যাগ করে নিষ্ক্রিয় গ্যাসের বিন্যাস পায়!</li>
+      </ul>
+    </div>
+    <div class="cmp-col ani">
+      <h4 style="color:#2563eb">❄️ অধাতু → অ্যানায়ন (−)</h4>
+      <ul style="margin:0;padding-left:18px;font-size:0.9rem">
+        <li>পর্যায় সারণির <b>ডানে</b> থাকে, শেষ স্তরে <b>৫, ৬ বা ৭টি</b> e⁻।</li>
+        <li>একই পর্যায়ে এদের <b>পারমাণবিক আকার ছোট</b>।</li>
+        <li>বাইরের e⁻-এর প্রতি নিউক্লিয়াসের আকর্ষণ <b>খুব বেশি</b> (আয়নীকরণ শক্তি বিশাল → e⁻ ত্যাগ করতে পারে না)।</li>
+        <li><b>ইলেকট্রন আসক্তি বেশি</b> → অষ্টকের চেয়ে ১, ২ বা ৩টি e⁻ কম থাকায় সহজেই e⁻ গ্রহণ করে অ্যানায়ন হয়!</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে আয়ন গণনা!</span>
+  <h2>প্রোটন-ইলেকট্রন হিসাব করে চার্জ ও নিষ্ক্রিয় গ্যাস বের করো</h2>
+  <div id="solve4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার আয়ন দক্ষতা!</h2>
+  <div id="q4"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ক্যাটায়ন ছোট হয়, আর অ্যানায়ন বড় হয় কেন?</summary>
+    <p>সোডিয়াম (Na: ২, ৮, ১) একটি e⁻ ত্যাগ করে <b>Na^+</b> (২, ৮) হলে তার ৩য় কক্ষপথটাই পুরোপুরি উধাও হয়ে যায় এবং ১১টি প্রোটন ১০টি ইলেকট্রনকে আরও জোরে টানে — তাই <b>r(Na^+) &lt; r(Na)</b>! উল্টোদিকে ক্লোরিন (Cl: ২, ৮, ৭) একটি e⁻ গ্রহণ করে <b>Cl^-</b> (২, ৮, ৮) হলে ইলেকট্রন-ইলেকট্রন বিকর্ষণ বেড়ে যায় — তাই <b>r(Cl^-) &gt; r(Cl)</b>!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার বন্ধুকে ৩ ধাপে বুঝিয়ে বলো: <b>“সোডিয়াম (Na) ক্যাটায়ন তৈরি করে কিন্তু ক্লোরিন (Cl) অ্যানায়ন তৈরি করে কেন?”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি ৩ ধাপে বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ ব্যাখ্যা:</b> Na-এর আকার বড় ও আয়নীকরণ শক্তি কম — তাই শেষ স্তরের ১টি e⁻ ত্যাগ করে Ne-এর স্থিতিশীল বিন্যাস নিয়ে <b>Na^+ ক্যাটায়ন</b> হয়। অন্যদিকে Cl-এর আকার ছোট, আয়নীকরণ শক্তি অনেক বেশি ও ইলেকট্রন আসক্তি বেশি — তাই ১টি e⁻ গ্রহণ করে Ar-এর বিন্যাস নিয়ে <b>Cl^- অ্যানায়ন</b> হয়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-03-ionic-bond.html">পরের পাঠ: আয়নিক বা তড়িৎযোজী বন্ধন ল্যাব →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l2', title: 'ক্যাটায়ন ও অ্যানায়ন গঠন', tag: 'অধ্যায় ৫ · মূল পাঠ ৪ (পৃ. ৯২–৯৪)', color: '#ea580c', maxStars: 4 });
+
+const IONS = [
+  { sym: 'Li', ion: 'Li^+', z: 3, before: [2, 1], after: [2], delta: -1, noble: 'He (2)', eq: 'Li -> Li^+ + e-', note: 'চিত্র ৫.০৩: লিথিয়াম ১টি e⁻ ত্যাগ করে হিলিয়ামের (He) স্থিতিশীল বিন্যাস লাভ করে Li^+ ক্যাটায়ন হয়!' },
+  { sym: 'Na', ion: 'Na^+', z: 11, before: [2, 8, 1], after: [2, 8], delta: -1, noble: 'Ne (10)', eq: 'Na -> Na^+ + e-', note: 'চিত্র ৫.০৪: সোডিয়াম শেষ স্তরের ১টি e⁻ ত্যাগ করে নিয়নের (Ne) বিন্যাস লাভ করে Na^+ ক্যাটায়ন হয়!' },
+  { sym: 'Cl', ion: 'Cl^-', z: 17, before: [2, 8, 7], after: [2, 8, 8], delta: 1, noble: 'Ar (18)', eq: 'Cl + e- -> Cl^-', note: 'চিত্র ৫.০৫: ক্লোরিন ১টি e⁻ গ্রহণ করে আর্গনের (Ar) বিন্যাস লাভ করে Cl^- অ্যানায়ন হয়!' },
+  { sym: 'Mg', ion: 'Mg^2+', z: 12, before: [2, 8, 2], after: [2, 8], delta: -2, noble: 'Ne (10)', eq: 'Mg -> Mg^2+ + 2e-', note: 'ম্যাগনেসিয়াম ২টি e⁻ ত্যাগ করে নিয়নের (Ne) বিন্যাস লাভ করে Mg^2+ ক্যাটায়ন হয়!' },
+  { sym: 'O', ion: 'O^2-', z: 8, before: [2, 6], after: [2, 8], delta: 2, noble: 'Ne (10)', eq: 'O + 2e- -> O^2-', note: 'অক্সিজেন ২টি e⁻ গ্রহণ করে নিয়নের (Ne) বিন্যাস লাভ করে O^2- অ্যানায়ন হয়!' }
+];
+let curIon = 0, slow = false, busy = false;
+const ionBtns = L.$('ionBtns'), ionSvg = L.$('ionSvg'), seenIons = new Set();
+
+function drawShellAtom(cx, cy, sym, shells, highlightColor) {
+  const rads = [24, 42, 60];
+  let g = '';
+  shells.forEach((cnt, si) => {
+    const r = rads[si], outer = si === shells.length - 1;
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${outer ? highlightColor : '#cbd5e1'}" stroke-width="${outer ? 2.2 : 1.4}"/>`;
+    for (let k = 0; k < cnt; k++) {
+      const a = -Math.PI / 2 + (k * 2 * Math.PI) / cnt;
+      g += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${outer ? 4.8 : 3.8}" fill="${outer ? highlightColor : '#64748b'}" stroke="#fff" stroke-width="1"/>`;
+    }
+  });
+  g += `<circle cx="${cx}" cy="${cy}" r="14" fill="#fff" stroke="${highlightColor}" stroke-width="2"/>`;
+  g += `<text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e1b2e">${L.f(sym)}</text>`;
+  return g;
+}
+
+function renderIon(formed) {
+  const d = IONS[curIon];
+  [...ionBtns.children].forEach((b, i) => b.classList.toggle('on', i === curIon));
+  const isCat = d.delta < 0;
+  const col = isCat ? '#dc2626' : '#2563eb';
+  const eNow = formed ? d.z + d.delta : d.z;
+  const chg = formed ? (isCat ? '+' + Math.abs(d.delta) : '−' + d.delta) : '০';
+
+  let s = `<rect x="8" y="8" width="364" height="209" rx="16" fill="#fff" stroke="#fed7aa" stroke-width="1.5"/>`;
+  s += `<text x="190" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">${L.f(d.eq)}</text>`;
+
+  s += drawShellAtom(115, 114, formed ? d.ion : d.sym, formed ? d.after : d.before, formed ? col : '#ea580c');
+
+  // Proton vs Electron live balance panel on right
+  s += `<rect x="206" y="48" width="154" height="128" rx="14" fill="${formed ? (isCat ? '#fef2f2' : '#eff6ff') : '#fff7ed'}" stroke="${col}" stroke-width="1.5"/>`;
+  s += `<text x="283" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">${formed ? 'আয়ন গঠিত!' : 'নিরপেক্ষ পরমাণু'}</text>`;
+  s += `<text x="220" y="96" font-size="12" font-weight="700" fill="#dc2626">প্রোটন (p⁺): +${L.BN(d.z)}</text>`;
+  s += `<text x="220" y="118" font-size="12" font-weight="700" fill="#2563eb">ইলেকট্রন (e⁻): −${L.BN(eNow)}</text>`;
+  s += `<line x1="218" y1="128" x2="348" y2="128" stroke="#cbd5e1" stroke-width="1.5"/>`;
+  s += `<text x="283" y="148" text-anchor="middle" font-size="13.5" font-weight="800" fill="${col}">মোট আধান: ${chg}</text>`;
+  s += `<text x="283" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">${formed ? '🛡️ ' + d.noble + '-এর মতো!' : 'অস্থিতিশীল'}</text>`;
+
+  s += `<text x="190" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${formed ? (isCat ? 'ধনাত্মক ক্যাটায়ন তৈরি হয়েছে!' : 'ঋণাত্মক অ্যানায়ন তৈরি হয়েছে!') : '👆 নিচের বোতামে চাপ দিয়ে ইলেকট্রন লেনদেন দেখো'}</text>`;
+  ionSvg.innerHTML = s;
+}
+
+IONS.forEach((d, i) => {
+  const b = L.h('button', 'i-btn', L.f(d.ion));
+  b.onclick = () => { if (busy) return; curIon = i; L.pop(); renderIon(false); };
+  ionBtns.append(b);
+});
+renderIon(false);
+
+L.$('slowToggle').onclick = function () {
+  slow = !slow;
+  this.classList.toggle('on', slow);
+  L.pop();
+};
+
+L.$('ionRun').onclick = () => {
+  if (busy) return;
+  busy = true;
+  const d = IONS[curIon];
+  const isCat = d.delta < 0;
+  L.pop();
+  renderIon(false);
+  const from = isCat ? { x: 168, y: 114 } : { x: 206, y: 86 };
+  const to = isCat ? { x: 210, y: 62 } : { x: 164, y: 114 };
+  const col = isCat ? '#dc2626' : '#2563eb';
+  const lbl = Math.abs(d.delta) > 1 ? L.BN(Math.abs(d.delta)) + 'e⁻' : 'e⁻';
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.innerHTML = `<circle cx="0" cy="0" r="11" fill="${col}" stroke="#fff" stroke-width="1.8"/><text x="0" y="3.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${lbl}</text>`;
+  ionSvg.appendChild(g);
+  M.flyArc(g, from, to, {
+    duration: 700, arc: 36, trail: ionSvg, color: col, endColor: '#facc15', slow,
+    onDone: () => {
+      g.remove();
+      renderIon(true);
+      M.burst(ionSvg, 115, 114, { count: 14, colors: [col, '#facc15', '#38bdf8'] });
+      L.good();
+      L.say(L.$('ionOut'), '⚡ ' + L.f(d.note), 'good');
+      seenIons.add(d.ion);
+      if (seenIons.size >= 3) L.star('ions', 'আয়ন চেম্বার জয়!');
+      busy = false;
+    }
+  });
+};
+
+/* Page 4: Solve Drill */
+L.solve(L.$('solve4'), [
+  { q: 'Mg^2+ আয়নে মোট কয়টি ইলেকট্রন আছে? (Mg-এর Z = ১২)', ans: 10, placeholder: 'সংখ্যা লেখো', hint: 'Mg(12) ২টি ইলেকট্রন ত্যাগ করে Mg^2+ হয়।', work: '১২ − ২ = ১০টি ইলেকট্রন (নিয়নের মতো)।' },
+  { q: 'Cl^- আয়নে মোট কয়টি ইলেকট্রন আছে? (Cl-এর Z = ১৭)', ans: 18, placeholder: 'সংখ্যা লেখো', hint: 'Cl(17) ১টি ইলেকট্রন গ্রহণ করে Cl^- হয়।', work: '১৭ + ১ = ১৮টি ইলেকট্রন (আর্গনের মতো)।' },
+  { q: 'Li^+ আয়ন কোন নিষ্ক্রিয় গ্যাসের ইলেকট্রন বিন্যাস অর্জন করে? (প্রতীক লেখো)', ans: 'He', accept: ['হিলিয়াম'], placeholder: 'যেমন He', hint: 'Li(3) ১টি e⁻ ত্যাগ করলে থাকে ২টি e⁻!', work: 'Li^+ এ ২টি ইলেকট্রন → হিলিয়াম (He)-এর বিন্যাস!' },
+  { q: 'Al^3+ আয়নে প্রোটন সংখ্যা ১৩ হলে ইলেকট্রন সংখ্যা কত?', ans: 10, placeholder: 'সংখ্যা লেখো', hint: 'Al^3+ মানে ৩টি ইলেকট্রন ত্যাগ করেছে।', work: '১৩ − ৩ = ১০টি ইলেকট্রন।' }
+], 'solve', 'আয়ন গণনা জয়!');
+
+/* Page 5: Quiz + Teach */
+L.quiz(L.$('q4'), [
+  [
+    'অধাতুগুলো সাধারণত ক্যাটায়ন তৈরি করে না কেন?',
+    ['এদের আকার ছোট ও আয়নীকরণ শক্তি অনেক বেশি', 'এদের আকার বড়', 'এদের শেষ স্তরে ১টি ইলেকট্রন থাকে', 'এরা ধাতব বন্ধন গড়ে'],
+    'অধাতুর আকার ছোট হওয়ায় নিউক্লিয়াসের আকর্ষণ প্রবল ও আয়নীকরণ শক্তি অনেক বেশি — তাই এরা e⁻ ত্যাগ না করে গ্রহণ করে অ্যানায়ন হয়।',
+    'অধাতুর বাইরের ইলেকট্রনগুলো নিউক্লিয়াসের খুব কাছে থাকায় টেনে বের করতে প্রচুর শক্তি লাগে!'
+  ],
+  [
+    'O^2- এবং Na^+ — উভয় আয়নেরই কোন নিষ্ক্রিয় গ্যাসের ইলেকট্রন বিন্যাস থাকে?',
+    ['Ne', 'He', 'Ar', 'Kr'],
+    'উভয়েরই ১০টি করে ইলেকট্রন থাকায় উভয়ই নিয়ন (Ne)-এর স্থিতিশীল বিন্যাস (2, 8) লাভ করে।',
+    'O(8)+2 = ১০, আর Na(11)−1 = ১০!'
+  ],
+  [
+    'আয়ন গঠনের সময় পরমাণুর কোন কণাটির সংখ্যা কখনোই পরিবর্তিত হয় না?',
+    ['প্রোটন', 'বাইরের ইলেকট্রন', 'মোট ইলেকট্রন', 'যোজ্যতা ইলেকট্রন'],
+    'আয়ন গঠনে শুধু বাইরের কক্ষপথের ইলেকট্রন ত্যাগ বা গ্রহণ হয়; নিউক্লিয়াসের প্রোটন সংখ্যা অপরিবর্তিত থাকে।',
+    'নিউক্লিয়াসের ভেতরে থাকা ধনাত্মক কণাটি রাসায়নিক বিক্রিয়ায় অটুট থাকে।'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('done', 'পাঠ ৪ সম্পন্ন!');
+};
+</script>
+</body>
+</html>

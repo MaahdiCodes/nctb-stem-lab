@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: সমযোজী বন্ধন ও ভ্যান্ডারওয়ালস বল</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .c-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #bae6fd; background: #fff;
+    color: #1e1b2e; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .c-btn.on, .c-btn.on:hover:not(:disabled) { background: #0284c7; color: #fff; border-color: #0369a1; }
+  .slow-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff;
+    color: #1e293b; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .slow-btn.on, .slow-btn.on:hover:not(:disabled) { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .state-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .st-card { background: #fff; border: 2px solid #e0f2fe; border-radius: 14px; padding: 10px; text-align: center; }
+  .st-card b { display: block; color: #0369a1; margin-bottom: 4px; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .st-card small { font-size: 0.84rem; color: var(--ink); }
+  @media (max-width: 520px) { .state-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🤝 পাতা ১ · দুটি অধাতু যখন একসাথে আসে (৫.১১, পৃ. ৯৭–৯৮)</span>
+  <h2>কেউ ছাড়তে চায় না — তাহলে উপায় কী? ভাগাভাগি!</h2>
+  <p>দুটি ক্লোরিন (Cl: 1s² 2s² 2p⁶ 3s² 3p⁵) পরমাণুর শেষ স্তরে ৭টি করে ইলেকট্রন। কেউ ইলেকট্রন দিতে চায় না — সবাই নিতে চায়! তখন দুজনই ১টি করে ইলেকট্রন মাঝখানে এনে <b>জোড়বদ্ধ করে শেয়ার (ভাগাভাগি)</b> করে!</p>
+  <div class="box info">
+    🤝 <b>সমযোজী বন্ধন (Covalent Bond):</b> দুটি অধাতব পরমাণু তাদের সর্বশেষ শক্তিস্তরের এক বা একাধিক ইলেকট্রন সরবরাহ করে এক বা একাধিক জোড়া ইলেকট্রন তৈরি করে এবং উভয় পরমাণু তা <b>শেয়ারের মাধ্যমে</b> যে বন্ধন গঠন করে, তাকে সমযোজী বন্ধন বলে।<br>
+    • প্রতিটি সমযোজী বন্ধনে <b>২টি ইলেকট্রন (১ জোড়া)</b> অংশ নেয় এবং একটি রেখা (<b>—</b>) দিয়ে দেখানো হয়।
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · সমযোজী শেয়ারিং স্লো-মোশন ল্যাব (চিত্র ৫.০৮, ৫.০৯, ৫.১০)</span>
+  <h2>একক, দ্বি ও ত্রি-বন্ধন এবং পানির মুক্তজোড় দেখো!</h2>
+  <p>বইয়ের <b>H2</b> (চিত্র ৫.০৮), <b>Cl2</b>, <b>O2</b> (চিত্র ৫.০৯), <b>N2</b> ও <b>H2O</b> (চিত্র ৫.১০) — বেছে নিয়ে ইলেকট্রন শেয়ারিং দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="covBtns"></div>
+    <svg id="covSvg" viewBox="0 0 380 220" aria-label="সমযোজী বন্ধন ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="covRun">🤝 ইলেকট্রন শেয়ার করো!</button>
+      <button class="slow-btn" id="slowBtn">🐢 ধীরগতিতে</button>
+    </div>
+  </div>
+  <div class="box good" id="covOut">👆 কমপক্ষে ৩টি সমযোজী অণু তৈরি করে ⭐ জিতে নাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔥 পাতা ৩ · O বনাম Na-এর রহস্য + ভ্যান্ডারওয়ালস বল (পৃ. ৯৯–১০০)</span>
+  <h2>O দুটোই গড়ে, কিন্তু Na কখনো সমযোজী গড়ে না কেন?</h2>
+  <div class="box warn">
+    🎯 <b>বইয়ের গুরুত্বপূর্ণ অংশ (পৃ. ৯৯ — সৃজনশীল প্রশ্ন ১ঘ!):</b><br>
+    • <b>অক্সিজেন (O):</b> অধাতু (শেষ স্তরে ৬টি e⁻)। এটি ধাতু থেকে ২টি e⁻ <b>গ্রহণ করে আয়নিক বন্ধন</b> (যেমন MgO, CaO) গড়তে পারে, আবার অন্য অধাতুর সাথে ২টি e⁻ <b>শেয়ার করে সমযোজী বন্ধন</b> (যেমন O2, H2O, CO2)-ও গড়তে পারে!<br>
+    • <b>সোডিয়াম (Na) বা ম্যাগনেসিয়াম (Mg):</b> তীব্র ধাতু। এরা সবসময় বাইরের e⁻ <b>ত্যাগ করে</b> আয়নিক যৌগ গঠন করে, কিন্তু কখনোই কারো সাথে e⁻ শেয়ার করে সমযোজী যৌগ গঠন করে না!
+  </div>
+
+  <p><b>মৌলিক বনাম যৌগিক সমযোজী অণু:</b> একই অধাতু দিয়ে গঠিত <b>N2, O2, Cl2, Br2, I2, S8, P4</b> হলো <b>সমযোজী অণু</b>; আর ভিন্ন অধাতু দিয়ে গঠিত <b>CH4, CO2, HCl, NH3, H2O</b> হলো <b>সমযোজী যৌগ অণু</b>।</p>
+
+  <div class="box info">
+    💨 <b>ভ্যান্ডারওয়ালস আকর্ষণ বল (পৃ. ১০০):</b> দুটি সমযোজী অণু খুব কাছাকাছি এলে তাদের মধ্যে এক ধরনের <b>দুর্বল আকর্ষণ বল</b> কাজ করে — একেই <b>ভ্যান্ডারওয়ালস আকর্ষণ বল</b> বলে! এই বল দুর্বল বলেই সমযোজী যৌগের গলনাঙ্ক-স্ফুটনাঙ্ক কম হয় (আর গ্যাসীয় অণুতে এটি প্রায় নেই বললেই চলে)।
+  </div>
+
+  <div class="state-grid">
+    <div class="st-card"><b>💨 গ্যাসীয় সমযোজী</b><small>CO2, NH3, O2, N2, Cl2</small></div>
+    <div class="st-card"><b>💧 তরল সমযোজী</b><small>H2O (পানি), C2H5OH (ইথানল)</small></div>
+    <div class="st-card"><b>🧊 কঠিন সমযোজী</b><small>ন্যাপথালিন (C10H8), সালফার (S8), আয়োডিন (I2)</small></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে শেয়ারিং গণনা!</span>
+  <h2>বন্ধন সংখ্যা ও মুক্তজোড় হিসাব করো</h2>
+  <div id="solve6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার সমযোজী দক্ষতা!</h2>
+  <div id="q6"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: H2O-এর ওই অব্যবহৃত ৪টি ইলেকট্রন কী কাজে লাগে? (পৃ. ৯৯)</summary>
+    <p>বইয়ের পৃষ্ঠা ৯৯-এ বলা হয়েছে: <i>“H2O অণুতে O পরমাণুর ২ জোড়া (৪টি) ইলেকট্রন এখানে কোনো বন্ধন গঠন করেনি। কিন্তু প্রয়োজন হলে এই চারটি ইলেকট্রন বন্ধন গঠন করতে পারে — উচ্চতর শ্রেণিতে জানতে পারবে।”</i><br>
+    উচ্চ মাধ্যমিকে তুমি দেখবে, এই ২ জোড়া <b>মুক্তজোড় ইলেকট্রন (Lone Pairs)</b>-এর বিকর্ষণেই পানির অণু সোজা না হয়ে <b>কৌণিক (Bent, ১০৪.৫°)</b> হয়, এবং একটি মুক্তজোড় <b>H^+</b> আয়নকে দান করে <b>হাইড্রোনিয়াম আয়ন (H3O^+)</b> গঠন করে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার বন্ধুকে ২ বাক্যে বুঝিয়ে বলো: <b>“কোন যৌগের অণুগুলোর মধ্যে ভ্যান্ডারওয়ালস আকর্ষণ বল বিদ্যমান — NaCl নাকি CH4? কেন?”</b> (বই নমুনা MCQ ১!)</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ ব্যাখ্যা:</b> <b>CH4</b> (মিথেন) একটি সমযোজী যৌগ — তাই এর অণুসমূহের মধ্যে দুর্বল <b>ভ্যান্ডারওয়ালস আকর্ষণ বল</b> বিদ্যমান! অন্যদিকে NaCl আয়নিক যৌগ, এর আয়নগুলো প্রবল স্থির বৈদ্যুতিক আকর্ষণে আবদ্ধ।
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-05-mp-bp-polarity.html">পরের পাঠ: গলনাঙ্ক, স্ফুটনাঙ্ক, পোলারিটি ও দ্রাব্যতা →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l4', title: 'সমযোজী বন্ধন ও ভ্যান্ডারওয়ালস বল', tag: 'অধ্যায় ৫ · মূল পাঠ ৬ (পৃ. ৯৭–১০০)', color: '#0284c7', maxStars: 4 });
+
+const COVS = [
+  { name: 'H2', sym1: 'H', sym2: 'H', pairs: 1, bondTxt: 'H — H (একক বন্ধন)', lone: 0, note: 'চিত্র ৫.০৮: দুটি H পরমাণু ১টি করে ইলেকট্রন শেয়ার করে ১ জোড়া (২টি e⁻) দিয়ে একক বন্ধন (H—H) ও দ্বিত্ব পূর্ণ করে!' },
+  { name: 'Cl2', sym1: 'Cl', sym2: 'Cl', pairs: 1, bondTxt: 'Cl — Cl (একক বন্ধন)', lone: 6, note: 'পৃষ্ঠা ৯৭: দুটি Cl(2,8,7) পরমাণু ১টি করে e⁻ শেয়ার করে উভয়ই অষ্টক (৮টি e⁻) পূর্ণ করে Cl2 অণু গড়ে!' },
+  { name: 'O2', sym1: 'O', sym2: 'O', pairs: 2, bondTxt: 'O = O (দ্বি-বন্ধন)', lone: 4, note: 'চিত্র ৫.০৯: দুটি O(2,6) পরমাণু ২টি করে মোট ৪টি ইলেকট্রন শেয়ার করে দ্বি-বন্ধন (O=O) গড়ে!' },
+  { name: 'N2', sym1: 'N', sym2: 'N', pairs: 3, bondTxt: 'N ≡ N (ত্রি-বন্ধন)', lone: 2, note: 'দুটি N(2,5) পরমাণু ৩টি করে মোট ৬টি ইলেকট্রন শেয়ার করে অত্যন্ত দৃঢ় ত্রি-বন্ধন (N≡N) গড়ে!' },
+  { name: 'H2O', sym1: 'H', sym2: 'O', isWater: true, pairs: 2, bondTxt: 'H — O — H (২টি O—H বন্ধন)', lone: 2, note: 'চিত্র ৫.১০: O-এর ২টি e⁻ দুটি H-এর সাথে ২টি (O—H) বন্ধন গড়ে, আর O-এর মাথায় ২ জোড়া (৪টি) ইলেকট্রন অব্যবহৃত থাকে!' }
+];
+let curC = 0, slow = false, busy = false;
+const covBtns = L.$('covBtns'), covSvg = L.$('covSvg'), seenC = new Set();
+
+function renderCov(shared) {
+  const c = COVS[curC];
+  [...covBtns.children].forEach((b, i) => b.classList.toggle('on', i === curC));
+  let s = `<rect x="8" y="8" width="364" height="204" rx="16" fill="#fff" stroke="#bae6fd" stroke-width="1.5"/>`;
+  s += `<text x="190" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0369a1">${shared ? `🤝 ${c.bondTxt}` : `${L.f(c.name)} অণু গঠনের পূর্বাবস্থা`}</text>`;
+
+  if (c.isWater) {
+    const ox = 190, oy = 110;
+    const h1x = shared ? 128 : 92, h2x = shared ? 252 : 288;
+    s += `<circle cx="${ox}" cy="${oy}" r="44" fill="#e0f2fe" opacity=".55" stroke="#0284c7" stroke-width="2.2"/>`;
+    s += `<circle cx="${h1x}" cy="${oy}" r="28" fill="#fef2f2" opacity=".6" stroke="#db2777" stroke-width="2"/>`;
+    s += `<circle cx="${h2x}" cy="${oy}" r="28" fill="#fef2f2" opacity=".6" stroke="#db2777" stroke-width="2"/>`;
+    // 2 lone pairs on top & bottom of O
+    s += `<circle cx="${ox - 7}" cy="${oy - 44}" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>`;
+    s += `<circle cx="${ox + 7}" cy="${oy - 44}" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>`;
+    s += `<circle cx="${ox - 7}" cy="${oy + 44}" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>`;
+    s += `<circle cx="${ox + 7}" cy="${oy + 44}" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>`;
+    if (shared) {
+      s += `<circle cx="151" cy="104" r="4.8" fill="#0284c7" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<circle cx="151" cy="116" r="4.8" fill="#db2777" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<circle cx="229" cy="104" r="4.8" fill="#0284c7" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<circle cx="229" cy="116" r="4.8" fill="#db2777" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<text x="190" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">কমলা ৪টি e⁻ (২ জোড়া) অব্যবহৃত</text>`;
+    } else {
+      s += `<circle cx="${h1x + 28}" cy="${oy}" r="4.8" fill="#db2777" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<circle cx="${h2x - 28}" cy="${oy}" r="4.8" fill="#db2777" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<circle cx="${ox - 44}" cy="${oy}" r="4.8" fill="#0284c7" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<circle cx="${ox + 44}" cy="${oy}" r="4.8" fill="#0284c7" stroke="#fff" stroke-width="1.2"/>`;
+    }
+    s += L.ball('O', ox, oy, 18) + L.ball('H', h1x, oy, 13) + L.ball('H', h2x, oy, 13);
+  } else {
+    const lx = shared ? 152 : 114, rx = shared ? 228 : 266, cy = 110, R = 48;
+    s += `<circle cx="${lx}" cy="${cy}" r="${R}" fill="#e0f2fe" opacity=".55" stroke="#0284c7" stroke-width="2.2"/>`;
+    s += `<circle cx="${rx}" cy="${cy}" r="${R}" fill="#fce7f3" opacity=".55" stroke="#db2777" stroke-width="2.2"/>`;
+    if (shared) {
+      const ys = c.pairs === 1 ? [104, 116] : c.pairs === 2 ? [94, 105, 115, 126] : [86, 96, 106, 114, 124, 134];
+      ys.forEach((y, k) => {
+        s += `<circle cx="${k % 2 === 0 ? 185 : 195}" cy="${y}" r="4.8" fill="${k % 2 === 0 ? '#0284c7' : '#db2777'}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+      s += `<text x="190" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">মোট ${L.BN(c.pairs)} জোড়া (${L.BN(c.pairs * 2)}টি) শেয়ারকৃত ইলেকট্রন!</text>`;
+    } else {
+      s += `<circle cx="${lx + R}" cy="${cy}" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<circle cx="${rx - R}" cy="${cy}" r="5" fill="#db2777" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<text x="190" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">উভয় অধাতুই ইলেকট্রন শেয়ার করতে প্রস্তুত!</text>`;
+    }
+    s += L.ball(c.sym1, lx, cy, 18) + L.ball(c.sym2, rx, cy, 18);
+  }
+  s += `<text x="190" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${shared ? 'নিষ্ক্রিয় গ্যাসের স্থিতিশীল বিন্যাস অর্জিত!' : '👆 নিচের বোতামে চাপ দিয়ে সমযোজী বন্ধন দেখো'}</text>`;
+  covSvg.innerHTML = s;
+}
+
+COVS.forEach((c, i) => {
+  const b = L.h('button', 'c-btn', L.f(c.name));
+  b.onclick = () => { if (busy) return; curC = i; L.pop(); renderCov(false); };
+  covBtns.append(b);
+});
+renderCov(false);
+
+L.$('slowBtn').onclick = function () { slow = !slow; this.classList.toggle('on', slow); L.pop(); };
+
+L.$('covRun').onclick = () => {
+  if (busy) return;
+  busy = true;
+  const c = COVS[curC];
+  L.pop();
+  renderCov(false);
+  const ns = 'http://www.w3.org/2000/svg';
+  const g1 = document.createElementNS(ns, 'g');
+  g1.innerHTML = `<circle cx="0" cy="0" r="8" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>`;
+  const g2 = document.createElementNS(ns, 'g');
+  g2.innerHTML = `<circle cx="0" cy="0" r="8" fill="#db2777" stroke="#fff" stroke-width="1.5"/>`;
+  covSvg.append(g1, g2);
+  M.flyArc(g1, { x: 125, y: 110 }, { x: 185, y: 110 }, { duration: 640, arc: 22, trail: covSvg, color: '#0284c7', slow, onDone: () => g1.remove() });
+  M.flyArc(g2, { x: 255, y: 110 }, { x: 195, y: 110 }, {
+    duration: 640, arc: 22, trail: covSvg, color: '#db2777', slow,
+    onDone: () => {
+      g2.remove();
+      renderCov(true);
+      M.burst(covSvg, 190, 110, { count: 14, colors: ['#0284c7', '#db2777', '#facc15'] });
+      L.good();
+      L.say(L.$('covOut'), '🤝 ' + L.f(c.note), 'good');
+      seenC.add(c.name);
+      if (seenC.size >= 3) L.star('cov', 'সমযোজী শেয়ারিং জয়!');
+      busy = false;
+    }
+  });
+};
+
+/* Page 4: Solve Drill */
+L.solve(L.$('solve6'), [
+  { q: 'O2 অণু গঠনে দুটি অক্সিজেন পরমাণু মোট কয়টি ইলেকট্রন শেয়ার করে?', ans: 4, placeholder: 'সংখ্যা লেখো', hint: 'প্রতিটি O ২টি করে ইলেকট্রন শেয়ার করে (O=O)।', work: '২ + ২ = ৪টি ইলেকট্রন (২ জোড়া, দ্বি-বন্ধন)।' },
+  { q: 'H2O অণুতে অক্সিজেন পরমাণুর কয়টি ইলেকট্রন বন্ধন গঠনে অংশ নেয় না (অব্যবহৃত থাকে)?', ans: 4, placeholder: 'সংখ্যা লেখো', hint: 'O-এর ৬টি যোজ্যতা ইলেকট্রনের মধ্যে ২টি H-এর সাথে বন্ধন গড়ে।', work: '৬ − ২ = ৪টি ইলেকট্রন (২ জোড়া মুক্তজোড়)।' },
+  { q: 'N2 অণুতে দুটি নাইট্রোজেন পরমাণুর মাঝে সমযোজী বন্ধনের সংখ্যা কয়টি?', ans: 3, placeholder: 'সংখ্যা লেখো', hint: 'N≡N — প্রতিটি N ৩টি করে e⁻ শেয়ার করে।', work: '৩ জোড়া ইলেকট্রন শেয়ার হয় → ৩টি সমযোজী বন্ধন (ত্রি-বন্ধন)।' }
+], 'solve', 'সমযোজী গণনা জয়!');
+
+/* Page 5: Quiz + Teach */
+L.quiz(L.$('q6'), [
+  [
+    'কোন যৌগের অণুসমূহের মধ্যে ভ্যান্ডারওয়ালস আকর্ষণ বল বিদ্যমান? (বই নমুনা MCQ ১)',
+    ['CH4', 'NaCl', 'MgO', 'Na2CO3'],
+    'CH4 সমযোজী যৌগ — তাই এর অণুসমূহের মধ্যে দুর্বল ভ্যান্ডারওয়ালস আকর্ষণ বল কাজ করে।',
+    'ভ্যান্ডারওয়ালস আকর্ষণ বল শুধু সমযোজী অণুসমূহের মধ্যে কাজ করে!'
+  ],
+  [
+    'স্বাভাবিক তাপমাত্রা ও চাপে নিচের কোন সমযোজী পদার্থগুলো কঠিন অবস্থায় থাকে?',
+    ['ন্যাপথালিন (C10H8), সালফার (S8), আয়োডিন (I2)', 'CO2, NH3, O2', 'H2O, C2H5OH', 'N2, Cl2'],
+    'ন্যাপথালিন (C10H8), সালফার (S8) ও আয়োডিন (I2) স্বাভাবিক অবস্থায় কঠিন সমযোজী পদার্থ।',
+    'বইয়ের পৃষ্ঠা ১০০-এর কঠিন সমযোজী উদাহরণগুলো মনে করো!'
+  ],
+  [
+    'কোন মৌলটি আয়নিক ও সমযোজী উভয় ধরনের যৌগই গঠন করতে পারে?',
+    ['O', 'Na', 'K', 'He'],
+    'অক্সিজেন (O) ২টি e⁻ গ্রহণ করে আয়নিক (MgO) এবং ২টি e⁻ শেয়ার করে সমযোজী (H2O, O2) — উভয় যৌগই গড়তে পারে!',
+    'পৃষ্ঠা ৯৯: কোন পরমাণুটি ২টি e⁻ গ্রহণও করতে পারে আবার ২টি e⁻ শেয়ারও করতে পারে?'
+  ]
+], 'quiz', 'পাঠ ৬ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('done', 'পাঠ ৬ সম্পন্ন!');
+};
+</script>
+</body>
+</html>

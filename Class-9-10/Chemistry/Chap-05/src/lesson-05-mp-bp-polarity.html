@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: গলনাঙ্ক, স্ফুটনাঙ্ক, পোলারিটি ও দ্রাব্যতা</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .t-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #fde68a; background: #fff;
+    color: #1e1b2e; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .t-btn.on, .t-btn.on:hover:not(:disabled) { background: #d97706; color: #fff; border-color: #b45309; }
+  .slow-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff;
+    color: #1e293b; font-weight: 700; cursor: pointer; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .slow-btn.on, .slow-btn.on:hover:not(:disabled) { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .heat-slider { width: 100%; max-width: 320px; accent-color: #ea580c; }
+  .exc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .exc-card { background: #fff; border: 2px solid var(--line); border-radius: 15px; padding: 11px; font-size: 0.9rem; }
+  .exc-card h4 { margin: 0 0 5px; font-size: 0.96rem; }
+  @media (max-width: 520px) { .exc-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌡️ পাতা ১ · গলনাঙ্ক ও স্ফুটনাঙ্ক তাপ-চেম্বার (৫.১২a, পৃ. ১০০)</span>
+  <h2>লবণ গলাতে ৮০১°C, কিন্তু ন্যাপথালিন ৮০°C-এই গলে কেন?</h2>
+  <p>আয়নিক যৌগে অসংখ্য ধনাত্মক ও ঋণাত্মক আয়ন ত্রিমাত্রিকভাবে সুবিন্যস্ত হয়ে দৃঢ় <b>স্ফটিক (Crystal)</b> তৈরি করে — এদের আন্তঃআণবিক আকর্ষণ বল অত্যন্ত প্রবল! অন্যদিকে সমযোজী অণুগুলোর মধ্যে থাকে দুর্বল <b>ভ্যান্ডারওয়ালস বল</b>, তাই সামান্য তাপেই এরা বিচ্ছিন্ন হয়ে যায়।</p>
+
+  <div class="lab-stage" style="text-align:center">
+    <svg id="mpSvg" viewBox="0 0 380 205" aria-label="গলনাঙ্ক তুলনা ল্যাব"></svg>
+    <div style="margin-top:8px">
+      <label style="font-weight:700;font-size:0.92rem;color:#92400e">🔥 তাপমাত্রা বাড়াও: <span id="tempVal">২৫°C</span></label><br>
+      <input class="heat-slider" id="tempRange" type="range" min="25" max="900" step="25" value="25">
+    </div>
+  </div>
+  <div class="box info" id="mpOut">👆 স্লাইডার ডানে টেনে তাপমাত্রা বাড়াও — দেখো কোনটি আগে গলে যায়!</div>
+</section>
+
+<section>
+  <span class="step-badge">💧 পাতা ২ · পানির পোলারিটি (চিত্র ৫.১১) ও দ্রবণীয়তা ল্যাব (৫.১২b, পৃ. ১০১–১০২)</span>
+  <h2>পানি কেন «পোলার দ্রাবক»? আর লবণ পানিতে গলে কীভাবে?</h2>
+  <p>পানির (H2O) অণুতে অক্সিজেন (O) পরমাণু হাইড্রোজেন (H) থেকে <b>অধিক তড়িৎ ঋণাত্মক</b> হওয়ায় শেয়ারকৃত ইলেকট্রন যুগল অক্সিজেনের দিকে সামান্য সরে যায়। ফলে অক্সিজেন প্রান্ত <b>আংশিক ঋণাত্মক (δ⁻)</b> এবং হাইড্রোজেন প্রান্ত <b>আংশিক ধনাত্মক (δ⁺)</b> হয় — তাই পানি একটি <b>পোলার সমযোজী যৌগ</b> ও <b>পোলার দ্রাবক</b>!</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="solBtns"></div>
+    <svg id="solSvg" viewBox="0 0 380 220" aria-label="পোলারিটি ও দ্রবণীয়তা ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="solRun">💧 পানিতে মেশাও!</button>
+      <button class="slow-btn" id="slowBtn">🐢 ধীরগতিতে</button>
+    </div>
+  </div>
+  <div class="box good" id="solOut">👆 NaCl, CH3OH, CH4 ও AgCl — চারটিই পানিতে মিশিয়ে দেখো!</div>
+
+  <div class="exc-grid">
+    <div class="exc-card" style="border-top:5px solid #dc2626">
+      <h4 style="color:#dc2626">⚠️ আয়নিক হয়েও অদ্রবণীয়!</h4>
+      প্রায় সব আয়নিক যৌগ (NaCl, CaCl2, Na2CO3·10H2O, CuSO4·5H2O) পানিতে দ্রবণীয়। কিন্তু <b>সিলভার ক্লোরাইড (AgCl)</b> আয়নিক যৌগ হওয়া সত্ত্বেও পানিতে <b>দ্রবীভূত হয় না</b>!
+    </div>
+    <div class="exc-card" style="border-top:5px solid #2563eb">
+      <h4 style="color:#2563eb">✨ সমযোজী হয়েও দ্রবণীয়!</h4>
+      ন্যাপথালিন, সরিষার তেল, কেরোসিন, মিথেন (CH4), CCl4 পানিতে অদ্রবণীয়। কিন্তু <b>চিনি, গ্লুকোজ, মিথানল (CH3OH) ও ইথানল (C2H5OH)</b> সমযোজী হওয়া সত্ত্বেও <b>পোলারিটি</b> থাকায় পানিতে দ্রবণীয়!
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · হাতে-কলমে দ্রাব্যতা শনাক্তকরণ!</span>
+  <h2>পানিতে দ্রবণীয় নাকি অদ্রবণীয় — লিখে যাচাই করো</h2>
+  <div id="solve7"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৪ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার পোলারিটি ও দ্রাব্যতা জ্ঞান!</h2>
+  <div id="q7"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: হাইড্রোজেন বন্ধন ও AgCl কেন পানিতে গলে না?</summary>
+    <p>উচ্চ মাধ্যমিকে তুমি শিখবে: ইথানল (C2H5OH), চিনি ও গ্লুকোজে থাকা <b>—OH</b> গ্রুপ পানির সাথে <b>হাইড্রোজেন বন্ধন</b> গড়ে সহজেই দ্রবীভূত হয়। অন্যদিকে <b>AgCl</b>-এর আয়নদ্বয়ের নিজেদের মধ্যকার আকর্ষণ (ল্যাটিস শক্তি) পানির অণুগুলোর আকর্ষণের (হাইড্রেশন শক্তি) চেয়ে বেশি — তাই পানি Ag^+ ও Cl^--কে আলাদা করতে পারে না!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সৃজনশীল ২খ ও সংক্ষিপ্ত প্রশ্ন ১ (পৃ. ১০৮): <b>“পানি পোলার যৌগ কেন? আর মিথেন (CH4) পানিতে দ্রবীভূত হয় না কেন?”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি দুটোই ব্যাখ্যা করেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> (১) H2O-তে O-এর তড়িৎ ঋণাত্মকতা H থেকে বেশি হওয়ায় বন্ধনজোড় ইলেকট্রন O-এর দিকে সরে গিয়ে O-তে δ⁻ ও H-তে δ⁺ সৃষ্টি হয় — তাই পানি পোলার যৌগ। (২) মিথেন (CH4) আয়নিক যৌগও নয় আবার পোলার সমযোজী যৌগও নয় — তাই পোলার দ্রাবক পানির δ⁺ ও δ⁻ প্রান্তের সাথে কোনো আকর্ষণ ঘটে না বলে CH4 পানিতে অদ্রবণীয়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-06-conductivity-crystals.html">পরের পাঠ: বিদ্যুৎ পরিবাহিতা, কেলাস ও শনাক্তকরণ ল্যাব →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', title: 'গলনাঙ্ক, স্ফুটনাঙ্ক, পোলারিটি ও দ্রাব্যতা', tag: 'অধ্যায় ৫ · মূল পাঠ ৭ (পৃ. ১০০–১০২)', color: '#d97706', maxStars: 4 });
+
+/* Page 1: MP/BP Heat Chamber */
+const mpSvg = L.$('mpSvg'), tempRange = L.$('tempRange');
+let mpStarred = false;
+
+function drawHeat(T) {
+  L.$('tempVal').textContent = L.BN(T) + '°C';
+  const covMelted = T >= 100;
+  const ionMelted = T >= 800;
+  const jC = covMelted ? 14 : Math.min(4, T / 30);
+  const jI = ionMelted ? 12 : Math.min(3, T / 260);
+
+  let s = `<rect x="8" y="8" width="364" height="189" rx="16" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>`;
+  // Left chamber: NaCl Ionic Lattice
+  s += `<rect x="20" y="22" width="162" height="148" rx="12" fill="#fff" stroke="${ionMelted ? '#dc2626' : '#0f766e'}" stroke-width="2"/>`;
+  s += `<text x="101" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">NaCl (আয়নিক · MP ৮০১°C)</text>`;
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 4; c++) {
+      const isNa = (r + c) % 2 === 0;
+      const dx = (Math.sin(T + r * 3 + c) * jI);
+      const dy = (Math.cos(T + c * 5 + r) * jI);
+      const x = 52 + c * 32 + dx, y = 68 + r * 30 + dy;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10.5" fill="${isNa ? '#a855f7' : '#84cc16'}" stroke="#fff" stroke-width="1.2"/>`;
+      s += `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="${isNa ? '#fff' : '#1e293b'}">${isNa ? 'Na⁺' : 'Cl⁻'}</text>`;
+    }
+  }
+  s += `<text x="101" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="${ionMelted ? '#dc2626' : '#166534'}">${ionMelted ? '🔥 অবশেষে গলেছে!' : '🧊 শক্ত ত্রিমাত্রিক স্ফটিক'}</text>`;
+
+  // Right chamber: Naphthalene Covalent
+  s += `<rect x="198" y="22" width="162" height="148" rx="12" fill="#fff" stroke="${covMelted ? '#dc2626' : '#0284c7'}" stroke-width="2"/>`;
+  s += `<text x="279" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">ন্যাপথালিন (সমযোজী · MP ৮০°C)</text>`;
+  for (let i = 0; i < 6; i++) {
+    const col = i % 3, row = Math.floor(i / 3);
+    const spread = covMelted ? 1.35 : 1;
+    const x = 235 + col * 42 + Math.sin(T * 0.3 + i * 2) * jC * spread;
+    const y = 76 + row * 40 + Math.cos(T * 0.3 + i * 3) * jC * spread;
+    s += `<rect x="${(x - 13).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="26" height="18" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3"/>`;
+    s += `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">C₁₀H₈</text>`;
+  }
+  s += `<text x="279" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="${covMelted ? '#dc2626' : '#0369a1'}">${covMelted ? '💨 আগেই গলে/বাষ্প হয়ে গেছে!' : '🫧 দুর্বল ভ্যান্ডারওয়ালস বল'}</text>`;
+
+  s += `<text x="190" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">তাপমাত্রা: ${L.BN(T)}°C ${ionMelted ? '— আয়নিক স্ফটিক ভাঙতে অনেক বেশি তাপ লাগে!' : covMelted ? '— সমযোজী আগেই গলেছে, কিন্তু NaCl এখনো কঠিন!' : ''}</text>`;
+  mpSvg.innerHTML = s;
+
+  if (T >= 800 && !mpStarred) {
+    mpStarred = true;
+    L.star('heat', 'গলনাঙ্ক তুলনা জয়!');
+    L.say(L.$('mpOut'), '🔥 দারুণ! সমযোজী ন্যাপথালিন ৮০°C-এই গলে যায়, কিন্তু আয়নিক NaCl-এর প্রবল স্থির বৈদ্যুতিক আকর্ষণ ভাঙতে ৮০০°C+ তাপ লাগে!', 'good');
+  } else if (T >= 100 && T < 800) {
+    L.say(L.$('mpOut'), '🌡️ দেখো! ১০০°C-এই সমযোজী ন্যাপথালিন বিচ্ছিন্ন হয়ে গেছে, অথচ NaCl স্ফটিক এখনো অটুট — আরও তাপ দাও (৮০০°C+)!', 'warn');
+  }
+}
+tempRange.oninput = () => drawHeat(+tempRange.value);
+drawHeat(25);
+
+/* Page 2: Polarity & Solubility Lab */
+const SOLS = [
+  { name: 'NaCl (আয়নিক)', sym: 'NaCl', dissolves: true, type: 'ionic', note: 'NaCl আয়নিক যৌগ: পানির δ⁻ (O) প্রান্ত Na^+-কে এবং δ⁺ (H) প্রান্ত Cl^--কে ঘিরে ফেলে আলাদা করে → পানিতে সম্পূর্ণ দ্রবীভূত!' },
+  { name: 'CH3OH (পোলার সমযোজী)', sym: 'CH3OH', dissolves: true, type: 'polar', note: 'মিথানল (CH3OH) ও ইথানল (C2H5OH) পোলার সমযোজী যৌগ → পানির সাথে আকর্ষণ ঘটায়, তাই পানিতে দ্রবীভূত হয়!' },
+  { name: 'CH4 (অপোলার সমযোজী)', sym: 'CH4', dissolves: false, type: 'nonpolar', note: 'মিথেন (CH4) আয়নিকও নয়, পোলারও নয় → পানির δ⁺/δ⁻ প্রান্তের সাথে কোনো আকর্ষণ নেই, তাই পানিতে অদ্রবণীয়!' },
+  { name: 'AgCl (ব্যতিক্রম আয়নিক!)', sym: 'AgCl', dissolves: false, type: 'agcl', note: '⚠️ বইয়ের গুরুত্বপূর্ণ ব্যতিক্রম (পৃ. ১০১): সিলভার ক্লোরাইড (AgCl) আয়নিক যৌগ হওয়া সত্ত্বেও পানিতে দ্রবীভূত হয় না!' }
+];
+let curS = 0, slow = false, busy = false;
+const solBtns = L.$('solBtns'), solSvg = L.$('solSvg'), seenS = new Set();
+
+function renderSol(mixed) {
+  const d = SOLS[curS];
+  [...solBtns.children].forEach((b, i) => b.classList.toggle('on', i === curS));
+  let s = `<rect x="8" y="8" width="364" height="204" rx="16" fill="#fff" stroke="#bae6fd" stroke-width="1.5"/>`;
+
+  // Left: Water polarity diagram (Fig 5.11)
+  s += `<rect x="18" y="20" width="128" height="176" rx="12" fill="#eff6ff" stroke="#93c5fd"/>`;
+  s += `<text x="82" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">চিত্র ৫.১১: পোলার H₂O</text>`;
+  s += `<line x1="82" y1="86" x2="52" y2="128" stroke="#334155" stroke-width="2.6"/>`;
+  s += `<line x1="82" y1="86" x2="112" y2="128" stroke="#334155" stroke-width="2.6"/>`;
+  s += L.ball('O', 82, 86, 17) + L.ball('H', 52, 128, 12) + L.ball('H', 112, 128, 12);
+  s += `<text x="82" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">δ⁻</text>`;
+  s += `<text x="52" y="156" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">δ⁺</text>`;
+  s += `<text x="112" y="156" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">δ⁺</text>`;
+  s += `<text x="82" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">O-এর তড়িৎ ঋণাত্মকতা বেশি</text>`;
+
+  // Right: Beaker
+  s += `<rect x="166" y="62" width="184" height="122" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>`;
+  s += `<text x="258" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">${L.f(d.name)}</text>`;
+
+  if (!mixed) {
+    s += `<rect x="228" y="142" width="60" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`;
+    s += `<text x="258" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${L.f(d.sym)}</text>`;
+    s += `<text x="258" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">👆 পানিতে মেশাও!</text>`;
+  } else if (d.dissolves) {
+    if (d.type === 'ionic') {
+      s += `<circle cx="218" cy="118" r="16" fill="#a855f7"/><text x="218" y="122" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Na⁺</text>`;
+      s += `<circle cx="298" cy="118" r="16" fill="#84cc16"/><text x="298" y="122" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">Cl⁻</text>`;
+      // Surrounding H2O halos
+      [[218, 92, 'δ⁻'], [218, 144, 'δ⁻'], [192, 118, 'δ⁻']].forEach(([x, y, t]) => {
+        s += `<circle cx="${x}" cy="${y}" r="8" fill="#ef4444"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${t}</text>`;
+      });
+      [[298, 92, 'δ⁺'], [298, 144, 'δ⁺'], [324, 118, 'δ⁺']].forEach(([x, y, t]) => {
+        s += `<circle cx="${x}" cy="${y}" r="8" fill="#2563eb"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${t}</text>`;
+      });
+    } else {
+      [[205, 100], [258, 132], [308, 102], [236, 154]].forEach(([x, y]) => {
+        s += `<rect x="${x - 20}" y="${y - 10}" width="40" height="20" rx="10" fill="#2563eb"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">CH₃OH</text>`;
+      });
+    }
+    s += `<text x="258" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">✅ পানিতে সম্পূর্ণ দ্রবীভূত!</text>`;
+  } else {
+    s += `<rect x="220" y="142" width="76" height="34" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>`;
+    s += `<text x="258" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">${L.f(d.sym)} (অদ্রবণীয়)</text>`;
+    s += `<text x="258" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">❌ পানিতে দ্রবীভূত হয়নি!</text>`;
+  }
+  solSvg.innerHTML = s;
+}
+
+SOLS.forEach((d, i) => {
+  const b = L.h('button', 't-btn', L.f(d.sym));
+  b.onclick = () => { if (busy) return; curS = i; L.pop(); renderSol(false); };
+  solBtns.append(b);
+});
+renderSol(false);
+
+L.$('slowBtn').onclick = function () { slow = !slow; this.classList.toggle('on', slow); L.pop(); };
+
+L.$('solRun').onclick = () => {
+  if (busy) return;
+  busy = true;
+  const d = SOLS[curS];
+  L.pop();
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.innerHTML = `<circle cx="0" cy="0" r="11" fill="#0284c7" stroke="#fff" stroke-width="1.8"/><text x="0" y="3.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">H₂O</text>`;
+  solSvg.appendChild(g);
+  M.flyArc(g, { x: 112, y: 108 }, { x: 258, y: 132 }, {
+    duration: 600, arc: 34, trail: solSvg, color: '#0284c7', endColor: d.dissolves ? '#16a34a' : '#dc2626', slow,
+    onDone: () => {
+      g.remove();
+      renderSol(true);
+      M.burst(solSvg, 258, 128, { count: 12, colors: [d.dissolves ? '#16a34a' : '#dc2626', '#38bdf8', '#facc15'] });
+      d.dissolves ? L.good() : L.pop();
+      L.say(L.$('solOut'), (d.dissolves ? '💧 ' : '⚠️ ') + L.f(d.note), d.dissolves ? 'good' : 'warn');
+      seenS.add(d.sym);
+      if (seenS.size >= 3) L.star('sol', 'পোলারিটি ল্যাব জয়!');
+      busy = false;
+    }
+  });
+};
+
+/* Page 3: Solve Drill */
+L.solve(L.$('solve7'), [
+  { q: 'কোন আয়নিক যৌগটি ব্যতিক্রম হিসেবে পানিতে দ্রবীভূত হয় না? (রাসায়নিক সংকেত লেখো)', ans: 'AgCl', accept: ['সিলভার ক্লোরাইড'], placeholder: 'সংকেত লেখো', hint: 'সিলভার ক্লোরাইড!', work: 'AgCl (সিলভার ক্লোরাইড) আয়নিক হয়েও পানিতে অদ্রবণীয়।' },
+  { q: 'পানির অণুতে কোন পরমাণুটিতে আংশিক ঋণাত্মক আধান (δ⁻) সৃষ্টি হয়? (প্রতীক লেখো)', ans: 'O', accept: ['অক্সিজেন'], placeholder: 'প্রতীক লেখো', hint: 'O ও H-এর মধ্যে কার তড়িৎ ঋণাত্মকতা বেশি?', work: 'অক্সিজেন (O)-এর তড়িৎ ঋণাত্মকতা বেশি বলে O প্রান্তে δ⁻ সৃষ্টি হয়।' },
+  { q: 'ইথানলের (C2H5OH) পানিতে দ্রবীভূত হওয়ার কারণ এটি একটি ____ সমযোজী যৌগ। (শূন্যস্থানের শব্দটি লেখো)', ans: 'পোলার', accept: ['polar'], placeholder: 'শব্দটি লেখো', hint: 'পানির মতোই এর আংশিক + ও − প্রান্ত আছে!', work: 'ইথানল একটি পোলার সমযোজী যৌগ, তাই পোলার দ্রাবক পানিতে দ্রবণীয়।' }
+], 'solve', 'দ্রাব্যতা যাচাই জয়!');
+
+/* Page 4: Quiz + Teach */
+L.quiz(L.$('q7'), [
+  [
+    'নিচের কোন যৌগটি পানিতে দ্রবণীয়? (বই নমুনা MCQ ৫)',
+    ['ক্যালসিয়াম ক্লোরাইড (CaCl2)', 'মিথেন (CH4)', 'ন্যাপথালিন', 'কার্বন টেট্রাক্লোরাইড (CCl4)'],
+    'CaCl2 একটি আয়নিক যৌগ হওয়ায় পোলার দ্রাবক পানিতে সহজেই দ্রবণীয়; বাকি তিনটি অপোলার সমযোজী যৌগ।',
+    'চারটির মধ্যে কোনটি আয়নিক যৌগ?'
+  ],
+  [
+    'আয়নিক যৌগের গলনাঙ্ক ও স্ফুটনাঙ্ক অনেক বেশি হওয়ার মূল কারণ কী?',
+    ['বিপরীত আধানের আয়নগুলো ত্রিমাত্রিক স্ফটিকে প্রবল আকর্ষণে আবদ্ধ থাকে', 'দুর্বল ভ্যান্ডারওয়ালস বল', 'এরা গ্যাসীয় হয়', 'এতে কোনো চার্জ নেই'],
+    'আয়নিক স্ফটিকে ক্যাটায়ন ও অ্যানায়ন প্রবল স্থির বৈদ্যুতিক আকর্ষণে আবদ্ধ থাকায় গলনাঙ্ক ও স্ফুটনাঙ্ক অনেক বেশি।',
+    'NaCl-এর + ও − আয়নের ত্রিমাত্রিক স্ফটিক ভাঙতে প্রচুর তাপশক্তি লাগে!'
+  ],
+  [
+    'সমযোজী বন্ধনস্থ ইলেকট্রন যুগলকে কোনো পরমাণু কর্তৃক নিজের দিকে আকর্ষণ করার ক্ষমতাকে কী বলে?',
+    ['তড়িৎ ঋণাত্মকতা', 'আয়নীকরণ শক্তি', 'ইলেকট্রন আসক্তি', 'যোজনী'],
+    'সমযোজী বন্ধনের শেয়ারকৃত ইলেকট্রন যুগলকে নিজের দিকে টানার ক্ষমতাকে তড়িৎ ঋণাত্মকতা বলে।',
+    'বইয়ের পৃষ্ঠা ১০১-এ পোলারিটির নিচে সংজ্ঞাটি দেওয়া আছে!'
+  ]
+], 'quiz', 'পাঠ ৭ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('done', 'পাঠ ৭ সম্পন্ন!');
+};
+</script>
+</body>
+</html>
