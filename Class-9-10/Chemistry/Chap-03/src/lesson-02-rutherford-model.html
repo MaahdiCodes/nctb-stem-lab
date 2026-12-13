@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: রাদারফোর্ডের মডেল ও ম্যাক্সওয়েলের ফাঁদ</title>
+<!--#common-->
+<style>
+  .cmp2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .ccard { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px; }
+  .ccard h3 { margin: 0 0 6px; font-size: 0.98rem; }
+  .slow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+  .slow-pill.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  @media (max-width: 560px) { .cmp2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">☀️ ধাপ ১ · ১৯১১: সোলার সিস্টেম / নিউক্লিয়ার মডেল (বই পৃ. ৪২)</span>
+  <h2>রাদারফোর্ডের পরমাণু মডেলের ৪টি মূল কথা</h2>
+  <div class="coach">
+    <div class="coach-face">🎯</div>
+    <div class="coach-body">
+      ১৯১১ সালে বিজ্ঞানী <b>রাদারফোর্ড</b> সর্বপ্রথম পরমাণুর কেন্দ্র বা <b>নিউক্লিয়াস</b> ও ইলেকট্রনের কক্ষপথের ধারণা দেন! সৌরজগতের সাথে তুলনা করায় একে <b>সোলার সিস্টেম মডেল</b> এবং নিউক্লিয়াসের ধারণা দেওয়ায় <b>নিউক্লিয়ার মডেল</b>ও বলা হয়।
+    </div>
+  </div>
+  <div class="cards">
+    <div class="flip"><div class="front"><span class="emo">🔴</span>(ক) ক্ষুদ্র নিউক্লিয়াস</div><div class="back">পরমাণুর কেন্দ্রে আছে ধনাত্মক চার্জযুক্ত <b>নিউক্লিয়াস</b> (প্রোটন + নিউট্রন)। ইলেকট্রনের আপেক্ষিক ভর শূন্য হওয়ায় নিউক্লিয়াসের ভরই পরমাণুর ভর!</div></div>
+    <div class="flip"><div class="front"><span class="emo">🌌</span>(খ) বেশির ভাগ ফাঁকা</div><div class="back">নিউক্লিয়াস অত্যন্ত ক্ষুদ্র, আর পরমাণুর ভেতরের <b>বেশির ভাগ জায়গাই ফাঁকা</b>!</div></div>
+    <div class="flip"><div class="front"><span class="emo">🪐</span>(গ) সৌরজগতের মতো ঘূর্ণন</div><div class="back">সূর্যকে ঘিরে গ্রহগুলোর মতো নিউক্লিয়াসকে ঘিরে ইলেকট্রন ঘোরে। প্রোটন = ইলেকট্রন হওয়ায় পরমাণু সামগ্রিকভাবে <b>চার্জ শূন্য</b>।</div></div>
+    <div class="flip"><div class="front"><span class="emo">⚖️</span>(ঘ) দুই বলের সমতা</div><div class="back">ধনাত্মক নিউক্লিয়াসের প্রতি ঋণাত্মক ইলেকট্রনের <b>কেন্দ্রমুখী আকর্ষণ বল</b> এবং ঘূর্ণনশীল ইলেকট্রনের <b>কেন্দ্রবিমুখী বল</b> পরস্পর সমান ও বিপরীতমুখী!</div></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🎯 ধাপ ২ · নিউক্লিয়াস ও ফাঁকা জায়গা ল্যাব</span>
+  <h2>পরমাণুর ভেতরে রশ্মি ছুড়ে দেখো — কতটা ফাঁকা?</h2>
+  <p>কণা ছুড়ে দেখো বেশির ভাগ রশ্মি সোজা চলে যায় নাকি ধাক্কা খায়! সাথে <b>বল তীর</b> চালু করে কেন্দ্রমুখী ও কেন্দ্রবিমুখী বল দেখো:</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="rPill">🎯 কণা ছুড়ে পরমাণুর ভেতরটা পরীক্ষা করো!</div>
+    <svg id="rSvg" viewBox="0 0 400 240" aria-label="রাদারফোর্ডের পরমাণু মডেল ও নিউক্লিয়াস পরীক্ষা"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="fireBtn">⚡ ৫টি আলফা কণা ছোড়ো!</button>
+    <button id="forceBtn">🧲 কেন্দ্রমুখী বনাম কেন্দ্রবিমুখী বল</button>
+  </div>
+  <div class="box info" id="rOut">👆 ‘আলফা কণা ছোড়ো’ বোতামে চাপ দিয়ে দেখো পরমাণুর বেশির ভাগ জায়গা কীভাবে ফাঁকা!</div>
+</section>
+
+<section>
+  <span class="step-badge">🌀 ধাপ ৩ · ম্যাক্সওয়েলের ফাঁদ (চিত্র ৩.০২, পৃ. ৪৩)</span>
+  <h2>রাদারফোর্ড মডেল কেন ভেঙে পড়ল? সর্পিল পতন দেখো!</h2>
+  <p><b>ম্যাক্সওয়েলের তত্ত্বানুসারে</b>, কোনো চার্জযুক্ত কণা বৃত্তাকার পথে ঘুরলে তা ক্রমাগত <b>শক্তি বিকিরণ</b> করতে থাকে! নিচের বাটন চেপে দেখো ইলেকট্রনের ভাগ্যে কী ঘটে (বইয়ের সৃজনশীল প্রশ্ন ১-এর দৃশ্যকল্প-১!):</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="mPill">🔵 ইলেকট্রন কক্ষপথে ঘুরছে · ম্যাক্সওয়েলের তত্ত্ব চালু করো!</div>
+    <svg id="mSvg" viewBox="0 0 400 245" aria-label="ম্যাক্সওয়েলের তত্ত্বানুসারে ইলেকট্রনের সর্পিল পতন"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="spiralBtn">🌀 ম্যাক্সওয়েলের তত্ত্ব চালাও!</button>
+    <button id="mReset">↺ আবার দেখো</button>
+    <button class="slow-pill" id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+  </div>
+  <div class="box warn" id="mOut">👆 ‘ম্যাক্সওয়েলের তত্ত্ব চালাও’ চেপে দেখো শক্তি হারাতে হারাতে ইলেকট্রন কীভাবে নিউক্লিয়াসে পড়ে যায়!</div>
+  <div class="cmp2">
+    <div class="ccard" style="border-color:#fca5a5">
+      <h3 class="red">⚠️ রাদারফোর্ডের ৪ সীমাবদ্ধতা</h3>
+      <p style="margin:0;font-size:0.86rem">
+        (ক) কক্ষপথের <b>আকার (ব্যাসার্ধ) ও আকৃতি</b> বলেননি।<br>
+        (খ) সূর্য-গ্রহ <b>চার্জহীন</b>, কিন্তু নিউক্লিয়াস-ইলেকট্রন <b>চার্জযুক্ত</b> — তাই তুলনা সঠিক নয়!<br>
+        (গ) একাধিক ইলেকট্রন কীভাবে ঘুরবে তা বলেননি।<br>
+        (ঘ) ম্যাক্সওয়েলের তত্ত্বে ইলেকট্রন শক্তি হারিয়ে <b>নিউক্লিয়াসে পতিত</b> হবে — পরমাণু বিলুপ্ত হবে!
+      </p>
+    </div>
+    <div class="ccard" style="border-color:#93c5fd">
+      <h3 class="blue">🪐 সৌরজগৎ বনাম ⚛️ পরমাণু</h3>
+      <p style="margin:0;font-size:0.86rem">
+        • সূর্য ও গ্রহ: সামগ্রিকভাবে <b>চার্জ শূন্য</b> (মহাকর্ষ বল)।<br>
+        • নিউক্লিয়াস (+) ও ইলেকট্রন (−): <b>চার্জযুক্ত</b> (তড়িৎ আকর্ষণ বল)।<br>
+        • চার্জযুক্ত কণা ঘুরলে তড়িৎ-চুম্বকীয় শক্তি বিকিরণ করার কথা — কিন্তু বাস্তবে পরমাণু <b>স্থায়ী</b>!
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৪ · স্বীকার্য বনাম সীমাবদ্ধতা বাছাই</span>
+  <h2>কোনটি রাদারফোর্ড মডেলের মূল কথা, আর কোনটি সীমাবদ্ধতা?</h2>
+  <div id="sort1"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>রাদারফোর্ড মডেল কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>বইয়ের সৃজনশীল ১(গ)-এর উত্তর নিজে সাজাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন (বই সৃজনশীল ১-গ):</b> সর্পিল পথে ইলেকট্রন নিউক্লিয়াসে পতিত হওয়ার চিত্রটি কোন মডেলের সীমাবদ্ধতা নির্দেশ করে? ব্যাখ্যা করো।</div>
+    <div class="back">এটি ১৯১১ সালের <b>রাদারফোর্ডের পরমাণু মডেলের</b> সীমাবদ্ধতা নির্দেশ করে। ম্যাক্সওয়েলের তড়িৎ-চুম্বকীয় তত্ত্বানুসারে, ধনাত্মক নিউক্লিয়াসকে কেন্দ্র করে ঋণাত্মক চার্জযুক্ত ইলেকট্রন ঘোরার সময় ক্রমাগত শক্তি বিকিরণ করে হারাতে থাকবে। ফলে ঘূর্ণন পথ ছোট হতে হতে একসময় ইলেকট্রনটি নিউক্লিয়াসে পতিত হবে এবং পরমাণুর অস্তিত্ব বিলুপ্ত হবে — কিন্তু বাস্তবে তা ঘটে না!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🌈</div>
+    <div class="coach-body">
+      <b>এই সংকট থেকে পরমাণুকে কে বাঁচালেন?</b><br>
+      মাত্র ২ বছর পর ১৯১৩ সালে <b>নিলস বোর</b> এলেন স্থির কক্ষপথ আর আলোর বর্ণালি নিয়ে! চলো পাঠ ৫-এ!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l2', tag: 'অধ্যায় ৩ · পাঠ ৪', title: 'রাদারফোর্ডের মডেল ও ম্যাক্সওয়েলের ফাঁদ', color: '#ea580c', maxStars: 4, next: 'lesson-03-bohr-model.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. Rutherford Empty Space & Force Balance Lab ---- */
+(() => {
+  let showForce = false, fired = 0;
+  const ch = M.choreo();
+
+  function drawBase() {
+    $('rSvg').innerHTML = `
+      <rect x="14" y="12" width="372" height="196" rx="18" fill="#0f172a"/>
+      <!-- Atom boundary -->
+      <circle cx="235" cy="110" r="82" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <!-- Orbiting electron -->
+      <ellipse cx="235" cy="110" rx="66" ry="26" fill="none" stroke="#64748b" stroke-width="1.4" transform="rotate(-20 235 110)"/>
+      <circle cx="297" cy="88" r="7" fill="#38bdf8" stroke="#fff" stroke-width="1.6"/>
+      <!-- Tiny dense positive nucleus -->
+      <circle cx="235" cy="110" r="11" fill="#ef4444" stroke="#fde047" stroke-width="2"/>
+      <text x="235" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">+</text>
+      <text x="235" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fca5a5">অতি ক্ষুদ্র নিউক্লিয়াস</text>
+      ${showForce ? `
+        <line x1="291" y1="90" x2="252" y2="104" stroke="#facc15" stroke-width="3"/>
+        <polygon points="248,105 256,99 258,106" fill="#facc15"/>
+        <text x="268" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fde047">কেন্দ্রমুখী বল</text>
+        <line x1="303" y1="86" x2="342" y2="72" stroke="#4ade80" stroke-width="3"/>
+        <polygon points="347,70 338,69 341,76" fill="#4ade80"/>
+        <text x="336" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#86efac">কেন্দ্রবিমুখী বল</text>
+      ` : ''}
+      <!-- Particle emitter on left -->
+      <rect x="24" y="88" width="44" height="44" rx="8" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+      <text x="46" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">α উৎস</text>
+      <g id="rLayer"></g>
+      <g id="rFx"></g>
+      <text x="200" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${showForce ? 'কেন্দ্রমুখী আকর্ষণ বল = কেন্দ্রবিমুখী বল (সমান ও বিপরীতমুখী!)' : 'পরমাণুর ভেতরের বেশির ভাগ জায়গাই ফাঁকা — কেন্দ্র অতি ক্ষুদ্র!'}</text>
+    `;
+  }
+
+  $('fireBtn').onclick = () => {
+    ch.clear(); drawBase(); fired++; L.good();
+    const rays = [
+      { y: 54, hit: false },
+      { y: 80, hit: false },
+      { y: 110, hit: true },
+      { y: 142, hit: false },
+      { y: 168, hit: false }
+    ];
+    const layer = $('rLayer'), fx = $('rFx');
+    rays.forEach((r, idx) => {
+      ch.at(idx * 170, () => {
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('r', '5');
+        dot.setAttribute('fill', r.hit ? '#f97316' : '#fde047');
+        dot.setAttribute('stroke', '#fff');
+        dot.setAttribute('stroke-width', '1.2');
+        layer.appendChild(dot);
+        if (!r.hit) {
+          ch.track(M.flyArc(dot, { x: 70, y: r.y }, { x: 374, y: r.y }, { duration: 640, arc: 0, trail: fx, color: '#fde047', endColor: '#38bdf8' }));
+        } else {
+          ch.track(M.flyArc(dot, { x: 70, y: 110 }, { x: 221, y: 110 }, {
+            duration: 420, arc: 0, trail: fx, color: '#f97316', endColor: '#ef4444',
+            onDone: () => {
+              M.burst(fx, 224, 110, { count: 10, dist: 24, colors: ['#ef4444', '#fde047', '#f97316'] });
+              L.pop();
+              ch.track(M.flyArc(dot, { x: 221, y: 110 }, { x: 105, y: 52 }, { duration: 480, arc: 14, trail: fx, color: '#ef4444', endColor: '#f97316' }));
+            }
+          }));
+        }
+      });
+    });
+    $('rPill').textContent = '✨ ৫টির মধ্যে ৪টি সোজা বেরিয়ে গেছে, মাত্র ১টি নিউক্লিয়াসে ধাক্কা খেয়েছে!';
+    $('rPill').classList.add('done');
+    L.say($('rOut'), '🎯 <b>দারুণ পর্যবেক্ষণ!</b> বেশির ভাগ কণা বিনা বাধায় সোজা বেরিয়ে গেল — প্রমাণ হলো পরমাণুর <b>বেশির ভাগ জায়গাই ফাঁকা</b>! আর একদম মাঝখানের কণাটি ধনাত্মক <b>নিউক্লিয়াসে</b> ধাক্কা খেয়ে ফিরে এলো!', 'good');
+    L.win('ruthlab', 'নিউক্লিয়াস পরীক্ষা জয়!');
+  };
+
+  $('forceBtn').onclick = () => {
+    showForce = !showForce; L.pop(); drawBase();
+    L.say($('rOut'), showForce
+      ? '⚖️ <b>দুই বলের ভারসাম্য:</b> ধনাত্মক নিউক্লিয়াস ইলেকট্রনকে ভেতরের দিকে টানে (<b>কেন্দ্রমুখী বল</b>), আর ঘূর্ণনের ফলে বাইরের দিকে তৈরি হয় <b>কেন্দ্রবিমুখী বল</b>। রাদারফোর্ডের মতে এরা সমান ও বিপরীতমুখী!'
+      : 'আবার আলফা কণা ছুড়ে পরমাণুর ফাঁকা জায়গা দেখতে পারো!', 'info');
+  };
+  drawBase();
+})();
+
+/* ---- 3. Maxwell Spiral Collapse Simulator (with Slow-Mo!) ---- */
+(() => {
+  let slow = false, animId = 0, running = false;
+
+  function drawStatic(collapsed = false) {
+    // Dashed spiral path matching Fig 3.02
+    let d = 'M 300 120';
+    for (let i = 1; i <= 140; i++) {
+      const th = (i / 140) * Math.PI * 6.5;
+      const rad = 100 * (1 - i / 145);
+      d += ` L ${(200 + Math.cos(th) * rad).toFixed(1)} ${(120 + Math.sin(th) * rad * 0.72).toFixed(1)}`;
+    }
+    $('mSvg').innerHTML = `
+      <rect x="14" y="10" width="372" height="206" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+      <path d="${d}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+      <!-- Nucleus -->
+      <circle cx="200" cy="120" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+      <text x="200" y="125" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">+</text>
+      <!-- Electron -->
+      <g id="eNode" style="transform:translate(${collapsed ? 200 : 300}px,${collapsed ? 120 : 120}px)">
+        <circle cx="0" cy="0" r="9" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+        <text x="0" y="3.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">−</text>
+      </g>
+      <g id="mFx"></g>
+      <text id="mCap" x="200" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="${collapsed ? '#dc2626' : '#475569'}">${collapsed ? '💥 ইলেকট্রন শক্তি হারিয়ে নিউক্লিয়াসে পতিত হয়েছে — পরমাণু বিলুপ্ত!' : 'চিত্র ৩.০২: ম্যাক্সওয়েলের তত্ত্বে ঘূর্ণায়মান ইলেকট্রনের সর্পিল পথ'}</text>
+    `;
+  }
+
+  function runSpiral() {
+    cancelAnimationFrame(animId);
+    drawStatic(false);
+    running = true;
+    const node = $('eNode'), fx = $('mFx');
+    const dur = slow ? 6200 : 3200;
+    const t0 = performance.now();
+    let lastSp = 0;
+    $('mPill').textContent = '📡 ইলেকট্রন ক্রমাগত শক্তি বিকিরণ করছে... কক্ষপথ ছোট হচ্ছে!';
+    L.say($('mOut'), '📡 <b>ম্যাক্সওয়েলের তত্ত্ব চলছে:</b> চার্জযুক্ত ইলেকট্রন ঘোরার সময় ক্রমাগত শক্তি বিকিরণ করছে → কক্ষপথের ব্যাসার্ধ দ্রুত ছোট হয়ে আসছে...', 'warn');
+
+    function step(now) {
+      const u = Math.min(1, (now - t0) / dur);
+      const th = u * Math.PI * 6.5;
+      const rad = 100 * (1 - u * 0.96);
+      const x = 200 + Math.cos(th) * rad;
+      const y = 120 + Math.sin(th) * rad * 0.72;
+      node.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      if (now - lastSp > (slow ? 120 : 70)) {
+        M.spark(fx, x, y, { r: 4.5, color: '#f97316', dur: 650 });
+        lastSp = now;
+      }
+      if (u < 1) {
+        animId = requestAnimationFrame(step);
+      } else {
+        running = false;
+        M.burst(fx, 200, 120, { count: 16, dist: 44, colors: ['#ef4444', '#f97316', '#fde047'] });
+        $('mCap').textContent = '💥 ইলেকট্রন শক্তি হারিয়ে নিউক্লিয়াসে পতিত হয়েছে — পরমাণু বিলুপ্ত!';
+        $('mCap').setAttribute('fill', '#dc2626');
+        $('mPill').textContent = '💥 পরমাণু ধ্বংস! কিন্তু বাস্তবে তা ঘটে না → রাদারফোর্ড মডেলের ত্রুটি!';
+        $('mPill').classList.add('done');
+        L.win('maxwell', 'ম্যাক্সওয়েলের ফাঁদ জয়!');
+        L.say($('mOut'), '💥 <b>পতন সম্পূর্ণ!</b> ম্যাক্সওয়েলের তত্ত্বানুসারে রাদারফোর্ডের পরমাণু এক মুহূর্তও টিকতে পারত না! কিন্তু বাস্তবে আমাদের পৃথিবী ও সব পরমাণু স্থায়ী — তাই রাদারফোর্ডের মডেলের সংশোধন জরুরি হয়ে পড়ে!', 'good');
+      }
+    }
+    animId = requestAnimationFrame(step);
+  }
+
+  $('spiralBtn').onclick = () => { L.pop(); runSpiral(); };
+  $('mReset').onclick = () => { cancelAnimationFrame(animId); running = false; L.pop(); drawStatic(false); $('mPill').textContent = '🔵 ইলেকট্রন কক্ষপথে ঘুরছে · ম্যাক্সওয়েলের তত্ত্ব চালু করো!'; };
+  $('slowBtn').onclick = () => {
+    slow = !slow; L.pop();
+    $('slowBtn').classList.toggle('on', slow);
+    $('slowBtn').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+  };
+  drawStatic(false);
+})();
+
+/* ---- 4. Sort Drill ---- */
+L.sort($('sort1'), {
+  key: 'sort1',
+  starLabel: 'স্বীকার্য বনাম সীমাবদ্ধতা জয়!',
+  buckets: [
+    ['ok', '✅ রাদারফোর্ডের মূল কথা', '#0f766e'],
+    ['lim', '⚠️ মডেলের সীমাবদ্ধতা', '#dc2626']
+  ],
+  items: [
+    ['পরমাণুর কেন্দ্রে অতি ক্ষুদ্র ধনাত্মক নিউক্লিয়াস আছে', 'ok', 'রাদারফোর্ডই সর্বপ্রথম নিউক্লিয়াসের ধারণা দেন!'],
+    ['নিউক্লিয়াসের বাইরে বেশির ভাগ জায়গাই ফাঁকা', 'ok', 'এটি রাদারফোর্ড মডেলের মূল স্বীকার্য।'],
+    ['কেন্দ্রমুখী ও কেন্দ্রবিমুখী বল সমান ও বিপরীতমুখী', 'ok', 'নিউক্লিয়াসের আকর্ষণ ও ঘূর্ণনের ফলে এই ভারসাম্য তৈরি হয়।'],
+    ['কক্ষপথের আকার (ব্যাসার্ধ) ও আকৃতি ব্যাখ্যা করতে পারেননি', 'lim', 'বৃত্তাকার না উপবৃত্তাকার — সে ধারণা ছিল না!'],
+    ['চার্জহীন গ্রহ-সূর্যের সাথে চার্জযুক্ত ইলেকট্রন-নিউক্লিয়াসের তুলনা', 'lim', 'চার্জযুক্ত ও চার্জহীন বস্তুর তুলনা সঠিক নয়!'],
+    ['ম্যাক্সওয়েলের তত্ত্বানুসারে ইলেকট্রন শক্তি হারিয়ে নিউক্লিয়াসে পড়বে', 'lim', 'সবচেয়ে বড় সীমাবদ্ধতা — বাস্তবে পরমাণু ধ্বংস হয় না!']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'বিজ্ঞানী রাদারফোর্ড কত খ্রিষ্টাব্দে তাঁর পরমাণু মডেল প্রদান করেন?',
+    ['১৯১১ খ্রিষ্টাব্দে', '১৮০৩ খ্রিষ্টাব্দে', '১৯১৩ খ্রিষ্টাব্দে', '১৯৮৬ খ্রিষ্টাব্দে'],
+    'বই পৃ. ৪২: ১৯১১ খ্রিষ্টাব্দে রাদারফোর্ড পরমাণু মডেল দেন (আর বোর দেন ১৯১৩ সালে, ডাল্টন ১৮০৩ সালে)!',
+    'বোর মডেলের (১৯১৩) ঠিক দুই বছর আগে!'
+  ],
+  [
+    'রাদারফোর্ডের পরমাণু মডেলকে ‘নিউক্লিয়ার মডেল’ বলা হয় কেন?',
+    ['কারণ এ মডেলের মাধ্যমে তিনিই সর্বপ্রথম নিউক্লিয়াস সম্পর্কে ধারণা দেন', 'কারণ এতে পারমাণবিক বোমা তৈরি হয়', 'কারণ এতে কোনো ইলেকট্রন নেই', 'কারণ এতে শুধু নিউট্রন থাকে'],
+    'বই পৃ. ৪২: সর্বপ্রথম নিউক্লিয়াসের ধারণা দেওয়ায় একে নিউক্লিয়ার মডেল এবং সৌরজগতের তুলনায় সোলার সিস্টেম মডেল বলা হয়!',
+    'রাদারফোর্ড পরমাণুর কেন্দ্রে কী আবিষ্কার করেছিলেন?'
+  ],
+  [
+    'ম্যাক্সওয়েলের তত্ত্বানুসারে রাদারফোর্ডের মডেলে ইলেকট্রনের কী হওয়ার কথা?',
+    ['ক্রমাগত শক্তি হারিয়ে সর্পিল পথে নিউক্লিয়াসে পতিত হওয়ার কথা', 'পরমাণু থেকে বের হয়ে মহাকাশে চলে যাওয়ার কথা', 'নিউট্রনে পরিণত হওয়ার কথা', 'একই কক্ষপথে স্থির থাকার কথা'],
+    'চার্জযুক্ত কণা ঘোরার সময় ক্রমাগত শক্তি বিকিরণ করলে কক্ষপথ ছোট হয়ে ইলেকট্রন নিউক্লিয়াসে পড়ে পরমাণু বিলুপ্ত হওয়ার কথা!',
+    'ধাপ ৩-এর অ্যানিমেশনে ইলেকট্রনটি ঘুরতে ঘুরতে কোথায় পড়ে গেল?'
+  ],
+  [
+    'সৌরজগতের সাথে রাদারফোর্ডের পরমাণু মডেলের তুলনা সঠিক নয় কেন?',
+    ['সূর্য ও গ্রহ চার্জহীন, কিন্তু নিউক্লিয়াস ও ইলেকট্রন চার্জযুক্ত', 'সূর্য অনেক গরম', 'গ্রহগুলো বৃত্তাকার পথে ঘোরে না', 'সৌরজগতে প্রোটন থাকে'],
+    'বই পৃ. ৪৩: সূর্য ও গ্রহগুলোর সামগ্রিকভাবে কোনো চার্জ নেই, কিন্তু নিউক্লিয়াস (+) ও ইলেকট্রন (−) চার্জযুক্ত!',
+    'আধান বা চার্জের দিক থেকে গ্রহ আর ইলেকট্রনের পার্থক্য কী?'
+  ]
+], 'q1', 'রাদারফোর্ড মডেল কুইজ জয়!');
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: প্রতীক, ল্যাটিন নাম ও সংকেত</title>
+<!--#common-->
+<style>
+  .rule-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .rcard { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 11px; }
+  .rcard h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--c); }
+  .latin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 8px; margin: 10px 0; }
+  .ltile {
+    background: #fff; border: 2px solid #ddd6fe; border-radius: 14px; padding: 10px 8px;
+    text-align: center; cursor: pointer; transition: transform .14s, border-color .14s, background .14s;
+  }
+  .ltile:hover { transform: translateY(-2px); border-color: #7c3aed; background: #f5f3ff; }
+  .ltile.seen { background: #f0fdf4; border-color: #86efac; }
+  .ltile b { display: block; font-size: 1.32rem; color: #6d28d9; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .ltile span { display: block; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+  .ltile small { display: block; font-size: 0.76rem; color: #0f766e; font-style: italic; margin-top: 2px; }
+  .ftabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0; }
+  .ftabs button { min-height: 40px; padding: 6px 12px; font-size: 0.92rem; }
+  @media (max-width: 560px) { .rule-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔤 ধাপ ১ · প্রতীক লেখার ৩ নিয়ম (বই পৃ. ৩৮)</span>
+  <h2>মৌলের প্রতীক (Symbol) কীভাবে লেখা হয়?</h2>
+  <div class="coach">
+    <div class="coach-face">🏛️</div>
+    <div class="coach-body">
+      কোনো মৌলের ইংরেজি বা ল্যাটিন নামের <b>সংক্ষিপ্ত রূপকে প্রতীক</b> বলে। ১১৮টি মৌলকে চটজলদি লিখতে রসায়নবিদেরা ৩টি সোজা নিয়ম মেনে চলেন:
+    </div>
+  </div>
+  <div class="rule-grid">
+    <div class="rcard">
+      <h3>নিয়ম (ক) · প্রথম বড় অক্ষর</h3>
+      <p style="margin:0;font-size:0.88rem">ইংরেজি নামের প্রথম অক্ষর <b>Capital Letter</b> দিয়ে লেখা হয়:<br>
+      <b>Hydrogen</b> → <b>H</b><br><b>Oxygen</b> → <b>O</b><br><b>Nitrogen</b> → <b>N</b><br><b>Carbon</b> → <b>C</b></p>
+    </div>
+    <div class="rcard">
+      <h3>নিয়ম (খ) · একই প্রথম অক্ষর</h3>
+      <p style="margin:0;font-size:0.88rem">একাধিক মৌলের প্রথম অক্ষর এক হলে একটি ১ অক্ষরে, বাকিগুলো <b>২ অক্ষরে</b> (১ম বড়, ২য় ছোট):<br>
+      Carbon <b>C</b> · Chlorine <b>Cl</b> · Calcium <b>Ca</b> · Cobalt <b>Co</b> · Cadmium <b>Cd</b> · Chromium <b>Cr</b></p>
+    </div>
+    <div class="rcard">
+      <h3>নিয়ম (গ) · ল্যাটিন নাম!</h3>
+      <p style="margin:0;font-size:0.88rem">১১টি বিশেষ মৌলের প্রতীক নেওয়া হয়েছে তাদের <b>ল্যাটিন নাম</b> থেকে! যেমন: Sodium (<b>Natrium → Na</b>), Gold (<b>Aurum → Au</b>)।</p>
+    </div>
+  </div>
+  <div class="mn">⚠️ সাবধান! <b>Co</b> = কোবাল্ট (মৌল), কিন্তু <b>CO</b> = কার্বন মনোক্সাইড (যৌগ)! দ্বিতীয় অক্ষর সব সময় <b>ছোট হাতের</b> লিখতে হয়।</div>
+</section>
+
+<section>
+  <span class="step-badge">🗝️ ধাপ ২ · ল্যাটিন নামের গোপন ভল্ট (টেবিল ৩.০৩, পৃ. ৩৮)</span>
+  <h2>বইয়ের সব ১১টি ল্যাটিন প্রতীক আনলক করো!</h2>
+  <p class="tip">👆 প্রতিটি কার্ডে চাপ দিয়ে মৌলের বাংলা নাম, ল্যাটিন নাম ও মনে রাখার কৌশল দেখে নাও (কমপক্ষে ৮টি আনলক করলে ⭐ পাবে!)</p>
+  <div class="latin-grid" id="latinGrid"></div>
+  <div class="box info" id="latinOut">👆 যেকোনো প্রতীকে চাপ দাও — তার ল্যাটিন রহস্য ভেসে উঠবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧪 ধাপ ৩ · সংকেত পরমাণু কাউন্টার (টেবিল ৩.০৪, পৃ. ৩৯)</span>
+  <h2>প্রতীক বনাম সংকেত: অণুর ভেতরে কয়টি পরমাণু?</h2>
+  <p>কোনো মৌল বা যৌগের <b>একটি অণুর</b> সংক্ষিপ্ত রূপকে <b>সংকেত (Formula)</b> বলে। নিচের বইয়ের সংকেতগুলোতে চাপ দিয়ে পরমাণুগুলো গুনো:</p>
+  <div class="ftabs" id="fTabs"></div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="fPill">💧 H2O · একটি অণুতে ৩টি পরমাণু</div>
+    <svg id="fSvg" viewBox="0 0 400 225" aria-label="সংকেতের পরমাণু গণক অ্যানিমেশন"></svg>
+  </div>
+  <div class="box info" id="fOut"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৪ · ল্যাটিন নাম জোড়া মেলাও</span>
+  <h2>বাংলা মৌলের সাথে সঠিক ল্যাটিন নাম ও প্রতীক মেলাও!</h2>
+  <div id="match1"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>প্রতীক, ল্যাটিন নাম ও সংকেত কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>নিজের ভাষায় ব্যাখ্যা করো, তারপর কার্ড উল্টে মেলাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> ক্লোরিন (Cl), ক্যালসিয়াম (Ca) ও কোবাল্ট (Co)-এর প্রতীক শুধু C লেখা হয় না কেন?</div>
+    <div class="back">কারণ <b>Carbon</b>-এর প্রতীক হিসেবে প্রথম অক্ষর <b>C</b> আগেই নির্ধারিত। একই প্রথম অক্ষরযুক্ত অন্য মৌলগুলোকে আলাদা করতে নামের প্রথম অক্ষর বড় হাতের এবং আরেকটি অক্ষর ছোট হাতের নিয়ে দুই অক্ষরের প্রতীক (Cl, Ca, Co, Cd, Cr) লেখা হয়।</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> H এবং H2-এর মধ্যে মূল পার্থক্য কী?</div>
+    <div class="back"><b>H</b> হলো হাইড্রোজেন মৌলের <b>প্রতীক</b> — এটি হাইড্রোজেনের <b>১টি পরমাণু</b> নির্দেশ করে। আর <b>H2</b> হলো হাইড্রোজেনের <b>সংকেত</b> — এটি হাইড্রোজেনের <b>১টি অণু</b> নির্দেশ করে যাতে ২টি H পরমাণু যুক্ত আছে!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🛠️</div>
+    <div class="coach-body">
+      <b>পরের পাঠে কী দেখব?</b><br>
+      এবার পরমাণুকে ভেঙে ভেতরে ঢুকব! পাঠ ৩-এ আমরা গড়ব <b>ইলেকট্রন, প্রোটন, নিউট্রন ও Z–A পরমাণু কারখানা</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f2', tag: 'ভিত্তি পাঠ ২ / ৩', title: 'ভিত্তি ২: প্রতীক, ল্যাটিন নাম ও সংকেত', color: '#7c3aed', maxStars: 4, next: 'lesson-01c-subatomic-particles.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. 11 Latin Symbols Vault (Table 3.03 exact!) ---- */
+(() => {
+  const LATIN = [
+    ['Na', 'সোডিয়াম', 'Natrium', 'নুন (NaCl)-এর Na এসেছে ল্যাটিন Natrium থেকে!'],
+    ['Cu', 'কপার', 'Cuprum', 'তামার তারের Cu এসেছে Cuprum থেকে!'],
+    ['K', 'পটাশিয়াম', 'Kalium', 'কলায় থাকা পটাশিয়ামের K এসেছে Kalium থেকে!'],
+    ['Ag', 'সিলভার', 'Argentum', 'আর্জেন্টিনা দেশের নামও এসেছে রুপা বা Argentum (Ag) থেকে!'],
+    ['Sn', 'টিন', 'Stannum', 'টিনের কৌটার Sn এসেছে ল্যাটিন Stannum থেকে!'],
+    ['Sb', 'এন্টিমনি', 'Stibium', 'সুরমা/এন্টিমনির Sb এসেছে Stibium থেকে!'],
+    ['Au', 'গোল্ড (সোনা)', 'Aurum', 'চকচকে ভোরের আলো Aurum থেকে সোনার প্রতীক Au!'],
+    ['Pb', 'লেড (সিসা)', 'Plumbum', 'পানির পাইপের ‘প্লাম্বার’ শব্দটাই এসেছে Plumbum (Pb) থেকে!'],
+    ['W', 'টাংস্টেন', 'Wolfram', 'বাল্বের ফিলামেন্ট টাংস্টেনের W এসেছে Wolfram (জর্ম/ল্যাটিন) থেকে!'],
+    ['Fe', 'আয়রন (লোহা)', 'Ferrum', 'রক্তের হিমোগ্লোবিন ও লোহার Fe এসেছে Ferrum থেকে!'],
+    ['Hg', 'মারকারি (পারদ)', 'Hydrargyrum', 'থার্মোমিটারের ‘তরল রুপা’ Hydrargyrum থেকেই Hg!']
+  ];
+  const seen = new Set();
+  const grid = $('latinGrid');
+  LATIN.forEach(([sym, bn, lat, tip], i) => {
+    const b = document.createElement('button');
+    b.className = 'ltile';
+    b.innerHTML = `<b>${sym}</b><span>${bn}</span><small id="lat${i}">🔒 চাপ দাও</small>`;
+    b.onclick = () => {
+      seen.add(i); b.classList.add('seen'); L.pop();
+      $('lat' + i).textContent = lat;
+      L.say($('latinOut'), `🗝️ <b>${bn} (${sym})</b> · ল্যাটিন নাম: <b>${lat}</b><br>${tip} (${BN(seen.size)} / ১১ আনলক হয়েছে)`, 'good');
+      if (seen.size === 8) L.win('latin', 'ল্যাটিন ভল্ট আনলক!');
+    };
+    grid.append(b);
+  });
+})();
+
+/* ---- 3. Formula Atom Counter (Table 3.04 exact!) ---- */
+(() => {
+  const FORMULAS = [
+    { key: 'H2', bn: 'হাইড্রোজেন', kind: 'মৌলের অণু', parts: [{ s: 'H', x: 168, y: 112 }, { s: 'H', x: 232, y: 112 }], note: 'হাইড্রোজেনের ১টি অণুতে <b>২টি H পরমাণু</b> আছে।' },
+    { key: 'N2', bn: 'নাইট্রোজেন', kind: 'মৌলের অণু', parts: [{ s: 'N', x: 168, y: 112 }, { s: 'N', x: 232, y: 112 }], note: 'নাইট্রোজেনের ১টি অণুতে <b>২টি N পরমাণু</b> আছে।' },
+    { key: 'Cl2', bn: 'ক্লোরিন', kind: 'মৌলের অণু', parts: [{ s: 'Cl', x: 168, y: 112 }, { s: 'Cl', x: 232, y: 112 }], note: 'ক্লোরিনের ১টি অণুতে <b>২টি Cl পরমাণু</b> আছে।' },
+    { key: 'H2O', bn: 'পানি', kind: 'যৌগের অণু', parts: [{ s: 'H', x: 145, y: 136 }, { s: 'O', x: 200, y: 98 }, { s: 'H', x: 255, y: 136 }], note: 'পানির ১টি অণুতে <b>২টি H</b> ও <b>১টি O</b> — মোট ৩টি পরমাণু আছে।' },
+    { key: 'NH3', bn: 'অ্যামোনিয়া', kind: 'যৌগের অণু', parts: [{ s: 'N', x: 200, y: 92 }, { s: 'H', x: 142, y: 142 }, { s: 'H', x: 200, y: 152 }, { s: 'H', x: 258, y: 142 }], note: 'অ্যামোনিয়ার ১টি অণুতে <b>১টি N</b> ও <b>৩টি H</b> — মোট ৪টি পরমাণু আছে।' },
+    { key: 'HCl', bn: 'হাইড্রোক্লোরিক এসিড', kind: 'যৌগের অণু', parts: [{ s: 'H', x: 165, y: 112 }, { s: 'Cl', x: 232, y: 112 }], note: 'HCl-এর ১টি অণুতে <b>১টি H</b> ও <b>১টি Cl</b> — মোট ২টি পরমাণু আছে।' },
+    { key: 'H2SO4', bn: 'সালফিউরিক এসিড', kind: 'যৌগের অণু', parts: [{ s: 'S', x: 200, y: 112 }, { s: 'O', x: 200, y: 66 }, { s: 'O', x: 200, y: 158 }, { s: 'O', x: 146, y: 112 }, { s: 'O', x: 254, y: 112 }, { s: 'H', x: 98, y: 112 }, { s: 'H', x: 302, y: 112 }], note: 'সালফিউরিক এসিডের ১টি অণুতে <b>২টি H + ১টি S + ৪টি O = মোট ৭টি পরমাণু</b> আছে!' }
+  ];
+  const seen = new Set();
+  const tabs = $('fTabs');
+
+  function showF(idx) {
+    const d = FORMULAS[idx];
+    seen.add(idx);
+    tabs.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === idx));
+    const counts = L.atoms(d.key);
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    const summary = Object.entries(counts).map(([el, n]) => `${el} = ${BN(n)}টি`).join(' · ');
+    const balls = d.parts.map(p => L.ball(p.s, p.x, p.y, d.parts.length > 5 ? 16 : 20)).join('');
+    $('fSvg').innerHTML = `
+      <rect x="20" y="14" width="360" height="184" rx="18" fill="#f8fafc" stroke="#7c3aed" stroke-width="2.2"/>
+      <rect x="132" y="22" width="136" height="24" rx="12" fill="#ede9fe"/>
+      <text x="200" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6d28d9">${d.kind} · মোট ${BN(total)}টি পরমাণু</text>
+      ${balls}
+      <g id="fFx"></g>
+      <text x="200" y="214" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">${L.f(d.key)} (${d.bn}) → ${summary}</text>
+    `;
+    M.burst($('fFx'), 200, 112, { count: 9, dist: 30 });
+    $('fPill').textContent = `🧪 ${L.f(d.key)} (${d.bn}) · মোট ${BN(total)}টি পরমাণু`;
+    $('fPill').classList.toggle('done', seen.size >= 5);
+    L.say($('fOut'), `<b>${d.bn} (${L.f(d.key)}):</b> ${d.note}`, 'info');
+    if (seen.size === 5) L.win('formula', 'সংকেত কাউন্টার জয়!');
+  }
+
+  FORMULAS.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = L.f(d.key);
+    b.onclick = () => { L.pop(); showF(i); };
+    tabs.append(b);
+  });
+  showF(3);
+})();
+
+/* ---- 4. Latin Name Matcher ---- */
+L.match($('match1'), {
+  key: 'match1',
+  pairs: [
+    ['সোডিয়াম (Na)', 'Natrium'],
+    ['পটাশিয়াম (K)', 'Kalium'],
+    ['আয়রন / লোহা (Fe)', 'Ferrum'],
+    ['টাংস্টেন (W)', 'Wolfram'],
+    ['মারকারি / পারদ (Hg)', 'Hydrargyrum'],
+    ['লেড / সিসা (Pb)', 'Plumbum'],
+    ['সিলভার / রুপা (Ag)', 'Argentum']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'এন্টিমনি (Sb)-এর ল্যাটিন নাম কোনটি?',
+    ['Stibium', 'Stannum', 'Plumbum', 'Aurum'],
+    'বই টেবিল ৩.০৩: এন্টিমনি (Sb) = Stibium, আর টিন (Sn) = Stannum!',
+    'Sb-এর প্রথম অক্ষর S আর ভেতরের অক্ষর b — কোন ল্যাটিন নামে b আছে?'
+  ],
+  [
+    'টাংস্টেন মৌলের প্রতীক ও ল্যাটিন নাম কোনটি?',
+    ['W — Wolfram', 'T — Tungsten', 'Sn — Stannum', 'Hg — Hydrargyrum'],
+    'টাংস্টেনের ল্যাটিন নাম Wolfram, তাই এর প্রতীক W!',
+    'বাল্বের ফিলামেন্টের প্রতীক ইংরেজি T দিয়ে শুরু হয় না!'
+  ],
+  [
+    'H2SO4 (সালফিউরিক এসিড)-এর একটি অণুতে মোট কয়টি পরমাণু আছে?',
+    ['৭টি (২টি H, ১টি S, ৪টি O)', '৩টি', '৬টি', '৪টি'],
+    'H2SO4-এ হাইড্রোজেন ২টি, সালফার ১টি ও অক্সিজেন ৪টি → ২ + ১ + ৪ = ৭টি পরমাণু!',
+    'প্রতিটি প্রতীকের নিচের সংখ্যাগুলো (2 + 1 + 4) যোগ করো!'
+  ],
+  [
+    'কোবাল্ট, ক্যাডমিয়াম ও ক্রোমিয়ামের প্রতীক যথাক্রমে কোনটি?',
+    ['Co, Cd, Cr', 'CO, CD, CR', 'Cb, Cm, Ch', 'C, Cl, Ca'],
+    'বই টেবিল ৩.০২: প্রথম অক্ষর বড় হাতের ও দ্বিতীয় অক্ষর ছোট হাতের — Cobalt (Co), Cadmium (Cd), Chromium (Cr)!',
+    'দুই অক্ষরের প্রতীকে দ্বিতীয় অক্ষরটি অবশ্যই ছোট হাতের হয়!'
+  ]
+], 'q1', 'প্রতীক ও সংকেত কুইজ জয়!');
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৯: তেজস্ক্রিয় আইসোটোপ ও রূপপুর বিদ্যুৎকেন্দ্র</title>
+<!--#common-->
+<style>
+  .mtabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .mtabs button { min-height: 44px; font-size: 0.86rem; padding: 6px; }
+  .sub-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  .sub-pills button { min-height: 36px; padding: 5px 11px; font-size: 0.84rem; border-radius: 99px; }
+  .med-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+  .mcard { background: #fff; border: 2px solid #fed7aa; border-radius: 14px; padding: 10px; font-size: 0.85rem; }
+  .mcard b { display: block; color: #c2410c; font-size: 0.96rem; margin-bottom: 3px; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  @media (max-width: 560px) { .mtabs { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">☢️ ধাপ ১ · তেজস্ক্রিয় আইসোটোপ কী? (বই পৃ. ৫৪)</span>
+  <h2>৩০০০+ তেজস্ক্রিয় আইসোটোপ ও আলফা-বিটা-গামা রশ্মি!</h2>
+  <div class="coach">
+    <div class="coach-face">☢️</div>
+    <div class="coach-body">
+      কিছু কিছু আইসোটোপের নিউক্লিয়াস স্বতঃস্ফূর্তভাবে (নিজে নিজেই) ভেঙে <b>আলফা (α), বিটা (β), গামা (γ)</b> ইত্যাদি তেজস্ক্রিয় রশ্মি নির্গত করে — এদের <b>তেজস্ক্রিয় আইসোটোপ (Radioactive Isotope)</b> বলে! এখন পর্যন্ত এ ধরনের <b>৩০০০-এর বেশি</b> আইসোটোপ আবিষ্কৃত হয়েছে।
+    </div>
+  </div>
+  <div class="med-grid">
+    <div class="mcard"><b>🏥 ⁹⁹Tc (টেকনিশিয়াম-99)</b>রোগাক্রান্ত স্থানের ছবি তুলতে (γ রশ্মি ক্যামেরা) · লাইফটাইম মাত্র <b>৬ ঘণ্টা</b> → অত্যন্ত নিরাপদ!</div>
+    <div class="mcard"><b>🦋 ¹³¹I (আয়োডিন-131)</b><b>বিটা (β) রশ্মি</b> নির্গত করে <b>থাইরয়েড ক্যান্সার</b> কোষ ধ্বংস করে (সর্বপ্রথম ব্যবহৃত!)।</div>
+    <div class="mcard"><b>🎯 ⁶⁰Co (কোবাল্ট-60)</b><b>গামা (γ) রশ্মি</b> দিয়ে টিউমারের উপস্থিতি নির্ণয় ও ক্যান্সার কোষকলা ধ্বংস করে!</div>
+    <div class="mcard"><b>🩸 ³²P ও ইরিডিয়াম</b><b>³²P-এর ফসফেট</b> রক্তের <b>লিউকোমিয়া</b> চিকিৎসায়, আর <b>ইরিডিয়াম</b> ব্রেইন ক্যান্সার নিরাময়ে ব্যবহৃত হয়!</div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🎛️ ধাপ ২ · তেজস্ক্রিয় মিশন কন্ট্রোল ল্যাব (বই পৃ. ৫৪–৫৬)</span>
+  <h2>৪টি ক্ষেত্রে তেজস্ক্রিয় আইসোটোপ হাতে-কলমে চালাও!</h2>
+  <p>নিচের ৪টি মিশন ট্যাবে (<b>চিকিৎসা, কৃষি, রূপপুর বিদ্যুৎকেন্দ্র, সতর্কতা</b>) গিয়ে অ্যানিমেটেড পরীক্ষা চালাও — সব ৪টি সম্পন্ন করলেই ⭐ জিতবে!</p>
+  <div class="mtabs" id="mTabs">
+    <button class="on" data-m="med">🏥 চিকিৎসা</button>
+    <button data-m="agri">🌾 কৃষি</button>
+    <button data-m="pow">⚡ রূপপুর বিদ্যুৎ</button>
+    <button data-m="warn">⚠️ ক্ষতিকর প্রভাব</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="mPill">🏥 চিকিৎসা মিশন · স্ক্যান বা থেরাপি চালাও!</div>
+    <svg id="mSvg" viewBox="0 0 400 232" aria-label="তেজস্ক্রিয় আইসোটোপ মিশন কন্ট্রোল ল্যাব"></svg>
+  </div>
+  <div class="row" id="mActions"></div>
+  <div class="box info" id="mOut"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৩ · আইসোটোপ ও ব্যবহারের জোড়া মেলাও</span>
+  <h2>কোন আইসোটোপ বা যন্ত্র কোন কাজে লাগে? মেলাও!</h2>
+  <div id="match1"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৪ · নিজেকে যাচাই করো</span>
+  <h2>তেজস্ক্রিয় আইসোটোপ কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৫ · এবার তুমি শিক্ষক</span>
+  <h2>নিজের ভাষায় ব্যাখ্যা করো, তারপর কার্ড উল্টে মেলাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> রোগ নির্ণয়ে টেকনিশিয়াম-99 (⁹⁹Tc) ব্যবহার করা অত্যন্ত নিরাপদ কেন?</div>
+    <div class="back">ইঞ্জেকশনের মাধ্যমে শরীরে প্রবেশ করানো ⁹⁹Tc নির্দিষ্ট স্থানে জমে গামা রশ্মি বিকিরণ করে, যা গামা ক্যামেরা দিয়ে ছবি তুলতে সাহায্য করে। এর <b>লাইফটাইম মাত্র ৬ ঘণ্টা</b> — তাই খুব অল্প সময়েই এর তেজস্ক্রিয়তা শেষ হয়ে যায় বলে এটি রোগীর শরীরের জন্য অনেক নিরাপদ!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> কৃষিক্ষেত্রে সার ও কীটনাশকের সঠিক পরিমাণ নির্ণয়ে তেজস্ক্রিয় আইসোটোপ কীভাবে সাহায্য করে?</div>
+    <div class="back">জমিতে তেজস্ক্রিয় নাইট্রোজেন ও ফসফরাস দিলে উদ্ভিদ মূলের মাধ্যমে তা শোষণ করে; <b>গাইগার মুলার কাউন্টার</b> দিয়ে নির্গত তেজস্ক্রিয় রশ্মি মেপে বোঝা যায় জমিতে আর কতটুকু সার দরকার! একইভাবে তেজস্ক্রিয় আইসোটোপসমৃদ্ধ কীটনাশক দিয়ে জানা যায় ফসলের জন্য সর্বনিম্ন কতটুকু কীটনাশক নিরাপদে ব্যবহার করা যাবে।</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🎓</div>
+    <div class="coach-body">
+      <b>সব ৯টি পাঠ শেষ! অসাধারণ!</b><br>
+      এবার পাঠ ১০-এ অপেক্ষা করছে চূড়ান্ত <b>পরীক্ষার প্রস্তুতি</b> — ২০২৬ NCTB বইয়ের সব ৫টি MCQ, ২টি সৃজনশীল, ৩টি সংক্ষিপ্ত প্রশ্ন এবং ১৬টি ফ্ল্যাশকার্ড!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l7', tag: 'অধ্যায় ৩ · পাঠ ৯', title: 'তেজস্ক্রিয় আইসোটোপ ও রূপপুর বিদ্যুৎকেন্দ্র', color: '#d97706', maxStars: 3, next: 'lesson-08-practice.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. Interactive 4-Mission Radioisotope Control Lab ---- */
+(() => {
+  let tab = 'med';
+  const doneM = new Set();
+  const ch = M.choreo();
+
+  function markDone(k) {
+    doneM.add(k);
+    $('mPill').classList.toggle('done', doneM.size === 4);
+    if (doneM.size === 4) L.win('radio4', 'তেজস্ক্রিয় মিশন কন্ট্রোল জয়!');
+  }
+
+  function renderTab() {
+    ch.clear();
+    document.querySelectorAll('#mTabs button').forEach(b => b.classList.toggle('on', b.dataset.m === tab));
+    const acts = $('mActions');
+    acts.innerHTML = '';
+
+    if (tab === 'med') {
+      $('mPill').textContent = '🏥 চিকিৎসা মিশন · ⁹⁹Tc স্ক্যান অথবা ¹³¹I / ⁶⁰Co থেরাপি চালাও!';
+      $('mSvg').innerHTML = `
+        <rect x="12" y="10" width="376" height="196" rx="18" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+        <!-- Silhouette patient -->
+        <circle cx="130" cy="64" r="22" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+        <rect x="104" y="92" width="52" height="86" rx="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+        <!-- Thyroid spot -->
+        <circle id="thyroid" cx="130" cy="96" r="9" fill="#ef4444" opacity="0.8"/>
+        <text x="130" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">থাইরয়েড / টিউমার লক্ষ্য</text>
+        <!-- Gamma camera / emitter -->
+        <rect x="258" y="64" width="104" height="66" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+        <text x="310" y="94" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fde047">γ ক্যামেরা / উৎস</text>
+        <text id="medRead" x="310" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#38bdf8">প্রস্তুত...</text>
+        <g id="mFx"></g>
+        <text x="200" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">নিচের বাটনে চাপ দিয়ে ⁹⁹Tc রোগ নির্ণয় বা ¹³¹I / ⁶⁰Co চিকিৎসা দেখো</text>
+      `;
+      const b1 = L.h('button', 'fill', '📷 ⁹⁹Tc গামা স্ক্যান (৬ ঘণ্টা)');
+      const b2 = L.h('button', null, '🎯 ¹³¹I (β) থাইরয়েড থেরাপি');
+      const b3 = L.h('button', null, '⚡ ⁶⁰Co (γ) টিউমার ধ্বংস');
+      b1.onclick = () => {
+        L.good(); markDone('med');
+        $('medRead').textContent = '⁹⁹Tc: ৬h · নিরাপদ ✅';
+        const d = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        d.setAttribute('r', '6'); d.setAttribute('fill', '#38bdf8'); $('mFx').appendChild(d);
+        ch.track(M.flyArc(d, { x: 130, y: 120 }, { x: 262, y: 96 }, { duration: 600, arc: 18, trail: $('mFx'), color: '#38bdf8', endColor: '#fde047', onDone: () => { d.remove(); M.burst($('mFx'), 262, 96); } }));
+        L.say($('mOut'), '📷 <b>টেকনিশিয়াম-99 (⁹⁹Tc):</b> ইঞ্জেকশনের পর নির্দিষ্ট স্থানে জমে গামা রশ্মি ছাড়ে → গামা ক্যামেরায় ছবি ওঠে! লাইফটাইম মাত্র <b>৬ ঘণ্টা</b> হওয়ায় খুব নিরাপদ!', 'good');
+      };
+      b2.onclick = () => {
+        L.good(); markDone('med');
+        $('medRead').textContent = '¹³¹I → β রশ্মি!';
+        $('thyroid').setAttribute('fill', '#16a34a');
+        M.burst($('mFx'), 130, 96, { count: 14, dist: 30, colors: ['#16a34a', '#fde047', '#38bdf8'] });
+        L.say($('mOut'), '🦋 <b>আয়োডিন-131 (¹³¹I):</b> রোগীকে ¹³¹I সমৃদ্ধ দ্রবণ পান করানো হলে তা থাইরয়েডে পৌঁছে <b>বিটা (β) রশ্মি</b> নির্গত করে থাইরয়েডের ক্যান্সার কোষ ধ্বংস করে!', 'good');
+      };
+      b3.onclick = () => {
+        L.good(); markDone('med');
+        $('medRead').textContent = '⁶⁰Co → γ রশ্মি!';
+        const d = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        d.setAttribute('r', '7'); d.setAttribute('fill', '#f59e0b'); $('mFx').appendChild(d);
+        ch.track(M.flyArc(d, { x: 258, y: 96 }, { x: 130, y: 96 }, { duration: 560, arc: 12, trail: $('mFx'), color: '#f59e0b', endColor: '#ef4444', onDone: () => { d.remove(); $('thyroid').setAttribute('fill', '#16a34a'); M.burst($('mFx'), 130, 96); } }));
+        L.say($('mOut'), '🎯 <b>কোবাল্ট-60 (⁶⁰Co):</b> এর <b>গামা (γ) রশ্মি</b> টিউমার নির্ণয় ও ক্যান্সারের কোষকলা ধ্বংস করে! (এছাড়া লিউকোমিয়ায় <b>³²P ফসফেট</b> ও ব্রেইন ক্যান্সারে <b>ইরিডিয়াম</b> ব্যবহৃত হয়।)', 'good');
+      };
+      acts.append(b1, b2, b3);
+      L.say($('mOut'), '👆 চিকিৎসার যেকোনো আইসোটোপ বেছে রশ্মির কাজ দেখো!', 'info');
+    } else if (tab === 'agri') {
+      $('mPill').textContent = '🌾 কৃষি মিশন · গাইগার মুলার কাউন্টারে সার শোষণ মাপো!';
+      $('mSvg').innerHTML = `
+        <rect x="12" y="10" width="376" height="196" rx="18" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+        <!-- Soil -->
+        <rect x="20" y="150" width="360" height="50" rx="10" fill="#a16207" opacity="0.35"/>
+        <!-- Plant -->
+        <line x1="145" y1="158" x2="145" y2="76" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="118" cy="108" rx="26" ry="12" fill="#22c55e" transform="rotate(-22 118 108)"/>
+        <ellipse cx="172" cy="96" rx="26" ry="12" fill="#22c55e" transform="rotate(22 172 96)"/>
+        <text x="145" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#713f12">মাটিতে তেজস্ক্রিয় N ও P সার</text>
+        <!-- Geiger-Muller Counter -->
+        <rect x="242" y="54" width="124" height="78" rx="14" fill="#1e293b" stroke="#0f766e" stroke-width="2.5"/>
+        <text x="304" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fde047">গাইগার মুলার কাউন্টার</text>
+        <rect x="256" y="88" width="96" height="30" rx="6" fill="#0f172a"/>
+        <text id="gmVal" x="304" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#4ade80">০ CPM</text>
+        <g id="mFx"></g>
+        <text x="200" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">সার শোষণ, কীটনাশকের সর্বনিম্ন মাত্রা ও উন্নত জাতের ফসল সৃষ্টি</text>
+      `;
+      const b1 = L.h('button', 'fill', '📡 তেজস্ক্রিয় N ও P শোষণ মাপো!');
+      b1.onclick = () => {
+        L.good(); markDone('agri');
+        for (let i = 0; i < 4; i++) {
+          ch.at(i * 150, () => {
+            M.rise($('mFx'), 145 + (i - 1.5) * 14, 152, { dy: -66, color: '#22c55e', r: 5.5 });
+            M.spark($('mFx'), 230, 96, { color: '#fde047', r: 6 });
+          });
+        }
+        ch.at(480, () => { $('gmVal').textContent = '৮৪০ CPM ✅'; M.burst($('mFx'), 304, 102); });
+        L.say($('mOut'), '🌾 <b>কৃষিতে ৩ বড় উপকার (বই পৃ. ৫৫):</b><br>১. <b>ফসলের পুষ্টি:</b> উদ্ভিদ মূলের মাধ্যমে তেজস্ক্রিয় N ও P শোষণ করে → <b>গাইগার মুলার কাউন্টার</b> দিয়ে মেপে জমিতে ঠিক কতটুকু সার লাগবে হিসাব করা যায়!<br>২. <b>পোকামাকড় নিয়ন্ত্রণ:</b> তেজস্ক্রিয় কীটনাশক দিয়ে সর্বনিম্ন নিরাপদ মাত্রা জানা যায়।<br>৩. <b>ফসলের মানোন্নয়ন:</b> নিয়ন্ত্রিত রশ্মিতে জিনগত পরিবর্তনে উন্নত জাতের ফসল তৈরি হয়!', 'good');
+      };
+      acts.append(b1);
+      L.say($('mOut'), '👆 বাটনে চাপ দিয়ে গাইগার মুলার কাউন্টারে উদ্ভিদের সার শোষণ মাপো!', 'info');
+    } else if (tab === 'pow') {
+      $('mPill').textContent = '⚡ রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র (পাবনা) · ২৪০০ মেগাওয়াট!';
+      $('mSvg').innerHTML = `
+        <rect x="12" y="10" width="376" height="196" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <!-- Heavy Uranium nucleus -->
+        <g id="uNuc">
+          <circle cx="110" cy="108" r="28" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+          <text x="110" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">ভারী পরমাণু</text>
+        </g>
+        <!-- Generator & Rooppur Tower -->
+        <path d="M236 168 L248 76 H286 L298 168 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+        <rect x="242" y="100" width="50" height="8" fill="#ef4444"/>
+        <text x="267" y="185" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">রূপপুর (পাবনা)</text>
+        <!-- Output bulb -->
+        <circle id="bulb" cx="348" cy="106" r="22" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+        <text id="mwTxt" x="348" y="111" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">০ MW</text>
+        <g id="mFx"></g>
+        <text x="200" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">নিউক্লিয়ার ফিশন বিক্রিয়া → প্রচুর তাপশক্তি → জেনারেটর → ২৪০০ মেগাওয়াট বিদ্যুৎ!</text>
+      `;
+      const b1 = L.h('button', 'fill', '💥 নিউক্লিয়ার ফিশন বিক্রিয়া চালাও!');
+      b1.onclick = () => {
+        L.good(); markDone('pow');
+        const nDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        nDot.setAttribute('r', '6'); nDot.setAttribute('fill', '#2563eb'); $('mFx').appendChild(nDot);
+        ch.track(M.flyArc(nDot, { x: 28, y: 108 }, { x: 88, y: 108 }, {
+          duration: 460, arc: 0, trail: $('mFx'), color: '#2563eb', endColor: '#ef4444',
+          onDone: () => {
+            nDot.remove();
+            $('uNuc').innerHTML = `
+              <circle cx="94" cy="82" r="18" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+              <text x="94" y="86" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ক্ষুদ্র ১</text>
+              <circle cx="118" cy="134" r="18" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+              <text x="118" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ক্ষুদ্র ২</text>
+            `;
+            M.burst($('mFx'), 110, 108, { count: 16, dist: 42, colors: ['#ef4444', '#fde047', '#f97316'] });
+            M.rise($('mFx'), 267, 74, { dy: -46, color: '#94a3b8', r: 9 });
+            $('bulb').setAttribute('fill', '#fde047');
+            $('bulb').setAttribute('stroke', '#ca8a04');
+            $('mwTxt').textContent = '২৪০০ MW';
+            $('mwTxt').setAttribute('fill', '#854d0e');
+            L.say($('mOut'), '⚡ <b>রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র (বই পৃ. ৫৫–৫৬):</b> ভারী পরমাণু ভেঙে ক্ষুদ্র পরমাণুতে পরিণত করার <b>ফিশন বিক্রিয়ায়</b> প্রচুর তাপশক্তি নির্গত হয়, যা দিয়ে জেনারেটর চালিয়ে বিদ্যুৎ উৎপন্ন হয়। বাংলাদেশের <b>পাবনা জেলার রূপপুরে</b> স্থাপিত পারমাণবিক বিদ্যুৎকেন্দ্র থেকে <b>২৪০০ মেগাওয়াট (দুই হাজার চারশ মেগাওয়াট)</b> বিদ্যুৎ উৎপাদন সম্ভব!', 'good');
+          }
+        }));
+      };
+      acts.append(b1);
+      L.say($('mOut'), '👆 নিউক্লিয়ার ফিশন চালু করে রূপপুর বিদ্যুৎকেন্দ্রের ২৪০০ মেগাওয়াট বিদ্যুৎ জ্বালাও!', 'info');
+    } else {
+      $('mPill').textContent = '⚠️ সতর্কতা মিশন · তেজস্ক্রিয় রশ্মির ক্ষতিকর প্রভাব (বই পৃ. ৫৬)';
+      $('mSvg').innerHTML = `
+        <rect x="12" y="10" width="376" height="196" rx="18" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+        <rect x="28" y="34" width="160" height="148" rx="14" fill="#fff" stroke="#ef4444" stroke-width="2"/>
+        <text x="108" y="64" text-anchor="middle" font-size="26">🧬⚠️</text>
+        <text x="108" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">α, β ও γ রশ্মির ঝুঁকি</text>
+        <text x="108" y="120" text-anchor="middle" font-size="11" fill="#475569">কোষের জিনগত পরিবর্তন</text>
+        <text x="108" y="140" text-anchor="middle" font-size="11" fill="#475569">ঘটিয়ে ক্যান্সার সৃষ্টি করে!</text>
+        <rect x="212" y="34" width="160" height="148" rx="14" fill="#fff" stroke="#d97706" stroke-width="2"/>
+        <text x="292" y="64" text-anchor="middle" font-size="26">📜☢️</text>
+        <text x="292" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">ঐতিহাসিক বিপর্যয়</text>
+        <text x="292" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">• ২য় বিশ্বযুদ্ধ: হিরোশিমা</text>
+        <text x="292" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">ও নাগাসাকি (জাপান)</text>
+        <text x="292" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">• ১৯৮৬: চেরনোবিল দুর্ঘটনা</text>
+      `;
+      const b1 = L.h('button', 'fill', '✅ নিরাপদ ব্যবহারের শপথ নিলাম!');
+      b1.onclick = () => {
+        L.good(); markDone('warn');
+        L.say($('mOut'), '⚠️ <b>বই পৃ. ৫৬:</b> তেজস্ক্রিয় α, β ও γ রশ্মি কোষের জিনগত পরিবর্তন ঘটিয়ে <b>ক্যান্সার</b> সৃষ্টি করতে পারে। ২য় বিশ্বযুদ্ধে জাপানের <b>হিরোশিমা ও নাগাসাকিতে</b> পারমাণবিক বোমায় কয়েক লক্ষ জীবন ধ্বংস হয় এবং <b>১৯৮৬ সালে চেরনোবিলে</b> পারমাণবিক বিদ্যুৎকেন্দ্র দুর্ঘটনায় বহু প্রাণহানি ও পরিবেশ দূষণ ঘটে। তাই তেজস্ক্রিয়তা কেবল নিয়ন্ত্রিত ও শান্তিপূর্ণ কাজে ব্যবহার করা উচিত!', 'warn');
+      };
+      acts.append(b1);
+      L.say($('mOut'), '👆 উপরের সতর্কবার্তা পড়ে বোতামে চাপ দিয়ে মিশন সম্পূর্ণ করো!', 'info');
+    }
+  }
+
+  $('mTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    tab = b.dataset.m; L.pop(); renderTab();
+  });
+  renderTab();
+})();
+
+/* ---- 3. Isotope Matcher ---- */
+L.match($('match1'), {
+  key: 'match1',
+  pairs: [
+    ['টেকনিশিয়াম-99 (⁹⁹Tc)', 'রোগ নির্ণয়ে ছবি তোলা (লাইফটাইম ৬ ঘণ্টা)'],
+    ['আয়োডিন-131 (¹³¹I)', 'থাইরয়েড ক্যান্সার নিরাময় (β রশ্মি)'],
+    ['কোবাল্ট-60 (⁶⁰Co)', 'টিউমার নির্ণয় ও ক্যান্সার ধ্বংস (γ রশ্মি)'],
+    ['ফসফরাস-32 (³²P) ফসফেট', 'রক্তের লিউকোমিয়া চিকিৎসা'],
+    ['ইরিডিয়াম আইসোটোপ', 'ব্রেইন ক্যান্সার নিরাময়'],
+    ['গাইগার মুলার কাউন্টার', 'কৃষিতে তেজস্ক্রিয় N ও P রশ্মি পরিমাপ'],
+    ['রূপপুর (পাবনা)', '২৪০০ মেগাওয়াট পারমাণবিক বিদ্যুৎকেন্দ্র']
+  ]
+});
+
+/* ---- 4. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'থাইরয়েড ক্যান্সার নিরাময়ে কোন তেজস্ক্রিয় আইসোটোপ এবং কোন রশ্মি ব্যবহৃত হয়?',
+    ['¹³¹I আইসোটোপ ও বিটা (β) রশ্মি', '⁶⁰Co আইসোটোপ ও আলফা (α) রশ্মি', '⁹⁹Tc আইসোটোপ ও গামা (γ) রশ্মি', '³²P আইসোটোপ ও আলফা (α) রশ্মি'],
+    'বই পৃ. ৫৪: সর্বপ্রথম থাইরয়েড ক্যান্সার নিরাময়ে ¹³¹I ব্যবহৃত হয়, যা থেকে নির্গত বিটা (β) রশ্মি ক্যান্সার কোষ ধ্বংস করে!',
+    'গলগণ্ড বা থাইরয়েডের সাথে কোন মৌলটি (আয়োডিন) সম্পর্কিত?'
+  ],
+  [
+    'রোগ নির্ণয়ে ব্যবহৃত টেকনিশিয়াম-99 (⁹⁹Tc)-এর লাইফটাইম কত?',
+    ['৬ ঘণ্টা', '৬ দিন', '২৪ ঘণ্টা', '১৯৮৬ সেকেন্ড'],
+    'বই পৃ. ৫৪: ⁹⁹Tc-এর লাইফটাইম মাত্র ৬ ঘণ্টা — তাই অল্প সময়েই এর তেজস্ক্রিয়তা শেষ হয়ে যায় বলে এটি অনেক নিরাপদ!',
+    'খুব অল্প সময়ের — একদিনের এক-চতুর্থাংশ!'
+  ],
+  [
+    'বাংলাদেশের পাবনা জেলার রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র থেকে কত মেগাওয়াট বিদ্যুৎ উৎপাদন সম্ভব?',
+    ['২৪০০ মেগাওয়াট', '১২০০ মেগাওয়াট', '৩০০০ মেগাওয়াট', '৪০০ মেগাওয়াট'],
+    'বই পৃ. ৫৫: পাবনার রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র থেকে দুই হাজার চারশ (২৪০০) মেগাওয়াট বিদ্যুৎ উৎপাদন সম্ভব!',
+    'দুই হাজার চারশ মেগাওয়াট!'
+  ],
+  [
+    'কত সালে চেরনোবিলে পারমাণবিক বিদ্যুৎকেন্দ্রে ভয়াবহ দুর্ঘটনা ঘটেছিল?',
+    ['১৯৮৬ সালে', '১৯১৩ সালে', '১৯৪৫ সালে', '১৯৭১ সালে'],
+    'বই পৃ. ৫৬: ১৯৮৬ সালে চেরনোবিলে পারমাণবিক বিদ্যুৎকেন্দ্রে দুর্ঘটনার ফলে বহু প্রাণহানি ও পরিবেশ দূষণ ঘটেছিল।',
+    'আশির দশকের সেই সালটি (১৯৮৬)!'
+  ]
+], 'q1', 'তেজস্ক্রিয় আইসোটোপ কুইজ জয়!');
+</script>
+</body>
+</html>

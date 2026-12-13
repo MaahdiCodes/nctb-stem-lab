@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: শক্তিস্তরে ইলেকট্রন বিন্যাস ও 2n² সূত্র</title>
+<!--#common-->
+<style>
+  .cap4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .cap-card { background: #fff; border: 2px solid #99f6e4; border-radius: 14px; padding: 10px 6px; text-align: center; }
+  .cap-card b { display: block; font-size: 1.25rem; color: #0f766e; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .cap-card small { font-size: 0.78rem; color: var(--muted); }
+  .el-pick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0; }
+  .el-pick button { min-height: 38px; padding: 5px 10px; font-size: 0.86rem; border-radius: 11px; }
+  .shell-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .sb { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 6px; text-align: center; font-size: 0.82rem; font-weight: 700; }
+  .sb .meter { height: 9px; margin-top: 4px; }
+  @media (max-width: 520px) { .cap4, .shell-bars { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🎯 ধাপ ১ · 2n² সূত্র (বই পৃ. ৪৫–৪৬)</span>
+  <h2>একটি প্রধান শক্তিস্তরে সর্বোচ্চ কয়টি ইলেকট্রন থাকতে পারে?</h2>
+  <div class="coach">
+    <div class="coach-face">🌀</div>
+    <div class="coach-body">
+      বোর মডেলের প্রতিটি প্রধান শক্তিস্তরকে (<b>K, L, M, N</b>) একটি হোস্টেলের তলা ভাবো! প্রতিটি তলায় সর্বোচ্চ <b>2n²</b> সংখ্যক ইলেকট্রন থাকতে পারে (যেখানে n = ১, ২, ৩, ৪):
+    </div>
+  </div>
+  <div class="cap4">
+    <div class="cap-card"><small>n = 1 (K শেল)</small><b>2 × 1² = ২</b><small>সর্বোচ্চ ২টি e⁻</small></div>
+    <div class="cap-card"><small>n = 2 (L শেল)</small><b>2 × 2² = ৮</b><small>সর্বোচ্চ ৮টি e⁻</small></div>
+    <div class="cap-card"><small>n = 3 (M শেল)</small><b>2 × 3² = ১৮</b><small>সর্বোচ্চ ১৮টি e⁻</small></div>
+    <div class="cap-card"><small>n = 4 (N শেল)</small><b>2 × 4² = ৩২</b><small>সর্বোচ্চ ৩২টি e⁻</small></div>
+  </div>
+  <div class="mn">🔑 নিয়ম: প্রথমে ভেতরের K শেল (২টি) পূর্ণ হয়, তারপর L শেল (৮টি), তারপর M শেলে ইলেকট্রন বসে — কিন্তু <b>Z = 19 (পটাশিয়াম)</b> থেকে শুরু হয় দারুণ এক চমক!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚛️ ধাপ ২ · H(1) থেকে Zn(30) লাইভ কক্ষপথ ল্যাব (টেবিল ৩.০৭, পৃ. ৪৬)</span>
+  <h2>যেকোনো মৌল বেছে নাও — ইলেকট্রন সাজানো দেখো!</h2>
+  <p>স্লাইডার অথবা নিচের বাটনগুলো চেপে <b>H(1) থেকে Zn(30)</b> পর্যন্ত যেকোনো মৌলের K, L, M, N শেলের ইলেকট্রন বিন্যাস দেখো (অন্তত ৫টি মৌল দেখলে ⭐ পাবে!):</p>
+  <div class="box" style="padding:10px 14px">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem">
+      <span>H (1)</span><span id="zLabel" style="color:#0f766e">Na (11) — সোডিয়াম</span><span>Zn (30)</span>
+    </div>
+    <input type="range" id="zSlider" min="1" max="30" step="1" value="11" aria-label="পারমাণবিক সংখ্যা Z">
+  </div>
+  <div class="el-pick" id="quickEl">
+    <button data-z="1">H (1)</button>
+    <button data-z="3">Li (3)</button>
+    <button data-z="11" class="on">Na (11)</button>
+    <button data-z="18">Ar (18)</button>
+    <button data-z="19">⭐ K (19)</button>
+    <button data-z="20">Ca (20)</button>
+    <button data-z="21">⭐ Sc (21)</button>
+    <button data-z="24">🔥 Cr (24)</button>
+    <button data-z="29">🔥 Cu (29)</button>
+    <button data-z="30">Zn (30)</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="shPill">⚛️ Na (11) → K: ২, L: ৮, M: ১</div>
+    <svg id="shSvg" viewBox="0 0 400 245" aria-label="প্রধান শক্তিস্তরে ইলেকট্রন বিন্যাস"></svg>
+  </div>
+  <div class="shell-bars">
+    <div class="sb">K (সর্বোচ্চ ২): <span id="sk">২</span><div class="meter"><i id="bk" style="width:100%;background:#0f766e"></i></div></div>
+    <div class="sb">L (সর্বোচ্চ ৮): <span id="sl">৮</span><div class="meter"><i id="bl" style="width:100%;background:#0284c7"></i></div></div>
+    <div class="sb">M (সর্বোচ্চ ১৮): <span id="sm">১</span><div class="meter"><i id="bm" style="width:6%;background:#7c3aed"></i></div></div>
+    <div class="sb">N (সর্বোচ্চ ৩২): <span id="sn">০</span><div class="meter"><i id="bn" style="width:0%;background:#ea580c"></i></div></div>
+  </div>
+  <div class="box info" id="shOut"></div>
+</section>
+
+<section>
+  <span class="step-badge">🕵️ ধাপ ৩ · K(19) ও Sc(21) রহস্য চ্যালেঞ্জ (বই পৃ. ৪৭ ও MCQ ২!)</span>
+  <h2>১৯তম ইলেকট্রনটি কোন শেলে যাবে? নিজে বসিয়ে দেখো!</h2>
+  <p><b>আর্গন Ar(18)</b>-এর বিন্যাস হলো <b>2, 8, 8</b>। এবার <b>পটাশিয়াম K(19)</b>-এর ১৯তম ইলেকট্রনটি কোথায় বসবে? নিচের দুটি বোতাম পরীক্ষা করো!</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="kPill">🕵️ K(19): প্রথম ১৮টি ইলেকট্রন (2, 8, 8) বসে আছে · ১৯তমটি কোথায় যাবে?</div>
+    <svg id="kSvg" viewBox="0 0 400 220" aria-label="পটাশিয়ামের ১৯তম ইলেকট্রন রহস্য"></svg>
+  </div>
+  <div class="row">
+    <button id="tryM">M শেলে বসাও (2, 8, 9)</button>
+    <button class="fill" id="tryN">N শেলে বসাও (2, 8, 8, 1)</button>
+  </div>
+  <div class="box info" id="kOut">👆 তোমার অনুমান অনুযায়ী ১৯তম ইলেকট্রনটিকে M বা N শেলে পাঠাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৪ · নিজেকে যাচাই করো</span>
+  <h2>2n² ও শেল ইলেকট্রন বিন্যাস কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৫ · এবার তুমি শিক্ষক</span>
+  <h2>নিজের ভাষায় ব্যাখ্যা করো, তারপর কার্ড উল্টে মেলাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বই নমুনা MCQ ২):</b> স্ক্যান্ডিয়াম Sc(21)-এর M শেলে কয়টি ইলেকট্রন থাকে?</div>
+    <div class="back"><b>৯টি!</b> কারণ Sc(21)-এর প্রথম ১৮টি ইলেকট্রন K(2), L(8), M(8) পূর্ণ করে; ১৯তম ও ২০তম ইলেকট্রন দুটি N শেলে (4s²) প্রবেশ করার পর <b>২১তম ইলেকট্রনটি আবার M শেলে (3d¹)</b> প্রবেশ করে! ফলে M শেলে মোট ইলেকট্রন = 8 + 1 = <b>9টি</b> (বিন্যাস: 2, 8, 9, 2)!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> M শেলের ধারণক্ষমতা ১৮টি হওয়া সত্ত্বেও K(19) ও Ca(20)-এর শেষ ইলেকট্রন N শেলে যায় কেন?</div>
+    <div class="back">কারণ প্রতিটি প্রধান শক্তিস্তর আবার উপশক্তিস্তরে (s, p, d, f) বিভক্ত! N শেলের <b>4s</b> উপশক্তিস্তরের শক্তি M শেলের <b>3d</b> উপশক্তিস্তরের চেয়ে কম। তাই ১৯তম ও ২০তম ইলেকট্রন আগে N শেলে (4s) প্রবেশ করে!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      <b>চলো সেই উপশক্তিস্তরের জাদুটা সরাসরি দেখি!</b><br>
+      পাঠ ৭-এ থাকছে <b>s, p, d, f উপশক্তিস্তর, (n+l) শক্তির যুদ্ধ, আউফবাউ সিঁড়ি ও Cr–Cu ব্যতিক্রম ল্যাব!</b>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l4', tag: 'অধ্যায় ৩ · পাঠ ৬', title: 'শক্তিস্তরে ইলেকট্রন বিন্যাস ও 2n² সূত্র', color: '#0f766e', maxStars: 3, next: 'lesson-05-subshells-aufbau.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. Live H(1)–Zn(30) Shell Visualizer (Exact Table 3.07!) ---- */
+(() => {
+  const T30 = [
+    null,
+    ['H', 'হাইড্রোজেন', [1,0,0,0]], ['He', 'হিলিয়াম', [2,0,0,0]], ['Li', 'লিথিয়াম', [2,1,0,0]], ['Be', 'বেরিলিয়াম', [2,2,0,0]], ['B', 'বোরন', [2,3,0,0]],
+    ['C', 'কার্বন', [2,4,0,0]], ['N', 'নাইট্রোজেন', [2,5,0,0]], ['O', 'অক্সিজেন', [2,6,0,0]], ['F', 'ফ্লোরিন', [2,7,0,0]], ['Ne', 'নিয়ন', [2,8,0,0]],
+    ['Na', 'সোডিয়াম', [2,8,1,0]], ['Mg', 'ম্যাগনেসিয়াম', [2,8,2,0]], ['Al', 'অ্যালুমিনিয়াম', [2,8,3,0]], ['Si', 'সিলিকন', [2,8,4,0]], ['P', 'ফসফরাস', [2,8,5,0]],
+    ['S', 'সালফার', [2,8,6,0]], ['Cl', 'ক্লোরিন', [2,8,7,0]], ['Ar', 'আর্গন', [2,8,8,0]], ['K', 'পটাশিয়াম', [2,8,8,1]], ['Ca', 'ক্যালসিয়াম', [2,8,8,2]],
+    ['Sc', 'স্ক্যান্ডিয়াম', [2,8,9,2]], ['Ti', 'টাইটানিয়াম', [2,8,10,2]], ['V', 'ভ্যানাডিয়াম', [2,8,11,2]], ['Cr', 'ক্রোমিয়াম', [2,8,13,1]], ['Mn', 'ম্যাঙ্গানিজ', [2,8,13,2]],
+    ['Fe', 'আয়রন', [2,8,14,2]], ['Co', 'কোবাল্ট', [2,8,15,2]], ['Ni', 'নিকেল', [2,8,16,2]], ['Cu', 'কপার', [2,8,18,1]], ['Zn', 'জিংক', [2,8,18,2]]
+  ];
+  const seen = new Set([11]);
+  const RAD = [36, 60, 84, 108];
+  const COLS = ['#0f766e', '#0284c7', '#7c3aed', '#ea580c'];
+  const SHN = ['K', 'L', 'M', 'N'];
+
+  function drawZ(z) {
+    seen.add(z);
+    const [sym, bn, sh] = T30[z];
+    $('zSlider').value = z;
+    $('zLabel').textContent = `${sym} (${BN(z)}) — ${bn}`;
+    document.querySelectorAll('#quickEl button').forEach(b => b.classList.toggle('on', +b.dataset.z === z));
+
+    const cx = 200, cy = 118;
+    let rings = '', dots = '';
+    sh.forEach((cnt, idx) => {
+      if (cnt === 0) return;
+      const r = RAD[idx];
+      rings += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${COLS[idx]}" stroke-width="1.6" opacity="0.45"/>`;
+      rings += `<text x="${cx + r + 5}" y="${cy - 4}" font-size="9" font-weight="700" fill="${COLS[idx]}">${SHN[idx]}</text>`;
+      for (let i = 0; i < cnt; i++) {
+        const a = (Math.PI * 2 * i) / cnt - Math.PI / 2;
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${cnt > 14 ? 4.4 : 5.5}" fill="${COLS[idx]}" stroke="#fff" stroke-width="1.3"/>`;
+      }
+    });
+
+    const activeStr = sh.map((c, i) => c > 0 ? `${SHN[i]}=${BN(c)}` : '').filter(Boolean).join(', ');
+    $('shSvg').innerHTML = `
+      <rect x="14" y="6" width="372" height="222" rx="18" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+      ${rings}
+      <circle cx="${cx}" cy="${cy}" r="18" fill="#134e4a" stroke="#fff" stroke-width="2"/>
+      <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${sym}</text>
+      ${dots}
+      <text x="200" y="241" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">${bn} (${sym}, Z=${BN(z)}) → ${activeStr}</text>
+    `;
+    $('sk').textContent = BN(sh[0]); $('bk').style.width = (sh[0] / 2 * 100) + '%';
+    $('sl').textContent = BN(sh[1]); $('bl').style.width = (sh[1] / 8 * 100) + '%';
+    $('sm').textContent = BN(sh[2]); $('bm').style.width = (sh[2] / 18 * 100) + '%';
+    $('sn').textContent = BN(sh[3]); $('bn').style.width = (sh[3] / 32 * 100) + '%';
+    $('shPill').textContent = `⚛️ ${sym} (${BN(z)}) · ${activeStr}`;
+    $('shPill').classList.toggle('done', seen.size >= 5);
+
+    let note = `<b>${bn} (${sym}, Z = ${BN(z)}):</b> K শেলে ${BN(sh[0])}টি` +
+      (sh[1] ? `, L শেলে ${BN(sh[1])}টি` : '') +
+      (sh[2] ? `, M শেলে ${BN(sh[2])}টি` : '') +
+      (sh[3] ? `, N শেলে ${BN(sh[3])}টি` : '') + ' ইলেকট্রন আছে।';
+    if (z === 19 || z === 20) note += '<br>🌟 <b>চমক!</b> M শেলে ১৮টি ধরার কথা থাকলেও ১৯ ও ২০তম ইলেকট্রন আগে <b>N শেলে</b> চলে গেছে!';
+    else if (z === 21) note += '<br>🎯 <b>বইয়ের নমুনা প্রশ্ন ২:</b> N শেলে ২টি বসার পর ২১তম ইলেকট্রন আবার <b>M শেলে</b> ফিরে এসেছে (M = ৯টি)!';
+    else if (z === 24 || z === 29) note += '<br>🔥 <b>বিশেষ ব্যতিক্রম!</b> স্থিতিশীলতার জন্য N শেল (4s) থেকে ১টি ইলেকট্রন M শেলে (3d) চলে গেছে — পাঠ ৭-এ এর জাদু দেখব!';
+    L.say($('shOut'), note, (z === 19 || z === 24 || z === 29) ? 'warn' : 'info');
+    if (seen.size === 5) L.win('shells30', '2n² কক্ষপথ ল্যাব জয়!');
+  }
+
+  $('zSlider').oninput = e => { L.pop(); drawZ(+e.target.value); };
+  $('quickEl').addEventListener('click', e => {
+    const b = e.target.closest('button[data-z]');
+    if (!b) return;
+    L.pop(); drawZ(+b.dataset.z);
+  });
+  drawZ(11);
+})();
+
+/* ---- 3. K(19) 19th Electron Mystery Lab ---- */
+(() => {
+  const ch = M.choreo();
+  function drawK(state = 'idle') {
+    const cx = 190, cy = 110;
+    const drawDots = (cnt, r, col) => {
+      let s = '';
+      for (let i = 0; i < cnt; i++) {
+        const a = (Math.PI * 2 * i) / cnt - Math.PI / 2;
+        s += `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r).toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1"/>`;
+      }
+      return s;
+    };
+    $('kSvg').innerHTML = `
+      <rect x="14" y="8" width="372" height="196" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="${cx}" cy="${cy}" r="28" fill="none" stroke="#0f766e" stroke-width="1.5" opacity=".45"/>
+      <circle cx="${cx}" cy="${cy}" r="50" fill="none" stroke="#0284c7" stroke-width="1.5" opacity=".45"/>
+      <circle cx="${cx}" cy="${cy}" r="72" fill="none" stroke="#7c3aed" stroke-width="${state === 'm' ? 3 : 1.6}" opacity="${state === 'm' ? 1 : .5}"/>
+      <circle cx="${cx}" cy="${cy}" r="94" fill="none" stroke="#ea580c" stroke-width="${state === 'n' ? 3 : 1.6}" stroke-dasharray="${state === 'n' ? '' : '5 4'}"/>
+      <text x="${cx + 75}" y="${cy - 18}" font-size="10" font-weight="800" fill="#7c3aed">M (n=3)</text>
+      <text x="${cx + 98}" y="${cy - 18}" font-size="10" font-weight="800" fill="#ea580c">N (n=4)</text>
+      <circle cx="${cx}" cy="${cy}" r="14" fill="#1e293b"/><text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">K</text>
+      ${drawDots(2, 28, '#0f766e')}${drawDots(8, 50, '#0284c7')}${drawDots(8, 72, '#7c3aed')}
+      <g id="e19" style="transform:translate(348px,110px)">
+        <circle cx="0" cy="0" r="9" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="0" y="3.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">১৯</text>
+      </g>
+      <g id="kFx"></g>
+    `;
+  }
+
+  $('tryM').onclick = () => {
+    ch.clear(); drawK('m'); L.bad();
+    ch.track(M.flyArc($('e19'), { x: 348, y: 110 }, { x: 262, y: 110 }, {
+      duration: 520, arc: 24, trail: $('kFx'), color: '#f59e0b', endColor: '#dc2626',
+      onDone: () => {
+        ch.track(M.flyArc($('e19'), { x: 262, y: 110 }, { x: 348, y: 110 }, { duration: 400, arc: 16 }));
+        $('kPill').textContent = '❌ ধাক্কা খেয়ে ফিরে এলো! M-এর 3d-এর শক্তি বেশি!';
+        L.say($('kOut'), '❌ <b>বড় চমক!</b> M শেলে ১৮টি ধরার কথা থাকলেও এর 3d উপশক্তিস্তরের শক্তি N শেলের 4s-এর চেয়ে বেশি! তাই ১৯তম ইলেকট্রন M শেলে না গিয়ে কম শক্তির <b>N শেলে</b> যাবে — N শেল বোতামে চাপ দাও!', 'bad');
+      }
+    }));
+  };
+  $('tryN').onclick = () => {
+    ch.clear(); drawK('n'); L.good();
+    ch.track(M.flyArc($('e19'), { x: 348, y: 110 }, { x: 284, y: 110 }, {
+      duration: 580, arc: 28, trail: $('kFx'), color: '#f59e0b', endColor: '#16a34a',
+      onDone: () => {
+        M.burst($('kFx'), 284, 110, { count: 14, dist: 32 });
+        $('kPill').textContent = '✅ K(19) = 2, 8, 8, 1 · ১৯তম ইলেকট্রন N শেলে বসেছে!';
+        $('kPill').classList.add('done');
+        L.win('k19', 'পটাশিয়াম K(19) রহস্য জয়!');
+        L.say($('kOut'), '🎉 <b>একদম ঠিক!</b> পটাশিয়ামের ১৯তম ইলেকট্রন (এবং ক্যালসিয়ামের ২০তম ইলেকট্রন) M শেলকে অপূর্ণ রেখে আগে <b>N শেলে (4s)</b> প্রবেশ করে! তাই K(19) = <b>2, 8, 8, 1</b> এবং Ca(20) = <b>2, 8, 8, 2</b>!', 'good');
+      }
+    }));
+  };
+  drawK();
+})();
+
+/* ---- 4. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    '2n² সূত্র অনুযায়ী M (n = 3) ও N (n = 4) প্রধান শক্তিস্তরে সর্বোচ্চ কয়টি করে ইলেকট্রন থাকতে পারে?',
+    ['যথাক্রমে ১৮টি ও ৩২টি', 'যথাক্রমে ৮টি ও ১৮টি', 'যথাক্রমে ২টি ও ৮টি', 'যথাক্রমে ১০টি ও ১৪টি'],
+    'বই পৃ. ৪৬: M (n=3) = 2 × 3² = ১৮টি, এবং N (n=4) = 2 × 4² = ৩২টি!',
+    'n = 3 এবং n = 4 বসিয়ে 2 × n² হিসাব করো!'
+  ],
+  [
+    '(বইয়ের নমুনা প্রশ্ন ২) Sc (পারমাণবিক সংখ্যা ২১)-এর M শেলে কয়টি ইলেকট্রন থাকে?',
+    ['9টি', '8টি', '10টি', '11টি'],
+    'Sc(21)-এর শেল বিন্যাস 2, 8, 9, 2! ১৯ ও ২০তম ইলেকট্রন N শেলে যাওয়ার পর ২১তমটি আবার M শেলে প্রবেশ করে (8 + 1 = 9)!',
+    'টেবিল ৩.০৭: Ar(18) = 2, 8, 8; K(19) = 2, 8, 8, 1; Ca(20) = 2, 8, 8, 2; তাহলে Sc(21) = ?'
+  ],
+  [
+    'সোডিয়াম Na(11)-এর K, L, M শক্তিস্তরে ইলেকট্রন বিন্যাস কোনটি?',
+    ['2, 8, 1', '2, 9, 0', '2, 7, 2', '1, 8, 2'],
+    'বই পৃ. ৪৭: K শেলে ২টি, L শেলে ৮টি এবং বাকি ১টি ইলেকট্রন M শেলে প্রবেশ করে → 2, 8, 1!',
+    'K-তে সর্বোচ্চ ২টি এবং L-এ সর্বোচ্চ ৮টি বসলে বাকি থাকে কয়টি?'
+  ],
+  [
+    'টেবিল ৩.০৭ অনুযায়ী জিংক Zn(30)-এর K, L, M, N শেলে ইলেকট্রন সংখ্যা কত?',
+    ['2, 8, 18, 2', '2, 8, 18, 1', '2, 8, 16, 4', '2, 8, 14, 6'],
+    'Zn(30)-এর M শেল সম্পূর্ণ পূর্ণ (১৮টি) এবং N শেলে ২টি ইলেকট্রন থাকে: 2 + 8 + 18 + 2 = 30!',
+    '2 + 8 + 18 = 28, তাহলে ৩০ পূর্ণ করতে N শেলে কয়টি বসবে?'
+  ]
+], 'q1', '2n² শেল কুইজ জয়!');
+</script>
+</body>
+</html>

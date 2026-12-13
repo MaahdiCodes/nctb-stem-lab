@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: বোর মডেল, কৌণিক ভরবেগ ও বর্ণালি</title>
+<!--#common-->
+<style>
+  .shell-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .shell-btns button { min-height: 44px; font-size: 0.9rem; padding: 6px; }
+  .slow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+  .slow-pill.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .spec-bar { height: 34px; border-radius: 10px; background: #0f172a; position: relative; margin: 8px 0; overflow: hidden; border: 2px solid #334155; }
+  .sline { position: absolute; top: 0; bottom: 0; width: 4px; opacity: 0.16; transition: opacity .35s, box-shadow .35s; }
+  .sline.lit { opacity: 1; box-shadow: 0 0 12px currentColor; }
+  .formula-card { background: linear-gradient(135deg, #fdf2f8, #eff6ff); border: 2px solid #f9a8d4; border-radius: 18px; padding: 14px; text-align: center; margin: 10px 0; }
+  .formula-card .bigf { font-size: 1.45rem; font-weight: 800; color: #be185d; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  @media (max-width: 520px) { .shell-btns { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌟 ধাপ ১ · ১৯১৩: নিলস বোরের ৩টি স্বীকার্য (বই পৃ. ৪৩–৪৪)</span>
+  <h2>নিলস বোর কীভাবে পরমাণুকে বাঁচালেন?</h2>
+  <div class="coach">
+    <div class="coach-face">🌈</div>
+    <div class="coach-body">
+      রাদারফোর্ডের মডেলের ত্রুটি সংশোধন করে <b>১৯১৩ খ্রিষ্টাব্দে</b> বিজ্ঞানী <b>নিলস বোর</b> তাঁর বিখ্যাত পরমাণু মডেল দেন! তিনি বললেন — ইলেকট্রন ইচ্ছামতো যেখানে সেখানে ঘুরতে পারে না, কেবল নির্দিষ্ট <b>স্থির বৃত্তাকার কক্ষপথে</b> ঘোরে!
+    </div>
+  </div>
+  <div class="cards">
+    <div class="flip"><div class="front"><span class="emo">⭕</span>(ক) স্থির কক্ষপথ (n = 1, 2, 3, 4)</div><div class="back">নির্দিষ্ট ব্যাসার্ধের অনুমোদিত বৃত্তাকার কক্ষপথ = <b>প্রধান শক্তিস্তর / শেল / অরবিট</b>:<br>n=1 → <b>K</b> · n=2 → <b>L</b> · n=3 → <b>M</b> · n=4 → <b>N</b>।<br>স্থির কক্ষপথে ঘোরার সময় ইলেকট্রন <b>কোনো শক্তি শোষণ বা বিকিরণ করে না!</b></div></div>
+    <div class="flip"><div class="front"><span class="emo">📐</span>(খ) কৌণিক ভরবেগ সূত্র</div><div class="back">যেকোনো শক্তিস্তরে ইলেকট্রনের কৌণিক ভরবেগ:<br><b>mvr = nh / 2π</b><br>এখানে m = 9.11×10⁻³¹ kg, h = 6.626×10⁻³⁴ m² kg/s (প্লাংক ধ্রুবক), n = 1, 2, 3…।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🌈</span>(গ) শক্তির শোষণ, বিকিরণ ও বর্ণালি</div><div class="back">নিম্ন → উচ্চ শক্তিস্তরে গেলে <b>শক্তি শোষণ</b> করে।<br>উচ্চ → নিম্ন শক্তিস্তরে নামলে <b>শক্তি বিকিরণ</b> করে (<b>ΔE = hν = hc / λ</b>), যা প্রিজমে গেলে <b>পারমাণবিক বর্ণালি</b> তৈরি করে!</div></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🌈 ধাপ ২ · কোয়ান্টাম জাম্প ও বর্ণালি ল্যাব (চিত্র ৩.০৩, পৃ. ৪৪)</span>
+  <h2>ইলেকট্রনকে লাফ দেওয়ায় — শোষণ ও বিকিরণ বর্ণালি দেখো!</h2>
+  <p>নিচের কক্ষপথগুলোতে (<b>K, L, M, N</b>) চাপ দিয়ে ইলেকট্রনকে <b>উপরে ওঠাও</b> (শক্তি শোষণ) আর <b>নিচে নামাও</b> (ফোটন বিকিরণ → পারমাণবিক বর্ণালি)! অন্তত ৩ বার লাফ দিলে ⭐ জিতবে!</p>
+  <div class="shell-btns" id="sBtns">
+    <button class="on" data-n="1">n = 1 (K শেল)</button>
+    <button data-n="2">n = 2 (L শেল)</button>
+    <button data-n="3">n = 3 (M শেল)</button>
+    <button data-n="4">n = 4 (N শেল)</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="bPill">🔵 ইলেকট্রন আছে n = 1 (K) স্থির কক্ষপথে · কোনো শক্তি বিকিরণ নেই</div>
+    <svg id="bSvg" viewBox="0 0 400 245" aria-label="বোর পরমাণু মডেল কোয়ান্টাম জাম্প ও বর্ণালি"></svg>
+    <div style="font-size:0.82rem;font-weight:700;color:var(--muted);margin-top:4px">প্রিজমে প্রাপ্ত হাইড্রোজেন পারমাণবিক বর্ণালি (Emission Spectrum):</div>
+    <div class="spec-bar" id="specBar">
+      <div class="sline" id="sp-red" style="left:78%;background:#ef4444;color:#ef4444" title="3→2 লাল (656 nm)"></div>
+      <div class="sline" id="sp-cyan" style="left:55%;background:#06b6d4;color:#06b6d4" title="4→2 নীল-সবুজ (486 nm)"></div>
+      <div class="sline" id="sp-uv1" style="left:32%;background:#8b5cf6;color:#8b5cf6" title="2→1 অতিবেগুনি"></div>
+      <div class="sline" id="sp-uv2" style="left:20%;background:#a855f7;color:#a855f7" title="3→1 অতিবেগুনি"></div>
+      <div class="sline" id="sp-ir" style="left:89%;background:#f97316;color:#f97316" title="4→3 অবলোহিত"></div>
+    </div>
+  </div>
+  <div class="row">
+    <button class="slow-pill" id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+  </div>
+  <div class="box info" id="bOut">👆 n = 2, 3 বা 4-এ চাপ দিয়ে ইলেকট্রনকে উপরে তোলো, তারপর নিচের কক্ষপথে নামিয়ে আলোর রশ্মি (ΔE = hν) দেখো!</div>
+</section>
+
+<section>
+  <span class="step-badge">📐 ধাপ ৩ · কৌণিক ভরবেগ ক্যালকুলেটর (বই পৃ. ৪৪ ও সৃজনশীল ২-ঘ!)</span>
+  <h2>বোরের সূত্র mvr = nh / 2π হাতে-কলমে হিসাব করো!</h2>
+  <div class="formula-card">
+    <div class="bigf">mvr = (n × h) / 2π</div>
+    <small style="color:var(--muted)">h = 6.626 × 10⁻³⁴ m² kg/s · π = 3.1416 · m = 9.11 × 10⁻³¹ kg · c = 3 × 10⁸ m s⁻¹</small>
+  </div>
+  <p>স্লাইডার সরিয়ে দেখো <b>n</b> বাড়লে কৌণিক ভরবেগ কীভাবে ঠিক পূর্ণ গুণিতকে বাড়ে! (পরীক্ষায় প্রায়ই দুটি মৌলের শেষ কক্ষপথের কৌণিক ভরবেগ তুলনা করতে আসে!)</p>
+  <div class="box" style="padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.9rem">
+      <span>n = 1 (K)</span><span>n = 2 (L · যেমন Ne)</span><span>n = 3 (M · যেমন Na)</span><span>n = 4 (N · যেমন K)</span>
+    </div>
+    <input type="range" id="nSlider" min="1" max="4" step="1" value="2" aria-label="প্রধান শক্তিস্তর n">
+  </div>
+  <div class="box good" id="angOut"></div>
+  <div class="mn">🔑 <b>পরীক্ষার শর্টকাট (বই সৃজনশীল ২-ঘ):</b> যেহেতু h ও 2π ধ্রুবক, তাই <b>mvr ∝ n</b>! যেমন নিয়নের (n=2) চেয়ে সোডিয়ামের (n=3) সর্বশেষ শক্তিস্তরের কৌণিক ভরবেগ ঠিক <b>3/2 = 1.5 গুণ বেশি</b>!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ ধাপ ৪ · বোর মডেলের সাফল্য বনাম সীমাবদ্ধতা (বই পৃ. ৪৫)</span>
+  <h2>কোনটি বোর মডেলের সাফল্য আর কোনটি সীমাবদ্ধতা?</h2>
+  <div id="sort1"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>বোর মডেল ও বর্ণালি কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>বইয়ের গুরুত্বপূর্ণ দুটি প্রশ্ন নিজে ব্যাখ্যা করো!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বই সংক্ষিপ্ত ২):</b> পরমাণুতে কখন বর্ণালির সৃষ্টি হয়? ব্যাখ্যা করো।</div>
+    <div class="back">বোর পরমাণু মডেল অনুসারে, ইলেকট্রন যখন <b>উচ্চ শক্তিস্তর থেকে নিম্ন শক্তিস্তরে</b> নেমে আসে, তখন দুটি শক্তিস্তরের শক্তির পার্থক্যের সমান পরিমাণ শক্তি (<b>ΔE = hν = hc / λ</b>) আলোকরশ্মি হিসেবে <b>বিকিরণ</b> করে। এই বিকিরিত আলোকে প্রিজমের মধ্য দিয়ে চালনা করলে <b>পারমাণবিক বর্ণালির (Atomic Spectra)</b> সৃষ্টি হয়!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> রাদারফোর্ড ও বোর মডেলের মধ্যে কোনটি বেশি গ্রহণযোগ্য এবং কেন?</div>
+    <div class="back"><b>বোর পরমাণু মডেল</b> বেশি গ্রহণযোগ্য। কারণ: (১) বোর কক্ষপথের নির্দিষ্ট বৃত্তাকার আকার ও স্থিরতা ব্যাখ্যা করেছেন (ম্যাক্সওয়েলের পতন ত্রুটি দূর হয়েছে), (২) শক্তি শোষণ-বিকিরণে ইলেকট্রনের স্থানান্তর ব্যাখ্যা করেছেন, এবং (৩) এক-ইলেকট্রন বিশিষ্ট হাইড্রোজেন (H) পরমাণুর পারমাণবিক বর্ণালি সফলভাবে ব্যাখ্যা করতে পেরেছেন!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🌀</div>
+    <div class="coach-body">
+      <b>এবার দেখব কোন শেলে কয়টা ইলেকট্রন বসে!</b><br>
+      পাঠ ৬-এ আমরা চালাব <b>2n² কক্ষপথ ফিলার</b> (H থেকে Zn পর্যন্ত) আর আবিষ্কার করব K(19)-এর দারুণ রহস্য!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l3', tag: 'অধ্যায় ৩ · পাঠ ৫', title: 'বোর মডেল, কৌণিক ভরবেগ ও বর্ণালি', color: '#db2777', maxStars: 4, next: 'lesson-04-electron-shells.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. Bohr Quantum Jump & Emission Spectrum Lab ---- */
+(() => {
+  const RAD = [0, 34, 58, 82, 106];
+  const NAMES = ['', 'K', 'L', 'M', 'N'];
+  let curN = 1, slow = false, jumps = 0;
+  const ch = M.choreo(() => slow);
+
+  function drawBohr(n, photonHtml = '', cap = 'স্থির কক্ষপথে ঘোরার সময় কোনো শক্তি শোষণ বা বিকিরণ হয় না') {
+    const cx = 175, cy = 122;
+    const rings = [1, 2, 3, 4].map(k => `
+      <circle cx="${cx}" cy="${cy}" r="${RAD[k]}" fill="none" stroke="${k === n ? '#db2777' : '#cbd5e1'}" stroke-width="${k === n ? 2.6 : 1.5}" stroke-dasharray="${k === n ? '' : '4 3'}"/>
+      <text x="${cx}" y="${cy - RAD[k] + 11}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${k === n ? '#be185d' : '#64748b'}">n=${k} (${NAMES[k]})</text>
+    `).join('');
+    const ex = cx + RAD[n], ey = cy;
+    $('bSvg').innerHTML = `
+      <rect x="10" y="8" width="380" height="210" rx="18" fill="#fdf4ff" stroke="#f0abfc" stroke-width="2"/>
+      ${rings}
+      <circle cx="${cx}" cy="${cy}" r="13" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+      <text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">+</text>
+      <!-- Prism on right -->
+      <polygon points="342,92 316,148 368,148" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="342" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">প্রিজম</text>
+      <g id="eOrb" style="transform:translate(${ex}px,${ey}px)">
+        <circle cx="0" cy="0" r="8.5" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+        <text x="0" y="3.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">−</text>
+      </g>
+      ${photonHtml}
+      <g id="bFx"></g>
+      <text x="200" y="234" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${cap}</text>
+    `;
+  }
+
+  function jumpTo(targetN) {
+    if (targetN === curN) return;
+    ch.clear();
+    const prevN = curN;
+    const up = targetN > prevN;
+    jumps++;
+    document.querySelectorAll('#sBtns button').forEach(b => b.classList.toggle('on', +b.dataset.n === targetN));
+    const cx = 175, cy = 122;
+    const fromX = cx + RAD[prevN], toX = cx + RAD[targetN];
+
+    if (up) {
+      drawBohr(prevN, '', `⚡ শক্তি শোষণ করে n=${prevN} → n=${targetN} শক্তিস্তরে উঠছে...`);
+      // Incoming photon first!
+      const ph = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ph.setAttribute('r', '6'); ph.setAttribute('fill', '#f59e0b');
+      $('bFx').appendChild(ph);
+      ch.track(M.flyArc(ph, { x: 350, y: 55 }, { x: fromX, y: cy }, {
+        duration: 500, arc: 18, trail: $('bFx'), color: '#f59e0b', endColor: '#fde047', slow,
+        onDone: () => {
+          ph.remove(); L.pop();
+          ch.track(M.flyArc($('eOrb'), { x: fromX, y: cy }, { x: toX, y: cy }, {
+            duration: 520, arc: 22, trail: $('bFx'), color: '#38bdf8', endColor: '#db2777', slow,
+            onDone: () => {
+              curN = targetN;
+              drawBohr(curN, '', `✨ শক্তি শোষণ (ΔE = hν) করে ইলেকট্রন n=${curN} (${NAMES[curN]}) উচ্চ শক্তিস্তরে উঠেছে!`);
+              M.burst($('bFx'), toX, cy, { count: 10, dist: 24 });
+              $('bPill').textContent = `⬆️ শক্তি শোষিত হয়েছে! (n=${BN(prevN)} → n=${BN(curN)})`;
+              L.say($('bOut'), `⬆️ <b>শক্তি শোষণ (Absorption):</b> নিম্ন শক্তিস্তর <b>n = ${BN(prevN)} (${NAMES[prevN]})</b> থেকে উচ্চ শক্তিস্তর <b>n = ${BN(curN)} (${NAMES[curN]})</b>-এ যেতে ইলেকট্রন ΔE = hν পরিমাণ শক্তি শোষণ করেছে! এবার নিচের শেলে নামিয়ে <b>বর্ণালি</b> তৈরি করো!`, 'info');
+              checkWin();
+            }
+          }));
+        }
+      }));
+    } else {
+      const col = (prevN === 3 && targetN === 2) ? '#ef4444' : (prevN === 4 && targetN === 2) ? '#06b6d4' : (targetN === 1) ? '#8b5cf6' : '#f97316';
+      const lineId = (prevN === 3 && targetN === 2) ? 'sp-red' : (prevN === 4 && targetN === 2) ? 'sp-cyan' : (prevN === 2 && targetN === 1) ? 'sp-uv1' : (prevN >= 3 && targetN === 1) ? 'sp-uv2' : 'sp-ir';
+      drawBohr(prevN, '', `🌈 উচ্চ শক্তিস্তর n=${prevN} → নিম্ন শক্তিস্তর n=${targetN}: ফোটন বিকিরণ হচ্ছে!`);
+      ch.track(M.flyArc($('eOrb'), { x: fromX, y: cy }, { x: toX, y: cy }, {
+        duration: 520, arc: 22, trail: $('bFx'), color: '#db2777', endColor: '#2563eb', slow,
+        onDone: () => {
+          curN = targetN;
+          drawBohr(curN, '', `🌈 ফোটন (ΔE = hν = hc/λ) প্রিজমে পড়ে পারমাণবিক বর্ণালি সৃষ্টি করেছে!`);
+          const ph = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ph.setAttribute('r', '7'); ph.setAttribute('fill', col); ph.setAttribute('stroke', '#fff'); ph.setAttribute('stroke-width', '1.5');
+          $('bFx').appendChild(ph);
+          L.good();
+          ch.track(M.flyArc(ph, { x: toX, y: cy }, { x: 342, y: 120 }, {
+            duration: 560, arc: 26, trail: $('bFx'), color: col, endColor: '#fde047', slow,
+            onDone: () => {
+              M.burst($('bFx'), 342, 120, { count: 14, dist: 32, colors: [col, '#fde047', '#38bdf8'] });
+              $(lineId).classList.add('lit');
+              $('bPill').textContent = `🌈 শক্তি বিকিরিত হয়েছে! (n=${BN(prevN)} → n=${BN(curN)}) · ΔE = hν`;
+              L.say($('bOut'), `🌈 <b>শক্তি বিকিরণ ও বর্ণালি (Emission):</b> উচ্চ শক্তিস্তর <b>n = ${BN(prevN)}</b> থেকে নিম্ন শক্তিস্তর <b>n = ${BN(curN)}</b>-এ নামার সময় ইলেকট্রন <b>ΔE = hν = hc/λ</b> শক্তি আলোরূপে বিকিরণ করেছে — নিচের বর্ণালিতে উজ্জ্বল রেখাটি জ্বলে উঠেছে!`, 'good');
+              checkWin();
+            }
+          }));
+        }
+      }));
+    }
+  }
+
+  function checkWin() {
+    if (jumps >= 3) {
+      $('bPill').classList.add('done');
+      L.win('bohrjump', 'কোয়ান্টাম বর্ণালি ল্যাব জয়!');
+    }
+  }
+
+  $('sBtns').addEventListener('click', e => {
+    const b = e.target.closest('button[data-n]');
+    if (!b) return;
+    jumpTo(+b.dataset.n);
+  });
+  $('slowBtn').onclick = () => {
+    slow = !slow; L.pop();
+    $('slowBtn').classList.toggle('on', slow);
+    $('slowBtn').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+  };
+  drawBohr(1);
+})();
+
+/* ---- 3. Angular Momentum Calculator ---- */
+(() => {
+  const NAMES = ['', 'K', 'L', 'M', 'N'];
+  const seen = new Set([2]);
+  function updateAng(n) {
+    seen.add(n);
+    const val = (n * 6.626 / (2 * Math.PI)).toFixed(3);
+    $('angOut').innerHTML = `<b>n = ${BN(n)} (${NAMES[n]} প্রধান শক্তিস্তর):</b><br>
+      mvr = (${n} × 6.626 × 10⁻³⁴) / (2 × 3.1416) = <b>${val} × 10⁻³⁴ m² kg/s</b> (বা kg·m²/s)<br>
+      <small>💡 প্রথম শক্তিস্তর (n=1)-এর মান 1.055 × 10⁻³⁴; n = ${BN(n)}-এর মান ঠিক তার <b>${BN(n)} গুণ</b>!</small>`;
+    if (seen.size >= 3) L.win('angmom', 'কৌণিক ভরবেগ জয়!');
+  }
+  $('nSlider').oninput = e => { L.pop(); updateAng(+e.target.value); };
+  updateAng(2);
+})();
+
+/* ---- 4. Sort Drill: Successes vs Limitations ---- */
+L.sort($('sort1'), {
+  key: 'sort1',
+  starLabel: 'বোর মডেল সাফল্য ও সীমাবদ্ধতা জয়!',
+  buckets: [
+    ['win', '✅ বোর মডেলের সাফল্য', '#16a34a'],
+    ['lim', '⚠️ বোর মডেলের সীমাবদ্ধতা', '#dc2626']
+  ],
+  items: [
+    ['শক্তিস্তরের আকার বৃত্তাকার ও নির্দিষ্ট ব্যাসার্ধের বলেছে', 'win', 'রাদারফোর্ড কক্ষপথের আকার বলেননি, বোর বলেছেন!'],
+    ['শক্তি শোষণ ও বিকিরণে ইলেকট্রনের লাফ ব্যাখ্যা করেছে', 'win', 'নিম্ন→উচ্চ শোষণ, উচ্চ→নিম্ন বিকিরণ!'],
+    ['এক-ইলেকট্রন বিশিষ্ট হাইড্রোজেন (H)-এর বর্ণালি ব্যাখ্যা করেছে', 'win', 'বোর মডেলের সবচেয়ে বড় সাফল্য!'],
+    ['একাধিক ইলেকট্রন বিশিষ্ট পরমাণুর বর্ণালি ব্যাখ্যা করতে পারেনি', 'lim', 'শুধু এক ইলেকট্রন পরমাণুর বর্ণালি ব্যাখ্যা করতে পারে!'],
+    ['বর্ণালির প্রতিটি রেখা কেন অনেক সূক্ষ্ম রেখার সমষ্টি তা ব্যাখ্যা করেনি', 'lim', 'শক্তিশালী যন্ত্রে সূক্ষ্ম বিভাজন বোর মডেল ব্যাখ্যা করতে পারেনি!'],
+    ['শুধু বৃত্তাকার কক্ষপথ বলেছে — উপবৃত্তাকার কক্ষপথের কথা বলেনি', 'lim', 'পরে প্রমাণিত হয় কক্ষপথ উপবৃত্তাকারও হতে পারে!']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'বোর পরমাণু মডেল অনুযায়ী স্থির কক্ষপথে ঘোরার সময় ইলেকট্রনের শক্তির কী পরিবর্তন হয়?',
+    ['কোনো শক্তি শোষণ বা বিকিরণ করে না', 'ক্রমাগত শক্তি হারায়', 'ক্রমাগত শক্তি শোষণ করে', 'শক্তি শূন্য হয়ে যায়'],
+    'বই পৃ. ৪৩: স্থির কক্ষপথে (প্রধান শক্তিস্তরে) ঘোরার সময় ইলেকট্রন কোনো শক্তি শোষণ বা বিকিরণ করে না!',
+    'ম্যাক্সওয়েলের ত্রুটি দূর করতে বোর কী নিয়ম দিয়েছিলেন?'
+  ],
+  [
+    'প্লাংক ধ্রুবক (h)-এর মান কোনটি?',
+    ['6.626 × 10⁻³⁴ m² kg/s', '9.11 × 10⁻³¹ kg', '3 × 10⁸ m s⁻¹', '1.60 × 10⁻¹⁹ C'],
+    'বই পৃ. ৪৪: প্লাংক ধ্রুবক h = 6.626 × 10⁻³⁴ m² kg/s (আর 3×10⁸ হলো আলোর বেগ c)!',
+    'ঘাত 10⁻³⁴ কোন ধ্রুবকের?'
+  ],
+  [
+    'ইলেকট্রন n = 3 (M) শক্তিস্তর থেকে n = 2 (L) শক্তিস্তরে নেমে এলে কী ঘটবে?',
+    ['ΔE = hν পরিমাণ শক্তি বিকিরণ করবে', 'ΔE = hν পরিমাণ শক্তি শোষণ করবে', 'কোনো শক্তির পরিবর্তন হবে না', 'নিউক্লিয়াসে পড়ে যাবে'],
+    'উচ্চ শক্তিস্তর (n=3) থেকে নিম্ন শক্তিস্তরে (n=2) নামলে ইলেকট্রন শক্তি বিকিরণ করে!',
+    'উপর থেকে নিচে নামলে বাড়তি শক্তি ছেড়ে দেয় নাকি শোষণ করে?'
+  ],
+  [
+    'বোর মডেল নিচের কোন পরমাণুর পারমাণবিক বর্ণালি সফলভাবে ব্যাখ্যা করতে পারে?',
+    ['হাইড্রোজেন (H — এক ইলেকট্রন বিশিষ্ট)', 'অক্সিজেন (O — ৮ ইলেকট্রন)', 'সোডিয়াম (Na — ১১ ইলেকট্রন)', 'লোহা (Fe — ২৬ ইলেকট্রন)'],
+    'বই পৃ. ৪৫: বোর মডেল কেবল এক-ইলেকট্রন বিশিষ্ট পরমাণু (যেমন H)-এর বর্ণালি ব্যাখ্যা করতে পারে; বহু-ইলেকট্রন পরমাণুর নয়!',
+    'বোর মডেলের প্রথম সীমাবদ্ধতাটি মনে করো!'
+  ]
+], 'q1', 'বোর মডেল কুইজ জয়!');
+</script>
+</body>
+</html>

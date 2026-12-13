@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: মৌল, যৌগ, পরমাণু ও অণু</title>
+<!--#common-->
+<style>
+  .tab4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .tab4 button { min-height: 44px; font-size: 0.88rem; padding: 6px; }
+  .stat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .stat-card { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 10px 8px; text-align: center; }
+  .stat-card b { display: block; font-size: 1.35rem; color: #1d4ed8; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .stat-card small { font-size: 0.8rem; color: var(--muted); }
+  .tline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .tstep { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 10px; text-align: center; cursor: pointer; transition: transform .15s, border-color .15s; }
+  .tstep:hover { transform: translateY(-2px); border-color: #2563eb; }
+  .tstep.on { background: #eff6ff; border-color: #2563eb; box-shadow: 0 3px 0 #93c5fd; }
+  .tstep b { display: block; font-size: 0.92rem; margin-top: 4px; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .tstep small { font-size: 0.78rem; color: var(--muted); }
+  @media (max-width: 560px) { .tab4 { grid-template-columns: repeat(2, 1fr); } .tline, .stat3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🕰️ ধাপ ১ · পরমাণুর গল্প (বই পৃ. ৩৫–৩৬)</span>
+  <h2>আমাদের চারপাশের সবকিছু কী দিয়ে তৈরি?</h2>
+  <div class="coach">
+    <div class="coach-face">🏛️</div>
+    <div class="coach-body">
+      প্রাচীন গ্রিক দার্শনিকেরা ভাবতেন মাটি, পানি, বায়ু ও আগুন দিয়ে সব তৈরি! কিন্তু <b>ডেমোক্রিটাস</b> থেকে <b>জন ডাল্টন</b> হয়ে আধুনিক বিজ্ঞানীরা আবিষ্কার করলেন এক অবিশ্বাস্য জগৎ — প্রতিটি ধাপে চাপ দিয়ে গল্পটা দেখো!
+    </div>
+  </div>
+  <div class="tline" id="tline">
+    <button class="tstep on" data-t="0"><span style="font-size:1.6rem">🏺</span><b>ডেমোক্রিটাস</b><small>প্রাচীন গ্রিস (~২৫০০ বছর আগে)</small></button>
+    <button class="tstep" data-t="1"><span style="font-size:1.6rem">📜</span><b>জন ডাল্টন (১৮০৩)</b><small>ব্রিটিশ বিজ্ঞানী</small></button>
+    <button class="tstep" data-t="2"><span style="font-size:1.6rem">⚛️</span><b>আধুনিক বিজ্ঞান</b><small>পরমাণু বিভাজ্য!</small></button>
+  </div>
+  <div class="box info" id="tOut"></div>
+  <div class="stat3">
+    <div class="stat-card"><b>১১৮টি</b><small>আবিষ্কৃত মোট মৌল</small></div>
+    <div class="stat-card"><b>৯৮টি প্রাকৃতিক</b><small>বাকি ২০টি কৃত্রিম মৌল</small></div>
+    <div class="stat-card"><b>২৬ ধরনের মৌল</b><small>মানব শরীরে বিদ্যমান!</small></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 ধাপ ২ · মৌল বনাম যৌগ মাইক্রোস্কোপ (বই পৃ. ৩৭)</span>
+  <h2>পদার্থ ভেঙে দেখো ভেতরে কী লুকিয়ে আছে!</h2>
+  <p>আগে অনুমান করো — সোনা আর পানিকে রাসায়নিকভাবে ভাঙলে কি একই জিনিস পাওয়া যাবে? নিচের ৪টি নমুনা বেছে <b>⚡ রাসায়নিক বিশ্লেষণ</b> বোতামে চাপ দাও!</p>
+  <div class="tab4" id="mTabs">
+    <button class="on" data-s="au">🪙 সোনা (Au)</button>
+    <button data-s="fe">🔩 লোহা (Fe)</button>
+    <button data-s="h2o">💧 পানি (H2O)</button>
+    <button data-s="chalk">🖍️ লেখার চক</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="mPill">🪙 সোনার বার প্রস্তুত · বিশ্লেষণ করো!</div>
+    <svg id="mSvg" viewBox="0 0 400 245" aria-label="মৌল ও যৌগ রাসায়নিক বিশ্লেষণ মাইক্রোস্কোপ"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="splitBtn">⚡ রাসায়নিকভাবে ভাঙো!</button>
+    <button id="mResetBtn">↺ জোড়া লাগাও</button>
+  </div>
+  <div class="box info" id="mOut">👆 ৪টি পদার্থের সবগুলো ভেঙে দেখো কোনটি মৌল আর কোনটি যৌগ!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧬 ধাপ ৩ · পরমাণু ও অণু বিল্ডার (বই পৃ. ৩৭–৩৮)</span>
+  <h2>মৌলের অণু বনাম যৌগের অণু বানাও!</h2>
+  <p><b>পরমাণু</b> হলো মৌলের ক্ষুদ্রতম কণা, আর দুই বা ততোধিক পরমাণু রাসায়নিক বন্ধনে যুক্ত হলে তৈরি হয় <b>অণু</b>! নিচের অণুগুলোতে চাপ দিয়ে পরমাণুগুলো কীভাবে যুক্ত হয় আর ধর্ম কীভাবে বদলে যায় দেখো:</p>
+  <div class="tab4" id="molTabs">
+    <button class="on" data-mol="o2">🫧 অক্সিজেন (O2)</button>
+    <button data-mol="h2o">💧 পানি (H2O)</button>
+    <button data-mol="co2">💨 কার্বন ডাই-অক্সাইড (CO2)</button>
+    <button data-mol="n2">🎈 নাইট্রোজেন (N2)</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="molPill">🫧 দুটি অক্সিজেন পরমাণু জোড়া লাগতে প্রস্তুত</div>
+    <svg id="molSvg" viewBox="0 0 400 230" aria-label="পরমাণু থেকে অণু গঠন অ্যানিমেশন"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="bondBtn">🔗 রাসায়নিক বন্ধনে যুক্ত করো!</button>
+  </div>
+  <div class="box info" id="molOut">👆 সবগুলো অণু তৈরি করে মৌলের অণু ও যৌগের অণুর পার্থক্য আবিষ্কার করো!</div>
+  <div class="mn">🔑 জাদুর নিয়ম: <b>একই মৌলের</b> পরমাণু মিলে হয় <b>মৌলের অণু</b> (O2, N2), আর <b>ভিন্ন মৌলের</b> পরমাণু মিলে হয় <b>যৌগের অণু</b> (H2O, CO2)। যৌগের ধর্ম তার মৌলগুলোর ধর্ম থেকে সম্পূর্ণ আলাদা!</div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৪ · বাছাই খেলা</span>
+  <h2>মৌলিক পদার্থ, যৌগিক পদার্থ আর অণু আলাদা করো!</h2>
+  <div id="sort1"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>মৌল, যৌগ, পরমাণু ও অণু কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>নিজের ভাষায় ব্যাখ্যা করো, তারপর কার্ড উল্টে মেলাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> ডেমোক্রিটাসের ‘এটম’ ধারণা তখন কেন গ্রহণযোগ্যতা পায়নি?</div>
+    <div class="back">কারণ কোনো বৈজ্ঞানিক পরীক্ষা দিয়ে ডেমোক্রিটাস তা প্রমাণ করতে পারেননি এবং সে সময়ের সবচেয়ে বড় বিজ্ঞানী <b>এরিস্টটল</b> এর বিরোধিতা করেছিলেন। প্রায় ২৫০০ বছর পর <b>১৮০৩ সালে জন ডাল্টন</b> পরীক্ষার ফলাফলের ওপর ভিত্তি করে পরমাণু মতবাদ দেন!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> ‘যৌগের ধর্ম মৌলসমূহের ধর্ম থেকে সম্পূর্ণ আলাদা’ — একটি উদাহরণ দাও।</div>
+    <div class="back">সাধারণ তাপমাত্রায় <b>হাইড্রোজেন (H2)</b> ও <b>অক্সিজেন (O2)</b> উভয়ই <b>গ্যাসীয় পদার্থ</b>, কিন্তু এই দুটি মৌল <b>2 : 1</b> অনুপাতে যুক্ত হয়ে যে যৌগ <b>পানি (H2O)</b> তৈরি করে, তা সাধারণ তাপমাত্রায় <b>তরল</b>!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🏛️</div>
+    <div class="coach-body">
+      <b>পরের পাঠে কী দেখব?</b><br>
+      সোডিয়ামের প্রতীক কেন S না হয়ে <b>Na</b>, আর সোনার প্রতীক কেন G না হয়ে <b>Au</b>? পাঠ ২-এ আমরা খুলব <b>১১টি ল্যাটিন নামের গোপন কোড ভল্ট</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l1', tag: 'ভিত্তি পাঠ ১ / ৩', title: 'ভিত্তি ১: মৌল, যৌগ, পরমাণু ও অণু', color: '#2563eb', maxStars: 4, next: 'lesson-01b-symbols-formulas.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. History Timeline ---- */
+(() => {
+  const txt = [
+    '<b>ডেমোক্রিটাস (গ্রিক দার্শনিক):</b> তিনিই প্রথম বলেন প্রতিটি পদার্থের অতি ক্ষুদ্র ও <b>অবিভাজ্য</b> একক আছে — নাম দেন <b>এটম (Atom)</b>। কিন্তু বৈজ্ঞানিক পরীক্ষা না থাকায় এবং <b>এরিস্টটলের বিরোধিতায়</b> এটি তখন গ্রহণযোগ্যতা পায়নি।',
+    '<b>জন ডাল্টন (১৮০৩, ব্রিটিশ বিজ্ঞানী):</b> প্রায় ২৫০০ বছর পর বিভিন্ন পরীক্ষার ফলাফলের ওপর ভিত্তি করে পরমাণুবাদ দেন — প্রতিটি পদার্থ অজস্র ক্ষুদ্র ও অবিভাজ্য কণায় গঠিত। ডেমোক্রিটাসের সম্মানে নাম দেন <b>Atom (পরমাণু)</b>।',
+    '<b>আধুনিক বিজ্ঞান:</b> পরে প্রমাণিত হয় যে <b>পরমাণু অবিভাজ্য নয়!</b> একে ভাঙলে আরও ক্ষুদ্র কণা <b>ইলেকট্রন, প্রোটন ও নিউট্রন</b> পাওয়া যায় — যা আমরা এই অধ্যায়ে হাতে-কলমে দেখব!'
+  ];
+  const showT = i => {
+    document.querySelectorAll('#tline .tstep').forEach((b, k) => b.classList.toggle('on', k === i));
+    L.say($('tOut'), txt[i], 'info');
+  };
+  $('tline').addEventListener('click', e => {
+    const b = e.target.closest('.tstep');
+    if (!b) return;
+    L.pop(); showT(+b.dataset.t);
+  });
+  showT(0);
+})();
+
+/* ---- 2. Element vs Compound Split Microscope ---- */
+(() => {
+  const SAMPLES = {
+    au: {
+      name: 'সোনা (Au)', kind: 'মৌলিক পদার্থ', col: '#eab308',
+      parts: [{ s: 'Au', x: 115, y: 120 }, { s: 'Au', x: 170, y: 95 }, { s: 'Au', x: 230, y: 95 }, { s: 'Au', x: 285, y: 120 }, { s: 'Au', x: 170, y: 155 }, { s: 'Au', x: 230, y: 155 }],
+      desc: '🪙 <b>মৌলিক পদার্থ (Element)!</b> সোনাকে যতই ভাঙো, শুধু <b>সোনার কণা (Au)</b> ছাড়া অন্য কোনো পদার্থ পাবে না!'
+    },
+    fe: {
+      name: 'লোহা (Fe)', kind: 'মৌলিক পদার্থ', col: '#b45309',
+      parts: [{ s: 'Fe', x: 115, y: 120 }, { s: 'Fe', x: 170, y: 95 }, { s: 'Fe', x: 230, y: 95 }, { s: 'Fe', x: 285, y: 120 }, { s: 'Fe', x: 170, y: 155 }, { s: 'Fe', x: 230, y: 155 }],
+      desc: '🔩 <b>মৌলিক পদার্থ (Element)!</b> লোহাকে ভাঙলে কেবল <b>আয়রন (Fe)</b> পরমাণুই পাওয়া যায় — ভিন্ন কোনো মৌল মেলে না।'
+    },
+    h2o: {
+      name: 'পানি (H2O)', kind: 'যৌগিক পদার্থ', col: '#0284c7',
+      parts: [{ s: 'H', x: 112, y: 105 }, { s: 'H', x: 162, y: 105 }, { s: 'O', x: 268, y: 105 }, { s: 'H', x: 112, y: 158 }, { s: 'H', x: 162, y: 158 }, { s: 'O', x: 268, y: 158 }],
+      desc: '💧 <b>যৌগিক পদার্থ (Compound)!</b> পানিকে রাসায়নিকভাবে ভাঙলে <b>২ ভাগ হাইড্রোজেন (H)</b> ও <b>১ ভাগ অক্সিজেন (O)</b> পাওয়া যায় — অনুপাত সব সময় <b>2 : 1</b>! অথচ H2 ও O2 গ্যাস হলেও পানি তরল!'
+    },
+    chalk: {
+      name: 'লেখার চক (CaCO3)', kind: 'যৌগিক পদার্থ', col: '#94a3b8',
+      parts: [{ s: 'Ca', x: 105, y: 128 }, { s: 'C', x: 185, y: 128 }, { s: 'O', x: 262, y: 95 }, { s: 'O', x: 298, y: 128 }, { s: 'O', x: 262, y: 160 }],
+      desc: '🖍️ <b>যৌগিক পদার্থ (Compound)!</b> বই পৃ. ৩৭: লেখার চক ভাঙলে <b>৩টি ভিন্ন মৌল</b> পাওয়া যায় — <b>ক্যালসিয়াম (Ca), কার্বন (C) ও অক্সিজেন (O)</b>!'
+    }
+  };
+  let cur = 'au', split = false;
+  const tested = new Set();
+  const ch = M.choreo();
+
+  function draw(animate = false) {
+    const d = SAMPLES[cur];
+    const svg = $('mSvg');
+    if (!split) {
+      let block = '';
+      if (cur === 'au') block = `<rect x="132" y="88" width="136" height="74" rx="16" fill="#fde047" stroke="#ca8a04" stroke-width="3"/><text x="200" y="132" text-anchor="middle" font-size="18" font-weight="800" fill="#713f12">🪙 সোনা (Au)</text>`;
+      else if (cur === 'fe') block = `<rect x="132" y="88" width="136" height="74" rx="16" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><text x="200" y="132" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">🔩 লোহা (Fe)</text>`;
+      else if (cur === 'h2o') block = `<path d="M148 76 Q200 62 252 76 L246 164 Q200 174 154 164 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/><text x="200" y="128" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">💧 পানি (H₂O)</text>`;
+      else block = `<rect x="122" y="100" width="156" height="48" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/><text x="200" y="130" text-anchor="middle" font-size="17" font-weight="800" fill="#334155">🖍️ লেখার চক</text>`;
+      svg.innerHTML = `
+        <rect x="20" y="18" width="360" height="196" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        ${block}
+        <g id="mFx"></g>
+        <text x="200" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">⚡ ‘রাসায়নিকভাবে ভাঙো!’ চেপে ভেতরের পরমাণু দেখো</text>
+      `;
+      $('mPill').textContent = `${d.name} · বিশ্লেষণের জন্য প্রস্তুত`;
+    } else {
+      const balls = d.parts.map((p, i) => `<g id="mp${i}" style="transform:translate(${animate ? 200 : p.x}px,${animate ? 125 : p.y}px)">${L.ball(p.s, 0, 0, 19)}</g>`).join('');
+      const badgeCol = d.kind === 'মৌলিক পদার্থ' ? '#16a34a' : '#7c3aed';
+      svg.innerHTML = `
+        <rect x="20" y="18" width="360" height="196" rx="18" fill="#f8fafc" stroke="${badgeCol}" stroke-width="2.5"/>
+        <rect x="115" y="28" width="170" height="28" rx="14" fill="${badgeCol}"/>
+        <text x="200" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">✨ ${d.kind}!</text>
+        ${balls}
+        <g id="mFx"></g>
+        <text x="200" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="${badgeCol}">${d.kind === 'মৌলিক পদার্থ' ? 'একই ধরনের পরমাণু ছাড়া আর কিছু নেই!' : 'ভিন্ন ভিন্ন মৌলের পরমাণু আলাদা হয়ে গেছে!'}</text>
+      `;
+      $('mPill').textContent = `✅ ${d.name} → ${d.kind}`;
+      if (animate) {
+        M.burst($('mFx'), 200, 125, { count: 14, dist: 42 });
+        d.parts.forEach((p, i) => {
+          ch.track(M.flyArc($('mp' + i), { x: 200, y: 125 }, { x: p.x, y: p.y }, { duration: 560, arc: 22, trail: $('mFx'), color: '#38bdf8', endColor: badgeCol }));
+        });
+      }
+    }
+    $('mPill').classList.toggle('done', tested.size === 4);
+  }
+
+  $('mTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-s]');
+    if (!b) return;
+    ch.clear(); cur = b.dataset.s; split = false; L.pop();
+    document.querySelectorAll('#mTabs button').forEach(x => x.classList.toggle('on', x === b));
+    draw(false);
+  });
+  $('splitBtn').onclick = () => {
+    if (split) return;
+    ch.clear(); split = true; tested.add(cur); L.good();
+    draw(true);
+    L.say($('mOut'), SAMPLES[cur].desc, 'good');
+    if (tested.size === 4) L.win('microscope', 'মৌল-যৌগ বিশ্লেষণ জয়!');
+  };
+  $('mResetBtn').onclick = () => { ch.clear(); split = false; L.pop(); draw(false); };
+  draw(false);
+})();
+
+/* ---- 3. Molecule Builder (Element Molecule vs Compound Molecule) ---- */
+(() => {
+  const MOLS = {
+    o2: {
+      title: 'অক্সিজেন অণু (O2)', kind: 'মৌলের অণু', color: '#dc2626',
+      atoms: [{ s: 'O', sx: 95, sy: 122, tx: 175, ty: 122 }, { s: 'O', sx: 305, sy: 122, tx: 225, ty: 122 }],
+      bonds: [[175, 122, 225, 122]],
+      note: '🫧 <b>মৌলের অণু (O2):</b> একই মৌল (অক্সিজেন)-এর দুটি পরমাণু যুক্ত হয়ে একটি অক্সিজেন অণু তৈরি করেছে!'
+    },
+    h2o: {
+      title: 'পানির অণু (H2O)', kind: 'যৌগের অণু', color: '#0284c7',
+      atoms: [{ s: 'H', sx: 82, sy: 155, tx: 148, ty: 146 }, { s: 'O', sx: 200, sy: 76, tx: 200, ty: 112 }, { s: 'H', sx: 318, sy: 155, tx: 252, ty: 146 }],
+      bonds: [[148, 146, 200, 112], [252, 146, 200, 112]],
+      note: '💧 <b>যৌগের অণু (H2O):</b> ২টি হাইড্রোজেন ও ১টি অক্সিজেন পরমাণু (অনুপাত 2:1) মিলে তরল পানি তৈরি করেছে!'
+    },
+    co2: {
+      title: 'কার্বন ডাই-অক্সাইড (CO2)', kind: 'যৌগের অণু', color: '#475569',
+      atoms: [{ s: 'O', sx: 80, sy: 122, tx: 140, ty: 122 }, { s: 'C', sx: 200, sy: 122, tx: 200, ty: 122 }, { s: 'O', sx: 320, sy: 122, tx: 260, ty: 122 }],
+      bonds: [[140, 122, 200, 122], [200, 122, 260, 122]],
+      note: '💨 <b>যৌগের অণু (CO2):</b> বই পৃ. ৩৮ — ১টি কার্বন (C) ও ২টি অক্সিজেন (O) পরমাণু যুক্ত হয়ে যৌগের অণু CO2 গঠন করে!'
+    },
+    n2: {
+      title: 'নাইট্রোজেন অণু (N2)', kind: 'মৌলের অণু', color: '#2563eb',
+      atoms: [{ s: 'N', sx: 95, sy: 122, tx: 174, ty: 122 }, { s: 'N', sx: 305, sy: 122, tx: 226, ty: 122 }],
+      bonds: [[174, 122, 226, 122]],
+      note: '🎈 <b>মৌলের অণু (N2):</b> একই মৌল নাইট্রোজেনের দুটি পরমাণু রাসায়নিক বন্ধনে যুক্ত হয়ে মৌলের অণু গঠন করেছে!'
+    }
+  };
+  let cur = 'o2', bonded = false;
+  const built = new Set();
+  const ch = M.choreo();
+
+  function render(animate = false) {
+    const d = MOLS[cur];
+    const bondsHtml = bonded
+      ? d.bonds.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1e293b" stroke-width="6" stroke-linecap="round" opacity="${animate ? 0 : 1}" class="bline"/>`).join('')
+      : '';
+    const atomsHtml = d.atoms.map((a, i) => {
+      const px = bonded && !animate ? a.tx : a.sx;
+      const py = bonded && !animate ? a.ty : a.sy;
+      return `<g id="ma${i}" style="transform:translate(${px}px,${py}px)">${L.ball(a.s, 0, 0, 21)}</g>`;
+    }).join('');
+    const pillBg = d.kind === 'মৌলের অণু' ? '#0f766e' : '#7c3aed';
+    $('molSvg').innerHTML = `
+      <rect x="20" y="16" width="360" height="184" rx="18" fill="#f8fafc" stroke="${bonded ? pillBg : '#cbd5e1'}" stroke-width="2.5"/>
+      ${bonded ? `<rect x="115" y="26" width="170" height="28" rx="14" fill="${pillBg}"/><text x="200" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">✨ ${d.kind}</text>` : '<text x="200" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#64748b">আলাদা আলাদা পরমাণু</text>'}
+      ${bondsHtml}
+      ${atomsHtml}
+      <g id="molFx"></g>
+      <text x="200" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="${bonded ? pillBg : '#475569'}">${bonded ? L.f(d.title + ' তৈরি হয়েছে!') : '🔗 বোতামে চাপ দিয়ে বন্ধন তৈরি করো'}</text>
+    `;
+    $('molPill').textContent = bonded ? `✅ ${L.f(d.title)} — ${d.kind}` : `${L.f(d.title)} · পরমাণুগুলো আলাদা আছে`;
+    $('molPill').classList.toggle('done', built.size === 4);
+    if (animate) {
+      d.atoms.forEach((a, i) => {
+        ch.track(M.flyArc($('ma' + i), { x: a.sx, y: a.sy }, { x: a.tx, y: a.ty }, {
+          duration: 580, arc: 24, trail: $('molFx'), color: '#38bdf8', endColor: pillBg,
+          onDone: i === 0 ? () => {
+            document.querySelectorAll('#molSvg .bline').forEach(l => l.setAttribute('opacity', '1'));
+            M.burst($('molFx'), 200, 122, { count: 12, dist: 34 });
+          } : null
+        }));
+      });
+    }
+  }
+
+  $('molTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-mol]');
+    if (!b) return;
+    ch.clear(); cur = b.dataset.mol; bonded = false; L.pop();
+    document.querySelectorAll('#molTabs button').forEach(x => x.classList.toggle('on', x === b));
+    render(false);
+  });
+  $('bondBtn').onclick = () => {
+    ch.clear(); bonded = true; built.add(cur); L.good();
+    render(true);
+    L.say($('molOut'), L.f(MOLS[cur].note), 'good');
+    if (built.size === 4) L.win('molbuild', 'অণু বিল্ডার জয়!');
+  };
+  render(false);
+})();
+
+/* ---- 4. Sort Drill ---- */
+L.sort($('sort1'), {
+  key: 'sort1',
+  starLabel: 'মৌল-যৌগ বাছাই জয়!',
+  buckets: [
+    ['el', '🪙 মৌলিক পদার্থ', '#0f766e'],
+    ['co', '💧 যৌগিক পদার্থ', '#7c3aed']
+  ],
+  items: [
+    ['সোনা ও রুপা', 'el', 'ভাঙলে শুধু সোনা বা রুপার কণাই পাওয়া যায়!'],
+    ['নাইট্রোজেন ও অক্সিজেন (N2, O2)', 'el', 'একই মৌলের পরমাণু দিয়ে গঠিত মৌলিক পদার্থ!'],
+    ['ক্যালসিয়াম ও সালফার', 'el', 'এরা বিশুদ্ধ মৌলিক পদার্থ।'],
+    ['পানি (H2O)', 'co', 'হাইড্রোজেন ও অক্সিজেন (2:1) মিলে গঠিত যৌগ!'],
+    ['লেখার চক (Ca, C, O)', 'co', 'ক্যালসিয়াম, কার্বন ও অক্সিজেন — ৩টি মৌলের যৌগ!'],
+    ['কার্বন ডাই-অক্সাইড (CO2)', 'co', 'কার্বন ও অক্সিজেন ভিন্ন মৌলের পরমাণুতে গঠিত যৌগের অণু!']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'এ পর্যন্ত আবিষ্কৃত ১১৮টি মৌলের মধ্যে প্রকৃতিতে পাওয়া যায় কয়টি?',
+    ['৯৮টি (বাকি ২০টি কৃত্রিম মৌল)', '২৬টি', '৮৮টি', '১১৮টিই প্রাকৃতিক'],
+    'বই পৃ. ৩৭: আবিষ্কৃত ১১৮টি মৌলের মধ্যে ৯৮টি প্রকৃতিতে পাওয়া যায় এবং বাকি ২০টি গবেষণাগারে তৈরি কৃত্রিম মৌল!',
+    'মোট মৌল ১১৮টি — প্রকৃতির সংখ্যাটি ১০০-এর ঠিক ২ কম!'
+  ],
+  [
+    'মানব শরীরে মোট কত ধরনের ভিন্ন ভিন্ন মৌল বিদ্যমান?',
+    ['২৬ ধরনের', '৯৮ ধরনের', '১১৮ ধরনের', '১২ ধরনের'],
+    'বই পৃ. ৩৭: মানব শরীরে মোট ২৬ ধরনের ভিন্ন ভিন্ন মৌল আছে!',
+    'ধাপ ১-এর নীল তথ্য কার্ডটি মনে করো!'
+  ],
+  [
+    '১৮০৩ সালে পরীক্ষার ফলাফলের ওপর ভিত্তি করে পরমাণু মতবাদ কে প্রদান করেন?',
+    ['ব্রিটিশ বিজ্ঞানী জন ডাল্টন', 'গ্রিক দার্শনিক এরিস্টটল', 'নিলস বোর', 'রাদারফোর্ড'],
+    'বই পৃ. ৩৫: প্রায় ২৫০০ বছর পর ১৮০৩ সালে জন ডাল্টন ডেমোক্রিটাসের ধারণাপ্রসূত পরমাণু মতবাদ দেন!',
+    'ডেমোক্রিটাসের সম্মানে যিনি কণার নাম দিয়েছিলেন Atom!'
+  ],
+  [
+    'নিচের কোনটি যৌগের অণু?',
+    ['CO2 (কার্বন ডাই-অক্সাইড)', 'O2 (অক্সিজেন)', 'N2 (নাইট্রোজেন)', 'H2 (হাইড্রোজেন)'],
+    'ভিন্ন ভিন্ন মৌলের পরমাণু (C এবং O) যুক্ত হয়ে CO2 গঠিত হয়েছে, তাই এটি যৌগের অণু। বাকিগুলো মৌলের অণু!',
+    'যৌগের অণুতে অন্তত দুটি ভিন্ন মৌলের পরমাণু থাকতে হবে!'
+  ]
+], 'q1', 'মৌল-যৌগ কুইজ জয়!');
+</script>
+</body>
+</html>

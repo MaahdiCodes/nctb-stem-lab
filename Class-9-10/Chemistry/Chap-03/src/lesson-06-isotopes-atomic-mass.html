@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৮: আইসোটোপ, আপেক্ষিক পারমাণবিক ও আণবিক ভর</title>
+<!--#common-->
+<style>
+  .tab3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .tab3 button { min-height: 44px; font-size: 0.9rem; padding: 6px; }
+  .calc-box { background: linear-gradient(135deg, #f0fdf4, #eff6ff); border: 2px solid #86efac; border-radius: 18px; padding: 14px; margin: 10px 0; text-align: center; }
+  .calc-big { font-size: 1.55rem; font-weight: 800; color: #15803d; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .mol-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .mol-grid button { min-height: 42px; font-size: 0.9rem; }
+  @media (max-width: 520px) { .tab3, .mol-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧬 ধাপ ১ · আইসোটোপ ও হাইড্রোজেনের ৩ যমজ (টেবিল ৩.০৯, পৃ. ৫০–৫১)</span>
+  <h2>প্রোটন একই, কিন্তু ওজন ভিন্ন — এরাই আইসোটোপ!</h2>
+  <div class="coach">
+    <div class="coach-face">🧬</div>
+    <div class="coach-body">
+      যে সকল পরমাণুর <b>প্রোটন সংখ্যা (Z) সমান</b>, কিন্তু <b>ভরসংখ্যা (A) ও নিউট্রন সংখ্যা (n) ভিন্ন</b>, তাদেরকে একে অপরের <b>আইসোটোপ (Isotope)</b> বলে!<br>
+      হাইড্রোজেনের মোট <b>৭টি আইসোটোপ</b> (¹H থেকে ⁷H) আছে — এর মধ্যে <b>৩টি প্রাকৃতিক</b>, বাকি ৪টি ল্যাবে তৈরি!
+    </div>
+  </div>
+  <div class="tab3" id="hTabs">
+    <button class="on" data-h="0">¹₁H · প্রোটিয়াম (n=0)</button>
+    <button data-h="1">²₁D · ডিউটেরিয়াম (n=1)</button>
+    <button data-h="2">³₁T · ট্রিটিয়াম (n=2)</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="hPill">🧬 প্রোটিয়াম (¹₁H) · Z = ১, A = ১, নিউট্রন = ০</div>
+    <svg id="hSvg" viewBox="0 0 400 205" aria-label="হাইড্রোজেনের তিনটি প্রাকৃতিক আইসোটোপ"></svg>
+  </div>
+  <div class="box info" id="hOut">👆 হাইড্রোজেনের ৩টি প্রাকৃতিক আইসোটোপেই চাপ দিয়ে নিউক্লিয়াসের পরিবর্তন দেখো!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ ধাপ ২ · C-12 স্কেল ও আপেক্ষিক পারমাণবিক ভর (পৃ. ৫১–৫২)</span>
+  <h2>একটি পরমাণুর ভর এত কম যে গ্রাম দিয়ে মাপা কঠিন!</h2>
+  <p>ফ্লোরিনের ১টি পরমাণুর ভর মাত্র <b>3.16 × 10⁻²³ g</b>, অ্যালুমিনিয়ামের <b>4.482 × 10⁻²³ g</b>! তাই বিজ্ঞানীরা <b>কার্বন-12 আইসোটোপের ভরের ১/১২ অংশ = 1.66 × 10⁻²⁴ g</b>-কে বাটখারা (একক) ধরে তুলনা করেন:</p>
+  <div class="calc-box">
+    <div style="font-weight:700;font-size:0.95rem;color:#1e293b">মৌলের আপেক্ষিক পারমাণবিক ভর = (মৌলের ১টি পরমাণুর প্রকৃত ভর) ÷ (1.66 × 10⁻²⁴ g)</div>
+    <div style="margin-top:8px;font-size:0.92rem">উদাহরণ (বই পৃ. ৫২ ও MCQ ৫): <b>Al</b> = (4.482 × 10⁻²³ g) ÷ (1.66 × 10⁻²⁴ g) = <b class="calc-big" style="font-size:1.25rem">27</b></div>
+    <small style="color:#b91c1c;font-weight:700">⚠️ যেহেতু এটি দুটি ভরের অনুপাত, তাই আপেক্ষিক পারমাণবিক ভরের কোনো একক নেই!</small>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🎚️ ধাপ ৩ · আইসোটোপ শতকরা মিক্সার (Cl = 35.5 ও Cu = 63.5! পৃ. ৫২–৫৩)</span>
+  <h2>ক্লোরিনের ভর 35.5 আর কপারের ভর 63.5 হয় কীভাবে?</h2>
+  <p>দুটি আইসোটোপের ভরসংখ্যা <b>p</b> ও <b>q</b> এবং শতকরা পরিমাণ <b>m%</b> ও <b>n%</b> হলে:<br>
+  <b>গড় আপেক্ষিক পারমাণবিক ভর = (p × m + q × n) / 100</b>। নিচের মিক্সারে স্লাইডার ঘুরিয়ে বইয়ের সঠিক মান বানাও!</p>
+  <div class="tab3" id="mixTabs">
+    <button class="on" data-m="cl">🧪 ক্লোরিন (³⁵Cl / ³⁷Cl)</button>
+    <button data-m="cu">🟠 কপার (⁶³Cu / ⁶⁵Cu)</button>
+    <button data-m="x">📝 বই MCQ ৩–৪ (¹⁴⁶X / ¹⁵⁴X)</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="mixPill">🎚️ স্লাইডার সরিয়ে প্রকৃতির সঠিক অনুপাত মিলাও!</div>
+    <svg id="mixSvg" viewBox="0 0 400 185" aria-label="আইসোটোপ শতকরা হার ও গড় পারমাণবিক ভর মিক্সার"></svg>
+  </div>
+  <div class="box" style="padding:10px 14px">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem">
+      <span id="lbl1">³⁵Cl: ৭৫%</span>
+      <span id="lblTarget" style="color:#15803d">লক্ষ্য: 35.5</span>
+      <span id="lbl2">³⁷Cl: ২৫%</span>
+    </div>
+    <input type="range" id="pctSlider" min="0" max="100" step="5" value="50" aria-label="প্রথম আইসোটোপের শতকরা পরিমাণ">
+  </div>
+  <div class="box info" id="mixOut"></div>
+  <div class="mn">💡 <b>উল্টো অঙ্ক (কপার, পৃ. ৫৩):</b> কপারের গড় ভর 63.5 হলে ধরো ⁶³Cu = x% ও ⁶⁵Cu = (100−x)%। তাহলে [63x + 65(100−x)] / 100 = 63.5 ⇒ 6500 − 2x = 6350 ⇒ <b>x = 75%</b> (⁶³Cu = 75%, ⁶⁵Cu = 25%)!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 ধাপ ৪ · আপেক্ষিক আণবিক ভর ক্যালকুলেটর (পৃ. ৫৩)</span>
+  <h2>পরমাণুগুলোর ভর যোগ করে অণুর আপেক্ষিক আণবিক ভর বের করো!</h2>
+  <p>কোনো অণুতে উপস্থিত প্রতিটি মৌলের আপেক্ষিক পারমাণবিক ভরকে নিজ নিজ পরমাণু সংখ্যা দিয়ে গুণ করে যোগ করলেই পাওয়া যায় <b>আপেক্ষিক আণবিক ভর</b>!</p>
+  <div class="mol-grid" id="mmBtns">
+    <button class="on" data-i="0">H2</button>
+    <button data-i="1">H2O</button>
+    <button data-i="2">CO2</button>
+    <button data-i="3">H2SO4</button>
+  </div>
+  <div class="calc-box" id="mmOut"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>আইসোটোপ ও আপেক্ষিক ভর কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>নিজের ভাষায় ব্যাখ্যা করো, তারপর কার্ড উল্টে মেলাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> ভরসংখ্যা পূর্ণসংখ্যা হওয়া সত্ত্বেও পর্যায় সারণিতে ক্লোরিনের পারমাণবিক ভর 35.5 লেখা হয় কেন?</div>
+    <div class="back">পর্যায় সারণিতে যে পারমাণবিক ভর লেখা থাকে তা আসলে মৌলের সকল প্রাকৃতিক আইসোটোপের <b>গড় আপেক্ষিক পারমাণবিক ভর</b>! প্রকৃতিতে ক্লোরিনের দুটি আইসোটোপ ³⁵Cl (৭৫%) এবং ³⁷Cl (২৫%) থাকে, তাই এদের গড় আপেক্ষিক পারমাণবিক ভর = (35×75 + 37×25)/100 = <b>35.5</b>!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> আপেক্ষিক পারমাণবিক ভরের কোনো একক নেই কেন?</div>
+    <div class="back">কারণ কোনো মৌলের আপেক্ষিক পারমাণবিক ভর হলো দুটি ভরের অনুপাত (মৌলের একটি পরমাণুর ভর ÷ কার্বন-12 আইসোটোপের ভরের ১/১২ অংশ)। একই রাশির (গ্রামের) অনুপাত হওয়ায় একক কাটাকাটি হয়ে যায় — তাই এর <b>কোনো একক নেই</b>!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">☢️</div>
+    <div class="coach-body">
+      <b>অধ্যায় ৩-এর শেষ মূল পাঠে চলো!</b><br>
+      কিছু আইসোটোপ নিজে থেকেই আলফা-বিটা-গামা রশ্মি ছোড়ে! পাঠ ৯-এ আমরা দেখব <b>ক্যান্সার চিকিৎসা, কৃষি, গাইগার কাউন্টার ও পাবনার রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র (২৪০০ MW)</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l6', tag: 'অধ্যায় ৩ · পাঠ ৮', title: 'আইসোটোপ, আপেক্ষিক পারমাণবিক ও আণবিক ভর', color: '#16a34a', maxStars: 4, next: 'lesson-07-radioisotopes.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Hydrogen 3 Natural Isotopes Lab ---- */
+(() => {
+  const HISO = [
+    { sym: '¹₁H', name: 'হাইড্রোজেন বা প্রোটিয়াম', p: 1, n: 0, A: 1, note: 'সাধারণ হাইড্রোজেন (প্রোটিয়াম)-এ ১টি প্রোটন আছে, কিন্তু <b>কোনো নিউট্রন নেই (n = 0)</b>!' },
+    { sym: '²₁D', name: 'ডিউটেরিয়াম', p: 1, n: 1, A: 2, note: 'ডিউটেরিয়ামে প্রোটন ১টিই (Z=1), কিন্তু ১টি <b>নিউট্রন</b> যোগ হওয়ায় ভরসংখ্যা A = <b>2</b> হয়েছে!' },
+    { sym: '³₁T', name: 'ট্রিটিয়াম', p: 1, n: 2, A: 3, note: 'ট্রিটিয়ামে প্রোটন ১টিই (Z=1), কিন্তু ২টি <b>নিউট্রন</b> থাকায় ভরসংখ্যা A = <b>3</b> হয়েছে!' }
+  ];
+  const seen = new Set([0]);
+  function drawH(i) {
+    seen.add(i);
+    const d = HISO[i];
+    document.querySelectorAll('#hTabs button').forEach((b, k) => b.classList.toggle('on', k === i));
+    let nuc = `<circle cx="155" cy="96" r="14" fill="#ef4444" stroke="#fff" stroke-width="2"/><text x="155" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">p⁺</text>`;
+    if (d.n >= 1) nuc += `<circle cx="179" cy="88" r="14" fill="#64748b" stroke="#fff" stroke-width="2"/><text x="179" y="93" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">n⁰</text>`;
+    if (d.n >= 2) nuc += `<circle cx="175" cy="112" r="14" fill="#64748b" stroke="#fff" stroke-width="2"/><text x="175" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">n⁰</text>`;
+    $('hSvg').innerHTML = `
+      <rect x="14" y="10" width="372" height="176" rx="18" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+      <circle cx="166" cy="98" r="64" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <circle cx="230" cy="98" r="8" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+      ${nuc}
+      <rect x="256" y="34" width="114" height="126" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+      <text x="313" y="72" text-anchor="middle" font-size="24" font-weight="800" fill="#15803d">${d.sym}</text>
+      <text x="313" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">প্রোটন (Z) = ${BN(d.p)}</text>
+      <text x="313" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">নিউট্রন (n) = ${BN(d.n)}</text>
+      <text x="313" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#7c3aed">ভরসংখ্যা (A) = ${BN(d.A)}</text>
+    `;
+    $('hPill').textContent = `🧬 ${d.name} (${d.sym}) · Z = ${BN(d.p)}, n = ${BN(d.n)}, A = ${BN(d.A)}`;
+    $('hPill').classList.toggle('done', seen.size === 3);
+    L.say($('hOut'), `<b>${d.name}:</b> ${d.note}`, 'good');
+    if (seen.size === 3) L.win('hiso', 'হাইড্রোজেন আইসোটোপ জয়!');
+  }
+  $('hTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-h]');
+    if (!b) return;
+    L.pop(); drawH(+b.dataset.h);
+  });
+  drawH(0);
+})();
+
+/* ---- 3. Isotope Abundance & Average RAM Mixer ---- */
+(() => {
+  const MIX = {
+    cl: { n1: '³⁵Cl', m1: 35, n2: '³⁷Cl', m2: 37, wantPct: 75, wantRam: 35.5, desc: 'বই পৃ. ৫২: প্রকৃতিতে ³⁵Cl = ৭৫% ও ³⁷Cl = ২৫% → গড় ভর 35.5!' },
+    cu: { n1: '⁶³Cu', m1: 63, n2: '⁶⁵Cu', m2: 65, wantPct: 75, wantRam: 63.5, desc: 'বই পৃ. ৫৩: প্রকৃতিতে ⁶³Cu = ৭৫% ও ⁶⁵Cu = ২৫% → গড় ভর 63.5!' },
+    x:  { n1: '¹⁴⁶X', m1: 146, n2: '¹⁵⁴X', m2: 154, wantPct: 25, wantRam: 152, desc: 'বই নমুনা MCQ ৪ (পৃ. ৫৭): ¹⁴⁶X = ২৫% ও ¹⁵⁴X = ৭৫% → (146×25 + 154×75)/100 = 152!' }
+  };
+  let cur = 'cl', pct = 50;
+  const solved = new Set();
+
+  function drawMix() {
+    const d = MIX[cur];
+    const p2 = 100 - pct;
+    const avg = ((d.m1 * pct + d.m2 * p2) / 100);
+    const avgStr = Number.isInteger(avg) ? String(avg) : avg.toFixed(2).replace(/0$/, '');
+    const hit = pct === d.wantPct;
+    if (hit) solved.add(cur);
+
+    $('lbl1').textContent = `${d.n1}: ${BN(pct)}%`;
+    $('lbl2').textContent = `${d.n2}: ${BN(p2)}%`;
+    $('lblTarget').textContent = `প্রকৃতির মান: ${d.wantRam}`;
+    $('pctSlider').value = pct;
+
+    const w1 = (pct / 100) * 320;
+    const w2 = 320 - w1;
+    $('mixSvg').innerHTML = `
+      <rect x="14" y="10" width="372" height="164" rx="18" fill="${hit ? '#f0fdf4' : '#f8fafc'}" stroke="${hit ? '#16a34a' : '#cbd5e1'}" stroke-width="2.2"/>
+      <!-- Stacked abundance bar -->
+      <rect x="40" y="34" width="${w1}" height="34" rx="6" fill="#2563eb"/>
+      <rect x="${40 + w1}" y="34" width="${w2}" height="34" rx="6" fill="#9333ea"/>
+      ${pct >= 15 ? `<text x="${40 + w1 / 2}" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${d.n1} (${BN(pct)}%)</text>` : ''}
+      ${p2 >= 15 ? `<text x="${40 + w1 + w2 / 2}" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${d.n2} (${BN(p2)}%)</text>` : ''}
+      <!-- Formula calculation live -->
+      <text x="200" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(${d.m1} × ${pct} + ${d.m2} × ${p2}) ÷ 100</text>
+      <rect x="120" y="114" width="160" height="44" rx="14" fill="${hit ? '#16a34a' : '#0f172a'}"/>
+      <text x="200" y="143" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">${hit ? '✅ ' : ''}${avgStr}</text>
+      <g id="mixFx"></g>
+    `;
+    $('mixPill').textContent = hit ? `🎉 দারুণ! প্রকৃতির সঠিক মান ${d.wantRam} মিলেছে!` : `বর্তমান গড় ভর = ${avgStr} (লক্ষ্য: ${d.wantRam})`;
+    $('mixPill').classList.toggle('done', solved.size >= 2);
+    if (hit) {
+      M.burst($('mixFx'), 200, 136, { count: 12, dist: 34 });
+      L.say($('mixOut'), '✅ ' + d.desc, 'good');
+      if (solved.size >= 2) L.win('rammix', 'আইসোটোপ মিক্সার জয়!');
+    } else {
+      L.say($('mixOut'), `স্লাইডার সরিয়ে ${d.n1}-এর শতকরা পরিমাণ ঠিক করো যাতে গড় পারমাণবিক ভর হয় <b>${d.wantRam}</b>!`, 'info');
+    }
+  }
+
+  $('mixTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    cur = b.dataset.m; pct = 50; L.pop();
+    document.querySelectorAll('#mixTabs button').forEach(x => x.classList.toggle('on', x === b));
+    drawMix();
+  });
+  $('pctSlider').oninput = e => { pct = +e.target.value; L.pop(); drawMix(); };
+  drawMix();
+})();
+
+/* ---- 4. Relative Molecular Mass Calculator ---- */
+(() => {
+  const DATA = [
+    ['H2 (হাইড্রোজেন)', 'H (1) × 2', '2', 'বই পৃ. ৫৩ (উদাহরণ ১): H-এর আপেক্ষিক পারমাণবিক ভর 1 এবং পরমাণু 2টি → 1 × 2 = 2!'],
+    ['H2O (পানি)', 'H (1×2) + O (16×1)', '18', 'পানির ১টি অণুতে ২টি H ও ১টি O → 2 + 16 = 18!'],
+    ['CO2 (কার্বন ডাই-অক্সাইড)', 'C (12×1) + O (16×2)', '44', '১টি C (12) + ২টি O (32) = 44!'],
+    ['H2SO4 (সালফিউরিক এসিড)', 'H (1×2) + S (32×1) + O (16×4)', '98', 'বই পৃ. ৫৩ (উদাহরণ ২): 1×2 + 32×1 + 16×4 = 2 + 32 + 64 = 98!']
+  ];
+  const seen = new Set([0]);
+  function showMM(i) {
+    seen.add(i);
+    document.querySelectorAll('#mmBtns button').forEach((b, k) => b.classList.toggle('on', k === i));
+    const [name, expr, ans, note] = DATA[i];
+    $('mmOut').innerHTML = `<div style="font-weight:700;font-size:1rem">${L.f(name)}</div>
+      <div style="margin:6px 0;font-size:0.96rem;color:#334155">${expr} = <span class="calc-big">${ans}</span></div>
+      <small style="color:var(--muted)">${L.f(note)}</small>`;
+    if (seen.size === 4) L.win('molmass', 'আপেক্ষিক আণবিক ভর জয়!');
+  }
+  $('mmBtns').addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]');
+    if (!b) return;
+    L.pop(); showMM(+b.dataset.i);
+  });
+  showMM(0);
+})();
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'কার্বন-12 আইসোটোপের পারমাণবিক ভরের ১/১২ অংশের মান কত?',
+    ['1.66 × 10⁻²⁴ g', '9.11 × 10⁻²⁸ g', '4.482 × 10⁻²³ g', '6.626 × 10⁻³⁴ g'],
+    'বই পৃ. ৫১: একটি কার্বন-12 আইসোটোপের ভরের ১/১২ অংশ = 1.66 × 10⁻²⁴ গ্রাম!',
+    'প্রোটনের ভরের (1.67 × 10⁻²⁴ g) প্রায় সমান মানটি বেছে নাও!'
+  ],
+  [
+    '(বই নমুনা প্রশ্ন ৫) কোনো মৌলের একটি পরমাণুর প্রকৃত ভর 4.482 × 10⁻²³ g হলে এর আপেক্ষিক পারমাণবিক ভর কত?',
+    ['27', '25', '40', '29'],
+    'আপেক্ষিক পারমাণবিক ভর = (4.482 × 10⁻²³) ÷ (1.66 × 10⁻²⁴) = 27 (এটি অ্যালুমিনিয়াম Al)!',
+    '44.82-কে 1.66 দিয়ে ভাগ করো!'
+  ],
+  [
+    'প্রকৃতিতে হাইড্রোজেনের কয়টি আইসোটোপ পাওয়া যায় (এবং মোট আইসোটোপ কয়টি)?',
+    ['প্রাকৃতিক ৩টি (মোট ৭টি)', 'প্রাকৃতিক ৭টি (মোট ৭টি)', 'প্রাকৃতিক ২টি (মোট ৩টি)', 'প্রাকৃতিক ১টি (মোট ২টি)'],
+    'বই পৃ. ৫০–৫১: হাইড্রোজেনের মোট ৭টি আইসোটোপ আছে (¹H–⁷H), যার মধ্যে ৩টি (প্রোটিয়াম, ডিউটেরিয়াম, ট্রিটিয়াম) প্রকৃতিতে পাওয়া যায়!',
+    'টেবিল ৩.০৯-এ কয়টি প্রাকৃতিক আইসোটোপ ছিল?'
+  ],
+  [
+    'H2SO4-এর আপেক্ষিক আণবিক ভর কত? (H=1, S=32, O=16)',
+    ['98', '64', '49', '82'],
+    '1×2 + 32×1 + 16×4 = 2 + 32 + 64 = 98!',
+    '2 + 32 + 64 যোগ করো!'
+  ]
+], 'q1', 'আইসোটোপ ও ভর কুইজ জয়!');
+</script>
+</body>
+</html>

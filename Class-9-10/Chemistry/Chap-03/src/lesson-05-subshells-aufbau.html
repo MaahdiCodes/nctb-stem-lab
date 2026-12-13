@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: উপশক্তিস্তর, (n+l) নিয়ম ও Cr–Cu ব্যতিক্রম</title>
+<!--#common-->
+<style>
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 10px 0; background: #fff; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); }
+  .tbl th, .tbl td { padding: 7px 5px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+  .tbl th { background: #f3e8ff; color: #581c87; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .duel-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .duel-tabs button { min-height: 40px; font-size: 0.86rem; padding: 6px; }
+  .slow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+  .slow-pill.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .tab2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .tab2 button { min-height: 44px; font-size: 0.92rem; }
+  @media (max-width: 560px) { .duel-tabs { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🏢 ধাপ ১ · উপশক্তিস্তর বা অরবিটাল (টেবিল ৩.০৮, পৃ. ৪৭–৪৮)</span>
+  <h2>প্রতিটি প্রধান শক্তিস্তরের ভেতরে কয়টি উপশক্তিস্তর?</h2>
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      প্রতিটি প্রধান শক্তিস্তর (<b>n</b>) আবার কতগুলো <b>উপশক্তিস্তরে (l)</b> বিভক্ত — বইয়ে এদের <b>অরবিটাল</b> বলা হয়েছে! <b>l</b>-এর মান হয় <b>0 থেকে (n − 1)</b> পর্যন্ত:<br>
+      l = 0 → <b>s</b> (সর্বোচ্চ ২) · l = 1 → <b>p</b> (সর্বোচ্চ ৬) · l = 2 → <b>d</b> (সর্বোচ্চ ১০) · l = 3 → <b>f</b> (সর্বোচ্চ ১৪)!<br>
+      সূত্র: প্রতিটি উপশক্তিস্তরে সর্বোচ্চ ইলেকট্রন = <b>2(2l + 1)</b>।
+    </div>
+  </div>
+  <table class="tbl">
+    <thead>
+      <tr><th>শক্তিস্তর (n)</th><th>l-এর মান</th><th>উপশক্তিস্তর</th><th>ধারণক্ষমতা 2(2l+1)</th><th>মোট (2n²)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>n = 1 (K)</b></td><td>0</td><td>1s</td><td>২</td><td><b>২</b></td></tr>
+      <tr><td><b>n = 2 (L)</b></td><td>0, 1</td><td>2s, 2p</td><td>২ + ৬</td><td><b>৮</b></td></tr>
+      <tr><td><b>n = 3 (M)</b></td><td>0, 1, 2</td><td>3s, 3p, 3d</td><td>২ + ৬ + ১০</td><td><b>১৮</b></td></tr>
+      <tr><td><b>n = 4 (N)</b></td><td>0, 1, 2, 3</td><td>4s, 4p, 4d, 4f</td><td>২ + ৬ + ১০ + ১৪</td><td><b>৩২</b></td></tr>
+    </tbody>
+  </table>
+  <div class="mn">💡 <b>বইয়ের নমুনা প্রশ্ন ১:</b> N শেলে (n = 4) কয়টি উপশক্তিস্তর থাকে? উত্তর: <b>৪টি</b> (4s, 4p, 4d, 4f)! (n = 5, 6, 7, 8-এও s, p, d, f এই চারটি অরবিটালেই সব ইলেকট্রন বিন্যাস করা যায়!)</div>
+</section>
+
+<section>
+  <span class="step-badge">⚔️ ধাপ ২ · (n + l) শক্তি যুদ্ধ ও আউফবাউ নিয়ম (বই পৃ. ৪৮–৪৯)</span>
+  <h2>কোন অরবিটালে ইলেকট্রন আগে ঢুকবে? (n + l) যুদ্ধ খেলো!</h2>
+  <p>পরমাণুতে ইলেকট্রন বিন্যাসের ৩টি নীতি (<b>পাওলির বর্জন নীতি, আউফ-বাউ নীতি ও হুন্ডের সূত্র</b>)-র মূল কথা হলো: ইলেকট্রন আগে <b>কম শক্তির অরবিটালে</b> ঢোকে! যার <b>(n + l) কম</b> তার শক্তি কম; আর (n + l) সমান হলে যার <b>n কম</b> সে আগে ভরে!</p>
+  <div class="duel-tabs" id="dTabs">
+    <button class="on" data-d="0">3d বনাম 4s ⭐</button>
+    <button data-d="1">3d বনাম 4p ⭐</button>
+    <button data-d="2">4d বনাম 5s</button>
+    <button data-d="3">4f বনাম 5d</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="dPill">⚔️ 3d বনাম 4s · কার (n + l) কম?</div>
+    <svg id="dSvg" viewBox="0 0 400 228" aria-label="(n+l) অরবিটাল শক্তি যুদ্ধ"></svg>
+  </div>
+  <div class="box info" id="dOut">👆 সব ৪টি অরবিটাল যুদ্ধ পরীক্ষা করে দেখো কে আগে পূর্ণ হয়!</div>
+  <div class="box tip" style="font-size:0.9rem">
+    🪜 <b>অরবিটালের ক্রমবর্ধমান শক্তির ক্রম (চিত্র ৩.০৪):</b><br>
+    <b>1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d &lt; 4p &lt; 5s &lt; 4d &lt; 5p &lt; 6s &lt; 4f &lt; 5d &lt; 6p &lt; 7s &lt; 5f &lt; 6d &lt; 7p &lt; 8s</b><br>
+    📝 <b>লেখার নিয়ম (পৃ. ৫০):</b> প্রবেশ 4s-এ আগে হলেও লেখার সময় একই প্রধান শক্তিস্তর পাশাপাশি লিখবে! যেমন: <b>Fe(26) → 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²</b>।
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">✨ ধাপ ৩ · Cr(24) ও Cu(29) স্থিতিশীলতা ম্যাজিক ল্যাব (পৃ. ৫০)</span>
+  <h2>সাধারণ নিয়মের ব্যতিক্রম: ইলেকট্রন লাফ দেয় কেন?</h2>
+  <p>একই উপশক্তিস্তরের p ও d অরবিটাল <b>অর্ধপূর্ণ (p³, d⁵)</b> বা <b>সম্পূর্ণ পূর্ণ (p⁶, d¹⁰)</b> হলে সবচেয়ে <b>সুস্থিত</b> হয়! নিচে Cr(24) ও Cu(29) বেছে <b>✨ স্থিতিশীল লাফ দেখাও!</b> বাটনে চাপ দাও:</p>
+  <div class="tab2" id="exTabs">
+    <button class="on" data-ex="cr">🔥 ক্রোমিয়াম Cr(24) · d⁵ অর্ধপূর্ণ</button>
+    <button data-ex="cu">🟠 কপার Cu(29) · d¹⁰ সম্পূর্ণ পূর্ণ</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="exPill">Cr(24): সাধারণ নিয়মে 3d⁴ 4s² · কিন্তু 3d⁵ হলেই মহা-স্থিতিশীল!</div>
+    <svg id="exSvg" viewBox="0 0 400 225" aria-label="ক্রোমিয়াম ও কপারের ব্যতিক্রমী ইলেকট্রন বিন্যাস"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="jumpBtn">✨ 4s → 3d স্থিতিশীল লাফ দেখাও!</button>
+    <button id="exReset">↺ সাধারণ নিয়মে ফিরো</button>
+    <button class="slow-pill" id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+  </div>
+  <div class="box info" id="exOut">👆 Cr(24) এবং Cu(29) উভয়ের লাফ চালিয়ে দেখো (বই পৃ. ৫০-এর একক কাজ!)</div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৪ · আউফবাউ শক্তির ক্রম সাজাও</span>
+  <h2>কম শক্তি থেকে বেশি শক্তির ক্রমে প্রথম ৭টি অরবিটাল সাজাও!</h2>
+  <div id="ord1"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>উপশক্তিস্তর, (n+l) ও Cr–Cu কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>বইয়ের দুটি সবচেয়ে বেশি আসা সৃজনশীল (খ) প্রশ্ন!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বই সৃজনশীল ২-খ):</b> পটাশিয়ামের ১৯তম ইলেকট্রনটি 3d-তে না গিয়ে 4s-এ যায় কেন?</div>
+    <div class="back">ইলেকট্রন আগে কম শক্তির অরবিটালে প্রবেশ করে, যা <b>(n + l)</b>-এর মান দিয়ে নির্ধারিত হয়।<br>• <b>3d অরবিটালের জন্য:</b> n = 3, l = 2 → (n + l) = 3 + 2 = <b>5</b><br>• <b>4s অরবিটালের জন্য:</b> n = 4, l = 0 → (n + l) = 4 + 0 = <b>4</b><br>যেহেতু 4s-এর শক্তি 3d অপেক্ষা কম, তাই পটাশিয়ামের ১৯তম ইলেকট্রন 3d-তে না গিয়ে <b>4s অরবিটালে</b> প্রবেশ করে!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২ (বই পৃ. ৫০ একক কাজ):</b> Cu(29)-এর বিন্যাস 3d⁹ 4s² না হয়ে 3d¹⁰ 4s¹ হয় কেন?</div>
+    <div class="back">একই উপশক্তিস্তরের d অরবিটাল অর্ধপূর্ণ (d⁵) বা সম্পূর্ণ পূর্ণ (d¹⁰) হলে সেই ইলেকট্রন বিন্যাস অধিক <b>সুস্থিত</b> হয়। Cu(29)-এর সাধারণ বিন্যাস …3d⁹ 4s² হওয়ার কথা থাকলেও 3d অরবিটাল <b>সম্পূর্ণ পূর্ণ (3d¹⁰)</b> হয়ে স্থিতিশীলতা অর্জনের জন্য 4s থেকে ১টি ইলেকট্রন 3d-তে চলে আসে → <b>1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹</b>!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">⚖️</div>
+    <div class="coach-body">
+      <b>ইলেকট্রন বিন্যাস পুরো জয় করে ফেলেছ!</b><br>
+      এবার পাঠ ৮-এ আমরা সমাধান করব এক মজার রহস্য — ভরসংখ্যা পূর্ণসংখ্যা হওয়া সত্ত্বেও ক্লোরিনের পারমাণবিক ভর কেন <b>35.5</b>? চলো <b>আইসোটোপ ও আপেক্ষিক ভর ল্যাবে</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', tag: 'অধ্যায় ৩ · পাঠ ৭', title: 'উপশক্তিস্তর, (n+l) নিয়ম ও Cr–Cu ব্যতিক্রম', color: '#9333ea', maxStars: 4, next: 'lesson-06-isotopes-atomic-mass.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. (n + l) Energy Duel Lab ---- */
+(() => {
+  const DUELS = [
+    {
+      a: { name: '3d', n: 3, l: 2 }, b: { name: '4s', n: 4, l: 0 }, win: 'b',
+      why: '🎯 <b>4s জয়ী (আগে ভরে)!</b> 3d-এর (n+l) = 3+2 = <b>5</b>, কিন্তু 4s-এর (n+l) = 4+0 = <b>4</b>! তাই 4s কম শক্তিসম্পন্ন — K(19) ও Ca(20)-এর ইলেকট্রন আগে 4s-এ ঢোকে!'
+    },
+    {
+      a: { name: '3d', n: 3, l: 2 }, b: { name: '4p', n: 4, l: 1 }, win: 'a',
+      why: '⚖️ <b>টাই-ব্রেকার! 3d জয়ী!</b> 3d (3+2=<b>5</b>) এবং 4p (4+1=<b>5</b>) উভয়ের (n+l) সমান! কিন্তু 3d-তে <b>n = 3</b>, যা 4p-এর <b>n = 4</b> থেকে কম — তাই 3d-তে ইলেকট্রন আগে প্রবেশ করবে!'
+    },
+    {
+      a: { name: '4d', n: 4, l: 2 }, b: { name: '5s', n: 5, l: 0 }, win: 'b',
+      why: '🎯 <b>5s জয়ী!</b> 4d-এর (n+l) = 4+2 = <b>6</b>, আর 5s-এর (n+l) = 5+0 = <b>5</b>! কম (n+l) হওয়ায় 5s আগে পূর্ণ হয়!'
+    },
+    {
+      a: { name: '4f', n: 4, l: 3 }, b: { name: '5d', n: 5, l: 2 }, win: 'a',
+      why: '⚖️ <b>টাই-ব্রেকার! 4f জয়ী!</b> 4f (4+3=<b>7</b>) ও 5d (5+2=<b>7</b>) সমান, কিন্তু 4f-এর <b>n = 4</b> কম হওয়ায় 4f অরবিটাল আগে পূর্ণ হয়!'
+    }
+  ];
+  const seen = new Set();
+
+  function showD(idx) {
+    seen.add(idx);
+    const d = DUELS[idx];
+    document.querySelectorAll('#dTabs button').forEach((b, k) => b.classList.toggle('on', k === idx));
+    const sa = d.a.n + d.a.l, sb = d.b.n + d.b.l;
+    const wA = d.win === 'a';
+    const card = (o, x, sum, isWin) => `
+      <rect x="${x}" y="38" width="144" height="148" rx="18" fill="${isWin ? '#f0fdf4' : '#fef2f2'}" stroke="${isWin ? '#16a34a' : '#fca5a5'}" stroke-width="${isWin ? 3 : 2}"/>
+      <text x="${x + 72}" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="${isWin ? '#15803d' : '#991b1b'}">${o.name}</text>
+      <text x="${x + 72}" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">n = ${BN(o.n)}, l = ${BN(o.l)}</text>
+      <rect x="${x + 22}" y="112" width="100" height="28" rx="10" fill="${isWin ? '#dcfce7' : '#fee2e2'}"/>
+      <text x="${x + 72}" y="131" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isWin ? '#166534' : '#991b1b'}">n + l = ${BN(sum)}</text>
+      <text x="${x + 72}" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isWin ? '#16a34a' : '#dc2626'}">${isWin ? '🏆 কম শক্তি · আগে ভরে!' : '⬆️ বেশি শক্তি · পরে ভরে'}</text>
+    `;
+    $('dSvg').innerHTML = `
+      <rect x="10" y="10" width="380" height="206" rx="18" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2"/>
+      ${card(d.a, 28, sa, wA)}
+      <text x="200" y="118" text-anchor="middle" font-size="20" font-weight="800" fill="#9333ea">${wA ? '<' : '>'}</text>
+      ${card(d.b, 228, sb, !wA)}
+      <g id="dFx"></g>
+    `;
+    M.burst($('dFx'), wA ? 100 : 300, 66, { count: 10, dist: 28, colors: ['#16a34a', '#fde047', '#9333ea'] });
+    $('dPill').textContent = `🏆 ${d.a.name} বনাম ${d.b.name} → ${wA ? d.a.name : d.b.name} আগে পূর্ণ হবে!`;
+    $('dPill').classList.toggle('done', seen.size === 4);
+    L.say($('dOut'), d.why, 'good');
+    if (seen.size === 4) L.win('nlrule', '(n+l) শক্তি যুদ্ধ জয়!');
+  }
+
+  $('dTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-d]');
+    if (!b) return;
+    L.pop(); showD(+b.dataset.d);
+  });
+  showD(0);
+})();
+
+/* ---- 3. Cr(24) & Cu(29) Stability Jump Lab ---- */
+(() => {
+  let cur = 'cr', jumped = false, slow = false;
+  const doneEx = new Set();
+  const ch = M.choreo(() => slow);
+
+  function drawEx() {
+    const isCr = cur === 'cr';
+    const dCount = isCr ? (jumped ? 5 : 4) : (jumped ? 10 : 9);
+    const sCount = jumped ? 1 : 2;
+    const boxes = [];
+    for (let i = 0; i < 5; i++) {
+      const bx = 30 + i * 48;
+      const up = dCount > i;
+      const dn = dCount > i + 5;
+      boxes.push(`
+        <rect x="${bx}" y="76" width="42" height="52" rx="8" fill="${jumped ? '#f0fdf4' : '#fff'}" stroke="${jumped ? '#16a34a' : '#9333ea'}" stroke-width="2.2"/>
+        ${up ? `<text x="${bx + 14}" y="110" font-size="22" font-weight="800" fill="#2563eb">↑</text>` : ''}
+        ${dn ? `<text x="${bx + 28}" y="110" font-size="22" font-weight="800" fill="#db2777">↓</text>` : ''}
+      `);
+    }
+    const cfg = isCr
+      ? (jumped ? 'Cr(24): 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹ ✅' : 'Cr(24) স্বাভাবিক: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴ 4s² ❌')
+      : (jumped ? 'Cu(29): 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹ ✅' : 'Cu(29) স্বাভাবিক: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹ 4s² ❌');
+
+    $('exSvg').innerHTML = `
+      <rect x="10" y="10" width="380" height="190" rx="18" fill="#f8fafc" stroke="${jumped ? '#16a34a' : '#cbd5e1'}" stroke-width="2.2"/>
+      <rect x="100" y="20" width="200" height="26" rx="13" fill="${jumped ? '#16a34a' : '#f59e0b'}"/>
+      <text x="200" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${jumped ? (isCr ? '✨ 3d⁵ অর্ধপূর্ণ — মহা-স্থিতিশীল!' : '✨ 3d¹⁰ সম্পূর্ণ পূর্ণ — মহা-স্থিতিশীল!') : (isCr ? '⚠️ 3d⁴ অস্থিতিশীল (১টি বাকি!)' : '⚠️ 3d⁹ অস্থিতিশীল (১টি বাকি!)')}</text>
+      <!-- 3d 5 orbitals -->
+      ${boxes.join('')}
+      <text x="148" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#6d28d9">3d${isCr ? (jumped ? '⁵' : '⁴') : (jumped ? '¹⁰' : '⁹')}</text>
+      <!-- 4s box -->
+      <rect x="312" y="76" width="52" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="328" y="110" font-size="22" font-weight="800" fill="#2563eb">↑</text>
+      ${sCount === 2 ? `<text x="346" y="110" font-size="22" font-weight="800" fill="#db2777">↓</text>` : ''}
+      <text x="338" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">4s${sCount === 2 ? '²' : '¹'}</text>
+      <!-- Guide arc -->
+      ${!jumped ? '<path d="M 340 72 Q 290 44 246 72" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 4" class="flow-dash"/>' : ''}
+      <g id="flyE"></g>
+      <g id="exFx"></g>
+      <text x="200" y="216" text-anchor="middle" font-size="12" font-weight="800" fill="${jumped ? '#15803d' : '#92400e'}">${cfg}</text>
+    `;
+    $('exPill').textContent = cfg;
+    $('exPill').classList.toggle('done', doneEx.size === 2);
+  }
+
+  $('exTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-ex]');
+    if (!b) return;
+    ch.clear(); cur = b.dataset.ex; jumped = false; L.pop();
+    document.querySelectorAll('#exTabs button').forEach(x => x.classList.toggle('on', x === b));
+    drawEx();
+  });
+  $('jumpBtn').onclick = () => {
+    if (jumped) return;
+    ch.clear(); drawEx();
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('r', '8'); dot.setAttribute('fill', '#db2777'); dot.setAttribute('stroke', '#fff'); dot.setAttribute('stroke-width', '2');
+    $('flyE').appendChild(dot);
+    L.pop();
+    ch.track(M.flyArc(dot, { x: 348, y: 102 }, { x: 243, y: 102 }, {
+      duration: 680, arc: 46, trail: $('exFx'), color: '#db2777', endColor: '#16a34a', slow,
+      onDone: () => {
+        jumped = true; doneEx.add(cur); L.good(); drawEx();
+        M.burst($('exFx'), 243, 102, { count: 14, dist: 34 });
+        L.say($('exOut'), cur === 'cr'
+          ? '🔥 <b>Cr(24) সফল!</b> 4s থেকে ১টি ইলেকট্রন 3d-তে গিয়ে <b>3d⁵ অর্ধপূর্ণ</b> সুস্থিত বিন্যাস তৈরি করেছে: <b>1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹</b>!'
+          : '🟠 <b>Cu(29) সফল!</b> 4s থেকে ১টি ইলেকট্রন 3d-তে গিয়ে <b>3d¹⁰ সম্পূর্ণ পূর্ণ</b> সুস্থিত বিন্যাস তৈরি করেছে: <b>1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹</b>!', 'good');
+        if (doneEx.size === 2) L.win('crcu', 'Cr ও Cu ব্যতিক্রম জয়!');
+      }
+    }));
+  };
+  $('exReset').onclick = () => { ch.clear(); jumped = false; L.pop(); drawEx(); };
+  $('slowBtn').onclick = () => {
+    slow = !slow; L.pop();
+    $('slowBtn').classList.toggle('on', slow);
+    $('slowBtn').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+  };
+  drawEx();
+})();
+
+/* ---- 4. Order Drill ---- */
+L.order($('ord1'), {
+  key: 'ord1',
+  items: ['1s', '2s', '2p', '3s', '3p', '4s (আগে!)', '3d (পরে!)']
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    '(বইয়ের নমুনা প্রশ্ন ১) পরমাণুর N শেলে কয়টি উপশক্তিস্তর থাকে?',
+    ['৪টি (4s, 4p, 4d, 4f)', '১টি', '২টি', '৩টি'],
+    'N শেলের জন্য n = 4, তাই l = 0, 1, 2, 3 — মোট ৪টি উপশক্তিস্তর (4s, 4p, 4d, 4f)! (উত্তর: ঘ)',
+    'প্রধান শক্তিস্তর n = 4 হলে l-এর মান 0 থেকে (n−1) পর্যন্ত কয়টি হয়?'
+  ],
+  [
+    'd এবং f উপশক্তিস্তরে সর্বোচ্চ ইলেকট্রন ধারণক্ষমতা যথাক্রমে কত?',
+    ['১০টি এবং ১৪টি', '২টি এবং ৬টি', '৬টি এবং ১০টি', '৮টি এবং ১৮টি'],
+    '2(2l+1) সূত্র অনুযায়ী: s(l=0) = ২, p(l=1) = ৬, d(l=2) = ১০ এবং f(l=3) = ১৪টি!',
+    'd-এর জন্য l = 2 এবং f-এর জন্য l = 3 বসিয়ে 2(2l+1) হিসাব করো!'
+  ],
+  [
+    '3d এবং 4p অরবিটালের (n+l) মান সমান (৫) হওয়া সত্ত্বেও কোনটিতে ইলেকট্রন আগে প্রবেশ করবে?',
+    ['3d অরবিটালে (কারণ n = 3 কম)', '4p অরবিটালে (কারণ n = 4 বেশি)', 'দুটিতে একসাথে', 'কোনোটিতে নয়'],
+    'বই পৃ. ৪৯: দুটি অরবিটালের (n+l) সমান হলে যার n-এর মান কম (3d) তার শক্তি কম এবং তাতে ইলেকট্রন আগে প্রবেশ করে!',
+    'সমান (n+l) হলে টাই-ব্রেকারে n-এর কম মান নাকি বেশি মান জিতে?'
+  ],
+  [
+    'ক্রোমিয়াম Cr(24)-এর সঠিক ইলেকট্রন বিন্যাস কোনটি?',
+    ['1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴ 4s²', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶', '1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹'],
+    '3d⁵ অর্ধপূর্ণ অবস্থায় অধিক স্থিতিশীল হওয়ায় 4s থেকে ১টি ইলেকট্রন 3d-তে যায় → 3d⁵ 4s¹!',
+    'd অরবিটাল অর্ধপূর্ণ হতে কয়টি ইলেকট্রন লাগে?'
+  ]
+], 'q1', 'উপশক্তিস্তর ও (n+l) কুইজ জয়!');
+</script>
+</body>
+</html>
