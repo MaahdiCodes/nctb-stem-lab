@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: ৪টি বিশেষ বিক্রিয়া (আর্দ্র বিশ্লেষণ, পানিযোজন, সমানুকরণ ও পলিমার)</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #e9d5ff; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #9333ea; color: #fff; border-color: #6b21a8; }
+  .hyd-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 10px 0; background: #fff; border-radius: 12px; overflow: hidden; border: 1.5px solid #d8b4fe; }
+  .hyd-tbl th, .hyd-tbl td { padding: 7px 8px; text-align: center; border-bottom: 1px solid #f3e8ff; border-right: 1px solid #f3e8ff; }
+  .hyd-tbl th { background: #faf5ff; color: #6b21a8; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .cmp-box { background: #faf5ff; border: 1.5px solid #c084fc; border-radius: 14px; padding: 10px 12px; margin: 10px 0; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧬 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১৫৬–১৫৭)</span>
+  <h2>একই অণু ভেঙে না গিয়েই নতুন যৌগ হয়ে যায় — কীভাবে?</h2>
+  <p>অ্যামোনিয়াম সায়ানেট (<b>NH4CNO</b>) আর ইউরিয়া (<b>H2N-CO-NH2</b>) — দুটোতেই পরমাণু সংখ্যা হুবহু এক (<b>H4N2CO</b>)! তবু অ্যামোনিয়াম সায়ানেটকে তাপ দিলেই ভেতরের পরমাণুগুলো নতুন করে সেজে গিয়ে তৈরি হয় <b>ইউরিয়া</b>! এটিই <b>সমানুকরণ</b> — অধ্যায় ৭.৩-এর ৪টি বিশেষ বিক্রিয়ার একটি!</p>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো:</b> <b>AlCl3(s) + 3H2O(l) -> Al(OH)3(s) + 3HCl(aq)</b> — এখানে পানি (H2O) বিক্রিয়ক হিসেবে বিক্রিয়া করছে, আবার অদ্রবণীয় সাদা <b>Al(OH)3</b>-ও তৈরি হচ্ছে! এটি কোন বিক্রিয়া?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">শুধু দহন বিক্রিয়া</button>
+      <button id="g2">এটি একাধারে আর্দ্র বিশ্লেষণ (Hydrolysis) এবং অধঃক্ষেপণ বিক্রিয়া!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি ৭.৩ অনুচ্ছেদের ৪টি বিশেষ বিক্রিয়া — <b>আর্দ্র বিশ্লেষণ</b>, <b>পানিযোজন (৫টি কেলাস লবণ!)</b>, <b>সমানুকরণ (ইউরিয়া)</b> এবং <b>পলিমারকরণ (ইথিলিন → পলিথিন)</b> হাতে-কলমে আয়ত্ত করবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🏛️ পাতা ২ · ৪টি বিশেষ বিক্রিয়া মিউজিয়াম (৭.৩, পৃ. ১৫৬–১৫৭)</span>
+  <h2>প্রতিটি বিশেষ বিক্রিয়া চালিয়ে তাদের চমৎকারিত্ব দেখো!</h2>
+  <div class="lab-stage">
+    <div class="pill-row" id="spBtns"></div>
+    <svg id="spSvg" viewBox="0 0 380 208" aria-label="৪টি বিশেষ বিক্রিয়া মিউজিয়াম"></svg>
+  </div>
+  <div class="box info" id="spNote">👆 চারটি স্টেশনই (আর্দ্র বিশ্লেষণ, পানিযোজন, সমানুকরণ ও পলিমারকরণ) ঘুরে দেখো!</div>
+
+  <div class="cmp-box">
+    <b>💡 দারুণ পার্থক্য (পৃ. ১৫৭):</b> পানিযোজন বিক্রিয়া দেখতে সংযোজন বিক্রিয়ার মতো হলেও — <b>সংযোজন বিক্রিয়ায় ইলেকট্রনের আদান-প্রদান ঘটে (রেডক্স), কিন্তু পানিযোজনে কোনো ইলেকট্রন আদান-প্রদান ঘটে না!</b>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">💎 পাতা ৩ · ৫টি কেলাস লবণের পানিযোজন তালিকা ও জোড়া মেলানো (পৃ. ১৫৬–১৫৭)</span>
+  <h2>বইয়ের সব ৫টি হাইড্রেট লবণে কত অণু কেলাস পানি থাকে?</h2>
+  <table class="hyd-tbl">
+    <thead><tr><th>অনার্দ্র লবণ</th><th>+ কেলাস পানি</th><th>পানিযোজিত কেলাস (হাইড্রেট)</th><th>রাসায়নিক নাম</th></tr></thead>
+    <tbody>
+      <tr><td><b>CuSO4</b></td><td>+ 5H2O</td><td><b>CuSO4·5H2O</b></td><td>পেন্টা হাইড্রেট কপার সালফেট (তুঁতে)</td></tr>
+      <tr><td><b>ZnSO4</b></td><td>+ 7H2O</td><td><b>ZnSO4·7H2O</b></td><td>হেপ্টা হাইড্রেট জিংক সালফেট</td></tr>
+      <tr><td><b>FeSO4</b></td><td>+ 7H2O</td><td><b>FeSO4·7H2O</b></td><td>হেপ্টা হাইড্রেট ফেরাস সালফেট</td></tr>
+      <tr><td><b>CaCl2</b></td><td>+ 6H2O</td><td><b>CaCl2·6H2O</b></td><td>হেক্সা হাইড্রেট ক্যালসিয়াম ক্লোরাইড</td></tr>
+      <tr><td><b>MgCl2</b></td><td>+ 7H2O</td><td><b>MgCl2·7H2O</b></td><td>হেপ্টা হাইড্রেট ম্যাগনেসিয়াম ক্লোরাইড</td></tr>
+    </tbody>
+  </table>
+  <p class="tip">👆 জোড়া মেলাও: বিক্রিয়া ↔ বিশেষ বিক্রিয়ার নাম!</p>
+  <div id="matchSp"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (কেলাস পানি ও পলিমার শর্ত)</span>
+  <h2>সংখ্যা ও সংকেত নিজে যাচাই করো!</h2>
+  <div id="solve6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার বিশেষ বিক্রিয়ার দখল!</h2>
+  <div id="q6"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভোলারের ইউরিয়া সংশ্লেষণ (১৮২৮) কীভাবে জৈব রসায়নের ইতিহাস বদলে দিল!</summary>
+    <p>১৮২৮ সালের আগে বিজ্ঞানীরা বিশ্বাস করতেন «প্রাণশক্তি (Vital Force)» ছাড়া ল্যাবে কখনো জৈব যৌগ বানানো যাবে না। কিন্তু জার্মান রসায়নবিদ <b>ফ্রেডরিখ ভোলার (Friedrich Wöhler)</b> অজৈব লবণ <b>অ্যামোনিয়াম সায়ানেট (NH4CNO)</b>-কে শুধু তাপ দিয়েই সমানুকরণ বিক্রিয়ার মাধ্যমে প্রাণিদেহের জৈব যৌগ <b>ইউরিয়া (H2N-CO-NH2)</b> বানিয়ে দেখান! সেই থেকেই আধুনিক জৈব রসায়নের (Organic Chemistry) জন্ম!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সৃজনশীল ২ক (পৃ. ১৬৭): <b>“সমানুকরণ বিক্রিয়া কাকে বলে?”</b> উদাহরণসহ (NH4CNO → ইউরিয়া) মনে মনে বুঝিয়ে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (সৃজনশীল ২ক):</b> দুটি যৌগের <b>আণবিক সংকেত একই</b> কিন্তু <b>গাঠনিক সংকেত ভিন্ন</b> হলে তাদেরকে পরস্পরের <b>সমানু (Isomer)</b> বলে, এবং একটি সমানু থেকে অপর একটি সমানু তৈরির বিক্রিয়াকে <b>সমানুকরণ (Isomerisation) বিক্রিয়া</b> বলে। যেমন: অ্যামোনিয়াম সায়ানেট (<b>NH4CNO</b>)-কে তাপ দিলে তা এর সমানু ইউরিয়া (<b>H2N-CO-NH2</b>)-তে পরিণত হয়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-05-real-life-rust.html">পরের পাঠ: বাস্তব জীবনের বিক্রিয়া ও ক্ষয়রোধ (মরিচা, এন্টাসিড, চুন ও বালি) →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l4', title: '৪টি বিশেষ বিক্রিয়া (আর্দ্র বিশ্লেষণ, পানিযোজন, সমানুকরণ ও পলিমার)', tag: 'অধ্যায় ৭ · মূল পাঠ ৩ (পৃ. ১৫৬–১৫৭)', color: '#9333ea', maxStars: 4, next: 'lesson-05-real-life-rust.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 দহনে তো O2 লাগে! এখানে পানি (H2O) বিক্রিয়ক হিসেবে বিক্রিয়া করছে (আর্দ্র বিশ্লেষণ) এবং অদ্রবণীয় Al(OH)3 তলানি পড়ছে (অধঃক্ষেপণ)!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম ঠিক! বইয়ের পৃ. ১৫৬-এ স্পষ্ট বলা আছে: AlCl3 + 3H2O ⟶ Al(OH)3↓ + 3HCl বিক্রিয়াটিকে <b>আর্দ্র বিশ্লেষণ</b> ও <b>অধঃক্ষেপণ</b> উভয়ই বলা যায়!', 'good');
+};
+
+/* Page 2: 4 Special Reactions Museum */
+const SPS = [
+  {
+    id: 'hydro', label: '১. আর্দ্র বিশ্লেষণ (Hydrolysis)',
+    eq: 'SiCl4 + 4H2O -> Si(OH)4 + 4HCl  ·  AlCl3 + 3H2O -> Al(OH)3↓ + 3HCl',
+    visual: `
+      <rect x="24" y="54" width="112" height="58" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="80" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">AlCl₃ + 3H₂O</text>
+      <text x="80" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">পানি বিক্রিয়ক!</text>
+      <text x="166" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#9333ea">⟶</text>
+      <rect x="196" y="54" width="160" height="58" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="276" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">Al(OH)₃↓ + 3HCl</text>
+      <text x="276" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">অদ্রবণীয় সাদা অধঃক্ষেপ!</text>
+    `,
+    cap: 'বিক্রিয়ক হিসেবে পানি অন্য যৌগকে বিশ্লেষিত করে নতুন উৎপাদ বানায়',
+    note: 'পৃ. ১৫৬: পানি বিক্রিয়ক হিসেবে অন্য কোনো যৌগের সাথে বিক্রিয়া করে উৎপাদ বানালে তা <b>আর্দ্র বিশ্লেষণ</b>! SiCl4 ও AlCl3-এর আর্দ্র বিশ্লেষণে অদ্রবণীয় হাইড্রক্সাইড তৈরি হয়।'
+  },
+  {
+    id: 'hydr', label: '২. পানিযোজন (Hydration)',
+    eq: 'CuSO4 (সাদা) + 5H2O -> CuSO4·5H2O (নীল কেলাস)',
+    visual: `
+      <rect x="24" y="54" width="112" height="58" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+      <text x="80" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">CuSO₄ + 5H₂O</text>
+      <text x="80" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">সাদা অনার্দ্র লবণ</text>
+      <text x="166" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#2563eb">⟶</text>
+      <rect x="196" y="54" width="160" height="58" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="276" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">CuSO₄·5H₂O 💎</text>
+      <text x="276" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">নীল কেলাস (৫ অণু পানি!)</text>
+    `,
+    cap: 'আয়নিক যৌগ কেলাস গঠনে ১ বা একাধিক পানি অণু যুক্ত করে (ইলেকট্রন লেনদেন হয় না!)',
+    note: 'পৃ. ১৫৬–১৫৭: আয়নিক যৌগ কেলাস গঠনের জন্য যে পানি অণু যুক্ত করে তাকে <b>কেলাস পানি</b> বলে! যেমন CuSO4·5H2O, ZnSO4·7H2O, FeSO4·7H2O, CaCl2·6H2O, MgCl2·7H2O।'
+  },
+  {
+    id: 'iso', label: '৩. সমানুকরণ (Isomerisation)',
+    eq: 'NH4CNO (অ্যামোনিয়াম সায়ানেট) -D-> H2N-CO-NH2 (ইউরিয়া)',
+    visual: `
+      <rect x="24" y="54" width="130" height="58" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="89" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">NH₄CNO</text>
+      <text x="89" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">সংকেত: H₄N₂CO</text>
+      <text x="184" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">তাপ Δ</text>
+      <text x="184" y="93" text-anchor="middle" font-size="20" font-weight="800" fill="#dc2626">⟶</text>
+      <rect x="214" y="54" width="142" height="58" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="285" y="77" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">H₂N–CO–NH₂</text>
+      <text x="285" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">একই সংকেত: H₄N₂CO!</text>
+    `,
+    cap: 'আণবিক সংকেত একই (H₄N₂CO), শুধু গাঠনিক বিন্যাস বদলে নতুন সমানু ইউরিয়া!',
+    note: 'পৃ. ১৫৭: দুটি যৌগের আণবিক সংকেত এক কিন্তু গাঠনিক সংকেত ভিন্ন হলে তারা <b>সমানু</b>। অ্যামোনিয়াম সায়ানেটকে তাপ দিলেই সমানুকরণ হয়ে ইউরিয়া তৈরি হয়!'
+  },
+  {
+    id: 'poly', label: '৪. পলিমারকরণ (Polymerization)',
+    eq: 'n(CH2=CH2) [ইথিলিন] —200°C, 1000 atm, O2→ (–CH2–CH2–)n [পলিথিন]',
+    visual: `
+      <rect x="18" y="54" width="114" height="58" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+      <text x="75" y="77" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9d174d">n (CH₂=CH₂)</text>
+      <text x="75" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#be185d">মনোমার (ইথিলিন)</text>
+      <text x="164" y="73" text-anchor="middle" font-size="9" font-weight="800" fill="#6b21a8">O₂ · 200°C</text>
+      <text x="164" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#9333ea">⟶</text>
+      <text x="164" y="103" text-anchor="middle" font-size="9" font-weight="800" fill="#6b21a8">1000 atm</text>
+      <rect x="196" y="54" width="166" height="58" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="279" y="77" text-anchor="middle" font-size="12.5" font-weight="800" fill="#581c87">(–CH₂–CH₂–)ₙ</text>
+      <text x="279" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#6b21a8">বৃহৎ পলিমার (পলিথিন!)</text>
+    `,
+    cap: 'অসংখ্য ক্ষুদ্র মনোমার অণু উচ্চ তাপ (200°C), চাপ (1000 atm) ও O₂ প্রভাবকে জুড়ে পলিমার হয়',
+    note: 'পৃ. ১৫৭: অসংখ্য ক্ষুদ্র মনোমার (ইথিলিন) <b>200°C, 1000 atm ও O2 প্রভাবকের</b> উপস্থিতিতে যুক্ত হয়ে বৃহৎ পলিমার <b>পলিথিন</b> তৈরি করে!'
+  }
+];
+
+const spBtns = L.$('spBtns'), spSvg = L.$('spSvg');
+const seenSp = new Set();
+
+function drawSp(s) {
+  spSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="208" rx="16" fill="#faf5ff"/>
+    <rect x="14" y="10" width="352" height="26" rx="13" fill="#9333ea"/>
+    <text x="190" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#fff">${L.f(s.eq)}</text>
+    ${s.visual}
+    <rect x="20" y="132" width="340" height="56" rx="12" fill="#fff" stroke="#d8b4fe" stroke-width="1.6"/>
+    <text x="190" y="156" text-anchor="middle" font-size="12" font-weight="800" fill="#581c87">${s.label}</text>
+    <text x="190" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${s.cap}</text>
+    <g id="spFx"></g>
+  `;
+  M.burst(spSvg.querySelector('#spFx'), 278, 84, { count: 10, dist: 32, colors: ['#9333ea', '#16a34a', '#facc15'] });
+  L.say(L.$('spNote'), '🧬 ' + L.f(s.note), 'info');
+}
+
+SPS.forEach((s, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), s.label);
+  b.onclick = () => {
+    spBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawSp(s);
+    seenSp.add(s.id);
+    if (seenSp.size >= 4) L.star('spLab', 'বিশেষ বিক্রিয়া মিউজিয়াম জয়!');
+  };
+  spBtns.append(b);
+});
+drawSp(SPS[0]);
+seenSp.add(SPS[0].id);
+
+/* Page 3: L.match */
+L.match(L.$('matchSp'), {
+  pairs: [
+    ['AlCl3 + 3H2O ⟶ Al(OH)3↓ + 3HCl', 'আর্দ্র বিশ্লেষণ (ও অধঃক্ষেপণ)'],
+    ['CuSO4 + 5H2O ⟶ CuSO4·5H2O', 'পানিযোজন (Hydration)'],
+    ['NH4CNO —Δ⟶ H2N–CO–NH2', 'সমানুকরণ (Isomerisation)'],
+    ['n(CH2=CH2) ⟶ (–CH2–CH2–)n', 'পলিমারকরণ (Polymerization)'],
+    ['CaCl2 + 6H2O ⟶ CaCl2·6H2O', 'হেক্সা হাইড্রেট কেলাস গঠন']
+  ],
+  key: 'matchSp'
+});
+
+/* Page 4: Active L.solve */
+L.solve(L.$('solve6'), [
+  {
+    q: 'হেক্সা হাইড্রেট ক্যালসিয়াম ক্লোরাইডে (<b>CaCl2·___H2O</b>) কত অণু কেলাস পানি থাকে? (পৃ. ১৫৭)',
+    ans: 6, unit: 'অণু H2O', placeholder: 'যেমন: 6',
+    hint: 'হেক্সা (Hexa) মানে কত?',
+    work: '<b>CaCl2·6H2O</b> — ৬ অণু কেলাস পানি!'
+  },
+  {
+    q: '<b>ZnSO4·___H2O</b> এবং <b>FeSO4·___H2O</b> — উভয় হেপ্টা হাইড্রেটে কত অণু কেলাস পানি থাকে?',
+    ans: 7, unit: 'অণু H2O', placeholder: 'যেমন: 7',
+    hint: 'হেপ্টা (Hepta) মানে কত?',
+    work: 'ZnSO4·7H2O, FeSO4·7H2O (এবং MgCl2·7H2O) — সবগুলোতে <b>৭ অণু</b> কেলাস পানি!'
+  },
+  {
+    q: 'ইথিলিন থেকে পলিথিন তৈরির পলিমারকরণ বিক্রিয়ায় চাপ কত <b>atm</b> লাগে? (পৃ. ১৫৭)',
+    ans: 1000, unit: 'atm', placeholder: 'যেমন: 1000',
+    hint: 'পৃ. ১৫৭: তাপমাত্রা 200°C, প্রভাবক O2, আর চাপ অনেক বেশি (হাজারের ঘরে)!',
+    work: '200°C তাপমাত্রা, <b>1000 atm</b> চাপ ও সামান্য O2 প্রভাবক!'
+  },
+  {
+    q: 'পলিথিন পলিমার তৈরির ক্ষুদ্র <b>মনোমার</b> অণুটির সংকেত কী? (পৃ. ১৫৭)',
+    ans: 'C2H4', accept: ['c2h4', 'ch2=ch2', 'CH2=CH2', 'ইথিলিন', 'ইথিন'], placeholder: 'যেমন: C2H4 বা CH2=CH2',
+    hint: 'ইথিলিন বা ইথিনের সংকেত লেখো!',
+    work: 'ইথিলিন (<b>CH2=CH2 বা C2H4</b>) হলো পলিথিনের মনোমার!'
+  }
+], 'solve6', 'বিশেষ বিক্রিয়া সমাধান জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q6'), [
+  [
+    'অ্যামোনিয়াম সায়ানেট (NH4CNO)-কে তাপ দিয়ে ইউরিয়া (H2N-CO-NH2) তৈরি কোন ধরনের বিক্রিয়া? (পৃ. ১৫৭)',
+    ['সমানুকরণ বিক্রিয়া', 'পানিযোজন বিক্রিয়া', 'আর্দ্র বিশ্লেষণ', 'পলিমারকরণ'],
+    'দুটি যৌগের আণবিক সংকেত একই (H4N2CO) কিন্তু গাঠনিক সংকেত ভিন্ন — তাই এটি <b>সমানুকরণ (Isomerisation)</b> বিক্রিয়া!',
+    'সংকেত এক, গঠন আলাদা — এর নাম কী?'
+  ],
+  [
+    'পানিযোজন বিক্রিয়া ও সংযোজন বিক্রিয়ার মধ্যে প্রধান পার্থক্য কী? (পৃ. ১৫৭)',
+    ['সংযোজনে ইলেকট্রন আদান-প্রদান ঘটে, কিন্তু পানিযোজনে ঘটে না', 'পানিযোজনে উচ্চ চাপ 1000 atm লাগে', 'সংযোজনে সবসময় পানি যুক্ত হয়', 'দুটোর মধ্যে কোনো পার্থক্য নেই'],
+    'বই পৃ. ১৫৭: পানিযোজন দেখতে সংযোজনের মতো হলেও <b>পানিযোজনে ইলেকট্রনের আদান-প্রদান ঘটে না</b>!',
+    'রেডক্স বনাম নন-রেডক্সের দিক থেকে ভাবো!'
+  ],
+  [
+    'ইথিলিন থেকে পলিথিন তৈরির পলিমারকরণ বিক্রিয়ায় কোনটি প্রভাবক হিসেবে কাজ করে? (পৃ. ১৫৭)',
+    ['সামান্য অক্সিজেন (O2)', 'আয়রন চূর্ণ (Fe)', 'ভ্যানাডিয়াম পেন্টাক্সাইড (V2O5)', 'নিকেল (Ni)'],
+    'বই পৃ. ১৫৭: 1000 atm চাপ, 200°C তাপমাত্রা ও <b>O2 প্রভাবকের</b> উপস্থিতিতে ইথিলিন থেকে পলিথিন তৈরি হয়!',
+    'পৃষ্ঠা ১৫৭-এর শেষ সমীকরণের তীরের উপরে কী লেখা আছে?'
+  ],
+  [
+    'SiCl4 + 4H2O ⟶ Si(OH)4 + 4HCl — এটি কোন ধরনের বিক্রিয়া? (পৃ. ১৫৬)',
+    ['আর্দ্র বিশ্লেষণ (পানি বিশ্লেষণ)', 'পানিযোজন', 'সমানুকরণ', 'প্রতিস্থাপন'],
+    'পানি বিক্রিয়ক হিসেবে SiCl4-কে ভেঙে নতুন যৌগ তৈরি করেছে — তাই এটি <b>আর্দ্র বিশ্লেষণ (Hydrolysis)</b>!',
+    'এখানে পানি শুধু কেলাস হিসেবে যুক্ত হয়নি, বরং যৌগটিকে ভেঙে নতুন উৎপাদ বানিয়েছে!'
+  ]
+], 'q6', 'বিশেষ বিক্রিয়া কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: ভৌত-রাসায়নিক পরিবর্তন, দিক ও তাপ (ΔH)</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #fecaca; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #dc2626; color: #fff; border-color: #991b1b; }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cmp-card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px; }
+  .cmp-card h4 { margin: 0 0 6px; font-size: 0.98rem; color: #b91c1c; }
+  .eq-banner {
+    background: linear-gradient(135deg, #fee2e2, #fef3c7);
+    border: 2px solid #f87171; border-radius: 16px; padding: 11px 12px; text-align: center;
+    font-weight: 800; color: #7f1d1d; font-size: 0.98rem; margin: 10px 0;
+  }
+  @media (max-width: 520px) { .cmp-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔥 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১৪৪–১৪৫)</span>
+  <h2>বরফ গলা আর গ্যাস জ্বলা — মূল পার্থক্যটা কোথায়?</h2>
+  <p>কঠিন বরফ গলে তরল পানি হয়, আর পানি ফুটলে হয় জলীয় বাষ্প — তিনটিরই সংকেত কিন্তু <b>H2O</b>! শুধু বাহ্যিক অবস্থা বদলেছে, অভ্যন্তরীণ রাসায়নিক গঠন বদলায়নি — তাই এটা <b>ভৌত পরিবর্তন (৭.১.১)</b>। কিন্তু মিথেন গ্যাস (<b>CH4</b>) পোড়ালে পুরোনো বন্ধন ভেঙে নতুন বন্ধন গড়ে সম্পূর্ণ ভিন্নধর্মী <b>CO2 ও H2O</b> তৈরি হয় — এটাই <b>রাসায়নিক পরিবর্তন বা রাসায়নিক বিক্রিয়া (৭.১.২)</b>!</p>
+
+  <div class="cmp-grid">
+    <div class="cmp-card">
+      <h4>🧊 ভৌত পরিবর্তন</h4>
+      <p style="margin:0;font-size:0.9rem">অভ্যন্তরীণ গঠন অপরিবর্তিত, শুধু বাহ্যিক অবস্থা বদলায় (বরফ ⇌ পানি ⇌ বাষ্প)। নতুন পদার্থ তৈরি হয় না।</p>
+    </div>
+    <div class="cmp-card">
+      <h4>💥 রাসায়নিক পরিবর্তন</h4>
+      <p style="margin:0;font-size:0.9rem">পুরোনো বন্ধন ভেঙে নতুন বন্ধন তৈরি হয়ে সম্পূর্ণ ভিন্নধর্মী নতুন পদার্থ গঠিত হয় (CH4 + 2O2 → CO2 + 2H2O)।</p>
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (সংক্ষিপ্ত প্রশ্ন ১, পৃ. ১৬৭!):</b> ক্যালসিয়াম কার্বনেটকে (<b>CaCO3</b>) তাপ দিলে CaO ও CO2 গ্যাস তৈরি হয়। খোলা পাত্রে তাপ দিলে এটি একমুখী, কিন্তু <b>ঢাকনা বন্ধ (আবদ্ধ) পাত্রে</b> তাপ দিলে কী হবে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">তখনও একমুখীই থাকবে</button>
+      <button id="g2">CO2 উড়ে যেতে পারবে না বলে CaO-এর সাথে মিশে আবার CaCO3 বানাবে — অর্থাৎ উভমুখী!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>ভৌত-রাসায়নিক পরিবর্তন (৭.১)</b>, <b>একমুখী বনাম উভমুখী বিক্রিয়া (৭.২.১)</b> এবং <b>তাপোৎপাদী বনাম তাপহারী বিক্রিয়া ও ΔH চিহ্ন (৭.২.২)</b> হাতে-কলমে শিখবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔄 পাতা ২ · খোলা বনাম বদ্ধ পাত্র ল্যাব (৭.২.১, পৃ. ১৪৫–১৪৬)</span>
+  <h2>একমুখী (→) বনাম উভমুখী (⇌) বিক্রিয়া!</h2>
+  <p><b>একমুখী বিক্রিয়ায়</b> বিক্রিয়ক উৎপাদে পরিণত হয় কিন্তু উৎপাদ আর বিক্রিয়কে ফেরে না (<b>→</b>)। আর <b>উভমুখী বিক্রিয়ায়</b> সম্মুখমুখী ও পশ্চাৎমুখী দুই বিক্রিয়াই একসাথে চলে (<b>⇌</b>) — যেমন ইথানল + ইথানয়িক এসিড ⇌ ইথাইল ইথানয়েট এস্টার + পানি, এবং <b>H2 + I2 ⇌ 2HI</b>!</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="lidOpen">🔓 খোলা পাত্র (একমুখী →)</button>
+      <button class="pill-btn" id="lidClosed">🔒 বদ্ধ পাত্র (উভমুখী ⇌)</button>
+    </div>
+    <svg id="dirSvg" viewBox="0 0 380 218" aria-label="খোলা বনাম বদ্ধ পাত্রে CaCO3 বিয়োজন"></svg>
+  </div>
+  <div class="box info" id="dirNote">👆 খোলা ও বদ্ধ পাত্রের মধ্যে সুইচ করে দেখো CO2 গ্যাস বেরিয়ে গেলে আর আটকে থাকলে কী ঘটে!</div>
+
+  <h3 style="margin:16px 0 6px;color:#991b1b">🎮 সাজাও: ভৌত, একমুখী নাকি উভমুখী?</h3>
+  <div id="sortDir"></div>
+</section>
+
+<section>
+  <span class="step-badge">🌡️ পাতা ৩ · তাপোৎপাদী (ΔH = −) বনাম তাপহারী (ΔH = +) ল্যাব (৭.২.২, পৃ. ১৪৬–১৪৭)</span>
+  <h2>ΔH-এর চিহ্ন কখনো গুলিয়ে ফেলবে না!</h2>
+  <div class="eq-banner">
+    তাপোৎপাদী = তাপ উৎপন্ন (ডানে + তাপ) ⇒ <b>ΔH ঋণাত্মক (−)</b> · যেমন হেবার: <b>ΔH = −92 kJ</b><br>
+    তাপহারী = তাপ শোষিত (বামে + তাপ) ⇒ <b>ΔH ধনাত্মক (+)</b> · যেমন 2NO: <b>ΔH = +180 kJ</b>
+  </div>
+  <p>নিচে বইয়ের দুটি বিক্রিয়া থার্মোমিটার চেম্বারে চালিয়ে দেখো — কোনটায় তাপমাত্রা বাড়ে আর কোনটায় কমে:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="thExo">🔥 তাপোৎপাদী: N2 + 3H2 ⇌ 2NH3 (ΔH = −92 kJ)</button>
+      <button class="pill-btn" id="thEndo">❄️ তাপহারী: N2 + O2 ⇌ 2NO (ΔH = +180 kJ)</button>
+    </div>
+    <svg id="thSvg" viewBox="0 0 380 216" aria-label="তাপোৎপাদী ও তাপহারী থার্মোমিটার ল্যাব"></svg>
+  </div>
+  <div class="box good" id="thOut">👆 দুটি বিক্রিয়াই চালিয়ে দেখো — তাপোৎপাদীতে পাত্র গরম হয় (ΔH = −), তাপহারীতে পরিবেশ থেকে তাপ টেনে নেয় (ΔH = +)!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (ΔH ও শর্তের দখল)</span>
+  <h2>নিজে যাচাই করো: ΔH-এর মান ও হেবার পদ্ধতির শর্ত!</h2>
+  <p>বইয়ের পৃ. ১৪৬–১৪৭ থেকে সবচেয়ে বেশি পরীক্ষায় আসা সংখ্যাগুলো নিজে লেখো:</p>
+  <div id="solve1"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার ভিত্তি ১!</h2>
+  <div id="q1"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: তাপ উৎপন্ন হলে ΔH ঋণাত্মক (−) হয় কেন?</summary>
+    <p><b>ΔH = H<sub>উৎপাদ</sub> − H<sub>বিক্রিয়ক</sub></b> (অভ্যন্তরীণ শক্তির বা এনথ্যালপির পরিবর্তন)। তাপোৎপাদী বিক্রিয়ায় বিক্রিয়কের শক্তি বেশি থাকে, বিক্রিয়ায় অতিরিক্ত তাপ বাইরে ছেড়ে দেয় বলে উৎপাদের অভ্যন্তরীণ শক্তি <b>কমে যায়</b> (H<sub>উৎপাদ</sub> &lt; H<sub>বিক্রিয়ক</sub>) → তাই বিয়োগফল <b>ΔH ঋণাত্মক (−)</b> হয়! উল্টোভাবে তাপহারী বিক্রিয়ায় বাইরে থেকে তাপ শুষে নিয়ে উৎপাদের শক্তি বেড়ে যায় → তাই <b>ΔH ধনাত্মক (+)</b> হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সংক্ষিপ্ত প্রশ্ন ১ (পৃ. ১৬৭): <b>“CaCO3-এর বিয়োজন বিক্রিয়া খোলা পাত্রে একমুখী কিন্তু আবদ্ধ পাত্রে উভমুখী — ব্যাখ্যা করো।”</b> ২–৩ বাক্যে বুঝিয়ে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (সংক্ষিপ্ত ১):</b> কঠিন CaCO3-কে তাপ দিলে কঠিন CaO এবং গ্যাসীয় CO2 উৎপন্ন হয়। <b>খোলা পাত্রে</b> গ্যাসীয় CO2 পাত্র থেকে বেরিয়ে বায়ুতে মিশে যায় বলে CaO পুনরায় CO2-এর সাথে বিক্রিয়া করে CaCO3 তৈরি করতে পারে না — তাই এটি <b>একমুখী</b>। কিন্তু <b>আবদ্ধ পাত্রে</b> CO2 বেরিয়ে যেতে পারে না, ফলে CaO ও CO2 পুনরায় বিক্রিয়া করে CaCO3 গঠন করে — তাই এটি <b>উভমুখী (CaCO3(s) ⇌ CaO(s) + CO2(g))</b>!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-01b-redox-simultaneous.html">পরের পাঠ: রেডক্স (যুগপৎ ক্রিয়া) ও জারক-বিজারক →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l1', title: 'ভৌত-রাসায়নিক পরিবর্তন, দিক ও তাপ (ΔH)', tag: 'অধ্যায় ৭ · ভিত্তি ১ (পৃ. ১৪৪–১৪৭)', color: '#dc2626', maxStars: 4, next: 'lesson-01b-redox-simultaneous.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 ভেবে দেখো: খোলা পাত্রে একমুখী হয় শুধু এই কারণে যে গ্যাসীয় <b>CO2 উড়ে চলে যায়</b>! ঢাকনা বন্ধ থাকলে CO2 তো ভেতরেই আটকে থাকবে — তখন CaO + CO2 আবার CaCO3 বানাবে, তাই বিক্রিয়াটি হবে <b>উভমুখী</b>!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম ঠিক! আবদ্ধ পাত্রে CO2 আটকে থাকে বলে বিপরীত বিক্রিয়াও ঘটে — এটাই বইয়ের সংক্ষিপ্ত প্রশ্ন ১-এর মূল যুক্তি!', 'good');
+};
+
+/* Page 2: Open vs Closed Vessel Lab */
+const dirSvg = L.$('dirSvg');
+const seenDir = new Set(['open']);
+
+function drawDir(closed) {
+  dirSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="218" rx="16" fill="#fffaf5"/>
+    <rect x="28" y="8" width="324" height="26" rx="13" fill="${closed ? '#dcfce7' : '#fee2e2'}" stroke="${closed ? '#16a34a' : '#dc2626'}" stroke-width="1.5"/>
+    <text x="190" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="${closed ? '#166534' : '#991b1b'}">${closed ? 'আবদ্ধ পাত্র: CaCO₃(s) ⇌ CaO(s) + CO₂(g) (উভমুখী)' : 'খোলা পাত্র: CaCO₃(s) —তাপ⟶ CaO(s) + CO₂(g)↑ (একমুখী)'}</text>
+    <!-- Flask -->
+    <path d="M162 62 V102 C126 116 122 152 138 176 H242 C258 152 254 116 218 102 V62" fill="#fff" stroke="#334155" stroke-width="3"/>
+    <!-- Cork lid if closed -->
+    ${closed ? `<rect x="158" y="50" width="64" height="16" rx="5" fill="#92400e" stroke="#78350f" stroke-width="2"/><text x="190" y="61" text-anchor="middle" font-size="9" font-weight="800" fill="#fef3c7">আবদ্ধ ছিপি</text>` : `<text x="190" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">↑ CO₂ বাইরে উড়ে যাচ্ছে! ↑</text>`}
+    <!-- Solid CaCO3 / CaO at bottom -->
+    <ellipse cx="190" cy="166" rx="44" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+    <text x="190" y="169" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${closed ? 'CaCO₃ ⇌ CaO' : 'শুধু CaO অবশিষ্ট'}</text>
+    <!-- Flame -->
+    <path d="M178 198 Q190 178 202 198 Z" fill="#f97316"/>
+    <path d="M184 198 Q190 186 196 198 Z" fill="#facc15"/>
+    <!-- Status side box -->
+    <rect x="266" y="84" width="100" height="68" rx="12" fill="${closed ? '#f0fdf4' : '#fef2f2'}" stroke="${closed ? '#22c55e' : '#ef4444'}" stroke-width="1.8"/>
+    <text x="316" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="${closed ? '#166534' : '#991b1b'}">${closed ? 'সম্মুখ + পশ্চাৎ' : 'শুধু সম্মুখ'}</text>
+    <text x="316" y="124" text-anchor="middle" font-size="14" font-weight="800" fill="${closed ? '#16a34a' : '#dc2626'}">${closed ? '⇌' : '⟶'}</text>
+    <text x="316" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${closed ? 'CO₂ আটকে আছে' : 'CO₂ পালিয়েছে'}</text>
+    <g id="dirFx"></g>
+    <text x="190" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${closed ? 'আবদ্ধ পাত্রে CO₂ ফিরে এসে আবার CaCO₃ তৈরি করে → উভমুখী!' : 'খোলা পাত্রে CO₂ বেরিয়ে যায়, তাই বিপরীত বিক্রিয়া ঘটে না → একমুখী!'}</text>
+  `;
+  const fx = dirSvg.querySelector('#dirFx');
+  if (!closed) {
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => M.rise(fx, 174 + (i % 3) * 16, 148, { dy: -105, dur: 950, r: 5, color: '#ef4444' }), i * 160);
+    }
+  } else {
+    for (let i = 0; i < 4; i++) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.innerHTML = '<circle r="5.5" fill="#16a34a" stroke="#fff" stroke-width="1.2"/>';
+      fx.append(g);
+      M.flyArc(g, { x: 168 + i * 14, y: 152 }, { x: 168 + i * 14, y: 84 }, {
+        duration: 500 + i * 70, arc: 14, trail: fx, color: '#16a34a',
+        onDone: () => {
+          M.flyArc(g, { x: 168 + i * 14, y: 84 }, { x: 168 + i * 14, y: 152 }, {
+            duration: 500, arc: 14, trail: fx, color: '#0284c7',
+            onDone: () => g.remove()
+          });
+        }
+      });
+    }
+  }
+  L.say(L.$('dirNote'), closed
+    ? '🔒 <b>আবদ্ধ পাত্র (উভমুখী ⇌):</b> CO2 বের হতে পারে না → CaO + CO2 আবার যুক্ত হয়ে CaCO3 তৈরি করে! বইয়ের আরও ২টি উভমুখী উদাহরণ: <b>H2 + I2 ⇌ 2HI</b> এবং <b>C2H5OH + CH3COOH ⇌ CH3COOC2H5 + H2O</b>।'
+    : '🔓 <b>খোলা পাত্র (একমুখী →):</b> গ্যাসীয় CO2 উড়ে চলে যাওয়ায় বিপরীত বিক্রিয়া ঘটতে পারে না — তাই এটি একমুখী!', closed ? 'good' : 'info');
+}
+
+L.$('lidOpen').onclick = () => { L.$('lidOpen').classList.add('on'); L.$('lidClosed').classList.remove('on'); L.pop(); drawDir(false); seenDir.add('open'); if (seenDir.size >= 2) L.star('dir', 'একমুখী-উভমুখী ল্যাব জয়!'); };
+L.$('lidClosed').onclick = () => { L.$('lidClosed').classList.add('on'); L.$('lidOpen').classList.remove('on'); L.pop(); drawDir(true); seenDir.add('closed'); if (seenDir.size >= 2) L.star('dir', 'একমুখী-উভমুখী ল্যাব জয়!'); };
+drawDir(false);
+
+L.sort(L.$('sortDir'), {
+  buckets: [
+    ['phy', '🧊 ভৌত পরিবর্তন', '#0284c7'],
+    ['irr', '➡️ একমুখী বিক্রিয়া', '#dc2626'],
+    ['rev', '⇌ উভমুখী বিক্রিয়া', '#16a34a']
+  ],
+  items: [
+    ['বরফ গলে পানি হওয়া', 'phy', 'দুটোই H2O — শুধু ভৌত অবস্থা বদলেছে!', 'নতুন কোনো পদার্থ কি তৈরি হয়েছে?'],
+    ['খোলা পাত্রে CaCO3-এ তাপ', 'irr', 'CO2 উড়ে যাওয়ায় এটি একমুখী বিক্রিয়া!', 'খোলা পাত্রে গ্যাস কি আটকে থাকে?'],
+    ['H2 + I2 ⇌ 2HI', 'rev', 'হাইড্রোজেন আয়োডাইড ভেঙে আবার H2 ও I2 হয় — উভমুখী!', 'পৃ. ১৪৬-এর উভমুখী উদাহরণ!'],
+    ['পানি ফুটে বাষ্প হওয়া', 'phy', 'ভৌত অবস্থার পরিবর্তন (তরল → গ্যাস), সংকেত H2O-ই থাকে!', 'নতুন অণু কি তৈরি হয়েছে?'],
+    ['ইথানল + ইথানয়িক এসিড (HCl)', 'rev', 'ইথাইল ইথানয়েট এস্টার ও পানি আবার ফিরে আসে — উভমুখী!', 'পৃ. ১৪৬-এর এস্টার বিক্রিয়া!'],
+    ['মিথেন (CH4) গ্যাস পোড়ানো', 'irr', 'দহন বিক্রিয়ায় CO2 ও H2O তৈরি হয় — রাসায়নিক ও একমুখী!', 'পোড়ানো গ্যাস কি আবার মিথেন হয়?']
+  ],
+  key: 'sortDir',
+  starLabel: 'পরিবর্তন ও দিক বাছাই জয়!'
+});
+
+/* Page 3: Exo vs Endo Thermometer Lab */
+const thSvg = L.$('thSvg');
+const seenTh = new Set(['exo']);
+
+function drawTherm(exo) {
+  const mercH = exo ? 108 : 42;
+  const mercY = 166 - mercH;
+  const col = exo ? '#dc2626' : '#0284c7';
+  thSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="216" rx="16" fill="${exo ? '#fef2f2' : '#f0f9ff'}"/>
+    <rect x="20" y="10" width="340" height="28" rx="14" fill="${col}"/>
+    <text x="190" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${exo ? 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g) ; ΔH = −92 kJ' : 'N₂(g) + O₂(g) ⇌ 2NO(g) ; ΔH = +180 kJ'}</text>
+    <!-- Reaction vessel -->
+    <rect x="36" y="64" width="186" height="106" rx="16" fill="#fff" stroke="${col}" stroke-width="2.5"/>
+    <text x="129" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">${exo ? '🔥 তাপ বাইরে বের হচ্ছে!' : '❄️ তাপ ভেতরে শোষিত হচ্ছে!'}</text>
+    <text x="129" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${exo ? 'বিক্রিয়ায় + 92 kJ উৎপন্ন' : 'বিক্রিয়ায় + 180 kJ শোষিত'}</text>
+    <text x="129" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${exo ? 'প্রভাবক: Fe চূর্ণ · 450–550°C' : 'উচ্চ তাপমাত্রায় ঘটে'}</text>
+    <text x="129" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${exo ? 'চাপ: 200–250 atm (হেবার)' : 'ΔH = ধনাত্মক (+)'}</text>
+    <!-- Thermometer -->
+    <rect x="282" y="54" width="24" height="114" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+    <rect x="288" y="${mercY}" width="12" height="${mercH}" rx="6" fill="${col}"/>
+    <circle cx="294" cy="174" r="18" fill="${col}" stroke="#475569" stroke-width="2.5"/>
+    <text x="336" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="${col}">${exo ? 'তাপ ↑' : 'তাপ ↓'}</text>
+    <text x="336" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">${exo ? 'ΔH < 0' : 'ΔH > 0'}</text>
+    <g id="thFx"></g>
+    <text x="190" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${exo ? 'তাপোৎপাদী বিক্রিয়ায় তাপ উৎপন্ন হয় ⇒ ΔH এর মান ঋণাত্মক (−)' : 'তাপহারী বিক্রিয়ায় তাপ শোষিত হয় ⇒ ΔH এর মান ধনাত্মক (+)'}</text>
+  `;
+  M.burst(thSvg.querySelector('#thFx'), 129, 114, { count: 10, dist: 36, colors: exo ? ['#dc2626', '#f97316', '#facc15'] : ['#0284c7', '#38bdf8', '#a5f3fc'] });
+  L.say(L.$('thOut'), exo
+    ? '🔥 <b>তাপোৎপাদী (Exothermic):</b> হেবার প্রণালিতে Fe চূর্ণ প্রভাবক, 200–250 atm চাপ ও 450°C–550°C তাপমাত্রায় 1 mol N2 + 3 mol H2 → 2 mol NH3 + 92 kJ (অর্থাৎ <b>ΔH = −92 kJ</b>)!'
+    : '❄️ <b>তাপহারী / তাপশোষী (Endothermic):</b> 1 mol N2 + 1 mol O2 + 180 kJ ⇌ 2 mol NO — যেহেতু তাপ শোষিত হয়, তাই <b>ΔH = +180 kJ</b>!', 'good');
+}
+L.$('thExo').onclick = () => { L.$('thExo').classList.add('on'); L.$('thEndo').classList.remove('on'); L.pop(); drawTherm(true); seenTh.add('exo'); if (seenTh.size >= 2) L.star('therm', 'তাপোৎপাদী-তাপহারী ল্যাব জয়!'); };
+L.$('thEndo').onclick = () => { L.$('thEndo').classList.add('on'); L.$('thExo').classList.remove('on'); L.pop(); drawTherm(false); seenTh.add('endo'); if (seenTh.size >= 2) L.star('therm', 'তাপোৎপাদী-তাপহারী ল্যাব জয়!'); };
+drawTherm(true);
+
+/* Page 4: Active L.solve */
+L.solve(L.$('solve1'), [
+  {
+    q: 'হেবার প্রণালিতে 2 মোল NH3 উৎপাদনে <b>ΔH</b>-এর মান চিহ্নসহ কত kJ? (পৃ. ১৪৭)',
+    ans: -92, unit: 'kJ', placeholder: 'যেমন: -92',
+    hint: 'তাপোৎপাদী বিক্রিয়ায় ΔH ঋণাত্মক (−) হয়! সংখ্যাটি 92।',
+    work: 'N2(g) + 3H2(g) ⇌ 2NH3(g) ; <b>ΔH = −92 kJ</b>!'
+  },
+  {
+    q: '1 মোল N2 ও 1 মোল O2 থেকে 2 মোল NO উৎপাদনে <b>ΔH</b>-এর মান চিহ্নসহ কত kJ? (পৃ. ১৪৭)',
+    ans: 180, unit: 'kJ', placeholder: 'যেমন: +180 বা 180',
+    hint: 'এটি তাপহারী বিক্রিয়া — ΔH ধনাত্মক (+) 180 kJ!',
+    work: 'N2(g) + O2(g) ⇌ 2NO(g) ; <b>ΔH = +180 kJ</b>!'
+  },
+  {
+    q: 'হেবার প্রণালিতে কোন ধাতুর চূর্ণ <b>প্রভাবক</b> হিসেবে কাজ করে? (প্রতীক লেখো)',
+    ans: 'Fe', accept: ['fe', 'iron', 'লোহা', 'আয়রন'], placeholder: 'যেমন: Fe',
+    hint: 'পৃ. ১৪৭: লোহা বা আয়রন চূর্ণের প্রতীক কী?',
+    work: 'হেবার প্রণালিতে <b>Fe (আয়রন চূর্ণ)</b> প্রভাবক হিসেবে কাজ করে!'
+  },
+  {
+    q: 'তীব্র এসিড ও তীব্র ক্ষারের প্রশমন বিক্রিয়ায় ১ মোল পানি উৎপন্ন হলে <b>ΔH</b> কত kJ? (পৃ. ১৫৪)',
+    ans: -57.34, tol: 0.1, unit: 'kJ', placeholder: 'যেমন: -57.34',
+    hint: 'প্রশমন বিক্রিয়া সর্বদা তাপোৎপাদী (−), আর মান 57.34 kJ!',
+    work: 'H^+ + OH^- → H2O ; <b>ΔH = −57.34 kJ</b>!'
+  }
+], 'solve1', 'ΔH ও শর্ত গণনা জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q1'), [
+  [
+    'হেবার প্রণালিতে অ্যামোনিয়া (NH3) উৎপাদনের তাপমাত্রা ও চাপ কত? (পৃ. ১৪৬)',
+    ['450°C–550°C এবং 200–250 atm', '100°C এবং 1 atm', '0°C এবং 1000 atm', '200°C এবং 1000 atm'],
+    'বই পৃ. ১৪৬–১৪৭: Fe চূর্ণ প্রভাবকের উপস্থিতিতে <b>450°C–550°C</b> তাপমাত্রা ও <b>200–250 atm</b> চাপে NH3 উৎপন্ন হয়!',
+    '200°C ও 1000 atm হলো পলিথিন তৈরির শর্ত — হেবার প্রণালির শর্ত আলাদা!'
+  ],
+  [
+    'উভমুখী বিক্রিয়ায় বিক্রিয়ক ও উৎপাদের মাঝে কোন চিহ্ন ব্যবহৃত হয়?',
+    ['দুটি বিপরীতমুখী অর্ধ-তীর চিহ্ন (⇌)', 'একটি ডানমুখী তীর চিহ্ন (→)', 'ডেল্টা চিহ্ন (Δ)', 'নিচের তীর চিহ্ন (↓)'],
+    'বই পৃ. ১৪৬: উভমুখী বিক্রিয়ায় সম্মুখ ও পশ্চাৎ বোঝাতে <b>⇌</b> চিহ্ন বসে!',
+    'দুই দিকেই চলে — তাই দুই দিকের অর্ধ-তীর!'
+  ],
+  [
+    'বিক্রিয়ায় তাপ শোষিত হলে (তাপহারী বিক্রিয়ায়) ΔH-এর চিহ্ন কী হয়?',
+    ['ধনাত্মক (+)', 'ঋণাত্মক (−)', 'শূন্য (0)', 'কোনো চিহ্ন নেই'],
+    'বই পৃ. ১৪৭: তাপশোষী বা তাপহারী বিক্রিয়ায় ΔH-এর মান <b>ধনাত্মক (+)</b>, আর তাপোৎপাদী বিক্রিয়ায় <b>ঋণাত্মক (−)</b> হয়!',
+    'N2 + O2 ⇌ 2NO ; ΔH = +180 kJ মনে করো!'
+  ],
+  [
+    'ইথানল (C2H5OH) ও ইথানয়িক এসিড (CH3COOH) HCl-এর উপস্থিতিতে বিক্রিয়া করে কী উৎপন্ন করে? (পৃ. ১৪৬)',
+    ['ইথাইল ইথানয়েট এস্টার ও পানি (উভমুখী)', 'মিথেন ও CO2', 'সোডিয়াম ক্লোরাইড ও পানি', 'অ্যামোনিয়া গ্যাস'],
+    'বই পৃ. ১৪৬: C2H5OH + CH3COOH ⇌ <b>CH3COOC2H5 (ইথাইল ইথানয়েট এস্টার) + H2O</b>!',
+    'পৃষ্ঠা ১৪৬-এর প্রথম উভমুখী সমীকরণটি মনে করো!'
+  ]
+], 'q1', 'ভিত্তি ১ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৮: বিক্রিয়ার হার ও তাপমাত্রার প্রভাব (৪-টেস্টটিউব ল্যাব)</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #bae6fd; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #0284c7; color: #fff; border-color: #0369a1; }
+  .inq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .inq-card { background: #fff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 9px 11px; font-size: 0.88rem; }
+  .inq-card b { color: #0369a1; }
+  @media (max-width: 520px) { .inq-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⏱️ পাতা ১ · শুরুতে ভাবো (বই পৃ. ১৬০–১৬১)</span>
+  <h2>১ সেকেন্ডে অধঃক্ষেপ, কিন্তু লোহার ব্রিজে মরিচা পড়তে লাগে বছর!</h2>
+  <p><b>বিক্রিয়ার হার (Rate of Reaction):</b> একক সময়ে যে পরিমাণ বিক্রিয়ক উৎপাদে পরিণত হয় (বা একক সময়ে যতটুকু উৎপাদ তৈরি হয়), তাকে <b>বিক্রিয়ার হার বা গতিবেগ</b> বলে! যে বিক্রিয়া অল্প সময়ে সম্পন্ন হয় তার হার <b>বেশি</b>, আর যে বিক্রিয়ায় অনেক সময় লাগে তার হার <b>কম</b>!</p>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চিত্র ৭.০৪ অনুসন্ধান, পৃ. ১৬১!):</b> দুটি টেস্টটিউবে সমান পরিমাণ খাবার সোডা/কাপড় কাচা সোডা (<b>Na2CO3</b>) নিয়ে একটিতে <b>ঠান্ডা পানি</b> ও অন্যটিতে <b>গরম পানি</b> ঢেলে দুটোতেই ভিনেগার (এসিটিক এসিড) যোগ করা হলো। কোন টেস্টটিউবে CO2 গ্যাসের বুদবুদ দ্রুত ও বেশি বের হবে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">ঠান্ডা পানির টেস্টটিউবে (টিউব ২)</button>
+      <button id="g2">গরম পানির টেস্টটিউবে (টিউব ৪) — কারণ তাপমাত্রা বাড়লে বিক্রিয়ার হার বাড়ে!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>চিত্র ৭.০৩ গতি স্কেল</b> এবং <b>চিত্র ৭.০৪-এর ৪টি টেস্টটিউবের ভার্চুয়াল অনুসন্ধান ল্যাব (পৃ. ১৬১)</b> হাতে-কলমে করবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🚀 পাতা ২ · চিত্র ৭.০৩: বিক্রিয়ার গতি স্কেল (পৃ. ১৬০)</span>
+  <h2>অত্যন্ত ধীর থেকে বিদ্যুৎ-গতি: তুলনা করো!</h2>
+  <p>নিচের ৪টি বাস্তব বিক্রিয়ায় চাপ দিয়ে দেখো তাদের সম্পন্ন হতে কত সময় লাগে এবং কার বিক্রিয়ার হার সবচেয়ে বেশি:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="spBtns"></div>
+    <svg id="spdSvg" viewBox="0 0 380 184" aria-label="চিত্র ৭.০৩ বিক্রিয়ার গতি স্কেল"></svg>
+  </div>
+  <div class="box info" id="spdNote">👆 অন্তত ৩টি বিক্রিয়া চালিয়ে তাদের গতিবেগ তুলনা করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧪 পাতা ৩ · চিত্র ৭.০৪: ৪-টেস্টটিউব বিক্রিয়ার হার পরীক্ষা (অনুসন্ধান পৃ. ১৬১)</span>
+  <h2>ভিনেগার / লেবুর রস ঢালো — কোন টেস্টটিউব সবচেয়ে দ্রুত ফুটে ওঠে দেখো!</h2>
+  <p>বইয়ের অনুসন্ধান (পৃ. ১৬১): চারটি টেস্টটিউবে (১, ২, ৩, ৪) <b>0.5 mg Na2CO3</b> (কাপড় কাচা সোডা) নেওয়া আছে। <b>১ ও ২ নম্বরে ঠান্ডা (স্বাভাবিক) পানি</b> এবং <b>৩ ও ৪ নম্বরে গরম পানি</b>। এবার <b>২ ও ৪ নম্বরে 1 mL ভিনেগার (4–10% এসিটিক এসিড) বা লেবুর রস (সাইট্রিক এসিড)</b> যোগ করো!</p>
+
+  <div class="lab-stage">
+    <svg id="tubeSvg" viewBox="0 0 380 232" aria-label="চিত্র ৭.০৪ ৪-টেস্টটিউব বিক্রিয়ার হার ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="addAcid">🍋 টিউব ২ ও ৪-এ ভিনেগার / লেবুর রস যোগ করো!</button>
+      <button id="resetTube">↺ রিসেট</button>
+    </div>
+    <div class="inq-grid" id="inqBox" hidden>
+      <div class="inq-card"><b>১. কোন কোন টিউবে বুদবুদ ওঠে?</b><br>টিউব ২ এবং টিউব ৪-এ (যেগুলোতে এসিড যোগ করা হয়েছে!)।</div>
+      <div class="inq-card"><b>২. কোন টিউবে বুদবুদ ওঠে না?</b><br>টিউব ১ এবং টিউব ৩-এ (শুধু Na2CO3 + পানিতে CO2 গ্যাস তৈরি হয় না)।</div>
+      <div class="inq-card"><b>৩. সবচেয়ে বেশি বুদবুদ কোনটায়?</b><br><b>টিউব ৪-এ</b> (গরম পানি + এসিড → উচ্চ তাপমাত্রায় বিক্রিয়ার হার সর্বোচ্চ!)।</div>
+      <div class="inq-card"><b>৪. সবচেয়ে কম বুদবুদ (যাদের ওঠে)?</b><br><b>টিউব ২-এ</b> (ঠান্ডা পানি + এসিড → কম তাপমাত্রায় বিক্রিয়ার হার ধীর)।</div>
+    </div>
+  </div>
+  <div class="box good" id="tubeOut">👆 «🍋 টিউব ২ ও ৪-এ ভিনেগার / লেবুর রস যোগ করো!» বোতামে চাপ দিয়ে বইয়ের ৪টি প্রশ্নের উত্তর চোখে দেখে নাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (চিত্র ৭.০৪ ও ভিনেগার-লেবুর এসিড)</span>
+  <h2>অনুসন্ধানের তথ্যগুলো নিজে যাচাই করো!</h2>
+  <div id="solve8"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার বিক্রিয়ার হারের ধারণা!</h2>
+  <div id="q8"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: তাপমাত্রা বাড়ালে বিক্রিয়ার হার বাড়ে কেন? (সংঘর্ষ তত্ত্ব ও সক্রিয়ণ শক্তি Eₐ)</summary>
+    <p>কোনো বিক্রিয়া ঘটতে হলে বিক্রিয়ক অণুগুলোকে পর্যাপ্ত শক্তি নিয়ে পরস্পরের সাথে ধাক্কা খেতে হয় — এই ন্যূনতম শক্তিকে বলে <b>সক্রিয়ণ শক্তি (Activation Energy, E<sub>a</sub>)</b>। তাপমাত্রা বাড়ালে অণুগুলোর গতিশক্তি অনেক বেড়ে যায়, ফলে প্রতি সেকেন্ডে <b>কার্যকর সংঘর্ষের সংখ্যা</b> দারুণভাবে বেড়ে যায়! সাধারণত প্রতি <b>10°C তাপমাত্রা বাড়ালে বিক্রিয়ার হার প্রায় ২ থেকে ৩ গুণ</b> হয়ে যায়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের «চিন্তা করো» (পৃ. ১৬১): <b>“টিউব ২ (ঠান্ডা পানি) ও টিউব ৪ (গরম পানি)-এর মধ্যে টিউব ৪-এ বেশি পরিমাণে CO2 গ্যাস নির্গত হয় কেন?”</b> — বন্ধুকে বুঝিয়ে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ ব্যাখ্যা:</b> টিউব ২ ও টিউব ৪ উভয়েই <b>Na2CO3 + এসিড ⟶ লবণ + H2O + CO2↑</b> বিক্রিয়া ঘটছে। কিন্তু টিউব ৪-এ <b>গরম পানি</b> থাকায় তাপমাত্রা বেশি — ফলে বিক্রিয়ক অণুগুলোর গতিশক্তি ও কার্যকর সংঘর্ষ বেড়ে যায় এবং <b>বিক্রিয়ার হার</b> অনেক দ্রুত হয়! তাই নির্দিষ্ট সময়ে টিউব ২-এর চেয়ে টিউব ৪-এ অনেক বেশি CO2 বুদবুদ নির্গত হয়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-07-equilibrium-lechatelier.html">পরের পাঠ: রাসায়নিক সাম্যাবস্থা ও লা-শাতেলিয়ার নীতি →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l6', title: 'বিক্রিয়ার হার ও তাপমাত্রার প্রভাব', tag: 'অধ্যায় ৭ · মূল পাঠ ৫ (পৃ. ১৬০–১৬২)', color: '#0284c7', maxStars: 4, next: 'lesson-07-equilibrium-lechatelier.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 ঠান্ডা পানিতে অণুগুলোর গতি কম থাকে! গরম পানিতে (টিউব ৪) তাপমাত্রা বেশি হওয়ায় অণুগুলো দ্রুত ধাক্কা খায় এবং <b>বিক্রিয়ার হার অনেক বেড়ে যায়</b>!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম ঠিক! উচ্চ তাপমাত্রায় (টিউব ৪, গরম পানি) বিক্রিয়ার হার বেশি হয়, তাই খুব দ্রুত প্রচুর CO2 বুদবুদ বের হয়!', 'good');
+};
+
+/* Page 2: Fig 7.03 Speed Scale */
+const SPDS = [
+  { id: 'rust', label: 'লোহার মরিচা', pct: 12, time: 'কয়েক দিন — বছর', col: '#b45309', rate: 'অত্যন্ত ধীর হার', note: 'চিত্র ৭.০৩: লোহার ব্রিজে মরিচা পড়তে অনেক দিন-মাস-বছর লাগে — তাই এর বিক্রিয়ার হার অনেক কম!' },
+  { id: 'candle', label: 'মোমবাতির প্রজ্বালন', pct: 48, time: 'কয়েক মিনিট — ঘণ্টা', col: '#ea580c', rate: 'মাঝারি হার', note: 'চিত্র ৭.০৩: মোমবাতি জ্বলা মাঝারি গতির দহন বিক্রিয়া!' },
+  { id: 'agcl', label: 'NaCl + AgNO3 → AgCl↓', pct: 92, time: '< ১ সেকেন্ড!', col: '#0284c7', rate: 'অত্যন্ত দ্রুত হার', note: 'পৃ. ১৬০: NaCl দ্রবণে AgNO3 যোগ করার ১ সেকেন্ডেরও কম সময়ে সাদা AgCl অধঃক্ষেপ পড়ে!' },
+  { id: 'bomb', label: 'বোমা বিস্ফোরণ', pct: 100, time: 'মিলিসেকেন্ড!', col: '#dc2626', rate: 'তাৎক্ষণিক সর্বোচ্চ হার', note: 'চিত্র ৭.০৩: বিস্ফোরণ মুহূর্তের মধ্যেই বিশাল গ্যাস ও শক্তি নির্গত করে — এর বিক্রিয়ার হার সর্বোচ্চ!' }
+];
+const spBtns = L.$('spBtns'), spdSvg = L.$('spdSvg');
+const seenSp = new Set(['rust']);
+
+function drawSpd(s) {
+  const barW = (s.pct / 100) * 300;
+  spdSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="184" rx="16" fill="#f0f9ff"/>
+    <rect x="40" y="12" width="300" height="28" rx="14" fill="${s.col}"/>
+    <text x="190" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${L.f(s.label)} · ${s.rate}</text>
+    <text x="40" y="66" font-size="11.5" font-weight="800" fill="#334155">বিক্রিয়ার হার মিটার (ধীর ⟶ তাৎক্ষণিক):</text>
+    <rect x="40" y="76" width="300" height="30" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
+    <rect x="40" y="76" width="${barW.toFixed(1)}" height="30" rx="10" fill="${s.col}"/>
+    <text x="190" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="${s.pct >= 45 ? '#fff' : '#1e293b'}">${L.BN(s.pct)}% গতি</text>
+    <rect x="76" y="122" width="228" height="36" rx="12" fill="#fff" stroke="${s.col}" stroke-width="1.8"/>
+    <text x="190" y="145" text-anchor="middle" font-size="12.5" font-weight="800" fill="${s.col}">⏱️ সময় লাগে: ${s.time}</text>
+    <text x="190" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">অল্প সময়ে বিক্রিয়া সম্পন্ন হলে হার বেশি, বেশি সময় লাগলে হার কম!</text>
+  `;
+  L.say(L.$('spdNote'), '⏱️ ' + L.f(s.note), 'info');
+}
+
+SPDS.forEach((s, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), L.f(s.label));
+  b.onclick = () => {
+    spBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawSpd(s);
+    seenSp.add(s.id);
+    if (seenSp.size >= 3) L.star('spd', 'গতি স্কেল জয়!');
+  };
+  spBtns.append(b);
+});
+drawSpd(SPDS[0]);
+
+/* Page 3: Fig 7.04 4-Test-Tube Inquiry Lab */
+const tubeSvg = L.$('tubeSvg');
+const TUBES = [
+  { no: '১', x: 64, water: 'ঠান্ডা পানি', hot: false, acid: false },
+  { no: '২', x: 148, water: 'ঠান্ডা + এসিড', hot: false, acid: true },
+  { no: '৩', x: 232, water: 'গরম পানি', hot: true, acid: false },
+  { no: '৪', x: 316, water: 'গরম + এসিড', hot: true, acid: true }
+];
+
+function drawTubes(active) {
+  tubeSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="232" rx="16" fill="#f8fafc"/>
+    <rect x="22" y="8" width="336" height="24" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="190" y="24" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0369a1">চিত্র ৭.০৪: সব টিউবে 0.5 mg Na₂CO₃ · টিউব ২ ও ৪-এ ভিনেগার</text>
+    ${TUBES.map(t => `
+      <g>
+        <text x="${t.x}" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="${t.hot ? '#dc2626' : '#0284c7'}">টিউব ${t.no}</text>
+        <!-- Liquid -->
+        <rect x="${t.x - 19}" y="102" width="38" height="72" rx="12" fill="${t.hot ? '#fee2e2' : '#dbeafe'}"/>
+        <!-- Na2CO3 powder -->
+        <ellipse cx="${t.x}" cy="168" rx="12" ry="4" fill="#fff" stroke="#64748b" stroke-width="1"/>
+        <!-- Tube glass -->
+        <path d="M${t.x - 21} 62 V162 Q${t.x - 21} 178 ${t.x} 178 Q${t.x + 21} 178 ${t.x + 21} 162 V62" fill="none" stroke="#475569" stroke-width="2.6"/>
+        <text x="${t.x}" y="196" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${t.water}</text>
+        <text x="${t.x}" y="211" text-anchor="middle" font-size="9.5" font-weight="800" fill="${active && t.acid ? (t.hot ? '#dc2626' : '#0284c7') : '#94a3b8'}">${active ? (t.acid ? (t.hot ? '🔥 প্রচুর বুদবুদ!' : '💧 অল্প বুদবুদ') : '— কোনো বুদবুদ নেই') : 'প্রস্তুত'}</text>
+      </g>
+    `).join('')}
+    <g id="tFx"></g>
+    <text x="190" y="226" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">${active ? 'ফলাফল: টিউব ৪ (গরম) > টিউব ২ (ঠান্ডা) >> টিউব ১ ও ৩ (০ বুদবুদ) ✨' : 'নিচের বোতামে চাপ দিয়ে টিউব ২ ও ৪-এ ভিনেগার যোগ করো'}</text>
+  `;
+  if (active) {
+    const fx = tubeSvg.querySelector('#tFx');
+    // Tube 2: gentle bubbles (3)
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => M.rise(fx, 142 + (i % 3) * 6, 160, { dy: -66, dur: 1100, r: 3.5, color: '#0284c7' }), i * 280);
+    }
+    // Tube 4: vigorous rapid bubbles (10)
+    for (let i = 0; i < 10; i++) {
+      setTimeout(() => M.rise(fx, 304 + (i % 4) * 8, 162, { dy: -92, dur: 640, r: 4.5, color: '#dc2626' }), i * 110);
+    }
+  }
+}
+
+L.$('addAcid').onclick = () => {
+  L.pop();
+  drawTubes(true);
+  L.$('inqBox').hidden = false;
+  L.say(L.$('tubeOut'), '🎉 <b>পর্যবেক্ষণ সম্পন্ন!</b> টিউব ৪-এ গরম পানি থাকায় CO2 বুদবুদ সবচেয়ে দ্রুত ও বেশি বের হচ্ছে — যা প্রমাণ করে <b>তাপমাত্রা বাড়ালে বিক্রিয়ার হার বাড়ে</b>!', 'good');
+  L.star('tubes4', '৪-টেস্টটিউব অনুসন্ধান জয়!');
+};
+L.$('resetTube').onclick = () => { L.pop(); drawTubes(false); L.$('inqBox').hidden = true; };
+drawTubes(false);
+
+/* Page 4: Active L.solve */
+L.solve(L.$('solve8'), [
+  {
+    q: 'চিত্র ৭.০৪ (পৃ. ১৬১): ১, ২, ৩ ও ৪ নম্বর টেস্টটিউবের মধ্যে <b>কোন নম্বরের টেস্টটিউবে সবচেয়ে বেশি</b> CO2 গ্যাসের বুদবুদ উৎপন্ন হয়? (সংখ্যা লেখো)',
+    ans: 4, unit: 'নম্বর টিউব', placeholder: 'যেমন: 4',
+    hint: 'গরম পানি + ভিনেগার কোন টিউবে আছে?',
+    work: '<b>৪ নম্বর</b> টেস্টটিউবে গরম পানি ও এসিড থাকায় বিক্রিয়ার হার সবচেয়ে বেশি!'
+  },
+  {
+    q: 'চিত্র ৭.০৪-এ Na2CO3 ও এসিডের বিক্রিয়ায় কোন <b>গ্যাসের</b> বুদবুদ বের হয়? (সংকেত লেখো)',
+    ans: 'CO2', accept: ['co2', 'কার্বন ডাইঅক্সাইড'], placeholder: 'যেমন: CO2',
+    hint: 'কার্বনেট লবণ + এসিড → লবণ + পানি + কোন গ্যাস?',
+    work: 'কার্বনেট + এসিড বিক্রিয়ায় <b>CO2</b> গ্যাসের বুদবুদ বের হয়!'
+  },
+  {
+    q: 'ভিনেগারে এসিটিক এসিডের শতকরা পরিমাণ কত থেকে কত %? (পৃ. ১৬১: «___-10%», প্রথম সংখ্যাটি লেখো)',
+    ans: 4, unit: '% থেকে ১০%', placeholder: 'যেমন: 4',
+    hint: 'পৃ. ১৬১ অনুসন্ধান বাক্সে লেখা আছে: ভিনেগার (4–10% Acetic acid)!',
+    work: 'ভিনেগার হলো <b>4–10% এসিটিক এসিডের</b> জলীয় দ্রবণ!'
+  },
+  {
+    q: 'NaCl দ্রবণে AgNO3 যোগ করলে কত <b>সেকেন্ডের কম</b> সময়ে সাদা AgCl অধঃক্ষেপ উৎপন্ন হয়? (পৃ. ১৬০)',
+    ans: 1, unit: 'সেকেন্ডের কম', placeholder: 'যেমন: 1',
+    hint: 'পৃ. ১৬০-এর নিচের লাইনটি মনে করো!',
+    work: '<b>১ সেকেন্ডেরও কম</b> সময়ে সাদা AgCl↓ উৎপন্ন হয়!'
+  }
+], 'solve8', 'বিক্রিয়ার হার সমাধান জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q8'), [
+  [
+    'অনুশীলনী MCQ ১ (পৃ. ১৬৫): ভিনেগারে কোন এসিডটি উপস্থিত থাকে?',
+    ['এসিটিক এসিড', 'সাইট্রিক এসিড', 'টারটারিক এসিড', 'এসকরবিক এসিড'],
+    'বই পৃ. ১৬১: ভিনেগার হলো 4–10% <b>এসিটিক এসিড (CH3COOH)</b>-এর জলীয় দ্রবণ! আর লেবুর রসে থাকে সাইট্রিক এসিড।',
+    'পৃষ্ঠা ১৬১-এর অনুসন্ধান বাক্সে ভিনেগারের পাশে বন্ধনীতে কোন এসিডের নাম লেখা আছে?'
+  ],
+  [
+    'একক সময়ে যে পরিমাণ বিক্রিয়ক উৎপাদে পরিণত হয় তাকে কী বলে? (পৃ. ১৬০)',
+    ['বিক্রিয়ার হার', 'বিক্রিয়া তাপ', 'মোলার আয়তন', 'জারণ সংখ্যা'],
+    'বই পৃ. ১৬০: একক সময়ে বিক্রিয়ক উৎপাদে রূপান্তরের পরিমাণকে <b>বিক্রিয়ার হার বা গতিবেগ</b> বলে!',
+    'সময়ের সাপেক্ষে দ্রুততা বোঝায় কোনটি?'
+  ],
+  [
+    'চিত্র ৭.০৪-এ ১ ও ৩ নম্বর টেস্টটিউবে কোনো গ্যাসের বুদবুদ উৎপন্ন হয় না কেন?',
+    ['এগুলোতে ভিনেগার বা লেবুর রস (এসিড) যোগ করা হয়নি', 'এগুলোতে Na2CO3 দেওয়া হয়নি', 'এগুলোতে তাপমাত্রা অনেক বেশি ছিল', 'এগুলো বদ্ধ পাত্র ছিল'],
+    '১ ও ৩ নম্বরে শুধু Na2CO3 ও পানি ছিল, কোনো এসিড দেওয়া হয়নি — তাই কোনো CO2 বুদবুদ ওঠেনি!',
+    '২ ও ৪ নম্বরে বাড়তি কী যোগ করা হয়েছিল যা ১ ও ৩-এ দেওয়া হয়নি?'
+  ],
+  [
+    'নিচের কোন বিক্রিয়াটির হার সবচেয়ে কম (সবচেয়ে ধীর)?',
+    ['লোহার ব্রিজে মরিচা পড়া', 'NaCl ও AgNO3-এর অধঃক্ষেপণ', 'বোমা বিস্ফোরণ', 'গরম পানিতে Na2CO3 + ভিনেগার'],
+    'বই পৃ. ১৬০: লোহার ব্রিজে মরিচা পড়তে অনেক দিন সময় লাগে — তাই এর বিক্রিয়ার হার <b>সবচেয়ে কম</b>!',
+    'কোন বিক্রিয়াটি ঘটতে সবচেয়ে বেশি সময় লাগে?'
+  ]
+], 'q8', 'বিক্রিয়ার হার কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

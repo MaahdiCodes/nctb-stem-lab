@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: জারণ সংখ্যা নির্ণয় ও টেবিল ৭.০১</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 12px; border-radius: 12px; border: 2px solid #ddd6fe; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #7c3aed; color: #fff; border-color: #5b21b6; }
+  .exc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .exc-card { background: #fff; border: 2px solid #d8b4fe; border-radius: 14px; padding: 10px 8px; text-align: center; }
+  .exc-card b { display: block; font-size: 1rem; color: #6d28d9; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .exc-card small { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .ox-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 10px 0; background: #fff; border-radius: 12px; overflow: hidden; border: 1.5px solid #d8b4fe; }
+  .ox-tbl th, .ox-tbl td { padding: 7px 8px; border-bottom: 1px solid #f3e8ff; border-right: 1px solid #f3e8ff; text-align: left; }
+  .ox-tbl th { background: #faf5ff; color: #5b21b6; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .calc-step { background: #faf5ff; border: 1.5px dashed #a78bfa; border-radius: 14px; padding: 10px 12px; margin-top: 8px; text-align: center; font-size: 0.95rem; color: #4c1d95; }
+  @media (max-width: 520px) { .exc-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔢 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১৪৮–১৫০)</span>
+  <h2>যোজনীর কোনো চিহ্ন নেই, কিন্তু জারণ সংখ্যায় +, − এমনকি ভগ্নাংশও হয়!</h2>
+  <p>অণু বা যৌগমূলকের মধ্যে অবস্থিত কোনো পরমাণুর ইলেকট্রন ছাড়ার প্রবণতাকে <b>ধনাত্মক (+)</b> ও গ্রহণের প্রবণতাকে <b>ঋণাত্মক (−)</b> চিহ্নযুক্ত সংখ্যা দিয়ে প্রকাশ করলে তাকে ঐ পরমাণুর <b>জারণ সংখ্যা (Oxidation Number)</b> বলে!</p>
+  <p>ভুলবে না: <b>জারণ সংখ্যা ≠ যোজনী!</b> যোজনী সর্বদা চিহ্নহীন পূর্ণসংখ্যা (শুধু নিষ্ক্রিয় গ্যাসের ০), কিন্তু জারণ সংখ্যা <b>ধনাত্মক, ঋণাত্মক, শূন্য এমনকি ভগ্নাংশ (−½)</b>-ও হতে পারে!</p>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (টেবিল ৭.০১-এর সুপার ব্যতিক্রম!):</b> সাধারণত সব যৌগে অক্সিজেনের জারণ সংখ্যা <b>−2</b>। কিন্তু পটাশিয়াম সুপার-অক্সাইড (<b>KO2</b>)-এ অক্সিজেনের জারণ সংখ্যা কত?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">সবসময় −2 ই থাকবে!</button>
+      <button id="g2">−½ (ভগ্নাংশ!), কারণ K = +1 হলে 2টি O মিলে হতে হবে −1!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>টেবিল ৭.০১-এর সব নিয়ম ও ৩টি ব্যতিক্রম</b>, <b>জারণ সংখ্যা ক্যালকুলেটর (KMnO4, H2SO4, K2Cr2O7 ও একক কাজের সব ৭ যৌগ!)</b> এবং হাতে-কলমে সমাধান আয়ত্ত করবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ২ · ইন্টারঅ্যাক্টিভ জারণ সংখ্যা ক্যালকুলেটর (পৃ. ১৪৯–১৫০)</span>
+  <h2>যেকোনো যৌগে লাল মৌলের জারণ সংখ্যা (x) বের করো!</h2>
+  <p><b>৩ ধাপের সোজা সূত্র:</b> (১) অজানা মৌলের জারণ সংখ্যা <b>x</b> ধরো → (২) প্রতিটি মৌলের (জারণ সংখ্যা × পরমাণু সংখ্যা) যোগ করো → (৩) নিরপেক্ষ অণু হলে যোগফল = <b>0</b> (আয়ন হলে তার চার্জ) বসিয়ে x বের করো! নিচে বইয়ের উদাহরণ ও <b>একক কাজের (পৃ. ১৫০)</b> যৌগগুলো পরীক্ষা করো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="oxBtns"></div>
+    <svg id="oxSvg" viewBox="0 0 380 186" aria-label="জারণ সংখ্যা ক্যালকুলেটর"></svg>
+    <div class="calc-step" id="oxCalc"></div>
+  </div>
+  <div class="box info" id="oxNote">👆 অন্তত ৩টি যৌগ (যেমন KMnO4, K2Cr2O7 ও Na2S2O3) বাছাই করে সমীকরণ গঠন দেখো!</div>
+</section>
+
+<section>
+  <span class="step-badge">💎 পাতা ৩ · টেবিল ৭.০১: ৩টি সুপার ব্যতিক্রম ও যোজনী বনাম জারণ সংখ্যা</span>
+  <h2>পরীক্ষার ৩টি ফেভারিট ব্যতিক্রম (পৃ. ১৪৯–১৫০):</h2>
+  <div class="exc-grid">
+    <div class="exc-card">
+      <b>ধাতব হাইড্রাইড</b>
+      <span style="color:#dc2626;font-weight:800;font-size:1.15rem">H = −1</span>
+      <small>সাধারণত H = +1, কিন্তু LiH, NaH, LiAlH4-এ H = −1!</small>
+    </div>
+    <div class="exc-card">
+      <b>পার-অক্সাইড</b>
+      <span style="color:#ea580c;font-weight:800;font-size:1.15rem">O = −1</span>
+      <small>সাধারণত O = −2, কিন্তু H2O2, Na2O2, K2O2-এ O = −1!</small>
+    </div>
+    <div class="exc-card">
+      <b>সুপার-অক্সাইড</b>
+      <span style="color:#7c3aed;font-weight:800;font-size:1.15rem">O = −½</span>
+      <small>NaO2 ও KO2-এ অক্সিজেনের জারণ সংখ্যা ভগ্নাংশ (−½)!</small>
+    </div>
+  </div>
+
+  <table class="ox-tbl">
+    <thead><tr><th>নিয়ম (টেবিল ৭.০১, পৃ. ১৪৯)</th><th>উদাহরণ</th><th>জারণ সংখ্যা</th></tr></thead>
+    <tbody>
+      <tr><td>মুক্ত মৌল / একক পরমাণু / সমপরমাণুক অণু</td><td>Fe, Na, H2, Cl2, O2</td><td><b>0 (শূন্য)</b></td></tr>
+      <tr><td>যৌগে ক্ষার ধাতু (গ্রুপ ১)</td><td>KCl, K2CO3, NaCl</td><td><b>+1</b></td></tr>
+      <tr><td>যৌগে মৃৎক্ষার ধাতু (গ্রুপ ২)</td><td>CaO, MgSO4, ZnSO4</td><td><b>+2</b></td></tr>
+      <tr><td>ধাতব হ্যালাইডে হ্যালোজেন (F, Cl, Br, I)</td><td>MgCl2, LiCl, CuI</td><td><b>−1</b></td></tr>
+      <tr><td>নিরপেক্ষ যৌগের মোট জারণ সংখ্যা</td><td>H2O, KMnO4, H2SO4</td><td><b>মোট = 0</b></td></tr>
+      <tr><td>আধানবিশিষ্ট আয়নের মোট জারণ সংখ্যা</td><td>SO4^2-, NH4^+</td><td><b>চার্জের সমান (−2, +1)</b></td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin:14px 0 6px;color:#5b21b6">🎮 দ্রুত বাছাই: এই যৌগে O বা H-এর জারণ মান কত?</h3>
+  <div id="sortExc"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (একক কাজ পৃ. ১৫০ ও সৃজনশীল ২গ)</span>
+  <h2>বইয়ের «একক কাজ»-এর সব জারণ সংখ্যা নিজে বের করো!</h2>
+  <p>চিহ্নসহ (যেমন <code>+6</code> বা <code>6</code>) উত্তর লেখো:</p>
+  <div id="solve3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার জারণ সংখ্যার দখল!</h2>
+  <div id="q3"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভগ্নাংশ জারণ সংখ্যা (যেমন Fe3O4-এ Fe = +8/3 বা Na2S4O6-এ S = +2.5) কি সত্যি সম্ভব?</summary>
+    <p>কোনো পরমাণু তো আধা ইলেকট্রন ছাড়তে পারে না! তাহলে <b>NaO2</b>-এ O = −½ বা <b>Fe3O4</b>-এ Fe = +8/3 হয় কেন? আসলে এগুলো হলো <b>গড় জারণ সংখ্যা (Average Oxidation State)</b>! যেমন Fe3O4 হলো FeO (+2) ও Fe2O3 (দুটি +3)-এর মিশ্রণ → গড় = (2 + 3 + 3)/3 = <b>+8/3</b>! আর KO2-এ O2^- সুপার-অক্সাইড আয়নের দুটি O মিলে −1 চার্জ ভাগ করে নেয় বলে প্রতিটিতে −½ পড়ে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সৃজনশীল ২গ (পৃ. ১৬৭): <b>“Zn + H2SO4 -> ZnSO4 + H2 বিক্রিয়ায় উৎপন্ন ZnSO4 যৌগে সালফার (S)-এর জারণ সংখ্যা নির্ণয় করো।”</b> খাতায় কীভাবে লিখবে মনে মনে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ সমাধান (সৃজনশীল ২গ):</b> ধরি, ZnSO4 যৌগে সালফার (S)-এর জারণ সংখ্যা = <b>x</b>। আমরা জানি, Zn-এর জারণ সংখ্যা = +2 এবং O-এর জারণ সংখ্যা = −2। যেহেতু ZnSO4 একটি নিরপেক্ষ অণু, তাই মোট জারণ সংখ্যা = 0:<br>
+      <b>(+2) × 1 + x × 1 + (−2) × 4 = 0</b> ⇒ 2 + x − 8 = 0 ⇒ <b>x = +6</b>।<br>
+      সুতরাং ZnSO4 যৌগে S-এর জারণ সংখ্যা <b>+6</b>!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-02-redox-types.html">পরের পাঠ: ৪টি রেডক্স বিক্রিয়া (সংযোজন, বিয়োজন, প্রতিস্থাপন ও দহন) →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f3', title: 'জারণ সংখ্যা নির্ণয় ও টেবিল ৭.০১', tag: 'অধ্যায় ৭ · ভিত্তি ৩ (পৃ. ১৪৮–১৫০)', color: '#7c3aed', maxStars: 4, next: 'lesson-02-redox-types.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 টেবিল ৭.০১-এর শেষ সারি দেখো! K (ক্ষার ধাতু) সবসময় +1। তাহলে KO2 নিরপেক্ষ হতে হলে (+1) + 2x = 0 ⇒ x = <b>−½</b>! সুপার-অক্সাইডে O = −½ হয়!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 দুর্দান্ত! KO2 ও NaO2 হলো সুপার-অক্সাইড — এখানে অক্সিজেনের জারণ সংখ্যা <b>−½</b>, যা প্রমাণ করে জারণ সংখ্যা ভগ্নাংশও হতে পারে!', 'good');
+};
+
+/* Page 2: Oxidation Number Calculator */
+const OX_CASES = [
+  { id: 'kmno4', label: 'KMnO4 (Mn)', f: 'KMnO4', target: 'Mn', parts: [['K', 1, '+1'], ['Mn', 1, 'x'], ['O', 4, '−2']], eq: '(+1)×1 + x×1 + (−2)×4 = 0  ⇒  1 + x − 8 = 0', ans: '+7', note: 'বইয়ের মূল উদাহরণ (পৃ. ১৪৯–১৫০): পটাশিয়াম পারম্যাঙ্গানেটে (KMnO4) কেন্দ্রীয় পরমাণু Mn-এর জারণ সংখ্যা <b>+7</b>!' },
+  { id: 'h2so4', label: 'H2SO4 (S)', f: 'H2SO4', target: 'S', parts: [['H', 2, '+1'], ['S', 1, 'x'], ['O', 4, '−2']], eq: '(+1)×2 + x + (−2)×4 = 0  ⇒  2 + x − 8 = 0', ans: '+6', note: 'পৃ. ১৫০: সালফিউরিক এসিডে (H2SO4) এবং CuSO4/ZnSO4 সবগুলোতে সালফারের জারণ সংখ্যা <b>+6</b>!' },
+  { id: 'k2cr2o7', label: 'K2Cr2O7 (Cr)', f: 'K2Cr2O7', target: 'Cr', parts: [['K', 2, '+1'], ['Cr', 2, 'x'], ['O', 7, '−2']], eq: '(+1)×2 + 2x + (−2)×7 = 0  ⇒  2x = 12', ans: '+6', note: 'একক কাজ (পৃ. ১৫০): এখানে Cr আছে <b>২টি</b>! তাই 2x = 12 ⇒ প্রতিটি Cr-এর জারণ সংখ্যা <b>+6</b>!' },
+  { id: 'na2s2o3', label: 'Na2S2O3 (S)', f: 'Na2S2O3', target: 'S', parts: [['Na', 2, '+1'], ['S', 2, 'x'], ['O', 3, '−2']], eq: '(+1)×2 + 2x + (−2)×3 = 0  ⇒  2x = 4', ans: '+2', note: 'একক কাজ (পৃ. ১৫০): সোডিয়াম থায়োসালফেটে 2 + 2x − 6 = 0 ⇒ 2x = 4 ⇒ প্রতিটি S = <b>+2</b>!' },
+  { id: 'hno3', label: 'HNO3 (N)', f: 'HNO3', target: 'N', parts: [['H', 1, '+1'], ['N', 1, 'x'], ['O', 3, '−2']], eq: '(+1) + x + (−2)×3 = 0  ⇒  x − 5 = 0', ans: '+5', note: 'একক কাজ (পৃ. ১৫০): নাইট্রিক এসিডে (HNO3) N-এর জারণ সংখ্যা <b>+5</b>! (একইভাবে H3PO4-এ P = +5!)' },
+  { id: 'cui', label: 'CuI (Cu)', f: 'CuI', target: 'Cu', parts: [['Cu', 1, 'x'], ['I', 1, '−1']], eq: 'x + (−1)×1 = 0  ⇒  x = +1', ans: '+1', note: 'একক কাজ (পৃ. ১৫০): I = −1 হওয়ায় CuI যৌগে Cu-এর জারণ সংখ্যা <b>+1</b>! (কিন্তু CuSO4-এ Cu = +2, কারণ Cu-এর পরিবর্তনশীল যোজনী ১ ও ২!)' }
+];
+
+const oxBtns = L.$('oxBtns'), oxSvg = L.$('oxSvg'), oxCalc = L.$('oxCalc');
+const seenOx = new Set();
+
+function drawOx(c) {
+  const n = c.parts.length;
+  let cards = '';
+  c.parts.forEach(([el, cnt, ox], i) => {
+    const cx = n === 2 ? (i === 0 ? 122 : 258) : 78 + i * 112;
+    const isT = el === c.target;
+    cards += `
+      <g>
+        <rect x="${cx - 46}" y="48" width="92" height="74" rx="14" fill="${isT ? '#fef3c7' : '#fff'}" stroke="${isT ? '#dc2626' : '#c4b5fd'}" stroke-width="${isT ? 2.5 : 1.8}"/>
+        <text x="${cx}" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="${isT ? '#dc2626' : '#4c1d95'}">${el}${cnt > 1 ? L.f('A' + cnt).slice(1) : ''}</text>
+        <text x="${cx}" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">সংখ্যা: ${cnt}টি</text>
+        <text x="${cx}" y="112" text-anchor="middle" font-size="12.5" font-weight="800" fill="${isT ? '#dc2626' : '#0f766e'}">${isT ? `x = ${c.ans}` : ox}</text>
+      </g>
+    `;
+  });
+  oxSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="186" rx="16" fill="#faf5ff"/>
+    <rect x="64" y="10" width="252" height="26" rx="13" fill="#7c3aed"/>
+    <text x="190" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${L.f(c.f)} যৌগে ${c.target}-এর জারণ সংখ্যা</text>
+    ${cards}
+    <rect x="64" y="136" width="252" height="36" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="190" y="159" text-anchor="middle" font-size="14.5" font-weight="800" fill="#166534">উত্তর: ${c.target}-এর জারণ সংখ্যা = ${c.ans} ✨</text>
+    <g id="oxFx"></g>
+  `;
+  M.burst(oxSvg.querySelector('#oxFx'), 190, 154, { count: 10, dist: 34, colors: ['#7c3aed', '#dc2626', '#16a34a'] });
+  oxCalc.innerHTML = `<b>সমীকরণ:</b> ${c.eq} ⇒ <b>x = ${c.ans}</b>`;
+  L.say(L.$('oxNote'), '🔢 ' + L.f(c.note), 'info');
+}
+
+OX_CASES.forEach((c, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), L.f(c.label));
+  b.onclick = () => {
+    oxBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawOx(c);
+    seenOx.add(c.id);
+    if (seenOx.size >= 3) L.star('oxCalc', 'জারণ সংখ্যা ক্যালকুলেটর জয়!');
+  };
+  oxBtns.append(b);
+});
+drawOx(OX_CASES[0]);
+seenOx.add(OX_CASES[0].id);
+
+/* Page 3: Sort Exceptions */
+L.sort(L.$('sortExc'), {
+  buckets: [
+    ['z', '0 (মুক্ত মৌল)', '#475569'],
+    ['m1', '−1 (পার-অক্সাইড / হাইড্রাইড)', '#ea580c'],
+    ['half', '−½ (সুপার-অক্সাইড)', '#7c3aed']
+  ],
+  items: [
+    ['Cl2 অণুতে Cl', 'z', 'সমপরমাণুক মুক্ত অণুতে জারণ সংখ্যা সর্বদা 0!', 'মুক্ত মৌলের জারণ সংখ্যা কত?'],
+    ['H2O2-এ অক্সিজেন (O)', 'm1', 'হাইড্রোজেন পার-অক্সাইডে O = −1!', 'পার-অক্সাইডে O-এর মান কত?'],
+    ['KO2-এ অক্সিজেন (O)', 'half', 'পটাশিয়াম সুপার-অক্সাইডে O = −½!', 'সুপার-অক্সাইডে O ভগ্নাংশ হয়!'],
+    ['LiAlH4-এ হাইড্রোজেন (H)', 'm1', 'ধাতব হাইড্রাইডে H = −1!', 'ধাতব হাইড্রাইডে H-এর মান কত?'],
+    ['Fe ধাতুতে Fe', 'z', 'একক নিরপেক্ষ পরমাণুতে Fe = 0!', 'যৌগ নয়, মুক্ত ধাতু!'],
+    ['NaO2-এ অক্সিজেন (O)', 'half', 'সোডিয়াম সুপার-অক্সাইডে O = −½!', 'Na=+1 হলে দুটি O মিলে −1!']
+  ],
+  key: 'sortExc',
+  starLabel: 'জারণ ব্যতিক্রম বাছাই জয়!'
+});
+
+/* Page 4: Active L.solve (All remaining একক কাজ p.150 + CQ2গ) */
+L.solve(L.$('solve3'), [
+  {
+    q: 'একক কাজ (পৃ. ১৫০): <b>H3PO4</b> যৌগে ফসফরাস (<b>P</b>)-এর জারণ সংখ্যা কত?',
+    ans: 5, unit: '', placeholder: 'যেমন: +5',
+    hint: '3(+1) + x + 4(−2) = 0 ⇒ 3 + x − 8 = 0!',
+    work: '3 + x − 8 = 0 ⇒ x = <b>+5</b>!'
+  },
+  {
+    q: 'একক কাজ (পৃ. ১৫০): <b>MnO2</b> যৌগে ম্যাঙ্গানিজ (<b>Mn</b>)-এর জারণ সংখ্যা কত?',
+    ans: 4, unit: '', placeholder: 'যেমন: +4',
+    hint: 'x + 2(−2) = 0!',
+    work: 'x − 4 = 0 ⇒ x = <b>+4</b>!'
+  },
+  {
+    q: 'একক কাজ (পৃ. ১৫০): <b>K2Cr2O7</b> যৌগে ক্রোমিয়াম (<b>Cr</b>)-এর জারণ সংখ্যা কত?',
+    ans: 6, unit: '', placeholder: 'যেমন: +6',
+    hint: '2(+1) + 2x + 7(−2) = 0 ⇒ 2x = 12 ⇒ x = ?',
+    work: '2 + 2x − 14 = 0 ⇒ 2x = 12 ⇒ x = <b>+6</b>!'
+  },
+  {
+    q: 'একক কাজ (পৃ. ১৫০): <b>Na2S2O3</b> যৌগে সালফার (<b>S</b>)-এর জারণ সংখ্যা কত?',
+    ans: 2, unit: '', placeholder: 'যেমন: +2',
+    hint: '2(+1) + 2x + 3(−2) = 0 ⇒ 2x = 4!',
+    work: '2 + 2x − 6 = 0 ⇒ 2x = 4 ⇒ x = <b>+2</b>!'
+  },
+  {
+    q: 'সৃজনশীল ২গ (পৃ. ১৬৭): <b>ZnSO4</b> যৌগে সালফার (<b>S</b>)-এর জারণ সংখ্যা কত? (Zn = +2, O = −2)',
+    ans: 6, unit: '', placeholder: 'যেমন: +6',
+    hint: '(+2) + x + 4(−2) = 0!',
+    work: '2 + x − 8 = 0 ⇒ x = <b>+6</b>!'
+  }
+], 'solve3', 'জারণ সংখ্যা সমাধান জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q3'), [
+  [
+    'KMnO4 অণুতে কেন্দ্রীয় পরমাণু Mn-এর জারণ সংখ্যা কত? (পৃ. ১৫০)',
+    ['+7', '+4', '+6', '+2'],
+    '(+1) + x + 4(−2) = 0 ⇒ x = <b>+7</b>!',
+    'K = +1, O = −2 (৪টি) বসিয়ে যোগফল ০ করো!'
+  ],
+  [
+    'ধাতব হাইড্রাইড (যেমন LiH, LiAlH4)-এ হাইড্রোজেনের (H) জারণ সংখ্যা কত? (টেবিল ৭.০১)',
+    ['−1', '+1', '0', '−2'],
+    'অধিকাংশ যৌগে H = +1, কিন্তু ধাতু ইলেকট্রন ছেড়ে দেয় বলে ধাতব হাইড্রাইডে <b>H = −1</b> হয়!',
+    'ধাতুর জারণ সংখ্যা ধনাত্মক, তাই ধাতুর সাথে যুক্ত H-এর চিহ্ন কী হবে?'
+  ],
+  [
+    'জারণ সংখ্যা ও যোজনীর মধ্যে মূল পার্থক্য কোনটি? (পৃ. ১৫০)',
+    ['জারণ সংখ্যায় +/− চিহ্ন থাকে ও ভগ্নাংশ হতে পারে, কিন্তু যোজনী সর্বদা চিহ্নহীন পূর্ণসংখ্যা', 'জারণ সংখ্যা ও যোজনী সবসময় হুবহু সমান', 'যোজনী ঋণাত্মক হতে পারে কিন্তু জারণ সংখ্যা নয়', 'নিরপেক্ষ মৌলের জারণ সংখ্যা সর্বদা +1'],
+    'বই পৃ. ১৫০: জারণ সংখ্যা ধনাত্মক, ঋণাত্মক, ০ বা ভগ্নাংশ হতে পারে; কিন্তু যোজনী কখনো +/− হয় না এবং সর্বদা পূর্ণসংখ্যা!',
+    'KO2-এ O-এর জারণ সংখ্যা −½, কিন্তু O-এর যোজনী ২ — পার্থক্যটা লক্ষ্য করো!'
+  ],
+  [
+    'সোডিয়াম পার-অক্সাইড (Na2O2)-এ অক্সিজেনের (O) জারণ সংখ্যা কত? (পৃ. ১৫০)',
+    ['−1', '−2', '−½', '+1'],
+    'Na2O2-এ 2(+1) + 2x = 0 ⇒ 2x = −2 ⇒ <b>x = −1</b>! সকল পার-অক্সাইডে O = −1।',
+    'পার-অক্সাইড (H2O2, Na2O2, K2O2)-এর নিয়মটি মনে করো!'
+  ]
+], 'q3', 'ভিত্তি ৩ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>
