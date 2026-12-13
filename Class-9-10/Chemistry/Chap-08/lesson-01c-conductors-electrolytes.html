@@ -1826,7 +1826,7 @@ const L = (() => {
 
   <div class="lab-stage">
     <div class="pill-row" id="smpBtns"></div>
-    <svg id="condSvg" viewBox="0 0 380 216" aria-label="পরিবাহিতা ও আয়ন মাইক্রোস্কোপ ল্যাব"></svg>
+    <svg id="condSvg" viewBox="0 0 380 228" aria-label="পরিবাহিতা ও আয়ন মাইক্রোস্কোপ ল্যাব"></svg>
   </div>
   <div class="box info" id="condNote">👆 অন্তত ৪টি নমুনা পরীক্ষা করে দেখো — বিশেষ করে <b>কঠিন NaCl বনাম জলীয় NaCl</b> এবং <b>CuSO4 বনাম CH3COOH</b>!</div>
 </section>
@@ -1916,56 +1916,120 @@ const seenSmp = new Set();
 function renderCond(s) {
   seenSmp.add(s.id);
   const bulbFill = s.bulb === 'bright' ? '#fde047' : s.bulb === 'dim' ? '#fef08a' : '#e2e8f0';
-  const bulbGlow = s.bulb === 'bright' ? 0.55 : s.bulb === 'dim' ? 0.22 : 0;
-  const wireAnim = s.bulb !== 'off' ? 'stroke-dasharray="6 4" class="flow-dash"' : '';
+  const bulbGlow = s.bulb === 'bright' ? 0.62 : s.bulb === 'dim' ? 0.22 : 0;
   const isMetal = s.id === 'cu';
+  const active = s.bulb !== 'off';
+  const durWire = s.bulb === 'bright' ? '2.4s' : '5.2s';
+  const beadCount = s.bulb === 'bright' ? 6 : 2;
+
+  // Closed electron path: Battery (−) [96,55] -> Bulb [292,55] -> Right [336,55 -> 336,148 -> right side] -> Left side -> [52,148 -> 52,66] Battery (+)
+  const ePathFull = 'M 96 55 L 336 55 L 336 148 L 284 148 M 96 148 L 52 148 L 52 66';
+  const ePathRight = 'M 96 55 L 336 55 L 336 148 L 266 148';
+  const ePathLeft = 'M 114 148 L 52 148 L 52 66';
+  const ePathMetal = 'M 96 55 L 336 55 L 336 148 L 52 148 L 52 66';
+
+  let eBeads = '';
+  if (active) {
+    if (isMetal) {
+      for (let i = 0; i < 8; i++) {
+        const begin = (-i * 0.35).toFixed(2) + 's';
+        eBeads += `<g>
+          <circle r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+          <text y="2.6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff">e⁻</text>
+          <animateMotion dur="2.8s" begin="${begin}" repeatCount="indefinite" path="${ePathMetal}"/>
+        </g>`;
+      }
+    } else {
+      const dR = s.bulb === 'bright' ? 2.1 : 4.6;
+      const dL = s.bulb === 'bright' ? 1.2 : 2.6;
+      for (let i = 0; i < beadCount; i++) {
+        const bR = (-i * (dR / beadCount)).toFixed(2) + 's';
+        const bL = (-i * (dL / beadCount)).toFixed(2) + 's';
+        eBeads += `<g>
+          <circle r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+          <text y="2.6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff">e⁻</text>
+          <animateMotion dur="${dR}s" begin="${bR}" repeatCount="indefinite" path="${ePathRight}"/>
+        </g>
+        <g>
+          <circle r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+          <text y="2.6" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff">e⁻</text>
+          <animateMotion dur="${dL}s" begin="${bL}" repeatCount="indefinite" path="${ePathLeft}"/>
+        </g>`;
+      }
+    }
+  }
 
   let particles = '';
   if (isMetal) {
-    for (let i = 0; i < 8; i++) {
-      particles += `<circle cx="${82 + i * 28}" cy="${144 + (i % 2) * 14}" r="6" fill="#f59e0b"/><text x="${82 + i * 28}" y="${147 + (i % 2) * 14}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">e⁻</text>`;
-    }
+    particles = `<text x="190" y="136" text-anchor="middle" font-size="8.6" font-weight="800" fill="#9a3412">⟵ মুক্ত ইলেকট্রন (e⁻) ধাতব দণ্ড দিয়ে প্রবাহিত হচ্ছে</text>`;
   } else if (s.id === 'nacl_s') {
     for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) {
       const plus = (r + c) % 2 === 0;
-      particles += `<circle cx="${126 + c * 22}" cy="${134 + r * 20}" r="7.5" fill="${plus ? '#a855f7' : '#84cc16'}" stroke="#fff" stroke-width="1"/><text x="${126 + c * 22}" y="${137 + r * 20}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${plus ? '+' : '−'}</text>`;
+      particles += `<circle cx="${132 + c * 22}" cy="${134 + r * 19}" r="7" fill="${plus ? '#a855f7' : '#84cc16'}" stroke="#fff" stroke-width="1"/><text x="${132 + c * 22}" y="${137 + r * 19}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">${plus ? '+' : '−'}</text>`;
     }
+    particles += `<text x="190" y="122" text-anchor="middle" font-size="8.2" font-weight="800" fill="#475569">🔒 আয়ন স্থির (নড়তে পারে না!)</text>`;
+  } else if (!active) {
+    particles = `<text x="190" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">🚫 মুক্ত আয়ন প্রায় নেই — বিদ্যুৎ প্রবাহ বন্ধ!</text>`;
   } else {
-    for (let i = 0; i < s.count; i++) {
-      const x = 110 + ((i * 47) % 160), y = 126 + ((i * 29) % 52), plus = i % 2 === 0;
-      particles += `<circle cx="${x}" cy="${y}" r="8" fill="${plus ? '#ef4444' : '#2563eb'}" opacity="0.9"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">${plus ? '+' : '−'}</text>`;
+    // Animated cations (+) moving right toward (−) electrode & anions (−) moving left toward (+) electrode
+    const ionDur = s.bulb === 'bright' ? '2.2s' : '4.8s';
+    const pairs = s.bulb === 'bright' ? 3 : 1;
+    for (let i = 0; i < pairs; i++) {
+      const yPos = 128 + i * 20;
+      const yNeg = 136 + i * 19;
+      const b1 = (-i * 0.7).toFixed(2) + 's';
+      particles += `
+        <g>
+          <circle r="8" fill="#ef4444" stroke="#fff" stroke-width="1.2"/>
+          <text y="3" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">+</text>
+          <animateMotion dur="${ionDur}" begin="${b1}" repeatCount="indefinite" path="M 140 ${yPos} L 246 ${yPos}"/>
+        </g>
+        <g>
+          <circle r="8" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+          <text y="3" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">−</text>
+          <animateMotion dur="${ionDur}" begin="${b1}" repeatCount="indefinite" path="M 246 ${yNeg} L 140 ${yNeg}"/>
+        </g>`;
     }
   }
 
   condSvg.innerHTML = `
-    <rect x="6" y="6" width="368" height="204" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <rect x="74" y="12" width="232" height="22" rx="11" fill="${s.col}"/>
-    <text x="190" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${s.label} · ${s.kind}</text>
+    <rect x="6" y="6" width="368" height="216" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="52" y="10" width="276" height="22" rx="11" fill="${s.col}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">${s.label} · ${s.kind}</text>
 
     <!-- Battery & Bulb circuit -->
-    <rect x="44" y="46" width="52" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1.6"/>
-    <text x="58" y="61" font-size="13" font-weight="800" fill="#dc2626">+</text>
-    <text x="80" y="61" font-size="13" font-weight="800" fill="#1e293b">−</text>
+    <rect x="40" y="44" width="56" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1.6"/>
+    <text x="53" y="59" font-size="14" font-weight="800" fill="#dc2626">+</text>
+    <text x="80" y="59" font-size="14" font-weight="800" fill="#1e293b">−</text>
+    <text x="68" y="39" text-anchor="middle" font-size="8" font-weight="800" fill="#92400e">ব্যাটারি</text>
 
-    <circle cx="292" cy="56" r="24" fill="#fde047" opacity="${bulbGlow}"/>
-    <circle cx="292" cy="56" r="14" fill="${bulbFill}" stroke="#92400e" stroke-width="1.8"/>
-    <text x="292" y="60" text-anchor="middle" font-size="12">${s.bulb === 'off' ? '⚫' : '💡'}</text>
-    <text x="292" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">${s.bulb === 'bright' ? 'উজ্জ্বল আলো!' : s.bulb === 'dim' ? 'মৃদু আলো' : 'বাল্ব বন্ধ'}</text>
+    <!-- Solid Connected Wires -->
+    <path d="M 96 55 H 336 V 148 H ${isMetal ? 290 : 266}" fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M 52 66 V 148 H ${isMetal ? 90 : 114}" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-linejoin="round"/>
 
-    <!-- Wires -->
-    <path d="M96 57 H278" fill="none" stroke="#334155" stroke-width="2.6" ${wireAnim}/>
-    <path d="M52 68 V96 H120 V110" fill="none" stroke="#dc2626" stroke-width="2.6" ${wireAnim}/>
-    <path d="M306 57 H336 V96 H260 V110" fill="none" stroke="#1d4ed8" stroke-width="2.6" ${wireAnim}/>
+    <!-- Direction label on top wire -->
+    <text x="190" y="48" text-anchor="middle" font-size="8.6" font-weight="800" fill="${active ? '#b45309' : '#94a3b8'}">${active ? 'e⁻ প্রবাহের দিক: (−) ⟶ বাল্ব ⟶ (+)' : 'বর্তনী বিচ্ছিন্ন (কোনো প্রবাহ নেই)'}</text>
 
-    <!-- Beaker / Metal bar -->
+    <!-- Bulb sitting on top wire -->
+    <circle cx="292" cy="55" r="24" fill="#fde047" opacity="${bulbGlow}"/>
+    <circle cx="292" cy="55" r="14" fill="${bulbFill}" stroke="#92400e" stroke-width="1.8"/>
+    <text x="292" y="59" text-anchor="middle" font-size="12">${s.bulb === 'off' ? '⚫' : '💡'}</text>
+    <text x="292" y="83" text-anchor="middle" font-size="9.2" font-weight="800" fill="${s.col}">${s.bulb === 'bright' ? 'উজ্জ্বল আলো!' : s.bulb === 'dim' ? 'মৃদু আলো' : 'বাল্ব বন্ধ'}</text>
+
+    <!-- Beaker OR Connected Metal Bar -->
     ${isMetal
-      ? `<rect x="70" y="132" width="240" height="36" rx="10" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>`
-      : `<rect x="92" y="114" width="196" height="72" rx="8" fill="${s.bg}" stroke="#475569" stroke-width="2.2"/>
-         <rect x="114" y="102" width="12" height="62" rx="3" fill="#475569"/>
-         <rect x="254" y="102" width="12" height="62" rx="3" fill="#475569"/>`
+      ? `<rect x="88" y="124" width="204" height="48" rx="12" fill="#fed7aa" stroke="#c2410c" stroke-width="2.6"/>
+         <circle cx="90" cy="148" r="5" fill="#dc2626"/><circle cx="290" cy="148" r="5" fill="#1d4ed8"/>
+         <text x="190" y="166" text-anchor="middle" font-size="8.6" font-weight="800" fill="#7c2d12">কপার তার / গ্রাফাইট দণ্ড (রাসায়নিক পরিবর্তন নেই)</text>`
+      : `<rect x="92" y="108" width="196" height="80" rx="8" fill="${s.bg}" stroke="#475569" stroke-width="2.2"/>
+         <rect x="114" y="100" width="12" height="72" rx="3" fill="#dc2626"/>
+         <text x="120" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#dc2626">(+)</text>
+         <rect x="254" y="100" width="12" height="72" rx="3" fill="#1d4ed8"/>
+         <text x="260" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">(−)</text>`
     }
     ${particles}
-    <text x="190" y="201" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">চার্জ বাহক: ${s.ions}</text>
+    ${eBeads}
+    <text x="190" y="209" text-anchor="middle" font-size="9.4" font-weight="800" fill="#334155">${isMetal ? 'চার্জ বাহক: মুক্ত ইলেকট্রন (e⁻)' : active ? `আয়ন প্রবাহ: ক্যাটায়ন (+) ⟶ (−) দণ্ড  |  অ্যানায়ন (−) ⟶ (+) দণ্ড` : `চার্জ বাহক: ${s.ions}`}</text>
   `;
 
   L.say(condNote, s.msg, s.bulb === 'off' ? 'warn' : 'good');
@@ -2012,13 +2076,13 @@ L.solve(L.$('solve3'), [
   },
   {
     q: 'যেকোনো তড়িৎ রাসায়নিক কোষে যে তড়িৎদ্বারে <b>জারণ বিক্রিয়া</b> (ইলেকট্রন ত্যাগ) ঘটে, তার নাম কী (বাংলা বা ইংরেজিতে লেখো)?',
-    ans: 'অ্যানোড', accept: ['anode', 'এ্যানোড'], placeholder: 'যেমন: অ্যানোড',
+    ans: 'অ্যানোড', accept: ['anode', 'এ্যানোড'], placeholder: 'উত্তর লেখো...',
     hint: 'মনে রাখো: «অ্যা-জা»!',
     work: '<b>অ্যানোড (Anode)</b> — সর্বদা জারণ বিক্রিয়া ঘটে!'
   },
   {
     q: 'অধাতু হওয়া সত্ত্বেও কার্বনের কোন রূপভেদটি মুক্ত ইলেকট্রনের কারণে <b>ইলেকট্রনীয় পরিবাহী</b> এবং তড়িৎদ্বার হিসেবে ব্যবহৃত হয়?',
-    ans: 'গ্রাফাইট', accept: ['graphite'], placeholder: 'যেমন: গ্রাফাইট',
+    ans: 'গ্রাফাইট', accept: ['graphite'], placeholder: 'উত্তর লেখো...',
     hint: 'পেন্সিলের সিস ও ড্রাই সেলের মাঝের কালো দণ্ড!',
     work: '<b>গ্রাফাইট (Graphite)</b> — মুক্ত ইলেকট্রন থাকায় এটি চমৎকার ইলেকট্রনীয় পরিবাহী!'
   }

@@ -202,34 +202,34 @@ function drawRx() {
     : `✨ ΔH = ${L.BN(r.b1)} − ${L.BN(r.b2)} = ${L.BN(r.dh)} kJ/mol (${r.dh < 0 ? 'তাপোৎপাদী' : 'তাপহারী'})`;
 
   const maxB = Math.max(r.b1, r.b2);
-  const hB1 = phase === 'idle' ? 10 : Math.round((r.b1 / maxB) * 92);
-  const hB2 = (phase === 'form' || phase === 'done') ? Math.round((r.b2 / maxB) * 92) : 10;
+  const hB1 = phase === 'idle' ? 10 : Math.round((r.b1 / maxB) * 62);
+  const hB2 = (phase === 'form' || phase === 'done') ? Math.round((r.b2 / maxB) * 62) : 10;
 
   rxSvg.innerHTML = `
     <rect x="6" y="6" width="368" height="208" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1.6"/>
-    <rect x="26" y="12" width="328" height="22" rx="11" fill="${topCol}"/>
-    <text x="190" y="26.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">${topMsg}</text>
+    <rect x="20" y="11" width="340" height="22" rx="11" fill="${topCol}"/>
+    <text x="190" y="25.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${topMsg}</text>
 
     <!-- Left box: B1 Broken -->
-    <rect x="22" y="46" width="152" height="128" rx="12" fill="#fff" stroke="${phase === 'break' ? '#dc2626' : '#fecaca'}" stroke-width="${phase === 'break' ? 2.6 : 1.6}"/>
-    <text x="98" y="63" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">✂️ ভাঙা বন্ধন (B₁)</text>
-    <rect x="68" y="${158 - hB1}" width="60" height="${hB1}" rx="6" fill="#ef4444" opacity="0.85"/>
-    <text x="98" y="${152 - hB1}" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">${phase === 'idle' ? '—' : '+' + L.BN(r.b1) + ' kJ'}</text>
-    <text x="98" y="170" text-anchor="middle" font-size="8.6" font-weight="700" fill="#7f1d1d">${brkTxt}</text>
+    <rect x="20" y="42" width="154" height="136" rx="12" fill="#fff" stroke="${phase === 'break' ? '#dc2626' : '#fecaca'}" stroke-width="${phase === 'break' ? 2.6 : 1.6}"/>
+    <text x="97" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">✂️ ভাঙা বন্ধন (B₁)</text>
+    <rect x="67" y="${156 - hB1}" width="60" height="${hB1}" rx="6" fill="#ef4444" opacity="0.86"/>
+    <text x="97" y="${149 - hB1}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">${phase === 'idle' ? '—' : '+' + L.BN(r.b1) + ' kJ'}</text>
+    <text x="97" y="171" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7f1d1d">${brkTxt}</text>
 
     <!-- Middle minus sign -->
-    <circle cx="190" cy="110" r="13" fill="#ea580c"/>
-    <text x="190" y="115" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">−</text>
+    <circle cx="190" cy="112" r="13" fill="#ea580c"/>
+    <text x="190" y="117" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">−</text>
 
     <!-- Right box: B2 Formed -->
-    <rect x="206" y="46" width="152" height="128" rx="12" fill="#fff" stroke="${phase === 'form' || phase === 'done' ? '#16a34a' : '#bbf7d0'}" stroke-width="${phase === 'form' || phase === 'done' ? 2.6 : 1.6}"/>
-    <text x="282" y="63" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">🔧 গড়া বন্ধন (B₂)</text>
-    <rect x="252" y="${158 - hB2}" width="60" height="${hB2}" rx="6" fill="#16a34a" opacity="0.85"/>
-    <text x="282" y="${152 - hB2}" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">${(phase === 'form' || phase === 'done') ? '−' + L.BN(r.b2) + ' kJ' : '—'}</text>
-    <text x="282" y="170" text-anchor="middle" font-size="8.6" font-weight="700" fill="#14532d">${frmTxt}</text>
+    <rect x="206" y="42" width="154" height="136" rx="12" fill="#fff" stroke="${phase === 'form' || phase === 'done' ? '#16a34a' : '#bbf7d0'}" stroke-width="${phase === 'form' || phase === 'done' ? 2.6 : 1.6}"/>
+    <text x="283" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">🔧 গড়া বন্ধন (B₂)</text>
+    <rect x="253" y="${156 - hB2}" width="60" height="${hB2}" rx="6" fill="#16a34a" opacity="0.86"/>
+    <text x="283" y="${149 - hB2}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">${(phase === 'form' || phase === 'done') ? '−' + L.BN(r.b2) + ' kJ' : '—'}</text>
+    <text x="283" y="171" text-anchor="middle" font-size="8.4" font-weight="700" fill="#14532d">${frmTxt}</text>
 
     <g id="rxFx"></g>
-    <text x="190" y="198" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">${r.eq}  |  ΔH = B₁ − B₂ = ${L.BN(r.dh)} kJ/mol</text>
+    <text x="190" y="199" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">${r.eq}  |  ΔH = B₁ − B₂ = ${L.BN(r.dh)} kJ/mol</text>
   `;
 }
 
@@ -291,19 +291,19 @@ BONDS.forEach(([sym, val, note]) => {
 L.solve(L.$('solve2'), [
   {
     q: '<b>H2 + Br2 -> 2HBr</b> বিক্রিয়ার <b>ΔH</b> নির্ণয় করো। (দেওয়া আছে: H-H = 436, Br-Br = 193, H-Br = 366 kJ/mol)',
-    ans: -103, unit: 'kJ/mol', placeholder: 'যেমন: -103',
+    ans: -103, unit: 'kJ/mol', placeholder: 'চিহ্নসহ সংখ্যা লেখো...',
     hint: 'B₁ = 436 + 193 = 629; B₂ = 2 × 366 = 732; ΔH = B₁ − B₂।',
     work: 'B1 = 436 + 193 = 629 kJ; B2 = 2 × 366 = 732 kJ ⇒ ΔH = 629 − 732 = <b>−103 kJ/mol</b> (তাপোৎপাদী)!'
   },
   {
     q: '<b>2H2 + O2 -> 2H2O</b> বিক্রিয়ার <b>ΔH</b> কত? (দেওয়া আছে: H-H = 436, O=O = 498, O-H = 464 kJ/mol; মনে রাখো 2H2O-তে মোট <b>৪টি O-H</b> বন্ধন আছে!)',
-    ans: -486, unit: 'kJ', placeholder: 'যেমন: -486',
+    ans: -486, unit: 'kJ', placeholder: 'চিহ্নসহ সংখ্যা লেখো...',
     hint: 'B₁ = 2(436) + 498 = 1370; B₂ = 4(464) = 1856; ΔH = 1370 − 1856।',
     work: 'B1 = 2(436) + 498 = 1370 kJ; B2 = 4(464) = 1856 kJ ⇒ ΔH = 1370 − 1856 = <b>−486 kJ</b>!'
   },
   {
     q: '<b>রিভার্স চ্যালেঞ্জ (বোর্ড স্টাইল!):</b> <b>H2 + Cl2 -> 2HCl</b> বিক্রিয়ায় <b>ΔH = −182 kJ</b>, H-H = 436 kJ/mol এবং Cl-Cl = 244 kJ/mol হলে, ১ মোল <b>H-Cl</b> বন্ধনের শক্তি কত?',
-    ans: 431, unit: 'kJ/mol', placeholder: 'যেমন: 431',
+    ans: 431, unit: 'kJ/mol', placeholder: 'সংখ্যা লেখো...',
     hint: 'ΔH = B₁ − B₂ ⇒ −182 = (436 + 244) − 2x ⇒ 2x = 680 + 182 = 862 ⇒ x = 862 / 2।',
     work: '−182 = 680 − 2(H-Cl) ⇒ 2(H-Cl) = 862 ⇒ H-Cl = <b>431 kJ/mol</b>!'
   }
