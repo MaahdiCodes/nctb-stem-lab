@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৮: লিমিটিং বিক্রিয়ক ও অবশিষ্ট গণনা</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #fbcfe8; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #db2777; color: #fff; border-color: #9d174d; }
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+  .ctrl-box { background: #fff; border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 9px 11px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; color: #9d174d; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #db2777; margin-top: 4px; }
+  .gauge-card { background: #fff; border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 10px 12px; margin-top: 8px; }
+  @media (max-width: 520px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🚦 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১৩২–১৩৩)</span>
+  <h2>সাইকেল বানাতে চাকা ৪টা, ফ্রেম ৫টা — কয়টা সাইকেল হবে?</h2>
+  <p>একটা সাইকেল বানাতে লাগে ১টি ফ্রেম আর ২টি চাকা। তোমার কাছে <b>৫টি ফ্রেম</b> থাকলেও চাকা যদি মাত্র <b>৪টি</b> থাকে, তাহলে সাইকেল তৈরি হবে মাত্র <b>২টি</b> — কারণ চাকা ফুরিয়ে যাওয়ায় কাজ থেমে যাবে, আর ৩টি ফ্রেম অবশিষ্ট পড়ে থাকবে! রসায়নে ঠিক যে বিক্রিয়কটি <b>বিক্রিয়া করে সম্পূর্ণ শেষ হয়ে যায়</b> এবং বিক্রিয়া থামিয়ে দেয় — তাকেই বলে <b>লিমিটিং বিক্রিয়ক (Limiting Reactant)</b>!</p>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (বইয়ের চিত্র ৬.০২, পৃ. ১৩৩):</b> <b>2Mg + O2 -> 2MgO</b> বিক্রিয়ায় <b>৪টি Mg পরমাণু</b> আর <b>৪টি O2 অণু</b> মেশানো হলো। কোনটি আগে শেষ হবে (লিমিটিং বিক্রিয়ক)?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">দুইটাই সমান ৪টি করে আছে — কেউ শেষ হবে না!</button>
+      <button id="g2">Mg আগে শেষ হয়ে লিমিটিং হবে, আর ২টি O2 অবশিষ্ট থাকবে!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>চিত্র ৬.০২ লাইভ পার্টিকেল রিয়্যাক্টর</b>, <b>ভর-ভিত্তিক লিমিটিং ডিটেক্টর (5g H2 + 75g Cl2 ও 4.4g CO2 + 5g CaO)</b> এবং অবশিষ্ট গণনার সব কৌশল আয়ত্ত করবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚛️ পাতা ২ · চিত্র ৬.০২ পার্টিকেল রিয়্যাক্টর ল্যাব (৬.৪, পৃ. ১৩৩)</span>
+  <h2>চোখের সামনে দেখো: কোনটা ফুরিয়ে যায় আর কোনটা উদ্বৃত্ত থাকে!</h2>
+  <p>সমীকরণ: <b>2Mg + O2 -> 2MgO</b> (প্রতি ২টি Mg-এর সাথে লাগে মাত্র ১টি O2 অণু!)। নিচে Mg ও O2 সংখ্যা বদলাও (অথবা বইয়ের প্রিসেট বেছে নাও) এবং «🔥 বিক্রিয়া শুরু করো» চাপো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="prMg">চিত্র ৬.০২: ৪ Mg + ৪ O2</button>
+      <button class="pill-btn" id="prO2">পৃ. ১৩৩ উদাহরণ: ৬ Mg + ২ O2 (O2 লিমিটিং!)</button>
+      <button class="pill-btn" id="prEq">নিখুঁত সমতা: ৬ Mg + ৩ O2</button>
+    </div>
+    <div class="ctrl-grid">
+      <div class="ctrl-box">
+        <label><span>Mg পরমাণু সংখ্যা</span><b id="mgCntV">৪টি</b></label>
+        <input id="mgCnt" type="range" min="2" max="8" step="1" value="4">
+      </div>
+      <div class="ctrl-box">
+        <label><span>O2 অণু সংখ্যা</span><b id="o2CntV">৪টি</b></label>
+        <input id="o2Cnt" type="range" min="1" max="6" step="1" value="4">
+      </div>
+    </div>
+    <svg id="limSvg" viewBox="0 0 380 228" aria-label="চিত্র ৬.০২ লিমিটিং বিক্রিয়ক রিয়্যাক্টর"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="runLim">🔥 বিক্রিয়া শুরু করো!</button>
+      <button id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+      <button id="resetLim">↺ রিসেট</button>
+    </div>
+  </div>
+  <div class="box info" id="limOut">👆 প্রিসেট বদলে অন্তত ২ বার বিক্রিয়া চালিয়ে দেখো — একবার Mg লিমিটিং, একবার O2 লিমিটিং!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ৩ · ভর-ভিত্তিক লিমিটিং ডিটেক্টর (পৃ. ১৩৪ ও সৃজনশীল ২)</span>
+  <h2>ভরের অঙ্কে লিমিটিং বিক্রিয়ক ও অবশিষ্ট বের করার ৩ ধাপ!</h2>
+  <p><b>গোল্ডেন রুল:</b> (১) সমীকরণের ভর অনুপাত লেখো → (২) প্রথমটির দেওয়া ভরের জন্য দ্বিতীয়টি <b>কতটুকু প্রয়োজন</b> বের করো → (৩) প্রয়োজনের চেয়ে <b>কম দেওয়া থাকলে</b> সেটিই লিমিটিং, আর লিমিটিং থেকেই <b>উৎপাদ ও অবশিষ্ট</b> হিসাব করো!</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="mCase1">উদাহরণ ২ (পৃ. ১৩৪): 5g H2 + 75g Cl2</button>
+      <button class="pill-btn" id="mCase2">সৃজনশীল ২ (পৃ. ১৪১): 4.4g CO2 + 5g CaO</button>
+    </div>
+    <svg id="massSvg" viewBox="0 0 380 214" aria-label="ভর-ভিত্তিক লিমিটিং ডিটেক্টর"></svg>
+    <div class="gauge-card" id="massSteps"></div>
+  </div>
+  <div class="box good" id="massOut">👆 দুটি কেসই পরীক্ষা করো — প্রথমটি অনুশীলনী MCQ ৩–৪, আর দ্বিতীয়টি সৃজনশীল ২ঘ-এর সরাসরি সমাধান!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (পৃ. ১৩৩–১৩৪ ও ১৪০–১৪১)</span>
+  <h2>লিমিটিং বিক্রিয়ক, অবশিষ্ট ভর-মোল ও উৎপাদ নিজে হিসাব করো!</h2>
+  <p>পারমাণবিক ভর: <b>H = 1, C = 12, O = 16, Cl = 35.5, Ca = 40</b>।</p>
+  <div id="solve8"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার লিমিটিং বিক্রিয়কের দখল!</h2>
+  <div id="q8"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ৩ সেকেন্ডে লিমিটিং বিক্রিয়ক চেনার শর্টকাট (<span class="raw">n / সহগ</span> নিয়ম)!</summary>
+    <p>প্রতিযোগিতামূলক পরীক্ষা ও HSC-তে সবচেয়ে দ্রুত লিমিটিং বিক্রিয়ক বের করার উপায় হলো: প্রতিটি বিক্রিয়কের <b>মোল সংখ্যা (n)</b> বের করে তাকে সমতাকৃত সমীকরণে তার নিজস্ব <b>সহগ</b> দিয়ে ভাগ করো — <b>যার ভাগফল সবচেয়ে ছোট, সেটিই লিমিটিং বিক্রিয়ক!</b><br>
+    <b>যাচাই (5g H2 + 75g Cl2 → 2HCl):</b><br>
+    • H2: n = 5/2 = <b>2.50</b> (সহগ 1 → 2.50 ÷ 1 = <b>2.50</b>)<br>
+    • Cl2: n = 75/71 = <b>1.056</b> (সহগ 1 → 1.056 ÷ 1 = <b>1.056 ← ছোট!</b>)<br>
+    সাথে সাথেই পেয়ে গেলে <b>Cl2 লিমিটিং</b>, এবং অবশিষ্ট H2 = 2.50 − 1.056 = <b>1.444 মোল (2.89 গ্রাম)</b>! কী দারুণ শর্টকাট!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>সৃজনশীল ২ঘ (পৃ. ১৪১): <b>“10 গ্রাম CaCO3 বানানোর জন্য 4.4g CO2 আর 5g CaO মেশানো হলো — কিন্তু 10 গ্রাম CaCO3 পাওয়া গেল না কেন?”</b> তোমার বন্ধুকে যুক্তি দিয়ে বোঝাও!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ বিশ্লেষণ:</b> <b>CaO (56g) + CO2 (44g) -> CaCO3 (100g)</b>।<br>
+      ৪.৪ গ্রাম CO2-এর সাথে সম্পূর্ণ বিক্রিয়া করে ১০ গ্রাম CaCO3 তৈরি করতে প্রয়োজন <b>(56 × 4.4)/44 = 5.6 গ্রাম CaO</b>। কিন্তু দেওয়া আছে মাত্র <b>5 গ্রাম CaO</b>! তাই <b>CaO হলো লিমিটিং বিক্রিয়ক</b> এবং এটি আগেই শেষ হয়ে যাওয়ায় উৎপন্ন CaCO3 = (100 × 5) / 56 = <b>8.93 গ্রাম</b>, যা প্রত্যাশিত ১০ গ্রামের চেয়ে কম!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-07-yield-and-practicals.html">পরের পাঠ: উৎপাদের শতকরা পরিমাণ ও ২টি ব্যবহারিক ল্যাব →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l6', title: 'লিমিটিং বিক্রিয়ক ও অবশিষ্ট গণনা', tag: 'অধ্যায় ৬ · মূল পাঠ ৫ (পৃ. ১৩২–১৩৪)', color: '#db2777', maxStars: 4, next: 'lesson-07-yield-and-practicals.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 সমীকরণটি দেখো: <b>2Mg + O2 -> 2MgO</b>! ২টি Mg-এর জন্য লাগে মাত্র ১টি O2। তাই ৪টি Mg মাত্র ২টি O2 খেয়েই নিজে শেষ হয়ে যাবে — ফলে <b>Mg লিমিটিং</b>, আর (4 − 2) = <b>২টি O2 অবশিষ্ট</b> থাকবে!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম নিখুঁত! ৪টি Mg-এর সাথে মাত্র ২টি O2 বিক্রিয়া করে ৪টি MgO বানায় — Mg শেষ হয়ে যায় বলে Mg লিমিটিং, আর ২টি O2 উদ্বৃত্ত থাকে!', 'good');
+};
+
+/* Page 2: Fig 6.02 Live Particle Reactor (Slow-Mo) */
+const mgCnt = L.$('mgCnt'), o2Cnt = L.$('o2Cnt'), limSvg = L.$('limSvg');
+let slow = false, reacted = false, runCount = 0;
+
+function drawBefore() {
+  reacted = false;
+  const nMg = +mgCnt.value, nO2 = +o2Cnt.value;
+  L.$('mgCntV').textContent = L.BN(nMg) + 'টি';
+  L.$('o2CntV').textContent = L.BN(nO2) + 'টি';
+  let mgEls = '', o2Els = '';
+  for (let i = 0; i < nMg; i++) {
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = 52 + col * 42, y = 68 + row * 36;
+    mgEls += `<g id="mg_${i}"><circle cx="${x}" cy="${y}" r="14" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9d174d">Mg</text></g>`;
+  }
+  for (let i = 0; i < nO2; i++) {
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = 250 + col * 58, y = 70 + row * 44;
+    o2Els += `<g id="o2_${i}"><line x1="${x - 10}" y1="${y}" x2="${x + 10}" y2="${y}" stroke="#0284c7" stroke-width="3"/><circle cx="${x - 11}" cy="${y}" r="10.5" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><circle cx="${x + 11}" cy="${y}" r="10.5" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="${x - 11}" y="${y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">O</text><text x="${x + 11}" y="${y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">O</text></g>`;
+  }
+  limSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="228" rx="16" fill="#fdf2f8"/>
+    <rect x="20" y="10" width="150" height="24" rx="12" fill="#fce7f3" stroke="#f472b6" stroke-width="1.5"/>
+    <text x="95" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9d174d">Mg পরমাণু: ${L.BN(nMg)}টি</text>
+    <rect x="210" y="10" width="150" height="24" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="285" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">O₂ অণু: ${L.BN(nO2)}টি</text>
+    <rect x="18" y="42" width="156" height="162" rx="14" fill="#fff" stroke="#f9a8d4" stroke-width="1.5"/>
+    <rect x="206" y="42" width="156" height="162" rx="14" fill="#fff" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="190" y="128" text-anchor="middle" font-size="20" font-weight="800" fill="#db2777">+</text>
+    ${mgEls}${o2Els}
+    <g id="limFx"></g>
+    <text x="190" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">«🔥 বিক্রিয়া শুরু করো!» চাপলে প্রতি ২টি Mg + ১টি O₂ → ২টি MgO তৈরি হবে</text>
+  `;
+}
+
+function drawAfter(nMg, nO2) {
+  const pairs = Math.min(Math.floor(nMg / 2), nO2); // each pair = 2 Mg + 1 O2 -> 2 MgO
+  const made = pairs * 2;
+  const leftMg = nMg - made;
+  const leftO2 = nO2 - pairs;
+  let limTxt = leftMg === 0 && leftO2 === 0 ? 'কোনোটিই উদ্বৃত্ত নয় (নিখুঁত সমতা!)'
+    : (leftMg === 0 ? '🏆 Mg লিমিটিং বিক্রিয়ক (Mg শেষ!)' : '🏆 O₂ লিমিটিং বিক্রিয়ক (O₂ শেষ!)');
+  if (leftMg === 1 && leftO2 > 0) limTxt = '🏆 Mg লিমিটিং (১টি Mg-এর জন্য অর্ধেক O₂ লাগে — অবশিষ্ট আছে)';
+
+  let prodEls = '';
+  for (let i = 0; i < made; i++) {
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = 66 + col * 84, y = 74 + row * 34;
+    prodEls += `<g><line x1="${x - 10}" y1="${y}" x2="${x + 12}" y2="${y}" stroke="#16a34a" stroke-width="3"/><circle cx="${x - 14}" cy="${y}" r="12" fill="#fbcfe8" stroke="#db2777" stroke-width="1.8"/><text x="${x - 14}" y="${y + 4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9d174d">Mg</text><circle cx="${x + 14}" cy="${y}" r="10.5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/><text x="${x + 14}" y="${y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">O</text></g>`;
+  }
+
+  let leftEls = '';
+  for (let i = 0; i < leftMg; i++) {
+    const x = 258 + (i % 2) * 44, y = 78 + Math.floor(i / 2) * 38;
+    leftEls += `<g><circle cx="${x}" cy="${y}" r="13" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#9d174d">Mg</text></g>`;
+  }
+  for (let i = 0; i < leftO2; i++) {
+    const x = 286, y = 78 + i * 38;
+    leftEls += `<g><line x1="${x - 10}" y1="${y}" x2="${x + 10}" y2="${y}" stroke="#0284c7" stroke-width="3"/><circle cx="${x - 11}" cy="${y}" r="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><circle cx="${x + 11}" cy="${y}" r="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="${x - 11}" y="${y + 3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">O</text><text x="${x + 11}" y="${y + 3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">O</text></g>`;
+  }
+  if (!leftEls) leftEls = '<text x="288" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">০টি অবশিষ্ট ✨</text>';
+
+  limSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="228" rx="16" fill="#fdf2f8"/>
+    <rect x="30" y="8" width="320" height="26" rx="13" fill="#db2777"/>
+    <text x="190" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${limTxt}</text>
+    <rect x="16" y="42" width="192" height="162" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+    <text x="112" y="57" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">উৎপন্ন MgO অণু: ${L.BN(made)}টি</text>
+    ${prodEls}
+    <rect x="218" y="42" width="146" height="162" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+    <text x="291" y="57" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">উদ্বৃত্ত (অবশিষ্ট)</text>
+    ${leftEls}
+    <g id="limFx"></g>
+    <text x="190" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">বিক্রিয়া শেষে: ${L.BN(made)}টি MgO · অবশিষ্ট: ${L.BN(leftMg)}টি Mg, ${L.BN(leftO2)}টি O₂</text>
+  `;
+  M.burst(limSvg.querySelector('#limFx'), 112, 124, { count: 14, dist: 42, colors: ['#db2777', '#22c55e', '#facc15'] });
+  L.say(L.$('limOut'), `🚦 <b>ফলাফল:</b> ${L.BN(nMg)}টি Mg ও ${L.BN(nO2)}টি O2 মেশালে তৈরি হয় <b>${L.BN(made)}টি MgO</b>। অবশিষ্ট থাকে <b>${L.BN(leftMg)}টি Mg</b> এবং <b>${L.BN(leftO2)}টি O2</b> → ${limTxt}`, 'good');
+}
+
+L.$('runLim').onclick = () => {
+  const nMg = +mgCnt.value, nO2 = +o2Cnt.value;
+  L.pop();
+  drawBefore();
+  const fx = limSvg.querySelector('#limFx');
+  const pairs = Math.min(Math.floor(nMg / 2), nO2);
+  const dur = slow ? 950 : 480;
+  for (let i = 0; i < Math.min(pairs, 3); i++) {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    p.innerHTML = '<circle r="8" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>';
+    fx.append(p);
+    M.flyArc(p, { x: 260, y: 74 + i * 38 }, { x: 90, y: 74 + i * 36 }, {
+      duration: dur + i * 120, arc: 26, trail: fx, color: '#db2777',
+      onDone: () => { p.remove(); }
+    });
+  }
+  setTimeout(() => {
+    reacted = true;
+    drawAfter(nMg, nO2);
+    runCount++;
+    if (runCount >= 2) L.star('limLab', 'লিমিটিং রিয়্যাক্টর জয়!');
+  }, dur + 340);
+};
+
+L.$('slowBtn').onclick = () => {
+  slow = !slow;
+  L.$('slowBtn').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+  L.pop();
+};
+L.$('resetLim').onclick = () => { L.pop(); drawBefore(); };
+L.$('prMg').onclick = () => { ['prMg', 'prO2', 'prEq'].forEach(k => L.$(k).classList.remove('on')); L.$('prMg').classList.add('on'); mgCnt.value = 4; o2Cnt.value = 4; L.pop(); drawBefore(); };
+L.$('prO2').onclick = () => { ['prMg', 'prO2', 'prEq'].forEach(k => L.$(k).classList.remove('on')); L.$('prO2').classList.add('on'); mgCnt.value = 6; o2Cnt.value = 2; L.pop(); drawBefore(); };
+L.$('prEq').onclick = () => { ['prMg', 'prO2', 'prEq'].forEach(k => L.$(k).classList.remove('on')); L.$('prEq').classList.add('on'); mgCnt.value = 6; o2Cnt.value = 3; L.pop(); drawBefore(); };
+[mgCnt, o2Cnt].forEach(el => el.oninput = drawBefore);
+drawBefore();
+
+/* Page 3: Mass-Based Limiting Detector */
+const MCASES = [
+  {
+    id: 'hcl',
+    eq: 'H2 (2g) + Cl2 (71g) -> 2HCl (73g)',
+    r1: { name: 'H2 (দেওয়া: 5g)', given: 5, used: 2.11, left: 2.89, leftMol: '1.44 মোল', lim: false },
+    r2: { name: 'Cl2 (দেওয়া: 75g)', given: 75, need: 177.5, used: 75, left: 0, lim: true },
+    prod: '77.11 g HCl',
+    steps: `<b>১. সমীকরণ:</b> 2g H2-এর জন্য প্রয়োজন 71g Cl2 → 5g H2-এর জন্য প্রয়োজন (71×5)/2 = <b>177.5 g Cl2</b>!<br>
+      <b>২. তুলনা:</b> Cl2 দেওয়া আছে মাত্র <b>75 g</b> (177.5g-এর চেয়ে অনেক কম) ⇒ <b>Cl2 লিমিটিং বিক্রিয়ক!</b><br>
+      <b>৩. অবশিষ্ট H2 (নিজে করো পৃ. ১৩৪):</b> 75g Cl2 বিক্রিয়া করে (2×75)/71 = <b>2.11 g H2</b>-এর সাথে → অবশিষ্ট H2 = 5 − 2.11 = <b>2.89 g = 1.44 মোল H2</b>!`
+  },
+  {
+    id: 'caco3',
+    eq: 'CaO (56g) + CO2 (44g) -> CaCO3 (100g)',
+    r1: { name: 'CO2 (দেওয়া: 4.4g)', given: 4.4, used: 3.93, left: 0.47, leftMol: '0.011 মোল', lim: false },
+    r2: { name: 'CaO (দেওয়া: 5g)', given: 5, need: 5.6, used: 5, left: 0, lim: true },
+    prod: '8.93 g CaCO3 (< 10g!)',
+    steps: `<b>১. সমীকরণ:</b> 44g CO2-এর জন্য প্রয়োজন 56g CaO → 4.4g CO2-এর জন্য প্রয়োজন <b>5.6 g CaO</b>!<br>
+      <b>২. তুলনা:</b> CaO দেওয়া আছে মাত্র <b>5 g</b> (< 5.6 g) ⇒ <b>CaO লিমিটিং বিক্রিয়ক!</b><br>
+      <b>৩. প্রকৃত উৎপাদ (সৃজনশীল ২ঘ):</b> 56g CaO থেকে 100g CaCO3 → 5g CaO থেকে = (100×5)/56 = <b>8.93 g CaCO3</b> (তাই 10g পাওয়া যায়নি!)`
+  }
+];
+
+const massSvg = L.$('massSvg'), massSteps = L.$('massSteps');
+const seenMass = new Set(['hcl']);
+
+function drawMass(c) {
+  const pct1 = Math.round((c.r1.used / c.r1.given) * 100);
+  const pct2 = 100;
+  massSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="214" rx="16" fill="#fff"/>
+    <rect x="26" y="10" width="328" height="28" rx="14" fill="#db2777"/>
+    <text x="190" y="29" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">${L.f(c.eq)}</text>
+    <!-- Bar 1: Excess reactant -->
+    <text x="24" y="59" font-size="11.5" font-weight="800" fill="#1e293b">${L.f(c.r1.name)}</text>
+    <text x="356" y="59" text-anchor="end" font-size="11" font-weight="800" fill="#92400e">অবশিষ্ট: ${c.r1.left}g (${c.r1.leftMol})</text>
+    <rect x="24" y="68" width="332" height="26" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <rect x="24" y="68" width="${(332 * pct1 / 100).toFixed(1)}" height="26" rx="8" fill="#2563eb"/>
+    <text x="34" y="85" font-size="11" font-weight="800" fill="#fff">ব্যবহৃত: ${c.r1.used}g (${pct1}%)</text>
+    <!-- Bar 2: Limiting reactant -->
+    <text x="24" y="118" font-size="12" font-weight="800" fill="#be123c">${L.f(c.r2.name)} — 🔴 লিমিটিং (০g বাকি!)</text>
+    <rect x="24" y="126" width="332" height="26" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <rect x="24" y="126" width="332" height="26" rx="8" fill="#dc2626"/>
+    <text x="190" y="143" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">১০০% ব্যবহৃত (${c.r2.used}g শেষ · দরকার ছিল ${c.r2.need}g!)</text>
+    <!-- Product banner -->
+    <rect x="44" y="168" width="292" height="32" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="190" y="189" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">লিমিটিং থেকে উৎপন্ন: ${L.f(c.prod)}</text>
+  `;
+  massSteps.innerHTML = L.f(c.steps);
+}
+L.$('mCase1').onclick = () => { L.$('mCase1').classList.add('on'); L.$('mCase2').classList.remove('on'); L.pop(); drawMass(MCASES[0]); seenMass.add('hcl'); if (seenMass.size >= 2) L.star('massLim', 'ভর লিমিটিং ডিটেক্টর জয়!'); };
+L.$('mCase2').onclick = () => { L.$('mCase2').classList.add('on'); L.$('mCase1').classList.remove('on'); L.pop(); drawMass(MCASES[1]); seenMass.add('caco3'); if (seenMass.size >= 2) L.star('massLim', 'ভর লিমিটিং ডিটেক্টর জয়!'); };
+drawMass(MCASES[0]);
+
+/* Page 4: Active L.solve */
+L.solve(L.$('solve8'), [
+  {
+    q: 'পৃ. ১৩৩ উদাহরণ: <b>70টি Mg</b> পরমাণুর মধ্যে <b>30টি O2</b> অণু মেশানো হলো। বিক্রিয়া শেষে কতটি <b>Mg পরমাণু অবশিষ্ট</b> থাকবে? (2Mg + O2 → 2MgO)',
+    ans: 10, unit: 'টি Mg', placeholder: 'যেমন: 10',
+    hint: '৩০টি O2-এর সাথে বিক্রিয়া করবে ২ × ৩০ = ৬০টি Mg! তাহলে ৭০ − ৬০ = কত?',
+    work: 'O2 লিমিটিং! ৩০টি O2 বিক্রিয়া করে ৬০টি Mg-এর সাথে → অবশিষ্ট Mg = 70 − 60 = <b>10টি</b>!'
+  },
+  {
+    q: 'নিজে করো (পৃ. ১৩৪): <b>5 g H2</b> ও <b>75 g Cl2</b>-এর বিক্রিয়ায় (H2 + Cl2 → 2HCl) কত <b>গ্রাম H2</b> অবশিষ্ট থাকবে? (২ দশমিক স্থান)',
+    ans: 2.89, tol: 0.05, unit: 'গ্রাম H2', placeholder: 'যেমন: 2.89',
+    hint: '71g Cl2 বিক্রিয়া করে 2g H2-এর সাথে → 75g Cl2 বিক্রিয়া করে (2×75)/71 = 2.11g H2-এর সাথে → অবশিষ্ট = 5 − 2.11!',
+    work: 'ব্যবহৃত H2 = 150 / 71 = 2.11 g → অবশিষ্ট H2 = 5 − 2.11 = <b>2.89 গ্রাম</b>!'
+  },
+  {
+    q: 'অনুশীলনী MCQ ৪ (পৃ. ১৪০): উপরের <b>2.89 গ্রাম অবশিষ্ট H2</b> সমান কত <b>মোল H2</b>? (H2-এর M = 2)',
+    ans: 1.44, tol: 0.03, unit: 'মোল H2', placeholder: 'যেমন: 1.44',
+    hint: 'n = w / M = 2.89 ÷ 2 কত হয়?',
+    work: 'n = 2.887 / 2 = <b>1.44 মোল H2</b>! (পরীক্ষায় গ্রাম বনাম মোলের এই ফাঁদ খুব আসে!)'
+  },
+  {
+    q: 'সৃজনশীল ২গ (পৃ. ১৪১): <b>4.4 গ্রাম CO2</b> সমান কত <b>মোল CO2</b>? (CO2-এর M = 44)',
+    ans: 0.1, tol: 0.01, unit: 'মোল CO2', placeholder: 'যেমন: 0.1',
+    hint: 'n = w / M = 4.4 ÷ 44!',
+    work: 'n = 4.4 / 44 = <b>0.1 মোল CO2</b>!'
+  },
+  {
+    q: 'সৃজনশীল ২ঘ (পৃ. ১৪১): <b>4.4g CO2</b> ও <b>5g CaO</b> মেশালে সর্বোচ্চ কত গ্রাম <b>CaCO3</b> উৎপন্ন হবে? (CaO=56, CaCO3=100)',
+    ans: 8.93, tol: 0.08, unit: 'গ্রাম CaCO3', placeholder: 'যেমন: 8.93',
+    hint: 'CaO লিমিটিং! 56g CaO থেকে 100g CaCO3 → 5g CaO থেকে = (100 × 5) / 56!',
+    work: '(100 × 5) / 56 = 500 / 56 = <b>8.93 গ্রাম CaCO3</b> (< 10 গ্রাম)!'
+  }
+], 'solve8', 'লিমিটিং গণনা জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q8'), [
+  [
+    'রাসায়নিক বিক্রিয়ায় লিমিটিং বিক্রিয়ক কোনটি?',
+    ['যে বিক্রিয়কটি বিক্রিয়া করে সম্পূর্ণ শেষ হয়ে যায়', 'যে বিক্রিয়কটি বিক্রিয়া শেষে অবশিষ্ট থাকে', 'যার ভর সবচেয়ে বেশি', 'যে উৎপাদটি সবার আগে তৈরি হয়'],
+    'বই পৃ. ১৩২–১৩৩: একাধিক বিক্রিয়কের মধ্যে যেটি স্টয়কিওমিতিক পরিমাণের চেয়ে কম থাকায় <b>বিক্রিয়া করে শেষ হয়ে যায়</b>, সেটিই লিমিটিং বিক্রিয়ক!',
+    'লিমিট মানে সীমা — কোন বিক্রিয়ক ফুরিয়ে গেলে বিক্রিয়া থেমে যায়?'
+  ],
+  [
+    '70টি Mg পরমাণুর মধ্যে 30টি O2 অণু মেশানো হলে লিমিটিং বিক্রিয়ক কোনটি? (পৃ. ১৩৩)',
+    ['O2 (অক্সিজেন)', 'Mg (ম্যাগনেসিয়াম)', 'MgO', 'কোনোটিই নয়'],
+    '70টি Mg-এর জন্য লাগে 35টি O2, কিন্তু দেওয়া আছে মাত্র 30টি O2! তাই <b>O2 লিমিটিং বিক্রিয়ক</b>!',
+    '2Mg + O2 → 2MgO অনুযায়ী ৭০টি Mg-এর অর্ধেক = ৩৫টি O2 দরকার!'
+  ],
+  [
+    'বিক্রিয়ায় উৎপাদের পরিমাণ এবং কোন বিক্রিয়ক কতটুকু অবশিষ্ট থাকবে তা কার পরিমাণ থেকে হিসাব করা হয়?',
+    ['লিমিটিং বিক্রিয়কের পরিমাণ থেকে', 'উদ্বৃত্ত বিক্রিয়কের পরিমাণ থেকে', 'পাত্রের ওজন থেকে', 'যেকোনো বিক্রিয়কের পরিমাণ থেকে'],
+    'বই পৃ. ১৩২: কোন বিক্রিয়ক কতটুকু বিক্রিয়া করবে, কতটুকু অবশিষ্ট থাকবে এবং কতটুকু উৎপাদ হবে — সবই <b>লিমিটিং বিক্রিয়কের</b> পরিমাণ থেকে হিসাব হয়!',
+    'যে বিক্রিয়ক আগেই ফুরিয়ে বিক্রিয়া থামিয়ে দেয়, সেটাই তো উৎপাদ ঠিক করে!'
+  ],
+  [
+    '5g H2 ও 75g Cl2 মেশানো হলে বিক্রিয়ায় ব্যবহৃত ক্লোরিন (Cl) পরমাণুর সংখ্যা কত? (MCQ ৩, পৃ. ১৪০)',
+    ['1.27 × 10²⁴ টি', '6.36 × 10²³ টি', '6.02 × 10²³ টি', '2.54 × 10²⁴ টি'],
+    '75g Cl2-এ Cl2 অণু = (75/71)×6.023×10²³ = 6.36×10²³ টি। কিন্তু প্রশ্নে <b>পরমাণু</b> চেয়েছে! প্রতিটি Cl2-এ ২টি Cl পরমাণু → 2 × 6.36×10²³ = <b>1.27 × 10²⁴ টি</b>!',
+    'সাবধান! অণু নয়, «পরমাণু» চেয়েছে! Cl-এর পারমাণবিক ভর 35.5 দিয়ে 75-কে ভাগ করে Nₐ গুণ করো!'
+  ]
+], 'q8', 'লিমিটিং বিক্রিয়ক কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

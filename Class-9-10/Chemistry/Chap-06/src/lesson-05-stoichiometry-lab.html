@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: স্টয়কিওমিতি — মোল, ভর, অণু ও আয়তন গণনা</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #bfdbfe; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  .slider-wrap { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 8px 0; flex-wrap: wrap; }
+  .slider-wrap input[type=range] { width: 190px; accent-color: #2563eb; }
+  .stoich-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 10px 0; background: #fff; border-radius: 12px; overflow: hidden; border: 1.5px solid #bfdbfe; }
+  .stoich-tbl th, .stoich-tbl td { padding: 7px 6px; text-align: center; border-bottom: 1px solid #eff6ff; border-right: 1px solid #eff6ff; }
+  .stoich-tbl th { background: #eff6ff; color: #1d4ed8; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .stoich-tbl tr.live td { background: #dcfce7; font-weight: 800; color: #166534; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔄 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১৩০)</span>
+  <h2>একটি সমতাকৃত সমীকরণই রসায়নের রান্নার রেসিপি!</h2>
+  <p>রুটি বানাতে যেমন ২ কাপ আটার সাথে ১ কাপ পানি লাগে, তেমনি রসায়নের যে শাখায় বিক্রিয়কের পরিমাণ থেকে উৎপাদের পরিমাণ এবং উৎপাদের পরিমাণ থেকে বিক্রিয়কের পরিমাণ হিসাব করা হয় — তাকে <b>স্টয়কিওমিতি (Stoichiometry)</b> বলে!</p>
+  <p>দেখো: <b>2Mg(s) + O2(g) -> 2MgO(s)</b> — এর নিচে মোল, অণু আর গ্রাম বসালেই পুরো রেসিপিটা চোখের সামনে ভেসে ওঠে: <b>48g Mg + 32g O2 -> 80g MgO</b> (খেয়াল করো: 48 + 32 = 80g, এক ফোঁটা ভরও হারায়নি!)।</p>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো:</b> <b>N2(g) + 3H2(g) -> 2NH3(g)</b> বিক্রিয়ায় STP-তে <b>4 লিটার N2</b> গ্যাস সম্পূর্ণ বিক্রিয়া করলে কত লিটার <b>NH3</b> গ্যাস তৈরি হবে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">৪ লিটার (সমান সমান)</button>
+      <button id="g2">৮ লিটার (কারণ ১ মোল N2 থেকে ২ মোল NH3 — দ্বিগুণ!)</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>৩-স্তর স্টয়কিওমিতি ব্রিজ (মোল · অণু · ভর/আয়তন)</b>, <b>রিভার্স স্টয়কিওমিতি</b> এবং বইয়ের <b>সব ৪টি উদাহরণ ও ২টি নিজে করো (পৃ. ১৩০–১৩২)</b> আয়ত্ত করবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚗️ পাতা ২ · ৩-স্তর স্টয়কিওমিতি ব্রিজ ল্যাব (৬.৩.২, পৃ. ১৩০–১৩২)</span>
+  <h2>একটি স্লাইডার বদলাও — মোল, অণু, ভর আর আয়তন সব একসাথে দেখো!</h2>
+  <p>বইয়ের তিনটি মূল বিক্রিয়া নিচে সাজানো আছে। বিক্রিয়া বেছে নিয়ে স্লাইডার সরাও এবং «⚡ বিক্রিয়া চালাও» বোতামে চাপ দাও:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="stBtns"></div>
+    <div class="slider-wrap">
+      <label for="stRange" id="stLab" style="font-weight:700;color:#1d4ed8">ম্যাগনেসিয়ামের ভর:</label>
+      <input id="stRange" type="range" min="1" max="24" step="1" value="5">
+      <b id="stVal" style="color:#2563eb;min-width:74px">৫ গ্রাম</b>
+    </div>
+    <svg id="stSvg" viewBox="0 0 380 180" aria-label="স্টয়কিওমিতি ব্রিজ ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="stGo">⚡ বিক্রিয়া চালাও ও হিসাব দেখো!</button>
+    </div>
+    <table class="stoich-tbl" id="stTbl"></table>
+  </div>
+  <div class="box info" id="stNote">👆 অন্তত ২টি বিক্রিয়া চালিয়ে দেখো কীভাবে স্টয়কিওমিতির অনুপাত মোল, অণু, ভর ও গ্যাসীয় আয়তনে কাজ করে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔙 পাতা ৩ · রিভার্স স্টয়কিওমিতি (উৎপাদ থেকে বিক্রিয়ক, পৃ. ১৩১)</span>
+  <h2>১০ গ্রাম MgO বানাতে কত গ্রাম অক্সিজেন আর ম্যাগনেসিয়াম লাগবে?</h2>
+  <p>স্টয়কিওমিতি শুধু সামনের দিকে নয়, <b>উল্টো দিকেও</b> কাজ করে! বইয়ের <b>উদাহরণ ৩ (পৃ. ১৩১–১৩২)</b> অনুযায়ী, নির্দিষ্ট পরিমাণ উৎপাদ (<b>MgO</b>) পেতে কী পরিমাণ বিক্রিয়ক লাগবে তা নিচে স্লাইডার ঘুরিয়ে যাচাই করো:</p>
+
+  <div class="lab-stage">
+    <div class="slider-wrap">
+      <label for="revRange" style="font-weight:700;color:#1d4ed8">লক্ষ্য উৎপাদ (MgO):</label>
+      <input id="revRange" type="range" min="5" max="80" step="5" value="10">
+      <b id="revVal" style="color:#2563eb;min-width:74px">১০ গ্রাম</b>
+    </div>
+    <svg id="revSvg" viewBox="0 0 380 186" aria-label="রিভার্স স্টয়কিওমিতি ল্যাব"></svg>
+  </div>
+  <div class="box good" id="revOut">👆 স্লাইডার ১০ গ্রামে রেখে বইয়ের উদাহরণ ৩ (4g O2 ও 6g Mg → 10g MgO) এবং ৮০ গ্রামে রেখে মূল সমীকরণ (32g O2 ও 48g Mg) মিলিয়ে দেখো!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (উদাহরণ ১–৪ ও নিজে করো, পৃ. ১৩১–১৩২)</span>
+  <h2>বইয়ের সব স্টয়কিওমিতি সমস্যা নিজে সমাধান করো!</h2>
+  <p>পারমাণবিক ভর: <b>Mg = 24, O = 16 (O2 = 32, MgO = 40)</b>। উত্তর ২ দশমিক স্থান পর্যন্ত লেখো:</p>
+  <div id="solve7"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার স্টয়কিওমিতির দক্ষতা!</h2>
+  <div id="q7"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্যাসীয় বিক্রিয়ায় আয়তনের অনুপাতই মোল অনুপাত (গে-লুসাকের সূত্র) ও হেবার পদ্ধতি!</summary>
+    <p>বইয়ের পৃ. ১৩১-এ বলা আছে: <i>«যদি বিক্রিয়ক ও উৎপাদ উভয়েই গ্যাসীয় হয় তবে STP-তে ১ মোল গ্যাসের আয়তন 22.4 L»</i>। যেহেতু সবার সাথেই 22.4 গুণ হয়, তাই অনুপাত নেওয়ার সময় 22.4 কাটাকাটি চলে যায়! ফলে একই তাপমাত্রা ও চাপে <b>N2(g) + 3H2(g) -> 2NH3(g)</b> বিক্রিয়ায় <b>1 L N2 + 3 L H2 -> 2 L NH3</b> সরাসরি লেখা যায়! একেই বলে <b>গে-লুসাকের গ্যাস আয়তন সূত্র</b>। পৃথিবীর প্রায় অর্ধেক মানুষের খাদ্য উৎপাদনে ব্যবহৃত ইউরিয়া সার তৈরির প্রথম ধাপেই (হেবার-বস পদ্ধতি) ঠিক এই স্টয়কিওমিতি দিয়ে N2 ও H2 গ্যাস মেশানো হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার বন্ধু জানতে চাইল: <b>“2Mg + O2 -> 2MgO বিক্রিয়ায় 2 গ্রাম Mg থেকে কত গ্রাম MgO হবে, আর 10 গ্রাম MgO বানাতে কত গ্রাম O2 লাগবে — কোন দিকে ঐকিক নিয়ম সাজাব?”</b> বুঝিয়ে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ কৌশল:</b> যেটা <b>বের করতে হবে</b>, ঐকিক নিয়মে সেটাকে সবসময় <b>ডান পাশে</b> রাখবে!<br>
+      • 2g Mg → ? g MgO: <i>48g Mg থেকে উৎপন্ন হয় 80g MgO</i> → 2g থেকে = (80 × 2) / 48 = <b>3.33 g MgO</b>।<br>
+      • 10g MgO ← ? g O2: <i>80g MgO তৈরি করতে লাগে 32g O2</i> → 10g-এ লাগে = (32 × 10) / 80 = <b>4 g O2</b>!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-06-limiting-reactant.html">পরের পাঠ: লিমিটিং বিক্রিয়ক ও অবশিষ্ট গণনা →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', title: 'স্টয়কিওমিতি: মোল, ভর, অণু ও আয়তন গণনা', tag: 'অধ্যায় ৬ · মূল পাঠ ৪ (পৃ. ১৩০–১৩২)', color: '#2563eb', maxStars: 4, next: 'lesson-06-limiting-reactant.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 সমীকরণের সহগ দেখো: <b>1 N2 + 3 H2 -> 2 NH3</b>! ১ মোল N2 থেকে ২ মোল NH3 হয়, তাই গ্যাসীয় আয়তনও দ্বিগুণ — 4 L N2 থেকে <b>8 L NH3</b>!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম নিখুঁত! 1 L N2 → 2 L NH3, তাই 4 L N2 থেকে <b>8 L NH3</b> তৈরি হবে (বইয়ের পৃ. ১৩২-এর নিজে করো)!', 'good');
+};
+
+/* Page 2: 3-Track Stoichiometry Bridge */
+const REACTS = [
+  {
+    id: 'mgo', label: '2Mg + O2 → 2MgO (ভর)',
+    eq: '2Mg(s) + O2(g) -> 2MgO(s)',
+    unit: 'গ্রাম Mg', min: 1, max: 48, step: 1, def: 5,
+    cols: ['2Mg', 'O2', '2MgO'],
+    baseMol: [2, 1, 2], baseMass: [48, 32, 80], mode: 'mass',
+    calc: v => {
+      const k = v / 48;
+      return {
+        mols: [+(2 * k).toFixed(3), +(1 * k).toFixed(3), +(2 * k).toFixed(3)],
+        vals: [+(48 * k).toFixed(2) + ' g', +(32 * k).toFixed(2) + ' g', +(80 * k).toFixed(2) + ' g'],
+        summary: `<b>${L.BN(v)} গ্রাম Mg</b> সম্পূর্ণরূপে বিক্রিয়া করতে লাগে <b>${L.BN(+(32 * k).toFixed(2))} গ্রাম O2</b> এবং উৎপন্ন হয় <b>${L.BN(+(80 * k).toFixed(2))} গ্রাম MgO</b>! (উদাহরণ ১: 5g → 3.33g O2; উদাহরণ ২: 2g → 3.33g MgO!)`
+      };
+    }
+  },
+  {
+    id: 'nh3', label: 'N2 + 3H2 → 2NH3 (আয়তন/অণু)',
+    eq: 'N2(g) + 3H2(g) -> 2NH3(g)',
+    unit: 'লিটার N2 (STP)', min: 1, max: 20, step: 1, def: 4,
+    cols: ['N2(g)', '3H2(g)', '2NH3(g)'],
+    baseMol: [1, 3, 2], baseMass: [22.4, 67.2, 44.8], mode: 'vol',
+    calc: v => {
+      return {
+        mols: [+(v / 22.4).toFixed(2), +(3 * v / 22.4).toFixed(2), +(2 * v / 22.4).toFixed(2)],
+        vals: [v + ' L', (3 * v) + ' L', (2 * v) + ' L'],
+        summary: `STP-তে <b>${L.BN(v)} লিটার N2</b>-এর সাথে <b>${L.BN(3 * v)} লিটার H2</b> বিক্রিয়া করে <b>${L.BN(2 * v)} লিটার NH3</b> উৎপন্ন করে! (একই অনুপাতে ${L.BN(v)}টি N2 অণু থেকে ${L.BN(2 * v)}টি NH3 অণু হয়!)`
+      };
+    }
+  },
+  {
+    id: 'h2o', label: '2H2 + O2 → 2H2O (মোল)',
+    eq: '2H2(g) + O2(g) -> 2H2O(l)',
+    unit: 'মোল H2O লক্ষ্য', min: 2, max: 12, step: 2, def: 6,
+    cols: ['2H2', 'O2', '2H2O'],
+    baseMol: [2, 1, 2], baseMass: [4, 32, 36], mode: 'mol',
+    calc: v => {
+      const k = v / 2;
+      return {
+        mols: [+(2 * k).toFixed(1), +(1 * k).toFixed(1), +(2 * k).toFixed(1)],
+        vals: [+(4 * k).toFixed(1) + ' g', +(32 * k).toFixed(1) + ' g', +(36 * k).toFixed(1) + ' g'],
+        summary: `<b>${L.BN(v)} মোল H2O</b> উৎপন্ন করতে লাগে ঠিক <b>${L.BN(v)} মোল H2</b> এবং <b>${L.BN(k)} মোল O2</b>! (পৃ. ১৩২ নিজে করো: 6 মোল পানির জন্য 3 মোল O2!)`
+      };
+    }
+  }
+];
+
+let curR = REACTS[0];
+const seenSt = new Set();
+const stBtns = L.$('stBtns'), stRange = L.$('stRange'), stSvg = L.$('stSvg'), stTbl = L.$('stTbl');
+
+function drawStoich(animate = false) {
+  const v = +stRange.value;
+  L.$('stVal').textContent = L.BN(v) + ' ' + curR.unit.split(' ')[0];
+  const res = curR.calc(v);
+  stSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="180" rx="16" fill="#eff6ff"/>
+    <rect x="34" y="10" width="312" height="28" rx="14" fill="#2563eb"/>
+    <text x="190" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${L.f(curR.eq)}</text>
+    <!-- 3 cards -->
+    <rect x="16" y="54" width="102" height="82" rx="14" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="67" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">${L.f(curR.cols[0])}</text>
+    <text x="67" y="100" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${res.vals[0]}</text>
+    <text x="67" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">${res.mols[0]} মোল</text>
+
+    <text x="128" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="#64748b">+</text>
+
+    <rect x="139" y="54" width="102" height="82" rx="14" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="190" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">${L.f(curR.cols[1])}</text>
+    <text x="190" y="100" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${res.vals[1]}</text>
+    <text x="190" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">${res.mols[1]} মোল</text>
+
+    <text x="251" y="100" text-anchor="middle" font-size="18" font-weight="800" fill="#16a34a">→</text>
+
+    <rect x="262" y="54" width="102" height="82" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="313" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">${L.f(curR.cols[2])}</text>
+    <text x="313" y="100" text-anchor="middle" font-size="15" font-weight="800" fill="#14532d">${res.vals[2]}</text>
+    <text x="313" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">${res.mols[2]} মোল</text>
+
+    <g id="stFx"></g>
+    <text x="190" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">স্টয়কিওমিতি অনুপাত = ${curR.baseMol.join(' : ')} (মোল অনুপাত কখনো বদলায় না!)</text>
+  `;
+
+  stTbl.innerHTML = `
+    <thead><tr><th>স্তর</th><th>${L.f(curR.cols[0])}</th><th>${L.f(curR.cols[1])}</th><th>${L.f(curR.cols[2])}</th></tr></thead>
+    <tbody>
+      <tr><td><b>সমীকরণের মোল</b></td><td>${curR.baseMol[0]} মোল</td><td>${curR.baseMol[1]} মোল</td><td>${curR.baseMol[2]} মোল</td></tr>
+      <tr><td><b>সমীকরণের ${curR.mode === 'vol' ? 'STP আয়তন' : 'ভর'}</b></td><td>${curR.baseMass[0]} ${curR.mode === 'vol' ? 'L' : 'g'}</td><td>${curR.baseMass[1]} ${curR.mode === 'vol' ? 'L' : 'g'}</td><td>${curR.baseMass[2]} ${curR.mode === 'vol' ? 'L' : 'g'}</td></tr>
+      <tr class="live"><td><b>তোমার ইনপুটে</b></td><td>${res.vals[0]}</td><td>${res.vals[1]}</td><td>${res.vals[2]}</td></tr>
+    </tbody>
+  `;
+  L.say(L.$('stNote'), '🔄 ' + L.f(res.summary), 'info');
+
+  if (animate) {
+    const fx = stSvg.querySelector('#stFx');
+    const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    p1.innerHTML = '<circle r="7" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>';
+    const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    p2.innerHTML = '<circle r="7" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>';
+    fx.append(p1, p2);
+    M.flyArc(p1, { x: 67, y: 95 }, { x: 313, y: 95 }, { duration: 600, arc: 34, trail: fx, color: '#2563eb' });
+    M.flyArc(p2, { x: 190, y: 95 }, { x: 313, y: 95 }, {
+      duration: 560, arc: 26, trail: fx, color: '#ef4444',
+      onDone: () => {
+        p1.remove(); p2.remove();
+        M.burst(fx, 313, 95, { count: 12, dist: 34, colors: ['#16a34a', '#2563eb', '#facc15'] });
+        seenSt.add(curR.id);
+        if (seenSt.size >= 2) L.star('stoich', 'স্টয়কিওমিতি ব্রিজ জয়!');
+      }
+    });
+  }
+}
+
+function loadReact(r) {
+  curR = r;
+  L.$('stLab').textContent = r.unit + ':';
+  stRange.min = r.min; stRange.max = r.max; stRange.step = r.step; stRange.value = r.def;
+  drawStoich(false);
+}
+
+REACTS.forEach((r, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), r.label);
+  b.onclick = () => {
+    stBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    loadReact(r);
+  };
+  stBtns.append(b);
+});
+stRange.oninput = () => drawStoich(false);
+L.$('stGo').onclick = () => { L.pop(); drawStoich(true); };
+loadReact(REACTS[0]);
+
+/* Page 3: Reverse Stoichiometry Lab */
+const revRange = L.$('revRange'), revSvg = L.$('revSvg');
+let revMoved = 0;
+
+function drawRev() {
+  const mgo = +revRange.value;
+  const mg = +(mgo * 48 / 80).toFixed(2);
+  const o2 = +(mgo * 32 / 80).toFixed(2);
+  const wTotal = 260;
+  const wMg = (48 / 80) * wTotal;
+  const wO2 = (32 / 80) * wTotal;
+  L.$('revVal').textContent = L.BN(mgo) + ' গ্রাম';
+  revSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="186" rx="16" fill="#fff"/>
+    <text x="190" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">উৎপাদ (${mgo}g MgO) থেকে পেছনে হিসাব (ভরের সংরক্ষণ!)</text>
+    <!-- Product bar -->
+    <rect x="60" y="42" width="${wTotal}" height="34" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="190" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#166534">লক্ষ্য উৎপাদ: ${mgo} গ্রাম MgO (100%)</text>
+    <!-- Arrows down -->
+    <text x="190" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#64748b">⬇ লাগে ঠিক সমান মোট ভর (${mg} + ${o2} = ${mgo} গ্রাম) ⬇</text>
+    <!-- Reactant split bar -->
+    <rect x="60" y="108" width="${wMg}" height="38" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="${60 + wMg / 2}" y="131" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">Mg = ${mg} g (60%)</text>
+    <rect x="${60 + wMg + 4}" y="108" width="${wO2 - 4}" height="38" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="${60 + wMg + 2 + (wO2 - 4) / 2}" y="131" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">O₂ = ${o2} g (40%)</text>
+    <text x="190" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">O₂ = (32 × ${mgo}) ÷ 80 = ${o2}g · Mg = (48 × ${mgo}) ÷ 80 = ${mg}g</text>
+  `;
+  L.say(L.$('revOut'), `🔙 <b>${L.BN(mgo)} গ্রাম MgO</b> তৈরি করতে প্রয়োজন ঠিক <b>${L.BN(mg)} গ্রাম Mg</b> এবং <b>${L.BN(o2)} গ্রাম O2</b> (মোট = ${L.BN(mgo)} গ্রাম)!`, 'good');
+}
+revRange.oninput = () => {
+  drawRev();
+  revMoved++;
+  if (revMoved >= 2) L.star('rev', 'রিভার্স স্টয়কিওমিতি জয়!');
+};
+drawRev();
+
+/* Page 4: Active L.solve */
+L.solve(L.$('solve7'), [
+  {
+    q: 'উদাহরণ ১ (পৃ. ১৩১): <b>5 গ্রাম Mg</b> ধাতু সম্পূর্ণরূপে বিক্রিয়া করে MgO তৈরি করতে কত গ্রাম <b>O2</b> প্রয়োজন? (2Mg + O2 → 2MgO)',
+    ans: 3.33, tol: 0.08, unit: 'গ্রাম O2', placeholder: 'যেমন: 3.33',
+    hint: '48g Mg-এর সাথে বিক্রিয়া করে 32g O2 → তাহলে 5g Mg-এর সাথে = (32 × 5) / 48!',
+    work: '(32 × 5) / 48 = 160 / 48 = <b>3.33 গ্রাম O2</b>!'
+  },
+  {
+    q: 'উদাহরণ ২ (পৃ. ১৩১): <b>2 গ্রাম Mg</b> ধাতুর সাথে প্রয়োজনীয় অক্সিজেন সরবরাহ করলে কত গ্রাম <b>MgO</b> উৎপন্ন হয়?',
+    ans: 3.33, tol: 0.08, unit: 'গ্রাম MgO', placeholder: 'যেমন: 3.33',
+    hint: '48g Mg থেকে তৈরি হয় 80g MgO → তাহলে 2g Mg থেকে = (80 × 2) / 48!',
+    work: '(80 × 2) / 48 = 160 / 48 = <b>3.33 গ্রাম MgO</b>!'
+  },
+  {
+    q: 'উদাহরণ ৩ (পৃ. ১৩১–১৩২): <b>10 গ্রাম MgO</b> উৎপন্ন করতে কত গ্রাম <b>O2</b> প্রয়োজন?',
+    ans: 4, tol: 0.05, unit: 'গ্রাম O2', placeholder: 'যেমন: 4',
+    hint: '80g MgO তৈরি হয় 32g O2 থেকে → 10g MgO-এ লাগে (32 × 10) / 80!',
+    work: '(32 × 10) / 80 = 320 / 80 = <b>4 গ্রাম O2</b>!'
+  },
+  {
+    q: 'উদাহরণ ৪ (পৃ. ১৩২): N2 + 3H2 → 2NH3 বিক্রিয়ায় <b>5টি N2</b> অণু থেকে কতটি <b>NH3</b> অণু উৎপন্ন হবে?',
+    ans: 10, unit: 'টি NH3', placeholder: 'যেমন: 10',
+    hint: '১টি N2 অণু থেকে ২টি NH3 অণু হয় → তাহলে ৫টি থেকে = 2 × 5!',
+    work: '1 : 2 অনুপাতে 5 × 2 = <b>10টি NH3 অণু</b>!'
+  },
+  {
+    q: 'নিজে করো ১ (পৃ. ১৩২): <b>6 মোল পানি (H2O)</b> উৎপন্ন করতে কত মোল <b>O2</b> প্রয়োজন? (2H2 + O2 → 2H2O)',
+    ans: 3, unit: 'মোল O2', placeholder: 'যেমন: 3',
+    hint: '২ মোল H2O তৈরি হয় ১ মোল O2 থেকে → তাহলে ৬ মোল H2O-তে লাগবে অর্ধেক!',
+    work: '2 মোল H2O ← 1 মোল O2 ⇒ 6 মোল H2O ← 6 / 2 = <b>3 মোল O2</b>!'
+  }
+], 'solve7', 'স্টয়কিওমিতি গণনা জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q7'), [
+  [
+    'রসায়নের যে শাখায় বিক্রিয়কের পরিমাণ থেকে উৎপাদ এবং উৎপাদ থেকে বিক্রিয়কের পরিমাণ হিসাব করা হয় তাকে কী বলে?',
+    ['স্টয়কিওমিতি (Stoichiometry)', 'গুণগত বিশ্লেষণ', 'কেলাসন', 'তড়িৎ বিশ্লেষণ'],
+    'বই পৃ. ১৩০: সমতাকৃত সমীকরণ থেকে মোল, ভর, অণু ও আয়তনের এই হিসাবকে <b>স্টয়কিওমিতি</b> বলে!',
+    'পাঠের শিরোনামের ইংরেজি শব্দটি মনে করো!'
+  ],
+  [
+    'নিজে করো ২ (পৃ. ১৩২): প্রমাণ অবস্থায় 4 লিটার N2(g) থেকে সম্পূর্ণ বিক্রিয়ায় কত লিটার NH3(g) পাওয়া যাবে?',
+    ['8 লিটার', '4 লিটার', '2 লিটার', '12 লিটার'],
+    'N2(g) + 3H2(g) → 2NH3(g) অনুযায়ী ১ লিটার N2 থেকে ২ লিটার NH3 পাওয়া যায় → 4 × 2 = <b>8 লিটার</b>!',
+    'সমতাকৃত সমীকরণে N2 আর NH3-এর সহগ অনুপাত 1 : 2!'
+  ],
+  [
+    '2Mg(s) + O2(g) -> 2MgO(s) বিক্রিয়ার স্টয়কিওমিতি অনুযায়ী 48 গ্রাম Mg থেকে কত গ্রাম MgO উৎপন্ন হয়?',
+    ['80 গ্রাম', '40 গ্রাম', '32 গ্রাম', '48 গ্রাম'],
+    'বই পৃ. ১৩০: 2 × 24 = 48g Mg + 32g O2 → 2 × 40 = <b>80 গ্রাম MgO</b>!',
+    'MgO-এর আণবিক ভর 24+16 = 40; আর সমীকরণে 2MgO আছে!'
+  ],
+  [
+    'অনুশীলনী MCQ ৫ (পৃ. ১৪০): CO2-এর 2 × 10²³ টি অণুর ভর কত গ্রাম?',
+    ['14.6 g', '44 g', '22 g', '12 g'],
+    '6.023×10²³ টি CO2 অণুর ভর 44 g → 2×10²³ টির ভর = (44 × 2×10²³) / (6.023×10²³) = <b>14.6 g</b>!',
+    '44 × (2 / 6.023) ≈ 44 ÷ 3 কত হয়?'
+  ]
+], 'q7', 'স্টয়কিওমিতি কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: মোলার দ্রবণ, লঘু-গাঢ় ও মোলারিটি (w = SVM/1000)</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #99f6e4; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #0f766e; color: #fff; border-color: #115e59; }
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .ctrl-box { background: #fff; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 9px 11px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; color: #115e59; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #0f766e; margin-top: 4px; }
+  .molar-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .m-badge { background: #f0fdfa; border: 2px solid #5eead4; border-radius: 14px; padding: 10px 6px; text-align: center; }
+  .m-badge b { display: block; font-size: 1.04rem; color: #0f766e; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .m-badge small { color: var(--muted); font-size: 0.8rem; }
+  .eq-banner {
+    background: linear-gradient(135deg, #ccfbf1, #e0f2fe);
+    border: 2px solid #2dd4bf; border-radius: 16px; padding: 12px; text-align: center;
+    font-weight: 800; color: #134e4a; font-size: 1.08rem; margin: 10px 0;
+  }
+  .step-calc {
+    background: #fff; border: 1.5px dashed #14b8a6; border-radius: 14px; padding: 10px 12px;
+    margin-top: 8px; font-size: 0.94rem; text-align: center; color: #134e4a;
+  }
+  @media (max-width: 520px) { .ctrl-grid, .molar-badges { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧪 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১১৫–১১৬)</span>
+  <h2>একই ৪ গ্রাম ওজন, একই ১০০ mL পানি — তবু মোলারিটি আলাদা কেন?</h2>
+  <p>পানিতে খাবার লবণ মেশালে তৈরি হয় <b>জলীয় দ্রবণ</b> — এখানে পানি হলো <b>দ্রাবক</b> আর লবণ হলো <b>দ্রব</b> (<b>দ্রবণ = দ্রব + দ্রাবক</b>)। কিন্তু ল্যাবে আমরা কেবল «লঘু» বা «গাঢ়» বলে থেমে থাকি না — নিখুঁত ঘনমাত্রা মাপি <b>মোলারিটি (S)</b> এককে!</p>
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (সৃজনশীল ১ঘ-এর আসল রহস্য!):</b> দুটি 100 mL বোতলের একটিতে <b>4 g HCl</b> এবং অন্যটিতে <b>4 g NaOH</b> দ্রবীভূত আছে। দুটি দ্রবণের <b>মোলারিটি</b> কি সমান?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">হ্যাঁ! দুটোতেই ৪ গ্রাম আর ১০০ mL, তাই সমান!</button>
+      <button id="g2">না! HCl ও NaOH-এর আণবিক ভর আলাদা বলে মোল সংখ্যা ও মোলারিটি আলাদা!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>লঘু বনাম গাঢ় দ্রবণ (চিত্র ৬.০১)</b>, <b>মোলার/সেমিমোলার/ডেসিমোলার</b> এবং <b><span class="raw">w = SVM / 1000</span></b> সূত্রের ৪ রকমের অঙ্ক (বইয়ের সব ৬টি উদাহরণ + নিজে করো) হাতে-কলমে আয়ত্ত করবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🌈 পাতা ২ · লঘু বনাম গাঢ় দ্রবণ মিক্সার (চিত্র ৬.০১, পৃ. ১১৫–১১৬)</span>
+  <h2>তুলনামূলক কম দ্রব = লঘু · বেশি দ্রব = গাঢ়!</h2>
+  <p>বইয়ের দুটি পরীক্ষাই নিজে করে দেখো: (১) সমান <b>250 mL</b> পানিতে <b>10g</b> বনাম <b>15g</b> লবণ, অথবা (২) সমান <b>10g</b> লবণে <b>250 mL</b> বনাম <b>200 mL</b> পানি! নিচে স্লাইডার সরিয়ে টেস্টটিউব দুটির রঙের গাঢ়তা ও ঘনমাত্রা দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="pr1">বইয়ের উদাহরণ ১ (10g বনাম 15g)</button>
+      <button class="pill-btn" id="pr2">বইয়ের উদাহরণ ২ (250mL বনাম 200mL)</button>
+    </div>
+    <svg id="dilSvg" viewBox="0 0 380 218" aria-label="লঘু ও গাঢ় দ্রবণ তুলনা"></svg>
+    <div class="ctrl-grid">
+      <div class="ctrl-box">
+        <label><span>টিউব A: লবণ (g)</span><b id="aMassV">১০ g</b></label>
+        <input id="aMass" type="range" min="5" max="30" step="1" value="10">
+        <label style="margin-top:6px"><span>টিউব A: আয়তন (mL)</span><b id="aVolV">২৫০ mL</b></label>
+        <input id="aVol" type="range" min="100" max="400" step="25" value="250">
+      </div>
+      <div class="ctrl-box">
+        <label><span>টিউব B: লবণ (g)</span><b id="bMassV">১৫ g</b></label>
+        <input id="bMass" type="range" min="5" max="30" step="1" value="15">
+        <label style="margin-top:6px"><span>টিউব B: আয়তন (mL)</span><b id="bVolV">২৫০ mL</b></label>
+        <input id="bVol" type="range" min="100" max="400" step="25" value="250">
+      </div>
+    </div>
+  </div>
+  <div class="box info" id="dilOut">👆 প্রিসেট বোতাম বা স্লাইডার বদলে দেখো কোন টিউব লঘু আর কোনটা গাঢ়!</div>
+
+  <div class="molar-badges">
+    <div class="m-badge"><b>মোলার (1 M)</b><small>১ লিটারে ১ মোল দ্রব</small></div>
+    <div class="m-badge"><b>সেমিমোলার (0.5 M)</b><small>১ লিটারে ০.৫ মোল দ্রব</small></div>
+    <div class="m-badge"><b>ডেসিমোলার (0.1 M)</b><small>১ লিটারে ০.১ মোল দ্রব</small></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚗️ পাতা ৩ · ৪-মুখী ভলিউমেট্রিক ফ্লাস্ক ল্যাব (পৃ. ১১৬–১১৯)</span>
+  <h2>এক সূত্রে ৪ রকমের সমাধান: <span class="raw">w = SVM / 1000</span></h2>
+  <div class="eq-banner">
+    <span class="raw">w = (S × V × M) / 1000</span> &nbsp;·&nbsp; <span class="raw">S = 1000w / (V × M)</span> &nbsp;·&nbsp; <span class="raw">V = 1000w / (S × M)</span> &nbsp;·&nbsp; <span class="raw">M = 1000w / (S × V)</span>
+  </div>
+  <p><b>সতর্কতা:</b> এই সূত্রে <b>V সবসময় মিলিলিটারে (mL)</b> বসাতে হবে! লিটারে দেওয়া থাকলে ১০০০ দিয়ে গুণ করে mL বানাবে (যেমন 2 L = 2000 mL)। নিচে বইয়ের ৬টি উদাহরণ একে একে ফ্লাস্কে তৈরি করে দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="exBtns"></div>
+    <svg id="flaskSvg" viewBox="0 0 380 222" aria-label="ভলিউমেট্রিক ফ্লাস্ক মোলারিটি ল্যাব"></svg>
+    <div class="step-calc" id="calcSteps"></div>
+  </div>
+  <div class="box good" id="exNote">👆 অন্তত ৩টি উদাহরণ ফ্লাস্কে প্রস্তুত করে দেখো কীভাবে w, S, V ও M নির্ণয় করা হয়!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (পৃ. ১১৭–১১৯ ও নিজে করো)</span>
+  <h2>নিজে কষো: w, S, V ও M-এর সব ধরন!</h2>
+  <p>প্রয়োজনীয় M: <b>NaOH = 40, HCl = 36.5, NaCl = 58.5, H2SO4 = 98, Na2CO3 = 106</b>।</p>
+  <div id="solve4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার মোলারিটি দক্ষতা!</h2>
+  <div id="q4"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: লঘুকরণ সূত্র (<span class="raw">S₁V₁ = S₂V₂</span>) এবং তাপমাত্রা বদলালে মোলারিটি বদলায় কেন?</summary>
+    <p>১. <b>লঘুকরণ (Dilution):</b> একটি গাঢ় দ্রবণে শুধু পানি যোগ করলে দ্রবের মোল সংখ্যা বদলায় না — তাই <b>S<sub>1</sub>V<sub>1</sub> = S<sub>2</sub>V<sub>2</sub></b>! যেমন 100 mL 1 M দ্রবণে আরও 100 mL পানি যোগ করে আয়তন দ্বিগুণ (200 mL) করলে মোলারিটি অর্ধেক (0.5 M) হয়ে যায়!<br>
+    ২. <b>তাপমাত্রার প্রভাব:</b> সংজ্ঞায় «একটি নির্দিষ্ট তাপমাত্রায়» বলা হয় কেন? কারণ তাপমাত্রা বাড়লে তরল দ্রবণের <b>আয়তন (V) সামান্য প্রসারিত হয়</b>, ফলে প্রতি লিটারে মোল সংখ্যা বা <b>মোলারিটি (S) সামান্য কমে যায়</b>! তাই উচ্চতর রসায়নে তাপমাত্রা-নিরপেক্ষ একক হিসেবে <b>মোলালিটি (m = দ্রবের মোল / দ্রাবকের ভর kg)</b> ব্যবহৃত হয়।</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সংক্ষিপ্ত প্রশ্ন ১ ও ২ (পৃ. ১৪১): <b>“Na2CO3-এর সেমিমোলার দ্রবণ বলতে কী বোঝায়?”</b> এবং <b>“মোলারিটি কীভাবে মোল সংখ্যার সাথে সম্পর্কিত?”</b> — তোমার বন্ধুকে বুঝিয়ে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ ব্যাখ্যা:</b> নির্দিষ্ট তাপমাত্রায় ১ লিটার (1000 mL) দ্রবণে <b>0.5 মোল</b> (অর্থাৎ 0.5 × 106 = <b>53 গ্রাম</b>) Na2CO3 দ্রবীভূত থাকলে তাকে Na2CO3-এর <b>সেমিমোলার দ্রবণ (0.5 M)</b> বলে। আর ১ লিটার দ্রবণে দ্রবীভূত দ্রবের মোল সংখ্যাই হলো মোলারিটি (<b>S = n / V<sub>L</sub></b>) — তাই স্থির আয়তনে মোল সংখ্যা বাড়লে মোলারিটি সরাসরি বাড়ে!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-03-percent-composition.html">পরের পাঠ: যৌগে মৌলের শতকরা সংযুতি →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l2', title: 'মোলার দ্রবণ, লঘু-গাঢ় ও মোলারিটি (w = SVM/1000)', tag: 'অধ্যায় ৬ · মূল পাঠ ১ (পৃ. ১১৫–১১৯)', color: '#0f766e', maxStars: 4, next: 'lesson-03-percent-composition.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 দারুণ ফাঁদ! মোলারিটি নির্ভর করে <b>গ্রাম ভরের</b> উপর নয়, <b>মোল সংখ্যার</b> উপর! 4g HCl (M=36.5) = 0.1096 মোল → <b>1.096 M</b>, কিন্তু 4g NaOH (M=40) = 0.10 মোল → <b>1.0 M</b>! তাই সমান নয়!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! HCl-এর M = 36.5 আর NaOH-এর M = 40। তাই 4g HCl-এ মোল সংখ্যা বেশি → HCl-এর মোলারিটি (1.096 M) &gt; NaOH-এর মোলারিটি (1.0 M)!', 'good');
+};
+
+/* Page 2: Dilute vs Concentrated Mixer (Fig 6.01) */
+const dilSvg = L.$('dilSvg');
+const aMass = L.$('aMass'), aVol = L.$('aVol'), bMass = L.$('bMass'), bVol = L.$('bVol');
+let dilTouches = 0;
+
+function drawDil() {
+  const mA = +aMass.value, vA = +aVol.value, mB = +bMass.value, vB = +bVol.value;
+  L.$('aMassV').textContent = L.BN(mA) + ' g';
+  L.$('aVolV').textContent = L.BN(vA) + ' mL';
+  L.$('bMassV').textContent = L.BN(mB) + ' g';
+  L.$('bVolV').textContent = L.BN(vB) + ' mL';
+  const sA = +(1000 * mA / (vA * 58.5)).toFixed(2);
+  const sB = +(1000 * mB / (vB * 58.5)).toFixed(2);
+  const hA = 44 + (vA / 400) * 86, hB = 44 + (vB / 400) * 86;
+  const colA = L.mix('#e0f2fe', '#0284c7', Math.min(1, sA / 3.2));
+  const colB = L.mix('#e0f2fe', '#0284c7', Math.min(1, sB / 3.2));
+  const tagA = Math.abs(sA - sB) < 0.02 ? 'সমান ঘনমাত্রা' : (sA < sB ? 'লঘু দ্রবণ' : 'গাঢ় দ্রবণ');
+  const tagB = Math.abs(sA - sB) < 0.02 ? 'সমান ঘনমাত্রা' : (sB < sA ? 'লঘু দ্রবণ' : 'গাঢ় দ্রবণ');
+
+  const mkDots = (cx, h, count) => {
+    let out = '';
+    const n = Math.min(16, Math.max(3, Math.round(count / 2)));
+    for (let i = 0; i < n; i++) {
+      const dx = ((i * 23) % 36) - 18;
+      const dy = ((i * 19) % Math.max(20, Math.round(h - 18))) + 10;
+      out += `<circle cx="${cx + dx}" cy="${178 - dy}" r="2.7" fill="#0c4a6e" opacity="0.55"/>`;
+    }
+    return out;
+  };
+
+  dilSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="218" rx="16" fill="#f8fafc"/>
+    <!-- Tube A -->
+    <g>
+      <rect x="66" y="10" width="102" height="24" rx="12" fill="${sA < sB ? '#e0f2fe' : '#0f766e'}"/>
+      <text x="117" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="${sA < sB ? '#0369a1' : '#fff'}">টিউব A · ${tagA}</text>
+      <rect x="92" y="${182 - hA}" width="50" height="${hA}" rx="12" fill="${colA}"/>
+      ${mkDots(117, hA, mA)}
+      <path d="M90 46 V164 Q90 184 117 184 Q144 184 144 164 V46" fill="none" stroke="#475569" stroke-width="3"/>
+      <text x="117" y="204" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">${mA}g / ${vA}mL → ${sA} M</text>
+    </g>
+    <!-- Tube B -->
+    <g>
+      <rect x="212" y="10" width="102" height="24" rx="12" fill="${sB < sA ? '#e0f2fe' : '#0f766e'}"/>
+      <text x="263" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="${sB < sA ? '#0369a1' : '#fff'}">টিউব B · ${tagB}</text>
+      <rect x="238" y="${182 - hB}" width="50" height="${hB}" rx="12" fill="${colB}"/>
+      ${mkDots(263, hB, mB)}
+      <path d="M236 46 V164 Q236 184 263 184 Q290 184 290 164 V46" fill="none" stroke="#475569" stroke-width="3"/>
+      <text x="263" y="204" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">${mB}g / ${vB}mL → ${sB} M</text>
+    </g>
+    <text x="190" y="116" text-anchor="middle" font-size="15" font-weight="800" fill="#94a3b8">VS</text>
+  `;
+  const msg = Math.abs(sA - sB) < 0.02
+    ? `⚖️ দুই টিউবের ঘনমাত্রা প্রায় সমান (${L.BN(sA)} M বনাম ${L.BN(sB)} M)!`
+    : (sA < sB
+      ? `💧 টিউব A (${L.BN(sA)} M) হলো <b>লঘু দ্রবণ</b>, আর টিউব B (${L.BN(sB)} M) হলো <b>গাঢ় দ্রবণ</b> (প্রতি একক আয়তনে দ্রব বেশি)!`
+      : `💧 টিউব B (${L.BN(sB)} M) হলো <b>লঘু দ্রবণ</b>, আর টিউব A (${L.BN(sA)} M) হলো <b>গাঢ় দ্রবণ</b>!`);
+  L.say(L.$('dilOut'), msg, 'info');
+}
+
+function touchDil() {
+  dilTouches++;
+  if (dilTouches >= 2) L.star('dil', 'লঘু-গাঢ় দ্রবণ ল্যাব জয়!');
+}
+L.$('pr1').onclick = () => {
+  L.$('pr1').classList.add('on'); L.$('pr2').classList.remove('on');
+  aMass.value = 10; aVol.value = 250; bMass.value = 15; bVol.value = 250;
+  L.pop(); drawDil(); touchDil();
+};
+L.$('pr2').onclick = () => {
+  L.$('pr2').classList.add('on'); L.$('pr1').classList.remove('on');
+  aMass.value = 10; aVol.value = 250; bMass.value = 10; bVol.value = 200;
+  L.pop(); drawDil(); touchDil();
+};
+[aMass, aVol, bMass, bVol].forEach(el => el.oninput = () => { drawDil(); touchDil(); });
+drawDil();
+
+/* Page 3: 4-way Volumetric Flask Simulator (All 6 textbook examples) */
+const EXS = [
+  { id: 'e1', label: 'উদা ১: w বের করো (NaCl)', solute: 'NaCl', M: 58.5, V: 250, S: 0.2, w: 2.925, find: 'w', col: '#0284c7', eq: 'w = (S × V × M) / 1000 = (0.2 × 250 × 58.5) / 1000 = <b>2.925 g</b>', note: 'পৃ. ১১৭: 250 mL আয়তনিক ফ্লাস্কে 2.925 g NaCl নিয়ে পানি যোগ করে 250 mL দাগ পর্যন্ত পূর্ণ করলেই 0.2 M দ্রবণ তৈরি!' },
+  { id: 'e2', label: 'উদা ২: 2 L → mL (Na2CO3)', solute: 'Na2CO3', M: 106, V: 2000, S: 0.1, w: 21.2, find: 'w', col: '#0f766e', eq: 'V = 2 L = 2000 mL → w = (0.1 × 2000 × 106) / 1000 = <b>21.2 g</b>', note: 'পৃ. ১১৭: লিটার দেওয়া থাকলে আগে ১০০০ দিয়ে গুণ করে mL করতে হয়! 2 L 0.1 M Na2CO3-এ দ্রব আছে 21.2 g!' },
+  { id: 'e3', label: 'উদা ৩: মোলারিটি S বের করো', solute: 'Na2CO3', M: 106, V: 250, S: 0.75, w: 20, find: 'S', col: '#7c3aed', eq: 'S = 1000w / (V × M) = (1000 × 20) / (250 × 106) = <b>0.75 M</b>', note: 'পৃ. ১১৮: 250 mL দ্রবণে 20g Na2CO3 থাকলে মোলারিটি হয় 0.75 মোলার!' },
+  { id: 'e4', label: 'উদা ৪: আয়তন V বের করো', solute: 'Na2CO3', M: 106, V: 250, S: 0.75, w: 20, find: 'V', col: '#ea580c', eq: 'V = 1000w / (S × M) = (1000 × 20) / (0.75 × 106) ≈ <b>250 mL</b>', note: 'পৃ. ১১৮: একই সূত্র উল্টে নিয়ে V = 1000w / (SM) বসালেই আয়তন মিলিলিটারে বের হয়!' },
+  { id: 'e5', label: 'উদা ৫: আণবিক ভর M বের করো', solute: 'অজানা (Na2CO3)', M: 106, V: 250, S: 0.75, w: 20, find: 'M', col: '#db2777', eq: 'M = 1000w / (S × V) = (1000 × 20) / (0.75 × 250) ≈ <b>106</b>', note: 'পৃ. ১১৮–১১৯: 250 mL দ্রবণে 20g দ্রব থেকে 0.75 M হলে দ্রবটির আণবিক ভর M = 106!' },
+  { id: 'e6', label: 'উদা ৬: সেমিমোলার (0.5 M)', solute: 'Na2CO3', M: 106, V: 200, S: 0.5, w: 10.6, find: 'w', col: '#16a34a', eq: 'সেমিমোলার = 0.5 M → w = (0.5 × 200 × 106) / 1000 = <b>10.6 g</b>', note: 'পৃ. ১১৯: 200 mL সেমিমোলার Na2CO3 বানাতে 10.6 g Na2CO3 নিয়ে 200 mL দাগ পর্যন্ত পানি যোগ করতে হয়!' }
+];
+
+const exBtns = L.$('exBtns'), flaskSvg = L.$('flaskSvg'), calcSteps = L.$('calcSteps');
+const seenEx = new Set();
+
+function drawFlask(e) {
+  const fillCol = L.mix('#e0f2fe', e.col, 0.35);
+  flaskSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="222" rx="16" fill="#f0fdfa"/>
+    <!-- Left info chips -->
+    <g>
+      <rect x="16" y="24" width="112" height="32" rx="10" fill="${e.find === 'w' ? '#fef3c7' : '#fff'}" stroke="${e.find === 'w' ? '#d97706' : '#99f6e4'}" stroke-width="2"/>
+      <text x="72" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#134e4a">w = ${e.w} g ${e.find === 'w' ? '★' : ''}</text>
+
+      <rect x="16" y="68" width="112" height="32" rx="10" fill="${e.find === 'S' ? '#fef3c7' : '#fff'}" stroke="${e.find === 'S' ? '#d97706' : '#99f6e4'}" stroke-width="2"/>
+      <text x="72" y="89" text-anchor="middle" font-size="12" font-weight="800" fill="#134e4a">S = ${e.S} M ${e.find === 'S' ? '★' : ''}</text>
+
+      <rect x="16" y="112" width="112" height="32" rx="10" fill="${e.find === 'V' ? '#fef3c7' : '#fff'}" stroke="${e.find === 'V' ? '#d97706' : '#99f6e4'}" stroke-width="2"/>
+      <text x="72" y="133" text-anchor="middle" font-size="12" font-weight="800" fill="#134e4a">V = ${e.V} mL ${e.find === 'V' ? '★' : ''}</text>
+
+      <rect x="16" y="156" width="112" height="32" rx="10" fill="${e.find === 'M' ? '#fef3c7' : '#fff'}" stroke="${e.find === 'M' ? '#d97706' : '#99f6e4'}" stroke-width="2"/>
+      <text x="72" y="177" text-anchor="middle" font-size="12" font-weight="800" fill="#134e4a">M = ${e.M} ${e.find === 'M' ? '★' : ''}</text>
+    </g>
+    <!-- Volumetric Flask -->
+    <g>
+      <!-- Liquid inside bulb + neck up to calibration mark -->
+      <path d="M242 94 H268 L268 118 C298 128 310 156 298 182 C290 196 220 196 212 182 C200 156 212 128 242 118 Z" fill="${fillCol}"/>
+      <!-- Flask outline -->
+      <path d="M240 42 V116 C210 126 198 156 210 183 C218 198 292 198 300 183 C312 156 300 126 270 116 V42" fill="none" stroke="#334155" stroke-width="3"/>
+      <ellipse cx="255" cy="42" rx="16" ry="4" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+      <!-- Calibration mark -->
+      <line x1="236" y1="94" x2="274" y2="94" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="318" y="98" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">${e.V} mL দাগ</text>
+      <text x="255" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${L.f(e.solute)}</text>
+      <text x="255" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="${e.col}">${e.S} M দ্রবণ</text>
+    </g>
+    <g id="flFx"></g>
+    <text x="190" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">★ চিহ্নিত অজানা রাশিটি w = SVM/1000 সূত্র থেকে নির্ণীত হয়েছে</text>
+  `;
+  const fx = flaskSvg.querySelector('#flFx');
+  for (let i = 0; i < 3; i++) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.innerHTML = `<circle r="5" fill="${e.col}" stroke="#fff" stroke-width="1.5"/>`;
+    fx.append(g);
+    M.flyArc(g, { x: 220 + i * 35, y: 18 }, { x: 255, y: 150 }, {
+      duration: 520 + i * 90, arc: 12, trail: fx, color: e.col,
+      onDone: () => { g.remove(); if (i === 2) M.burst(fx, 255, 152, { count: 9, dist: 28, colors: [e.col, '#14b8a6', '#facc15'] }); }
+    });
+  }
+  calcSteps.innerHTML = L.f(e.eq);
+  L.say(L.$('exNote'), '⚗️ ' + L.f(e.note), 'good');
+}
+
+EXS.forEach((e, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), e.label);
+  b.onclick = () => {
+    exBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawFlask(e);
+    seenEx.add(e.id);
+    if (seenEx.size >= 3) L.star('flask', 'মোলারিটি ফ্লাস্ক ল্যাব জয়!');
+  };
+  exBtns.append(b);
+});
+drawFlask(EXS[0]);
+seenEx.add(EXS[0].id);
+
+/* Page 4: Active L.solve */
+L.solve(L.$('solve4'), [
+  {
+    q: 'নিজে করো ১ (পৃ. ১১৯): <b>100 mL</b> দ্রবণে <b>4 g NaOH</b> থাকলে দ্রবণের মোলারিটি (S) কত? (NaOH-এর M = 40)',
+    ans: 1, tol: 0.02, unit: 'M (মোলার)', placeholder: 'যেমন: 1',
+    hint: 'সূত্র: S = 1000w / (V × M) = (1000 × 4) / (100 × 40)!',
+    work: 'S = (1000 × 4) / (100 × 40) = 4000 / 4000 = <b>1 M</b>!'
+  },
+  {
+    q: 'নিজে করো ২ (পৃ. ১১৯ / সৃজনশীল ১ঘ): <b>100 mL</b> দ্রবণে <b>4 g HCl</b> থাকলে দ্রবণের মোলারিটি (S) কত? (HCl-এর M = 36.5; ২ দশমিক স্থান পর্যন্ত)',
+    ans: 1.10, tol: 0.02, unit: 'M (মোলার)', placeholder: 'যেমন: 1.10',
+    hint: 'S = (1000 × 4) / (100 × 36.5) = 40 / 36.5 কত হয়?',
+    work: 'S = 4000 / 3650 = <b>1.096 ≈ 1.10 M</b>! (তাই 4g HCl আর 4g NaOH দ্রবণের মোলারিটি সমান নয়!)'
+  },
+  {
+    q: 'সংক্ষিপ্ত প্রশ্ন ৩ (পৃ. ১৪১): <b>100 mL ডেসিমোলার (0.1 M) H2SO4</b> দ্রবণ তৈরি করতে কত গ্রাম H2SO4 লাগবে? (M = 98)',
+    ans: 0.98, tol: 0.02, unit: 'গ্রাম', placeholder: 'যেমন: 0.98',
+    hint: 'ডেসিমোলার মানে S = 0.1 M। এবার w = (0.1 × 100 × 98) / 1000 বসাও!',
+    work: 'w = (0.1 × 100 × 98) / 1000 = 980 / 1000 = <b>0.98 গ্রাম</b>!'
+  },
+  {
+    q: 'উদাহরণ ৬ (পৃ. ১১৯): <b>200 mL সেমিমোলার (0.5 M) Na2CO3</b> দ্রবণ তৈরি করতে কত গ্রাম Na2CO3 প্রয়োজন? (M = 106)',
+    ans: 10.6, tol: 0.1, unit: 'গ্রাম', placeholder: 'যেমন: 10.6',
+    hint: 'সেমিমোলার মানে S = 0.5 M। w = (0.5 × 200 × 106) / 1000!',
+    work: 'w = (0.5 × 200 × 106) / 1000 = <b>10.6 গ্রাম</b>!'
+  },
+  {
+    q: 'উল্টো হিসাব: <b>0.5 M NaOH</b> দ্রবণের মধ্যে <b>10 গ্রাম NaOH</b> দ্রবীভূত থাকলে ঐ দ্রবণের আয়তন (V) কত mL?',
+    ans: 500, tol: 1, unit: 'mL', placeholder: 'যেমন: 500',
+    hint: 'V = 1000w / (S × M) = (1000 × 10) / (0.5 × 40)!',
+    work: 'V = 10000 / 20 = <b>500 mL</b>!'
+  }
+], 'solve4', 'মোলারিটি গণনা জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q4'), [
+  [
+    '১ লিটার দ্রবণে 0.1 মোল দ্রব দ্রবীভূত থাকলে তাকে কী দ্রবণ বলে?',
+    ['ডেসিমোলার দ্রবণ', 'সেমিমোলার দ্রবণ', 'মোলার দ্রবণ', 'সেন্টিমোলার দ্রবণ'],
+    'বই পৃ. ১১৬: ১ লিটারে 0.1 মোল হলে <b>ডেসিমোলার (0.1 M)</b>, আর 0.5 মোল হলে <b>সেমিমোলার (0.5 M)</b> বলে!',
+    'ডেসি মানে এক-দশমাংশ (0.1), আর সেমি মানে অর্ধেক (0.5)!'
+  ],
+  [
+    'একটি গ্লাসে 250 mL পানিতে 10g লবণ এবং অন্য গ্লাসে 200 mL পানিতে 10g লবণ মেশানো হলো। কোনটি গাঢ় দ্রবণ?',
+    ['200 mL পানির গ্লাসটি', '250 mL পানির গ্লাসটি', 'দুটিই সমান গাঢ়', 'কোনোটিই দ্রবণ নয়'],
+    'বই পৃ. ১১৫: সমান পরিমাণ দ্রবের জন্য যে পাত্রে দ্রাবক (পানি) কম, সেই দ্রবণটিই <b>গাঢ় দ্রবণ</b>!',
+    'একই ১ চামচ চিনি কম পানিতে গুলে খেলে বেশি মিষ্টি (গাঢ়) লাগে!'
+  ],
+  [
+    'w = SVM / 1000 সূত্রে দ্রবণের আয়তন V কোন এককে বসাতে হয়?',
+    ['মিলিলিটার (mL)', 'লিটার (L)', 'গ্রাম (g)', 'কিলোগ্রাম (kg)'],
+    'নিচে 1000 দিয়ে ভাগ করা আছে বলেই V সবসময় <b>মিলিলিটার (mL)</b> এককে বসাতে হয়! লিটারে থাকলে 1000 দিয়ে ভাগ করতে হয় না (w = S × V_L × M)।',
+    'সূত্রের নিচে ১০০০ কেন আছে? ১ লিটার = কত মিলিলিটার?'
+  ],
+  [
+    '250 mL আয়তনিক ফ্লাস্কে 0.1 M Na2CO3 দ্রবণ তৈরিতে কত গ্রাম Na2CO3 প্রয়োজন? (পৃ. ১৩৬)',
+    ['2.65 গ্রাম', '26.5 গ্রাম', '10.6 গ্রাম', '5.30 গ্রাম'],
+    'w = (0.1 × 250 × 106) / 1000 = <b>2.65 গ্রাম</b>! এটিই পাঠ ৯-এর প্র্যাকটিক্যাল ১!',
+    'w = SVM/1000 সূত্রে S=0.1, V=250, M=106 বসাও!'
+  ]
+], 'q4', 'মোলারিটি কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: মোল, অ্যাভোগেড্রো সংখ্যা ও আণবিক ভর</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #fed7aa; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #ea580c; color: #fff; border-color: #9a3412; }
+  .stat-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .stat-cell { background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 8px; text-align: center; }
+  .stat-cell small { display: block; color: var(--muted); font-size: 0.78rem; }
+  .stat-cell b { display: block; font-size: 1.06rem; color: #9a3412; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cmp-card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px; }
+  .cmp-card h4 { margin: 0 0 6px; font-size: 0.98rem; color: #c2410c; }
+  .formula-banner {
+    background: linear-gradient(135deg, #fff7ed, #fef3c7);
+    border: 2px solid #fdba74; border-radius: 16px; padding: 12px; text-align: center;
+    font-weight: 700; color: #7c2d12; margin: 10px 0; font-size: 1.02rem;
+  }
+  .atom-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  .atom-tag {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px;
+    background: #fff; border: 1.5px solid #fdba74; font-size: 0.86rem; font-weight: 700; color: #7c2d12;
+  }
+  @media (max-width: 520px) { .stat-bar, .cmp-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🎯 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১০৯–১১১)</span>
+  <h2>ডজন থেকে মোল: অদৃশ্য কণা গুনব কীভাবে?</h2>
+  <p>বাজারে কলা কিনি <b>ডজন (১২টি)</b> হিসাবে, কাগজ কিনি <b>রিম (৫০০টি)</b> হিসাবে। কিন্তু পরমাণু আর অণু এত ক্ষুদ্র যে এক ফোঁটা পানিতেও কোটি কোটি কোটি অণু থাকে! রসায়নবিদরা তাই গুণগত বিশ্লেষণের (<i>কী আছে?</i>) পাশাপাশি <b>পরিমাণগত বিশ্লেষণের (<i>কতটুকু আছে?</i>)</b> জন্য বিশাল একটি প্যাকেট বানিয়েছেন — যার নাম <b>মোল (Mole)</b>!</p>
+
+  <div class="cmp-grid">
+    <div class="cmp-card">
+      <h4>🔎 গুণগত বিশ্লেষণ</h4>
+      <p style="margin:0;font-size:0.9rem">কোনো পদার্থকে এবং তার বিভিন্ন ধর্মকে <b>শনাক্ত করার</b> পদ্ধতি। (প্রশ্ন: নমুনাটির ভেতরে <i>কী</i> আছে?)</p>
+    </div>
+    <div class="cmp-card">
+      <h4>⚖️ পরিমাণগত বিশ্লেষণ</h4>
+      <p style="margin:0;font-size:0.9rem">কোনো পদার্থের সঠিক <b>পরিমাণ নির্ণয়ের</b> পদ্ধতি — এর হিসাব-নিকাশই হলো <b>রাসায়নিক গণনা</b>!</p>
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো:</b> ১ মোল কার্বন পরমাণুর (১২ গ্রাম) ভেতরে আর ১ মোল পানির অণুর (১৮ গ্রাম) ভেতরে — কণার সংখ্যা কার বেশি?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">পানির অণু বেশি (কারণ ১৮ গ্রাম &gt; ১২ গ্রাম)</button>
+      <button id="g2">দুইটাতেই একদম সমান (6.023×10<sup>23</sup> টি)!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>অ্যাভোগেড্রো সংখ্যা</b>, <b>ডিজিটাল মোল নিক্তি</b> এবং <b>আণবিক ভর নির্ণয় (CuSO4·5H2O সহ!)</b> একদম হাতে-কলমে শিখবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ২ · ১ মোল ডিজিটাল নিক্তি ল্যাব (৬.১, পৃ. ১১১)</span>
+  <h2>সমান সংখ্যা, কিন্তু আলাদা ওজন!</h2>
+  <p>যেমন ১ ডজন মুরগির ডিম আর ১ ডজন তরমুজে সংখ্যা <b>১২টিই</b> কিন্তু ওজন আলাদা, তেমনি যেকোনো পদার্থের <b>১ মোলে</b> ঠিক <b class="raw">6.023 × 10<sup>23</sup></b> টি পরমাণু, অণু বা আয়ন থাকে — কিন্তু গ্রাম এককে ওজন হয় তার নিজস্ব <b>পারমাণবিক বা আণবিক ভরের</b> সমান!</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="scaleBtns"></div>
+    <svg id="scaleSvg" viewBox="0 0 380 228" aria-label="১ মোল ডিজিটাল নিক্তি"></svg>
+    <div class="stat-bar">
+      <div class="stat-cell"><small>১ মোলের ভর (M)</small><b id="scMass">—</b></div>
+      <div class="stat-cell"><small>কণার সংখ্যা (N<sub>A</sub>)</small><b class="raw" id="scNum">6.023×10<sup>23</sup></b></div>
+      <div class="stat-cell"><small>১টি কণার ভর (M ÷ N<sub>A</sub>)</small><b class="raw" id="scOne">—</b></div>
+    </div>
+  </div>
+  <div class="box info" id="scNote">👆 উপরের যেকোনো ৩টি পদার্থ নিক্তিতে তুলে ১ মোলের ভর ও ১টি কণার ভর তুলনা করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧩 পাতা ৩ · আণবিক ভর ফ্যাক্টরি (পৃ. ১১১–১১২)</span>
+  <h2>অণুর ভেতরে ঢুকে আণবিক ভর গোনো!</h2>
+  <p>কোনো অণুতে বিদ্যমান সকল পরমাণুর পারমাণবিক ভর যোগ করলে ঐ অণুর <b>আণবিক ভর (M)</b> পাওয়া যায়। নিচে বইয়ের প্রতিটি যৌগ ভেঙে দেখো — বিশেষ করে <b>তুঁতে (CuSO4·5H2O)</b>-এ মোট <b>৯টি অক্সিজেন</b> কীভাবে হয় লক্ষ্য করো!</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="molBtns"></div>
+    <svg id="molSvg" viewBox="0 0 380 206" aria-label="আণবিক ভর ফ্যাক্টরি"></svg>
+    <div class="atom-chips" id="molChips"></div>
+  </div>
+  <div class="box good" id="molOut">👆 যেকোনো ৩টি অণু বিশ্লেষণ করে তাদের গ্রাম আণবিক ভর (১ মোল = কত গ্রাম) যাচাই করো!</div>
+
+  <div class="formula-banner">
+    <span class="raw">n = w / M</span> &nbsp;এবং&nbsp; <span class="raw">n = N / (6.023×10<sup>23</sup>)</span><br>
+    <small style="font-weight:600">অর্থাৎ: ১টি অণুর ভর = M / (6.023×10<sup>23</sup>) g · আর w গ্রামে অণু সংখ্যা = (w / M) × 6.023×10<sup>23</sup> টি</small>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (উদাহরণ ১–৩ ও নিজে করো, পৃ. ১১২)</span>
+  <h2>বইয়ের সব উদাহরণ ও «নিজে করো» নিজে সমাধান করো!</h2>
+  <p>প্রয়োজনীয় পারমাণবিক ভর: <b>H = ১, C = ১২, O = ১৬, Na = ২৩, S = ৩২, Cl = ৩৫.৫, Ca = ৪০, Cu = ৬৩.৫</b>। বাংলা বা ইংরেজি অঙ্কে উত্তর লেখো:</p>
+  <div id="solve1"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার মোলের ভিত্তি!</h2>
+  <div id="q1"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অ্যাভোগেড্রো সংখ্যা <span class="raw">6.023×10<sup>23</sup></span> এলো কোথা থেকে?</summary>
+    <p>ইতালীয় বিজ্ঞানী আমেদিও অ্যাভোগেড্রোর সম্মানে এই সংখ্যার নাম <b>অ্যাভোগেড্রো ধ্রুবক (N<sub>A</sub>)</b>। কার্বন-১২ (<sup>12</sup>C) আইসোটোপের ঠিক <b>১২ গ্রামে</b> যতটি পরমাণু থাকে, সেটিই ১ মোল। ২০১৯ সালে আন্তর্জাতিক SI পদ্ধতিতে এর নিখুঁত মান নির্ধারণ করা হয়েছে <b class="raw">6.02214076 × 10<sup>23</sup> mol<sup>−1</sup></b>। আমাদের SSC বইয়ে সহজ হিসাবের জন্য <b class="raw">6.023 × 10<sup>23</sup></b> (কখনো <b class="raw">6.02 × 10<sup>23</sup></b>) ব্যবহার করা হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার ছোট ভাই জানতে চাইল: <b>“CuSO4·5H2O-এর সংকেতে ৪টি O আর ৫টি H2O আছে — তাহলে অক্সিজেন পরমাণু মোট ৯টি হলো কীভাবে?”</b> মনে মনে তাকে বুঝিয়ে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ ব্যাখ্যা:</b> <b>CuSO4</b> অংশে O আছে <b>৪টি</b>, আর <b>5H2O</b>-এর সামনে ৫ গুণ থাকায় পানির ৫টি অণুতে O আছে <b>৫ × ১ = ৫টি</b> (আর H আছে ৫ × ২ = ১০টি)। তাই মোট O = ৪ + ৫ = <b>৯টি</b>! ফলে আণবিক ভর = ৬৩.৫ + ৩২ + (৯ × ১৬) + (১০ × ১) = <b>২৪৯.৫</b>!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-01b-molar-volume-triangle.html">পরের পাঠ: গ্যাসের মোলার আয়তন (STP) ও সোনার ত্রিভুজ →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l1', title: 'মোল, অ্যাভোগেড্রো সংখ্যা ও আণবিক ভর', tag: 'অধ্যায় ৬ · ভিত্তি ১ (পৃ. ১০৯–১১২)', color: '#ea580c', maxStars: 4, next: 'lesson-01b-molar-volume-triangle.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 সাবধান! ভর বেশি মানেই সংখ্যা বেশি নয়! যেমন ১ ডজন তরমুজের ওজন ১ ডজন ডিমের চেয়ে বেশি হলেও দুটোতেই সংখ্যা <b>১২টি</b>। তেমনি ১ মোল C (12g) আর ১ মোল H2O (18g) — দুইটাতেই কণা ঠিক <b class="raw">6.023×10<sup>23</sup></b> টি!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম ঠিক! মোল হলো <b>সংখ্যার</b> একক — যেকোনো পদার্থের ১ মোলে ঠিক <b class="raw">6.023×10<sup>23</sup></b> টি কণা থাকে, শুধু প্রতিটি কণার ভর ভিন্ন বলে ১ মোলের গ্রাম ভর আলাদা হয়!', 'good');
+};
+
+/* Page 2: 1-Mole Digital Scale Lab */
+const SAMPLES = [
+  { id: 'C', label: 'C (কার্বন)', kind: 'পরমাণু', mass: 12, one: '1.99×10⁻²³ g', col: '#334155', fill: '#e2e8f0', note: '১২ গ্রাম কার্বন = ১ মোল C পরমাণু = 6.023×10²³ টি C পরমাণু।' },
+  { id: 'H2O', label: 'H2O (পানি)', kind: 'অণু', mass: 18, one: '2.99×10⁻²³ g', col: '#0284c7', fill: '#bae6fd', note: 'বইয়ের উদাহরণ ১ (পৃ. ১১২): ১৮ গ্রাম H2O = ১ মোল → ১টি H2O অণুর ভর = 18 / (6.023×10²³) = 2.99×10⁻²³ g!' },
+  { id: 'O2', label: 'O2 (অক্সিজেন)', kind: 'অণু', mass: 32, one: '5.31×10⁻²³ g', col: '#dc2626', fill: '#fecaca', note: '৩২ গ্রাম O2 = ১ মোল O2 অণু (এতে O পরমাণু আছে 2 × 6.023×10²³ টি!)।' },
+  { id: 'NaCl', label: 'NaCl (লবণ)', kind: 'অণু/সংকেত', mass: 58.5, one: '9.71×10⁻²³ g', col: '#7c3aed', fill: '#ede9fe', note: 'পৃ. ১১২: Na (23) + Cl (35.5) = 58.5g NaCl = ১ মোল NaCl।' },
+  { id: 'H2SO4', label: 'H2SO4 (এসিড)', kind: 'অণু', mass: 98, one: '1.63×10⁻²² g', col: '#d97706', fill: '#fef3c7', note: 'বইয়ের উদাহরণ ২: ৯৮ গ্রাম H2SO4 = ১ মোল → ১ গ্রাম H2SO4-এ অণু = 6.023×10²³ / 98 = 6.14×10²¹ টি!' },
+  { id: 'CuSO4·5H2O', label: 'CuSO4·5H2O (তুঁতে)', kind: 'অণু', mass: 249.5, one: '4.14×10⁻²² g', col: '#2563eb', fill: '#bfdbfe', note: 'পৃ. ১১২: তুঁতের ১ মোল = ২৪৯.৫ গ্রাম! নীল স্ফটিকটিতে ৫ অণু কেলাস পানি যুক্ত আছে।' }
+];
+
+const scaleBtns = L.$('scaleBtns'), scaleSvg = L.$('scaleSvg');
+const seenScale = new Set();
+
+function drawScale(s) {
+  const pct = Math.min(1, s.mass / 260);
+  const dropY = 8 + pct * 10;
+  scaleSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="228" rx="16" fill="#fffaf5"/>
+    <!-- Top pill -->
+    <rect x="64" y="8" width="252" height="26" rx="13" fill="#ffedd5" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="190" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">১ মোল = 6.023×10²³ টি ${s.kind}</text>
+    <!-- Pan + Sample -->
+    <g id="scPan" transform="translate(0,${dropY})">
+      <rect x="115" y="102" width="150" height="10" rx="5" fill="#94a3b8"/>
+      <rect x="183" y="112" width="14" height="24" fill="#64748b"/>
+      <!-- Beaker / Tray -->
+      <path d="M138 56 H242 L236 102 H144 Z" fill="${s.fill}" stroke="${s.col}" stroke-width="2.5"/>
+      <text x="190" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="${s.col}">${L.f(s.id)}</text>
+    </g>
+    <!-- Flying particle layer -->
+    <g id="scFx"></g>
+    <!-- Digital balance body -->
+    <rect x="75" y="138" width="230" height="58" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <rect x="106" y="148" width="168" height="36" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="190" y="172" text-anchor="middle" font-size="20" font-weight="800" fill="#4ade80">${s.mass} g</text>
+    <!-- Bottom caption -->
+    <text x="190" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">১ মোল ${L.f(s.id)} = ${s.mass} গ্রাম (কণা: 6.023×10²³ টি)</text>
+  `;
+  const fx = scaleSvg.querySelector('#scFx');
+  for (let i = 0; i < 4; i++) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.innerHTML = `<circle r="6" fill="${s.col}" stroke="#fff" stroke-width="1.5"/>`;
+    fx.append(g);
+    M.flyArc(g, { x: 40 + i * 98, y: 42 }, { x: 165 + i * 16, y: 78 + dropY }, {
+      duration: 460 + i * 70, arc: 26, trail: fx, color: s.col,
+      onDone: () => { g.remove(); if (i === 3) M.burst(fx, 190, 82 + dropY, { count: 10, dist: 34, colors: [s.col, '#fbbf24', '#fb923c'] }); }
+    });
+  }
+  L.$('scMass').textContent = L.BN(s.mass) + ' গ্রাম';
+  L.$('scOne').textContent = s.one;
+  L.say(L.$('scNote'), '⚖️ <b>' + L.f(s.label) + ':</b> ' + L.f(s.note), 'info');
+}
+
+SAMPLES.forEach((s, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), L.f(s.id));
+  b.onclick = () => {
+    scaleBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawScale(s);
+    seenScale.add(s.id);
+    if (seenScale.size >= 3) L.star('scale', 'মোল নিক্তি জয়!');
+  };
+  scaleBtns.append(b);
+});
+drawScale(SAMPLES[0]);
+seenScale.add(SAMPLES[0].id);
+
+/* Page 3: Molecular Mass Factory */
+const MOLS = [
+  { f: 'Cl2', name: 'ক্লোরিন গ্যাস', parts: [['Cl', 2, 35.5]], total: 71, note: 'পৃ. ১১১: Cl2 অণুতে ২টি Cl → 2 × 35.5 = 71 → ১ মোল Cl2 = 71g।' },
+  { f: 'NaCl', name: 'খাবার লবণ', parts: [['Na', 1, 23], ['Cl', 1, 35.5]], total: 58.5, note: 'পৃ. ১১২: Na (23) + Cl (35.5) = 58.5 → ১ মোল NaCl = 58.5g।' },
+  { f: 'H2SO4', name: 'সালফিউরিক এসিড', parts: [['H', 2, 1], ['S', 1, 32], ['O', 4, 16]], total: 98, note: 'পৃ. ১১২: 2×1 + 1×32 + 4×16 = 2 + 32 + 64 = 98 → ১ মোল = 98g।' },
+  { f: 'Na2CO3', name: 'সোডিয়াম কার্বনেট', parts: [['Na', 2, 23], ['C', 1, 12], ['O', 3, 16]], total: 106, note: 'অধ্যায় ৬-এ বারবার কাজে লাগবে: 2×23 + 12 + 3×16 = 46 + 12 + 48 = 106!' },
+  { f: 'CaCO3', name: 'ক্যালসিয়াম কার্বনেট', parts: [['Ca', 1, 40], ['C', 1, 12], ['O', 3, 16]], total: 100, note: 'সহজ সুন্দর সংখ্যা: 40 + 12 + 48 = 100 → ১ মোল CaCO3 = 100g!' },
+  { f: 'CuSO4·5H2O', name: 'তুঁতে (ব্লু ভিট্রিওল)', parts: [['Cu', 1, 63.5], ['S', 1, 32], ['O', 9, 16], ['H', 10, 1]], total: 249.5, note: 'পৃ. ১১২-এর সবচেয়ে গুরুত্বপূর্ণ উদাহরণ: Cu(1) + S(1) + O(4+5=9!) + H(5×2=10!) = 63.5 + 32 + 144 + 10 = 249.5!' }
+];
+
+const molBtns = L.$('molBtns'), molSvg = L.$('molSvg'), molChips = L.$('molChips');
+const seenMol = new Set();
+
+function drawMol(m) {
+  const n = m.parts.length;
+  const span = 290, startX = 190 - (n - 1) * (span / Math.max(2, n)) / 2;
+  const stepX = n === 1 ? 0 : span / Math.max(2, n);
+  let itemsSvg = '';
+  m.parts.forEach(([el, cnt, ar], i) => {
+    const cx = n === 1 ? 190 : 72 + i * (236 / (n - 1));
+    const sub = +(cnt * ar).toFixed(2);
+    itemsSvg += `
+      <g>
+        ${L.ball(el, cx, 78, 22)}
+        <rect x="${cx - 32}" y="106" width="64" height="22" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+        <text x="${cx}" y="121" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">${cnt} × ${ar}</text>
+        <text x="${cx}" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">= ${sub}</text>
+      </g>
+    `;
+  });
+  molSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="206" rx="16" fill="#fff"/>
+    <rect x="70" y="10" width="240" height="28" rx="14" fill="#ea580c"/>
+    <text x="190" y="29" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">${L.f(m.f)} — ${m.name}</text>
+    ${itemsSvg}
+    <rect x="74" y="158" width="232" height="36" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="190" y="181" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">মোট আণবিক ভর (M) = ${m.total}</text>
+    <g id="mFx"></g>
+  `;
+  M.burst(molSvg.querySelector('#mFx'), 190, 176, { count: 10, dist: 38, colors: ['#ea580c', '#22c55e', '#facc15'] });
+  molChips.innerHTML = m.parts.map(([el, cnt, ar]) => `<span class="atom-tag">${L.at(el)} ${cnt}টি × ${ar} = <b>${+(cnt * ar).toFixed(2)}</b></span>`).join('');
+  L.say(L.$('molOut'), '🧩 <b>' + L.f(m.f) + ':</b> ' + L.f(m.note), 'good');
+}
+
+MOLS.forEach((m, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), L.f(m.f));
+  b.onclick = () => {
+    molBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawMol(m);
+    seenMol.add(m.f);
+    if (seenMol.size >= 3) L.star('mol', 'আণবিক ভর ফ্যাক্টরি জয়!');
+  };
+  molBtns.append(b);
+});
+drawMol(MOLS[0]);
+seenMol.add(MOLS[0].f);
+
+/* Page 4: Active L.solve drills */
+L.solve(L.$('solve1'), [
+  {
+    q: 'বই পৃ. ১১২: <b>CuSO4·5H2O</b> (তুঁতে)-এর আণবিক ভর কত? (Cu=63.5, S=32, O=16, H=1)',
+    ans: 249.5, tol: 0.1, unit: 'g/mol', placeholder: 'যেমন: 249.5',
+    hint: 'Cu (১টি) + S (১টি) + O (৪+৫ = ৯টি!) + H (৫×২ = ১০টি!) যোগ করো।',
+    work: '63.5 + 32 + (9 × 16) + (10 × 1) = 63.5 + 32 + 144 + 10 = <b>249.5</b>!'
+  },
+  {
+    q: 'উদাহরণ ৩ (পৃ. ১১২): <b>5 g H2O</b>-এ কত মোল H2O বিদ্যমান? (২ দশমিক স্থান পর্যন্ত লেখো)',
+    ans: 0.28, tol: 0.015, unit: 'মোল', placeholder: 'যেমন: 0.28',
+    hint: 'সূত্র: n = w / M। পানির M = 18। তাহলে 5 ÷ 18 কত?',
+    work: 'n = w / M = 5 / 18 = <b>0.277 ≈ 0.28 মোল</b>।'
+  },
+  {
+    q: 'নিজে করো (পৃ. ১১২): <b>1 g H2SO4</b>-এ 6.14×10²¹ টি অণু আছে। এতে মোট কতটি <b>H পরমাণু</b> আছে? (মানটি <span class="raw">___ × 10<sup>22</sup></span> আকারে, শুধু শূন্যস্থানের সংখ্যাটি লেখো)',
+    ans: 1.23, tol: 0.04, unit: '× 10²² টি H', placeholder: 'যেমন: 1.23',
+    hint: 'প্রতিটি H2SO4 অণুতে ২টি H পরমাণু! তাই 2 × 6.14×10²¹ = 12.28×10²¹ = কত × 10²²?',
+    work: '1g H2SO4-এ অণু = 6.023×10²³ / 98 = 6.146×10²¹ টি। প্রতিটি অণুতে H = ২টি → মোট H = 2 × 6.146×10²¹ = <b>1.23 × 10²² টি</b>! (একইভাবে S = 6.14×10²¹ টি এবং O = 4 × 6.146×10²¹ = 2.46×10²² টি।)'
+  },
+  {
+    q: 'উল্টো হিসাব: <b>0.5 মোল Na2CO3</b>-এর ভর কত গ্রাম? (Na=23, C=12, O=16)',
+    ans: 53, tol: 0.1, unit: 'গ্রাম', placeholder: 'যেমন: 53',
+    hint: 'আগে Na2CO3-এর M বের করো (2×23 + 12 + 3×16 = 106), তারপর w = n × M!',
+    work: 'Na2CO3-এর M = 106। তাই w = n × M = 0.5 × 106 = <b>53 গ্রাম</b>!'
+  },
+  {
+    q: 'অনুশীলনী MCQ ৬ (পৃ. ১৪০): <b>10 g CaCO3</b>-এ কয়টি CaCO3 অণু আছে? (<span class="raw">___ × 10<sup>22</sup></span> আকারে শূন্যস্থানের সংখ্যাটি লেখো)',
+    ans: 6.02, tol: 0.05, unit: '× 10²² টি', placeholder: 'যেমন: 6.02',
+    hint: 'CaCO3-এর M = 100। তাহলে n = 10 / 100 = 0.1 মোল → অণু = 0.1 × 6.023×10²³!',
+    work: 'n = 10 / 100 = 0.1 মোল → N = 0.1 × 6.023×10²³ = <b>6.02 × 10²² টি</b> অণু!'
+  }
+], 'solve1', 'মোল গণনা জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q1'), [
+  [
+    'কোনো পদার্থের পরিমাণ নির্ণয়ের পদ্ধতিকে রসায়নে কী বলে?',
+    ['পরিমাণগত বিশ্লেষণ', 'গুণগত বিশ্লেষণ', 'তড়িৎ বিশ্লেষণ', 'ভৌত বিশ্লেষণ'],
+    'বই পৃ. ১০৯: কোনো পদার্থের পরিমাণ নির্ণয়ের পদ্ধতিকে <b>পরিমাণগত বিশ্লেষণ</b> বলে, আর শনাক্তকরণের পদ্ধতিকে গুণগত বিশ্লেষণ বলে।',
+    'প্রশ্নে «পরিমাণ» শব্দটির দিকে তাকাও!'
+  ],
+  [
+    '1টি H2O অণুর ভর কত গ্রাম?',
+    ['2.99 × 10⁻²³ g', '18 g', '6.023 × 10²³ g', '3.34 × 10⁻²² g'],
+    'উদাহরণ ১ (পৃ. ১১২): 18 g ÷ (6.023×10²³) = <b>2.99 × 10⁻²³ g</b>!',
+    '১ মোল (6.023×10²³ টি) অণুর ভর 18 g; তাহলে ১টি অণুর ভর বের করতে 18-কে অ্যাভোগেড্রো সংখ্যা দিয়ে ভাগ করো!'
+  ],
+  [
+    'CuSO4·5H2O-এর একটি অণুতে মোট কতটি অক্সিজেন (O) পরমাণু আছে?',
+    ['৯টি', '৪টি', '৫টি', '১০টি'],
+    'CuSO4-এ ৪টি এবং 5H2O-এ ৫টি — মোট ৪ + ৫ = <b>৯টি</b> অক্সিজেন পরমাণু আছে!',
+    'কেলাস পানি 5H2O-এর ভেতরেও ৫টি O আছে — শুধু SO4-এর ৪টি গুনলে হবে না!'
+  ],
+  [
+    'অ্যাভোগেড্রো সংখ্যা নিচের কোনটির ক্ষেত্রে প্রযোজ্য?',
+    ['পরমাণু, অণু এবং আয়ন — সবগুলোর ক্ষেত্রেই', 'শুধুমাত্র পরমাণুর ক্ষেত্রে', 'শুধুমাত্র গ্যাসীয় অণুর ক্ষেত্রে', 'শুধুমাত্র তরল পদার্থের ক্ষেত্রে'],
+    'বই পৃ. ১১১: ১ মোল পরমাণু, ১ মোল অণু এবং ১ মোল আয়ন — প্রতিটিতেই ঠিক 6.023×10²³ টি কণা থাকে!',
+    '১ ডজন যেমন যেকোনো জিনিসের ১২টি বোঝায়, ১ মোলও কি সব কণার জন্য একই সংখ্যা?'
+  ]
+], 'q1', 'ভিত্তি ১ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

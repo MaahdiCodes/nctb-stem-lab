@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: রাসায়নিক সমীকরণ, ভৌত অবস্থা ও সমতাকরণ</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #ddd6fe; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #7c3aed; color: #fff; border-color: #5b21b6; }
+  .state-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .state-card {
+    background: #fff; border: 2px solid #ddd6fe; border-radius: 14px; padding: 10px 6px; text-align: center;
+  }
+  .state-card b { display: block; font-size: 1.15rem; color: #6d28d9; font-family: "Fredoka", "Hind Siliguri", sans-serif; }
+  .state-card small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+  .rule-box { background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 16px; padding: 12px 14px; margin: 10px 0; font-size: 0.94rem; }
+  .rule-box li { margin: 5px 0; }
+  @media (max-width: 520px) { .state-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚗️ পাতা ১ · শুরুতে ভাবো (বই পৃ. ১২৫–১২৭)</span>
+  <h2>সমীকরণ সমতা না করলে রসায়নের অঙ্ক সব ভুল কেন?</h2>
+  <p>কোনো পরিবর্তনে পদার্থ নিজের ধর্ম হারিয়ে নতুন ধর্ম লাভ করলে তাকে <b>রাসায়নিক পরিবর্তন</b> বলে, আর সেই প্রক্রিয়াকে সংক্ষেপে প্রতীক, সংকেত ও চিহ্নের মাধ্যমে লিখলে হয় <b>রাসায়নিক সমীকরণ</b>। বাম পাশে থাকে <b>বিক্রিয়ক</b>, ডান পাশে <b>উৎপাদ</b>!</p>
+  <p>ভরের সংরক্ষণ সূত্র বলে — বিক্রিয়ায় কোনো পরমাণু শূন্য থেকে সৃষ্টি হয় না বা ধ্বংসও হয় না! কিন্তু দেখো: <b>Mg + HCl -> MgCl2 + H2</b>-এ বামে H ও Cl আছে ১টি করে, অথচ ডানে ২টি করে!</p>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো:</b> সমীকরণ সমতা করার সময় আমরা সংকেতের নিচের ছোট সংখ্যা (যেমন H2O-এর 2) বদলাতে পারি কি?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">হ্যাঁ, H2O-কে H2O2 বানিয়ে দিলেই মিলে যাবে!</button>
+      <button id="g2">একদমই না! শুধু সংকেতের সামনে সহগ (1, 2, 3...) গুণ করতে হবে!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>সমীকরণ লেখার ৬ নিয়ম ও ভৌত অবস্থা (৬.৩)</b> এবং <b>দাঁড়িপাল্লা সমতাকরণ ল্যাব (৬.৩.১)</b> আয়ত্ত করবে — যা স্টয়কিওমিতির মূল চাবিকাঠি!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · ভৌত অবস্থা (s)(l)(g)(aq) ও তাপচিহ্ন Δ ল্যাব (পৃ. ১২৬–১২৭)</span>
+  <h2>সমীকরণের প্রতিটি সংকেতের ডান পাশে কী লেখা থাকে?</h2>
+  <div class="state-grid">
+    <div class="state-card"><b>(s)</b><small>Solid · কঠিন<br>যেমন CaCO3(s)</small></div>
+    <div class="state-card"><b>(l)</b><small>Liquid · তরল<br>যেমন H2O(l)</small></div>
+    <div class="state-card"><b>(g)</b><small>Gas · গ্যাসীয়<br>যেমন CO2(g)</small></div>
+    <div class="state-card"><b>(aq)</b><small>Aqueous · জলীয় দ্রবণ<br>যেমন HCl(aq)</small></div>
+  </div>
+  <p>আর যদি কোনো বিক্রিয়া <b>তাপ প্রয়োগে</b> সংঘটিত হয়, তবে তীরের উপর একটি <b>ডেল্টা চিহ্ন (Δ)</b> দিতে হয়! নিচে বইয়ের ৩টি বিক্রিয়া চালিয়ে দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="rxBtns"></div>
+    <svg id="rxSvg" viewBox="0 0 380 212" aria-label="রাসায়নিক বিক্রিয়া ও ভৌত অবস্থা ল্যাব"></svg>
+  </div>
+  <div class="box info" id="rxNote">👆 উপরের তিনটি বিক্রিয়াই চালিয়ে ভৌত অবস্থা ও Δ-এর অর্থ দেখো!</div>
+
+  <h3 style="margin:16px 0 6px;color:#5b21b6">🎮 দ্রুত সাজাও: কোন পদার্থের পাশে কী চিহ্ন বসবে?</h3>
+  <div id="sortStates"></div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ৩ · দাঁড়িপাল্লা সমতাকরণ ল্যাব (৬.৩.১, পৃ. ১২৭–১৩০)</span>
+  <h2>বইয়ের সব সমীকরণ দাঁড়িপাল্লায় সমতা করো!</h2>
+  <div class="rule-box">
+    <b>💡 সমতাকরণের সোনালি কৌশল (পৃ. ১২৮):</b>
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>আগে বিক্রিয়ক ও উৎপাদের <b>সঠিক সংকেত</b> লেখো (কখনো নিচের সাবস্ক্রিপ্ট বদলাবে না!)।</li>
+      <li>প্রথমে <b>যৌগিক অণুতে</b> বিদ্যমান মৌলের পরমাণু সমান করো, পরে <b>মৌলিক অণু</b> (H2, O2, Cl2) মেলাও।</li>
+      <li>দুই পাশে সব মৌলের পরমাণু সংখ্যা সমান হলেই সমতা সম্পন্ন — তখন <code>-></code>-এর বদলে <code>=</code> চিহ্নও দেওয়া যায়!</li>
+    </ol>
+  </div>
+  <div id="balLab"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (সহগ ও পরমাণু গণনা)</span>
+  <h2>সমতাকৃত সমীকরণের সহগ ও পরমাণু সংখ্যা নিজে নির্ণয় করো!</h2>
+  <p>স্টয়কিওমিতির অঙ্ক করার আগে সমীকরণে কোন মৌলের কয়টি পরমাণু আছে তা নির্ভুলভাবে গোনা খুব জরুরি:</p>
+  <div id="solve3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার সমতাকরণ দক্ষতা!</h2>
+  <div id="q3"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কঠিন সমীকরণে বীজগাণিতিক (Algebraic) সমতাকরণ ও তাপ-রাসায়নিক সমীকরণ</summary>
+    <p>কোনো সমীকরণ অনুমান করে মেলাতে ঝামেলা হলে সহগগুলোকে <b>a, b, c, d</b> ধরে সমীকরণ বানাও! যেমন: <b>a Al2O3 + b HCl -> c AlCl3 + d H2O</b>। ধরি <b>a = 1</b> → Al থেকে 2a = c ⇒ <b>c = 2</b>; Cl থেকে b = 3c ⇒ <b>b = 6</b>; H থেকে b = 2d ⇒ <b>d = 3</b>; O যাচাই: 3a = 3 = d (মিলেছে!)।<br>
+    আর বইয়ের নিয়ম ৬ (পৃ. ১২৬) অনুযায়ী, কোনো বিক্রিয়ায় তাপের পরিবর্তন (<b>ΔH</b>) দেখাতে হলে সমীকরণটি অবশ্যই <b>সমতাকৃত</b> হতে হবে এবং প্রতিটি পদার্থের <b>ভৌত অবস্থা (s/l/g/aq)</b> উল্লেখ করতে হবে — এটিই HSC-র <b>তাপ-রাসায়নিক সমীকরণ</b>!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সৃজনশীল ২ক (পৃ. ১৪১): <b>“রাসায়নিক সমীকরণ কাকে বলে?”</b> আর <b>“সমতাকরণ ছাড়া সমান চিহ্ন (=) ব্যবহার করা যায় না কেন?”</b> — ২ বাক্যে বুঝিয়ে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ ব্যাখ্যা:</b> কোনো রাসায়নিক বিক্রিয়ায় অংশগ্রহণকারী বিক্রিয়ক ও উৎপন্ন উৎপাদকে প্রতীক, সংকেত ও কতগুলো চিহ্নের (যেমন +, -> বা =) সাহায্যে সংক্ষেপে প্রকাশ করার পদ্ধতিকে <b>রাসায়নিক সমীকরণ</b> বলে। সমতা না থাকলে দুই পাশের পরমাণু ও ভর সমান হয় না, তাই অসমতাকৃত বিক্রিয়ায় কেবল তীর চিহ্ন (<b>-></b>) ব্যবহৃত হয় — সমান চিহ্ন (<b>=</b>) কেবল সমতাকৃত সমীকরণেই লেখা যায়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-02-molarity-solutions.html">পরের পাঠ: মোলার দ্রবণ, লঘু-গাঢ় ও মোলারিটি (w = SVM/1000) →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f3', title: 'রাসায়নিক সমীকরণ, ভৌত অবস্থা ও সমতাকরণ', tag: 'অধ্যায় ৬ · ভিত্তি ৩ (পৃ. ১২৫–১৩০)', color: '#7c3aed', maxStars: 5, next: 'lesson-02-molarity-solutions.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '⚠️ একদম না! H2O (পানি) থেকে H2O2 (হাইড্রোজেন পারঅক্সাইড) বানালে পদার্থটাই সম্পূর্ণ বদলে যাবে! তাই কখনো নিচের সাবস্ক্রিপ্ট বদলানো যাবে না — শুধু সামনে পূর্ণসংখ্যা <b>সহগ</b> বসাতে হবে।', 'bad');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম ঠিক! সংকেত অপরিবর্তিত রেখে শুধু সামনে সহগ (যেমন <b>2HCl</b>) গুণ করে দুই পাশের পরমাণু সমান করতে হয়!', 'good');
+};
+
+/* Page 2: Physical State & Heat Δ Lab */
+const RXS = [
+  {
+    id: 'co2', label: 'কঠিন + গ্যাস (C + O2)',
+    eq: 'C(s) + O2(g) -> CO2(g)',
+    heat: false, gas: 'CO2(g)', col: '#ef4444',
+    note: 'পৃ. ১২৭: কঠিন কার্বন C(s) গ্যাসীয় অক্সিজেন O2(g)-এর সাথে বিক্রিয়া করে গ্যাসীয় CO2(g) উৎপন্ন করে।'
+  },
+  {
+    id: 'caco3', label: 'মার্বেল + এসিড (CaCO3 + HCl)',
+    eq: 'CaCO3(s) + 2HCl(aq) -> CaCl2(aq) + CO2(g) + H2O(l)',
+    heat: false, gas: 'CO2(g) ↑', col: '#0284c7',
+    note: 'পৃ. ১২৭: কঠিন CaCO3(s) + জলীয় HCl(aq) → জলীয় CaCl2(aq) + গ্যাসীয় CO2(g) বুদবুদ + তরল H2O(l)! এক বিক্রিয়ায় ৪টি অবস্থাই আছে!'
+  },
+  {
+    id: 'mgno3', label: 'তাপ বিয়োজন Δ (Mg(NO3)2)',
+    eq: '2Mg(NO3)2(s) -D-> 2MgO(s) + 4NO2(g) + O2(g)',
+    heat: true, gas: 'NO2(g) + O2(g)', col: '#b45309',
+    note: 'পৃ. ১২৭: তাপ প্রয়োগ বুঝাতে তীরের উপর Δ চিহ্ন বসে! কঠিন Mg(NO3)2(s)-কে তাপ দিলে সাদা MgO(s), বাদামি NO2(g) ও O2(g) তৈরি হয়।'
+  }
+];
+
+const rxBtns = L.$('rxBtns'), rxSvg = L.$('rxSvg');
+const seenRx = new Set();
+
+function drawRx(r) {
+  rxSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="212" rx="16" fill="#faf5ff"/>
+    <rect x="22" y="10" width="336" height="32" rx="12" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="190" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4c1d95">${L.f(r.eq)}</text>
+    <!-- Test tube / vessel -->
+    <path d="M148 76 V158 Q148 180 190 180 Q232 180 232 158 V76" fill="#ffffff" stroke="#64748b" stroke-width="3"/>
+    <path d="M150 128 V157 Q150 177 190 177 Q230 177 230 157 V128 Z" fill="${r.id === 'caco3' ? '#dbeafe' : '#f1f5f9'}"/>
+    <!-- Solid chunks -->
+    <circle cx="174" cy="166" r="8" fill="${r.id === 'co2' ? '#334155' : '#e2e8f0'}" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="192" cy="169" r="9" fill="${r.id === 'co2' ? '#1e293b' : '#f8fafc'}" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="209" cy="165" r="7" fill="${r.id === 'co2' ? '#334155' : '#e2e8f0'}" stroke="#475569" stroke-width="1.5"/>
+    ${r.heat ? `
+      <path d="M178 198 Q190 174 202 198 Q190 192 178 198 Z" fill="#f97316"/>
+      <path d="M184 198 Q190 183 196 198 Z" fill="#facc15"/>
+      <rect x="252" y="148" width="106" height="28" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="305" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">🔥 তাপ = Δ চিহ্ন</text>
+    ` : ''}
+    <!-- Gas label -->
+    <rect x="252" y="72" width="108" height="28" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="306" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">${L.f(r.gas)}</text>
+    <g id="rxFx"></g>
+    <text x="190" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${r.heat ? 'তাপ বিয়োজনে গ্যাসীয় উৎপাদ (g) বের হচ্ছে' : 'কঠিন (s) ও দ্রবণ (aq) বিক্রিয়ায় গ্যাসীয় উৎপাদ (g) উঠছে'}</text>
+  `;
+  const fx = rxSvg.querySelector('#rxFx');
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => {
+      M.rise(fx, 174 + (i % 3) * 16, 146, { dy: -78, dur: 900, r: 5, color: r.col });
+    }, i * 160);
+  }
+  L.say(L.$('rxNote'), '⚗️ <b>ব্যাখ্যা:</b> ' + L.f(r.note), 'info');
+}
+
+RXS.forEach((r, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), r.label);
+  b.onclick = () => {
+    rxBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawRx(r);
+    seenRx.add(r.id);
+    if (seenRx.size >= 3) L.star('rx', 'ভৌত অবস্থা ল্যাব জয়!');
+  };
+  rxBtns.append(b);
+});
+drawRx(RXS[0]);
+seenRx.add(RXS[0].id);
+
+/* Sort states game */
+L.sort(L.$('sortStates'), {
+  buckets: [
+    ['s', '(s) কঠিন', '#475569'],
+    ['l', '(l) তরল', '#0284c7'],
+    ['g', '(g) গ্যাসীয়', '#16a34a'],
+    ['aq', '(aq) জলীয় দ্রবণ', '#7c3aed']
+  ],
+  items: [
+    ['কঠিন চুনাপাথর CaCO3', 's', 'কঠিন (Solid) তাই CaCO3(s)!', 'কঠিনের ইংরেজি প্রথম অক্ষর কী?'],
+    ['বিশুদ্ধ পানি H2O', 'l', 'তরল (Liquid) তাই H2O(l)!', 'তরলের ইংরেজি প্রথম অক্ষর কী?'],
+    ['কার্বন ডাইঅক্সাইড CO2', 'g', 'গ্যাস (Gas) তাই CO2(g)!', 'গ্যাসের ইংরেজি প্রথম অক্ষর কী?'],
+    ['পানিতে দ্রবীভূত HCl', 'aq', 'জলীয় দ্রবণ (Aqueous) তাই HCl(aq)!', 'পানিতে দ্রবীভূত হলে Aqueous-এর প্রথম ২ অক্ষর বসে!'],
+    ['কঠিন MgO গুঁড়া', 's', 'কঠিন পদার্থ তাই MgO(s)!', 'এটা কঠিন পদার্থ!'],
+    ['জলীয় CaCl2 দ্রবণ', 'aq', 'জলীয় দ্রবণ তাই CaCl2(aq)!', 'দ্রবণ শব্দটি লক্ষ্য করো!']
+  ],
+  key: 'sortStates',
+  starLabel: 'ভৌত অবস্থা বাছাই জয়!'
+});
+
+/* Page 3: Built-in L.balancer for all textbook equations (pp. 128-130) */
+L.balancer(L.$('balLab'), [
+  {
+    title: 'উদাহরণ ১ (পৃ. ১২৮): ম্যাগনেসিয়াম + এসিড',
+    L: ['Mg', 'HCl'], R: ['MgCl2', 'H2'],
+    intro: 'বামে H ও Cl আছে ১টি করে, ডানে ২টি করে। HCl-এর সামনের সহগ বাড়াও!',
+    hint: 'বাম পাশের HCl-কে ২ দিয়ে গুণ করলেই H ও Cl দুই-ই মিলে যাবে!',
+    done: 'Mg + 2HCl = MgCl2 + H2 — বইয়ের উদাহরণ ১ নিখুঁতভাবে মিলেছে!'
+  },
+  {
+    title: 'উদাহরণ ২ (পৃ. ১২৯): সোডিয়াম কার্বনেট + এসিড',
+    L: ['Na2CO3', 'HCl'], R: ['NaCl', 'H2O', 'CO2'],
+    intro: 'বামে Na আছে ২টি, ডানে ১টি। আগে NaCl, তারপর HCl মেলাও!',
+    hint: 'ডান পাশে NaCl-কে ২ এবং বাম পাশে HCl-কে ২ দিয়ে গুণ করো!',
+    done: 'Na2CO3 + 2HCl = 2NaCl + H2O + CO2 — বইয়ের উদাহরণ ২ সম্পন্ন!'
+  },
+  {
+    title: 'উদাহরণ ৩ (পৃ. ১২৯–১৩০): অ্যালুমিনিয়াম অক্সাইড + এসিড',
+    L: ['Al2O3', 'HCl'], R: ['AlCl3', 'H2O'],
+    intro: 'আগে Al সমান করো, তারপর Cl, শেষে H ও O মেলাও!',
+    hint: 'ডানে AlCl3-কে ২, বামে HCl-কে ৬ এবং ডানে H2O-কে ৩ দিয়ে গুণ করো!',
+    done: 'Al2O3 + 6HCl = 2AlCl3 + 3H2O — বইয়ের সবচেয়ে দারুণ উদাহরণ ৩ মিলে গেছে!'
+  },
+  {
+    title: 'পৃ. ১৩০: ম্যাগনেসিয়ামের দহন (স্টয়কিওমিতির ভিত্তি)',
+    L: ['Mg', 'O2'], R: ['MgO'],
+    intro: 'বামে O আছে ২টি, ডানে ১টি। MgO ও Mg-এর সহগ ঠিক করো!',
+    hint: 'ডানে MgO-কে ২ এবং বামে Mg-কে ২ দিয়ে গুণ করো!',
+    done: '2Mg + O2 = 2MgO — পাঠ ৭-এ এই সমীকরণ দিয়েই আমরা স্টয়কিওমিতি করব!'
+  },
+  {
+    title: 'পৃ. ১৩২: অ্যামোনিয়া উৎপাদন (হেবার পদ্ধতি)',
+    L: ['N2', 'H2'], R: ['NH3'],
+    intro: 'নাইট্রোজেন ও হাইড্রোজেন থেকে অ্যামোনিয়া তৈরি সমতা করো!',
+    hint: 'NH3-কে ২, আর H2-কে ৩ দিয়ে গুণ করো!',
+    done: 'N2 + 3H2 = 2NH3 — নিখুঁত সমতা!'
+  }
+], 'bal');
+
+/* Page 4: Active L.solve */
+L.solve(L.$('solve3'), [
+  {
+    q: 'বই পৃ. ১২৭: <b>2Mg(NO3)2</b>-এর ভেতরে মোট কতটি <b>অক্সিজেন (O)</b> পরমাণু আছে?',
+    ans: 12, unit: 'টি O', placeholder: 'যেমন: 12',
+    hint: 'একটি NO3-এ ৩টি O → (NO3)2-এ ৩×২ = ৬টি O → সামনে সহগ ২ থাকায় ২×৬ = ?',
+    work: 'প্রতিটি Mg(NO3)2-এ O = 3 × 2 = 6টি। সামনে সহগ 2 থাকায় মোট O = 2 × 6 = <b>12টি</b>!'
+  },
+  {
+    q: '<b>Al2O3 + ___ HCl = 2AlCl3 + 3H2O</b> — শূন্যস্থানে HCl-এর সহগ কত হবে?',
+    ans: 6, unit: '', placeholder: 'যেমন: 6',
+    hint: 'ডান পাশে 2AlCl3-এ মোট Cl = 2 × 3 = কতটি?',
+    work: 'ডান পাশে Cl = 6টি এবং H = 3×2 = 6টি → তাই HCl-এর সহগ = <b>6</b>!'
+  },
+  {
+    q: '<b>CaCO3(s) + ___ HCl(aq) = CaCl2(aq) + CO2(g) + H2O(l)</b> — HCl-এর সহগ কত?',
+    ans: 2, unit: '', placeholder: 'যেমন: 2',
+    hint: 'ডান পাশে CaCl2-এ ২টি Cl এবং H2O-তে ২টি H আছে!',
+    work: 'Ca, C, O আগে থেকেই সমান; ২টি Cl ও ২টি H মেলাতে HCl-এর সহগ = <b>2</b>!'
+  },
+  {
+    q: '<b>2Mg(NO3)2(s) -D-> 2MgO(s) + ___ NO2(g) + O2(g)</b> — NO2-এর সহগ কত?',
+    ans: 4, unit: '', placeholder: 'যেমন: 4',
+    hint: 'বাম পাশে 2Mg(NO3)2-এ মোট নাইট্রোজেন (N) পরমাণু = 2 × 2 = কতটি?',
+    work: 'বাম পাশে N = 2 × 2 = 4টি → তাই ডান পাশে NO2-এর সহগ = <b>4</b>!'
+  }
+], 'solve3', 'সমীকরণ গণনা জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q3'), [
+  [
+    'রাসায়নিক সমীকরণ সমতাকরণ কোন সূত্র মেনে চলে?',
+    ['ভরের সংরক্ষণ সূত্র', 'বয়েলের সূত্র', 'আউফবাউ নীতি', 'নিউটনের গতিসূত্র'],
+    'বই পৃ. ১২৭: রাসায়নিক বিক্রিয়ায় বিক্রিয়ক ও উৎপাদ <b>ভরের সংরক্ষণ সূত্র</b> মেনে চলে বলেই দুই পাশের পরমাণু সংখ্যা সমান করতে হয়!',
+    'বিক্রিয়ার আগে ও পরে মোট ভর সমান থাকে — এই সূত্রটির নাম কী?'
+  ],
+  [
+    'কোনো বিক্রিয়া তাপ প্রয়োগে সংঘটিত হলে তীর চিহ্নের উপর কোন চিহ্ন দিতে হয়?',
+    ['Δ (ডেল্টা)', '(aq)', '(g)', 'λ (ল্যাম্বডা)'],
+    'বই পৃ. ১২৭: তাপ প্রয়োগ বুঝাতে তীরের উপর ডেল্টা চিহ্ন (<b>Δ</b>) দিতে হয়!',
+    'ত্রিভুজের মতো দেখতে গ্রিক অক্ষরটির নাম কী?'
+  ],
+  [
+    'অসমতাকৃত রাসায়নিক সমীকরণে বিক্রিয়ক ও উৎপাদের মাঝে কোন চিহ্ন ব্যবহার করতে হয়?',
+    ['শুধুমাত্র তীর চিহ্ন (→)', 'সমান চিহ্ন (=)', 'যোগ চিহ্ন (+)', 'গুণ চিহ্ন (×)'],
+    'বই পৃ. ১২৬ (নিয়ম ৪): সমতা না করে বিক্রিয়া দেখালে সমান চিহ্ন (=) দেওয়া যায় না, <b>তীর চিহ্ন (→)</b> দিতে হয়।',
+    'দুই পাশ সমান না হলে কি «সমান» চিহ্ন লেখা উচিত?'
+  ],
+  [
+    'কোন বিক্রিয়ায় তাপ উৎপন্ন বা শোষিত হওয়ার পরিমাণ দেখাতে হলে কী কী বাধ্যতামূলক? (নিয়ম ৬, পৃ. ১২৬)',
+    ['সমীকরণের সমতা এবং সকল পদার্থের ভৌত অবস্থা উল্লেখ করা', 'শুধুমাত্র বিক্রিয়কের নাম লেখা', 'কোনো সমতা করার দরকার নেই', 'শুধুমাত্র গ্যাসীয় পদার্থ রাখা'],
+    'বই পৃ. ১২৬ (নিয়ম ৬): তাপের পরিবর্তন দেখাতে হলে সমীকরণটি <b>সমতাকৃত</b> হতে হবে এবং বিক্রিয়ক ও উৎপাদের <b>ভৌত অবস্থা (s, l, g, aq)</b> লিখতে হবে!',
+    'পৃষ্ঠা ১২৬-এর ৬ নম্বর নিয়মটি মনে করো!'
+  ]
+], 'q3', 'ভিত্তি ৩ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

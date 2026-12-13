@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৯: উৎপাদের শতকরা পরিমাণ ও ২টি ব্যবহারিক ল্যাব</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 12px; border: 2px solid #bbf7d0; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #16a34a; color: #fff; border-color: #166534; }
+  .eq-banner {
+    background: linear-gradient(135deg, #dcfce7, #fef9c3);
+    border: 2px solid #4ade80; border-radius: 16px; padding: 12px; text-align: center;
+    font-weight: 800; color: #14532d; font-size: 0.98rem; margin: 10px 0;
+  }
+  .slider-wrap { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 8px 0; flex-wrap: wrap; }
+  .slider-wrap input[type=range] { width: 190px; accent-color: #16a34a; }
+  .tab-bar { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 15px; border-radius: 14px; border: 2px solid #86efac; background: #fff;
+    color: #166534; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .tab-btn.on, .tab-btn.on:hover:not(:disabled) { background: #16a34a; color: #fff; border-color: #14532d; }
+  .step-pills { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .info-card { background: #fff; border: 1.5px solid #bbf7d0; border-radius: 14px; padding: 10px 12px; font-size: 0.88rem; }
+  .info-card h4 { margin: 0 0 5px; color: #166534; font-size: 0.95rem; }
+  @media (max-width: 520px) { .info-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🎯 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১৩৪–১৩৫)</span>
+  <h2>অঙ্কে আসে ৩.৩৩ গ্রাম, ল্যাবে পাই ৩.২৫ গ্রাম — বাকিটা গেল কোথায়?</h2>
+  <p>কাগজে-কলমে হিসাব করলে ২ গ্রাম Mg থেকে ৩.৩৩ গ্রাম MgO পাওয়ার কথা, কিন্তু বাস্তব ল্যাবে পাওয়া গেল <b>৩.২৫ গ্রাম</b>! কেন? কারণ বাস্তব জীবনে বিক্রিয়ক পদার্থ কখনো <b>১০০% বিশুদ্ধ</b> হয় না! এমনকি কেলাসন, পাতন, আংশিক পাতন বা ক্রোমাটোগ্রাফি করে যে সবচেয়ে বিশুদ্ধ <b>অ্যানালার (Analar Grade)</b> পদার্থ তৈরি করা হয়, তাও সর্বোচ্চ <b>৯৯% বিশুদ্ধ</b>!</p>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো:</b> বাস্তব রাসায়নিক বিক্রিয়ায় «প্রকৃত উৎপাদ» আর «সমীকরণ থেকে হিসাবকৃত উৎপাদ» — কোনটি সাধারণত বেশি হয়?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">বাস্তবের প্রকৃত উৎপাদ সবসময় বেশি হয়!</button>
+      <button id="g2">সমীকরণের হিসাবকৃত উৎপাদ বেশি হয় (তাই উৎপাদের % সাধারণত ১০০%-এর কম!)</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+  <div class="box tip">💡 এই পাঠে তুমি <b>অ্যানালার ও উৎপাদের শতকরা পরিমাণ (৬.৫)</b> এবং বইয়ের <b>দুটি সম্পূর্ণ ব্যবহারিক পরীক্ষণ (0.1M Na2CO3 প্রস্তুতি ও তুঁতের কেলাস পানি নির্ণয় — চিত্র ৬.০৩ ও ৬.০৪)</b> ভার্চুয়াল ল্যাবে হাতে-কলমে করবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🏭 পাতা ২ · উৎপাদ % ফ্যাক্টরি ও অ্যানালার মিটার (৬.৫, পৃ. ১৩৪–১৩৫)</span>
+  <h2>প্রকৃত উৎপাদ বনাম হিসাবকৃত উৎপাদ!</h2>
+  <div class="eq-banner">
+    উৎপাদের শতকরা পরিমাণ = (বিক্রিয়ায় প্রাপ্ত প্রকৃত উৎপাদ × 100) / সমীকরণ থেকে হিসাবকৃত উৎপাদ (%)
+  </div>
+  <p>বইয়ের দুটি বিক্রিয়া (উদাহরণ ১: <b>2g Mg → MgO</b> ও নিজে করো: <b>80g CaCO3 → CaO</b>) নিচে চালিয়ে দেখো — প্রকৃত উৎপাদ বদলালে উৎপাদের শতকরা পরিমাণ কীভাবে বদলায়:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="yBtn1">উদাহরণ ১: 2g Mg → 3.25g MgO (হিসাবকৃত 3.33g)</button>
+      <button class="pill-btn" id="yBtn2">নিজে করো: 80g CaCO3 → 39g CaO (হিসাবকৃত 44.8g)</button>
+    </div>
+    <div class="slider-wrap">
+      <label for="yRange" style="font-weight:700;color:#166534">প্রকৃত উৎপাদ:</label>
+      <input id="yRange" type="range" min="1" max="3.33" step="0.05" value="3.25">
+      <b id="yVal" style="color:#16a34a;min-width:74px">৩.২৫ g</b>
+    </div>
+    <svg id="yieldSvg" viewBox="0 0 380 184" aria-label="উৎপাদের শতকরা পরিমাণ মিটার"></svg>
+  </div>
+  <div class="box info" id="yieldOut">👆 দুটি বিক্রিয়াই চালিয়ে দেখো: বইয়ের উদাহরণ ১-এ <b>97.6%</b> এবং নিজে করো-তে <b>87.05%</b>!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧪 পাতা ৩ · ভার্চুয়াল প্র্যাকটিক্যাল ল্যাব ১ ও ২ (চিত্র ৬.০৩ ও ৬.০৪, পৃ. ১৩৬–১৩৯)</span>
+  <h2>বইয়ের দুটি ব্যবহারিক পরীক্ষাগার হাতে-কলমে করো!</h2>
+  <div class="tab-bar">
+    <button class="tab-btn on" id="tabP1">🧪 পরীক্ষণ ১: 250 mL 0.1 M Na2CO3 (চিত্র ৬.০৩)</button>
+    <button class="tab-btn" id="tabP2">🔥 পরীক্ষণ ২: তুঁতের কেলাস পানি (চিত্র ৬.০৪)</button>
+  </div>
+
+  <!-- Practical 1 Panel -->
+  <div class="lab-stage" id="panelP1">
+    <div class="step-pills" id="p1Steps"></div>
+    <svg id="p1Svg" viewBox="0 0 380 218" aria-label="চিত্র ৬.০৩ সোডিয়াম কার্বনেট দ্রবণ প্রস্তুতি"></svg>
+    <div class="box info" id="p1Msg" style="margin-top:8px"></div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>🏅 Na2CO3 কেন প্রাইমারি স্ট্যান্ডার্ড?</h4>
+        বিশুদ্ধ ও শুষ্ক অবস্থায় পাওয়া যায়, নিক্তিতে সরাসরি ওজন করা যায় এবং এর দ্রবণের ঘনমাত্রা দীর্ঘদিন <b>অপরিবর্তিত</b> থাকে!
+      </div>
+      <div class="info-card">
+        <h4>⚠️ সতর্কতা (পৃ. ১৩৭)</h4>
+        ১. শুষ্ক ও বিশুদ্ধ Na2CO3 নিতে হবে।<br>
+        ২. শুষ্ক ওজন বোতল ও <b>পাতিত পানি</b> ব্যবহার করতে হবে।
+      </div>
+    </div>
+  </div>
+
+  <!-- Practical 2 Panel -->
+  <div class="lab-stage" id="panelP2" hidden>
+    <div class="step-pills" id="p2Steps"></div>
+    <svg id="p2Svg" viewBox="0 0 380 226" aria-label="চিত্র ৬.০৪ তুঁতের কেলাস পানি নির্ণয়"></svg>
+    <div class="box info" id="p2Msg" style="margin-top:8px"></div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>💎 বিক্রিয়া ও রঙের পরিবর্তন (পৃ. ১৩৮)</h4>
+        <b>CuSO4·5H2O (নীল) -D-> CuSO4 (সাদা) + 5H2O ↑</b><br>
+        কেলাস পানি উড়ে গেলেই নীল তুঁতে সাদা হয়ে যায়!
+      </div>
+      <div class="info-card">
+        <h4>📐 সূত্র ও ডেসিকেটর কেন? (পৃ. ১৩৯)</h4>
+        <b>কেলাস পানি % = (b − c) / (b − a) × 100%</b><br>
+        তাপ দেওয়ার পর দ্রুত <b>ডেসিকেটরে</b> ঠান্ডা না করলে সাদা CuSO4 বাতাসের জলীয় বাষ্প শুষে আবার নীল হয়ে যাবে!
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (পৃ. ১৩৫–১৩৯)</span>
+  <h2>উৎপাদ % এবং ২টি ব্যবহারিক পরীক্ষার হিসাব নিজে কষো!</h2>
+  <p>পারমাণবিক ভর: <b>Ca = 40, C = 12, O = 16, Na = 23, Cu = 63.5, S = 32, H = 1</b>।</p>
+  <div id="solve9"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>যাচাই করো তোমার অধ্যায় ৬-এর ল্যাব দক্ষতা!</h2>
+  <div id="q9"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: প্রাইমারি স্ট্যান্ডার্ড (Na2CO3) বনাম সেকেন্ডারি স্ট্যান্ডার্ড (NaOH, HCl, KMnO4)!</summary>
+    <p>উচ্চ মাধ্যমিকে তুমি শিখবে কেন Na2CO3 বা অক্সালিক এসিড (H2C2O4·2H2O) <b>প্রাইমারি স্ট্যান্ডার্ড</b>, কিন্তু NaOH বা HCl <b>সেকেন্ডারি স্ট্যান্ডার্ড</b>!<br>
+    • <b>NaOH</b> বাতাস থেকে দ্রুত জলীয় বাষ্প ও CO2 শোষণ করে ওজন ও ঘনমাত্রা বদলে ফেলে (<b>পানিগ্রাহী</b>)!<br>
+    • <b>HCl</b> উদ্বায়ী গ্যাস হওয়ায় খোলা রাখলে ঘনমাত্রা কমে যায়!<br>
+    • কিন্তু শুষ্ক <b>Na2CO3</b> বাতাসের সাথে বিক্রিয়া করে না — তাই এর প্রমাণ দ্রবণ তৈরি করে তা দিয়ে টাইট্রেশনের মাধ্যমে NaOH বা HCl-এর সঠিক ঘনমাত্রা বের করা হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার ল্যাব পার্টনার জিজ্ঞেস করল: <b>“তুঁতে পুড়িয়ে সাদা করার পর ক্রুসিবলটাকে খোলা টেবিলে না রেখে তাড়াতাড়ি ডেসিকেটরে রেখে ঠান্ডা করতে হয় কেন?”</b> — তাকে বুঝিয়ে বলো!</p>
+    <div class="row">
+      <button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button>
+    </div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ ব্যাখ্যা:</b> তাপ প্রয়োগে নীল তুঁতে (<b>CuSO4·5H2O</b>) থেকে ৫ অণু কেলাস পানি উড়ে গিয়ে সাদা অনার্দ্র <b>CuSO4</b> তৈরি হয়। এটি খোলা বাতাসে রাখলে বাতাসের জলীয় বাষ্প শোষণ করে আবার নীল হয়ে যাবে এবং ওজন <b>c</b> বেড়ে গিয়ে হিসাবে ভুল হবে! তাই আর্দ্রতামুক্ত <b>ডেসিকেটরে</b> দ্রুত ঠান্ডা করে ওজন নিতে হয়।
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-08-practice.html">শেষ পাঠ: পরীক্ষার প্রস্তুতি (সব MCQ, সৃজনশীল, সংক্ষিপ্ত ও ১৬ ফ্ল্যাশকার্ড) →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l7', title: 'উৎপাদের শতকরা পরিমাণ ও ২টি ব্যবহারিক ল্যাব', tag: 'অধ্যায় ৬ · মূল পাঠ ৬ (পৃ. ১৩৪–১৩৯)', color: '#16a34a', maxStars: 5, next: 'lesson-08-practice.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.bad();
+  L.say(gOut, '🧐 বাস্তব বিক্রিয়ায় অপচয় ও অবিশুদ্ধতার (বিশুদ্ধতা < 100%) কারণে প্রকৃত উৎপাদ সবসময় সমীকরণের হিসাবকৃত উৎপাদের চেয়ে <b>কম</b> হয় — তাই উৎপাদ % সাধারণত ১০০%-এর কম!', 'warn');
+};
+L.$('g2').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 একদম ঠিক! বিক্রিয়ক ১০০% বিশুদ্ধ না হওয়ায় বাস্তবের প্রকৃত উৎপাদ হিসাবকৃত উৎপাদের চেয়ে কম হয় — ফলে শতকরা উৎপাদ ১০০%-এর নিচে থাকে!', 'good');
+};
+
+/* Page 2: Yield % Factory */
+const YCASES = [
+  { id: 'mg', eq: '2Mg(s) + O2(g) -> 2MgO(s) · 2g Mg থেকে', theo: 3.33, def: 3.25, min: 1.5, max: 3.33, step: 0.01, prod: 'MgO', note: 'উদাহরণ ১ (পৃ. ১৩৫): হিসাবকৃত 3.33g MgO, প্রকৃত 3.25g → উৎপাদ % = (3.25 × 100) / 3.33 = <b>97.6%</b>!' },
+  { id: 'ca', eq: 'CaCO3(s) -D-> CaO(s) + CO2(g) · 80g CaCO3 থেকে', theo: 44.8, def: 39, min: 20, max: 44.8, step: 0.2, prod: 'CaO', note: 'নিজে করো (পৃ. ১৩৫): 100g CaCO3 → 56g CaO, তাই 80g → 44.8g হিসাবকৃত। প্রকৃত 39g → উৎপাদ % = (39 × 100) / 44.8 = <b>87.05%</b>!' }
+];
+let curY = YCASES[0];
+const seenY = new Set(['mg']);
+const yRange = L.$('yRange'), yieldSvg = L.$('yieldSvg');
+
+function drawYield() {
+  const act = +yRange.value;
+  const pct = +((act * 100) / curY.theo).toFixed(2);
+  const wMax = 300;
+  const wAct = Math.min(wMax, (act / curY.theo) * wMax);
+  L.$('yVal').textContent = L.BN(act) + ' g';
+  yieldSvg.innerHTML = `
+    <rect x="0" y="0" width="380" height="184" rx="16" fill="#f0fdf4"/>
+    <rect x="20" y="10" width="340" height="26" rx="13" fill="#16a34a"/>
+    <text x="190" y="27" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${L.f(curY.eq)}</text>
+    <text x="40" y="58" font-size="11.5" font-weight="800" fill="#334155">সমীকরণ থেকে হিসাবকৃত (১০০%): ${curY.theo} g ${curY.prod}</text>
+    <rect x="40" y="65" width="${wMax}" height="24" rx="8" fill="#cbd5e1"/>
+    <text x="190" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">${curY.theo} গ্রাম (তাত্ত্বিক সর্বোচ্চ)</text>
+
+    <text x="40" y="112" font-size="11.5" font-weight="800" fill="#166534">ল্যাবে প্রাপ্ত প্রকৃত উৎপাদ: ${act} g ${curY.prod}</text>
+    <rect x="40" y="119" width="${wMax}" height="26" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <rect x="40" y="119" width="${wAct.toFixed(1)}" height="26" rx="8" fill="${pct >= 90 ? '#16a34a' : '#eab308'}"/>
+    <text x="190" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="${pct >= 55 ? '#fff' : '#1e293b'}">${pct}% উৎপাদ!</text>
+
+    <text x="190" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">উৎপাদ % = (${act} × 100) ÷ ${curY.theo} = ${pct}%</text>
+  `;
+  L.say(L.$('yieldOut'), `🏭 <b>উৎপাদের শতকরা পরিমাণ = ${L.BN(pct)}%</b>। ${L.f(curY.note)}`, 'info');
+}
+
+function loadY(c) {
+  curY = c;
+  yRange.min = c.min; yRange.max = c.max; yRange.step = c.step; yRange.value = c.def;
+  drawYield();
+}
+L.$('yBtn1').onclick = () => { L.$('yBtn1').classList.add('on'); L.$('yBtn2').classList.remove('on'); L.pop(); loadY(YCASES[0]); seenY.add('mg'); if (seenY.size >= 2) L.star('yieldLab', 'উৎপাদ % ফ্যাক্টরি জয়!'); };
+L.$('yBtn2').onclick = () => { L.$('yBtn2').classList.add('on'); L.$('yBtn1').classList.remove('on'); L.pop(); loadY(YCASES[1]); seenY.add('ca'); if (seenY.size >= 2) L.star('yieldLab', 'উৎপাদ % ফ্যাক্টরি জয়!'); };
+yRange.oninput = drawYield;
+loadY(YCASES[0]);
+
+/* Page 3: Tabbed Virtual Practicals 1 & 2 */
+L.$('tabP1').onclick = () => { L.$('tabP1').classList.add('on'); L.$('tabP2').classList.remove('on'); L.$('panelP1').hidden = false; L.$('panelP2').hidden = true; L.pop(); };
+L.$('tabP2').onclick = () => { L.$('tabP2').classList.add('on'); L.$('tabP1').classList.remove('on'); L.$('panelP2').hidden = false; L.$('panelP1').hidden = true; L.pop(); };
+
+/* Practical 1: 250mL 0.1M Na2CO3 (Fig 6.03) */
+const P1_STEPS = [
+  { t: '১. হিসাব ও ওজন', desc: 'w = (0.1 × 250 × 106)/1000 = <b>2.65 গ্রাম</b> শুষ্ক বিশুদ্ধ Na2CO3 রাসায়নিক নিক্তিতে ওজন বোতলে মাপো!' },
+  { t: '২. ফানেলে ঢালা', desc: '250 mL আয়তনিক ফ্লাস্কের মুখে ফানেল বসিয়ে ওজন বোতল থেকে ঠিক <b>2.65 g Na2CO3</b> ফ্লাস্কে ঢালো।' },
+  { t: '৩. অর্ধেক পানি ও ঝাঁকানো', desc: 'ওয়াশ বোতল থেকে পাতিত পানি ফানেল ধুয়ে ফ্লাস্কে ঢালো (প্রায় অর্ধেক) এবং ছিপি এঁটে ঝাঁকিয়ে সম্পূর্ণ দ্রবীভূত করো।' },
+  { t: '৪. 250 mL দাগ পূর্ণ', desc: 'সাবধানে আরও পাতিত পানি যোগ করে ফ্লাস্কের গলার <b>250 mL দাগ</b> পর্যন্ত পূর্ণ করো — তৈরি হলো <b>0.1 M Na2CO3</b> দ্রবণ!' }
+];
+const p1Steps = L.$('p1Steps'), p1Svg = L.$('p1Svg'), p1Msg = L.$('p1Msg');
+let p1Done = new Set([0]);
+
+function drawP1(st) {
+  const waterY = st < 2 ? 196 : (st === 2 ? 150 : 92);
+  const powder = st === 1 || st === 2;
+  p1Svg.innerHTML = `
+    <rect x="0" y="0" width="380" height="218" rx="16" fill="#f8fafc"/>
+    <rect x="40" y="8" width="300" height="24" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="190" y="24" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">চিত্র ৬.০৩ · ধাপ ${L.BN(st + 1)}/৪: ${P1_STEPS[st].t}</text>
+    <!-- Funnel if st === 1 or 2 -->
+    ${st === 1 || st === 2 ? `<polygon points="164,40 216,40 196,68 184,68" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><rect x="186" y="68" width="8" height="24" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>` : ''}
+    <!-- Wash bottle if st >= 2 -->
+    ${st >= 2 ? `<g><rect x="256" y="42" width="54" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><path d="M256 54 Q220 54 196 64" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 3"/><text x="283" y="60" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">ওয়াশ বোতল</text></g>` : ''}
+    <!-- Balance on left if st === 0 -->
+    ${st === 0 ? `<g><rect x="26" y="132" width="102" height="46" rx="10" fill="#1e293b"/><rect x="38" y="142" width="78" height="24" rx="6" fill="#0f172a"/><text x="77" y="159" text-anchor="middle" font-size="13" font-weight="800" fill="#4ade80">2.65 g</text><rect x="52" y="102" width="50" height="26" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="77" y="119" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">Na₂CO₃</text></g>` : ''}
+    <!-- Volumetric Flask -->
+    <clipPath id="flClip"><path d="M178 68 V124 C148 134 138 162 150 186 C158 198 222 198 230 186 C242 162 232 134 202 124 V68 Z"/></clipPath>
+    <rect x="135" y="${waterY}" width="110" height="${205 - waterY}" fill="#bae6fd" clip-path="url(#flClip)"/>
+    ${powder ? `<ellipse cx="190" cy="186" rx="22" ry="7" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>` : ''}
+    <path d="M178 68 V124 C148 134 138 162 150 186 C158 198 222 198 230 186 C242 162 232 134 202 124 V68" fill="none" stroke="#334155" stroke-width="3"/>
+    <line x1="172" y1="92" x2="208" y2="92" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="248" y="96" font-size="10.5" font-weight="800" fill="#dc2626">250 mL দাগ</text>
+    <text x="190" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">${st === 3 ? '0.1 M Na₂CO₃ ✨' : (st >= 1 ? '2.65 g Na₂CO₃' : 'খালি ফ্লাস্ক')}</text>
+    <g id="p1Fx"></g>
+    <text x="190" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${st === 3 ? 'সফল! ঠিক ২৫০ mL দাগে 0.1 মোলার প্রমাণ দ্রবণ প্রস্তুত!' : 'পরের ধাপের বোতামে চাপ দিয়ে দ্রবণ প্রস্তুতি সম্পূর্ণ করো'}</text>
+  `;
+  if (st === 3) M.burst(p1Svg.querySelector('#p1Fx'), 190, 140, { count: 14, dist: 42, colors: ['#0284c7', '#16a34a', '#facc15'] });
+  L.say(p1Msg, `🧪 <b>ধাপ ${L.BN(st + 1)}:</b> ` + L.f(P1_STEPS[st].desc), st === 3 ? 'good' : 'info');
+}
+
+P1_STEPS.forEach((s, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), s.t);
+  b.onclick = () => {
+    p1Steps.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawP1(idx);
+    p1Done.add(idx);
+    if (p1Done.size >= 4) L.star('prac1', 'পরীক্ষণ ১ (Na2CO3) জয়!');
+  };
+  p1Steps.append(b);
+});
+drawP1(0);
+
+/* Practical 2: Blue Vitriol CuSO4.5H2O (Fig 6.04) */
+const P2_STEPS = [
+  { t: '১. খালি ক্রুসিবল (a = 20.0 g)', desc: 'রাসায়নিক নিক্তিতে খালি পোর্সেলিন ক্রুসিবলের ওজন নেওয়া হলো: <b>a = 20.0 g</b>।' },
+  { t: '২. নীল তুঁতে যোগ (b = 25.0 g)', desc: 'ক্রুসিবলে নীল তুঁতে (<b>CuSO4·5H2O</b>) নিয়ে ওজন হলো <b>b = 25.0 g</b> → তুঁতের ভর (b − a) = <b>5.0 g</b>!' },
+  { t: '৩. বুনসেন বার্নারে তাপ দাও 🔥', desc: 'ত্রিপদী স্ট্যান্ড ও তারজালির উপর ধীরে ধীরে তাপ দিলে ৫ অণু কেলাস পানি বাষ্প হয়ে উড়ে যায় এবং <b>নীল তুঁতে সাদা CuSO4</b>-এ পরিণত হয়!' },
+  { t: '৪. ডেসিকেটরে শীতল (c = 23.2 g)', desc: 'দ্রুত <b>ডেসিকেটরে</b> ঠান্ডা করে ওজন পাওয়া গেল <b>c = 23.2 g</b>! অপসারিত পানি = (b − c) = <b>1.8 g</b> → কেলাস পানি = (1.8 / 5.0) × 100% = <b>36.0%</b> (তাত্ত্বিক 36.07%)!' }
+];
+const p2Steps = L.$('p2Steps'), p2Svg = L.$('p2Svg'), p2Msg = L.$('p2Msg');
+let p2Done = new Set([0]);
+
+function drawP2(st) {
+  const cryCol = st <= 1 ? '#2563eb' : (st === 2 ? '#93c5fd' : '#f8fafc');
+  const cryStroke = st <= 1 ? '#1d4ed8' : '#64748b';
+  const weightTxt = st === 0 ? 'a = 20.0 g' : (st === 1 ? 'b = 25.0 g' : (st === 2 ? 'তাপ দিচ্ছি...' : 'c = 23.2 g'));
+  p2Svg.innerHTML = `
+    <rect x="0" y="0" width="380" height="226" rx="16" fill="#fffaf5"/>
+    <rect x="28" y="8" width="324" height="24" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4"/>
+    <text x="190" y="24" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">চিত্র ৬.০৪ · ধাপ ${L.BN(st + 1)}/৪: ${P2_STEPS[st].t}</text>
+    <!-- Tripod & wire gauze -->
+    <line x1="126" y1="118" x2="254" y2="118" stroke="#475569" stroke-width="5" stroke-dasharray="6 3"/>
+    <line x1="136" y1="120" x2="116" y2="196" stroke="#334155" stroke-width="4"/>
+    <line x1="244" y1="120" x2="264" y2="196" stroke="#334155" stroke-width="4"/>
+    <line x1="190" y1="120" x2="190" y2="196" stroke="#64748b" stroke-width="3" opacity="0.5"/>
+    <!-- Porcelain Crucible -->
+    <path d="M148 76 H232 L220 114 Q190 120 160 114 Z" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+    <!-- Blue -> White crystals -->
+    ${st >= 1 ? `<ellipse cx="190" cy="96" rx="28" ry="10" fill="${cryCol}" stroke="${cryStroke}" stroke-width="1.8"/>` : ''}
+    <!-- Bunsen burner -->
+    <rect x="182" y="158" width="16" height="36" fill="#64748b"/>
+    <rect x="166" y="190" width="48" height="8" rx="3" fill="#334155"/>
+    ${st === 2 ? `<path d="M178 158 Q190 122 202 158 Z" fill="#f97316"/><path d="M184 158 Q190 134 196 158 Z" fill="#38bdf8"/>` : ''}
+    <!-- Readout badge -->
+    <rect x="266" y="72" width="98" height="44" rx="12" fill="#1e293b"/>
+    <text x="315" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94a3b8">ওজন / অবস্থা</text>
+    <text x="315" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#4ade80">${weightTxt}</text>
+    <!-- Crystal badge -->
+    <rect x="16" y="72" width="104" height="44" rx="12" fill="${st === 3 ? '#f1f5f9' : '#dbeafe'}" stroke="${st === 3 ? '#64748b' : '#2563eb'}" stroke-width="1.8"/>
+    <text x="68" y="91" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">${st === 0 ? 'খালি বাটি' : (st <= 1 ? 'CuSO₄·5H₂O' : (st === 2 ? 'পানি উড়ছে ↑' : 'সাদা CuSO₄'))}</text>
+    <text x="68" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${st <= 1 ? (st === 1 ? 'নীল বর্ণ' : 'a গ্রাম') : (st === 2 ? 'হালকা নীল' : '36.0% পানি!')}</text>
+    <g id="p2Fx"></g>
+    <text x="190" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${st === 3 ? 'কেলাস পানি = (25.0 − 23.2) / (25.0 − 20.0) × 100% = 36.0% ✨' : 'সব ৪টি ধাপ সম্পূর্ণ করে তুঁতের কেলাস পানি নির্ণয় করো'}</text>
+  `;
+  const fx = p2Svg.querySelector('#p2Fx');
+  if (st === 2) {
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => M.rise(fx, 174 + (i % 3) * 16, 86, { dy: -56, dur: 850, r: 5, color: '#38bdf8' }), i * 160);
+    }
+  }
+  if (st === 3) M.burst(fx, 190, 96, { count: 14, dist: 42, colors: ['#2563eb', '#16a34a', '#facc15'] });
+  L.say(p2Msg, `🔥 <b>ধাপ ${L.BN(st + 1)}:</b> ` + L.f(P2_STEPS[st].desc), st === 3 ? 'good' : 'info');
+}
+
+P2_STEPS.forEach((s, idx) => {
+  const b = L.h('button', 'pill-btn' + (idx === 0 ? ' on' : ''), s.t);
+  b.onclick = () => {
+    p2Steps.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop();
+    drawP2(idx);
+    p2Done.add(idx);
+    if (p2Done.size >= 4) L.star('prac2', 'পরীক্ষণ ২ (তুঁতে) জয়!');
+  };
+  p2Steps.append(b);
+});
+drawP2(0);
+
+/* Page 4: Active L.solve */
+L.solve(L.$('solve9'), [
+  {
+    q: 'নিজে করো (পৃ. ১৩৫): <b>80 গ্রাম CaCO3</b>-কে তাপ দিয়ে <b>39 গ্রাম CaO</b> পাওয়া গেল। উৎপাদের শতকরা পরিমাণ কত %? (CaCO3=100, CaO=56)',
+    ans: 87.05, tol: 0.25, unit: '%', placeholder: 'যেমন: 87.05',
+    hint: 'আগে হিসাবকৃত CaO = (56 × 80) / 100 = 44.8 g। এবার (39 × 100) / 44.8!',
+    work: 'হিসাবকৃত CaO = 44.8 g → উৎপাদ % = (39 × 100) / 44.8 = <b>87.05%</b>!'
+  },
+  {
+    q: 'পরীক্ষণ ১ (পৃ. ১৩৬): <b>250 mL</b> আয়তনিক ফ্লাস্কে <b>0.1 M Na2CO3</b> দ্রবণ তৈরিতে কত গ্রাম Na2CO3 মাপতে হয়? (M = 106)',
+    ans: 2.65, tol: 0.04, unit: 'গ্রাম', placeholder: 'যেমন: 2.65',
+    hint: 'w = (0.1 × 250 × 106) / 1000!',
+    work: 'w = (0.1 × 250 × 106) / 1000 = <b>2.65 গ্রাম</b>!'
+  },
+  {
+    q: 'পরীক্ষণ ২ (পৃ. ১৩৯): খালি ক্রুসিবল <b>a = 20 g</b>, তুঁতেসহ <b>b = 25 g</b> এবং তাপ দেওয়ার পর <b>c = 23.2 g</b> হলে তুঁতেতে কেলাস পানির শতকরা পরিমাণ কত %?',
+    ans: 36, tol: 0.2, unit: '%', placeholder: 'যেমন: 36',
+    hint: 'সূত্র: (b − c) / (b − a) × 100 = (25 − 23.2) / (25 − 20) × 100!',
+    work: '(1.8 / 5) × 100 = <b>36%</b>!'
+  },
+  {
+    q: 'কোনো বিক্রিয়ায় সমীকরণ থেকে হিসাবকৃত উৎপাদ <b>50 গ্রাম</b>, কিন্তু প্রকৃত উৎপাদ <b>45 গ্রাম</b>। উৎপাদের শতকরা পরিমাণ কত %?',
+    ans: 90, unit: '%', placeholder: 'যেমন: 90',
+    hint: '(প্রকৃত উৎপাদ × 100) / হিসাবকৃত উৎপাদ = (45 × 100) / 50!',
+    work: '(45 × 100) / 50 = <b>90%</b>!'
+  }
+], 'solve9', 'উৎপাদ ও প্র্যাকটিক্যাল গণনা জয়!');
+
+/* Page 5: Smart Quiz + Teach */
+L.quiz(L.$('q9'), [
+  [
+    'সবচেয়ে বেশি বিশুদ্ধ (99% বিশুদ্ধ) রাসায়নিক পদার্থকে কী বলে? (পৃ. ১৩৪)',
+    ['অ্যানালার (Analar) পদার্থ', 'সেমিমোলার পদার্থ', 'লিমিটিং পদার্থ', 'অনার্দ্র পদার্থ'],
+    'বই পৃ. ১৩৪: যে বিক্রিয়ক সবচেয়ে বেশি বিশুদ্ধ (99% বিশুদ্ধ) তাকে <b>অ্যানালার বা অ্যানালার গ্রেড পদার্থ</b> বলে!',
+    'অ্যানালাইসিসের জন্য ব্যবহৃত গ্রেডটির নাম কী?'
+  ],
+  [
+    'তুঁতের (ব্লু ভিট্রিওল) রাসায়নিক সংকেত এবং তাপ দেওয়ার পর এর বর্ণ কী হয়? (পৃ. ১৩৮)',
+    ['CuSO4·5H2O এবং বর্ণ নীল থেকে সাদা হয়', 'CuSO4·2H2O এবং বর্ণ লাল হয়', 'CuSO4·7H2O এবং বর্ণ সবুজ হয়', 'CuSO4·5H2O এবং বর্ণ কালো হয়'],
+    'বই পৃ. ১৩৮: ব্লু ভিট্রিওল = কপার সালফেট পেন্টাহাইড্রেট (<b>CuSO4·5H2O</b>)। তাপ দিলে ৫ অণু কেলাস পানি উড়ে গিয়ে এটি <b>সাদা CuSO4</b> হয়!',
+    'পেন্টা মানে ৫ অণু পানি, আর পানি চলে গেলে তুঁতে খাবারের লবণের মতো সাদা হয়!'
+  ],
+  [
+    'তুঁতেকে তাপ দিয়ে পানি অপসারণের পর দ্রুত শীতল ও ওজন নেওয়ার জন্য কোন যন্ত্রটি ব্যবহৃত হয়? (পৃ. ১৩৯)',
+    ['ডেসিকেটর', 'বুরেট', 'পিপেট', 'ফানেল'],
+    'বই পৃ. ১৩৯: দ্রুত ঠান্ডা করতে <b>ডেসিকেটর</b> ব্যবহার করা হয়, যাতে সাদা CuSO4 বাতাস থেকে আবার পানি শোষণ করে নীল হয়ে না যায়!',
+    'আর্দ্রতামুক্ত রাখার কাচের ঢাকনাযুক্ত পাত্রটির নাম কী?'
+  ],
+  [
+    'নিচের কোনটি প্রাইমারি স্ট্যান্ডার্ড পদার্থের বৈশিষ্ট্য? (পৃ. ১৩৬)',
+    ['বিশুদ্ধ ও শুষ্ক অবস্থায় পাওয়া যায় এবং দ্রবণের ঘনমাত্রা দীর্ঘদিন স্থির থাকে', 'বাতাস থেকে পানি শোষণ করে', 'দ্রবণের ঘনমাত্রা প্রতিদিন বদলে যায়', 'সরাসরি নিক্তিতে ওজন করা যায় না'],
+    'বই পৃ. ১৩৬: <b>Na2CO3</b> একটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ কারণ এটি বিশুদ্ধ, শুষ্ক, সরাসরি ওজনযোগ্য এবং এর দ্রবণের ঘনমাত্রা দীর্ঘদিন স্থির থাকে!',
+    'প্রাইমারি স্ট্যান্ডার্ড পদার্থের ৪টি বৈশিষ্ট্য (পৃ. ১৩৬) মনে করো!'
+  ]
+], 'q9', 'উৎপাদ ও প্র্যাকটিক্যাল কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => {
+  L.$('teachOut').hidden = false;
+  L.win('teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>
