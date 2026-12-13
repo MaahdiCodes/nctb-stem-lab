@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: আধুনিক পর্যায় সারণির মানচিত্র (৭ পর্যায় × ১৮ গ্রুপ)</title>
+<!--#common-->
+<style>
+  .pt-controls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  .pt-controls button { min-height: 36px; padding: 5px 10px; font-size: 0.82rem; border-radius: 12px; }
+  .pt-scroll { overflow-x: auto; padding-bottom: 6px; }
+  .pt-grid {
+    display: grid; grid-template-columns: 24px repeat(18, minmax(26px, 1fr));
+    gap: 2.5px; min-width: 530px; margin: 6px auto;
+  }
+  .pt-hdr { font-size: 0.68rem; font-weight: 800; color: #2563eb; text-align: center; padding: 2px 0; cursor: pointer; border-radius: 6px; font-family: "Hind Siliguri", sans-serif; }
+  .pt-hdr:hover, .pt-hdr.on { background: #2563eb; color: #fff; }
+  .pt-pno { font-size: 0.72rem; font-weight: 800; color: #dc2626; display: grid; place-items: center; cursor: pointer; border-radius: 6px; font-family: "Hind Siliguri", sans-serif; }
+  .pt-pno:hover, .pt-pno.on { background: #dc2626; color: #fff; }
+  .pt-cell {
+    aspect-ratio: 1 / 1.08; border-radius: 6px; border: 1.5px solid #cbd5e1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Fredoka", "Noto Sans Bengali", sans-serif; cursor: pointer;
+    transition: transform 0.14s, opacity 0.18s, box-shadow 0.14s; padding: 1px; line-height: 1.05;
+    background: #fff; color: #1e293b;
+  }
+  .pt-cell b { font-size: 0.68rem; }
+  .pt-cell small { font-size: 0.52rem; opacity: 0.75; }
+  .pt-cell:hover { transform: scale(1.18); z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.16); }
+  .pt-cell.dim { opacity: 0.22; }
+  .pt-cell.lit { transform: scale(1.06); box-shadow: 0 0 0 2px #7c3aed; z-index: 3; }
+  .pt-empty { pointer-events: none; }
+  .c-alk { background: #fef9c3; border-color: #facc15; }
+  .c-aem { background: #ffedd5; border-color: #fb923c; }
+  .c-tr  { background: #fce7f3; border-color: #f472b6; }
+  .c-met { background: #e0f2fe; border-color: #38bdf8; }
+  .c-non { background: #dcfce7; border-color: #4ade80; }
+  .c-hal { background: #cffafe; border-color: #22d3ee; }
+  .c-nob { background: #ede9fe; border-color: #a78bfa; }
+  .c-lan { background: #fef08a; border-color: #eab308; }
+  .c-act { background: #fed7aa; border-color: #ea580c; }
+  .f-row { display: grid; grid-template-columns: 76px repeat(15, minmax(26px, 1fr)); gap: 2.5px; min-width: 530px; margin: 4px auto 0; align-items: center; }
+  .f-lab { font-size: 0.68rem; font-weight: 800; color: #92400e; text-align: right; padding-right: 4px; font-family: "Hind Siliguri", sans-serif; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 10px 0; background: #fff; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); }
+  .tbl th, .tbl td { padding: 7px 6px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+  .tbl th { background: #dbeafe; color: #1e3a8a; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🗺️ ধাপ ১ · আধুনিক পর্যায় সারণির পূর্ণ মানচিত্র (বই পৃ. ৬২–৬৫)</span>
+  <h2>৭টি আনুভূমিক পর্যায় × ১৮টি খাড়া গ্রুপ = ১১৮টি মৌল!</h2>
+  <div class="coach">
+    <div class="coach-face">🗺️</div>
+    <div class="coach-body">
+      বাম থেকে ডানে বিস্তৃত সারিগুলোকে বলে <b>পর্যায় (Period)</b> — মোট <b>৭টি</b>।<br>
+      উপর থেকে নিচে খাড়া কলামগুলোকে বলে <b>গ্রুপ বা শ্রেণি (Group)</b> — মোট <b>১৮টি</b>!<br>
+      নিচের ইন্টারেক্টিভ মানচিত্রে যেকোনো <b>পর্যায় (লাল সংখ্যা)</b>, <b>গ্রুপ (নীল সংখ্যা)</b> অথবা যেকোনো <b>মৌলের ঘরে</b> চাপ দিয়ে দেখো!
+    </div>
+  </div>
+  <div class="pt-controls" id="ptMode">
+    <button class="on" data-m="all">🌍 সব ১১৮ মৌল</button>
+    <button data-m="p1">পর্যায় ১ (২টি)</button>
+    <button data-m="p2">পর্যায় ২ (৮টি)</button>
+    <button data-m="p4">পর্যায় ৪ (১৮টি)</button>
+    <button data-m="p6">পর্যায় ৬ (৩২টি!)</button>
+    <button data-m="g3">গ্রুপ ৩ (৩২টি!)</button>
+    <button data-m="g18">গ্রুপ ১৮ (৭টি)</button>
+  </div>
+  <div class="lab-stage" style="padding:10px 8px">
+    <div class="stage-pill" id="ptPill">🗺️ যেকোনো পর্যায়, গ্রুপ বা মৌলের ঘরে চাপ দাও!</div>
+    <div class="pt-scroll">
+      <div class="pt-grid" id="ptGrid"></div>
+      <div class="f-row" id="lanRow"></div>
+      <div class="f-row" id="actRow"></div>
+    </div>
+  </div>
+  <div class="box info" id="ptOut">👆 কমপক্ষে ৩টি ভিন্ন পর্যায়/গ্রুপ বা মৌল ঘুরে দেখো (যেমন <b>Cr</b>, <b>গ্রুপ ৩</b> বা <b>পর্যায় ৬</b>)!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔎 ধাপ ২ · একটি ঘর কীভাবে পড়ব? (বই পৃ. ৬২ — Cr উদাহরণ)</span>
+  <h2>ক্রোমিয়াম (Cr)-এর ঘরটি চিনে নাও!</h2>
+  <p>বইয়ের পৃষ্ঠা ৬২-এর আধুনিক পর্যায় সারণির ঠিক উপরে একটি নমুনা ঘর দেওয়া আছে — <b>ক্রোমিয়াম (Cr)</b>! ঘরের প্রতিটি কোণার মানের মানে কী? নিচের ডায়াগ্রামের যেকোনো অংশে চাপ দাও:</p>
+  <div class="lab-stage" style="text-align:center">
+    <svg id="crSvg" viewBox="0 0 400 205" aria-label="ক্রোমিয়ামের ঘরের পরিচিতি"></svg>
+  </div>
+  <div class="box info" id="crOut">👆 ডায়াগ্রামের যেকোনো নীল লেবেলে চাপ দিয়ে ঘরের ৪টি তথ্য চিনে নাও!</div>
+
+  <div class="mn">💡 <b>ধর্মের ২টি সোনালি নিয়ম (বই পৃ. ৬৫):</b><br>
+    ১. একই পর্যায়ের <b>বাম থেকে ডানে</b> গেলে মৌলসমূহের ধর্ম <b>ক্রমান্বয়ে পরিবর্তিত হয়</b> (ধাতু → অপধাতু → অধাতু → নিষ্ক্রিয় গ্যাস)।<br>
+    ২. একই গ্রুপের <b>সব মৌলের</b> ভৌত ও রাসায়নিক ধর্ম <b>প্রায় একই রকমের</b> হয়!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">📊 ধাপ ৩ · প্রতিটি পর্যায় ও গ্রুপে মৌলের সংখ্যা (বই পৃ. ৬৫)</span>
+  <h2>পরীক্ষার #১ MCQ: কোন পর্যায়ে আর কোন গ্রুপে কয়টি মৌল?</h2>
+  <p>মনে রেখো, মূল সারণির নিচে আলাদা দেখানো <b>ল্যান্থানাইড (Z = ৫৭–৭১, ১৫টি)</b> হলো <b>পর্যায় ৬, গ্রুপ ৩</b>-এর অংশ; আর <b>অ্যাকটিনাইড (Z = ৮৯–১০৩, ১৫টি)</b> হলো <b>পর্যায় ৭, গ্রুপ ৩</b>-এর অংশ! তাই গ্রুপ ৩-এ একাই আছে <b>৩২টি মৌল</b> (Sc, Y + ১৫ ল্যান্থানাইড + ১৫ অ্যাকটিনাইড)!</p>
+  <table class="tbl">
+    <thead><tr><th>পর্যায় (Period)</th><th>মৌল সংখ্যা</th><th>গ্রুপ (Group)</th><th>প্রতি গ্রুপে মৌল</th></tr></thead>
+    <tbody>
+      <tr><td><b>পর্যায় ১</b></td><td>২টি (H, He)</td><td><b>গ্রুপ ১</b></td><td>৭টি (H + ৬ ক্ষার ধাতু)</td></tr>
+      <tr><td><b>পর্যায় ২ ও ৩</b></td><td>৮টি করে</td><td><b>গ্রুপ ২</b></td><td>৬টি (মৃৎক্ষার ধাতু)</td></tr>
+      <tr><td><b>পর্যায় ৪ ও ৫</b></td><td>১৮টি করে</td><td><b>গ্রুপ ৩</b></td><td><b>৩২টি</b> (সবচেয়ে বড় গ্রুপ!)</td></tr>
+      <tr><td><b>পর্যায় ৬ ও ৭</b></td><td><b>৩২টি করে</b> (১৫ f-ব্লকসহ!)</td><td><b>গ্রুপ ৪–১২</b></td><td>৪টি করে (৯×৪ = ৩৬)</td></tr>
+      <tr><td><b>মোট (৭ পর্যায়)</b></td><td><b>২+৮+৮+১৮+১৮+৩২+৩২ = ১১৮</b></td><td><b>গ্রুপ ১৩–১৭ / ১৮</b></td><td>১৩–১৭: ৬টি করে · ১৮: ৭টি</td></tr>
+    </tbody>
+  </table>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ২, ৮, ৮, ১৮, ১৮, ৩২ — ম্যাজিক সংখ্যার আসল রহস্য ও ৪টি ব্লক!</summary>
+    <div class="bridge-body">
+      <span class="bridge-tag">HSC রসায়ন ১ম পত্র · অধ্যায় ৩</span>
+      পর্যায়গুলোতে কেন ২, ৮, ৮, ১৮, ১৮, ৩২টি করে মৌল থাকে? কারণ অরবিটাল পূরণের আউফবাউ ক্রম:<br>
+      • <b>পর্যায় ১:</b> শুধু 1s → <b>২টি</b> মৌল<br>
+      • <b>পর্যায় ২ / ৩:</b> ns + np → ২ + ৬ = <b>৮টি</b> মৌল<br>
+      • <b>পর্যায় ৪ / ৫:</b> ns + (n−1)d + np → ২ + ১০ + ৬ = <b>১৮টি</b> মৌল<br>
+      • <b>পর্যায় ৬ / ৭:</b> ns + (n−2)f + (n−1)d + np → ২ + ১৪ + ১০ + ৬ = <b>৩২টি</b> মৌল!<br>
+      সর্বশেষ ইলেকট্রন যে উপশক্তিস্তরে যায় সেই অনুযায়ী সারণিটি ৪টি ব্লকে বিভক্ত: <b>s-ব্লক</b> (গ্রুপ ১–২ + He, ১৪টি), <b>p-ব্লক</b> (গ্রুপ ১৩–১৮, He বাদে ৩৬টি), <b>d-ব্লক</b> (গ্রুপ ৩–১২, ৪১টি) এবং <b>f-ব্লক</b> (ল্যান্থানাইড-অ্যাকটিনাইড, ২৭টি)।
+    </div>
+  </details>
+</section>
+
+<section>
+  <span class="step-badge">✍️ ধাপ ৪ · হাতে-কলমে ১১৮ মৌলের হিসাব মেলাও!</span>
+  <h2>পর্যায় ও গ্রুপের সংখ্যা গণনা করে উত্তর লেখো</h2>
+  <div id="solveMap"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৫ · পর্যায় ও গ্রুপের সংখ্যা সাজাও</span>
+  <h2>সঠিক মৌল-সংখ্যার বাক্সে প্রতিটি পর্যায়/গ্রুপ ফেলো!</h2>
+  <div id="sortMap"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৬ · নিজেকে যাচাই করো</span>
+  <h2>আধুনিক পর্যায় সারণির মানচিত্র কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৭ · এবার তুমি শিক্ষক</span>
+  <h2>বন্ধুকে সহজ ভাষায় বুঝিয়ে দাও!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> গ্রুপ ৩-এ কীভাবে মোট ৩২টি মৌল হয়?</div>
+    <div class="back">গ্রুপ ৩-এর ৪র্থ পর্যায়ে আছে <b>Sc(21)</b>, ৫ম পর্যায়ে <b>Y(39)</b>, ৬ষ্ঠ পর্যায়ে <b>১৫টি ল্যান্থানাইড (Z = ৫৭–৭১)</b> এবং ৭ম পর্যায়ে <b>১৫টি অ্যাকটিনাইড (Z = ৮৯–১০৩)</b>। তাই মোট মৌল = ১ + ১ + ১৫ + ১৫ = <b>৩২টি</b>!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> ল্যান্থানাইড ও অ্যাকটিনাইড সারির পারমাণবিক সংখ্যার সীমা ও অবস্থান কত?</div>
+    <div class="back"><b>ল্যান্থানাইড সারি:</b> Z = <b>৫৭ থেকে ৭১</b> (মোট ১৫টি মৌল), অবস্থান <b>পর্যায় ৬, গ্রুপ ৩</b>।<br><b>অ্যাকটিনাইড সারি:</b> Z = <b>৮৯ থেকে ১০৩</b> (মোট ১৫টি মৌল), অবস্থান <b>পর্যায় ৭, গ্রুপ ৩</b>।</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🧬</div>
+    <div class="coach-body">
+      <b>মানচিত্র তোমার নখদর্পণে!</b><br>
+      এবার পাঠ ৩-এ আমরা জানব — এই পুরো মানচিত্রের আসল “ডিএনএ কোড” কোনটি? হ্যাঁ, <b>ইলেকট্রন বিন্যাসই পর্যায় সারণির মূল ভিত্তি</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f2', tag: 'অধ্যায় ৪ · ভিত্তি পাঠ ২', title: 'আধুনিক সারণির মানচিত্র (৭×১৮)', color: '#2563eb', maxStars: 5, next: 'lesson-01c-shells-valence-bridge.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Interactive 118-Element Periodic Table Explorer ---- */
+(() => {
+  // Compact 118-element dataset: [Z, sym, bnName, p, g, cls]
+  const ROWS = [
+    [[1,'H','হাইড্রোজেন',1,1,'c-non'],[2,'He','হিলিয়াম',1,18,'c-nob']],
+    [[3,'Li','লিথিয়াম',2,1,'c-alk'],[4,'Be','বেরিলিয়াম',2,2,'c-aem'],[5,'B','বোরন',2,13,'c-met'],[6,'C','কার্বন',2,14,'c-non'],[7,'N','নাইট্রোজেন',2,15,'c-non'],[8,'O','অক্সিজেন',2,16,'c-non'],[9,'F','ফ্লোরিন',2,17,'c-hal'],[10,'Ne','নিয়ন',2,18,'c-nob']],
+    [[11,'Na','সোডিয়াম',3,1,'c-alk'],[12,'Mg','ম্যাগনেসিয়াম',3,2,'c-aem'],[13,'Al','অ্যালুমিনিয়াম',3,13,'c-met'],[14,'Si','সিলিকন',3,14,'c-met'],[15,'P','ফসফরাস',3,15,'c-non'],[16,'S','সালফার',3,16,'c-non'],[17,'Cl','ক্লোরিন',3,17,'c-hal'],[18,'Ar','আর্গন',3,18,'c-nob']],
+    [[19,'K','পটাশিয়াম',4,1,'c-alk'],[20,'Ca','ক্যালসিয়াম',4,2,'c-aem'],[21,'Sc','স্ক্যান্ডিয়াম',4,3,'c-tr'],[22,'Ti','টাইটানিয়াম',4,4,'c-tr'],[23,'V','ভ্যানাডিয়াম',4,5,'c-tr'],[24,'Cr','ক্রোমিয়াম',4,6,'c-tr'],[25,'Mn','ম্যাঙ্গানিজ',4,7,'c-tr'],[26,'Fe','আয়রন',4,8,'c-tr'],[27,'Co','কোবাল্ট',4,9,'c-tr'],[28,'Ni','নিকেল',4,10,'c-tr'],[29,'Cu','কপার',4,11,'c-tr'],[30,'Zn','জিংক',4,12,'c-tr'],[31,'Ga','গ্যালিয়াম',4,13,'c-met'],[32,'Ge','জার্মেনিয়াম',4,14,'c-met'],[33,'As','আর্সেনিক',4,15,'c-met'],[34,'Se','সেলেনিয়াম',4,16,'c-non'],[35,'Br','ব্রোমিন',4,17,'c-hal'],[36,'Kr','ক্রিপটন',4,18,'c-nob']],
+    [[37,'Rb','রুবিডিয়াম',5,1,'c-alk'],[38,'Sr','স্ট্রনসিয়াম',5,2,'c-aem'],[39,'Y','ইট্রিয়াম',5,3,'c-tr'],[40,'Zr','জিরকোনিয়াম',5,4,'c-tr'],[41,'Nb','নিওবিয়াম',5,5,'c-tr'],[42,'Mo','মলিবডেনাম',5,6,'c-tr'],[43,'Tc','টেকনেসিয়াম',5,7,'c-tr'],[44,'Ru','রুথেনিয়াম',5,8,'c-tr'],[45,'Rh','রোডিয়াম',5,9,'c-tr'],[46,'Pd','প্যালাডিয়াম',5,10,'c-tr'],[47,'Ag','সিলভার',5,11,'c-tr'],[48,'Cd','ক্যাডমিয়াম',5,12,'c-tr'],[49,'In','ইন্ডিয়াম',5,13,'c-met'],[50,'Sn','টিন',5,14,'c-met'],[51,'Sb','এন্টিমনি',5,15,'c-met'],[52,'Te','টেলুরিয়াম',5,16,'c-met'],[53,'I','আয়োডিন',5,17,'c-hal'],[54,'Xe','জেনন',5,18,'c-nob']],
+    [[55,'Cs','সিজিয়াম',6,1,'c-alk'],[56,'Ba','বেরিয়াম',6,2,'c-aem'],[0,'57-71','ল্যান্থানাইড (১৫টি)',6,3,'c-lan'],[72,'Hf','হাফনিয়াম',6,4,'c-tr'],[73,'Ta','ট্যান্টালাম',6,5,'c-tr'],[74,'W','টাংস্টেন',6,6,'c-tr'],[75,'Re','রেনিয়াম',6,7,'c-tr'],[76,'Os','অসমিয়াম',6,8,'c-tr'],[77,'Ir','ইরিডিয়াম',6,9,'c-tr'],[78,'Pt','প্লাটিনাম',6,10,'c-tr'],[79,'Au','গোল্ড',6,11,'c-tr'],[80,'Hg','মার্কারি',6,12,'c-tr'],[81,'Tl','থ্যালিয়াম',6,13,'c-met'],[82,'Pb','লেড',6,14,'c-met'],[83,'Bi','বিসমাথ',6,15,'c-met'],[84,'Po','পোলোনিয়াম',6,16,'c-met'],[85,'At','অ্যাস্টাটিন',6,17,'c-hal'],[86,'Rn','রেডন',6,18,'c-nob']],
+    [[87,'Fr','ফ্রানসিয়াম',7,1,'c-alk'],[88,'Ra','রেডিয়াম',7,2,'c-aem'],[0,'89-103','অ্যাকটিনাইড (১৫টি)',7,3,'c-act'],[104,'Rf','রাদারফোর্ডিয়াম',7,4,'c-tr'],[105,'Db','ডুবনিয়াম',7,5,'c-tr'],[106,'Sg','সিয়াবর্গিয়াম',7,6,'c-tr'],[107,'Bh','বোরিয়াম',7,7,'c-tr'],[108,'Hs','হাসিয়াম',7,8,'c-tr'],[109,'Mt','মিটরেনিয়াম',7,9,'c-tr'],[110,'Ds','ডার্মস্টেডসিয়াম',7,10,'c-tr'],[111,'Rg','রন্টজেনিয়াম',7,11,'c-tr'],[112,'Cn','কোপারনেসিয়াম',7,12,'c-tr'],[113,'Nh','নিহোনিয়াম',7,13,'c-met'],[114,'Fl','ফ্লেরেভিয়াম',7,14,'c-met'],[115,'Mc','মস্কোভিয়াম',7,15,'c-met'],[116,'Lv','লিভারমোরিয়াম',7,16,'c-met'],[117,'Ts','টেনেসিন',7,17,'c-hal'],[118,'Og','ওগানেসন',7,18,'c-nob']]
+  ];
+  const LAN = [[57,'La','ল্যান্থানাম'],[58,'Ce','সিরিয়াম'],[59,'Pr','প্রাসিওডিমিয়াম'],[60,'Nd','নিওডিমিয়াম'],[61,'Pm','প্রোমেথিয়াম'],[62,'Sm','সামারিয়াম'],[63,'Eu','ইউরোপিয়াম'],[64,'Gd','গ্যাডোলিনিয়াম'],[65,'Tb','টার্বিয়াম'],[66,'Dy','ডিসপ্রোসিয়াম'],[67,'Ho','হলমিয়াম'],[68,'Er','আর্বিয়াম'],[69,'Tm','থুলিয়াম'],[70,'Yb','ইটারবিয়াম'],[71,'Lu','লুটেসিয়াম']];
+  const ACT = [[89,'Ac','অ্যাকটিনিয়াম'],[90,'Th','থোরিয়াম'],[91,'Pa','প্রোটেকটিনিয়াম'],[92,'U','ইউরেনিয়াম'],[93,'Np','নেপচুনিয়াম'],[94,'Pu','প্লুটোনিয়াম'],[95,'Am','আমেরিসিয়াম'],[96,'Cm','কুরিয়াম'],[97,'Bk','বার্কেলিয়াম'],[98,'Cf','ক্যালিফোর্নিয়াম'],[99,'Es','আইনস্টেনিয়াম'],[100,'Fm','ফার্মিয়াম'],[101,'Md','মেন্ডেলেভিয়াম'],[102,'No','নোবেলিয়াম'],[103,'Lr','লরেনসিয়াম']];
+
+  const P_COUNTS = [0, 2, 8, 8, 18, 18, 32, 32];
+  const G_COUNTS = [0, 7, 6, 32, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 7];
+
+  const grid = $('ptGrid'), allCells = [];
+  const hdrs = [], pnos = [];
+
+  grid.append(L.h('div', '', ''));
+  for (let g = 1; g <= 18; g++) {
+    const hd = L.h('div', 'pt-hdr', BN(g));
+    hd.onclick = () => { L.pop(); filterBy('g', g); };
+    grid.append(hd);
+    hdrs.push(hd);
+  }
+
+  for (let p = 1; p <= 7; p++) {
+    const pn = L.h('div', 'pt-pno', BN(p));
+    pn.onclick = () => { L.pop(); filterBy('p', p); };
+    grid.append(pn);
+    pnos.push(pn);
+    const rowMap = new Map(ROWS[p - 1].map(e => [e[4], e]));
+    for (let g = 1; g <= 18; g++) {
+      const e = rowMap.get(g);
+      if (!e) { grid.append(L.h('div', 'pt-empty', '')); continue; }
+      const c = L.h('button', 'pt-cell ' + e[5], `<small>${e[0] ? BN(e[0]) : '★'}</small><b>${e[1]}</b>`);
+      c.dataset.p = p; c.dataset.g = g;
+      c.onclick = () => { L.pop(); inspectEl(e, c); };
+      grid.append(c);
+      allCells.push(c);
+    }
+  }
+
+  $('lanRow').append(L.h('div', 'f-lab', 'ল্যান্থানাইড (P6,G3)'));
+  LAN.forEach(([z, s, bn]) => {
+    const c = L.h('button', 'pt-cell c-lan', `<small>${BN(z)}</small><b>${s}</b>`);
+    c.dataset.p = 6; c.dataset.g = 3;
+    c.onclick = () => { L.pop(); inspectEl([z, s, bn, 6, 3, 'c-lan'], c); };
+    $('lanRow').append(c);
+    allCells.push(c);
+  });
+
+  $('actRow').append(L.h('div', 'f-lab', 'অ্যাকটিনাইড (P7,G3)'));
+  ACT.forEach(([z, s, bn]) => {
+    const c = L.h('button', 'pt-cell c-act', `<small>${BN(z)}</small><b>${s}</b>`);
+    c.dataset.p = 7; c.dataset.g = 3;
+    c.onclick = () => { L.pop(); inspectEl([z, s, bn, 7, 3, 'c-act'], c); };
+    $('actRow').append(c);
+    allCells.push(c);
+  });
+
+  const explored = new Set();
+  function markExplored(tag) {
+    explored.add(tag);
+    if (explored.size >= 3) L.win('map', '১১৮ মৌলের মানচিত্র জয়!');
+  }
+
+  function inspectEl(e, cell) {
+    allCells.forEach(x => { x.classList.remove('dim', 'lit'); });
+    hdrs.forEach(x => x.classList.remove('on'));
+    pnos.forEach(x => x.classList.remove('on'));
+    cell.classList.add('lit');
+    pnos[e[3] - 1].classList.add('on');
+    hdrs[e[4] - 1].classList.add('on');
+    const zTxt = e[0] ? `পারমাণবিক সংখ্যা Z = <b>${BN(e[0])}</b>` : `১৫টি মৌলের সারি`;
+    $('ptPill').textContent = `🔎 ${e[1]} (${e[2]}) · পর্যায় ${BN(e[3])}, গ্রুপ ${BN(e[4])}`;
+    L.say($('ptOut'), `⚛️ <b>${e[2]} (${e[1]}):</b> ${zTxt} · অবস্থান: <b>পর্যায় ${BN(e[3])}</b> (মোট ${BN(P_COUNTS[e[3]])}টি মৌল) ও <b>গ্রুপ ${BN(e[4])}</b> (মোট ${BN(G_COUNTS[e[4]])}টি মৌল)!`, 'good');
+    markExplored('el-' + e[1]);
+  }
+
+  function filterBy(kind, val) {
+    hdrs.forEach((x, i) => x.classList.toggle('on', kind === 'g' && i + 1 === val));
+    pnos.forEach((x, i) => x.classList.toggle('on', kind === 'p' && i + 1 === val));
+    allCells.forEach(c => {
+      const hit = kind === 'all' || (kind === 'p' && +c.dataset.p === val) || (kind === 'g' && +c.dataset.g === val);
+      c.classList.toggle('dim', !hit);
+      c.classList.toggle('lit', kind !== 'all' && hit);
+    });
+    if (kind === 'all') {
+      $('ptPill').textContent = '🌍 আধুনিক পর্যায় সারণি: ৭ পর্যায় × ১৮ গ্রুপ = ১১৮টি মৌল!';
+      L.say($('ptOut'), '🌍 সম্পূর্ণ আধুনিক পর্যায় সারণি দেখা যাচ্ছে। যেকোনো পর্যায় বা গ্রুপ নম্বরে চাপ দিয়ে তার মৌল সংখ্যা যাচাই করো!', 'info');
+    } else if (kind === 'p') {
+      $('ptPill').textContent = `➡️ পর্যায় ${BN(val)}: মোট ${BN(P_COUNTS[val])}টি মৌল!`;
+      L.say($('ptOut'), `➡️ <b>পর্যায় ${BN(val)}</b>-এ মোট <b>${BN(P_COUNTS[val])}টি মৌল</b> আছে!${val >= 6 ? ' (নিচের ১৫টি f-ব্লক মৌলসহ মোট ৩২টি!)' : ''} একই পর্যায়ের বাম থেকে ডানে গেলে ধর্ম ক্রমান্বয়ে পরিবর্তিত হয়।`, 'good');
+      markExplored('p' + val);
+    } else {
+      $('ptPill').textContent = `⬇️ গ্রুপ ${BN(val)}: মোট ${BN(G_COUNTS[val])}টি মৌল!`;
+      L.say($('ptOut'), `⬇️ <b>গ্রুপ ${BN(val)}</b>-এ মোট <b>${BN(G_COUNTS[val])}টি মৌল</b> আছে!${val === 3 ? ' (Sc, Y + ১৫ ল্যান্থানাইড + ১৫ অ্যাকটিনাইড = ৩২টি — সবচেয়ে বড় গ্রুপ!)' : ''} একই গ্রুপের মৌলগুলোর ধর্ম প্রায় একই রকমের হয়!`, 'good');
+      markExplored('g' + val);
+    }
+  }
+
+  document.querySelectorAll('#ptMode button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#ptMode button').forEach(x => x.classList.toggle('on', x === b));
+    L.pop();
+    const m = b.dataset.m;
+    if (m === 'all') filterBy('all', 0);
+    else if (m.startsWith('p')) filterBy('p', +m.slice(1));
+    else filterBy('g', +m.slice(1));
+  });
+})();
+
+/* ---- 2. Chromium Cell Anatomy (Textbook p. 62) ---- */
+(() => {
+  const PARTS = {
+    z: '🔢 <b>পারমাণবিক সংখ্যা (24):</b> ঘরের উপরের বাম কোণায় থাকে — এটি প্রোটন সংখ্যা (Z) নির্দেশ করে!',
+    m: '⚖️ <b>পারমাণবিক ভর (52):</b> ঘরের উপরের ডান কোণায় থাকে — এটি মৌলের আপেক্ষিক পারমাণবিক ভর!',
+    s: '🔤 <b>প্রতীক (Cr):</b> মাঝখানে বড় হরফে মৌলের আন্তর্জাতিক প্রতীক লেখা থাকে!',
+    pg: '📍 <b>পর্যায় সংখ্যা (4) ও গ্রুপ সংখ্যা (6):</b> বাম পাশে লাল রঙে পর্যায় (৪) এবং উপরে নীল রঙে গ্রুপ (৬) দেখানো থাকে!'
+  };
+  const seen = new Set();
+  $('crSvg').innerHTML = `
+    <rect x="10" y="10" width="380" height="185" rx="18" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2"/>
+    <text x="200" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8" class="tap" data-k="pg">গ্রুপ সংখ্যা: ৬ ⬇️</text>
+    <text x="86" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626" class="tap" data-k="pg">পর্যায়: ৪ ➡️</text>
+    <rect x="148" y="46" width="104" height="122" rx="14" fill="#ffe4e6" stroke="#db2777" stroke-width="2.5"/>
+    <text x="164" y="68" font-size="15" font-weight="800" fill="#1e293b" class="tap" data-k="z">24</text>
+    <text x="236" y="68" text-anchor="end" font-size="15" font-weight="800" fill="#1e293b" class="tap" data-k="m">52</text>
+    <text x="200" y="115" text-anchor="middle" font-size="36" font-weight="800" fill="#9d174d" class="tap" data-k="s">Cr</text>
+    <text x="200" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Chromium</text>
+    <text x="200" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">ক্রোমিয়াম</text>
+
+    <g class="tap" data-k="z"><rect x="18" y="50" width="110" height="26" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="73" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">পারমাণবিক সংখ্যা →</text></g>
+    <g class="tap" data-k="m"><rect x="272" y="50" width="110" height="26" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="327" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">← পারমাণবিক ভর</text></g>
+    <g class="tap" data-k="s"><rect x="272" y="96" width="110" height="26" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="327" y="113" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">← মৌলের প্রতীক</text></g>
+    <g class="tap" data-k="pg"><rect x="272" y="140" width="110" height="26" rx="10" fill="#f3e8ff" stroke="#7c3aed"/><text x="327" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">← পর্যায় ও গ্রুপ</text></g>`;
+  $('crSvg').addEventListener('click', e => {
+    const t = e.target.closest('[data-k]');
+    if (!t) return;
+    const k = t.dataset.k;
+    seen.add(k); L.pop();
+    L.say($('crOut'), PARTS[k], 'good');
+    if (seen.size === 4) L.win('cr', 'মৌলের ঘরের ৪টি তথ্য চেনা জয়!');
+  });
+})();
+
+/* ---- 4. L.solve Drill ---- */
+L.solve($('solveMap'), [
+  {
+    q: 'পর্যায় সারণির <b>গ্রুপ ৩</b>-এ মোট কয়টি মৌল আছে? (Sc, Y + ১৫ ল্যান্থানাইড + ১৫ অ্যাকটিনাইড)',
+    ans: 32, unit: 'টি মৌল', placeholder: 'সংখ্যা লেখো...',
+    hint: '১ + ১ + ১৫ + ১৫ যোগ করো!',
+    work: 'গ্রুপ ৩-এ Sc (পর্যায় ৪), Y (পর্যায় ৫), ১৫টি ল্যান্থানাইড (পর্যায় ৬) ও ১৫টি অ্যাকটিনাইড (পর্যায় ৭) = <b>32টি</b> মৌল!'
+  },
+  {
+    q: 'পর্যায় সারণির <b>গ্রুপ ৪ থেকে গ্রুপ ১২</b> পর্যন্ত এই ৯টি গ্রুপে (প্রতিটিতে ৪টি করে) মোট কয়টি মৌল আছে?',
+    ans: 36, unit: 'টি মৌল', placeholder: 'সংখ্যা লেখো...',
+    hint: '৯ × ৪ কত হয়?',
+    work: 'গ্রুপ ৪ থেকে ১২ পর্যন্ত মোট ৯টি গ্রুপ এবং প্রতিটিতে ৪টি করে মৌল ⇒ 9 × 4 = <b>36টি</b> মৌল!'
+  },
+  {
+    q: 'ল্যান্থানাইড সারির মৌলগুলোর পারমাণবিক সংখ্যা 57 থেকে শুরু করে কত পর্যন্ত বিস্তৃত?',
+    ans: 71, unit: '', placeholder: 'শেষ Z লেখো...',
+    hint: '57 থেকে মোট 15টি মৌল: 57 + 15 − 1 = ?',
+    work: 'ল্যান্থানাইড সারিতে Z = 57 (La) থেকে <b>71</b> (Lu) পর্যন্ত মোট ১৫টি মৌল আছে।'
+  },
+  {
+    q: 'অ্যাকটিনাইড সারির মৌলগুলো পর্যায় সারণির কত নম্বর পর্যায় এবং কত নম্বর গ্রুপের অংশ? (পর্যায় নম্বর লেখো)',
+    ans: 7, unit: 'নম্বর পর্যায়', placeholder: 'যেমন 7',
+    hint: 'ল্যান্থানাইড ৬ নম্বর পর্যায়ে, তাহলে অ্যাকটিনাইড কত নম্বরে?',
+    work: 'অ্যাকটিনাইড সারি (Z = 89–103) হলো <b>7 নম্বর পর্যায়</b> ও 3 নম্বর গ্রুপের অংশ!'
+  }
+], 'slv2', 'মানচিত্র গণনা জয়!');
+
+/* ---- 5. Sorter Game ---- */
+L.sort($('sortMap'), {
+  key: 'srt2',
+  starLabel: 'পর্যায়-গ্রুপ সাজানো জয়!',
+  buckets: [
+    ['small', '🔹 ২–৮টি মৌল', '#2563eb'],
+    ['mid', '🔸 ১৮টি মৌল', '#d97706'],
+    ['big', '🔥 ৩২টি মৌল', '#7c3aed']
+  ],
+  items: [
+    ['পর্যায় ১ (H, He)', 'small', 'পর্যায় ১-এ মাত্র ২টি মৌল!', 'সবচেয়ে ছোট পর্যায়!'],
+    ['পর্যায় ২ ও পর্যায় ৩', 'small', 'পর্যায় ২ ও ৩-এ ৮টি করে মৌল!', 'আটটি করে মৌল থাকে।'],
+    ['গ্রুপ ১ (৭টি) ও গ্রুপ ১৮ (৭টি)', 'small', 'গ্রুপ ১ ও ১৮-তে ৭টি করে মৌল!', 'সাতটি মৌল।'],
+    ['পর্যায় ৪ (K থেকে Kr)', 'mid', 'পর্যায় ৪-এ মোট ১৮টি মৌল!', '৩d অরবিটাল যোগ হওয়ায় ১৮টি!'],
+    ['পর্যায় ৫ (Rb থেকে Xe)', 'mid', 'পর্যায় ৫-এও ১৮টি মৌল!', 'পর্যায় ৪-এর মতোই ১৮টি!'],
+    ['পর্যায় ৬ ও পর্যায় ৭', 'big', 'ল্যান্থানাইড/অ্যাকটিনাইডসহ ৩২টি করে মৌল!', '১৫টি f-ব্লক মৌল যোগ হয়েছে!'],
+    ['গ্রুপ ৩ (সবচেয়ে বড় গ্রুপ!)', 'big', 'গ্রুপ ৩-এ একাই আছে ৩২টি মৌল!', 'Sc, Y + ১৫ + ১৫ = ৩২!']
+  ]
+});
+
+/* ---- 6. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'আধুনিক পর্যায় সারণির সবচেয়ে বেশি মৌল আছে কোন গ্রুপে?',
+    ['গ্রুপ ৩ (৩২টি মৌল)', 'গ্রুপ ১ (৭টি মৌল)', 'গ্রুপ ১৮ (৭টি মৌল)', 'গ্রুপ ১৪ (৬টি মৌল)'],
+    'ল্যান্থানাইড (১৫টি) ও অ্যাকটিনাইড (১৫টি) গ্রুপ ৩-এর অংশ হওয়ায় গ্রুপ ৩-এ মোট ৩২টি মৌল আছে!',
+    'ল্যান্থানাইড ও অ্যাকটিনাইড সারি কোন গ্রুপের অন্তর্ভুক্ত?'
+  ],
+  [
+    'পর্যায় সারণির গ্রুপ ১৩ থেকে গ্রুপ ১৭ পর্যন্ত প্রত্যেকটি গ্রুপে কয়টি করে মৌল রয়েছে?',
+    ['৬টি করে', '৪টি করে', '৭টি করে', '৮টি করে'],
+    'বই পৃ. ৬৫: গ্রুপ ১৩ থেকে ১৭ পর্যন্ত প্রত্যেকটিতে ৬টি করে মৌল আছে (পর্যায় ২ থেকে ৭)!',
+    'পর্যায় ১-এ গ্রুপ ১৩–১৭ ফাঁকা, তাই ৭ − ১ = ?'
+  ],
+  [
+    'পারমাণবিক সংখ্যা ৮৯ থেকে ১০৩ পর্যন্ত ১৫টি মৌলকে কী বলা হয়?',
+    ['অ্যাকটিনাইড সারির মৌল', 'ল্যান্থানাইড সারির মৌল', 'ক্ষার ধাতু', 'হ্যালোজেন মৌল'],
+    'Z = ৮৯ (Ac) থেকে ১০৩ (Lr) পর্যন্ত ১৫টি মৌলকে অ্যাকটিনাইড সারি বলা হয় (পর্যায় ৭, গ্রুপ ৩)!',
+    '৫৭–৭১ হলো ল্যান্থানাইড, তাহলে ৮৯–১০৩ কী?'
+  ],
+  [
+    'একই পর্যায়ের বাম থেকে ডানে গেলে এবং একই গ্রুপে মৌলগুলোর ধর্ম কেমন হয়?',
+    ['বাম→ডানে ক্রমান্বয়ে পরিবর্তিত হয়; একই গ্রুপে প্রায় একই হয়', 'বাম→ডানে একই থাকে; একই গ্রুপে পরিবর্তিত হয়', 'উভয় দিকেই একই থাকে', 'কোনো নির্দিষ্ট নিয়ম নেই'],
+    'বই পৃ. ৬৫: একই পর্যায়ের বাম থেকে ডানে ধর্ম ক্রমান্বয়ে বদলায়, আর একই গ্রুপের মৌলের ভৌত ও রাসায়নিক ধর্ম প্রায় একই হয়!',
+    'গ্রুপ ১-এর সব ধাতু একই রকম, কিন্তু পর্যায় ৩-এ Na ধাতু আর Cl অধাতু!'
+  ]
+], 'q2', 'মানচিত্র কুইজ জয়!');
+</script>
+</body>
+</html>

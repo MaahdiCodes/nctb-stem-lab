@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: পর্যায় সারণির ইতিহাস (ল্যাভয়সিয়ে → মোসলে)</title>
+<!--#common-->
+<style>
+  .era-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+  .era-tabs button { min-height: 44px; font-size: 0.82rem; padding: 6px 4px; line-height: 1.25; }
+  .tri-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .tri-tabs button { min-height: 44px; font-size: 0.9rem; }
+  .piano { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 10px 0; }
+  .pkey {
+    padding: 10px 4px; border-radius: 14px; border: 2px solid #c4b5fd; background: #fff;
+    color: var(--ink); font-weight: 700; text-align: center; cursor: pointer;
+    box-shadow: 0 3px 0 #ddd6fe; transition: transform 0.12s, background 0.15s;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pkey small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .pkey.hi, .pkey.hi:hover:not(:disabled) { background: #fef3c7; border-color: #f59e0b; color: #92400e; transform: translateY(-2px); }
+  .pkey.match, .pkey.match:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .slow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 0.86rem; cursor: pointer; color: var(--ink); }
+  .slow-pill.on, .slow-pill.on:hover:not(:disabled) { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  @media (max-width: 560px) {
+    .era-tabs { grid-template-columns: repeat(3, 1fr); }
+    .piano { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">📜 ধাপ ১ · পর্যায় সারণির জন্মগল্প (বই পৃ. ৫৯, ৬১, ৬৪)</span>
+  <h2>১১৮টি মৌল মনে রাখব কীভাবে? বিজ্ঞানীদের ৫টি ধাপ!</h2>
+  <div class="coach">
+    <div class="coach-face">🧭</div>
+    <div class="coach-body">
+      ২০১৬ সাল পর্যন্ত পৃথিবীতে মোট <b>১১৮টি মৌলিক পদার্থ</b> আবিষ্কৃত ও <b>IUPAC</b> (International Union of Pure and Applied Chemistry) কর্তৃক স্বীকৃত হয়েছে! এতগুলো মৌলের ধর্ম আলাদা করে মুখস্থ করা অসম্ভব — তাই প্রায় ২৩০ বছর ধরে ৫ জন মহাবিজ্ঞানী মিলে একই ধর্মের মৌলগুলোকে এক ছকে সাজিয়েছেন। নিচের প্রতিটি যুগে চাপ দিয়ে টাইম-মেশিন চালাও!
+    </div>
+  </div>
+  <div class="era-tabs" id="eraTabs">
+    <button class="on" data-e="0">১৭৮৯<br>ল্যাভয়সিয়ে</button>
+    <button data-e="1">১৮২৯<br>ডোবেরাইনার</button>
+    <button data-e="2">১৮৬৪<br>নিউল্যান্ড</button>
+    <button data-e="3">১৮৬৯<br>মেন্ডেলিফ</button>
+    <button data-e="4">১৯১৩<br>মোসলে</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="eraPill">🕰️ ১৭৮৯ সাল · অঁতোয়ান ল্যাভয়সিয়ে (৩৩টি মৌল)</div>
+    <svg id="eraSvg" viewBox="0 0 400 205" aria-label="পর্যায় সারণির ইতিহাস টাইমলাইন"></svg>
+  </div>
+  <div class="box info" id="eraOut">👆 ৫ জন বিজ্ঞানীর সবাইকে ঘুরে দেখো এবং ★ জিতে নাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ ধাপ ২ · ডোবেরাইনারের ত্রয়ী ও নিউল্যান্ডের অষ্টক ল্যাব (পৃ. ৬১)</span>
+  <h2>পাল্লায় মাপো ত্রয়ীসূত্র, আর সুরে বাজাও অষ্টক সূত্র!</h2>
+  <p><b>ডোবেরাইনার (১৮২৯):</b> তিনটি একই ধর্মের মৌলকে পারমাণবিক ভরের ক্রমে সাজালে <b>মাঝের মৌলের ভর = (প্রথম + তৃতীয়) ÷ ২</b> বা তার কাছাকাছি হয়! প্রথম ত্রয়ী ছিল <b>Cl, Br, I</b>। নিচে ৩টি ত্রয়ী পরীক্ষা করো:</p>
+  <div class="tri-tabs" id="triTabs">
+    <button class="on" data-t="0">🧪 Cl – Br – I (প্রথম ত্রয়ী!)</button>
+    <button data-t="1">⚡ Li – Na – K</button>
+    <button data-t="2">🪨 Ca – Sr – Ba</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="triPill">⚖️ প্রথম ত্রয়ী: (Cl + I) ÷ ২ ≈ Br!</div>
+    <svg id="triSvg" viewBox="0 0 400 185" aria-label="ডোবেরাইনারের ত্রয়ীসূত্র পাল্লা"></svg>
+  </div>
+  <div class="box info" id="triOut">👆 তিনটি ত্রয়ী পাল্লাতেই চাপ দিয়ে গড় ভর যাচাই করো!</div>
+
+  <h3 style="margin:18px 0 6px">🎹 নিউল্যান্ডের অষ্টক সূত্র (১৮৬৪): গানের সা-রে-গা-মা!</h3>
+  <p>পারমাণবিক ভরের ছোট থেকে বড় ক্রমে সাজালে যেকোনো মৌলের ধর্ম তার <b>অষ্টম মৌলের</b> সাথে মিলে যায় (১ম → ৮ম)! নিচে ১ম মৌল <b>Li</b> বা ২য় মৌল <b>Be</b>-তে চাপ দিয়ে তার অষ্টম যমজ খুঁজে নাও:</p>
+  <div class="piano" id="piano"></div>
+  <div class="box info" id="octOut">👆 উপরের যেকোনো মৌলে (Li, Be, B, C, N, O, F) চাপ দাও — দেখো তার ৮ম মৌল কীভাবে জ্বলে ওঠে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 ধাপ ৩ · মেন্ডেলিফের ফাঁকা ঘর ও Ar–K রহস্য সমাধান (পৃ. ৬১, ৬৪)</span>
+  <h2>মেন্ডেলিফের (১৮৬৯) অদ্ভুত সমস্যা আর মোসলের (১৯১৩) জাদু!</h2>
+  <p>মেন্ডেলিফ তাঁর সময়ের <b>৬৩টি আবিষ্কৃত মৌল</b> (+ ৪টি অনাবিষ্কৃত মৌলের ফাঁকা ঘর) নিয়ে <b>১২টি আনুভূমিক সারি ও ৮টি খাড়া কলামে</b> পারমাণবিক <b>ভর</b> অনুসারে সাজান। কিন্তু একটা বিপদ দেখা দিল: <b>আর্গন (ভর ৪০)</b> এবং <b>পটাশিয়াম (ভর ৩৯)</b>! নিচে দুই নিয়মেই সাজিয়ে দেখো কী ঘটে:</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="arkPill">⚠️ মেন্ডেলিফের ভর নিয়ম: ভর ৩৯ আগে, ভর ৪০ পরে — কিন্তু গ্রুপ এলোমেলো!</div>
+    <svg id="arkSvg" viewBox="0 0 400 225" aria-label="মেন্ডেলিফের Ar ও K ত্রুটি এবং মোসলের সমাধান"></svg>
+  </div>
+  <div class="row">
+    <button id="massMode">⚖️ পারমাণবিক ভর (মেন্ডেলিফ ১৮৬৯)</button>
+    <button class="fill" id="zMode">✨ পারমাণবিক সংখ্যা Z (মোসলে ১৯১৩)</button>
+    <button class="slow-pill" id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+  </div>
+  <div class="box info" id="arkOut">👆 <b>পারমাণবিক সংখ্যা Z (মোসলে ১৯১৩)</b> বাটনে চাপ দিয়ে Ar ও K-এর জাদুকরী অদলবদল দেখো!</div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মেন্ডেলিফের ভবিষ্যদ্বাণী ও মোসলের এক্স-রে সূত্র!</summary>
+    <div class="bridge-body">
+      <span class="bridge-tag">HSC + ভার্সিটি ফাউন্ডেশন</span>
+      <b>১. মেন্ডেলিফের ৪টি ফাঁকা ঘরের চমৎকার ভবিষ্যদ্বাণী:</b> মেন্ডেলিফ অনাবিষ্কৃত মৌলগুলোর নাম দিয়েছিলেন সংস্কৃত সংখ্যা ‘একা’ (এক) দিয়ে — <b>একা-বোরন</b> (পরে আবিষ্কৃত হলো <b>স্ক্যান্ডিয়াম, Sc</b>), <b>একা-অ্যালুমিনিয়াম</b> (<b>গ্যালিয়াম, Ga</b>), <b>একা-সিলিকন</b> (<b>জার্মেনিয়াম, Ge</b>) এবং <b>একা-ম্যাঙ্গানিজ</b> (<b>টেকনেসিয়াম, Tc</b>)! এদের ঘনত্ব, গলনাঙ্ক ও অক্সাইডের সংকেত প্রায় হুবহু মিলে গিয়েছিল!<br>
+      <b>২. মোসলে কীভাবে Z আবিষ্কার করলেন?</b> ১৯১৩ সালে মাত্র ২৫ বছর বয়সী হেনরি মোসলে বিভিন্ন ধাতুর ওপর ক্যাথোড রশ্মি ফেলে নির্গত <b>X-ray-এর কম্পাঙ্ক (ν)</b> মাপেন এবং দেখেন <b>√ν = a(Z − b)</b> — অর্থাৎ পারমাণবিক ভর নয়, নিউক্লিয়াসের প্রোটন সংখ্যা <b>Z</b>-ই মৌলের আসল পরিচয়! (Te=127.6 ও I=126.9 এবং Co=58.9 ও Ni=58.7-এর ত্রুটিও Z দিয়ে ঠিক হয়ে যায়!)
+    </div>
+  </details>
+</section>
+
+<section>
+  <span class="step-badge">✍️ ধাপ ৪ · হাতে-কলমে গণনা ও সাল-সংখ্যা যাচাই</span>
+  <h2>নিজে হিসাব করে উত্তর লেখো!</h2>
+  <div id="solveHist"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৫ · ৫ জন বিজ্ঞানীকে কালানুক্রমে সাজাও</span>
+  <h2>১৭৮৯ থেকে ১৯১৩ — কে আগে, কে পরে?</h2>
+  <div id="ordHist"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৬ · নিজেকে যাচাই করো</span>
+  <h2>পর্যায় সারণির ইতিহাস কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৭ · এবার তুমি শিক্ষক</span>
+  <h2>পরীক্ষার ২টি সেরা জ্ঞানমূলক ও অনুধাবনমূলক প্রশ্ন!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বই সৃজনশীল ২-ক):</b> আধুনিক পর্যায় সূত্রটি লেখো।</div>
+    <div class="back"><b>আধুনিক পর্যায় সূত্র (মোসলে, ১৯১৩):</b> “মৌলসমূহের ভৌত ও রাসায়নিক ধর্মাবলি তাদের <b>পারমাণবিক সংখ্যা (Z)</b> বৃদ্ধির সাথে পর্যায়ক্রমে আবর্তিত হয়।”<br>(মেন্ডেলিফের ১৮৬৯ সালের মূল সূত্রে ‘পারমাণবিক সংখ্যা’-র বদলে ছিল ‘পারমাণবিক ভর’!)</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> পারমাণবিক ভর বেশি হওয়া সত্ত্বেও আর্গন (Ar) কেন পটাশিয়াম (K)-এর আগে বসে?</div>
+    <div class="back">আর্গনের পারমাণবিক ভর <b>40</b> ও পটাশিয়ামের ভর <b>39</b>। মেন্ডেলিফের ভর-নিয়মে এটি ত্রুটি ছিল। কিন্তু আধুনিক পর্যায় সারণি <b>পারমাণবিক সংখ্যা (Z)</b> অনুসারে সাজানো — আর্গনের Z = <b>18</b> (নিষ্ক্রিয় গ্যাস, গ্রুপ ১৮) এবং পটাশিয়ামের Z = <b>19</b> (ক্ষার ধাতু, গ্রুপ ১)। যেহেতু 18 &lt; 19, তাই Ar স্বাভাবিকভাবেই K-এর আগে বসে!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🗺️</div>
+    <div class="coach-body">
+      <b>ইতিহাস পুরো দখলে!</b><br>
+      এবার পাঠ ২-এ আমরা ঘুরে দেখব <b>১১৮টি মৌলের আধুনিক পর্যায় সারণির মানচিত্র</b> — ৭টি পর্যায় আর ১৮টি গ্রুপের প্রতিটি ঘরের হিসাব!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l1', tag: 'অধ্যায় ৪ · ভিত্তি পাঠ ১', title: 'ইতিহাস: ল্যাভয়সিয়ে → মোসলে', color: '#7c3aed', maxStars: 5, next: 'lesson-01b-table-architecture.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. 5 Scientists Interactive Timeline ---- */
+(() => {
+  const ERAS = [
+    {
+      year: '১৭৮৯', name: 'ল্যাভয়সিয়ে', count: '৩৩টি মৌল', col: '#0f766e', bg: '#f0fdfa',
+      rule: 'ধাতু ও অধাতু — এই ২ ভাগে ভাগ করেন',
+      detail: '১৭৮৯ সালে অঁতোয়ান ল্যাভয়সিয়ে মাত্র <b>৩৩টি মৌল</b> নিয়ে ছক তৈরির কাজ শুরু করেন। তিনি অক্সিজেন, নাইট্রোজেন, হাইড্রোজেন, ফসফরাস, মার্কারি, জিংক ও সালফার ইত্যাদি মৌলকে <b>ধাতু ও অধাতু</b> — এই দুই ভাগে ভাগ করেন!',
+      art: `<rect x="34" y="62" width="150" height="92" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+            <text x="109" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#1e40af">⚙️ ধাতু</text>
+            <text x="109" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Zn (জিংক), Hg (মার্কারি)</text>
+            <text x="109" y="136" text-anchor="middle" font-size="11" fill="#475569">চকচকে, পরিবাহী</text>
+            <rect x="216" y="62" width="150" height="92" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+            <text x="291" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">☁️ অধাতু</text>
+            <text x="291" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">O, N, H, P, S</text>
+            <text x="291" y="136" text-anchor="middle" font-size="11" fill="#475569">প্রথম শ্রেণিবিন্যাস!</text>`
+    },
+    {
+      year: '১৮২৯', name: 'ডোবেরাইনার', count: 'ত্রয়ীসূত্র (৩টি করে)', col: '#2563eb', bg: '#eff6ff',
+      rule: 'মাঝের ভর ≈ (১ম + ৩য়) ÷ ২',
+      detail: '১৮২৯ সালে বিজ্ঞানী <b>ডোবেরাইনার</b> লক্ষ্য করেন ৩টি করে একই ধর্মের মৌলকে পারমাণবিক ভরের ক্রমে সাজালে ২য় মৌলের ভর ১ম ও ৩য় মৌলের ভরের গড়ের সমান বা কাছাকাছি! তিনি <b>Cl, Br, I</b>-কে প্রথম ত্রয়ী হিসেবে চিহ্নিত করেন।',
+      art: `<rect x="40" y="64" width="88" height="86" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+            <text x="84" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">Cl</text>
+            <text x="84" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">ভর ৩৫.৫</text>
+            <rect x="156" y="54" width="88" height="96" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+            <text x="200" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#b45309">Br</text>
+            <text x="200" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">ভর ৮০</text>
+            <text x="200" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">গড় = ৮১.২৫</text>
+            <rect x="272" y="64" width="88" height="86" rx="14" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.2"/>
+            <text x="316" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#6d28d9">I</text>
+            <text x="316" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">ভর ১২৭</text>`
+    },
+    {
+      year: '১৮৬৪', name: 'নিউল্যান্ড', count: 'অষ্টক সূত্র (৮ম মিল)', col: '#db2777', bg: '#fdf2f8',
+      rule: 'প্রতি ৮ম মৌলে ধর্মের পুনরাবৃত্তি!',
+      detail: '১৮৬৪ সালে <b>জন নিউল্যান্ড</b> অষ্টক সূত্র দেন: পারমাণবিক ভরের ছোট থেকে বড় ক্রমে সাজালে যেকোনো মৌলের ধর্ম তার <b>অষ্টম (৮ম) মৌলের</b> সাথে মিলে যায় — ঠিক সংগীতের ৮ম স্বর ‘সা’-এর মতো!',
+      art: `<g>${['Li','Be','B','C','N','O','F','Na'].map((s,i)=>`
+            <rect x="${20+i*46}" y="68" width="40" height="76" rx="10" fill="${i===0||i===7?'#fce7f3':'#fff'}" stroke="${i===0||i===7?'#db2777':'#cbd5e1'}" stroke-width="${i===0||i===7?2.5:1.5}"/>
+            <text x="${40+i*46}" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">${BN(i+1)}</text>
+            <text x="${40+i*46}" y="120" text-anchor="middle" font-size="15" font-weight="800" fill="${i===0||i===7?'#be185d':'#1e293b'}">${s}</text>`).join('')}
+            <path d="M40 62 Q200 28 362 62" fill="none" stroke="#db2777" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <text x="200" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be185d">১ম (Li) ও ৮ম (Na)-এর ধর্ম একই!</text></g>`
+    },
+    {
+      year: '১৮৬৯', name: 'মেন্ডেলিফ', count: '৬৩ আবিষ্কৃত + ৪ ফাঁকা', col: '#ea580c', bg: '#fff7ed',
+      rule: '১২ সারি × ৮ কলাম · পারমাণবিক ভর',
+      detail: '১৮৬৯ সালে রাশিয়ান বিজ্ঞানী <b>দিমিত্রি মেন্ডেলিফ</b> ৬৩টি আবিষ্কৃত মৌল ও ৪টি অনাবিষ্কৃত মৌলের ফাঁকা ঘর নিয়ে <b>১২টি আনুভূমিক সারি ও ৮টি খাড়া কলামের</b> পর্যায় সারণি তৈরি করেন! তাঁর ভবিষ্যদ্বাণী করা মৌলগুলো পরে সত্যি সত্যি আবিষ্কৃত হয়!',
+      art: `<rect x="44" y="54" width="312" height="104" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2"/>
+            <text x="200" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">🇷🇺 মেন্ডেলিফের সারণি (১৮৬৯)</text>
+            <text x="200" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c2d12">৬৩টি মৌল · ১২টি সারি · ৮টি কলাম</text>
+            <rect x="82" y="118" width="66" height="26" rx="8" fill="#fff" stroke="#ea580c" stroke-dasharray="4 3"/>
+            <text x="115" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">? (Sc)</text>
+            <rect x="167" y="118" width="66" height="26" rx="8" fill="#fff" stroke="#ea580c" stroke-dasharray="4 3"/>
+            <text x="200" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">? (Ga)</text>
+            <rect x="252" y="118" width="66" height="26" rx="8" fill="#fff" stroke="#ea580c" stroke-dasharray="4 3"/>
+            <text x="285" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">? (Ge)</text>`
+    },
+    {
+      year: '১৯১৩', name: 'হেনরি মোসলে', count: '১১৮ মৌল (IUPAC)', col: '#7c3aed', bg: '#f5f3ff',
+      rule: 'পারমাণবিক সংখ্যা (Z) = আধুনিক সূত্র!',
+      detail: '১৯১৩ সালে <b>হেনরি মোসলে</b> পারমাণবিক ভরের বদলে <b>পারমাণবিক সংখ্যা (Z)</b> অনুসারে সাজানোর প্রস্তাব দেন! এতে Ar(18) ও K(19)-এর ত্রুটি দূর হয়। বর্তমানে <b>IUPAC</b> স্বীকৃত <b>১১৮টি মৌল</b> নিয়েই আধুনিক পর্যায় সারণি!',
+      art: `<rect x="44" y="54" width="312" height="104" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+            <text x="200" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#4c1d95">✨ আধুনিক পর্যায় সারণি (১৯১৩ → আজ)</text>
+            <text x="200" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">ভিত্তি: পারমাণবিক সংখ্যা (Z) ও ইলেকট্রন বিন্যাস</text>
+            <text x="200" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">৭টি পর্যায় × ১৮টি গ্রুপ = মোট ১১৮টি মৌল (IUPAC)</text>`
+    }
+  ];
+  const seen = new Set();
+  function showEra(i) {
+    seen.add(i);
+    const e = ERAS[i];
+    document.querySelectorAll('#eraTabs button').forEach((b, k) => b.classList.toggle('on', k === i));
+    $('eraPill').textContent = `🕰️ ${e.year} সাল · ${e.name} (${e.count})`;
+    $('eraSvg').innerHTML = `
+      <rect x="10" y="10" width="380" height="185" rx="18" fill="${e.bg}" stroke="${e.col}" stroke-width="2"/>
+      <rect x="75" y="18" width="250" height="24" rx="12" fill="${e.col}"/>
+      <text x="200" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${e.year} · ${e.name} — ${e.rule}</text>
+      ${e.art}
+      <text x="200" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">দেখা হয়েছে: ${BN(seen.size)} / ৫ জন বিজ্ঞানী</text>`;
+    L.say($('eraOut'), e.detail, seen.size === 5 ? 'good' : 'info');
+    if (seen.size === 5) L.win('era', '৫ বিজ্ঞানীর ইতিহাস আয়ত্ত!');
+  }
+  document.querySelectorAll('#eraTabs button').forEach(b => b.onclick = () => { L.pop(); showEra(+b.dataset.e); });
+  showEra(0);
+})();
+
+/* ---- 2. Dobereiner Triad Lab & Newlands Octave Piano ---- */
+(() => {
+  const TRI = [
+    { a: ['Cl', 35.5], b: ['Br', 80], c: ['I', 127], avg: 81.25, note: 'বই পৃ. ৬১: ক্লোরিন (35.5), ব্রোমিন (80) ও আয়োডিন (127) — ডোবেরাইনারের চিহ্নিত প্রথম ত্রয়ী!' },
+    { a: ['Li', 7], b: ['Na', 23], c: ['K', 39], avg: 23, note: 'ক্ষার ধাতুর নিখুঁত ত্রয়ী! (7 + 39) ÷ 2 = 23, যা সোডিয়ামের (Na) ভরের হুবহু সমান!' },
+    { a: ['Ca', 40], b: ['Sr', 88], c: ['Ba', 137], avg: 88.5, note: 'মৃৎক্ষার ধাতুর ত্রয়ী! (40 + 137) ÷ 2 = 88.5 ≈ স্ট্রনসিয়ামের (Sr) ভর 88!' }
+  ];
+  const seenT = new Set();
+  function showTri(i) {
+    seenT.add(i);
+    const t = TRI[i];
+    document.querySelectorAll('#triTabs button').forEach((b, k) => b.classList.toggle('on', k === i));
+    $('triPill').textContent = `⚖️ (${t.a[0]} ${BN(t.a[1])} + ${t.c[0]} ${BN(t.c[1])}) ÷ ২ = ${BN(t.avg)} ≈ ${t.b[0]} (${BN(t.b[1])})`;
+    $('triSvg').innerHTML = `
+      <rect x="10" y="10" width="380" height="165" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <polygon points="200,118 184,154 216,154" fill="#7c3aed"/>
+      <rect x="52" y="112" width="296" height="8" rx="4" fill="#6d28d9"/>
+      <g transform="translate(86,62)">
+        <circle r="30" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text y="-3" text-anchor="middle" font-size="18" font-weight="800" fill="#1e40af">${t.a[0]}</text>
+        <text y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">ভর ${BN(t.a[1])}</text>
+      </g>
+      <g transform="translate(200,56)">
+        <circle r="34" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+        <text y="-6" text-anchor="middle" font-size="20" font-weight="800" fill="#b45309">${t.b[0]}</text>
+        <text y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">বাস্তব: ${BN(t.b[1])}</text>
+        <text y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">গড়: ${BN(t.avg)}</text>
+      </g>
+      <g transform="translate(314,62)">
+        <circle r="30" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.5"/>
+        <text y="-3" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9">${t.c[0]}</text>
+        <text y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">ভর ${BN(t.c[1])}</text>
+      </g>
+      <text x="200" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">সূত্র: মাঝের মৌলের ভর ≈ (১ম + ৩য়) ÷ ২</text>`;
+    L.say($('triOut'), `⚖️ <b>${t.a[0]}–${t.b[0]}–${t.c[0]}:</b> (${BN(t.a[1])} + ${BN(t.c[1])}) ÷ ২ = <b>${BN(t.avg)}</b> ≈ ${t.b[0]}-এর ভর <b>${BN(t.b[1])}</b>! ${t.note}`, 'good');
+    if (seenT.size === 3) L.win('tri', 'ত্রয়ীসূত্র ল্যাব জয়!');
+  }
+  document.querySelectorAll('#triTabs button').forEach(b => b.onclick = () => { L.pop(); showTri(+b.dataset.t); });
+  showTri(0);
+
+  /* Newlands Piano (14 elements so 1..7 map cleanly to 8..14!) */
+  const OCT = [
+    ['Li','সা (১)',7], ['Be','রে (২)',9], ['B','গা (৩)',11], ['C','মা (৪)',12],
+    ['N','পা (৫)',14], ['O','ধা (৬)',16], ['F','নি (৭)',19], ['Na','সা (৮)',23],
+    ['Mg','রে (৯)',24], ['Al','গা (১০)',27], ['Si','মা (১১)',28], ['P','পা (১২)',31],
+    ['S','ধা (১৩)',32], ['Cl','নি (১৪)',35.5]
+  ];
+  const NOTES = [262, 294, 330, 349, 392, 440, 494, 523];
+  const piano = $('piano');
+  const btns = OCT.map(([sym, note, m], idx) => {
+    const b = L.h('button', 'pkey', `${sym}<small>${note}</small>`);
+    b.onclick = () => {
+      btns.forEach(x => x.classList.remove('hi', 'match'));
+      const pair = idx < 7 ? idx + 7 : idx - 7;
+      b.classList.add('hi');
+      btns[pair].classList.add('match');
+      L.tone([NOTES[idx % 7], NOTES[(idx % 7) + 1] || 523], 'triangle', 0.1, 0.11);
+      const a = OCT[Math.min(idx, pair)], c = OCT[Math.max(idx, pair)];
+      L.say($('octOut'), `🎹 <b>নিউল্যান্ডের অষ্টক মিল!</b> <b>${a[0]}</b> (ভর ${BN(a[2])}) থেকে গুনে ৮ম মৌল <b>${c[0]}</b> (ভর ${BN(c[2])}) — দুজনের রাসায়নিক ধর্ম একই রকম! (তখন নিষ্ক্রিয় গ্যাস He, Ne, Ar আবিষ্কৃত হয়নি!)`, 'good');
+    };
+    piano.append(b);
+    return b;
+  });
+})();
+
+/* ---- 3. Mendeleev vs Moseley Ar-K Choreographed Swap ---- */
+(() => {
+  let slow = false, mode = 'mass', anim = null;
+  $('slowBtn').onclick = () => {
+    slow = !slow;
+    $('slowBtn').classList.toggle('on', slow);
+    $('slowBtn').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+    L.pop();
+  };
+
+  const svg = $('arkSvg');
+  function renderStatic(m) {
+    mode = m;
+    $('massMode').classList.toggle('fill', m === 'mass');
+    $('zMode').classList.toggle('fill', m === 'z');
+    const isZ = m === 'z';
+    $('arkPill').textContent = isZ
+      ? '✅ মোসলের Z নিয়ম: Ar (Z=18) গ্রুপ ১৮-এ, K (Z=19) গ্রুপ ১-এ — ১০০% মিল!'
+      : '⚠️ মেন্ডেলিফের ভর নিয়ম: K (ভর ৩৯) আগে বসালে নিষ্ক্রিয় গ্যাসের ঘরে ক্ষার ধাতু ঢুকে পড়ে!';
+
+    const leftEl = isZ ? { s: 'Ar', z: 18, mass: 40, grp: 'নিষ্ক্রিয় গ্যাস (G18)', col: '#0284c7', bg: '#e0f2fe', ok: true }
+                       : { s: 'K', z: 19, mass: 39, grp: 'ক্ষার ধাতু (ভুল ঘর!)', col: '#dc2626', bg: '#fee2e2', ok: false };
+    const rightEl = isZ ? { s: 'K', z: 19, mass: 39, grp: 'ক্ষার ধাতু (G1)', col: '#16a34a', bg: '#dcfce7', ok: true }
+                        : { s: 'Ar', z: 18, mass: 40, grp: 'নিষ্ক্রিয় গ্যাস (ভুল ঘর!)', col: '#dc2626', bg: '#fee2e2', ok: false };
+
+    svg.innerHTML = `
+      <rect x="10" y="10" width="380" height="205" rx="18" fill="${isZ ? '#f0fdf4' : '#fef2f2'}" stroke="${isZ ? '#86efac' : '#fca5a5'}" stroke-width="2"/>
+      <!-- Slot headers -->
+      <rect x="34" y="24" width="148" height="28" rx="10" fill="#e0f2fe" stroke="#38bdf8"/>
+      <text x="108" y="43" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">ঘর ১: নিষ্ক্রিয় গ্যাস (Ne-এর নিচে)</text>
+      <rect x="218" y="24" width="148" height="28" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="292" y="43" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">ঘর ২: ক্ষার ধাতু (Na-এর নিচে)</text>
+
+      <!-- Cards -->
+      <g id="cardL" transform="translate(108,118)">
+        <rect x="-66" y="-52" width="132" height="104" rx="16" fill="${leftEl.bg}" stroke="${leftEl.col}" stroke-width="2.5"/>
+        <text y="-14" text-anchor="middle" font-size="26" font-weight="800" fill="${leftEl.col}">${leftEl.s}</text>
+        <text y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Z = ${BN(leftEl.z)} · ভর = ${BN(leftEl.mass)}</text>
+        <text y="34" text-anchor="middle" font-size="11" font-weight="800" fill="${leftEl.col}">${leftEl.ok ? '✅ ' : '❌ '}${leftEl.grp}</text>
+      </g>
+      <g id="cardR" transform="translate(292,118)">
+        <rect x="-66" y="-52" width="132" height="104" rx="16" fill="${rightEl.bg}" stroke="${rightEl.col}" stroke-width="2.5"/>
+        <text y="-14" text-anchor="middle" font-size="26" font-weight="800" fill="${rightEl.col}">${rightEl.s}</text>
+        <text y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Z = ${BN(rightEl.z)} · ভর = ${BN(rightEl.mass)}</text>
+        <text y="34" text-anchor="middle" font-size="11" font-weight="800" fill="${rightEl.col}">${rightEl.ok ? '✅ ' : '❌ '}${rightEl.grp}</text>
+      </g>
+      <g id="arkFx"></g>
+      <text x="200" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="${isZ ? '#166534' : '#991b1b'}">${isZ ? '✨ Z = ১৮ < ১৯ → ধর্ম ও ক্রম দুটোই ১০০% নিখুঁত!' : '⚠️ ভর ৩৯ < ৪০ হলেও ধর্ম মেলে না — এটিই মেন্ডেলিফের ত্রুটি!'}</text>`;
+  }
+
+  function runSwap(targetMode) {
+    if (anim) anim.stop();
+    if (targetMode === mode) { renderStatic(targetMode); return; }
+    const fx = svg.querySelector('#arkFx'), cL = svg.querySelector('#cardL'), cR = svg.querySelector('#cardR');
+    if (!cL || !cR) { renderStatic(targetMode); return; }
+    L.pop();
+    const ch = M.choreo(() => slow);
+    anim = ch;
+    ch.track(M.flyArc(cL, { x: 108, y: 118 }, { x: 292, y: 118 }, { duration: 750, arc: 48, trail: fx, color: '#7c3aed', endColor: '#16a34a', slow }));
+    ch.track(M.flyArc(cR, { x: 292, y: 118 }, { x: 108, y: 118 }, { duration: 750, arc: -48, trail: fx, color: '#0284c7', endColor: '#16a34a', slow, onDone: () => {
+      renderStatic(targetMode);
+      const fx2 = svg.querySelector('#arkFx');
+      if (targetMode === 'z') {
+        M.burst(fx2, 108, 118, { count: 12, colors: ['#38bdf8', '#7c3aed', '#22c55e'] });
+        M.burst(fx2, 292, 118, { count: 12, colors: ['#22c55e', '#f59e0b', '#7c3aed'] });
+        L.win('ark', 'মোসলের Ar–K সমাধান জয়!');
+        L.say($('arkOut'), '🎉 <b>সমস্যার সমাধান!</b> মোসলে ১৯১৩ সালে পারমাণবিক সংখ্যা (Z) ব্যবহার করে দেখালেন: Ar-এর <b>Z = ১৮</b> এবং K-এর <b>Z = ১৯</b>। তাই Ar ঠিকই K-এর আগে নিষ্ক্রিয় গ্যাস গ্রুপে বসে, আর K বসে ক্ষার ধাতুর গ্রুপে!', 'good');
+      } else {
+        L.say($('arkOut'), '⚠️ <b>মেন্ডেলিফের ভর-ত্রুটি দেখলে?</b> ভর ৩৯ < ৪০ হওয়ায় K-কে আগে বসালে তীব্র সক্রিয় ক্ষার ধাতু K গিয়ে বসে নিষ্ক্রিয় গ্যাস Ne-এর নিচে — যা একদম ভুল!', 'warn');
+      }
+    }}));
+  }
+
+  $('massMode').onclick = () => runSwap('mass');
+  $('zMode').onclick = () => runSwap('z');
+  renderStatic('mass');
+})();
+
+/* ---- 4. L.solve Active Calculation & Fact Drill ---- */
+L.solve($('solveHist'), [
+  {
+    q: 'ডোবেরাইনারের ত্রয়ীসূত্র অনুযায়ী প্রথম মৌল Li-এর ভর <b>7</b> এবং তৃতীয় মৌল K-এর ভর <b>39</b> হলে, মাঝের মৌল Na-এর পারমাণবিক ভর কত?',
+    ans: 23,
+    unit: '',
+    placeholder: 'সংখ্যা লেখো...',
+    hint: '(7 + 39) ÷ 2 হিসাব করো!',
+    work: '(7 + 39) ÷ 2 = 46 ÷ 2 = <b>23</b> (সোডিয়ামের পারমাণবিক ভর!)।'
+  },
+  {
+    q: 'ডোবেরাইনারের প্রথম ত্রয়ী Cl (ভর 35.5) ও I (ভর 127)-এর গড় পারমাণবিক ভর কত? (দশমিক সংখ্যা লেখো)',
+    ans: 81.25,
+    tol: 0.3,
+    placeholder: 'যেমন 81.25',
+    hint: '(35.5 + 127) ÷ 2 করো!',
+    work: '(35.5 + 127) ÷ 2 = 162.5 ÷ 2 = <b>81.25</b> (যা ব্রোমিন Br-এর ভর 80-এর কাছাকাছি!)।'
+  },
+  {
+    q: 'মেন্ডেলিফ (১৮৬৯) তখন পর্যন্ত আবিষ্কৃত মোট কয়টি মৌল নিয়ে তাঁর পর্যায় সারণি তৈরি করেন?',
+    ans: 63,
+    unit: 'টি মৌল',
+    placeholder: 'সংখ্যা লেখো...',
+    hint: '৬৩টি আবিষ্কৃত মৌল (+ ৪টি অনাবিষ্কৃত ফাঁকা ঘর)!',
+    work: '১৮৬৯ সালে মেন্ডেলিফ <b>63টি</b> আবিষ্কৃত মৌল (ও ৪টি অনাবিষ্কৃত মৌলের ফাঁকা ঘর) নিয়ে ১২টি সারি ও ৮টি কলামের সারণি তৈরি করেন।'
+  },
+  {
+    q: 'আন্তর্জাতিক সংস্থা IUPAC এখন পর্যন্ত মোট কয়টি মৌলিক পদার্থকে শনাক্ত করেছে?',
+    ans: 118,
+    unit: 'টি মৌল',
+    placeholder: 'সংখ্যা লেখো...',
+    hint: '২০১৬ সাল পর্যন্ত ১১৮টি মৌল!',
+    work: 'IUPAC (International Union of Pure and Applied Chemistry) ২০১৬ সাল পর্যন্ত মোট <b>118টি</b> মৌলকে শনাক্ত করেছে।'
+  }
+], 'slv1', 'ইতিহাস গণনা জয়!');
+
+/* ---- 5. Chronological Order Game ---- */
+L.order($('ordHist'), {
+  key: 'ord1',
+  items: [
+    'ল্যাভয়সিয়ে (১৭৮৯) — ৩৩ মৌলকে ধাতু ও অধাতুতে ভাগ',
+    'ডোবেরাইনার (১৮২৯) — ত্রয়ীসূত্র (Cl, Br, I)',
+    'নিউল্যান্ড (১৮৬৪) — অষ্টক সূত্র (৮ম মৌলের মিল)',
+    'মেন্ডেলিফ (১৮৬৯) — পারমাণবিক ভর ভিত্তিক পর্যায় সূত্র (৬৩ মৌল)',
+    'হেনরি মোসলে (১৯১৩) — পারমাণবিক সংখ্যা (Z) ভিত্তিক আধুনিক সূত্র'
+  ]
+});
+
+/* ---- 6. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'বিজ্ঞানী ডোবেরাইনার কোন তিনটি মৌলকে প্রথম ত্রয়ী মৌল হিসেবে চিহ্নিত করেন?',
+    ['ক্লোরিন (Cl), ব্রোমিন (Br) ও আয়োডিন (I)', 'লিথিয়াম, সোডিয়াম ও পটাশিয়াম', 'অক্সিজেন, নাইট্রোজেন ও হাইড্রোজেন', 'ক্যালসিয়াম, স্ট্রনসিয়াম ও বেরিয়াম'],
+    'বই পৃ. ৬১: ১৮২৯ সালে ডোবেরাইনার Cl, Br ও I-কে প্রথম ত্রয়ী মৌল হিসেবে চিহ্নিত করেন!',
+    'তিনটিই গ্রুপ ১৭-এর হ্যালোজেন মৌল!'
+  ],
+  [
+    'মেন্ডেলিফ ১৮৬৯ সালে তাঁর পর্যায় সারণিতে কয়টি আনুভূমিক সারি ও কয়টি খাড়া কলাম রেখেছিলেন?',
+    ['১২টি আনুভূমিক সারি ও ৮টি খাড়া কলাম', '৭টি পর্যায় ও ১৮টি গ্রুপ', '৮টি আনুভূমিক সারি ও ১২টি খাড়া কলাম', '৬টি সারি ও ১০টি কলাম'],
+    'বই পৃ. ৬১: মেন্ডেলিফ ৬৩টি মৌলকে ১২টি আনুভূমিক সারি ও ৮টি খাড়া কলামে সাজিয়েছিলেন!',
+    'আধুনিক সারণিতে ৭ × ১৮, কিন্তু মেন্ডেলিফের মূল ছকে ছিল ১২ সারি ও ৮ কলাম!'
+  ],
+  [
+    '১৯১৩ সালে কোন বিজ্ঞানী পারমাণবিক ভরের পরিবর্তে পারমাণবিক সংখ্যা অনুযায়ী মৌল সাজানোর প্রস্তাব দেন?',
+    ['হেনরি মোসলে', 'দিমিত্রি মেন্ডেলিফ', 'জন নিউল্যান্ড', 'অঁতোয়ান ল্যাভয়সিয়ে'],
+    '১৯১৩ সালে মোসলে পারমাণবিক সংখ্যা (Z) অনুযায়ী সাজানোর প্রস্তাব দিয়ে মেন্ডেলিফের Ar–K ত্রুটি দূর করেন!',
+    'মেন্ডেলিফ ভর দিয়ে সাজিয়েছিলেন, ১৯১৩ সালে নতুন প্রস্তাব কে দেন?'
+  ],
+  [
+    'ল্যাভয়সিয়ে ১৭৮৯ সালে মাত্র কয়টি মৌল নিয়ে ছক তৈরির কাজ শুরু করেছিলেন?',
+    ['৩৩টি', '৬৩টি', '৯৮টি', '১১৮টি'],
+    'বই পৃ. ৬৪: ল্যাভয়সিয়ে মাত্র ৩৩টি মৌল নিয়ে ছক তৈরির কাজ শুরু করেন (ধাতু ও অধাতু)!',
+    'মেন্ডেলিফের ৬৩টির চেয়েও কম — ৩ দিয়ে শুরু দুই অঙ্কের সংখ্যা!'
+  ]
+], 'q1', 'ইতিহাস কুইজ জয়!');
+</script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: ইলেকট্রন বিন্যাসই পর্যায় সারণির মূল ভিত্তি</title>
+<!--#common-->
+<style>
+  .grp-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .grp-tabs button { min-height: 44px; font-size: 0.86rem; padding: 6px 4px; }
+  .el-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  .el-row button { min-height: 38px; padding: 5px 12px; font-size: 0.88rem; }
+  .tab2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .tab2 button { min-height: 44px; font-size: 0.92rem; }
+  .slow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 0.86rem; cursor: pointer; color: var(--ink); }
+  .slow-pill.on, .slow-pill.on:hover:not(:disabled) { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 10px 0; background: #fff; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); }
+  .tbl th, .tbl td { padding: 7px 6px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+  .tbl th { background: #cffafe; color: #155e75; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  @media (max-width: 520px) { .grp-tabs { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧬 ধাপ ১ · পর্যায় সারণির আসল ডিএনএ (বই পৃ. ৬৮–৬৯, টেবিল ৪.০২)</span>
+  <h2>আধুনিক পর্যায় সারণির মূল ভিত্তি কী? — ইলেকট্রন বিন্যাস!</h2>
+  <div class="coach">
+    <div class="coach-face">🧬</div>
+    <div class="coach-body">
+      <b>পরীক্ষার #১ MCQ (বই পৃ. ৮০, প্রশ্ন ১):</b> আধুনিক পর্যায় সারণির <b>মূল ভিত্তি</b> হলো <b>ইলেকট্রন বিন্যাস</b>! কেন? কারণ:<br>
+      ১. ইলেকট্রন বিন্যাস থেকেই জানা যায় মৌলটি কোন <b>পর্যায়ে</b> ও কোন <b>গ্রুপে</b> থাকবে।<br>
+      ২. যাদের <b>সর্ববহিঃস্থ প্রধান শক্তিস্তরের ইলেকট্রন সংখ্যা সমান</b>, তারা একই গ্রুপে বসে এবং <b>একই রকম রাসায়নিক ধর্ম</b> দেখায়!
+    </div>
+  </div>
+  <div class="grp-tabs" id="gTabs">
+    <button class="on" data-g="g1">⚡ গ্রুপ ১ (শেষ স্তরে ১টি e⁻)</button>
+    <button data-g="g2">🪨 গ্রুপ ২ (শেষ স্তরে ২টি e⁻)</button>
+    <button data-g="g17">🧂 গ্রুপ ১৭ (শেষ স্তরে ৭টি e⁻)</button>
+    <button data-g="g18">🎈 গ্রুপ ১৮ (শেষ স্তর পূর্ণ!)</button>
+  </div>
+  <div class="el-row" id="elBtns"></div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="dnaPill">🧬 গ্রুপ ১ · Li(3): শেষ স্তরে ঠিক ১টি ইলেকট্রন!</div>
+    <svg id="dnaSvg" viewBox="0 0 400 225" aria-label="সর্ববহিঃস্থ শক্তিস্তরের ইলেকট্রন স্ক্যানার"></svg>
+  </div>
+  <div class="box info" id="dnaOut">👆 চারটি গ্রুপই ঘুরে দেখো — লাল রঙে জ্বলা সর্ববহিঃস্থ ইলেকট্রনই বলে দেয় মৌলটি কী করবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚡ ধাপ ২ · ইলেকট্রন ত্যাগ ও গ্রহণ ল্যাব (বই পৃ. ৬৯)</span>
+  <h2>১টি ইলেকট্রন থাকলে ত্যাগ (Na⁺), আর ৭টি থাকলে গ্রহণ (Cl⁻)!</h2>
+  <p>বই পৃষ্ঠা ৬৯-এর দুটি মূল বিক্রিয়া হাতে-কলমে চালিয়ে দেখো: সোডিয়ামের বাইরের স্তরে ১টি ইলেকট্রন (<b>3s¹</b>) থাকায় সেটি ছেড়ে দিয়ে <b>Na⁺</b> ক্যাটায়ন হয়, আর ক্লোরিনের বাইরের স্তরে ৭টি (<b>3s² 3p⁵</b>) থাকায় ১টি গ্রহণ করে <b>Cl⁻</b> অ্যানায়ন হয়!</p>
+  <div class="tab2" id="ionTabs">
+    <button class="on" data-m="na">⚡ Na → Na⁺ + e⁻ (ইলেকট্রন ত্যাগ)</button>
+    <button data-m="cl">🧲 Cl + e⁻ → Cl⁻ (ইলেকট্রন গ্রহণ)</button>
+  </div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="ionPill">Na (1s² 2s² 2p⁶ 3s¹): বাইরের ১টি e⁻ ছাড়লেই নিষ্ক্রিয় ২,৮ গঠন!</div>
+    <svg id="ionSvg" viewBox="0 0 400 230" aria-label="সোডিয়াম ও ক্লোরিনের আয়ন গঠন অ্যানিমেশন"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="runIon">▶ বিক্রিয়াটি চালাও!</button>
+    <button id="rstIon">↺ শুরুতে ফিরো</button>
+    <button class="slow-pill" id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+  </div>
+  <div class="box info" id="ionOut">👆 Na এবং Cl — দুটি বিক্রিয়াই চালিয়ে দেখো এবং ★ জিতে নাও!</div>
+
+  <table class="tbl">
+    <thead><tr><th>গ্রুপ</th><th>মৌল (টেবিল ৪.০২)</th><th>ইলেকট্রন বিন্যাস</th><th>সর্বশেষ স্তরে e⁻</th></tr></thead>
+    <tbody>
+      <tr><td><b>গ্রুপ ১</b></td><td>H(1), Li(3), Na(11), K(19)</td><td>1s¹, …2s¹, …3s¹, …4s¹</td><td><b>১টি</b> → +১ আয়ন (e⁻ ত্যাগ)</td></tr>
+      <tr><td><b>গ্রুপ ২</b></td><td>Be(4), Mg(12), Ca(20)</td><td>…2s², …3s², …4s²</td><td><b>২টি</b> → +২ আয়ন (e⁻ ত্যাগ)</td></tr>
+      <tr><td><b>গ্রুপ ১৭</b></td><td>F(9), Cl(17)</td><td>…2s² 2p⁵, …3s² 3p⁵</td><td><b>৭টি</b> → −১ আয়ন (১টি e⁻ গ্রহণ)</td></tr>
+    </tbody>
+  </table>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: যোজ্যতা ইলেকট্রন, কোর ইলেকট্রন ও কার্যকর নিউক্লীয় চার্জ (Z_eff)!</summary>
+    <div class="bridge-body">
+      <span class="bridge-tag">HSC + পর্যায়বৃত্ত ধর্মের চাবিকাঠি</span>
+      • <b>যোজ্যতা ইলেকট্রন (Valence e⁻):</b> সর্ববহিঃস্থ প্রধান শক্তিস্তরের ইলেকট্রনগুলোই রাসায়নিক বিক্রিয়া ও বন্ধনে অংশ নেয়।<br>
+      • <b>কোর ইলেকট্রন (Core e⁻):</b> ভেতরের পূর্ণ শক্তিস্তরের ইলেকট্রনগুলো নিউক্লিয়াসকে পর্দার মতো ঢেকে রাখে (<b>আবরণী প্রভাব / Shielding Effect</b>)।<br>
+      • <b>কার্যকর নিউক্লীয় চার্জ:</b> <b>Z<sub>eff</sub> = Z − σ</b> (মোট প্রোটন সংখ্যা − ভেতরের ইলেকট্রনের আবরণ)। এই Z<sub>eff</sub>-এর কারণেই পর্যায়ের বাম থেকে ডানে পরমাণুর আকার ছোট হয় এবং আয়নীকরণ শক্তি বাড়ে — যা আমরা পাঠ ৬ ও ৭-এ দেখব!
+    </div>
+  </details>
+</section>
+
+<section>
+  <span class="step-badge">✍️ ধাপ ৩ · হাতে-কলমে যোজ্যতা ও আয়ন নির্ণয়</span>
+  <h2>ইলেকট্রন বিন্যাস দেখে নিজে উত্তর লেখো!</h2>
+  <div id="solveVal"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৪ · কোন মৌল কী করবে? সাজাও!</span>
+  <h2>ইলেকট্রন বিন্যাস দেখে সঠিক আচরণের ঘরে ফেলো</h2>
+  <div id="sortVal"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৫ · নিজেকে যাচাই করো</span>
+  <h2>ইলেকট্রন বিন্যাস ও মূল ভিত্তি কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৬ · এবার তুমি শিক্ষক</span>
+  <h2>অনুধাবনমূলক প্রশ্নের নিখুঁত উত্তর!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> “ইলেকট্রন বিন্যাসই পর্যায় সারণির মূল ভিত্তি” — ব্যাখ্যা করো।</div>
+    <div class="back">কোনো মৌলের ইলেকট্রন বিন্যাসের মাধ্যমে সহজেই তার <b>পর্যায় ও গ্রুপ নম্বর</b> বের করা যায়। তাছাড়া যেসব মৌলের সর্ববহিঃস্থ শক্তিস্তরের ইলেকট্রন বিন্যাস একই রকম (যেমন গ্রুপ ১-এর সবার শেষে ns¹), তারা <b>একই গ্রুপে</b> বসে এবং <b>একই রাসায়নিক ধর্ম</b> দেখায় (যেমন ১টি e⁻ ত্যাগ করে +১ আয়ন গঠন)। তাই ইলেকট্রন বিন্যাসকেই পর্যায় সারণির মূল ভিত্তি বলা হয়!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> গ্রুপ ১৭-এর মৌলগুলো কেন ঋণাত্মক আয়ন (অ্যানায়ন) গঠন করে?</div>
+    <div class="back">গ্রুপ ১৭-এর মৌলগুলোর (যেমন F, Cl) সর্ববহিঃস্থ শক্তিস্তরে মোট <b>৭টি ইলেকট্রন</b> (ns² np⁵) থাকে। অষ্টক (৮টি ইলেকট্রন) পূর্ণ করে স্থিতিশীল নিষ্ক্রিয় গ্যাসের কাঠামো অর্জনের জন্য এরা সহজেই <b>১টি ইলেকট্রন গ্রহণ</b> করে একক ঋণাত্মক আয়নে (F⁻, Cl⁻) পরিণত হয়!</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🧭</div>
+    <div class="coach-body">
+      <b>তোমার ৩টি মজবুত ভিত্তি-পাঠ সম্পন্ন!</b><br>
+      এবার ধাপ ২ (মূল পাঠ) শুরু! পাঠ ৪-এ আমরা শিখব <b>যেকোনো মৌলের (Z = ১ থেকে ৩০) ইলেকট্রন বিন্যাস দেখে ৩টি জাদু নিয়মে তার পর্যায় ও গ্রুপ নম্বর বের করা</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'f3', tag: 'অধ্যায় ৪ · ভিত্তি পাঠ ৩', title: 'ইলেকট্রন বিন্যাসই মূল ভিত্তি', color: '#0891b2', maxStars: 5, next: 'lesson-02-position-finder.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Valence Shell DNA Scanner ---- */
+(() => {
+  const GROUPS = {
+    g1: {
+      col: '#ea580c', title: 'গ্রুপ ১ (ক্ষার ধাতু + H)', note: 'সবার শেষ স্তরে ঠিক ১টি e⁻ — তাই সবাই সহজে ১টি ইলেকট্রন ত্যাগ করে!',
+      els: [
+        { s: 'H', z: 1, shells: [1], cfg: '1s¹', v: 1 },
+        { s: 'Li', z: 3, shells: [2, 1], cfg: '1s² 2s¹', v: 1 },
+        { s: 'Na', z: 11, shells: [2, 8, 1], cfg: '1s² 2s² 2p⁶ 3s¹', v: 1 },
+        { s: 'K', z: 19, shells: [2, 8, 8, 1], cfg: '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹', v: 1 }
+      ]
+    },
+    g2: {
+      col: '#d97706', title: 'গ্রুপ ২ (মৃৎক্ষার ধাতু)', note: 'সবার শেষ স্তরে ২টি e⁻ — তাই সবাই ২টি ইলেকট্রন ত্যাগ করে +২ আয়ন হয়!',
+      els: [
+        { s: 'Be', z: 4, shells: [2, 2], cfg: '1s² 2s²', v: 2 },
+        { s: 'Mg', z: 12, shells: [2, 8, 2], cfg: '1s² 2s² 2p⁶ 3s²', v: 2 },
+        { s: 'Ca', z: 20, shells: [2, 8, 8, 2], cfg: '1s² 2s² 2p⁶ 3s² 3p⁶ 4s²', v: 2 }
+      ]
+    },
+    g17: {
+      col: '#0891b2', title: 'গ্রুপ ১৭ (হ্যালোজেন)', note: 'সবার শেষ স্তরে ৭টি e⁻ — অষ্টক পূর্ণ করতে ১টি ইলেকট্রন গ্রহণ করে −১ আয়ন হয়!',
+      els: [
+        { s: 'F', z: 9, shells: [2, 7], cfg: '1s² 2s² 2p⁵', v: 7 },
+        { s: 'Cl', z: 17, shells: [2, 8, 7], cfg: '1s² 2s² 2p⁶ 3s² 3p⁵', v: 7 }
+      ]
+    },
+    g18: {
+      col: '#7c3aed', title: 'গ্রুপ ১৮ (নিষ্ক্রিয় গ্যাস)', note: 'সর্ববহিঃস্থ স্তর পূর্ণ (He-এ ২টি, Ne/Ar-এ ৮টি) — তাই এরা সম্পূর্ণ নিষ্ক্রিয়!',
+      els: [
+        { s: 'He', z: 2, shells: [2], cfg: '1s² (দ্বিত্ব পূর্ণ)', v: 2 },
+        { s: 'Ne', z: 10, shells: [2, 8], cfg: '1s² 2s² 2p⁶', v: 8 },
+        { s: 'Ar', z: 18, shells: [2, 8, 8], cfg: '1s² 2s² 2p⁶ 3s² 3p⁶', v: 8 }
+      ]
+    }
+  };
+  let curG = 'g1';
+  const seenG = new Set();
+
+  function drawEl(el, col) {
+    const cx = 132, cy = 112;
+    let rings = '', dots = '';
+    el.shells.forEach((cnt, idx) => {
+      const r = 28 + idx * 21;
+      const isOuter = idx === el.shells.length - 1;
+      rings += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${isOuter ? '#ef4444' : '#94a3b8'}" stroke-width="${isOuter ? 2.4 : 1.4}" stroke-dasharray="${isOuter ? '6 3' : ''}"/>`;
+      for (let k = 0; k < cnt; k++) {
+        const a = (Math.PI * 2 * k) / cnt - Math.PI / 2;
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isOuter ? 5.2 : 3.6}" fill="${isOuter ? '#ef4444' : '#3b82f6'}" stroke="#fff" stroke-width="1.2"/>`;
+      }
+    });
+    $('dnaPill').textContent = `🧬 ${el.s}(${BN(el.z)}) · শেল ${BN(el.shells.length)}টি · সর্ববহিঃস্থ e⁻ = ${BN(el.v)}টি`;
+    $('dnaSvg').innerHTML = `
+      <rect x="8" y="8" width="384" height="209" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      ${rings}
+      <circle cx="${cx}" cy="${cy}" r="16" fill="${col}"/>
+      <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${el.s}</text>
+      ${dots}
+      <rect x="242" y="28" width="138" height="168" rx="14" fill="#fff" stroke="${col}" stroke-width="2"/>
+      <text x="311" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">${el.s} (Z = ${BN(el.z)})</text>
+      <text x="311" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">শেল বিন্যাস:</text>
+      <text x="311" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${el.shells.map(BN).join(', ')}</text>
+      <text x="311" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">সর্বশেষ স্তরে (লাল):</text>
+      <text x="311" y="144" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">${BN(el.v)}টি e⁻</text>
+      <text x="311" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">পর্যায় = ${BN(el.shells.length)}</text>`;
+  }
+
+  function showG(gk) {
+    curG = gk; seenG.add(gk);
+    document.querySelectorAll('#gTabs button').forEach(b => b.classList.toggle('on', b.dataset.g === gk));
+    const g = GROUPS[gk];
+    $('elBtns').innerHTML = '';
+    g.els.forEach((el, i) => {
+      const b = L.h('button', i === 0 ? 'on' : '', `${el.s}(${BN(el.z)})`);
+      b.onclick = () => {
+        $('elBtns').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        L.pop(); drawEl(el, g.col);
+        L.say($('dnaOut'), `🧬 <b>${g.title} — ${el.s}(${BN(el.z)}):</b> বিন্যাস <span class="raw">${el.cfg}</span>। ${g.note}`, 'good');
+      };
+      $('elBtns').append(b);
+    });
+    drawEl(g.els[0], g.col);
+    L.say($('dnaOut'), `🧬 <b>${g.title}:</b> ${g.note} (দেখা হয়েছে ${BN(seenG.size)}/৪ গ্রুপ)`, seenG.size === 4 ? 'good' : 'info');
+    if (seenG.size === 4) L.win('dna', 'যোজ্যতা ইলেকট্রন স্ক্যানার জয়!');
+  }
+
+  document.querySelectorAll('#gTabs button').forEach(b => b.onclick = () => { L.pop(); showG(b.dataset.g); });
+  showG('g1');
+})();
+
+/* ---- 2. Choreographed Na -> Na+ and Cl -> Cl- Lab ---- */
+(() => {
+  let mode = 'na', slow = false, ch = null, doneState = false;
+  const doneModes = new Set();
+
+  $('slowBtn').onclick = () => {
+    slow = !slow;
+    $('slowBtn').classList.toggle('on', slow);
+    $('slowBtn').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+    L.pop();
+  };
+
+  function drawScene(done) {
+    doneState = done;
+    const isNa = mode === 'na';
+    const cx = 148, cy = 114;
+    const shells = isNa ? (done ? [2, 8] : [2, 8, 1]) : (done ? [2, 8, 8] : [2, 8, 7]);
+    let rings = '', dots = '';
+    shells.forEach((cnt, idx) => {
+      const r = 28 + idx * 24;
+      const isOuter = idx === shells.length - 1;
+      rings += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${done ? '#16a34a' : (isOuter ? '#ea580c' : '#94a3b8')}" stroke-width="${isOuter ? 2.4 : 1.4}" stroke-dasharray="${!done && isOuter ? '5 4' : ''}"/>`;
+      for (let k = 0; k < cnt; k++) {
+        const a = (Math.PI * 2 * k) / cnt - Math.PI / 2;
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        const isTarget = isNa && !done && isOuter && k === 0;
+        dots += `<circle ${isTarget ? 'id="movE"' : ''} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isOuter ? 5.5 : 3.8}" fill="${isTarget ? '#ef4444' : (isOuter ? (done ? '#16a34a' : '#2563eb') : '#64748b')}" stroke="#fff" stroke-width="1.3"/>`;
+      }
+    });
+    const extraIn = !isNa && !done
+      ? `<g id="inE" transform="translate(332,96)"><circle r="8" fill="#ef4444" stroke="#fff" stroke-width="1.8"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">e⁻</text></g>
+         <path d="M320 96 Q275 72 228 96" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4"/>`
+      : '';
+    const extraOut = isNa && done
+      ? `<g transform="translate(328,84)"><circle r="11" fill="#ef4444" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">e⁻</text></g>
+         <text x="328" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">ত্যাগকৃত e⁻</text>`
+      : '';
+
+    $('ionPill').textContent = isNa
+      ? (done ? '✅ Na⁺ (1s² 2s² 2p⁶) + e⁻ · স্থিতিশীল অষ্টক অর্জন!' : 'Na (1s² 2s² 2p⁶ 3s¹): বাইরের ১টি e⁻ ত্যাগ করতে প্রস্তুত!')
+      : (done ? '✅ Cl⁻ (1s² 2s² 2p⁶ 3s² 3p⁶) · অষ্টক (৮টি) সম্পূর্ণ!' : 'Cl (1s² 2s² 2p⁶ 3s² 3p⁵): ১টি e⁻ পেলেই অষ্টক পূর্ণ হবে!');
+
+    $('ionSvg').innerHTML = `
+      <rect x="8" y="8" width="384" height="214" rx="18" fill="${done ? '#f0fdf4' : '#f8fafc'}" stroke="${done ? '#86efac' : '#cbd5e1'}" stroke-width="2"/>
+      ${rings}
+      <circle cx="${cx}" cy="${cy}" r="18" fill="${isNa ? '#7c3aed' : '#0f766e'}"/>
+      <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${isNa ? (done ? 'Na⁺' : 'Na') : (done ? 'Cl⁻' : 'Cl')}</text>
+      ${dots}${extraIn}${extraOut}
+      <g id="ionFx"></g>
+      <rect x="24" y="188" width="352" height="26" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <text x="200" y="205" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">${
+        isNa
+          ? (done ? 'Na (2,8,1) ⟶ Na⁺ (2,8) + e⁻ (ধনাত্মক ক্যাটায়ন!)' : 'বাইরের স্তরে ১টি e⁻ → দান করার প্রবণতা বেশি')
+          : (done ? 'Cl (2,8,7) + e⁻ ⟶ Cl⁻ (2,8,8) (ঋণাত্মক অ্যানায়ন!)' : 'বাইরের স্তরে ৭টি e⁻ → ১টি গ্রহণের প্রবণতা বেশি')
+      }</text>`;
+  }
+
+  function runAnim() {
+    if (ch) ch.stop();
+    if (doneState) drawScene(false);
+    L.pop();
+    const isNa = mode === 'na';
+    const fx = $('ionSvg').querySelector('#ionFx');
+    ch = M.choreo(() => slow);
+    if (isNa) {
+      const m = $('ionSvg').querySelector('#movE');
+      if (m) m.style.opacity = '0';
+      const fly = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      fly.innerHTML = '<circle r="8" fill="#ef4444" stroke="#fff" stroke-width="1.8"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">e⁻</text>';
+      fx.append(fly);
+      ch.track(M.flyArc(fly, { x: 148, y: 38 }, { x: 328, y: 84 }, {
+        duration: 850, arc: 44, trail: fx, color: '#f97316', endColor: '#ef4444', slow,
+        onDone: () => {
+          drawScene(true);
+          M.burst($('ionSvg').querySelector('#ionFx'), 148, 114, { count: 14, colors: ['#7c3aed', '#22c55e', '#f59e0b'] });
+          doneModes.add('na');
+          L.say($('ionOut'), '✅ <b>Na → Na⁺ + e⁻ সম্পন্ন!</b> বাইরের 3s¹ ইলেকট্রনটি ছেড়ে দিয়ে সোডিয়াম <b>Na⁺</b> ধনাত্মক আয়নে পরিণত হলো (২, ৮)!', 'good');
+          if (doneModes.size === 2) L.win('ion', 'Na⁺ ও Cl⁻ আয়ন ল্যাব জয়!');
+        }
+      }));
+    } else {
+      const inE = $('ionSvg').querySelector('#inE');
+      ch.track(M.flyArc(inE, { x: 332, y: 96 }, { x: 224, y: 114 }, {
+        duration: 850, arc: 44, trail: fx, color: '#ef4444', endColor: '#16a34a', slow,
+        onDone: () => {
+          drawScene(true);
+          M.burst($('ionSvg').querySelector('#ionFx'), 224, 114, { count: 14, colors: ['#16a34a', '#0891b2', '#facc15'] });
+          doneModes.add('cl');
+          L.say($('ionOut'), '✅ <b>Cl + e⁻ → Cl⁻ সম্পন্ন!</b> বাইরের স্তরে ৭টি ইলেকট্রন ছিল, ১টি গ্রহণ করে ৮টি পূর্ণ হলো এবং <b>Cl⁻</b> ঋণাত্মক আয়ন তৈরি হলো!', 'good');
+          if (doneModes.size === 2) L.win('ion', 'Na⁺ ও Cl⁻ আয়ন ল্যাব জয়!');
+        }
+      }));
+    }
+  }
+
+  document.querySelectorAll('#ionTabs button').forEach(b => b.onclick = () => {
+    if (ch) ch.stop();
+    mode = b.dataset.m;
+    document.querySelectorAll('#ionTabs button').forEach(x => x.classList.toggle('on', x === b));
+    L.pop(); drawScene(false);
+  });
+  $('runIon').onclick = runAnim;
+  $('rstIon').onclick = () => { if (ch) ch.stop(); L.pop(); drawScene(false); };
+  drawScene(false);
+})();
+
+/* ---- 3. L.solve Drill ---- */
+L.solve($('solveVal'), [
+  {
+    q: 'পটাশিয়াম K(19)-এর ইলেকট্রন বিন্যাস <span class="raw">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>1</sup></span>। এর সর্ববহিঃস্থ প্রধান শক্তিস্তরে কয়টি ইলেকট্রন আছে?',
+    ans: 1, unit: 'টি e⁻', placeholder: 'সংখ্যা লেখো...',
+    hint: 'সর্বশেষ শক্তিস্তর হলো 4s¹!',
+    work: 'পটাশিয়ামের সর্বশেষ শক্তিস্তর n = 4 (4s¹)-এ মাত্র <b>1টি</b> ইলেকট্রন আছে — তাই এটি গ্রুপ ১-এর মৌল এবং K⁺ আয়ন গঠন করে!'
+  },
+  {
+    q: 'ম্যাগনেসিয়াম Mg(12)-এর বিন্যাস 2, 8, 2। এটি কয়টি ইলেকট্রন ত্যাগ করে ধনাত্মক আয়ন (Mg²⁺) হবে?',
+    ans: 2, unit: 'টি e⁻', placeholder: 'সংখ্যা লেখো...',
+    hint: 'সর্ববহিঃস্থ স্তরের ২টি ইলেকট্রন ছাড়লেই 2, 8 স্থিতিশীল গঠন হয়!',
+    work: 'Mg-এর সর্ববহিঃস্থ 3s² অরবিটালে <b>2টি</b> ইলেকট্রন থাকায় এটি ২টি ইলেকট্রন ত্যাগ করে Mg²⁺ হয়।'
+  },
+  {
+    q: 'ফ্লোরিন F(9)-এর বিন্যাস <span class="raw">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>5</sup></span>। এর সর্ববহিঃস্থ (২য়) শক্তিস্তরে মোট কয়টি ইলেকট্রন আছে?',
+    ans: 7, unit: 'টি e⁻', placeholder: 'সংখ্যা লেখো...',
+    hint: '২য় শক্তিস্তরে 2s² এবং 2p⁵ যোগ করো: 2 + 5 = ?',
+    work: '২য় শক্তিস্তরে 2 + 5 = <b>7টি</b> ইলেকট্রন আছে — তাই ফ্লোরিন ১টি ইলেকট্রন গ্রহণ করে F⁻ হয়!'
+  },
+  {
+    q: 'কোনো মৌলের সর্ববহিঃস্থ স্তরে ৭টি ইলেকট্রন থাকলে সেটি কয়টি ইলেকট্রন গ্রহণ করে ঋণাত্মক আয়ন গঠন করবে?',
+    ans: 1, unit: 'টি e⁻', placeholder: 'সংখ্যা লেখো...',
+    hint: '৮টি (অষ্টক) পূর্ণ করতে ৭-এর সাথে কত যোগ করতে হয়?',
+    work: '৮ − ৭ = <b>1টি</b> ইলেকট্রন গ্রহণ করে অষ্টক পূর্ণ করে ও একক ঋণাত্মক আয়ন (যেমন Cl⁻) গঠন করে!'
+  }
+], 'slv3', 'যোজ্যতা গণনা জয়!');
+
+/* ---- 4. Behavior Sorter ---- */
+L.sort($('sortVal'), {
+  key: 'srt3',
+  starLabel: 'আয়ন প্রবণতা সাজানো জয়!',
+  buckets: [
+    ['cat', '➕ ইলেকট্রন ত্যাগ (ক্যাটায়ন)', '#ea580c'],
+    ['ani', '➖ ইলেকট্রন গ্রহণ (অ্যানায়ন)', '#0891b2'],
+    ['ino', '🛡️ নিষ্ক্রিয় (কোনোটাই নয়)', '#7c3aed']
+  ],
+  items: [
+    ['Li (2, 1)', 'cat', 'বাইরের স্তরে ১টি e⁻ → ত্যাগ করে Li⁺!', 'সর্বশেষ স্তরে ১টি e⁻!'],
+    ['Na (2, 8, 1)', 'cat', 'বাইরের স্তরে ১টি e⁻ → ত্যাগ করে Na⁺!', 'বই পৃ. ৬৯-এর উদাহরণ!'],
+    ['Ca (2, 8, 8, 2)', 'cat', 'বাইরের স্তরে ২টি e⁻ → ত্যাগ করে Ca²⁺!', 'গ্রুপ ২-এর ধাতু!'],
+    ['F (2, 7)', 'ani', 'বাইরের স্তরে ৭টি e⁻ → ১টি গ্রহণ করে F⁻!', 'অষ্টক পূর্ণ হতে ১টি কম!'],
+    ['Cl (2, 8, 7)', 'ani', 'বাইরের স্তরে ৭টি e⁻ → ১টি গ্রহণ করে Cl⁻!', 'বই পৃ. ৬৯-এর উদাহরণ!'],
+    ['Ne (2, 8)', 'ino', 'বাইরের স্তরে ৮টি e⁻ পূর্ণ → সম্পূর্ণ নিষ্ক্রিয়!', 'অষ্টক আগে থেকেই পূর্ণ!'],
+    ['Ar (2, 8, 8)', 'ino', 'বাইরের স্তরে ৮টি e⁻ পূর্ণ → সম্পূর্ণ নিষ্ক্রিয়!', 'গ্রুপ ১৮-এর নিষ্ক্রিয় গ্যাস!']
+  ]
+});
+
+/* ---- 5. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    '(বই নমুনা প্রশ্ন ১) আধুনিক পর্যায় সারণির মূল ভিত্তি কী?',
+    ['ইলেকট্রন বিন্যাস', 'পারমাণবিক ভর', 'আপেক্ষিক পারমাণবিক ভর', 'নিউট্রন সংখ্যা'],
+    'বই পৃ. ৬৮ ও ৮০: ইলেকট্রন বিন্যাস থেকেই অবস্থান ও ধর্ম ব্যাখ্যা করা যায়, তাই ইলেকট্রন বিন্যাসই আধুনিক পর্যায় সারণির মূল ভিত্তি! (উত্তর: ঘ)',
+    'অধ্যায় ৪.৪-এর শিরোনামটি মনে করো!'
+  ],
+  [
+    'যেসব মৌলের সর্ববহিঃস্থ প্রধান শক্তিস্তরের ইলেকট্রন বিন্যাস একই রকম, তারা পর্যায় সারণিতে কোথায় থাকে?',
+    ['একই গ্রুপে', 'একই পর্যায়ে', 'ভিন্ন ভিন্ন গ্রুপে', 'শুধু ল্যান্থানাইড সারিতে'],
+    'একই বাইরের ইলেকট্রন বিন্যাস (যেমন Li, Na, K সবার শেষে ns¹) মানেই তারা একই গ্রুপে বসে!',
+    'Li, Na, K সবাই গ্রুপ ১-এ থাকে কেন?'
+  ],
+  [
+    'Cl (1s² 2s² 2p⁶ 3s² 3p⁵) একটি ইলেকট্রন গ্রহণ করে Cl⁻ আয়নে পরিণত হলে এর ইলেকট্রন বিন্যাস কোনটি হয়?',
+    ['1s² 2s² 2p⁶ 3s² 3p⁶', '1s² 2s² 2p⁶ 3s² 3p⁴', '1s² 2s² 2p⁶', '1s² 2s² 2p⁶ 3s² 3p⁵ 4s¹'],
+    'বই পৃ. ৬৯: 3p⁵ অরবিটালে ১টি ইলেকট্রন ঢুকে 3p⁶ (আর্গনের মতো সুস্থিত বিন্যাস) হয়!',
+    '3p⁵-এর সাথে ১টি ইলেকট্রন যোগ করলে কত হয়?'
+  ],
+  [
+    'টেবিল ৪.০২ অনুযায়ী Be(4), Mg(12) ও Ca(20)-এর সাধারণ মিল কোনটি?',
+    ['সবার সর্ববহিঃস্থ s অরবিটালে ২টি ইলেকট্রন আছে', 'সবার সর্ববহিঃস্থ স্তরে ১টি ইলেকট্রন আছে', 'সবাই একই পর্যায়ের মৌল', 'সবাই অধাতু গ্যাস'],
+    'Be (2s²), Mg (3s²), Ca (4s²) — সবার সর্ববহিঃস্থ s অরবিটালে ২টি ইলেকট্রন, তাই সবাই গ্রুপ ২-এর মৌল!',
+    'গ্রুপ ২-এর মৌলের শেষ অরবিটালে কয়টি ইলেকট্রন থাকে?'
+  ]
+], 'q3', 'মূল ভিত্তি কুইজ জয়!');
+</script>
+</body>
+</html>

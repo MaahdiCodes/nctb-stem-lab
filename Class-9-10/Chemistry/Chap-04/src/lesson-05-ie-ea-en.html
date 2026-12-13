@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: আয়নীকরণ শক্তি, ইলেকট্রন আসক্তি ও তড়িৎ ঋণাত্মকতা</title>
+<!--#common-->
+<style>
+  .sim-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+  .sim-tabs button { min-height: 46px; font-size: 0.86rem; padding: 6px 4px; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+  .sub-tabs button { min-height: 36px; padding: 5px 12px; font-size: 0.84rem; }
+  .slow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 0.86rem; cursor: pointer; color: var(--ink); }
+  .slow-pill.on, .slow-pill.on:hover:not(:disabled) { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 10px 0; background: #fff; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--line); }
+  .tbl th, .tbl td { padding: 7px 6px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+  .tbl th { background: #f3e8ff; color: #581c87; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  @media (max-width: 520px) { .sim-tabs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚡ ধাপ ১ · একটি জাদু সূত্রেই ৩টি পর্যায়বৃত্ত ধর্ম! (বই পৃ. ৭২–৭৩)</span>
+  <h2>ব্যাসার্ধ ছোট → ৩টি শক্তিই বেশি! (ব্যস্তানুপাতিক সম্পর্ক)</h2>
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      <b>এক লাইনে মনে রাখার মহামন্ত্র:</b> পরমাণু যত <b>ছোট</b>, নিউক্লিয়াস তত কাছে থেকে ইলেকট্রনকে শক্ত হাতে আঁকড়ে ধরে! তাই:<br>
+      <div class="mn" style="margin:8px 0 4px">🎯 <b>পারমাণবিক ব্যাসার্ধ কমলে (↓) ⇒ আয়নীকরণ শক্তি (↑), ইলেকট্রন আসক্তি (↑) ও তড়িৎ ঋণাত্মকতা (↑) — তিনটিই বাড়ে!</b></div>
+      বাম থেকে ডানে ব্যাসার্ধ কমে → এই ৩টি <b>বাড়ে ↑</b>। উপর থেকে নিচে ব্যাসার্ধ বাড়ে → এই ৩টি <b>কমে ↓</b>!
+    </div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>ধর্মের নাম</th><th>এক লাইনে সংজ্ঞা</th><th>শক্তি কী হয়?</th><th>বাম → ডানে</th><th>উপর → নিচে</th></tr></thead>
+    <tbody>
+      <tr><td><b>আয়নীকরণ শক্তি (IE)</b></td><td>১ মোল গ্যাসীয় পরমাণু থেকে ১ মোল e⁻ সরাতে শক্তি</td><td><b>প্রয়োজন হয় (শোষণ)</b></td><td>বাড়ে ↑</td><td>কমে ↓</td></tr>
+      <tr><td><b>ইলেকট্রন আসক্তি (EA)</b></td><td>১ মোল গ্যাসীয় পরমাণুতে ১ মোল e⁻ ঢোকাতে শক্তি</td><td><b>নির্গত হয় (বিকিরণ)</b></td><td>বাড়ে ↑</td><td>কমে ↓</td></tr>
+      <tr><td><b>তড়িৎ ঋণাত্মকতা (EN)</b></td><td>সমযোজী বন্ধনের e⁻ জোড় নিজের দিকে টানার ক্ষমতা</td><td><b>আকর্ষণ ক্ষমতা (মান)</b></td><td>বাড়ে ↑</td><td>কমে ↓</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <span class="step-badge">🔬 ধাপ ২ · ৩-ইন-১ পর্যায়বৃত্ত বল পরীক্ষাগার (চিত্র ৪.০২ সহ!)</span>
+  <h2>হাতে-কলমে দেখো: ইলেকট্রন ছিনতাই, চুম্বক-টান ও দড়ি-টানাটানি!</h2>
+  <div class="sim-tabs" id="simTabs">
+    <button class="on" data-s="ie">🔓 ১. আয়নীকরণ শক্তি (IE)</button>
+    <button data-s="ea">🧲 ২. ইলেকট্রন আসক্তি (EA)</button>
+    <button data-s="en">🪢 ৩. তড়িৎ ঋণাত্মকতা (EN)</button>
+  </div>
+  <div class="sub-tabs" id="subTabs"></div>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="simPill">🔓 Li → Li⁺ + e⁻ (বই চিত্র ৪.০২): ছোট আকার, তাই e⁻ সরাতে বেশি শক্তি লাগে!</div>
+    <svg id="simSvg" viewBox="0 0 400 228" aria-label="আয়নীকরণ শক্তি, ইলেকট্রন আসক্তি ও তড়িৎ ঋণাত্মকতা সিমুলেটর"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="runSim">▶ পরীক্ষাটি চালাও!</button>
+    <button id="rstSim">↺ আবার শুরু</button>
+    <button class="slow-pill" id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+  </div>
+  <div class="box info" id="simOut">👆 উপরের তিনটি ট্যাবেই (IE, EA এবং EN) অন্তত একবার করে পরীক্ষা চালিয়ে ★ জিতে নাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">📚 ধাপ ৩ · বইয়ের সব উদাহরণ, একক কাজ (পৃ. ৭২–৭৩) ও HSC ব্রিজ</span>
+  <h2>বইয়ে দেওয়া প্রতিটি তুলনা ঝালাই করো!</h2>
+  <div class="cards">
+    <div class="flip"><div class="front">🔓 আয়নীকরণ শক্তি: Na, Mg, Al, Si — কে বেশি, কে কম?</div><div class="back">চারটিই পর্যায় ৩-এর মৌল। <b>Si</b>-এর ব্যাসার্ধ সবচেয়ে কম → আয়নীকরণ শক্তি <b>সবচেয়ে বেশি</b>। <b>Na</b>-এর ব্যাসার্ধ সবচেয়ে বড় → আয়নীকরণ শক্তি <b>সবচেয়ে কম</b>!</div></div>
+    <div class="flip"><div class="front">🔓 গ্রুপ ১ (Li..Fr) ও গ্রুপ ১৭ (F..At)-এ কার IE সবচেয়ে বেশি?</div><div class="back">গ্রুপ ১-এ <b>Li</b>-এর ব্যাসার্ধ সবচেয়ে কম ⇒ IE সর্বোচ্চ! গ্রুপ ১৭-এ <b>F</b>-এর ব্যাসার্ধ সবচেয়ে কম ⇒ IE সর্বোচ্চ!</div></div>
+    <div class="flip"><div class="front">🧲 একক কাজ (পৃ. ৭৩): Be, Mg, Ca, Sr, Ba, Ra — কার EA বেশি ও কম?</div><div class="back">সবাই গ্রুপ ২-এর মৌল। <b>Be</b>-এর ব্যাসার্ধ সবচেয়ে কম ⇒ ইলেকট্রন আসক্তি <b>সর্বোচ্চ</b>; <b>Ra</b>-এর ব্যাসার্ধ সবচেয়ে বেশি ⇒ ইলেকট্রন আসক্তি <b>সর্বনিম্ন</b>!</div></div>
+    <div class="flip"><div class="front">🪢 তড়িৎ ঋণাত্মকতা: পর্যায় ৩-এ কার মান কম, কার মান বেশি?</div><div class="back">বই পৃ. ৭৩: পর্যায় ৩-এ <b>Na</b>-এর ব্যাসার্ধ বড় তাই তড়িৎ ঋণাত্মকতা <b>সবচেয়ে কম</b> (0.9), আর <b>Cl</b>-এর ব্যাসার্ধ ছোট তাই তড়িৎ ঋণাত্মকতা <b>সবচেয়ে বেশি</b> (3.0)!</div></div>
+  </div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: HSC-এর ৩টি মহাব্যতিক্রম (Cl &gt; F আসক্তি, N &gt; O ও Be &gt; B আয়নীকরণ)!</summary>
+    <div class="bridge-body">
+      <span class="bridge-tag">HSC + অ্যাডমিশন সুপার-স্টার</span>
+      নবম-দশম শ্রেণির বইয়ে সাধারণ ব্যাসার্ধ নিয়মটাই শেখানো হয়, তবে কলেজ (HSC) ও ভর্তি পরীক্ষায় ৩টি বিখ্যাত ব্যতিক্রম খুব আসে:<br>
+      • <b>১. ইলেকট্রন আসক্তি: বাস্তবে Cl &gt; F!</b> ফ্লোরিন (F)-এর আকার অতি ক্ষুদ্র হওয়ায় এর <b>2p</b> অরবিটালে ইলেকট্রন মেঘের ঘনত্ব অনেক বেশি। তাই নতুন ইলেকট্রন ঢুকতে গেলে বিকর্ষণ খায় ও শক্তি একটু কম নির্গত হয় — ফলে বাস্তবে <b>ক্লোরিন (Cl)</b>-এর ইলেকট্রন আসক্তি পুরো পর্যায় সারণিতে সর্বোচ্চ (৩৪৯ kJ/mol বনাম F = ৩২৮ kJ/mol)! <i>(SSC পরীক্ষায় NCTB বইয়ের ব্যাসার্ধ-নিয়ম লিখে, চাইলে ব্র্যাকেটে এই বাস্তব তথ্যটি যোগ করে দিতে পারো!)</i><br>
+      • <b>২. আয়নীকরণ শক্তি: N &gt; O এবং Be &gt; B!</b> নাইট্রোজেনের অর্ধপূর্ণ <b>2p³</b> এবং বেরিলিয়ামের পূর্ণ <b>2s²</b> অরবিটাল অতিরিক্ত স্থিতিশীল হওয়ায় এগুলো থেকে e⁻ সরাতে পাশের O (2p⁴) ও B (2p¹)-এর চেয়ে বেশি শক্তি লাগে!<br>
+      • <b>৩. পাউলিং স্কেলে তড়িৎ ঋণাত্মকতা:</b> <b>F = 4.0</b> (সর্বোচ্চ!), O = 3.5, N = 3.0, Cl = 3.0, C = 2.5, H = 2.1, Na = 0.9।
+    </div>
+  </details>
+</section>
+
+<section>
+  <span class="step-badge">✍️ ধাপ ৪ · হাতে-কলমে তুলনা সমাধান করো!</span>
+  <h2>বইয়ের উদাহরণ ও সংক্ষিপ্ত প্রশ্ন নিজে সমাধান করো</h2>
+  <div id="solveTrend"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৫ · আয়নীকরণ শক্তি, আসক্তি ও ঋণাত্মকতা মেলাও!</span>
+  <h2>সঠিক সংজ্ঞার সাথে ধর্মের নাম জোড়া মেলাও</h2>
+  <div id="matchTrend"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৬ · নিজেকে যাচাই করো</span>
+  <h2>পর্যায়বৃত্ত ধর্ম ২ কুইজ!</h2>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৭ · এবার তুমি শিক্ষক</span>
+  <h2>বইয়ের সংক্ষিপ্ত প্রশ্ন ৩ (পৃ. ৮১) ও সৃজনশীল ২(ঘ)!</h2>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১ (বই পৃ. ৮১ সংক্ষিপ্ত প্রশ্ন ৩):</b> Ca ও Mg-এর মধ্যে কোনটির আয়নীকরণ শক্তি বেশি? ব্যাখ্যা করো।</div>
+    <div class="back"><b>ম্যাগনেসিয়াম (Mg)</b>-এর আয়নীকরণ শক্তি ক্যালসিয়াম (Ca) অপেক্ষা বেশি!<br>
+    <b>কারণ:</b> Mg(12) ও Ca(20) উভয়ই গ্রুপ ২-এর মৌল। Mg-এর শক্তিস্তর <b>৩টি</b> (2, 8, 2), কিন্তু Ca-এর শক্তিস্তর <b>৪টি</b> (2, 8, 8, 2)। তাই Mg-এর পারমাণবিক ব্যাসার্ধ Ca-এর চেয়ে <b>ছোট</b>। ব্যাসার্ধ ছোট হওয়ায় Mg-এর নিউক্লিয়াস বাইরের ইলেকট্রনকে বেশি জোরে আকর্ষণ করে — ফলে Mg থেকে ইলেকট্রন সরাতে <b>বেশি শক্তি</b> লাগে!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> আয়নীকরণ শক্তি ও ইলেকট্রন আসক্তির মধ্যে মূল পার্থক্য কী?</div>
+    <div class="back">• <b>আয়নীকরণ শক্তি:</b> ১ মোল গ্যাসীয় পরমাণু থেকে ১ মোল ইলেকট্রন <b>অপসারণ</b> করে ধনাত্মক আয়ন বানাতে যে শক্তি <b>প্রয়োজন হয়</b>।<br>
+    • <b>ইলেকট্রন আসক্তি:</b> ১ মোল গ্যাসীয় পরমাণুতে ১ মোল ইলেকট্রন <b>প্রবেশ করিয়ে</b> ঋণাত্মক আয়ন বানাতে যে শক্তি <b>নির্গত হয়</b>।<br>
+    (দুটোই ব্যাসার্ধ কমলে বাড়ে!)</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">🏷️</div>
+    <div class="coach-body">
+      <b>সাবাশ! ৬টি পর্যায়বৃত্ত ধর্মই এখন তোমার আয়ত্তে!</b><br>
+      এবার পাঠ ৮-এ আমরা পরিচিত হব পর্যায় সারণির <b>৬টি বিখ্যাত পরিবারের বিশেষ নাম</b> (ক্ষার, মৃৎক্ষার, মুদ্রা, হ্যালোজেন, নিষ্ক্রিয় ও অবস্থান্তর) আর সারণির অবিশ্বাস্য সুবিধার সাথে!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', tag: 'অধ্যায় ৪ · পাঠ ৭', title: 'আয়নীকরণ, আসক্তি ও তড়িৎ ঋণাত্মকতা', color: '#9333ea', maxStars: 5, next: 'lesson-06-special-groups.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 2. 3-in-1 Periodic Force Simulator ---- */
+(() => {
+  let tab = 'ie', sub = 0, slow = false, ch = null;
+  const triedTabs = new Set();
+
+  $('slowBtn').onclick = () => {
+    slow = !slow;
+    $('slowBtn').classList.toggle('on', slow);
+    $('slowBtn').textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+    L.pop();
+  };
+
+  const DATA = {
+    ie: [
+      { label: 'Li (ছোট · বেশি IE!)', sym: 'Li', ion: 'Li⁺', shells: [2, 1], rMax: 52, energy: '520 kJ/mol (বেশি!)', col: '#dc2626', msg: 'বই চিত্র ৪.০২: Li মাত্র ২ শেলের ছোট পরমাণু — নিউক্লিয়াস খুব কাছে থাকায় ১টি e⁻ সরাতে বেশি শক্তি (520 kJ/mol) লাগে!' },
+      { label: 'Na (মাঝারি IE)', sym: 'Na', ion: 'Na⁺', shells: [2, 8, 1], rMax: 66, energy: '496 kJ/mol (মাঝারি)', col: '#ea580c', msg: 'Na-এর ৩টি শেল থাকায় বাইরের e⁻ নিউক্লিয়াস থেকে দূরে — তাই Li-এর চেয়ে কম শক্তিতেই e⁻ সরে যায়!' },
+      { label: 'K (বড় · কম IE!)', sym: 'K', ion: 'K⁺', shells: [2, 8, 8, 1], rMax: 78, energy: '419 kJ/mol (সবচেয়ে কম!)', col: '#7c3aed', msg: 'K-এর ৪টি শেল! ব্যাসার্ধ বড় হওয়ায় বাইরের e⁻ সহজেই বের হয়ে আসে — তাই K খুব সক্রিয় ধাতু!' }
+    ],
+    ea: [
+      { label: 'F (ছোট · উচ্চ আসক্তি)', sym: 'F', ion: 'F⁻', shells: [2, 7], rMax: 48, energy: 'বেশি শক্তি নির্গত! ⚡', col: '#0891b2', msg: 'ফ্লোরিনের (F) পারমাণবিক ব্যাসার্ধ খুব ছোট — তাই বাইরে থেকে ১টি e⁻ ঢোকালে নিউক্লিয়াস তীব্র আকর্ষণে টেনে নেয় ও প্রচুর শক্তি নির্গত হয়!' },
+      { label: 'Cl (পর্যায় ৩ সর্বোচ্চ)', sym: 'Cl', ion: 'Cl⁻', shells: [2, 8, 7], rMax: 58, energy: 'সর্বাধিক শক্তি নির্গত! 🔥', col: '#0f766e', msg: 'ক্লোরিন (Cl) সহজেই ১টি e⁻ গ্রহণ করে Cl⁻ হয় ও বিপুল শক্তি নির্গত করে (বাস্তবে Cl-এর EA পুরো সারণিতে সর্বোচ্চ)!' },
+      { label: 'Na (বড় · খুব কম আসক্তি)', sym: 'Na', ion: 'Na⁻', shells: [2, 8, 1], rMax: 74, energy: 'অতি সামান্য শক্তি', col: '#94a3b8', msg: 'Na-এর ব্যাসার্ধ বড় ও বাইরের স্তরে ১টি e⁻ — তাই e⁻ গ্রহণের প্রবণতা (আসক্তি) খুবই কম!' }
+    ],
+    en: [
+      { label: 'H — Cl (Cl শক্তিশালী!)', a: 'H', b: 'Cl', enA: '2.1', enB: '3.0', pull: 1, colA: '#64748b', colB: '#0f766e', msg: 'সমযোজী H–Cl অণুতে Cl-এর ব্যাসার্ধ ছোট ও তড়িৎ ঋণাত্মকতা (3.0) বেশি হওয়ায় বন্ধনের e⁻ জোড় Cl-এর দিকে হেলে থাকে!' },
+      { label: 'H — F (F মহা-শক্তিশালী!)', a: 'H', b: 'F', enA: '2.1', enB: '4.0', pull: 1.5, colA: '#64748b', colB: '#dc2626', msg: 'ফ্লোরিন (F)-এর আকার অতি ক্ষুদ্র ও তড়িৎ ঋণাত্মকতা (4.0) সর্বোচ্চ — বন্ধনের e⁻ জোড়কে প্রবল শক্তিতে নিজের দিকে টেনে নেয়!' },
+      { label: 'Cl — Cl (সমান টান!)', a: 'Cl', b: 'Cl', enA: '3.0', enB: '3.0', pull: 0, colA: '#0f766e', colB: '#0f766e', msg: 'দুটোই ক্লোরিন (সমান তড়িৎ ঋণাত্মকতা 3.0) — তাই বন্ধনের e⁻ জোড় ঠিক মাঝখানে থাকে!' }
+    ]
+  };
+
+  function renderSubs() {
+    $('subTabs').innerHTML = '';
+    DATA[tab].forEach((d, i) => {
+      const b = L.h('button', i === sub ? 'on' : '', d.label);
+      b.onclick = () => { if (ch) ch.stop(); sub = i; L.pop(); renderSubs(); drawState(false); };
+      $('subTabs').append(b);
+    });
+  }
+
+  function drawState(done) {
+    const d = DATA[tab][sub];
+    if (tab === 'ie') {
+      const cx = 138, cy = 112;
+      const nSh = d.shells.length;
+      const shToDraw = done ? nSh - 1 : nSh;
+      let rings = '';
+      for (let k = shToDraw; k >= 1; k--) {
+        const r = 18 + (k / nSh) * (d.rMax - 18);
+        rings += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${k === shToDraw ? d.col : '#94a3b8'}" stroke-width="${k === shToDraw ? 2.4 : 1.3}"/>`;
+      }
+      $('simPill').textContent = done ? `✅ ${d.sym} → ${d.ion} + e⁻ · ব্যয়িত শক্তি: ${d.energy}` : `🔓 ${d.sym} পরমাণু · ১টি e⁻ সরাতে শক্তি প্রয়োগ করো!`;
+      $('simSvg').innerHTML = `
+        <rect x="8" y="8" width="384" height="212" rx="18" fill="${done ? '#f0fdf4' : '#f8fafc'}" stroke="${done ? '#86efac' : '#cbd5e1'}" stroke-width="2"/>
+        ${rings}
+        <circle cx="${cx}" cy="${cy}" r="16" fill="${d.col}"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${done ? d.ion : d.sym}</text>
+        ${!done ? `<circle id="ieDot" cx="${cx + d.rMax}" cy="${cy}" r="6.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>` : `<g transform="translate(324,78)"><circle r="11" fill="#2563eb" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">e⁻</text></g>`}
+        <rect x="242" y="114" width="136" height="62" rx="14" fill="#fff" stroke="${d.col}" stroke-width="2"/>
+        <text x="310" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">প্রয়োজনীয় শক্তি:</text>
+        <text x="310" y="160" text-anchor="middle" font-size="12.5" font-weight="800" fill="${d.col}">${d.energy}</text>
+        <g id="simFx"></g>
+        <text x="200" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">ব্যাসার্ধ কমলে আয়নীকরণ শক্তি বাড়ে, ব্যাসার্ধ বাড়লে কমে!</text>`;
+    } else if (tab === 'ea') {
+      const cx = 148, cy = 112;
+      let rings = '';
+      for (let k = d.shells.length; k >= 1; k--) {
+        const r = 18 + (k / d.shells.length) * (d.rMax - 18);
+        rings += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${k === d.shells.length ? d.col : '#94a3b8'}" stroke-width="${k === d.shells.length ? 2.4 : 1.3}"/>`;
+      }
+      $('simPill').textContent = done ? `✅ ${d.sym} + e⁻ → ${d.ion} · ${d.energy}` : `🧲 ${d.sym} পরমাণুতে ১টি e⁻ প্রবেশ করালে কী হয়?`;
+      $('simSvg').innerHTML = `
+        <rect x="8" y="8" width="384" height="212" rx="18" fill="${done ? '#f0fdf4' : '#f8fafc'}" stroke="${done ? '#86efac' : '#cbd5e1'}" stroke-width="2"/>
+        ${rings}
+        <circle cx="${cx}" cy="${cy}" r="16" fill="${d.col}"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${done ? d.ion : d.sym}</text>
+        ${!done ? `<g id="eaDot" transform="translate(328,92)"><circle r="9" fill="#ef4444" stroke="#fff" stroke-width="1.8"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">e⁻</text></g>` : `<circle cx="${cx + d.rMax}" cy="${cy}" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="1.6"/>
+        <rect x="242" y="72" width="138" height="68" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+        <text x="311" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">💥 শক্তি নির্গত!</text>
+        <text x="311" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">${d.energy}</text>`}
+        <g id="simFx"></g>
+        <text x="200" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">গ্যাসীয় পরমাণুতে ১ মোল e⁻ ঢোকালে যে শক্তি নির্গত হয় = ইলেকট্রন আসক্তি!</text>`;
+    } else {
+      const shift = done ? d.pull * 36 : 0;
+      const ex = 200 + shift;
+      $('simPill').textContent = done ? `🪢 ${d.a} (${d.enA}) — ${d.b} (${d.enB}): e⁻ জোড় ${d.pull > 0 ? d.b + '-এর দিকে টেনে নিল!' : 'ঠিক মাঝখানে!'}` : `🪢 সমযোজী বন্ধন ${d.a} — ${d.b}: দড়ি-টানাটানি শুরু করো!`;
+      $('simSvg').innerHTML = `
+        <rect x="8" y="8" width="384" height="212" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="104" y1="108" x2="296" y2="108" stroke="#94a3b8" stroke-width="5" stroke-dasharray="6 4"/>
+        <circle cx="104" cy="108" r="34" fill="${d.colA}"/><text x="104" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">${d.a}</text>
+        <text x="104" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">EN = ${BN(d.enA)}</text>
+        <circle cx="296" cy="108" r="34" fill="${d.colB}"/><text x="296" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">${d.b}</text>
+        <text x="296" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">EN = ${BN(d.enB)}</text>
+        <g id="enPair" transform="translate(${ex},108)" style="transition:transform ${slow ? 1.3 : 0.7}s cubic-bezier(.34,1.4,.64,1)">
+          <rect x="-24" y="-16" width="48" height="32" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+          <circle cx="-8" cy="0" r="6" fill="#2563eb"/><circle cx="8" cy="0" r="6" fill="#2563eb"/>
+        </g>
+        ${done && d.pull > 0 ? `<text x="104" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">δ⁺ (আংশিক ধনাত্মক)</text><text x="296" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">δ⁻ (আংশিক ঋণাত্মক)</text>` : ''}
+        <g id="simFx"></g>
+        <text x="200" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">বন্ধনের e⁻ জোড়কে নিজের দিকে টানার ক্ষমতাই তড়িৎ ঋণাত্মকতা!</text>`;
+    }
+  }
+
+  $('runSim').onclick = () => {
+    if (ch) ch.stop();
+    const d = DATA[tab][sub];
+    drawState(false);
+    L.pop();
+    const fx = $('simSvg').querySelector('#simFx');
+    ch = M.choreo(() => slow);
+    if (tab === 'ie') {
+      const dot = $('simSvg').querySelector('#ieDot');
+      if (dot) dot.style.opacity = '0';
+      const fly = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      fly.innerHTML = '<circle r="8" fill="#2563eb" stroke="#fff" stroke-width="1.8"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">e⁻</text>';
+      fx.append(fly);
+      ch.track(M.flyArc(fly, { x: 138 + d.rMax, y: 112 }, { x: 324, y: 78 }, {
+        duration: 820, arc: 46, trail: fx, color: '#f59e0b', endColor: '#2563eb', slow,
+        onDone: () => {
+          drawState(true);
+          M.burst($('simSvg').querySelector('#simFx'), 138, 112, { count: 12, colors: [d.col, '#f59e0b', '#38bdf8'] });
+          triedTabs.add('ie');
+          L.say($('simOut'), '🔓 ' + d.msg, 'good');
+          if (triedTabs.size === 3) L.win('sim3', '৩-ইন-১ পর্যায়বৃত্ত বল ল্যাব জয়!');
+        }
+      }));
+    } else if (tab === 'ea') {
+      const dot = $('simSvg').querySelector('#eaDot');
+      ch.track(M.flyArc(dot, { x: 328, y: 92 }, { x: 148 + d.rMax, y: 112 }, {
+        duration: 820, arc: 44, trail: fx, color: '#ef4444', endColor: '#16a34a', slow,
+        onDone: () => {
+          drawState(true);
+          M.burst($('simSvg').querySelector('#simFx'), 148 + d.rMax, 112, { count: 16, colors: ['#f59e0b', '#ef4444', '#22c55e'] });
+          triedTabs.add('ea');
+          L.say($('simOut'), '🧲 ' + d.msg, 'good');
+          if (triedTabs.size === 3) L.win('sim3', '৩-ইন-১ পর্যায়বৃত্ত বল ল্যাব জয়!');
+        }
+      }));
+    } else {
+      ch.at(120, () => {
+        drawState(true);
+        M.burst($('simSvg').querySelector('#simFx'), 200 + d.pull * 36, 108, { count: 12, colors: ['#f59e0b', '#7c3aed', '#0f766e'] });
+        triedTabs.add('en');
+        L.say($('simOut'), '🪢 ' + d.msg, 'good');
+        if (triedTabs.size === 3) L.win('sim3', '৩-ইন-১ পর্যায়বৃত্ত বল ল্যাব জয়!');
+      });
+    }
+  };
+
+  $('rstSim').onclick = () => { if (ch) ch.stop(); L.pop(); drawState(false); };
+  document.querySelectorAll('#simTabs button').forEach(b => b.onclick = () => {
+    if (ch) ch.stop();
+    tab = b.dataset.s; sub = 0;
+    document.querySelectorAll('#simTabs button').forEach(x => x.classList.toggle('on', x === b));
+    L.pop(); renderSubs(); drawState(false);
+  });
+  renderSubs(); drawState(false);
+})();
+
+/* ---- 4. L.solve Drill ---- */
+L.solve($('solveTrend'), [
+  {
+    q: '(বই উদাহরণ পৃ. ৭২) <b>Na, Mg, Al, Si</b>-এর মধ্যে কোন মৌলটির <b>আয়নীকরণ শক্তি সবচেয়ে বেশি</b>? (প্রতীক লেখো)',
+    ans: 'Si', accept: ['silicon', 'সিলিকন'], placeholder: 'প্রতীক লেখো...',
+    hint: 'পর্যায় ৩-এ সবচেয়ে ডানে থাকা মৌলটির ব্যাসার্ধ সবচেয়ে কম!',
+    work: 'Na, Mg, Al, Si-এর মধ্যে <b>Si</b>-এর পারমাণবিক ব্যাসার্ধ সবচেয়ে কম ⇒ আয়নীকরণ শক্তি সবচেয়ে বেশি!'
+  },
+  {
+    q: '(বই একক কাজ পৃ. ৭৩) গ্রুপ ২-এর <b>Be, Mg, Ca, Sr, Ba, Ra</b>-এর মধ্যে কোন মৌলটির <b>ইলেকট্রন আসক্তি সবচেয়ে কম</b>? (প্রতীক লেখো)',
+    ans: 'Ra', accept: ['radium', 'রেডিয়াম'], placeholder: 'প্রতীক লেখো...',
+    hint: 'যার পারমাণবিক ব্যাসার্ধ সবচেয়ে বড় (গ্রুপ ২-এর সবার নিচে), তার আসক্তি সবচেয়ে কম!',
+    work: 'গ্রুপ ২-এ সবার নিচে থাকা <b>Ra</b> (রেডিয়াম)-এর ব্যাসার্ধ সর্বোচ্চ ⇒ ইলেকট্রন আসক্তি সর্বনিম্ন!'
+  },
+  {
+    q: '(বই সংক্ষিপ্ত প্রশ্ন ৩, পৃ. ৮১) <b>Ca</b> এবং <b>Mg</b>-এর মধ্যে কোনটির <b>আয়নীকরণ শক্তি বেশি</b>? (প্রতীক লেখো)',
+    ans: 'Mg', accept: ['magnesium', 'ম্যাগনেসিয়াম'], placeholder: 'প্রতীক লেখো...',
+    hint: 'Mg-এর শেল ৩টি আর Ca-এর শেল ৪টি — কার ব্যাসার্ধ ছোট?',
+    work: '<b>Mg</b>-এর ব্যাসার্ধ Ca অপেক্ষা ছোট হওয়ায় Mg-এর আয়নীকরণ শক্তি বেশি!'
+  },
+  {
+    q: '(বই পৃ. ৭৩) পর্যায় ৩-এর <b>Na থেকে Cl</b>-এর মধ্যে কোন মৌলটির <b>তড়িৎ ঋণাত্মকতা সবচেয়ে বেশি</b>? (প্রতীক লেখো)',
+    ans: 'Cl', accept: ['chlorine', 'ক্লোরিন'], placeholder: 'প্রতীক লেখো...',
+    hint: 'বই পৃ. ৭৩-এ পর্যায় ৩-এর সবচেয়ে ডানের অধাতু (Ar বাদে)!',
+    work: 'পর্যায় ৩-এ <b>Cl</b>-এর ব্যাসার্ধ সবচেয়ে ছোট (নিষ্ক্রিয় Ar বাদে) ⇒ তড়িৎ ঋণাত্মকতা সর্বোচ্চ (3.0)!'
+  }
+], 'slv7', 'পর্যায়বৃত্ত ধর্ম গণনা জয়!');
+
+/* ---- 5. Match Game ---- */
+L.match($('matchTrend'), {
+  key: 'm7',
+  pairs: [
+    ['আয়নীকরণ শক্তি (IE)', 'গ্যাসীয় পরমাণু থেকে ১ মোল e⁻ সরাতে প্রয়োজনীয় শক্তি'],
+    ['ইলেকট্রন আসক্তি (EA)', 'গ্যাসীয় পরমাণুতে ১ মোল e⁻ ঢোকালে নির্গত শক্তি'],
+    ['তড়িৎ ঋণাত্মকতা (EN)', 'সমযোজী বন্ধনের e⁻ জোড়কে নিজের দিকে আকর্ষণ'],
+    ['পারমাণবিক ব্যাসার্ধ', 'বাম→ডানে কমে, উপর→নিচে বাড়ে (অন্য ৩টির বিপরীত!)']
+  ]
+});
+
+/* ---- 6. Smart Quiz ---- */
+L.quiz($('quiz1'), [
+  [
+    'কোনো মৌলের পারমাণবিক ব্যাসার্ধ কমলে এর আয়নীকরণ শক্তি, ইলেকট্রন আসক্তি ও তড়িৎ ঋণাত্মকতার মান কী হয়?',
+    ['তিনটিই বৃদ্ধি পায়', 'তিনটিই হ্রাস পায়', 'শুধু আয়নীকরণ শক্তি বাড়ে, বাকি দুটি কমে', 'কোনো পরিবর্তন হয় না'],
+    'বই পৃ. ৭২–৭৩: পারমাণবিক ব্যাসার্ধ কমলে নিউক্লিয়াসের আকর্ষণ বাড়ে, তাই এই তিনটি পর্যায়বৃত্ত ধর্মই বাড়ে!',
+    'ছোট পরমাণু কি ইলেকট্রনকে বেশি জোরে টানে নাকি কম জোরে?'
+  ],
+  [
+    'গ্রুপ ১-এর ক্ষার ধাতুগুলোর (Li, Na, K, Rb, Cs, Fr) মধ্যে কোনটির আয়নীকরণ শক্তি সবচেয়ে বেশি?',
+    ['Li (লিথিয়াম)', 'Na (সোডিয়াম)', 'K (পটাশিয়াম)', 'Fr (ফ্রানসিয়াম)'],
+    'বই পৃ. ৭২: গ্রুপ ১-এ Li-এর পারমাণবিক ব্যাসার্ধ সবচেয়ে কম (মাত্র ২টি শেল), তাই Li-এর আয়নীকরণ শক্তি সর্বোচ্চ!',
+    'গ্রুপ ১-এর সবচেয়ে ছোট পরমাণু কোনটি?'
+  ],
+  [
+    'গ্যাসীয় অবস্থায় ১ মোল পরমাণুতে ১ মোল ইলেকট্রন প্রবেশ করিয়ে ১ মোল ঋণাত্মক আয়নে পরিণত করতে যে শক্তি নির্গত হয় তাকে কী বলে?',
+    ['ইলেকট্রন আসক্তি', 'আয়নীকরণ শক্তি', 'তড়িৎ ঋণাত্মকতা', 'ধাতব ধর্ম'],
+    'বই পৃ. ৭২: e⁻ প্রবেশ করিয়ে অ্যানায়ন তৈরিতে নির্গত শক্তিকে ইলেকট্রন আসক্তি (Electron Affinity) বলে!',
+    'লক্ষ্য করো: এখানে ইলেকট্রন প্রবেশ করানো হচ্ছে এবং শক্তি নির্গত হচ্ছে!'
+  ],
+  [
+    'পর্যায় ৩-এর Na, Mg, Al, Si মৌলগুলোর মধ্যে কার ইলেকট্রন আসক্তি সবচেয়ে কম এবং কার সবচেয়ে বেশি?',
+    ['Na-এর সবচেয়ে কম, Si-এর সবচেয়ে বেশি', 'Si-এর সবচেয়ে কম, Na-এর সবচেয়ে বেশি', 'Mg-এর সবচেয়ে বেশি, Al-এর সবচেয়ে কম', 'সবার সমান'],
+    'বই পৃ. ৭৩ একক কাজ: Na-এর ব্যাসার্ধ সবচেয়ে বেশি তাই আসক্তি সবচেয়ে কম; Si-এর ব্যাসার্ধ সবচেয়ে কম তাই আসক্তি সবচেয়ে বেশি!',
+    'যার ব্যাসার্ধ বড় তার আসক্তি কম, আর যার ব্যাসার্ধ ছোট তার আসক্তি বেশি!'
+  ]
+], 'q7', 'পর্যায়বৃত্ত ধর্ম ২ কুইজ জয়!');
+</script>
+</body>
+</html>

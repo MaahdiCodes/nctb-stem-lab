@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রসায়ন অধ্যায় ৪: পর্যায় সারণি</title>
+<!--#common-->
+<style>
+  body { padding-bottom: 48px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 16px 14px 40px; }
+
+  .top-crumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .crumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.86rem;
+    box-shadow: 0 2px 0 var(--line);
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .crumb-link:hover { border-color: #7c3aed; background: #f5f3ff; color: #6d28d9; }
+
+  .hero-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 52%, #fdf2f8 100%);
+    border-radius: 28px;
+    padding: 24px 22px 22px;
+    border: 2px solid rgba(124, 58, 237, 0.18);
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-art { width: 170px; height: 96px; margin: 0 auto 4px; }
+  .hero-card h1 {
+    font-size: 1.78rem;
+    margin: 4px 0 4px;
+    line-height: 1.25;
+    background: linear-gradient(90deg, #6d28d9, #db2777, #2563eb, #0f766e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub { color: var(--muted); margin: 0 0 14px; font-size: 1rem; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 16px; }
+  .stat-pill {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 10px 8px;
+    box-shadow: 0 3px 0 #ddd6fe;
+  }
+  .stat-pill b { display: block; font-size: 1.14rem; color: var(--ink); font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .stat-pill small { color: var(--muted); font-size: 0.78rem; }
+
+  .foundation-box {
+    background: #fff;
+    border: 1.5px solid #ddd6fe;
+    border-radius: 18px;
+    padding: 12px 14px;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+  .foundation-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+
+  .go-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.08rem;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #4c1d95, 0 10px 24px rgba(124, 58, 237, 0.25);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .go-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .go-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #4c1d95; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 4px 10px; gap: 8px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: 1.18rem; color: var(--ink); }
+  .sec-head span { font-size: 0.85rem; color: var(--muted); }
+
+  .path { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+
+  .tile {
+    display: grid;
+    grid-template-columns: 58px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 20px;
+    background: #fff;
+    text-decoration: none;
+    color: var(--ink);
+    border: 2px solid var(--line);
+    border-left: 6px solid var(--tc);
+    box-shadow: 0 4px 0 #eae5f2;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .tile:hover, .tile:focus {
+    transform: translateY(-3px);
+    border-color: var(--tc);
+    box-shadow: 0 7px 16px rgba(30, 27, 46, 0.08), 0 4px 0 var(--tc);
+  }
+  .tile:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tc); }
+  .tile.done { background: linear-gradient(135deg, #f0fdf4, #ffffff); border-color: #86efac; border-left-color: #16a34a; }
+
+  .medallion {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    background: var(--tc-soft);
+    border: 2px solid var(--tc-ring);
+    position: relative;
+  }
+  .medallion i {
+    position: absolute;
+    bottom: -6px;
+    right: -6px;
+    font-style: normal;
+    font-size: 0.74rem;
+    background: var(--tc);
+    color: #fff;
+    border-radius: 99px;
+    min-width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    padding: 0 5px;
+    font-weight: 700;
+    border: 2px solid #fff;
+  }
+
+  .tile b { display: block; font-size: 1.02rem; line-height: 1.3; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .tile small { color: var(--muted); font-size: 0.84rem; line-height: 1.35; display: block; margin-top: 2px; }
+  .st {
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    text-align: right;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid #fcd34d;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .tile.done .st { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+  .foot {
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1.5px dashed var(--line);
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .foot button { font-size: 0.84rem; min-height: 38px; padding: 5px 14px; }
+
+  @keyframes tileGlow { 0%, 100% { opacity: 0.85; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+  .pt-pop { animation: tileGlow 2.6s ease-in-out infinite; }
+  .pt-pop2 { animation: tileGlow 3.2s ease-in-out 0.6s infinite; }
+
+  @media (max-width: 520px) {
+    .stats-row { gap: 6px; }
+    .hero-card h1 { font-size: 1.48rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-crumb">
+    <a class="crumb-link" href="../index.html">← রসায়ন · সব অধ্যায়</a>
+    <span style="font-size:0.84rem;color:var(--muted);font-weight:600">নবম-দশম · রসায়ন · পৃষ্ঠা ৫৯–৮১</span>
+  </div>
+
+  <div class="hero-card">
+    <svg class="hero-art" viewBox="0 0 184 96" aria-hidden="true">
+      <!-- Mini stylized Periodic Table silhouette -->
+      <rect x="10" y="10" width="16" height="16" rx="4" fill="#a855f7" class="pt-pop"/>
+      <text x="18" y="21.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">H</text>
+      <rect x="158" y="10" width="16" height="16" rx="4" fill="#38bdf8" class="pt-pop2"/>
+      <text x="166" y="21.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">He</text>
+
+      <rect x="10" y="29" width="16" height="16" rx="4" fill="#f97316"/>
+      <rect x="28" y="29" width="16" height="16" rx="4" fill="#fb923c"/>
+      <rect x="122" y="29" width="16" height="16" rx="4" fill="#22c55e"/>
+      <rect x="140" y="29" width="16" height="16" rx="4" fill="#14b8a6"/>
+      <rect x="158" y="29" width="16" height="16" rx="4" fill="#38bdf8"/>
+
+      <rect x="10" y="48" width="16" height="16" rx="4" fill="#f97316"/>
+      <rect x="28" y="48" width="16" height="16" rx="4" fill="#fb923c"/>
+      <rect x="46" y="48" width="16" height="16" rx="4" fill="#ec4899" class="pt-pop"/>
+      <rect x="64" y="48" width="16" height="16" rx="4" fill="#f472b6"/>
+      <rect x="82" y="48" width="16" height="16" rx="4" fill="#f472b6"/>
+      <rect x="100" y="48" width="16" height="16" rx="4" fill="#ec4899" class="pt-pop2"/>
+      <rect x="122" y="48" width="16" height="16" rx="4" fill="#22c55e"/>
+      <rect x="140" y="48" width="16" height="16" rx="4" fill="#14b8a6"/>
+      <rect x="158" y="48" width="16" height="16" rx="4" fill="#38bdf8"/>
+
+      <!-- Lanthanide / Actinide bottom strips -->
+      <rect x="34" y="72" width="116" height="8" rx="4" fill="#facc15"/>
+      <rect x="34" y="83" width="116" height="8" rx="4" fill="#fbbf24"/>
+    </svg>
+
+    <h1>পর্যায় সারণি</h1>
+    <p class="hero-sub">নবম-দশম শ্রেণি · রসায়ন অধ্যায় ৪ · ১১৮ মৌলের মানচিত্র, অবস্থান নির্ণয়, পর্যায়বৃত্ত ধর্ম, বিশেষ গ্রুপ ও CO₂ ল্যাব!</p>
+
+    <div class="stats-row">
+      <div class="stat-pill"><b id="total">⭐ ০</b><small>মোট অর্জিত তারা</small></div>
+      <div class="stat-pill"><b id="doneCount">০ / ১০</b><small>পাঠ সম্পন্ন</small></div>
+      <div class="stat-pill"><b id="rank">🌱 নবীন বিজ্ঞানী</b><small>তোমার পদবি</small></div>
+    </div>
+
+    <div class="foundation-box">
+      <div class="foundation-top">
+        <span>🚀 অধ্যায়ের অগ্রগতি মিটার</span>
+        <span id="foundPct" style="color:#7c3aed">০%</span>
+      </div>
+      <div class="meter"><i id="foundBar" style="width:0%"></i></div>
+      <small style="color:var(--muted);display:block;margin-top:5px">প্রথম ৩টি ভিত্তি-পাঠ (ইতিহাস, ৭×১৮ মানচিত্র ও যোজ্যতা ইলেকট্রন) আয়ত্ত করলে অবস্থান নির্ণয় আর পর্যায়বৃত্ত ধর্ম একেবারে জলের মতো সহজ লাগবে!</small>
+    </div>
+
+    <div class="hub-actions">
+      <a class="go-btn" id="go" href="lesson-01-history-evolution.html">▶ শুরু করো: পাঠ ১</a>
+      <a class="rapid-btn" href="lesson-08-practice.html">⚡ ৩-মিনিট বেসিক চেক</a>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>🧱 ধাপ ১: মজবুত ভিত্তি (৩টি পাঠ)</h2>
+    <span>পর্যায় সারণির ইতিহাস, ১১৮ মৌলের মানচিত্র ও মূল ভিত্তি</span>
+  </div>
+  <div class="path" id="g1"></div>
+
+  <div class="sec-head">
+    <h2>📊 ধাপ ২: অধ্যায় ৪ — মূল পাঠ</h2>
+    <span>বই পৃষ্ঠা ৬৬–৭৯ · ৬টি হাতে-কলমে পরীক্ষাগার</span>
+  </div>
+  <div class="path" id="g2"></div>
+
+  <div class="sec-head">
+    <h2>🎓 ধাপ ৩: পরীক্ষার প্রস্তুতি</h2>
+    <span>বই পৃষ্ঠা ৮০–৮১ · নমুনা MCQ, ২ সৃজনশীল ও ফ্ল্যাশকার্ড</span>
+  </div>
+  <div class="path" id="g3"></div>
+
+  <div class="foot">
+    <p>প্রতিটি পাঠে সারণি চেনো, অবস্থান বের করো, ধর্মের খেলা খেলো আর ⭐ জিতে নাও!</p>
+    <button id="reset">↺ সব অগ্রগতি মুছে নতুন করে শুরু</button>
+  </div>
+</div>
+
+<script>
+const PREFIX = window.NCTB_CHAPTER.storagePrefix;
+const LESSONS = [
+  [1, 'l1', 'lesson-01-history-evolution.html', '📜', 'ভিত্তি ১: ইতিহাস (ল্যাভয়সিয়ে → মোসলে)', 'ত্রয়ী পাল্লা, অষ্টক পিয়ানো ও মেন্ডেলিফের Ar–K রহস্য সমাধান!', '#7c3aed'],
+  [1, 'f2', 'lesson-01b-table-architecture.html', '🗺️', 'ভিত্তি ২: আধুনিক সারণির মানচিত্র (৭×১৮)', '১১৮ মৌলের ইন্টারঅ্যাক্টিভ ছক, পর্যায়-গ্রুপ গণনা ও Cr কার্ড!', '#2563eb'],
+  [1, 'f3', 'lesson-01c-shells-valence-bridge.html', '🧬', 'ভিত্তি ৩: ইলেকট্রন বিন্যাসই মূল ভিত্তি', 'সর্ববহিঃস্থ স্তর স্ক্যানার ও Na⁺ / Cl⁻ তৈরির লাইভ অ্যানিমেশন!', '#0891b2'],
+  [2, 'l2', 'lesson-02-position-finder.html', '🧭', 'অবস্থান নির্ণয়ের ৩ নিয়ম (Z = ১–৩০)', 'লাইভ GPS পজিশন ফাইন্ডার ও টেবিল ৪.০১-এর ৮টি ফাঁকা ঘর পূরণ!', '#0f766e'],
+  [2, 'l3', 'lesson-03-table-exceptions.html', '⚖️', 'পর্যায় সারণির ৩টি ব্যতিক্রম (H, He, f-ব্লক)', 'H-এর দড়ি-টানাটানি, He-এর গ্রুপ বদল ও ৩২-কলাম ল্যাব!', '#db2777'],
+  [2, 'l4', 'lesson-04-metal-size.html', '📏', 'পর্যায়বৃত্ত ধর্ম ১: ধাতব-অধাতব ও আকার', 'পর্যায় ৩ সংকোচন স্ক্যানার ও গ্রুপ ১-এর নতুন কক্ষপথ ল্যাব!', '#ea580c'],
+  [2, 'l5', 'lesson-05-ie-ea-en.html', '⚡', 'পর্যায়বৃত্ত ধর্ম ২: আয়নীকরণ, আসক্তি ও ঋণাত্মকতা', 'ইলেকট্রন ছিনতাই, চুম্বক-টান ও সমযোজী দড়ি-টানাটানি ল্যাব!', '#9333ea'],
+  [2, 'l6', 'lesson-06-special-groups.html', '🏷️', '৬টি বিশেষ গ্রুপ ও সারণির সুবিধা', 'ক্ষার, মৃৎক্ষার, মুদ্রা, হ্যালোজেন, নিষ্ক্রিয়, অবস্থান্তর ও ৯৪৪ ধর্ম!', '#16a34a'],
+  [2, 'l7', 'lesson-07-same-group-lab.html', '🧪', 'একই গ্রুপের বিক্রিয়া ও CO₂ শনাক্তকরণ ল্যাব', 'হ্যালোজেন-কার্বনেট বিক্রিয়া ও চিত্র ৪.০৩ ভার্চুয়াল পরীক্ষাগার!', '#d97706'],
+  [3, 'l8', 'lesson-08-practice.html', '🎓', 'পরীক্ষার প্রস্তুতি', 'বইয়ের সব ৪ MCQ (+৪ বোনাস), ২ সৃজনশীল, ৩ সংক্ষিপ্ত প্রশ্ন ও ১৬ ফ্ল্যাশকার্ড', '#4f46e5']
+];
+
+const BN = L.BN;
+let total = 0, doneLessons = 0, firstOpen = null;
+
+LESSONS.forEach(([g, id, href, emo, name, desc, col], i) => {
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem(PREFIX + id) || '[]'); } catch (e) {}
+  const done = got.includes('done'), stars = got.filter(x => x !== 'done').length;
+  total += stars;
+  if (done) doneLessons++;
+  if (!done && !firstOpen) firstOpen = [href, i + 1, name];
+
+  const a = document.createElement('a');
+  a.href = href;
+  a.className = 'tile' + (done ? ' done' : '');
+  a.style.setProperty('--tc', col);
+  a.style.setProperty('--tc-soft', L.mix(col, '#ffffff', 0.88));
+  a.style.setProperty('--tc-ring', L.mix(col, '#ffffff', 0.62));
+  a.innerHTML = `
+    <span class="medallion">${emo}<i>${BN(i + 1)}</i></span>
+    <span><b>পাঠ ${BN(i + 1)}: ${name}</b><small>${L.f(desc)}</small></span>
+    <span class="st">${done ? '✅ ' : ''}⭐ ${BN(stars)}</span>
+  `;
+  document.getElementById('g' + g).append(a);
+});
+
+document.getElementById('total').textContent = '⭐ ' + BN(total);
+document.getElementById('doneCount').textContent = `${BN(doneLessons)} / ${BN(LESSONS.length)}`;
+const pct = Math.round((doneLessons / LESSONS.length) * 100);
+document.getElementById('foundPct').textContent = BN(pct) + '%';
+requestAnimationFrame(() => { document.getElementById('foundBar').style.width = pct + '%'; });
+
+const rank = total >= 28 ? '🏆 পর্যায় সারণি মাস্টার' : total >= 16 ? '🧭 মৌল নাবিক' : total >= 5 ? '⚡ কৌতূহলী অভিযাত্রী' : '🌱 নবীন বিজ্ঞানী';
+document.getElementById('rank').textContent = rank;
+
+const go = document.getElementById('go');
+if (firstOpen) {
+  go.href = firstOpen[0];
+  go.textContent = (firstOpen[1] === 1 ? '▶ শুরু করো: ' : '▶ চালিয়ে যাও: ') + `পাঠ ${BN(firstOpen[1])} — ${firstOpen[2]}`;
+} else {
+  go.href = 'lesson-08-practice.html';
+  go.textContent = '🏆 সব শেষ! আবার রিভিশন দাও';
+}
+
+const reset = document.getElementById('reset');
+let armed = false;
+reset.onclick = () => {
+  if (!armed) {
+    armed = true;
+    reset.textContent = '⚠️ সব ⭐ আর ✅ মুছে যাবে। নিশ্চিত হলে আবার চাপো';
+    setTimeout(() => { armed = false; reset.textContent = '↺ সব অগ্রগতি মুছে নতুন করে শুরু'; }, 4000);
+    return;
+  }
+  try { Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+};
+</script>
+</body>
+</html>
