@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৯: পলিমার, প্লাস্টিক ও জৈব বনাম অজৈব যৌগ (টেবিল ১১.০৩)</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 5px 11px; border-radius: 11px; border: 2px solid #e9d5ff; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #9333ea; color: #fff; border-color: #6b21a8; }
+  .cmp-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.86rem; background: #fff; border-radius: 14px; overflow: hidden; }
+  .cmp-tbl th, .cmp-tbl td { border: 1.5px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+  .cmp-tbl th { background: #f5f3ff; color: #5b21b6; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .mini { background: #fff; border: 2px solid #e9d5ff; border-radius: 15px; padding: 11px; font-size: 0.86rem; }
+  .mini h4 { margin: 0 0 5px; font-size: 0.96rem; }
+  @media (max-width: 520px) { .dual { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧵 পাতা ১ · শুরুতে ভাবো (বই পৃ. ২৮০–২৮২)</span>
+  <h2>ছোট্ট মনোমারগুলো হাত ধরাধরি করে কীভাবে পলিথিন, PVC, নাইলন আর প্রোটিন বানায়?</h2>
+  <p>অনেকগুলো ক্ষুদ্র অণু (<b>মনোমার / Monomer</b>) পরস্পর যুক্ত হয়ে বিশাল বৃহৎ অণু (<b>পলিমার / Polymer</b>) তৈরির প্রক্রিয়াকে <b>পলিমারকরণ বিক্রিয়া (Polymerization)</b> বলে! ২টি মনোমার যুক্ত হলে <b>ডাইমার (Dimer)</b>, ৩টি যুক্ত হলে <b>ট্রাইমার (Trimer)</b>, আর বহু মনোমার যুক্ত হলে <b>পলিমার</b>!</p>
+
+  <div class="dual">
+    <div class="mini" style="border-color:#93c5fd;background:#eff6ff">
+      <h4 style="color:#1d4ed8">🔗 ১. সংযোজন / যুত পলিমার (Addition)</h4>
+      <p style="margin:0">মনোমারগুলো কোনো ক্ষুদ্র অণু অপসারণ ছাড়াই <b>সরাসরি যুক্ত</b> হয়ে দীর্ঘ শিকল গড়লে! যেমন: <b>পলিথিন, পলিপ্রোপিন, PVC</b>!</p>
+    </div>
+    <div class="mini" style="border-color:#c4b5fd;background:#f5f3ff">
+      <h4 style="color:#6d28d9">💧 ২. ঘনীভবন পলিমার (Condensation)</h4>
+      <p style="margin:0">মনোমারগুলো যুক্ত হওয়ার সময় <b>H2O, CO2</b>-এর মতো ক্ষুদ্র অণু <b>অপসারিত</b> হলে! যেমন: <b>নাইলন 6:6</b> (+ 2nH2O) ও ইউরিয়া-ফরমালডিহাইড রেজিন!</p>
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (সরাসরি বই সংক্ষিপ্ত প্রশ্ন ২, পৃ. ২৮৬!):</b> আমাদের খাদ্যের প্রধান উপাদান <b>প্রোটিন</b> কোন ক্ষুদ্র অণুর প্রাকৃতিক পলিমার?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">অ্যামাইনো এসিডের প্রাকৃতিক পলিমার!</button>
+      <button id="g2">ইথিন গ্যাসের কৃত্রিম পলিমার!</button>
+      <button id="g3">ভিনাইল ক্লোরাইডের পলিমার!</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · টেবিল ১১.০৩: ৪-পলিমার জিপ-চেইন রিঅ্যাক্টর (পৃ. ২৮১–২৮২)</span>
+  <h2>মনোমার বাছো এবং «⚡ পলিমারকরণ চালাও!» চাপো — শিকল জোড়া লাগতে দেখো!</h2>
+
+  <div class="lab-stage">
+    <div class="pill-row" id="polBtns"></div>
+    <svg id="polSvg" viewBox="0 0 380 218" aria-label="পলিমারকরণ জিপ-চেইন রিঅ্যাক্টর"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="polZip">⚡ পলিমারকরণ চালাও!</button>
+      <button id="polRst">↺ আলাদা মনোমার</button>
+    </div>
+  </div>
+  <div class="box info" id="polNote">👆 পলিথিন, পলিপ্রোপিন, PVC এবং নাইলন 6:6 — সব ৪টি পলিমারই চালিয়ে শর্ত, ধর্ম ও ব্যবহার আয়ত্ত করো!</div>
+</section>
+
+<section>
+  <span class="step-badge">🌍 পাতা ৩ · প্রাকৃতিক পলিমার, প্লাস্টিক (Plastikos) ও জৈব-অজৈব পার্থক্য (পৃ. ২৮২–২৮৪)</span>
+  <div class="box good" style="font-size:0.88rem">
+    🌿 <b>প্রাকৃতিক পলিমার (পৃ. ২৮২):</b><br>
+    • উদ্ভিদের <b>সেলুলোজ ও স্টার্চ</b> = বহুসংখ্যক <b>গ্লুকোজ</b> অণুর পলিমার।<br>
+    • <b>প্রোটিন</b> = বহুসংখ্যক <b>অ্যামাইনো এসিডের</b> পলিমার।<br>
+    • <b>প্রাকৃতিক রাবার</b> = রাবার গাছের কষ (বাংলাদেশের পার্বত্য চট্টগ্রাম, কক্সবাজার, হবিগঞ্জ, সিলেট ও টাঙ্গাইল জেলায় রাবার চাষ হচ্ছে!)।
+  </div>
+
+  <div class="box warn" style="font-size:0.88rem">
+    ♻️ <b>প্লাস্টিক (গ্রিক <i>Plastikos</i> = গলানো সম্ভব) — সুবিধা বনাম অসুবিধা (পৃ. ২৮২–২৮৩):</b><br>
+    • <b>সুবিধা:</b> শক্ত, হালকা, সস্তা, রঙিন ও যেকোনো ছাঁচে ঢেলে আকার দেওয়া যায়।<br>
+    • <b>অসুবিধা:</b> ব্যাকটেরিয়া বা অক্সিজেন দ্বারা <b>পচে না (অপচনশীল)</b> ⇒ মাটি ও পানি দূষণ করে! আর পরিত্যক্ত প্লাস্টিক <b>পোড়ালে বা গলালে বিষাক্ত গ্যাস</b> উৎপন্ন হয়!<br>
+    • <b>করণীয়:</b> যেখানে-সেখানে না ফেলে <b>রিসাইক্লিং (Recycling)</b>, কাঠ/পাট/তুলা/রেশমের ব্যবহার বাড়ানো এবং <b>পচনশীল প্লাস্টিক</b> ব্যবহার!
+  </div>
+
+  <h3 style="margin-top:14px">📊 ১১.৭.৪ জৈব যৌগ বনাম অজৈব যৌগ (বই পৃ. ২৮৪)</h3>
+  <table class="cmp-tbl">
+    <tr><th>জৈব যৌগ (Organic)</th><th>অজৈব যৌগ (Inorganic)</th></tr>
+    <tr><td>১. সাধারণত জৈব যৌগে <b>কার্বন অবশ্যই থাকবে</b> (যেমন: CH4)।</td><td>১. দু-একটি ব্যতিক্রম (CO2, CaCO3) ছাড়া সাধারণত কার্বন থাকে না (যেমন: H2S)।</td></tr>
+    <tr><td>২. জৈব যৌগের বিক্রিয়া হতে সাধারণত <b>অনেক বেশি সময়</b> লাগে।</td><td>২. অজৈব যৌগের বিক্রিয়া হতে সাধারণত <b>অনেক কম সময়</b> লাগে।</td></tr>
+    <tr><td>৩. সাধারণত <b>সমযোজী বন্ধন</b> দ্বারা গঠিত (গলনাঙ্ক-স্ফুটনাঙ্ক কম)।</td><td>৩. সাধারণত <b>আয়নিক বা সমযোজী</b> বন্ধন দ্বারা গঠিত (আয়নিক হলে গলনাঙ্ক বেশি)।</td></tr>
+  </table>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (পলিমার শর্ত ও মনোমার শনাক্তকরণ)</span>
+  <h2>নিজে যাচাই করো!</h2>
+  <div id="solve9"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>পলিমার ও প্লাস্টিক মাস্টারি কুইজ!</h2>
+  <div id="q9"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: নাইলন 6:6 নামের শেষে ‘6:6’ কেন এবং পচনশীল প্লাস্টিক (PLA) কীভাবে কাজ করে?</summary>
+    <p>নাইলন 6:6 তৈরির দুটি মনোমারেই ঠিক <b>৬টি করে কার্বন</b> আছে — অ্যাডিপিক এসিডে <b>HOOC−(CH2)4−COOH</b> (১+৪+১ = <b>৬ কার্বন</b>) এবং হেক্সামিথিলিন ডাই-অ্যামিনে <b>H2N−(CH2)6−NH2</b> (<b>৬ কার্বন</b>)! এজন্যই এর নাম <b>নাইলন 6:6</b>! আর আধুনিক বিজ্ঞানীরা ভুট্টা ও আখের স্টার্চ থেকে <b>PLA (Polylactic Acid)</b> নামক পচনশীল বায়োপ্লাস্টিক তৈরি করছেন যা মাটির ব্যাকটেরিয়ায় সম্পূর্ণ পচে পরিবেশে মিশে যায়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সংক্ষিপ্ত প্রশ্ন ২ (পৃ. ২৮৬): <b>“‘প্রোটিন একটি প্রাকৃতিক পলিমার’ — ব্যাখ্যা করো।”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (সংক্ষিপ্ত প্রশ্ন ২):</b><br>
+      অসংখ্য ক্ষুদ্র অণু (মনোমার) পরস্পরের সাথে যুক্ত হয়ে যে বৃহৎ অণু গঠন করে তাকে পলিমার বলে, আর যা প্রকৃতিতে জীবদেহে স্বাভাবিকভাবে তৈরি হয় তাকে <b>প্রাকৃতিক পলিমার</b> বলে। আমাদের খাদ্যের অন্যতম প্রধান উপাদান <b>প্রোটিন</b> হলো অসংখ্য ক্ষুদ্র <b>অ্যামাইনো এসিড</b> মনোমারের প্রাকৃতিক ঘনীভবন পলিমার — এটি জীবদেহে প্রাকৃতিকভাবেই সংশ্লেষিত হয় বলে প্রোটিন একটি প্রাকৃতিক পলিমার!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-08-practice.html">পরের পাঠ: পরীক্ষার প্রস্তুতি (বইয়ের সব MCQ, CQ ও ফ্ল্যাশকার্ড) →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l7', title: 'পলিমার, প্লাস্টিক ও জৈব বনাম অজৈব যৌগ (টেবিল ১১.০৩)', tag: 'অধ্যায় ১১ · মূল পাঠ ৯ (পৃ. ২৮০–২৮৪)', color: '#9333ea', maxStars: 4, next: 'lesson-08-practice.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! <b>প্রোটিন = অ্যামাইনো এসিডের প্রাকৃতিক পলিমার</b> (আর সেলুলোজ ও স্টার্চ = গ্লুকোজের প্রাকৃতিক পলিমার)!', 'good');
+};
+['g2', 'g3'].forEach(id => {
+  L.$(id).onclick = () => {
+    L.bad();
+    L.say(gOut, '🧐 ওগুলো তো কৃত্রিম প্লাস্টিক (পলিথিন ও PVC)! জীবদেহের প্রোটিন হলো বহু <b>অ্যামাইনো এসিডের প্রাকৃতিক পলিমার</b>!', 'warn');
+  };
+});
+
+/* Page 2: Interactive 4-Polymer Zip-Chain Reactor (Table 11.03) */
+const POLS = [
+  {
+    id: 'pe', name: 'পলিথিন', kind: 'সংযোজন পলিমার', mono: 'CH₂=CH₂', unit: '−CH₂−CH₂−',
+    cond: '1000 atm · 200°C · সামান্য O₂', byp: '', col: '#2563eb',
+    prop: 'সহজে কাটা যায় না, টেকসই', use: 'প্লাস্টিক ব্যাগ, প্লাস্টিক শিট',
+    eq: 'n(CH₂=CH₂) —(1000 atm, 200°C, O₂)⟶ (−CH₂−CH₂−)n'
+  },
+  {
+    id: 'pp', name: 'পলিপ্রোপিন', kind: 'সংযোজন পলিমার', mono: 'CH₂=CH(CH₃)', unit: '−CH₂−CH(CH₃)−',
+    cond: '140 atm · 120°C · টাইটানিয়াম ক্লোরাইড', byp: '', col: '#16a34a',
+    prop: 'পলিথিনের চেয়ে মজবুত, হালকা ও উচ্চ তাপসহ', use: 'প্লাস্টিক রশি, বোতল, পাইপ, কার্পেট',
+    eq: 'nCH₂=CH(CH₃) —(140 atm, 120°C, TiCl₄)⟶ [−CH₂−CH(CH₃)−]n'
+  },
+  {
+    id: 'pvc', name: 'PVC (পলিভিনাইল ক্লোরাইড)', kind: 'সংযোজন পলিমার', mono: 'CH₂=CHCl', unit: '−CH₂−CHCl−',
+    cond: 'উচ্চ চাপ ও তাপমাত্রা · জৈব পার-অক্সাইড', byp: '', col: '#dc2626',
+    prop: 'শক্ত, কঠিন এবং পলিথিনের তুলনায় কম নমনীয়', use: 'পানির পাইপ, বৈদ্যুতিক তার, মেডিকেল ডিভাইস (সৃজনশীল ২!)',
+    eq: 'n(CH₂=CHCl) —(জৈব পার-অক্সাইড, উচ্চ T/P)⟶ (−CH₂−CHCl−)n'
+  },
+  {
+    id: 'ny', name: 'নাইলন 6:6', kind: 'ঘনীভবন পলিমার', mono: 'অ্যাডিপিক + ডাই-অ্যামিন', unit: '−OC(CH₂)₄CONH(CH₂)₆NH−',
+    cond: 'TiO₂ প্রভাবক · তাপ (Δ)', byp: '+ 2n H₂O অপসারিত!', col: '#9333ea',
+    prop: 'চকচকে, টেকসই ও নমনীয়', use: 'কৃত্রিম কাপড়, রশি, দাঁতের ব্রাশ',
+    eq: 'nHOOC(CH₂)₄COOH + nH₂N(CH₂)₆NH₂ —(TiO₂, Δ)⟶ নাইলন 6:6 + 2nH₂O'
+  }
+];
+let curPol = POLS[0], zipped = false;
+const seenPol = new Set();
+const polBtns = L.$('polBtns'), polSvg = L.$('polSvg'), polNote = L.$('polNote');
+
+function drawPol() {
+  const p = curPol;
+  let blocks = '';
+  if (!zipped) {
+    const labels = p.id === 'ny' ? ['অ্যাডিপিক', 'ডাই-অ্যামিন', 'অ্যাডিপিক'] : [p.mono, p.mono, p.mono];
+    labels.forEach((lbl, i) => {
+      const x = 32 + i * 114;
+      blocks += `<rect x="${x}" y="86" width="90" height="44" rx="12" fill="#fff" stroke="${p.col}" stroke-width="2.2"/>
+                 <text x="${x + 45}" y="112" text-anchor="middle" font-size="9.5" font-weight="800" fill="${p.col}">${lbl}</text>`;
+      if (i < 2) blocks += `<text x="${x + 102}" y="113" text-anchor="middle" font-size="14" font-weight="800" fill="#64748b">+</text>`;
+    });
+  } else {
+    blocks += `<line x1="22" y1="108" x2="358" y2="108" stroke="${p.col}" stroke-width="5"/>`;
+    for (let i = 0; i < 3; i++) {
+      const x = 44 + i * 100;
+      blocks += `<rect x="${x}" y="86" width="92" height="44" rx="8" fill="${p.col}" stroke="#fff" stroke-width="2"/>
+                 <text x="${x + 46}" y="112" text-anchor="middle" font-size="${p.id === 'ny' ? 7.2 : 8.6}" font-weight="800" fill="#fff">${p.id === 'ny' ? 'নাইলন ৬:৬ একক' : p.unit}</text>`;
+    }
+    blocks += `<text x="356" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="${p.col}">n</text>`;
+    if (p.byp) {
+      blocks += `<rect x="122" y="140" width="136" height="22" rx="11" fill="#dbeafe" stroke="#2563eb"/><text x="190" y="154.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1e40af">💧 ${p.byp}</text>`;
+    }
+  }
+
+  polSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="206" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+    <rect x="24" y="10" width="332" height="22" rx="11" fill="${p.col}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#fff">${p.name} · ${p.kind} ${zipped ? '✅ গঠিত!' : '(মনোমার প্রস্তুত)'}</text>
+    <text x="190" y="54" text-anchor="middle" font-size="9.4" font-weight="800" fill="#475569">শর্ত: ${p.cond}</text>
+    ${blocks}
+    <g id="polFx"></g>
+    <text x="190" y="182" text-anchor="middle" font-size="9.2" font-weight="800" fill="#334155">ব্যবহার: ${p.use}</text>
+    <text x="190" y="201" text-anchor="middle" font-size="8.6" font-weight="800" fill="#581c87">${p.eq}</text>
+  `;
+}
+
+POLS.forEach((p, i) => {
+  const b = L.h('button', 'pill-btn' + (i === 0 ? ' on' : ''), p.name.split(' ')[0]);
+  b.onclick = () => {
+    curPol = p; zipped = false;
+    polBtns.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    L.pop(); drawPol();
+  };
+  polBtns.append(b);
+});
+
+L.$('polZip').onclick = () => {
+  zipped = true; seenPol.add(curPol.id); L.good(); drawPol();
+  M.burst(polSvg.querySelector('#polFx'), 190, 108, { count: 14, dist: 46, colors: [curPol.col, '#fde047', '#38bdf8'] });
+  L.say(polNote, `🧵 <b>${curPol.name} তৈরি!</b> ধর্ম: ${curPol.prop} · ব্যবহার: ${curPol.use}!`, 'good');
+  if (seenPol.size >= 3) L.win('pol4', 'পলিমার রিঅ্যাক্টর জয়!');
+};
+L.$('polRst').onclick = () => { zipped = false; L.pop(); drawPol(); };
+drawPol();
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve9'), [
+  {
+    q: 'পলিপ্রোপিন তৈরিতে টাইটানিয়াম ক্লোরাইডের উপস্থিতিতে <b>120°C</b> তাপমাত্রা এবং কত <b>atm</b> চাপ লাগে (বই পৃ. ২৮১)?',
+    ans: 140, unit: 'atm', placeholder: 'সংখ্যা লেখো...',
+    hint: 'পাতা ২-এ পলিপ্রোপিন বাটনে চাপ দিয়ে শর্তটি দেখে নাও!',
+    work: 'পলিপ্রোপিন: <b>140 atm</b> চাপ ও 120°C তাপমাত্রা, TiCl4 প্রভাবক!'
+  },
+  {
+    q: '<b>PVC (পলিভিনাইল ক্লোরাইড)</b> পলিমারটির মনোমারের সংকেত লেখো (টেবিল ১১.০৩):',
+    ans: 'CH2=CHCl', accept: ['C2H3Cl', 'ভিনাইল ক্লোরাইড'], placeholder: 'সংকেত লেখো...',
+    hint: 'ইথিনের একটি H সরিয়ে Cl বসালেই ভিনাইল ক্লোরাইড!',
+    work: 'PVC-র মনোমার = ভিনাইল ক্লোরাইড (<b>CH2=CHCl</b>)!'
+  },
+  {
+    q: 'নাইলন 6:6 ঘনীভবন পলিমার তৈরিতে কোন প্রভাবকটি (অক্সাইডের সংকেত) ব্যবহৃত হয় (বই পৃ. ২৮১)?',
+    ans: 'TiO2', accept: ['টাইটানিয়াম অক্সাইড', 'টাইটানিয়াম ডাইঅক্সাইড'], placeholder: 'সংকেত লেখো...',
+    hint: 'টাইটানিয়াম অক্সাইড!',
+    work: 'নাইলন 6:6 তৈরিতে প্রভাবক হিসেবে <b>TiO2</b> (টাইটানিয়াম অক্সাইড) ব্যবহৃত হয়!'
+  }
+], 'sol9', 'পলিমার যাচাই জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q9'), [
+  [
+    'নিচের কোনটি ঘনীভবন পলিমার (Condensation Polymer)? (টেবিল ১১.০৩)',
+    ['নাইলন 6:6', 'পলিথিন', 'পলিপ্রোপিন', 'পলিভিনাইল ক্লোরাইড (PVC)'],
+    'বই পৃ. ২৮১: নাইলন 6:6 তৈরির সময় ক্ষুদ্র অণু পানি (2nH2O) অপসারিত হয় — তাই এটি ঘনীভবন পলিমার!',
+    'কোন পলিমারটি তৈরির সময় 2nH₂O অপসারিত হয়?'
+  ],
+  [
+    'পলিভিনাইল ক্লোরাইড (PVC) প্রস্তুতিতে কোন প্রভাবকটি ব্যবহৃত হয়?',
+    ['জৈব পার-অক্সাইড', 'নিকেল (Ni)', 'ক্যালসিয়াম অক্সাইড (CaO)', 'ফসফরিক এসিড'],
+    'বই পৃ. ২৮১: ভিনাইল ক্লোরাইডকে (CH2=CHCl) জৈব পার-অক্সাইডের উপস্থিতিতে উচ্চ তাপ ও চাপে উত্তপ্ত করলে PVC উৎপন্ন হয়!',
+    'বই পৃ. ২৮১-এ PVC সমীকরণের তীরের নিচে কী লেখা আছে?'
+  ],
+  [
+    'উদ্ভিদের সেলুলোজ ও স্টার্চ কোন ক্ষুদ্র অণুর প্রাকৃতিক পলিমার?',
+    ['গ্লুকোজ (Glucose)', 'অ্যামাইনো এসিড', 'ইথিন', 'ভিনাইল ক্লোরাইড'],
+    'বই পৃ. ২৮২: সেলুলোজ ও স্টার্চ হলো গ্লুকোজের প্রাকৃতিক পলিমার, আর প্রোটিন হলো অ্যামাইনো এসিডের প্রাকৃতিক পলিমার!',
+    'সালোকসংশ্লেষণে উদ্ভিদ কোন শর্করা তৈরি করে?'
+  ],
+  [
+    'জৈব ও অজৈব যৌগের পার্থক্য সম্পর্কে কোন তথ্যটি সঠিক? (পৃ. ২৮৪)',
+    ['জৈব যৌগের বিক্রিয়া ধীরগতিতে (বেশি সময় লাগে) ঘটে এবং সাধারণত সমযোজী হয়', 'জৈব যৌগে কার্বন থাকে না', 'জৈব যৌগ সর্বদা আয়নিক হয়', 'অজৈব যৌগের বিক্রিয়া হতে অনেক বেশি সময় লাগে'],
+    'বই পৃ. ২৮৪: জৈব যৌগে কার্বন অবশ্যই থাকে, এরা সাধারণত সমযোজী হয় এবং এদের বিক্রিয়া হতে অনেক বেশি সময় লাগে!',
+    'পাতা ৩-এর জৈব বনাম অজৈব টেবিলটি দেখো!'
+  ]
+], 'quiz9', 'পাঠ ৯ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

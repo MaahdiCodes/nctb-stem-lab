@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: অ্যালকাইন (ইথাইন), CaC₂ ল্যাব ও ২-ধাপের সংযোজন</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 5px 12px; border-radius: 11px; border: 2px solid #ddd6fe; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #7c3aed; color: #fff; border-color: #5b21b6; }
+  .rx-card { background: #fff; border: 2px solid #ddd6fe; border-radius: 15px; padding: 11px 13px; margin: 8px 0; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">💥 পাতা ১ · শুরুতে ভাবো (বই পৃ. ২৭৫)</span>
+  <h2>একটি শক্তিশালী + দুটি দুর্বল বন্ধন (C≡C) — অ্যালকাইনে ২ ধাপে সংযোজন!</h2>
+  <p>কার্বন শিকলে অন্তত একটি কার্বন-কার্বন ত্রিবন্ধন (<b>−C≡C−</b>) থাকলে তাকে <b>অ্যালকাইন (C<sub>n</sub>H<sub>2n−2</sub>)</b> বলে! এর ক্ষুদ্রতম সদস্য হলো <b>ইথাইন (CH≡CH)</b> বা <b>এসিটিলিন (Acetylene)</b>। অ্যালকাইনের ত্রিবন্ধনে <b>১টি শক্তিশালী (σ) ও ২টি দুর্বল (π) বন্ধন</b> থাকায় এরা ২ অণু H2 বা ২ অণু Br2 যুক্ত করতে পারে!</p>
+
+  <div class="box good">
+    🪨 <b>ক্যালসিয়াম কার্বাইড থেকে ইথাইন প্রস্তুতি (সৃজনশীল ৩খ, পৃ. ২৭৫ ও ২৮৬!):</b><br>
+    ক্যালসিয়াম কার্বাইডের (<b>CaC2</b>) মধ্যে পানি যোগ করলেই তাৎক্ষণিক ইথাইন গ্যাস উৎপন্ন হয়:<br>
+    <b>CaC2 + 2H2O ⟶ CH≡CH (ইথাইন) + Ca(OH)2</b>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (সরাসরি বই MCQ ৩ ও ৪, পৃ. ২৮৫!):</b> প্রোপাইনের (<b>CH3-C≡CH</b>) সাথে প্রথমে ১ মোল Br2 যোগ করলে হয় <b>X</b> (1,2-ডাইব্রোমো প্রোপিন), এবং আবার ১ মোল Br2 যোগ করলে হয় <b>Y</b>। এই <b>Y</b> যৌগটির নাম কী?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">1, 1, 2, 2- টেট্রাব্রোমো প্রোপেন</button>
+      <button id="g2">1, 2- ডাইব্রোমো প্রোপিন</button>
+      <button id="g3">2, 2- ডাইব্রোমো প্রোপেন</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · ২-ধাপের স্লো-মোশন ত্রিবন্ধন সংযোজন ল্যাব (MCQ ৩–৪ ও পৃ. ২৭৫–২৭৬)</span>
+  <h2>প্রোপাইন (≡) → ডাইব্রোমো প্রোপিন (=) → টেট্রাব্রোমো প্রোপেন (−) ধাপে ধাপে দেখো!</h2>
+  <p>বইয়ের MCQ ৩ ও ৪-এর বিখ্যাত দুই ধাপের ব্রোমিন সংযোজন নিচে সরাসরি চালিয়ে দেখো — কীভাবে ত্রিবন্ধন ভেঙে প্রথমে দ্বিবন্ধন (<b>X</b>, যা আরও সংযোজন দেয় ও প্লাস্টিক/পলিমারে ব্যবহৃত হয়!) এবং শেষে একক বন্ধন (<b>Y</b>) তৈরি হয়:</p>
+
+  <div class="lab-stage">
+    <svg id="alkySvg" viewBox="0 0 380 216" aria-label="প্রোপাইনে ২ ধাপের ব্রোমিন সংযোজন ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="stepBr">🔴 + Br₂ যোগ করো (পরের ধাপ!)</button>
+      <button id="rstBr">↺ প্রোপাইন (≡) থেকে শুরু</button>
+    </div>
+  </div>
+  <div class="box info" id="alkyNote">👆 দুইবার «🔴 + Br2 যোগ করো» চেপে X (1,2-ডাইব্রোমো প্রোপিন) এবং Y (1,1,2,2-টেট্রাব্রোমো প্রোপেন) তৈরি হতে দেখো!</div>
+</section>
+
+<section>
+  <span class="step-badge">💧 পাতা ৩ · ইথাইনের সব ৩টি রাসায়নিক বিক্রিয়া (পৃ. ২৭৫–২৭৬)</span>
+  <h2>হাইড্রোজেন, ব্রোমিন এবং পানির সাথে ইথাইনের ম্যাজিক বিক্রিয়া!</h2>
+
+  <div class="rx-card">
+    <b>১. হাইড্রোজেন সংযোজন (Ni, 180–200°C):</b><br>
+    CH≡CH + 2H2 —(Ni, 180–200°C)⟶ <b>CH3-CH3</b> (ইথেন)
+  </div>
+  <div class="rx-card">
+    <b>২. ব্রোমিন সংযোজন (লাল রঙ বর্ণহীন → অসম্পৃক্ততার প্রমাণ!):</b><br>
+    CH≡CH + 2Br2 ⟶ <b>CHBr2-CHBr2</b> (টেট্রাব্রোমো ইথেন)
+  </div>
+  <div class="rx-card" style="background:#f5f3ff;border-color:#a78bfa">
+    <b>৩. পানি সংযোজন — ইথান্যাল (অ্যালডিহাইড) প্রস্তুতির রাজপথ! (পৃ. ২৭৬–২৭৭):</b><br>
+    CH≡CH + H2O —(<b>20% H2SO4, 2% HgSO4, 80°C</b>)⟶ <b>CH3CHO</b> (ইথান্যাল বা এসিটালডিহাইড!)<br>
+    <small style="color:#6b21a8">⚠️ বই পৃ. ২৭৯: মারকিউরিক সালফেট (HgSO4) বিষাক্ত হওয়ায় বর্তমানে শিল্পক্ষেত্রে এর ব্যবহার নিরুৎসাহিত করা হয়!</small>
+  </div>
+
+  <div class="box tip">
+    ⚙️ <b>সৃজনশীল ২(ii)-এর চাবিকাঠি (পৃ. ২৮৬):</b> ইথাইনের সাথে ১ অণু HCl সংযোজনে তৈরি হয় PVC-র মনোমার <b>ভিনাইল ক্লোরাইড</b>:<br>
+    <b>HC≡CH + HCl ⟶ CH2=CHCl</b> (সংযোজন বিক্রিয়া!)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (অ্যালকাইন সমতা ও শর্ত)</span>
+  <h2>নিজে হিসাব ও যাচাই করো!</h2>
+  <div id="solve6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>অ্যালকাইন চ্যালেঞ্জ!</h2>
+  <div id="q6"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ইথাইন + পানি থেকে সরাসরি ইথান্যাল কীভাবে হয় (টটোমারিজম) এবং কেন ক্যালসিয়াম কার্বাইডে ফল পাকানো নিষিদ্ধ?</summary>
+    <p>ইথাইনে পানি যোগ করলে প্রথমে অস্থায়ী <b>ভিনাইল অ্যালকোহল (CH2=CH-OH)</b> তৈরি হয়, যা মুহূর্তেই পুনর্বিন্যস্ত হয়ে (<b>কিটো-ইনল টটোমারিজম</b>) স্থিতিশীল <b>ইথান্যাল (CH3-CHO)</b>-এ পরিণত হয়! আর অসাধু ব্যবসায়ীরা ক্যালসিয়াম কার্বাইড (CaC2) দিয়ে তৈরি এসিটিলিন গ্যাস ব্যবহার করে কাঁচা আম-কলা কৃত্রিমভাবে পাকায় — কিন্তু শিল্প-গ্রেড CaC2-এ থাকা বিষাক্ত <b>আর্সেনিক ও ফসফরাস</b> ফলের মাধ্যমে মানুষের শরীরে ঢুকে মারাত্মক ক্ষতি করে বলে এটি আইনত নিষিদ্ধ!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সৃজনশীল ৩(খ) (পৃ. ২৮৬): <b>“ক্যালসিয়াম কার্বাইড থেকে কীভাবে ইথাইন তৈরি করা যায়? বিক্রিয়াসহ লেখো।”</b> এবং বলো কেন MCQ ৪-এ X যৌগটি Y অপেক্ষা <b>বেশি সক্রিয়</b> (কম নয়)!</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b><br>
+      ১. কক্ষ তাপমাত্রায় ক্যালসিয়াম কার্বাইডের (CaC2) মধ্যে পানি যোগ করলে ইথাইন (CH≡CH) ও ক্যালসিয়াম হাইড্রোক্সাইড উৎপন্ন হয়: <b>CaC2 + 2H2O -> CH≡CH + Ca(OH)2</b>।<br>
+      ২. <b>MCQ ৪ ব্যাখ্যা:</b> X (1,2-ডাইব্রোমো প্রোপিন)-এ এখনো একটি দুর্বল C=C দ্বিবন্ধন আছে — তাই X সংযোজন বিক্রিয়া দেয় (i সঠিক), প্লাস্টিক/পলিমারে ব্যবহৃত হয় (ii সঠিক) এবং সম্পৃক্ত Y অপেক্ষা <b>বেশি সক্রিয়</b> (তাই ‘কম সক্রিয়’ iii ভুল)!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-05-alcohol-aldehyde-acid-chain.html">পরের পাঠ: অ্যালকোহল, অ্যালডিহাইড ও ফ্যাটি এসিড রূপান্তর চেইন →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l4', title: 'অ্যালকাইন (ইথাইন), CaC₂ ল্যাব ও ২-ধাপের সংযোজন', tag: 'অধ্যায় ১১ · মূল পাঠ ৬ (পৃ. ২৭৫–২৭৬)', color: '#7c3aed', maxStars: 4, next: 'lesson-05-alcohol-aldehyde-acid-chain.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! ২ ধাপে ৪টি Br পরমাণু ১ ও ২ নং কার্বনে যুক্ত হয়ে <b>1, 1, 2, 2-টেট্রাব্রোমো প্রোপেন</b> (CH3-CBr2-CHBr2) তৈরি করে! (বই MCQ ৩!)', 'good');
+};
+['g2', 'g3'].forEach(id => {
+  L.$(id).onclick = () => {
+    L.bad();
+    L.say(gOut, '🧐 আবার গোনো! ১ম ধাপে (X) ২টি Br যুক্ত হয়ে 1,2-ডাইব্রোমো প্রোপিন; ২য় ধাপে (Y) আরও ২টি Br যুক্ত হয়ে মোট <b>৪টি Br (টেট্রাব্রোমো)</b> হবে!', 'warn');
+  };
+});
+
+/* Page 2: 2-Stage Propyne + Br2 Addition Lab */
+let bStep = 0;
+const alkySvg = L.$('alkySvg'), alkyNote = L.$('alkyNote');
+
+function drawAlky() {
+  const titles = [
+    'শুরু: প্রোপাইন (CH₃−C≡CH) — ত্রিবন্ধন (১টি σ + ২টি π)',
+    'ধাপ ১ (যৌগ X): 1,2-ডাইব্রোমো প্রোপিন (CH₃−CBr=CHBr) — এখনো C=C আছে!',
+    'ধাপ ২ (যৌগ Y): 1,1,2,2-টেট্রাব্রোমো প্রোপেন (CH₃−CBr₂−CHBr₂) — সম্পৃক্ত!'
+  ];
+  const cols = ['#7c3aed', '#d97706', '#16a34a'];
+  const bondLines = bStep === 0
+    ? `<line x1="190" y1="104" x2="274" y2="104" stroke="#7c3aed" stroke-width="3.2"/><line x1="190" y1="112" x2="274" y2="112" stroke="#7c3aed" stroke-width="3.2"/><line x1="190" y1="120" x2="274" y2="120" stroke="#7c3aed" stroke-width="3.2"/>`
+    : bStep === 1
+      ? `<line x1="190" y1="108" x2="274" y2="108" stroke="#d97706" stroke-width="3.4"/><line x1="190" y1="116" x2="274" y2="116" stroke="#d97706" stroke-width="3.4"/>`
+      : `<line x1="190" y1="112" x2="274" y2="112" stroke="#16a34a" stroke-width="4"/>`;
+
+  const topBr = bStep >= 1
+    ? `<line x1="190" y1="90" x2="190" y2="66" stroke="#b91c1c" stroke-width="2.6"/><circle cx="190" cy="56" r="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/><text x="190" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">Br</text>
+       <line x1="274" y1="90" x2="274" y2="66" stroke="#b91c1c" stroke-width="2.6"/><circle cx="274" cy="56" r="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/><text x="274" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">Br</text>` : '';
+  const botBr = bStep >= 2
+    ? `<line x1="190" y1="134" x2="190" y2="158" stroke="#b91c1c" stroke-width="2.6"/><circle cx="190" cy="168" r="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/><text x="190" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">Br</text>
+       <line x1="274" y1="134" x2="274" y2="158" stroke="#b91c1c" stroke-width="2.6"/><circle cx="274" cy="168" r="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/><text x="274" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#7f1d1d">Br</text>` : '';
+
+  alkySvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="204" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+    <rect x="18" y="10" width="344" height="22" rx="11" fill="${cols[bStep]}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#fff">${titles[bStep]}</text>
+
+    <line x1="106" y1="112" x2="190" y2="112" stroke="#334155" stroke-width="3.8"/>
+    ${bondLines}
+    ${topBr}${botBr}
+
+    <circle cx="106" cy="112" r="22" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/><text x="106" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">CH₃</text>
+    <circle cx="190" cy="112" r="21" fill="#ede9fe" stroke="${cols[bStep]}" stroke-width="2.4"/><text x="190" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">C(2)</text>
+    <circle cx="274" cy="112" r="21" fill="#ede9fe" stroke="${cols[bStep]}" stroke-width="2.4"/><text x="274" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">CH(1)</text>
+
+    <g id="akFx"></g>
+    <text x="190" y="201" text-anchor="middle" font-size="9.6" font-weight="800" fill="#4c1d95">CH₃−C≡CH —(+Br₂)⟶ X (CH₃−CBr=CHBr) —(+Br₂)⟶ Y (CH₃−CBr₂−CHBr₂)</text>
+  `;
+}
+
+L.$('stepBr').onclick = () => {
+  bStep = (bStep + 1) % 3;
+  L.pop(); drawAlky();
+  if (bStep > 0) M.burst(alkySvg.querySelector('#akFx'), 232, 112, { count: 10, dist: 34, colors: ['#ef4444', '#7c3aed', '#fde047'] });
+  if (bStep === 1) L.say(alkyNote, '🟠 <b>ধাপ ১ (X):</b> একটি দুর্বল বন্ধন ভেঙে ২টি Br ঢুকেছে → <b>1,2-ডাইব্রোমো প্রোপিন</b>! এখনো C=C দ্বিবন্ধন আছে বলে X আরও সক্রিয়!', 'info');
+  else if (bStep === 2) {
+    L.win('alky2', '২-ধাপের ব্রোমিন সংযোজন জয়!');
+    L.say(alkyNote, '🏆 <b>ধাপ ২ (Y):</b> দ্বিতীয় দুর্বল বন্ধনও ভেঙে মোট ৪টি Br ঢুকেছে → <b>1,1,2,2-টেট্রাব্রোমো প্রোপেন</b>! লাল ব্রোমিন সম্পূর্ণ বর্ণহীন!', 'good');
+  }
+};
+L.$('rstBr').onclick = () => { bStep = 0; L.pop(); drawAlky(); };
+drawAlky();
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve6'), [
+  {
+    q: '<b>CaC2 + ? H2O ⟶ CH≡CH + Ca(OH)2</b> — ১ মোল ক্যালসিয়াম কার্বাইড থেকে ইথাইন তৈরিতে কত মোল <b>পানি (H2O)</b> লাগে?',
+    ans: 2, unit: 'মোল H₂O', placeholder: 'সংখ্যা লেখো...',
+    hint: 'ডানে CH≡CH-এ ২টি H + Ca(OH)₂-এ ২টি H = মোট ৪টি H!',
+    work: 'CaC2 + <b>2</b>H2O ⟶ CH≡CH + Ca(OH)2!'
+  },
+  {
+    q: 'ইথাইনের সাথে পানি সংযোজনে ইথান্যাল তৈরিতে <b>20% H2SO4</b> ও <b>2% HgSO4</b>-এর উপস্থিতিতে তাপমাত্রা কত ডিগ্রি সেলসিয়াস (°C) রাখা হয়?',
+    ans: 80, unit: '°C', placeholder: 'সংখ্যা লেখো...',
+    hint: 'বই পৃ. ২৭৬: আশি ডিগ্রি সেলসিয়াস!',
+    work: '<b>80°C</b> তাপমাত্রায় CH≡CH + H2O ⟶ CH3CHO (ইথান্যাল)!'
+  },
+  {
+    q: '<b>CH3-C≡C-CH3</b> — ৪ কার্বনের এই অ্যালকাইনটির IUPAC নাম কী (বই পৃ. ২৭৫)?',
+    ans: 'বিউটাইন-2', accept: ['বিউটাইন-২', 'butyne-2', '2-butyne'], placeholder: 'IUPAC নাম লেখো...',
+    hint: '৪ কার্বন = বিউটাইন, আর ত্রিবন্ধনটি ২ নং কার্বনে!',
+    work: 'বই পৃ. ২৭৫: CH3-C≡C-CH3-এর নাম <b>বিউটাইন-2</b>!'
+  }
+], 'sol6', 'অ্যালকাইন গণনা জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q6'), [
+  [
+    'CH3-C≡CH —(Br2)⟶ X —(Br2)⟶ Y বিক্রিয়ায় ‘Y’ যৌগটির নাম কী? (NCTB বই MCQ ৩)',
+    ['1, 1, 2, 2- টেট্রাব্রোমো প্রোপেন', '1, 1- ডাইব্রোমো প্রোপেন', '2, 2- ডাইব্রোমো প্রোপেন', '1, 2- ডাইব্রোমো প্রোপিন'],
+    'বই পৃ. ২৮৫: দুই ধাপে মোট ৪টি ব্রোমিন ১ ও ২ নং কার্বনে যুক্ত হয়ে 1, 1, 2, 2-টেট্রাব্রোমো প্রোপেন গঠন করে!',
+    'মোট ৪টি ব্রোমিন (টেট্রাব্রোমো) যুক্ত হয়েছে!'
+  ],
+  [
+    'উপরের বিক্রিয়ায় ‘X’ যৌগটি— (i) সংযোজন বিক্রিয়া দেয় (ii) প্লাস্টিক তৈরিতে ব্যবহৃত হয় (iii) Y অপেক্ষা কম সক্রিয়। কোনটি সঠিক? (NCTB বই MCQ ৪)',
+    ['i ও ii', 'ii ও iii', 'i ও iii', 'i, ii ও iii'],
+    'X (CH3-CBr=CHBr)-এ দ্বিবন্ধন থাকায় এটি সংযোজন বিক্রিয়া দেয় (i) ও পলিমার/প্লাস্টিকে ব্যবহৃত হয় (ii); কিন্তু X সম্পৃক্ত Y-এর চেয়ে বেশি সক্রিয় (কম নয়, তাই iii ভুল)!',
+    'দ্বিবন্ধনযুক্ত X কি একক বন্ধনযুক্ত Y-এর চেয়ে কম সক্রিয় না বেশি?'
+  ],
+  [
+    '80°C তাপমাত্রায় 20% H2SO4 ও 2% HgSO4-এর উপস্থিতিতে ইথাইনের সাথে পানি বিক্রিয়া করে কী উৎপন্ন করে?',
+    ['ইথান্যাল (CH3CHO)', 'ইথানল (CH3CH2OH)', 'মিথেন (CH4)', 'ইথিন (CH2=CH2)'],
+    'বই পৃ. ২৭৬: CH≡CH + H2O —(20% H2SO4, 2% HgSO4, 80°C)⟶ CH3CHO (ইথান্যাল বা এসিটালডিহাইড)!',
+    'ইথিন + পানি = ইথানল, কিন্তু ইথাইন + পানি = কোন অ্যালডিহাইড?'
+  ],
+  [
+    'ইথাইনের (CH≡CH) প্রচলিত বা সাধারণ নাম কী?',
+    ['এসিটিলিন (Acetylene)', 'প্যারাফিন', 'ফরমালিন', 'ভিনেগার'],
+    'বই পৃ. ২৭৫: অ্যালকাইন শ্রেণির ক্ষুদ্রতম সদস্য ইথাইন (CH≡CH)-কে এসিটিলিন (Acetylene) বলে!',
+    'ওয়েল্ডিং শিখায় ব্যবহৃত গ্যাসটির নাম কী?'
+  ]
+], 'quiz6', 'পাঠ ৬ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>

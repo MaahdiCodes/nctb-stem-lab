@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: অ্যালকিন (অলিফিন), সংযোজন ও অসম্পৃক্ততা পরীক্ষা</title>
+<!--#common-->
+<style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+  .pill-btn {
+    padding: 5px 12px; border-radius: 11px; border: 2px solid #fecaca; background: #fff;
+    color: #1e1b2e; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #dc2626; color: #fff; border-color: #991b1b; }
+  .rx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .rx-card { background: #fff; border: 2px solid #fecaca; border-radius: 14px; padding: 10px; font-size: 0.85rem; }
+  .rx-card b { display: block; color: #991b1b; margin-bottom: 3px; font-size: 0.92rem; }
+  @media (max-width: 540px) { .rx-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧪 পাতা ১ · শুরুতে ভাবো (বই পৃ. ২৭২–২৭৩)</span>
+  <h2>অ্যালকেন এত নিষ্ক্রিয়, কিন্তু অ্যালকিন এত সক্রিয় কেন?!</h2>
+  <p>কার্বন শিকলে অন্তত একটি কার্বন-কার্বন দ্বিবন্ধন (<b>C=C</b>) থাকলে তাকে <b>অ্যালকিন (C<sub>n</sub>H<sub>2n</sub>)</b> বলে! হ্যালোজেনের সাথে তৈলাক্ত পদার্থ বানায় বলে এদেরকে <b>অলিফিন (Olefin = oil forming)</b>ও বলে!</p>
+
+  <div class="box tip">
+    ⚡ <b>সৃজনশীল ১(খ)-এর সরাসরি উত্তর (পৃ. ২৭৩):</b><br>
+    • <b>অ্যালকেনে</b> থাকে শুধু শক্তিশালী একক বন্ধন (σ বন্ধন) — সহজে ভাঙে না, তাই নিষ্ক্রিয়!<br>
+    • <b>অ্যালকিনের</b> C=C দ্বিবন্ধনে একটি বন্ধন শক্তিশালী (σ) হলেও <b>দ্বিতীয় বন্ধনটি তুলনামূলকভাবে দুর্বল (π বন্ধন)</b>! ফলে অ্যালকিনের দুর্বল বন্ধনটি সহজেই ভেঙে গিয়ে দ্রুত <b>সংযোজন বিক্রিয়ায়</b> অংশ নেয় — তাই অ্যালকেন অপেক্ষা অ্যালকিন অনেক বেশি সক্রিয়!
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (সরাসরি বই MCQ ২, পৃ. ২৮৫!):</b> নিচের কোন যৌগটি লাল রঙের <b>ব্রোমিন (Br2) দ্রবণকে বর্ণহীন</b> করতে পারে?
+    <div class="row" style="margin-top:8px">
+      <button id="g1">C2H4 (ইথিন — অসম্পৃক্ত!)</button>
+      <button id="g2">C3H8 (প্রোপেন — সম্পৃক্ত!)</button>
+      <button id="g3">C2H6O (ইথানল)</button>
+    </div>
+    <div class="box" id="gOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · অসম্পৃক্ততা শনাক্তকরণ ল্যাব: Br₂ পরীক্ষা ও বেয়ার KMnO₄ পরীক্ষা (পৃ. ২৭৪)</span>
+  <h2>লাল Br₂ ও গোলাপি KMnO₄ ঢেলে দেখো — সম্পৃক্ত বনাম অসম্পৃক্ত চেনার জাদু!</h2>
+  <p>ল্যাবে দুটি গ্যাস সিলিন্ডার: একটিতে সম্পৃক্ত <b>ইথেন (CH3-CH3)</b>, অন্যটিতে অসম্পৃক্ত <b>ইথিন (CH2=CH2)</b>। নিচে যেকোনো যৌগ ও বিকারক বেছে পরীক্ষা চালাও:</p>
+
+  <div class="lab-stage">
+    <div class="pill-row">
+      <button class="pill-btn on" id="gEthene">🔥 অসম্পৃক্ত ইথিন (CH₂=CH₂)</button>
+      <button class="pill-btn" id="gEthane">🧊 সম্পৃক্ত ইথেন (CH₃-CH₃)</button>
+    </div>
+    <svg id="unsSvg" viewBox="0 0 380 214" aria-label="অসম্পৃক্ততা শনাক্তকরণ ল্যাব"></svg>
+    <div class="row" style="margin-top:8px">
+      <button class="fill" id="addBr" style="background:#b91c1c">🔴 লাল Br₂ দ্রবণ যোগ করো</button>
+      <button class="fill" id="addKmno" style="background:#9333ea">🟣 গোলাপি KMnO₄ + KOH যোগ করো</button>
+      <button id="unsRst">↺ রিসেট</button>
+    </div>
+  </div>
+  <div class="box info" id="unsNote">👆 ইথিন ও ইথেন — উভয়ের সাথেই Br2 ও KMnO4 পরীক্ষা চালিয়ে অসম্পৃক্ততার দুটি প্রমাণ দেখে নাও!</div>
+</section>
+
+<section>
+  <span class="step-badge">⚗️ পাতা ৩ · ইথিনের ২টি প্রস্তুতি ও সব ৫টি রাসায়নিক বিক্রিয়া (পৃ. ২৭৩–২৭৪)</span>
+  <h2>এক নজরে অ্যালকিনের সব বোর্ড সমীকরণ!</h2>
+
+  <div class="rx-grid">
+    <div class="rx-card" style="background:#fef2f2"><b>প্রস্তুতি ১: ইথাইল ক্লোরাইড + অ্যালকোহলীয় NaOH (Δ)</b>CH3-CH2Cl + NaOH(alc) —Δ⟶ <b>CH2=CH2</b> + NaCl + H2O</div>
+    <div class="rx-card" style="background:#fef2f2"><b>প্রস্তুতি ২: ইথানল + অতিরিক্ত গাঢ় H2SO4 (নিরুদন!)</b>CH3-CH2-OH —(H2SO4, Δ)⟶ <b>CH2=CH2</b> + H2O</div>
+    <div class="rx-card"><b>১. হাইড্রোজেন সংযোজন (Ni, 180–200°C)</b>CH2=CH2 + H2 ⟶ CH3-CH3 (ইথেন)</div>
+    <div class="rx-card"><b>২. পানি সংযোজন (H3PO4, 300°C, 60 atm)</b>CH2=CH2 + H2O ⟶ <b>CH3-CH2OH</b> (ইথানল!)</div>
+    <div class="rx-card"><b>৩. ব্রোমিন সংযোজন (লাল → বর্ণহীন)</b>CH2=CH2 + Br2 ⟶ <b>CH2Br-CH2Br</b> (ডাইব্রোমো ইথেন)</div>
+    <div class="rx-card"><b>৪. KMnO4 + KOH জারণ (গোলাপি → বর্ণহীন)</b>CH2=CH2 + H2O + [O] ⟶ <b>CH2OH-CH2OH</b> (ইথিলিন গ্লাইকল!)</div>
+  </div>
+  <div class="box good" style="text-align:center">
+    🧵 <b>৫. পলিমারকরণ (পৃ. ২৭৪):</b> <b>nCH2=CH2 —(1000 atm, 200°C, সামান্য O2)⟶ (−CH2−CH2−)n</b> (পলিথিন!)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান (অ্যালকিন প্রস্তুতি ও শর্তাবলি)</span>
+  <h2>নিজে যাচাই করো!</h2>
+  <div id="solve5"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>অ্যালকিন ও অসম্পৃক্ততা চ্যালেঞ্জ!</h2>
+  <div id="q5"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গাঢ় H₂SO₄ কীভাবে ইথানল থেকে পানি টেনে নেয় (নিরুদন) ও বেয়ার পরীক্ষা (Baeyer Test)!</summary>
+    <p>গাঢ় H2SO4 একটি শক্তিশালী <b>নিরুদক (Dehydrating agent)</b> — ১৭০°C তাপমাত্রায় এটি ইথানলের (CH3-CH2-OH) পাশাপাশি দুটি কার্বন থেকে −H এবং −OH অপসারণ করে H2O সরিয়ে নেয় ও C=C দ্বিবন্ধন তৈরি করে! আর ক্ষারীয় পটাশিয়াম পারম্যাঙ্গানেট (<b>KMnO4 + KOH</b>) দ্বারা গোলাপি রঙ দূর করে <b>ইথিলিন গ্লাইকল</b> তৈরির পরীক্ষাটিকে রসায়নে <b>বেয়ার পরীক্ষা (Baeyer's Test)</b> বলে — এটি অসম্পৃক্ততার সবচেয়ে নিখুঁত পরীক্ষা!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>বইয়ের সৃজনশীল ১(খ) (পৃ. ২৮৬): <b>“অ্যালকেন অপেক্ষা অ্যালকিন অধিক সক্রিয় কেন? ব্যাখ্যা করো।”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর (সৃজনশীল ১খ):</b><br>
+      ১. অ্যালকেনে শুধু শক্তিশালী কার্বন-কার্বন একক বন্ধন (σ বন্ধন) থাকে, যা ভাঙতে অনেক বেশি শক্তি লাগে — তাই অ্যালকেন বেশ নিষ্ক্রিয় (প্যারাফিন)।<br>
+      ২. অন্যদিকে অ্যালকিনে কার্বন-কার্বন দ্বিবন্ধন (C=C) থাকে, যার একটি বন্ধন শক্তিশালী হলেও অপর বন্ধনটি <b>তুলনামূলকভাবে দুর্বল (π বন্ধন)</b>। বিক্রিয়ার সময় এই দুর্বল বন্ধনটি সহজেই ভেঙে গিয়ে সংযোজন বিক্রিয়া ঘটায় — এজন্য অ্যালকেন অপেক্ষা অ্যালকিন অধিক সক্রিয়!
+    </div>
+  </div>
+
+  <div class="next-wrap">
+    <a class="next-btn" href="lesson-04-alkynes-calcium-carbide.html">পরের পাঠ: অ্যালকাইন (ইথাইন), CaC₂ ল্যাব ও ২-ধাপের ব্রোমিন/পানি সংযোজন →</a>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l3', title: 'অ্যালকিন (অলিফিন), সংযোজন ও অসম্পৃক্ততা পরীক্ষা', tag: 'অধ্যায় ১১ · মূল পাঠ ৫ (পৃ. ২৭২–২৭৪)', color: '#dc2626', maxStars: 4, next: 'lesson-04-alkynes-calcium-carbide.html' });
+
+/* Page 1: Hook */
+const gOut = L.$('gOut');
+L.$('g1').onclick = () => {
+  L.good();
+  L.say(gOut, '🎯 শতভাগ ঠিক! <b>C2H4</b> (ইথিন, CnH2n) একটি অসম্পৃক্ত হাইড্রোকার্বন — এর দুর্বল দ্বিবন্ধন ভেঙে ব্রোমিন সংযোজনে ডাইব্রোমো ইথেন তৈরি হয় ও <b>লাল রঙ বর্ণহীন হয়ে যায়</b>! (বই MCQ ২!)', 'good');
+};
+['g2', 'g3'].forEach(id => {
+  L.$(id).onclick = () => {
+    L.bad();
+    L.say(gOut, '🧐 না! ব্রোমিনের লাল রঙ বর্ণহীন করতে হলে কার্বন-কার্বন <b>দ্বিবন্ধন বা ত্রিবন্ধন (অসম্পৃক্ততা)</b> থাকতে হবে! কোন সংকেতটি CnH2n (অ্যালকিন)?', 'warn');
+  };
+});
+
+/* Page 2: Unsaturation Test Lab (Br2 & KMnO4) */
+let gas = 'ethene', test = 'none';
+const doneTests = new Set();
+const unsSvg = L.$('unsSvg'), unsNote = L.$('unsNote');
+
+function drawUns() {
+  const isUns = gas === 'ethene';
+  let liq = '#e0f2fe', topCol = '#dc2626', title = isUns ? 'টেস্টটিউবে: অসম্পৃক্ত ইথিন (CH₂=CH₂)' : 'টেস্টটিউবে: সম্পৃক্ত ইথেন (CH₃-CH₃)';
+  let eq = '🔴 Br₂ অথবা 🟣 KMnO₄ + KOH যোগ করে রঙের পরিবর্তন দেখো!';
+  let resTxt = isUns ? 'CH₂=CH₂ প্রস্তুত' : 'CH₃-CH₃ প্রস্তুত';
+
+  if (test === 'br') {
+    liq = isUns ? '#f8fafc' : '#dc2626';
+    topCol = isUns ? '#16a34a' : '#b91c1c';
+    title = isUns ? '✨ লাল Br₂ বর্ণহীন হয়েছে! (অসম্পৃক্ত প্রমাণিত!)' : '🔴 লাল রঙ অপরিবর্তিত! (সম্পৃক্ত অ্যালকেন — বিক্রিয়া নেই)';
+    resTxt = isUns ? 'বর্ণহীন CH₂Br-CH₂Br!' : 'লাল Br₂ রয়ে গেছে!';
+    eq = isUns ? 'CH₂=CH₂ + Br₂ (লাল) → CH₂Br-CH₂Br (বর্ণহীন ডাইব্রোমো ইথেন)' : 'CH₃-CH₃ + Br₂ → কোনো বিক্রিয়া নেই (সম্পৃক্ত!)';
+  } else if (test === 'kmno') {
+    liq = isUns ? '#f8fafc' : '#c026d3';
+    topCol = isUns ? '#16a34a' : '#9333ea';
+    title = isUns ? '✨ গোলাপি KMnO₄ বর্ণহীন হয়েছে! (ইথিলিন গ্লাইকল!)' : '🟣 গোলাপি রঙ অপরিবর্তিত! (সম্পৃক্ত অ্যালকেন — বিক্রিয়া নেই)';
+    resTxt = isUns ? 'বর্ণহীন CH₂OH-CH₂OH!' : 'গোলাপি KMnO₄ রয়ে গেছে!';
+    eq = isUns ? 'CH₂=CH₂ + H₂O + [O] —(KMnO₄/KOH)⟶ CH₂OH-CH₂OH (গ্লাইকল)' : 'CH₃-CH₃ + KMnO₄/KOH → কোনো বিক্রিয়া নেই!';
+  }
+
+  unsSvg.innerHTML = `
+    <rect x="6" y="6" width="368" height="202" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <rect x="24" y="10" width="332" height="22" rx="11" fill="${topCol}"/>
+    <text x="190" y="24.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#fff">${title}</text>
+
+    <!-- Test tube -->
+    <rect x="148" y="88" width="84" height="88" rx="22" fill="${liq}" stroke="#94a3b8" stroke-width="1"/>
+    <path d="M146 56 V154 A44 24 0 0 0 234 154 V56" fill="none" stroke="#334155" stroke-width="3"/>
+    <text x="190" y="138" text-anchor="middle" font-size="10.2" font-weight="800" fill="${(!isUns && test !== 'none') ? '#fff' : '#1e293b'}">${resTxt}</text>
+
+    <!-- Before / After badge -->
+    ${test !== 'none' ? `
+      <rect x="22" y="86" width="102" height="58" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="73" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">যোগ করা বিকারক</text>
+      <circle cx="73" cy="126" r="12" fill="${test === 'br' ? '#dc2626' : '#c026d3'}"/>
+      <text x="296" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isUns ? '#166534' : '#991b1b'}">${isUns ? '✅ রঙ উধাও!' : '❌ রঙ বদলায়নি!'}</text>
+      <text x="296" y="124" text-anchor="middle" font-size="8.6" font-weight="700" fill="#475569">${isUns ? 'দুর্বল দ্বিবন্ধন ভেঙেছে' : 'একক বন্ধন অক্ষত'}</text>
+    ` : ''}
+
+    <g id="unsFx"></g>
+    <text x="190" y="198" text-anchor="middle" font-size="9.3" font-weight="800" fill="#7f1d1d">${eq}</text>
+  `;
+}
+
+L.$('gEthene').onclick = () => { gas = 'ethene'; test = 'none'; L.$('gEthene').classList.add('on'); L.$('gEthane').classList.remove('on'); L.pop(); drawUns(); };
+L.$('gEthane').onclick = () => { gas = 'ethane'; test = 'none'; L.$('gEthane').classList.add('on'); L.$('gEthene').classList.remove('on'); L.pop(); drawUns(); };
+
+function runTest(t) {
+  test = t; doneTests.add(gas + '_' + t);
+  drawUns();
+  if (gas === 'ethene') {
+    L.good();
+    M.burst(unsSvg.querySelector('#unsFx'), 190, 128, { count: 10, dist: 30, colors: ['#16a34a', '#fde047', '#38bdf8'] });
+    L.say(unsNote, t === 'br'
+      ? '✅ <b>অসম্পৃক্ততা প্রমাণিত!</b> ইথিনের দ্বিবন্ধন ভেঙে লাল Br2 যোগ হয়ে বর্ণহীন <b>ডাইব্রোমো ইথেন (CH2Br-CH2Br)</b> তৈরি করেছে!'
+      : '✅ <b>বেয়ার পরীক্ষা সফল!</b> গোলাপি KMnO4 বর্ণহীন হয়ে <b>ইথিলিন গ্লাইকল (CH2OH-CH2OH)</b> তৈরি করেছে!', 'good');
+  } else {
+    L.pop();
+    L.say(unsNote, '🧊 <b>কোনো পরিবর্তন নেই!</b> ইথেন সম্পৃক্ত অ্যালকেন হওয়ায় Br2 বা KMnO4-এর সাথে বিক্রিয়া করে না — রঙ যেমন ছিল তেমনই রয়ে গেছে!', 'warn');
+  }
+  if (doneTests.size >= 3) L.win('uns3', 'অসম্পৃক্ততা শনাক্তকরণ জয়!');
+}
+L.$('addBr').onclick = () => runTest('br');
+L.$('addKmno').onclick = () => runTest('kmno');
+L.$('unsRst').onclick = () => { test = 'none'; L.pop(); drawUns(); };
+drawUns();
+
+/* Page 4: Solve-It-Yourself */
+L.solve(L.$('solve5'), [
+  {
+    q: 'ফসফরিক এসিড (H3PO4) প্রভাবকের উপস্থিতিতে ইথিন থেকে ইথানল তৈরিতে <b>300°C</b> তাপমাত্রা এবং কত <b>atm</b> চাপ লাগে (বই পৃ. ২৭৯)?',
+    ans: 60, unit: 'atm', placeholder: 'সংখ্যা লেখো...',
+    hint: 'বই পৃ. ২৭৯ (অনুচ্ছেদ ১১.৫.৪ ii): ৩০০°C ও ৬০ atm!',
+    work: 'H3PO4 প্রভাবকে 300°C এবং <b>60 atm</b> চাপে CH2=CH2 + H2O → CH3-CH2OH!'
+  },
+  {
+    q: 'ইথিন থেকে পলিথিন তৈরিতে <b>200°C</b> তাপমাত্রা এবং কত <b>atm</b> চাপ প্রয়োজন হয় (বই পৃ. ২৭৪)?',
+    ans: 1000, unit: 'atm', placeholder: 'সংখ্যা লেখো...',
+    hint: 'এক হাজার অ্যাটমোস্ফিয়ার চাপ!',
+    work: 'nCH2=CH2 —(<b>1000 atm</b>, 200°C, সামান্য O2)⟶ (−CH2−CH2−)n!'
+  },
+  {
+    q: 'ইথানলকে অতিরিক্ত গাঢ় কোন এসিডসহ উত্তপ্ত করে ইথিন তৈরি করা হয় (এসিডের সংকেত লেখো)?',
+    ans: 'H2SO4', accept: ['সালফিউরিক এসিড'], placeholder: 'সংকেত লেখো...',
+    hint: 'শক্তিশালী নিরুদক এসিড (বই পৃ. ২৭৩)!',
+    work: 'CH3-CH2-OH —(গাঢ় <b>H2SO4</b>, Δ)⟶ CH2=CH2 + H2O!'
+  }
+], 'sol5', 'অ্যালকিন শর্ত ও বিক্রিয়া জয়!');
+
+/* Page 5: Smart Quiz */
+L.quiz(L.$('q5'), [
+  [
+    'নিচের কোন যৌগটি ব্রোমিন দ্রবণের লাল বর্ণকে বর্ণহীন করতে পারে? (NCTB বই MCQ ২)',
+    ['C2H4', 'C3H8', 'C3H8O', 'C2H6O'],
+    'বই পৃ. ২৭৪ ও ২৮৫: C2H4 (ইথিন) অসম্পৃক্ত অ্যালকিন হওয়ায় ব্রোমিন সংযোজনে লাল বর্ণ দূর করে!',
+    'কোন সংকেতটি CnH₂ₙ (অ্যালকিন) মেনে চলে?'
+  ],
+  [
+    'ইথিনের সাথে ক্ষারীয় KMnO4 (জায়মান অক্সিজেন [O] ও পানি)-এর বিক্রিয়ায় কোন যৌগটি উৎপন্ন হয়?',
+    ['ইথিলিন গ্লাইকল (CH2OH-CH2OH)', 'ডাইব্রোমো ইথেন', 'মিথেন', 'ক্যালসিয়াম কার্বাইড'],
+    'বই পৃ. ২৭৪: CH2=CH2 + H2O + [O] —(KMnO4/KOH)⟶ CH2OH-CH2OH (ইথিলিন গ্লাইকল) এবং গোলাপি রঙ দূর হয়!',
+    'দুটি কার্বনেই একটি করে −OH গ্রুপ যুক্ত হয়!'
+  ],
+  [
+    'অ্যালকিনগুলোকে অলিফিন (Olefin) বলা হয় কেন?',
+    ['হ্যালোজেনের (Cl2, Br2) সাথে বিক্রিয়ায় তৈলাক্ত পদার্থ উৎপন্ন করে বলে', 'এরা খুব নিষ্ক্রিয় বলে', 'এরা সুগন্ধি বলে', 'এরা কঠিন ধাতু বলে'],
+    'বই পৃ. ২৭৩: Olefin (Greek: Olefiant = oil forming) — নিম্নতর অ্যালকিন হ্যালোজেনের সাথে তৈলাক্ত পদার্থ তৈরি করে!',
+    'গ্রিক শব্দ Olefiant এর অর্থ oil forming!'
+  ],
+  [
+    'ইথাইল ক্লোরাইড (CH3-CH2Cl)-এর সাথে অ্যালকোহলীয় NaOH উত্তপ্ত করলে কোন গ্যাস উৎপন্ন হয়?',
+    ['ইথিন (CH2=CH2)', 'মিথেন (CH4)', 'ইথাইন (CH≡CH)', 'কার্বন ডাই-অক্সাইড'],
+    'বই পৃ. ২৭৩: CH3-CH2Cl + NaOH(alc) —Δ⟶ CH2=CH2 + NaCl + H2O!',
+    'জলীয় NaOH দিলে ইথানল হয়, কিন্তু অ্যালকোহলীয় NaOH দিলে কী হয়?'
+  ]
+], 'quiz5', 'পাঠ ৫ কুইজ জয়!');
+
+L.$('teachBtn').onclick = () => { L.star('teach', 'শিক্ষক হয়ে ব্যাখ্যা!'); L.good(); L.$('teachOut').hidden = false; };
+</script>
+</body>
+</html>
