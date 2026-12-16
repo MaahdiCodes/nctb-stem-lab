@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: একই ভূমিতে ত্রিভুজ ও সামান্তরিক (উপপাদ্য ৩৬–৩৭) — অধ্যায় ১৫</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #fef9c3; border-color: #ca8a04; color: #854d0e;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 150px; accent-color: #ca8a04; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .sbox { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 11px; text-align: center; }
+  .sbox .lb { font: 700 12.5px 'Hind Siliguri', sans-serif; color: #64748b; }
+  .sbox .vl { font: 700 19px 'Fredoka', 'Hind Siliguri', sans-serif; color: #a16207; margin-top: 3px; }
+  @media (max-width: 640px) { .stat-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. তাস বা বইয়ের স্তূপ বাঁকিয়ে দিলে কি আয়তন-ক্ষেত্রফল বদলায়?</h2>
+    <p>টেবিলের ওপর একটা তাসের প্যাকেট সোজা করে রাখো—পাশ থেকে দেখলে সেটা একটি <b>আয়তক্ষেত্র</b>। এবার ওপরের দিকটা আঙুল দিয়ে একটু কাত করে দাও—ওটা হয়ে গেল একটি <b>সামান্তরিক</b>! বলো তো, তাসগুলোর মোট ক্ষেত্রফল কি একটুও বদলাল?</p>
+    <p>একদমই না! ভূমিও সমান আছে, উচ্চতাও সমান আছে—শুধু আকৃতি বাঁকা হয়েছে (পরিসীমা বেড়েছে, কিন্তু <b>ক্ষেত্রফল হুবহু সমান!</b>)। এটাই হলো <b>উপপাদ্য ৩৬ ও ৩৭</b>-এর মূল রহস্য!</p>
+    <div class="callout">
+      <b>⚠️ বোর্ডের প্রিয় সতর্কতা (পৃ. ২৮৬, নমুনা প্রশ্ন ২):</b><br>
+      • দুটি ত্রিভুজ <b>সর্বসম</b> হলে তাদের ক্ষেত্রফল <b>অবশ্যই সমান</b>।<br>
+      • কিন্তু দুটি ত্রিভুজের <b>ক্ষেত্রফল সমান হলেই তারা সর্বসম হয় না!</b> (যেমন একই ভূমি ও সমান্তরাল যুগলের দুটি ভিন্ন আকৃতির ত্রিভুজ।)
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: সমান্তরাল ট্র্যাক শিয়ার (Shear) ভিজুয়ালাইজার (উপ. ৩৬–৩৭, পৃ. ২৮৬–২৮৮)</h2>
+    <p>স্লাইডার টেনে ওপরের শীর্ষবিন্দুকে সমান্তরাল লাইনের ওপর দিয়ে বামে-ডানে সরাও! দেখো বাহুর দৈর্ঘ্য ও কোণ বদলে যাচ্ছে, কিন্তু <b>ক্ষেত্রফল একদম অটল!</b></p>
+
+    <div class="mode-bar" id="shearTabs">
+      <button class="mbtn on" data-m="tri" type="button">🔺 উপপাদ্য ৩৬: একই ভূমিতে ত্রিভুজ</button>
+      <button class="mbtn" data-m="para" type="button">▱ উপপাদ্য ৩৭: একই ভূমিতে সামান্তরিক</button>
+      <button class="mbtn" data-m="half" type="button">⚖️ অনুসিদ্ধান্ত ২: Δ = ½ × সামান্তরিক</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#854d0e">সমান্তরাল ট্র্যাকে সরাও:</label>
+      <input id="slX" type="range" min="110" max="540" step="4" value="270">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="shearSvg" viewBox="0 0 680 265" width="100%" aria-label="একই ভূমি ও সমান্তরাল যুগলে স্থির ক্ষেত্রফল ল্যাব"></svg>
+    </div>
+
+    <div class="stat-row">
+      <div class="sbox"><div class="lb">স্থির ভূমি (b)</div><div class="vl" id="stB">10 একক</div></div>
+      <div class="sbox"><div class="lb">স্থির উচ্চতা (h)</div><div class="vl" id="stH">6 একক</div></div>
+      <div class="sbox" style="border-color:#ca8a04;background:#fefce8"><div class="lb" id="stAreaLbl">ত্রিভুজের ক্ষেত্রফল (½bh)</div><div class="vl" id="stArea">30 বর্গ একক ✓</div></div>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">তিনটি মোডেই স্লাইডার সরিয়ে স্থির ক্ষেত্রফল যাচাই করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. উপপাদ্য ৩৬, অনুসিদ্ধান্ত ১–২ এবং উপপাদ্য ৩৭ (পৃ. ২৮৬–২৮৮)</h2>
+    <div class="callout">
+      <b>উপপাদ্য ৩৬:</b> একই ভূমির ওপর এবং একই সমান্তরাল রেখাযুগলের মধ্যে অবস্থিত সকল ত্রিভুজক্ষেত্রের ক্ষেত্রফল সমান (<span class="m">ΔABC = ΔDBC = ½ · BC · h</span>)।<br>
+      <b>অনুসিদ্ধান্ত ১:</b> একই ভূমির একই পাশে অবস্থিত দুটি ত্রিভুজের ক্ষেত্রফল সমান হলে তারা একই সমান্তরাল রেখাযুগলের মধ্যে অবস্থিত।<br>
+      <b>অনুসিদ্ধান্ত ২:</b> কোনো ত্রিভুজ ও সামান্তরিক একই ভূমি ও একই সমান্তরাল রেখাযুগলের মধ্যে অবস্থিত হলে, <b>ত্রিভুজের ক্ষেত্রফল = ½ × সামান্তরিকের ক্ষেত্রফল</b>!<br>
+      <b>উপপাদ্য ৩৭:</b> একই ভূমির ওপর এবং একই সমান্তরাল রেখাযুগলের মধ্যে অবস্থিত সকল সামান্তরিকক্ষেত্রের ক্ষেত্রফল সমান (<span class="m">ABCD = ABEF = AB · h</span>)।
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (উপপাদ্য ৩৬–৩৭ প্রয়োগ)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: একই ভূমি ও সমান্তরাল যুগল</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ক্যাভালিয়েরি নীতি ও লিনিয়ার অ্যালজেব্রার Shear Matrix</summary>
+      <p>সমান্তরাল রেখা বরাবর জ্যামিতিক চিত্রকে কাত করাকে উচ্চতর গণিতে বলে <b>শিয়ার ট্রান্সফরমেশন (Shear Transformation)</b>, যার ম্যাট্রিক্স <span class="m">[[1, k], [0, 1]]</span>। এর নির্ণায়ক (Determinant) <span class="m">1×1 − k×0 = <b>1</b></span>—তাই যেকোনো শিয়ারে ক্ষেত্রফল সর্বদা অবিকৃত থাকে!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: ক্ষেত্রফল সমান, কিন্তু পরিসীমা বড়!</h3>
+      <p>একটি আয়তক্ষেত্র ও একটি সামান্তরিক একই ভূমি ও একই সমান্তরাল যুগলের মাঝে থাকলে তাদের ক্ষেত্রফল সমান হয়, কিন্তু সামান্তরিকটির পরিসীমা আয়তটির চেয়ে বড় হয় কেন? (অনুশীলনী ১৫, প্রশ্ন ৫)</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: আয়তের পাশের বাহু লম্ব (ক্ষুদ্রতম দূরত্ব), কিন্তু সামান্তরিকের তির্যক বাহু অতিভুজের মতো লম্বের চেয়ে বড়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'একই ভূমিতে ত্রিভুজ ও সামান্তরিক (উপপাদ্য ৩৬–৩৭)',
+  tag: 'অধ্যায় ১৫ · পাঠ ১',
+  color: '#ca8a04',
+  maxStars: 4,
+  next: { href: 'lesson-02-pythagoras-euclid.html', label: 'পাঠ ২: পিথাগোরাসের উপপাদ্য (উপ. ৩৮)' }
+});
+
+const svg = L.$('#shearSvg'), slX = L.$('#slX');
+const stAreaLbl = L.$('#stAreaLbl'), stArea = L.$('#stArea'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let mode = 'tri';
+const seenModes = new Set(['tri']);
+let moved = 0;
+
+function checkStar(){
+  if (seenModes.size >= 3 && moved >= 2) {
+    L.star('lab', 'উপপাদ্য ৩৬–৩৭ শিয়ার ক্ষেত্রফল আয়ত্ত!');
+    hintEl.textContent = '★ অসাধারণ! তুমি ত্রিভুজ, সামান্তরিক ও অর্ধেক-সম্পর্ক তিনটিই হাতে-কলমে যাচাই করেছ!';
+  }
+}
+
+function drawShear(){
+  const tx = +slX.value;
+  const topY = 66, botY = 216, b1 = 180, b2 = 420; // base = 240px (=10 units), h = 150px (=6 units)
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Two parallel rails
+  el('line', { x1: 30, y1: topY, x2: 650, y2: topY, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, svg);
+  el('line', { x1: 30, y1: botY, x2: 650, y2: botY, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, svg);
+  const pl1 = el('text', { x: 642, y: topY - 10, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: '#64748b' }, svg);
+  pl1.textContent = 'সমান্তরাল রেখা ১';
+  const pl2 = el('text', { x: 642, y: botY + 18, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: '#64748b' }, svg);
+  pl2.textContent = 'সমান্তরাল রেখা ২ (ভূমি BC = 10)';
+
+  if (mode === 'tri') {
+    // Reference fixed triangle DBC (dashed)
+    el('polygon', { points: `${b1},${botY} ${b2},${botY} 240,${topY}`, fill: '#e0f2fe', opacity: 0.45, stroke: '#0284c7', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+    // Moving triangle ABC
+    el('polygon', { points: `${b1},${botY} ${b2},${botY} ${tx},${topY}`, fill: '#fef08a', opacity: 0.72, stroke: '#a16207', 'stroke-width': 2.8 }, svg);
+    // Height line
+    el('line', { x1: tx, y1: topY, x2: tx, y2: botY, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+    el('circle', { cx: tx, cy: topY, r: 7, fill: '#ca8a04', stroke: '#fff', 'stroke-width': 2 }, svg);
+    const ta = el('text', { x: tx, y: topY - 14, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#854d0e' }, svg);
+    ta.textContent = 'A (সরাও)';
+    stAreaLbl.textContent = 'ΔABC = ΔDBC (সর্বদা সমান!)';
+    stArea.textContent = '½ × 10 × 6 = 30 বর্গ একক';
+  } else if (mode === 'para') {
+    const shift = tx - 240;
+    // Reference rectangle on BC
+    el('rect', { x: b1, y: topY, width: b2 - b1, height: botY - topY, fill: '#e0f2fe', opacity: 0.45, stroke: '#0284c7', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+    // Moving parallelogram
+    el('polygon', { points: `${b1},${botY} ${b2},${botY} ${b2 + shift},${topY} ${b1 + shift},${topY}`, fill: '#fef08a', opacity: 0.72, stroke: '#a16207', 'stroke-width': 2.8 }, svg);
+    el('line', { x1: b1 + shift, y1: topY, x2: b1 + shift, y2: botY, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+    el('circle', { cx: b1 + shift, cy: topY, r: 6.5, fill: '#ca8a04', stroke: '#fff', 'stroke-width': 2 }, svg);
+    stAreaLbl.textContent = 'সামান্তরিক = আয়ত (সর্বদা সমান!)';
+    stArea.textContent = '10 × 6 = 60 বর্গ একক';
+  } else {
+    // Parallelogram (fixed) + moving Triangle inside
+    el('polygon', { points: `${b1},${botY} ${b2},${botY} ${b2+60},${topY} ${b1+60},${topY}`, fill: '#e0f2fe', opacity: 0.6, stroke: '#0284c7', 'stroke-width': 2.5 }, svg);
+    el('polygon', { points: `${b1},${botY} ${b2},${botY} ${tx},${topY}`, fill: '#fef08a', opacity: 0.8, stroke: '#a16207', 'stroke-width': 2.8 }, svg);
+    el('circle', { cx: tx, cy: topY, r: 7, fill: '#ca8a04', stroke: '#fff', 'stroke-width': 2 }, svg);
+    stAreaLbl.textContent = 'ত্রিভুজ = ½ × সামান্তরিক!';
+    stArea.textContent = '30 = ½ × 60 বর্গ একক';
+  }
+
+  // Fixed base BC highlight
+  el('line', { x1: b1, y1: botY, x2: b2, y2: botY, stroke: '#0f172a', 'stroke-width': 4 }, svg);
+  [{ x: b1, l: 'B' }, { x: b2, l: 'C' }].forEach(o => {
+    el('circle', { cx: o.x, cy: botY, r: 5, fill: '#0f172a' }, svg);
+    const t = el('text', { x: o.x, y: botY + 22, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#0f172a' }, svg);
+    t.textContent = o.l;
+  });
+
+  const ht = el('text', { x: 64, y: (topY + botY) / 2 + 5, 'font-size': 13.5, 'font-weight': 700, fill: '#dc2626' }, svg);
+  ht.textContent = 'h = 6 (স্থির)';
+}
+
+L.$('#shearTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#shearTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.m;
+  seenModes.add(mode);
+  L.pop();
+  drawShear();
+  checkStar();
+});
+slX.addEventListener('input', () => { moved++; drawShear(); checkStar(); });
+drawShear();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> একটি সামান্তরিক ও একটি ত্রিভুজ একই ভূমি ও একই সমান্তরাল যুগলের মধ্যে অবস্থিত। সামান্তরিকের ক্ষেত্রফল <span class="m">84</span> বর্গসে.মি. হলে ত্রিভুজটির ক্ষেত্রফল কত বর্গসে.মি.?',
+    ans: 42,
+    hint: 'অনুসিদ্ধান্ত ২: ত্রিভুজের ক্ষেত্রফল = ½ × সামান্তরিকের ক্ষেত্রফল।',
+    exp: '½ × 84 = 42 বর্গসে.মি.।'
+  },
+  {
+    q: '<b>২.</b> একজোড়া সমান্তরাল রেখার মধ্যে অবস্থিত একটি সামান্তরিকের ভূমি <span class="m">9</span> সে.মি. এবং সমান ক্ষেত্রফলবিশিষ্ট একটি ত্রিভুজের ভূমি কত সে.মি.? (নমুনা প্রশ্ন ৬-ক)',
+    ans: 18,
+    hint: 'সামান্তরিক (b₁·h) = ত্রিভুজ (½·b₂·h) ⇒ b₂ = 2·b₁!',
+    exp: 'উচ্চতা সমান ও ক্ষেত্রফল সমান হওয়ায় ত্রিভুজের ভূমি সামান্তরিকের ভূমির দ্বিগুণ = 2 × 9 = 18 সে.মি. (অনুপাত 1 : 2)!'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">ABCD</span> সামান্তরিকের ক্ষেত্রফল <span class="m">60</span> বর্গসে.মি.। এর অভ্যন্তরে যেকোনো বিন্দু <span class="m">P</span> হলে <span class="m">ΔPAB + ΔPCD</span>-এর ক্ষেত্রফল কত বর্গসে.মি.? (অনু. ১৫ প্রশ্ন ৮)',
+    ans: 30,
+    hint: 'অনু. ১৫ প্রশ্ন ৮: ΔPAB + ΔPCD = ½ × সামান্তরিক ABCD!',
+    exp: '½ × 60 = 30 বর্গসে.মি.।'
+  }
+], 'solve', 'উপপাদ্য ৩৬–৩৭ গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'সমতলীয় জ্যামিতিতে: (i) প্রত্যেক সীমাবদ্ধ সমতলক্ষেত্রের নির্দিষ্ট ক্ষেত্রফল আছে, (ii) দুটি ত্রিভুজের ক্ষেত্রফল সমান হলেই তারা সর্বসম, (iii) দুটি ত্রিভুজ সর্বসম হলে তাদের ক্ষেত্রফল সমান। কোনটি সঠিক? (নমুনা প্রশ্ন ২)',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'সঠিক! সর্বসম হলে ক্ষেত্রফল সমান (iii ✓), কিন্তু ক্ষেত্রফল সমান হলেই আকৃতি সমান (সর্বসম) হতে হবে না (ii ✕)!',
+    'ভূমি 4, উচ্চতা 6 বিশিষ্ট ত্রিভুজ এবং ভূমি 8, উচ্চতা 3 বিশিষ্ট ত্রিভুজের ক্ষেত্রফল সমান (12)—তারা কি সর্বসম?'
+  ],
+  [
+    'একজোড়া সমান্তরাল রেখার মধ্যে অবস্থিত একটি সামান্তরিক ও একটি ত্রিভুজের ক্ষেত্রফল সমান হলে, সামান্তরিকটির ভূমি ও ত্রিভুজটির ভূমির অনুপাত কত? (নমুনা প্রশ্ন ৬-ক)',
+    ['1 : 2', '2 : 1', '1 : 1', '1 : 4'],
+    'সঠিক! b₁·h = ½·b₂·h ⇒ b₁ : b₂ = 1 : 2!',
+    'সামান্তরিকের ক্ষেত্রফল b₁h এবং ত্রিভুজের ½ b₂h সমান ধরো!'
+  ],
+  [
+    'একই ভূমি ও একই সমান্তরাল যুগলের মাঝে অবস্থিত একটি আয়ত ও একটি সামান্তরিকের ক্ষেত্রে কোনটি সত্য? (অনু. ১৫ প্রশ্ন ৫)',
+    ['ক্ষেত্রফল সমান, কিন্তু সামান্তরিকের পরিসীমা বড়', 'পরিসীমা ও ক্ষেত্রফল উভয়ই সমান', 'আয়তের ক্ষেত্রফল বড়', 'আয়তের পরিসীমা বড়'],
+    'সঠিক! ক্ষেত্রফল উভয়েরই b·h সমান, কিন্তু সামান্তরিকের হেলানো বাহু লম্ব উচ্চতার চেয়ে বড় হওয়ায় এর পরিসীমা বেশি!',
+    'সমকোণী ত্রিভুজে অতিভুজ (হেলানো বাহু) সবসময় লম্ব (আয়তের প্রস্থ)-এর চেয়ে বড়!'
+  ]
+], 'quiz', 'উপপাদ্য ৩৬–৩৭ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'লম্ব দূরত্ব ও তির্যক বাহু (অতিভুজ)-এর তুলনাটি লিখে বোঝাও!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! আয়তের পাশের বাহু দুটি সমান্তরাল রেখার মধ্যবর্তী <b>লম্ব (ক্ষুদ্রতম)</b> দূরত্ব, কিন্তু সামান্তরিকের হেলানো বাহু দুটি লম্বের চেয়ে বড় (অতিভুজ)—তাই ক্ষেত্রফল সমান হলেও সামান্তরিকের পরিসীমা বেশি!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

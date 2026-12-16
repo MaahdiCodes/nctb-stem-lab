@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: সম্পাদ্য ১৫ ও অনুশীলনী ১৫-এর জ্যামিতিক প্রমাণ — অধ্যায় ১৫</title>
+<!--#common-->
+<style>
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .tbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .tbtn.on, .tbtn.on:hover:not(:disabled) {
+    background: #fef9c3; border-color: #ca8a04; color: #854d0e;
+  }
+  .note-bar {
+    background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #713f12; font-weight: 600;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .gcard { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 15px; padding: 13px; font-size: 14.5px; }
+  .gcard h4 { margin: 0 0 5px; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #a16207; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. সম্পাদ্য ১৫: দুটি ধাপ জুড়ে চতুর্ভুজ → ত্রিভুজ → সামান্তরিক! (পৃ. ২৯০–২৯১)</h2>
+    <p>আগের পাঠে তুমি শিখেছ কীভাবে <b>চতুর্ভুজ → ত্রিভুজ</b> (সম্পাদ্য ১৪) আর <b>ত্রিভুজ → সামান্তরিক</b> (সম্পাদ্য ১৩) বানাতে হয়! এবার ওই দুটি কৌশল পরপর জুড়ে দিলেই হয়ে গেল <b>সম্পাদ্য ১৫</b> (এবং বোর্ডের সৃজনশীল প্রশ্ন ১৪!):</p>
+    <div class="callout">
+      <b>চতুর্ভুজ <span class="m">ABCD</span> → ত্রিভুজ <span class="m">ΔDAF</span> (<span class="m">CF ∥ DB</span> টেনে) → ভূমি <span class="m">AF</span>-কে <span class="m">G</span> বিন্দুতে অর্ধেক করো → <span class="m">∠x</span> কোণে সামান্তরিক <span class="m">AGHK</span> আঁকো!</b><br>
+      ফলে: <b>সামান্তরিক <span class="m">AGHK = ΔDAF = চতুর্ভুজ ABCD</span></b>!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: সম্পাদ্য ১৫ ও অনুশীলনী ১৫-এর ৪টি মজার প্রমাণ (পৃ. ২৯১–২৯২)</h2>
+    <p>ট্যাব বেছে <b>“▶ অ্যানিমেশন দেখাও”</b> চালাও এবং অনুশীলনী ১৫-এর সবচেয়ে গুরুত্বপূর্ণ প্রমাণগুলো চাক্ষুষ দেখো!</p>
+
+    <div class="tabs" id="exTabs">
+      <button class="tbtn on" data-k="c15" type="button">🧭 সম্পাদ্য ১৫ (ABCD → AGHK)</button>
+      <button class="tbtn" data-k="q4" type="button">✖️ প্রশ্ন ৪ (কর্ণে ৪ সমান Δ)</button>
+      <button class="tbtn" data-k="q6" type="button">🔺 প্রশ্ন ৬ (ΔAXY = ¼ ΔABC)</button>
+      <button class="tbtn" data-k="q8" type="button">📍 প্রশ্ন ৮ (ΔPAB + ΔPCD = ½ ▱)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="exSvg" viewBox="0 0 680 275" width="100%" aria-label="সম্পাদ্য ১৫ ও অনুশীলনী ১৫ ভিজ্যুয়াল প্রমাণ"></svg>
+    </div>
+
+    <div class="row" style="justify-content:center;gap:10px;margin-top:10px">
+      <button class="btn" id="playBtn" type="button">▶ অ্যানিমেশন দেখাও</button>
+      <button class="btn ghost" id="slowBtn" type="button">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="note-bar" id="noteBar">ট্যাব বেছে “▶ অ্যানিমেশন দেখাও” চালাও!</div>
+  </section>
+
+  <section class="card">
+    <h2>৩. অনুশীলনী ১৫-এর অপরিহার্য শর্টকাট প্রমাণসমূহ (পৃ. ২৯১–২৯২)</h2>
+    <div class="grid-2">
+      <div class="gcard">
+        <h4>📏 প্রশ্ন ২ (মধ্যমা) ও প্রশ্ন ৪ (কর্ণদ্বয়)</h4>
+        <p style="margin:0">• ত্রিভুজের মধ্যমা ভূমিকে সমদ্বিখণ্ডিত করে এবং উভয় ত্রিভুজের উচ্চতা সমান ⇒ <b>২টি সমান ক্ষেত্রফল</b>!<br>• সামান্তরিকের কর্ণদ্বয় পরস্পরকে সমদ্বিখণ্ডিত করে ⇒ প্রতিটি ছোট ত্রিভুজে মধ্যমা সূত্র প্রয়োগ করলে <b>৪টিই সমান (¼ × সামান্তরিক)</b>!</p>
+      </div>
+      <div class="gcard">
+        <h4>📍 প্রশ্ন ৬ (মধ্যবিন্দু) ও প্রশ্ন ৮ (অভ্যন্তরস্থ বিন্দু P)</h4>
+        <p style="margin:0">• প্রশ্ন ৬: <span class="m">X, Y</span> মধ্যবিন্দু হলে <span class="m">XY = ½ BC</span> ও সদৃশ ⇒ <span class="m">ΔAXY = (½)² ΔABC = <b>¼ ΔABC</b></span>!<br>• প্রশ্ন ৮: <span class="m">P</span> দিয়ে <span class="m">AB</span>-এর সমান্তরাল রেখা টানলে ওপরে <span class="m">ΔPCD = ½</span> ওপরের অংশ, নিচে <span class="m">ΔPAB = ½</span> নিচের অংশ ⇒ যোগফল = <b><span class="m">½ ABCD</span></b>!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৫)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: সম্পাদ্য ১৫ ও অনুশীলনী ১৫</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ট্রাপিজিয়ামের ক্ষেত্রফল ও সংখ্যাসূচক সমাকলন</summary>
+      <p>অনুশীলনী ১৫ প্রশ্ন ৭-এ তুমি ট্রাপিজিয়ামকে কর্ণ দিয়ে দুটি ত্রিভুজে ভেঙে ক্ষেত্রফল প্রমাণ করো: <b><span class="m">½ × (সমান্তরাল বাহুদ্বয়ের যোগফল) × উচ্চতা</span></b>! কম্পিউটারে কঠিন বক্ররেখার নিচের ক্ষেত্রফল বের করতে ঠিক এই <b>Trapezoidal Rule</b> ব্যবহার করা হয়!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">P</span> বিন্দু যেখানেই থাকুক, <span class="m">ΔPAB + ΔPCD = ½ ABCD</span>!</h3>
+      <p>সামান্তরিকের ভেতরে বিন্দু <span class="m">P</span>-কে যেখানেই সরাও না কেন, ওপর ও নিচের ত্রিভুজ দুটির যোগফল সবসময় অর্ধেক থাকে কেন? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: P দিয়ে ভূমির সমান্তরাল রেখা আঁকলে সামান্তরিকটি দুটি ছোট সামান্তরিক হয় এবং প্রতিটি ত্রিভুজ নিজের অংশের অর্ধেক..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'চতুর্ভুজ → সামান্তরিক (সম্পাদ্য ১৫) ও অনুশীলনী ১৫',
+  tag: 'অধ্যায় ১৫ · পাঠ ৫',
+  color: '#ca8a04',
+  maxStars: 4,
+  prev: { href: 'lesson-04-const-13-14.html', label: 'পাঠ ৪: সম্পাদ্য ১৩ ও ১৪' },
+  next: { href: 'lesson-06-practice.html', label: 'পাঠ ৬: অনুশীলনী ১৫ ও বোর্ড সৃজনশীল' }
+});
+
+const svg = L.$('#exSvg'), noteBar = L.$('#noteBar');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let curK = 'c15', isSlow = false;
+const seen = new Set(['c15']);
+const ch = M.choreo(() => isSlow);
+
+function drawScene(k, st){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 275, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (k === 'c15') {
+    const A = { x: 115, y: 222 }, B = { x: 315, y: 222 }, C = { x: 380, y: 110 }, D = { x: 245, y: 72 };
+    // CF || DB: vector DB = (70, 150), t = (222-110)/150 = 0.747 -> F.x = 380 + 52 = 432
+    const F = { x: 432, y: 222 };
+    const G = { x: (A.x + F.x) / 2, y: 222 }; // 273.5
+    // Parallelogram AGHK with angle 60° (dx = 150 / tan 60° ≈ 86)
+    const K = { x: A.x + 86, y: D.y }, H = { x: G.x + 86, y: D.y };
+
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`, fill: '#e0f2fe', opacity: 0.65, stroke: '#0284c7', 'stroke-width': 2.3 }, svg);
+    if (st >= 1) {
+      el('line', { x1: D.x, y1: D.y, x2: B.x, y2: B.y, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+      el('line', { x1: C.x, y1: C.y, x2: F.x, y2: F.y, stroke: '#059669', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+      el('line', { x1: D.x, y1: D.y, x2: F.x, y2: F.y, stroke: '#059669', 'stroke-width': 2.2 }, svg);
+    }
+    if (st >= 2) {
+      el('circle', { cx: G.x, cy: G.y, r: 5.5, fill: '#dc2626' }, svg);
+      const tg = el('text', { x: G.x, y: G.y + 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#dc2626' }, svg);
+      tg.textContent = 'G (AF-এর মধ্যবিন্দু)';
+    }
+    if (st >= 3) {
+      el('line', { x1: 140, y1: D.y, x2: 460, y2: D.y, stroke: '#94a3b8', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+      el('polygon', { points: `${A.x},${A.y} ${G.x},${G.y} ${H.x},${H.y} ${K.x},${K.y}`, fill: '#fef08a', opacity: 0.72, stroke: '#a16207', 'stroke-width': 3 }, svg);
+      const ok = el('text', { x: 340, y: 262, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#047857' }, svg);
+      ok.textContent = 'সামান্তরিক AGHK = ΔDAF = চতুর্ভুজ ABCD ✓';
+    }
+    [{ p: A, l: 'A', dx: -12, dy: 12 }, { p: B, l: 'B', dx: 0, dy: 18 }, { p: C, l: 'C', dx: 12, dy: -4 }, { p: D, l: 'D', dx: 0, dy: -12 }, { p: F, l: 'F', dx: 12, dy: 12 }].forEach(o => {
+      const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+  } else if (k === 'q4') {
+    const A = { x: 160, y: 215 }, B = { x: 460, y: 215 }, C = { x: 520, y: 65 }, D = { x: 220, y: 65 }, O = { x: 340, y: 140 };
+    const cols = ['#fef08a', '#bae6fd', '#fecdd3', '#bbf7d0'];
+    const tris = [[A,B,O], [B,C,O], [C,D,O], [D,A,O]];
+    tris.forEach((tr, i) => {
+      el('polygon', { points: tr.map(p => `${p.x},${p.y}`).join(' '), fill: st > i ? cols[i] : '#fff', stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+      const cx = (tr[0].x + tr[1].x + tr[2].x) / 3, cy = (tr[0].y + tr[1].y + tr[2].y) / 3 + 5;
+      const t = el('text', { x: cx, y: cy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = '¼ ▱';
+    });
+    const cap = el('text', { x: 340, y: 254, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#047857' }, svg);
+    cap.textContent = 'AO = OC ও BO = OD ⇒ ৪টি ত্রিভুজের প্রতিটির ক্ষেত্রফল সমান (¼ × সামান্তরিক)!';
+  } else if (k === 'q6') {
+    const A = { x: 340, y: 40 }, B = { x: 190, y: 225 }, C = { x: 490, y: 225 };
+    const X = { x: (A.x+B.x)/2, y: (A.y+B.y)/2 }, Y = { x: (A.x+C.x)/2, y: (A.y+C.y)/2 }, Z = { x: (B.x+C.x)/2, y: B.y };
+    const parts = [[A,X,Y,'#fef08a'], [X,B,Z,'#bae6fd'], [Y,Z,C,'#fecdd3'], [X,Y,Z,'#bbf7d0']];
+    parts.forEach((p, i) => {
+      el('polygon', { points: `${p[0].x},${p[0].y} ${p[1].x},${p[1].y} ${p[2].x},${p[2].y}`, fill: st > i ? p[3] : '#fff', stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+    });
+    const cap = el('text', { x: 340, y: 256, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#047857' }, svg);
+    cap.textContent = 'মধ্যবিন্দু X, Y, Z জুড়লে ৪টি সর্বসম ত্রিভুজ ⇒ ΔAXY = ¼ × ΔABC ✓';
+  } else {
+    const A = { x: 160, y: 215 }, B = { x: 460, y: 215 }, C = { x: 520, y: 65 }, D = { x: 220, y: 65 };
+    const P = { x: 350, y: 120 };
+    // Horizontal line through P parallel to AB
+    const tY = (215 - P.y) / 150;
+    const Lx = A.x + (D.x - A.x) * tY, Rx = B.x + (C.x - B.x) * tY;
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`, fill: '#fff', stroke: '#0f172a', 'stroke-width': 2.5 }, svg);
+    el('polygon', { points: `${P.x},${P.y} ${A.x},${A.y} ${B.x},${B.y}`, fill: '#fef08a', opacity: 0.85, stroke: '#a16207', 'stroke-width': 2.2 }, svg);
+    el('polygon', { points: `${P.x},${P.y} ${C.x},${C.y} ${D.x},${D.y}`, fill: '#bbf7d0', opacity: 0.85, stroke: '#047857', 'stroke-width': 2.2 }, svg);
+    if (st >= 2) {
+      el('line', { x1: Lx, y1: P.y, x2: Rx, y2: P.y, stroke: '#dc2626', 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }, svg);
+    }
+    el('circle', { cx: P.x, cy: P.y, r: 6, fill: '#dc2626' }, svg);
+    const tp = el('text', { x: P.x + 14, y: P.y - 6, 'font-size': 15, 'font-weight': 700, fill: '#dc2626' }, svg);
+    tp.textContent = 'P';
+    const cap = el('text', { x: 340, y: 256, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#047857' }, svg);
+    cap.textContent = 'ΔPAB (= ½ নিচের ▱) + ΔPCD (= ½ ওপরের ▱) = ½ × সামান্তরিক ABCD ✓';
+  }
+}
+
+function playEx(){
+  ch.clear();
+  L.pop();
+  const labels = {
+    c15: ['ধাপ ১: CF ∥ DB টেনে চতুর্ভুজ ABCD-কে সমান ক্ষেত্রফলের ΔDAF বানাই।', 'ধাপ ২: ভূমি AF-এর মধ্যবিন্দু G নির্ণয় করি।', 'ধাপ ৩: AG-এর ওপর ∠x কোণে সামান্তরিক AGHK আঁকি ⇒ AGHK = ΔDAF = ABCD ✓'],
+    q4: ['১ম ত্রিভুজ = ¼ ▱', '২য় ত্রিভুজ = ¼ ▱', '৩য় ও ৪র্থ ত্রিভুজ = ¼ ▱ ⇒ ৪টিই সমান!'],
+    q6: ['শীর্ষ ΔAXY = ¼', 'নিচের ২টি কোণার ত্রিভুজ', 'মাঝের উল্টো ত্রিভুজসহ ৪টিই সমান ⇒ ΔAXY = ¼ ΔABC!'],
+    q8: ['অভ্যন্তরস্থ বিন্দু P থেকে A, B, C, D যোগ করি।', 'P দিয়ে AB-এর সমান্তরাল লাল রেখা আঁকি!', 'ΔPAB + ΔPCD = ½(নিচের অংশ + ওপরের অংশ) = ½ ABCD ✓']
+  };
+  const arr = labels[curK];
+  arr.forEach((m, i) => {
+    ch.at(i * 950, () => {
+      drawScene(curK, i + 1);
+      noteBar.textContent = m;
+      M.spark(svg, 340, 140, { color: '#ca8a04', count: 7 });
+      if (i === arr.length - 1) {
+        drawScene(curK, 4);
+        M.burst(svg, 340, 140, { color: '#059669', count: 14 });
+        L.good();
+        seen.add(curK);
+        if (seen.size >= 3) L.star('lab', 'সম্পাদ্য ১৫ ও অনুশীলনী ১৫ ভিজ্যুয়াল প্রমাণ আয়ত্ত!');
+      }
+    });
+  });
+}
+
+L.$('#exTabs').addEventListener('click', e => {
+  const b = e.target.closest('.tbtn');
+  if (!b) return;
+  ch.clear();
+  L.$('#exTabs').querySelectorAll('.tbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curK = b.dataset.k;
+  seen.add(curK);
+  drawScene(curK, 4);
+  if (seen.size >= 3) L.star('lab', 'সম্পাদ্য ১৫ ও অনুশীলনী ১৫ ভিজ্যুয়াল প্রমাণ আয়ত্ত!');
+});
+L.$('#playBtn').addEventListener('click', playEx);
+L.$('#slowBtn').addEventListener('click', e => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+});
+drawScene('c15', 3);
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> <span class="m">ΔABC</span>-এর ক্ষেত্রফল <span class="m">64</span> বর্গসে.মি.। <span class="m">AB</span> ও <span class="m">AC</span>-এর মধ্যবিন্দু <span class="m">X, Y</span> হলে <span class="m">ΔAXY</span>-এর ক্ষেত্রফল কত বর্গসে.মি.? (অনু. ১৫ প্রশ্ন ৬)',
+    ans: 16,
+    hint: 'ΔAXY = ¼ × ΔABC।',
+    exp: '64 / 4 = 16 বর্গসে.মি.।'
+  },
+  {
+    q: '<b>২.</b> <span class="m">ABCD</span> সামান্তরিকের ক্ষেত্রফল <span class="m">96</span> বর্গসে.মি. এবং কর্ণদ্বয়ের ছেদবিন্দু <span class="m">O</span> হলে <span class="m">ΔAOB</span>-এর ক্ষেত্রফল কত বর্গসে.মি.? (অনু. ১৫ প্রশ্ন ৪)',
+    ans: 24,
+    hint: 'কর্ণদ্বয় সামান্তরিককে ৪টি সমান ত্রিভুজে ভাগ করে ⇒ 96 / 4।',
+    exp: '96 / 4 = 24 বর্গসে.মি.।'
+  },
+  {
+    q: '<b>৩.</b> একটি ট্রাপিজিয়ামের সমান্তরাল বাহু দুটি <span class="m">10</span> সে.মি. ও <span class="m">14</span> সে.মি. এবং উচ্চতা <span class="m">6</span> সে.মি.। এর ক্ষেত্রফল কত বর্গসে.মি.? (অনু. ১৫ প্রশ্ন ৭)',
+    ans: 72,
+    hint: 'ক্ষেত্রফল = ½ × (10 + 14) × 6।',
+    exp: '½ × 24 × 6 = 12 × 6 = 72 বর্গসে.মি.।'
+  }
+], 'solve', 'অনুশীলনী ১৫ গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '<span class="m">ΔABC</span>-এ <span class="m">AB = AC</span> এবং <span class="m">AD ⊥ BC</span> হলে <span class="m">ΔABD : ΔACD</span> কত? (নমুনা প্রশ্ন ৬-গ)',
+    ['1 : 1', '1 : 2', '2 : 1', '1 : 4'],
+    'সঠিক! সমদ্বিবাহু ত্রিভুজে লম্ব AD ভূমি BC-কে সমদ্বিখণ্ডিত করে ⇒ ΔABD ≅ ΔACD ⇒ ক্ষেত্রফলের অনুপাত 1 : 1!',
+    'সমদ্বিবাহু বা সমবাহু ত্রিভুজের শীর্ষ থেকে লম্ব আঁকলে বাম ও ডান ত্রিভুজ দুটি কেমন হয়?'
+  ],
+  [
+    'ত্রিভুজের যেকোনো মধ্যমা ত্রিভুজক্ষেত্রটিকে বিভক্ত করে: (অনুশীলনী ১৫ প্রশ্ন ২)',
+    ['সমান ক্ষেত্রফলবিশিষ্ট ২টি ত্রিভুজে', 'সমান ক্ষেত্রফলবিশিষ্ট ৪টি ত্রিভুজে', 'সর্বদা ২টি সর্বসম ত্রিভুজে', '১ : ২ অনুপাতের ২টি ত্রিভুজে'],
+    'সঠিক! মধ্যমা ভূমিকে সমদ্বিখণ্ডিত করে এবং উভয় ত্রিভুজের উচ্চতা সমান ⇒ ক্ষেত্রফল সমান (কিন্তু বিষমবাহু হলে সর্বসম নয়)!',
+    'সাবধান: বিষমবাহু ত্রিভুজে মধ্যমা কি সর্বসম বানায়, নাকি শুধু ক্ষেত্রফল সমান বানায়?'
+  ],
+  [
+    'সম্পাদ্য ১৫-এ চতুর্ভুজ <span class="m">ABCD</span> থেকে সমান ক্ষেত্রফলের সামান্তরিক <span class="m">AGHK</span> আঁকার সঠিক ক্রম কোনটি?',
+    ['চতুর্ভুজ → ত্রিভুজ ΔDAF → ভূমি অর্ধেক G → সামান্তরিক AGHK', 'চতুর্ভুজ → বর্গ → সামান্তরিক', 'চতুর্ভুজ → কর্ণ অর্ধেক → ত্রিভুজ', 'চতুর্ভুজ → লম্ব → রম্বস'],
+    'সঠিক! প্রথমে সম্পাদ্য ১৪ (চতুর্ভুজ → ΔDAF), তারপর সম্পাদ্য ১৩ (ΔDAF → সামান্তরিক AGHK)!',
+    'সম্পাদ্য ১৫ হলো সম্পাদ্য ১৪ এবং সম্পাদ্য ১৩-এর ধারাবাহিক মিলন!'
+  ]
+], 'quiz', 'সম্পাদ্য ১৫ ও অনুশীলনী ১৫ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'P দিয়ে সমান্তরাল রেখা টেনে দুটি ছোট সামান্তরিক বানানোর কথাটি উল্লেখ করো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 অসাধারণ! <span class="m">P</span> দিয়ে <span class="m">AB ∥ CD</span>-এর সমান্তরাল রেখা টানলে পুরো সামান্তরিক ২টি ভাগে ভাগ হয়; <span class="m">ΔPAB</span> নিচের ভাগের অর্ধেক আর <span class="m">ΔPCD</span> ওপরের ভাগের অর্ধেক ⇒ যোগফল সর্বদা <span class="m">½ ABCD</span>!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

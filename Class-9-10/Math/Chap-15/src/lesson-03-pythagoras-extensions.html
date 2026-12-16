@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: পিথাগোরাসের বিস্তৃতি ও অ্যাপোলোনিয়াসের উপপাদ্য — অধ্যায় ১৫</title>
+<!--#common-->
+<style>
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 150px; accent-color: #ca8a04; }
+  .ext-banner {
+    background: #fefce8; border: 1.5px solid #fde047; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15.5px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #713f12; margin-top: 10px;
+  }
+  .card-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .cbox { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 15px; padding: 13px; font-size: 14.5px; }
+  .cbox h4 { margin: 0 0 6px; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #a16207; }
+  @media (max-width: 640px) { .card-two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. কোণ যদি <span class="m">90°</span> না হয়? পিথাগোরাসের “সংশোধনী পদ” <span class="m">±2·BC·CD</span>!</h2>
+    <p>সমকোণী ত্রিভুজে (<span class="m">∠C = 90°</span>) হয় <span class="m">AB² = AC² + BC²</span>। কিন্তু যদি <span class="m">∠C</span> কোণটি একটু <b>বেড়ে স্থূলকোণ</b> হয় বা একটু <b>কমে সূক্ষ্মকোণ</b> হয়, তখন <span class="m">AB²</span> ঠিক কতটা বাড়ে বা কমে?</p>
+    <div class="callout">
+      <b>⚡ পিথাগোরাসের দুটি বিস্তৃতি (অনুশীলনী ১৫, প্রশ্ন ১২ ও ১৩ — পৃ. ২৯২):</b><br>
+      <span class="m">A</span> থেকে <span class="m">BC</span> (বা বর্ধিত <span class="m">BC</span>)-এর ওপর লম্ব <span class="m">AD</span> আঁকলে <span class="m">CD</span> হলো লম্ব অভিক্ষেপ:<br>
+      • <b>স্থূলকোণ (<span class="m">∠C &gt; 90°</span>, প্রশ্ন ১২):</b> <b><span class="m">AB² = AC² + BC² + 2·BC·CD</span></b> (+ যোগ!)<br>
+      • <b>সমকোণ (<span class="m">∠C = 90°</span>):</b> <span class="m">CD = 0 ⇒ AB² = AC² + BC²</span><br>
+      • <b>সূক্ষ্মকোণ (<span class="m">∠C &lt; 90°</span>, প্রশ্ন ১৩):</b> <b><span class="m">AB² = AC² + BC² − 2·BC·CD</span></b> (− বিয়োগ!)
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: কোণ-স্লাইডারে সূক্ষ্মকোণ ↔ সমকোণ ↔ স্থূলকোণ (প্রশ্ন ১২–১৩)</h2>
+    <p>স্লাইডার ঘুরিয়ে <span class="m">∠ACB</span> কোণকে <span class="m">50°</span> থেকে <span class="m">135°</span> পর্যন্ত বদলাও! দেখো <span class="m">90°</span> পার হওয়ার সাথে সাথেই লম্ব অভিক্ষেপ <span class="m">CD</span> কীভাবে ভেতর থেকে বাইরে চলে যায় এবং চিহ্ন <span class="m">−</span> থেকে <span class="m">+</span> হয়ে যায়!</p>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#713f12">কোণ <span class="m">∠C</span> = <b id="vAng">115° (স্থূলকোণ)</b></label>
+      <input id="slAng" type="range" min="45" max="135" step="5" value="115">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="extSvg" viewBox="0 0 680 265" width="100%" aria-label="পিথাগোরাসের স্থূলকোণ ও সূক্ষ্মকোণ বিস্তৃতি ল্যাব"></svg>
+    </div>
+
+    <div class="ext-banner" id="extBanner">AB² = AC² + BC² + 2·BC·CD</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">সূক্ষ্মকোণ (&lt;90°), সমকোণ (90°) ও স্থূলকোণ (&gt;90°) তিনটি অবস্থাই পর্যবেক্ষণ করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. দুটি যোগ করলেই জাদু: অ্যাপোলোনিয়াসের উপপাদ্য! (নমুনা সৃজনশীল ৫, পৃ. ২৯৩)</h2>
+    <p><span class="m">ΔPQR</span>-এ <span class="m">QD</span> হলো <span class="m">PR</span> বাহুর মধ্যমা (<span class="m">PD = DR</span>)। <span class="m">D</span> বিন্দুতে দুটি সন্নিহিত কোণের একটি স্থূলকোণ (ধরি <span class="m">∠QDP</span>) ও অন্যটি সূক্ষ্মকোণ (<span class="m">∠QDR</span>) হয়—আর উভয়ের লম্ব অভিক্ষেপ <span class="m">DM</span> একদম একই!</p>
+    <div class="card-two">
+      <div class="cbox">
+        <h4>📜 অ্যাপোলোনিয়াসের প্রমাণ (নমুনা ৫-খ)</h4>
+        <p style="margin:0">• স্থূলকোণী <span class="m">ΔQDP</span>: <span class="m">PQ² = PD² + QD² + 2·PD·DM</span><br>
+        • সূক্ষ্মকোণী <span class="m">ΔQDR</span>: <span class="m">QR² = DR² + QD² − 2·DR·DM</span><br>
+        যেহেতু <span class="m">PD = DR</span>, যোগ করলেই <span class="m">±2·PD·DM</span> কাটাকাটি!<br>
+        <b><span class="m">∴ PQ² + QR² = 2(PD² + QD²)</span></b> (প্রমাণিত!)</p>
+      </div>
+      <div class="cbox">
+        <h4>🔺 সমবাহু ত্রিভুজে প্রয়োগ (নমুনা ৫-গ)</h4>
+        <p style="margin:0">যদি <span class="m">PQ = QR = PR</span> হয়, তবে <span class="m">PD = PR/2 = PQ/2</span>।<br>
+        বসিয়ে দাও: <span class="m">PQ² + PQ² = 2(PQ²/4 + QD²)</span><br>
+        <span class="m">⇒ 2PQ² = PQ²/2 + 2QD² ⇒ 4PQ² = PQ² + 4QD²</span><br>
+        <b><span class="m">∴ 4QD² = 3PQ²</span></b> (প্রমাণিত!)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (বিস্তৃতি ও অ্যাপোলোনিয়াস)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: বিস্তৃতি ও মধ্যমা সূত্র</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কোসাইন সূত্র (Law of Cosines)!</summary>
+      <p>একাদশ-দ্বাদশ শ্রেণির ত্রিকোণমিতিতে দেখবে: <span class="m">CD = AC · cos(180° − C) = −AC · cos C</span>! ফলে আমাদের প্রশ্ন ১২ ও ১৩-এর দুটি আলাদা সূত্র এক হয়ে যায় একটিমাত্র সার্বজনীন সূত্রে: <b><span class="m">AB² = AC² + BC² − 2·AC·BC·cos C</span></b> (কোসাইন সূত্র)!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: অ্যাপোলোনিয়াসে <span class="m">2·PD·DM</span> উধাও হলো কীভাবে?</h3>
+      <p>অ্যাপোলোনিয়াসের উপপাদ্য <span class="m">PQ² + QR² = 2(PD² + QD²)</span> প্রমাণে অভিক্ষেপ পদটি কীভাবে কাটাকাটি হয়ে গেল? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: একপাশে স্থূলকোণ (+2·PD·DM) ও অন্যপাশে সূক্ষ্মকোণ (−2·DR·DM), এবং মধ্যমা হওয়ায় PD = DR..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পিথাগোরাসের বিস্তৃতি ও অ্যাপোলোনিয়াসের উপপাদ্য',
+  tag: 'অধ্যায় ১৫ · পাঠ ৩',
+  color: '#ca8a04',
+  maxStars: 4,
+  prev: { href: 'lesson-02-pythagoras-euclid.html', label: 'পাঠ ২: পিথাগোরাসের উপপাদ্য' },
+  next: { href: 'lesson-04-const-13-14.html', label: 'পাঠ ৪: সম্পাদ্য ১৩ ও ১৪' }
+});
+
+const svg = L.$('#extSvg'), slAng = L.$('#slAng'), vAng = L.$('#vAng');
+const banner = L.$('#extBanner'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const saw = new Set(['obt']);
+function drawExt(){
+  const deg = +slAng.value;
+  const kind = deg > 90 ? 'স্থূলকোণ' : (deg < 90 ? 'সূক্ষ্মকোণ' : 'সমকোণ');
+  vAng.textContent = `${deg}° (${kind})`;
+  saw.add(deg > 90 ? 'obt' : (deg < 90 ? 'acu' : 'rgt'));
+  if (saw.size >= 3) {
+    L.star('lab', 'সূক্ষ্ম, সমকোণ ও স্থূলকোণী পিথাগোরাস বিস্তৃতি আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি তিন ধরনের কোণের জন্যই পিথাগোরাস বিস্তৃতি দেখেছ!';
+  }
+
+  // BC = 8 units (200px), AC = 5 units (125px)
+  const scale = 25, bcU = 8, acU = 5;
+  const C = { x: 245, y: 214 }, B = { x: 245 + bcU * scale, y: 214 };
+  const rad = deg * Math.PI / 180;
+  // Angle at C measured from CB (rightward) counterclockwise -> A = (C.x + ac*cos(deg), C.y - ac*sin(deg))
+  const A = { x: C.x + acU * scale * Math.cos(rad), y: C.y - acU * scale * Math.sin(rad) };
+  const D = { x: A.x, y: C.y };
+
+  const cdU = Math.abs(A.x - C.x) / scale;
+  const ab2 = Math.pow(Math.hypot(A.x - B.x, A.y - B.y) / scale, 2);
+  const corr = 2 * bcU * cdU;
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Extended base line if obtuse
+  el('line', { x1: 110, y1: C.y, x2: 490, y2: C.y, stroke: '#cbd5e1', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+
+  // Main triangle ABC
+  const fillCol = deg > 90 ? '#fee2e2' : (deg < 90 ? '#dcfce7' : '#fef9c3');
+  el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: fillCol, stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+
+  // Altitude AD and projection CD
+  el('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: '#ca8a04', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }, svg);
+  if (deg !== 90) {
+    el('line', { x1: C.x, y1: C.y, x2: D.x, y2: D.y, stroke: deg > 90 ? '#dc2626' : '#059669', 'stroke-width': 4 }, svg);
+    el('circle', { cx: D.x, cy: D.y, r: 5, fill: '#ca8a04' }, svg);
+    const td = el('text', { x: D.x, y: D.y + 20, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#854d0e' }, svg);
+    td.textContent = 'D';
+    const lcd = el('text', { x: (C.x + D.x) / 2, y: C.y + 34, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: deg > 90 ? '#dc2626' : '#059669' }, svg);
+    lcd.textContent = `CD=${cdU.toFixed(2)}`;
+  }
+
+  [{ p: A, l: 'A', dx: 0, dy: -12 }, { p: B, l: 'B', dx: 14, dy: 6 }, { p: C, l: 'C', dx: 0, dy: 20 }].forEach(o => {
+    el('circle', { cx: o.p.x, cy: o.p.y, r: 5, fill: '#0f172a' }, svg);
+    const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#0f172a' }, svg);
+    t.textContent = o.l;
+  });
+
+  // Live numeric comparison on right
+  const rx = 505;
+  el('rect', { x: rx, y: 34, width: 158, height: 192, rx: 14, fill: '#fff', stroke: '#fde047', 'stroke-width': 1.8 }, svg);
+  const info = [
+    { t: `AC = 5, BC = 8`, c: '#334155', y: 64 },
+    { t: `AC² + BC² = 89`, c: '#334155', y: 94 },
+    { t: `2·BC·CD = ${corr.toFixed(1)}`, c: deg > 90 ? '#dc2626' : (deg < 90 ? '#059669' : '#ca8a04'), y: 126 },
+    { t: `AB² = ${ab2.toFixed(1)}`, c: '#0f172a', b: true, y: 162 },
+    { t: deg > 90 ? '89 + 2·BC·CD ✓' : (deg < 90 ? '89 − 2·BC·CD ✓' : 'ঠিক 89 ✓'), c: '#a16207', b: true, y: 196 }
+  ];
+  info.forEach(ln => {
+    const tx = el('text', { x: rx + 79, y: ln.y, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': ln.b ? 700 : 600, fill: ln.c }, svg);
+    tx.textContent = ln.t;
+  });
+
+  const sign = deg > 90 ? '+' : (deg < 90 ? '−' : '');
+  banner.innerHTML = deg === 90
+    ? `∠C = 90° (সমকোণ) ⇒ <b>AB² = AC² + BC² = 25 + 64 = 89</b>`
+    : `∠C = ${deg}° (${kind}) ⇒ <b>AB² = AC² + BC² ${sign} 2·BC·CD = 89 ${sign} ${corr.toFixed(1)} = ${ab2.toFixed(1)}</b>`;
+}
+
+slAng.addEventListener('input', drawExt);
+drawExt();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> স্থূলকোণী <span class="m">ΔABC</span>-এ <span class="m">∠C</span> স্থূলকোণ, <span class="m">AC = 5, BC = 6</span> এবং লম্ব অভিক্ষেপ <span class="m">CD = 3</span> হলে <span class="m">AB²</span> কত? (অনু. ১৫ প্রশ্ন ১২)',
+    ans: 97,
+    hint: 'AB² = AC² + BC² + 2·BC·CD = 25 + 36 + 2×6×3।',
+    exp: '25 + 36 + 36 = 97।'
+  },
+  {
+    q: '<b>২.</b> <span class="m">ΔPQR</span>-এ <span class="m">PQ = 6, QR = 8, PR = 10</span> এবং <span class="m">QD</span> মধ্যমা (<span class="m">PD = 5</span>)। অ্যাপোলোনিয়াস সূত্র <span class="m">PQ² + QR² = 2(PD² + QD²)</span> থেকে <span class="m">QD</span> কত?',
+    ans: 5,
+    hint: '6² + 8² = 2(5² + QD²) ⇒ 100 = 2(25 + QD²) ⇒ 50 = 25 + QD² ⇒ QD² = 25।',
+    exp: 'QD = 5 (সমকোণী ত্রিভুজের অতিভুজের মধ্যমা অতিভুজের অর্ধেক!)।'
+  },
+  {
+    q: '<b>৩.</b> সমবাহু <span class="m">ΔPQR</span>-এর প্রতিটি বাহু <span class="m">4</span> সে.মি. এবং <span class="m">QD</span> মধ্যমা। সূত্র <span class="m">4QD² = 3PQ²</span> থেকে <span class="m">QD²</span> কত? (নমুনা ৫-গ)',
+    ans: 12,
+    hint: '4·QD² = 3 × 4² = 48 ⇒ QD² = 48 / 4।',
+    exp: 'QD² = 12 (অর্থাৎ QD = 2√3 সে.মি.)।'
+  }
+], 'solve', 'বিস্তৃতি ও অ্যাপোলোনিয়াস দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '<span class="m">ΔABC</span>-এর <span class="m">∠C</span> স্থূলকোণ এবং <span class="m">AD ⊥ BC</span> (বর্ধিত) হলে নিচের কোনটি সঠিক? (অনু. ১৫ প্রশ্ন ১২)',
+    ['AB² = AC² + BC² + 2·BC·CD', 'AB² = AC² + BC² − 2·BC·CD', 'AB² = AC² + BC²', 'AB² = AC² − BC² + 2·BC·CD'],
+    'সঠিক! স্থূলকোণের বিপরীত বাহুর বর্গ = অপর দুই বাহুর বর্গের সমষ্টি + 2·BC·CD!',
+    'স্থূলকোণ হলে বিপরীত বাহু AB বড় হয়—তাই 2·BC·CD যোগ হবে না বিয়োগ?'
+  ],
+  [
+    '<span class="m">ΔPQR</span>-এ <span class="m">QD</span> মধ্যমা হলে অ্যাপোলোনিয়াসের উপপাদ্য কোনটি? (নমুনা সৃজনশীল ৫-খ)',
+    ['PQ² + QR² = 2(PD² + QD²)', 'PQ² + QR² = PD² + QD²', 'PQ² − QR² = 2(PD² + QD²)', 'PQ² + PR² = 2(PD² + QD²)'],
+    'সঠিক! যে শীর্ষ Q থেকে মধ্যমা QD আঁকা হয়েছে তার সংলগ্ন দুই বাহু PQ ও QR-এর বর্গের সমষ্টি = 2(PD² + QD²)!',
+    'মধ্যমা QD শীর্ষ Q থেকে আঁকা—তাই বামপক্ষে Q সংলগ্ন দুই বাহু PQ² + QR² থাকবে!'
+  ],
+  [
+    '<span class="m">ΔABC</span> সমদ্বিবাহু সমকোণী (<span class="m">∠A = 90°</span>) এবং অতিভুজ <span class="m">BC</span>-এর ওপর যেকোনো বিন্দু <span class="m">P</span> হলে কোনটি সত্য? (অনু. ১৫ প্রশ্ন ১১)',
+    ['PB² + PC² = 2PA²', 'PB² + PC² = PA²', 'PB² − PC² = 2PA²', 'PB² + PA² = PC²'],
+    'সঠিক! অনুশীলনী ১৫-এর বিখ্যাত উপপাদ্য: PB² + PC² = 2PA² (P যদি BC-এর মধ্যবিন্দু হয় তবে PA = PB = PC ⇒ PB² + PB² = 2PB² ✓)!',
+    'বিশেষ ক্ষেত্র P = মধ্যবিন্দু (যেখানে PA = PB = PC) বসিয়ে অপশনগুলো যাচাই করো!'
+  ]
+], 'quiz', 'বিস্তৃতি ও অ্যাপোলোনিয়াস কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'স্থূলকোণ (+), সূক্ষ্মকোণ (−) এবং মধ্যমা PD = DR-এর কথা উল্লেখ করে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! মধ্যমা <span class="m">QD</span>-এর দুই পাশে একটি স্থূলকোণ (<span class="m">+2·PD·DM</span>) ও একটি সূক্ষ্মকোণ (<span class="m">−2·DR·DM</span>) থাকে; <span class="m">PD = DR</span> হওয়ায় যোগ করলেই দুটি পদ শূন্য হয়ে যায়!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

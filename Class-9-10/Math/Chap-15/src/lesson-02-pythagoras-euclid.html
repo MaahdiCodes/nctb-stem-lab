@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: পিথাগোরাসের উপপাদ্য — ইউক্লিডের উইন্ডমিল প্রমাণ — অধ্যায় ১৫</title>
+<!--#common-->
+<style>
+  .step-box {
+    background: #fefce8; border: 1.5px solid #fde047; border-radius: 15px;
+    padding: 13px 16px; margin-top: 10px; font-size: 15.5px; color: #713f12;
+  }
+  .triple-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .tchip {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Fredoka', 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .tchip.on, .tchip.on:hover:not(:disabled) {
+    background: #fef9c3; border-color: #ca8a04; color: #854d0e;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. ২,৩০০ বছর পুরোনো “উইন্ডমিল প্রমাণ” (উপপাদ্য ৩৮, পৃ. ২৮৮–২৮৯)</h2>
+    <p>সমকোণী ত্রিভুজের <span class="m">a² + b² = c²</span> সূত্রটি তুমি ক্লাস ৮ থেকেই জানো। কিন্তু অধ্যায় ১৫-তে আমাদের শেখানো হয় গণিতের ইতিহাসের সবচেয়ে বিখ্যাত জ্যামিতিক প্রমাণ—<b>ইউক্লিডের এলিমেন্টস (Book I, Prop 47)</b>-এর “উইন্ডমিল প্রমাণ”!</p>
+    <p>এর মূল জাদুটা দেখো: সমকৌণিক শীর্ষ <span class="m">C</span> থেকে অতিভুজের ওপর লম্ব <span class="m">CML</span> টেনে নিচের বড় বর্গক্ষেত্র <span class="m">ABED</span>-কে দুটি আয়তে (<span class="m">ADLM</span> ও <span class="m">BELM</span>) ভাগ করা হয়। তারপর উপপাদ্য ৩৬ (অনুসিদ্ধান্ত ২) ব্যবহার করে দেখানো হয়:</p>
+    <ul>
+      <li>বাম পাশের বর্গক্ষেত্র <b><span class="m">ACGF</span> = বাম আয়ত <span class="m">ADLM</span></b></li>
+      <li>ডান পাশের বর্গক্ষেত্র <b><span class="m">BCHK</span> = ডান আয়ত <span class="m">BELM</span></b></li>
+      <li>যোগ করলেই: <b><span class="m">AC² + BC² = ADLM + BELM = AB²</span></b>!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ইউক্লিডের উইন্ডমিল প্রমাণ থিয়েটার (পৃ. ২৮৮–২৮৯)</h2>
+    <p><b>“▶ প্রমাণের ৬ ধাপ চালাও”</b> বোতামে চাপ দাও (দরকার হলে <b>🐢 ধীরগতিতে</b> চালু রাখো!) এবং দেখো কীভাবে <span class="m">ΔCAD ≅ ΔBAF</span> ঘুরিয়ে <span class="m">ACGF</span>-এর ক্ষেত্রফল হুবহু নিচের <span class="m">ADLM</span> আয়তে ঢুকে যায়!</p>
+
+    <div class="triple-row" id="triChips">
+      <button class="tchip on" data-a="3" data-b="4" type="button">3 – 4 – 5 (9 + 16 = 25)</button>
+      <button class="tchip" data-a="5" data-b="12" type="button">5 – 12 – 13 (25 + 144 = 169)</button>
+      <button class="tchip" data-a="6" data-b="8" type="button">6 – 8 – 10 (36 + 64 = 100)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="pythSvg" viewBox="0 0 680 340" width="100%" aria-label="ইউক্লিডের উইন্ডমিল পিথাগোরাস প্রমাণ"></svg>
+    </div>
+
+    <div class="row" style="justify-content:center;gap:10px;margin-top:10px">
+      <button class="btn" id="playBtn" type="button">▶ প্রমাণের ৬ ধাপ চালাও</button>
+      <button class="btn ghost" id="slowBtn" type="button">🐢 ধীরগতিতে</button>
+    </div>
+
+    <div class="step-box" id="stepBox">“▶ প্রমাণের ৬ ধাপ চালাও” বোতামে চাপ দিয়ে ইউক্লিডের জাদু দেখো!</div>
+  </section>
+
+  <section class="card">
+    <h2>৩. পরীক্ষার খাতায় ৬ ধাপের নিখুঁত প্রমাণ (উপপাদ্য ৩৮)</h2>
+    <div class="callout">
+      <b>দেওয়া আছে:</b> <span class="m">ΔABC</span> সমকোণী ত্রিভুজ, <span class="m">∠ACB = 90°</span>, অতিভুজ <span class="m">AB</span>।<br>
+      <b>অঙ্কন:</b> <span class="m">AB, AC, BC</span>-এর ওপর যথাক্রমে <span class="m">ABED, ACGF, BCHK</span> বর্গক্ষেত্র আঁকি। <span class="m">C</span> দিয়ে <span class="m">AD</span>-এর সমান্তরাল <span class="m">CML</span> টানি (<span class="m">M ∈ AB, L ∈ DE</span>)। <span class="m">C,D</span> ও <span class="m">B,F</span> যোগ করি।<br>
+      <b>ধাপ ১:</b> <span class="m">ΔCAD</span> ও <span class="m">ΔBAF</span>-এ <span class="m">CA = AF</span>, <span class="m">AD = AB</span> এবং অন্তর্ভুক্ত <span class="m">∠CAD = ∠CAB + 90° = ∠BAF</span> ⇒ <b><span class="m">ΔCAD ≅ ΔBAF</span></b> (SAS)।<br>
+      <b>ধাপ ২:</b> একই ভূমি <span class="m">AD</span> ও <span class="m">AD ∥ CL</span>-এর মাঝে আয়ত <span class="m">ADLM = 2·ΔCAD</span>।<br>
+      <b>ধাপ ৩:</b> একই ভূমি <span class="m">AF</span> ও <span class="m">AF ∥ BG</span>-এর মাঝে বর্গ <span class="m">ACGF = 2·ΔBAF = 2·ΔCAD</span>।<br>
+      <b>ধাপ ৪:</b> ∴ আয়ত <b><span class="m">ADLM = বর্গ ACGF</span></b>।<br>
+      <b>ধাপ ৫:</b> অনুরূপে <span class="m">C,E</span> ও <span class="m">A,K</span> যোগ করে পাই: আয়ত <b><span class="m">BELM = বর্গ BCHK</span></b>।<br>
+      <b>ধাপ ৬:</b> যোগ করে: <span class="m">ADLM + BELM = ACGF + BCHK ⇒ <b>AB² = AC² + BC²</b></span> (প্রমাণিত!)
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (পিথাগোরাস ও ত্রয়ী যাচাই)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: উপপাদ্য ৩৮ ও পিথাগোরিয়ান ত্রয়ী</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ৩ডি দূরত্ব সূত্র ও আইনস্টাইনের স্পেসটাইম</summary>
+      <p>পিথাগোরাসের উপপাদ্য শুধু সমতলেই থেমে থাকে না! ত্রিমাত্রিক মহাকাশে দুটি বিন্দুর দূরত্ব <span class="m">d = √(Δx² + Δy² + Δz²)</span>; আর <span class="m">n</span>-মাত্রিক ডেটা সায়েন্স ও মেশিন লার্নিং-এ ইউক্লিডীয় দূরত্ব (Euclidean Distance) ঠিক এই উপপাদ্যেরই সম্প্রসারণ!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: কেন <span class="m">∠CAD = ∠BAF</span>?</h3>
+      <p>ইউক্লিডের প্রমাণের ধাপ ১-এ আমরা বলি <span class="m">∠CAD = ∠BAF</span>। দুটো কোণই কোন দুটি কোণের যোগফল, তাই তারা সমান হয়? এক লাইনে লেখো:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: দুটি কোণেরই একটি অংশ সাধারণ কোণ ∠CAB এবং অপর অংশটি বর্গের সমকোণ 90°..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পিথাগোরাসের উপপাদ্য: ইউক্লিডের উইন্ডমিল প্রমাণ (উপ. ৩৮)',
+  tag: 'অধ্যায় ১৫ · পাঠ ২',
+  color: '#ca8a04',
+  maxStars: 4,
+  prev: { href: 'lesson-01-shear-area-theorems.html', label: 'পাঠ ১: একই ভূমিতে ত্রিভুজ ও সামান্তরিক' },
+  next: { href: 'lesson-03-pythagoras-extensions.html', label: 'পাঠ ৩: পিথাগোরাসের বিস্তৃতি ও অ্যাপোলোনিয়াস' }
+});
+
+const svg = L.$('#pythSvg'), stepBox = L.$('#stepBox');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let aSide = 3, bSide = 4, isSlow = false, curStep = 0;
+const ch = M.choreo(() => isSlow);
+
+function drawWindmill(st){
+  const cSide = Math.hypot(aSide, bSide);
+  // Place hypotenuse AB horizontally at y = 175, length = 135px
+  const AB = 135;
+  const A = { x: 185, y: 175 }, B = { x: 185 + AB, y: 175 };
+  // Right angle at C above AB: projection AM = (a^2 / c^2) * AB, height MC = (a*b / c^2) * AB
+  const fracA = (aSide * aSide) / (cSide * cSide);
+  const Mpt = { x: A.x + AB * fracA, y: A.y };
+  const h = (aSide * bSide / (cSide * cSide)) * AB;
+  const C = { x: Mpt.x, y: A.y - h };
+
+  // Bottom square ABED
+  const D = { x: A.x, y: A.y + AB }, E = { x: B.x, y: B.y + AB }, Lpt = { x: Mpt.x, y: A.y + AB };
+  // Left square ACGF (outward from AC: vector AC = (C.x-A.x, C.y-A.y), rotate -90 deg -> (C.y-A.y, -(C.x-A.x)))
+  const vAC = { x: C.x - A.x, y: C.y - A.y };
+  const nAC = { x: vAC.y, y: -vAC.x }; // points up-left
+  const F = { x: A.x + nAC.x, y: A.y + nAC.y };
+  const G = { x: C.x + nAC.x, y: C.y + nAC.y };
+  // Right square BCHK (outward from CB: vector CB = (B.x-C.x, B.y-C.y), rotate -90 deg -> (B.y-C.y, -(B.x-C.x)))
+  const vCB = { x: B.x - C.x, y: B.y - C.y };
+  const nCB = { x: vCB.y, y: -vCB.x }; // points up-right
+  const H = { x: C.x + nCB.x, y: C.y + nCB.y };
+  const K = { x: B.x + nCB.x, y: B.y + nCB.y };
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 340, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Squares
+  const fillLeft = st >= 3 ? '#fecdd3' : '#fff1f2';
+  const fillRight = st >= 5 ? '#bae6fd' : '#f0f9ff';
+  const fillADLM = st >= 2 ? '#fecdd3' : '#fff';
+  const fillBELM = st >= 5 ? '#bae6fd' : '#fff';
+
+  // Left square ACGF
+  el('polygon', { points: `${A.x},${A.y} ${C.x},${C.y} ${G.x},${G.y} ${F.x},${F.y}`, fill: fillLeft, stroke: '#e11d48', 'stroke-width': 2.2 }, svg);
+  // Right square BCHK
+  el('polygon', { points: `${B.x},${B.y} ${C.x},${C.y} ${H.x},${H.y} ${K.x},${K.y}`, fill: fillRight, stroke: '#0284c7', 'stroke-width': 2.2 }, svg);
+  // Bottom square split into ADLM + BELM
+  el('polygon', { points: `${A.x},${A.y} ${Mpt.x},${Mpt.y} ${Lpt.x},${Lpt.y} ${D.x},${D.y}`, fill: fillADLM, stroke: '#0f172a', 'stroke-width': 2 }, svg);
+  el('polygon', { points: `${Mpt.x},${Mpt.y} ${B.x},${B.y} ${E.x},${E.y} ${Lpt.x},${Lpt.y}`, fill: fillBELM, stroke: '#0f172a', 'stroke-width': 2 }, svg);
+
+  // Main right triangle ABC
+  el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#fef9c3', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+
+  // Altitude CML
+  el('line', { x1: C.x, y1: C.y, x2: Lpt.x, y2: Lpt.y, stroke: '#ca8a04', 'stroke-width': 2.4, 'stroke-dasharray': '5 4' }, svg);
+
+  // Step 1-3 congruent triangles ΔCAD and ΔBAF
+  if (st >= 1 && st <= 4) {
+    el('polygon', { points: `${C.x},${C.y} ${A.x},${A.y} ${D.x},${D.y}`, fill: '#f59e0b', opacity: 0.48, stroke: '#b45309', 'stroke-width': 2.2 }, svg);
+    el('polygon', { points: `${B.x},${B.y} ${A.x},${A.y} ${F.x},${F.y}`, fill: '#10b981', opacity: 0.48, stroke: '#047857', 'stroke-width': 2.2 }, svg);
+  }
+
+  // Area labels inside squares
+  const ac2 = aSide * aSide, bc2 = bSide * bSide, ab2 = ac2 + bc2;
+  const tL = el('text', { x: (A.x+C.x+G.x+F.x)/4, y: (A.y+C.y+G.y+F.y)/4 + 5, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#9f1239' }, svg);
+  tL.textContent = `${ac2}`;
+  const tR = el('text', { x: (B.x+C.x+H.x+K.x)/4, y: (B.y+C.y+H.y+K.y)/4 + 5, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#0369a1' }, svg);
+  tR.textContent = `${bc2}`;
+  const tBL = el('text', { x: (A.x+Mpt.x)/2, y: (A.y+D.y)/2 + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#9f1239' }, svg);
+  tBL.textContent = st >= 4 ? `${ac2}` : 'ADLM';
+  const tBR = el('text', { x: (Mpt.x+B.x)/2, y: (B.y+E.y)/2 + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#0369a1' }, svg);
+  tBR.textContent = st >= 5 ? `${bc2}` : 'BELM';
+
+  // Labels for key points
+  [{ p: A, l: 'A', dx: -12, dy: 4 }, { p: B, l: 'B', dx: 12, dy: 4 }, { p: C, l: 'C', dx: 0, dy: -10 },
+   { p: D, l: 'D', dx: -12, dy: 12 }, { p: E, l: 'E', dx: 12, dy: 12 }, { p: Lpt, l: 'L', dx: 0, dy: 15 },
+   { p: F, l: 'F', dx: -10, dy: 0 }, { p: G, l: 'G', dx: -8, dy: -8 }, { p: H, l: 'H', dx: 8, dy: -8 }, { p: K, l: 'K', dx: 12, dy: 0 }
+  ].forEach(o => {
+    const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#1e293b' }, svg);
+    t.textContent = o.l;
+  });
+
+  // Right-side summary card
+  const rx = 435;
+  el('rect', { x: rx, y: 24, width: 226, height: 290, rx: 14, fill: '#fff', stroke: '#fde047', 'stroke-width': 2 }, svg);
+  const rows = [
+    { t: `ত্রয়ী: ${aSide} – ${bSide} – ${Math.round(cSide)}`, c: '#854d0e', b: true, y: 52 },
+    { t: `AC² = ${ac2},  BC² = ${bc2}`, c: '#334155', y: 80 },
+    { t: '১. ΔCAD ≅ ΔBAF (SAS)', c: st >= 1 ? '#047857' : '#94a3b8', y: 114 },
+    { t: '২. আয়ত ADLM = 2·ΔCAD', c: st >= 2 ? '#be123c' : '#94a3b8', y: 146 },
+    { t: '৩. বর্গ ACGF = 2·ΔBAF', c: st >= 3 ? '#be123c' : '#94a3b8', y: 178 },
+    { t: `৪. ∴ ADLM = ACGF = ${ac2}`, c: st >= 4 ? '#be123c' : '#94a3b8', b: st >= 4, y: 210 },
+    { t: `৫. অনুরূপে BELM = BCHK = ${bc2}`, c: st >= 5 ? '#0284c7' : '#94a3b8', b: st >= 5, y: 242 },
+    { t: `৬. AB² = ${ac2} + ${bc2} = ${ab2} ✓`, c: st >= 6 ? '#059669' : '#94a3b8', b: true, y: 282 }
+  ];
+  rows.forEach(r => {
+    const tx = el('text', { x: rx + 14, y: r.y, 'font-size': 13.5, 'font-weight': r.b ? 700 : 600, fill: r.c }, svg);
+    tx.textContent = r.t;
+  });
+}
+
+function playProof(){
+  ch.clear();
+  L.pop();
+  const msgs = [
+    'ধাপ ১: C, D এবং B, F যোগ করো। ΔCAD ও ΔBAF-এ CA=AF, AD=AB, ∠CAD=∠BAF ⇒ ΔCAD ≅ ΔBAF!',
+    'ধাপ ২: একই ভূমি AD ও AD ∥ CL-এর মাঝে আয়ত ADLM = 2 × ΔCAD।',
+    'ধাপ ৩: একই ভূমি AF ও AF ∥ BG-এর মাঝে বর্গ ACGF = 2 × ΔBAF = 2 × ΔCAD।',
+    'ধাপ ৪: বাম বর্গক্ষেত্র ACGF-এর পুরো ক্ষেত্রফল হুবহু বাম আয়ত ADLM-এর সমান!',
+    'ধাপ ৫: একই যুক্তিতে ডান বর্গক্ষেত্র BCHK = ডান আয়ত BELM!',
+    'ধাপ ৬: দুটি আয়ত জুড়ে পুরো বর্গ ABED = ACGF + BCHK ⇒ AB² = AC² + BC² (প্রমাণিত!)'
+  ];
+  for (let s = 1; s <= 6; s++) {
+    ch.at((s - 1) * 1050, () => {
+      curStep = s;
+      drawWindmill(s);
+      stepBox.textContent = msgs[s - 1];
+      M.spark(svg, 250, 175, { color: '#ca8a04', count: 7 });
+      if (s === 6) {
+        M.burst(svg, 250, 220, { color: '#059669', count: 16 });
+        L.good();
+        L.star('lab', 'ইউক্লিডের উইন্ডমিল পিথাগোরাস প্রমাণ আয়ত্ত!');
+      }
+    });
+  }
+}
+
+L.$('#triChips').addEventListener('click', e => {
+  const b = e.target.closest('.tchip');
+  if (!b) return;
+  ch.clear();
+  L.$('#triChips').querySelectorAll('.tchip').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  aSide = +b.dataset.a; bSide = +b.dataset.b;
+  drawWindmill(curStep || 6);
+});
+L.$('#playBtn').addEventListener('click', playProof);
+L.$('#slowBtn').addEventListener('click', e => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+});
+drawWindmill(0);
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> একটি সমকোণী ত্রিভুজের অতিভুজ <span class="m">10</span> সে.মি. ও ভূমি <span class="m">8</span> সে.মি. হলে এর ক্ষেত্রফল কত বর্গসে.মি.? (নমুনা প্রশ্ন ৬-ঘ)',
+    ans: 24,
+    hint: 'আগে লম্ব বের করো: √(10² − 8²) = √36 = 6 সে.মি.। তারপর ক্ষেত্রফল = ½ × 8 × 6।',
+    exp: 'লম্ব = 6 সে.মি. ⇒ ক্ষেত্রফল = ½ × 8 × 6 = 24 বর্গসে.মি.।'
+  },
+  {
+    q: '<b>২.</b> একটি বর্গের বাহু <span class="m">5</span> সে.মি. হলে এর কর্ণের ওপর অঙ্কিত বর্গক্ষেত্রের ক্ষেত্রফল কত বর্গসে.মি.? (অনু. ১৫ প্রশ্ন ৩)',
+    ans: 50,
+    hint: 'কর্ণের ওপর বর্গক্ষেত্র মূল বর্গক্ষেত্রের দ্বিগুণ! (2 × 5²)',
+    exp: 'কর্ণ² = 5² + 5² = 50 বর্গসে.মি. (মূল বর্গ 25-এর ঠিক দ্বিগুণ)!'
+  },
+  {
+    q: '<b>৩.</b> একটি সমকোণী ত্রিভুজের দুই বাহু <span class="m">12</span> সে.মি. ও <span class="m">13</span> সে.মি.। অপর বাহু কত সে.মি.? (নমুনা প্রশ্ন ১)',
+    ans: 5,
+    hint: 'অতিভুজ 13 হলে অপর বাহু = √(13² − 12²) = √(169 − 144)।',
+    exp: '√25 = 5 সে.মি. (5-12-13 ত্রয়ী!)।'
+  }
+], 'solve', 'পিথাগোরাস গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'ত্রিভুজের তিনটি বাহুর দৈর্ঘ্য দেওয়া আছে; নিচের কোন ক্ষেত্রে সমকোণী ত্রিভুজ অঙ্কন <b>সম্ভব নয়</b>? (অনু. ১৫ প্রশ্ন ১)',
+    ['5 সে.মি., 7 সে.মি., 9 সে.মি.', '3 সে.মি., 4 সে.মি., 5 সে.মি.', '6 সে.মি., 8 সে.মি., 10 সে.মি.', '5 সে.মি., 12 সে.মি., 13 সে.মি.'],
+    'সঠিক! 5² + 7² = 25 + 49 = 74 ≠ 9² (81), তাই 5, 7, 9 দিয়ে সমকোণী ত্রিভুজ হয় না!',
+    'প্রতিটি অপশনে ছোট দুই বাহুর বর্গের যোগফল বড় বাহুর বর্গের সমান কিনা যাচাই করো!'
+  ],
+  [
+    'কোনো বর্গক্ষেত্রের ক্ষেত্রফল এবং এর কর্ণের ওপর অঙ্কিত বর্গক্ষেত্রের ক্ষেত্রফলের অনুপাত কত? (অনু. ১৫ প্রশ্ন ৩, নমুনা ৬-খ)',
+    ['1 : 2', '2 : 1', '1 : √2', '1 : 4'],
+    'সঠিক! বাহু a হলে বর্গের ক্ষেত্রফল a² এবং কর্ণ d = √2 a ⇒ কর্ণের ওপর বর্গ d² = 2a²। তাই অনুপাত = 1 : 2!',
+    'কর্ণ d² = a² + a² = 2a²!'
+  ],
+  [
+    '<span class="m">ΔABC</span> সমবাহু (<span class="m">AB = 2</span>) এবং <span class="m">AD ⊥ BC</span> হলে ত্রিভুজটির উচ্চতা <span class="m">AD</span> কত? (নমুনা প্রশ্ন ৪)',
+    ['√3', '2 / √3', '4 / √3', '2√3'],
+    'সঠিক! BD = BC/2 = 1। সমকোণী ΔABD-এ AD = √(2² − 1²) = √3!',
+    'সমবাহু ত্রিভুজে লম্ব AD ভূমি BC-কে সমদ্বিখণ্ডিত করে ⇒ BD = 1; এবার পিথাগোরাস প্রয়োগ করো!'
+  ]
+], 'quiz', 'পিথাগোরাস ও ত্রয়ী কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'সাধারণ কোণ ∠CAB এবং বর্গের সমকোণ (90°)-এর কথা উল্লেখ করে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! <span class="m">∠CAD = ∠CAB + ∠BAD = ∠CAB + 90°</span> এবং <span class="m">∠BAF = ∠CAB + ∠CAF = ∠CAB + 90°</span>—উভয়েই একই সাধারণ কোণ + ৯০°, তাই তারা সর্বদা সমান!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

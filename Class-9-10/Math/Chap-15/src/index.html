@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য — নবম-দশম গণিত অধ্যায় ১৫</title>
+<!--#common-->
+<style>
+  .hero {
+    background: linear-gradient(135deg, #ca8a04 0%, #a16207 55%, #d97706 100%);
+    color: #fff; border-radius: 26px; padding: 34px 28px 28px; position: relative; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(202,138,4,.26);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -44px; top: -44px; width: 230px; height: 230px;
+    border-radius: 50%; background: rgba(255,255,255,.11); pointer-events: none;
+  }
+  .hero .kicker {
+    display: inline-flex; align-items: center; gap: 7px; font: 700 13px 'Hind Siliguri', sans-serif;
+    background: rgba(255,255,255,.18); padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { font: 700 clamp(26px, 4.4vw, 38px)/1.18 'Hind Siliguri', sans-serif; color: #fff; margin: 0 0 10px; }
+  .hero p { margin: 0 0 18px; color: rgba(255,255,255,.95); max-width: 660px; font-size: 16.5px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hero-actions .btn-white { background: #fff; color: #a16207; }
+  .hero-actions .btn-white:hover { background: #fefce8; }
+  .hero-actions .btn-ghost { background: rgba(255,255,255,.18); color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+  .hero-actions .btn-ghost:hover { background: rgba(255,255,255,.28); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 18px 0 22px; }
+  .stat {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 14px 16px; box-shadow: 0 4px 14px rgba(15,23,42,.04);
+  }
+  .stat b { display: block; font: 700 22px 'Hind Siliguri', sans-serif; color: #a16207; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  .path { display: grid; gap: 12px; margin-top: 12px; }
+  .lesson-card {
+    display: grid; grid-template-columns: 54px 1fr auto; gap: 14px; align-items: center;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+    padding: 15px 18px; text-decoration: none; color: inherit;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .lesson-card:hover { transform: translateY(-2px); border-color: #ca8a04; box-shadow: 0 10px 24px rgba(202,138,4,.14); }
+  .lesson-num {
+    width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center;
+    font: 700 22px 'Fredoka', 'Hind Siliguri', sans-serif; color: #fff;
+    background: linear-gradient(135deg, #ca8a04, #d97706);
+  }
+  .lesson-meta h3 { margin: 0 0 3px; font: 700 18px/1.28 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .lesson-meta p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .lesson-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .tag-pill {
+    font: 700 12px 'Hind Siliguri', sans-serif; padding: 3px 10px; border-radius: 999px;
+    background: #fefce8; color: #a16207; border: 1px solid #fde047; white-space: nowrap;
+  }
+  .star-pill { font: 700 13px 'Hind Siliguri', sans-serif; color: #d97706; }
+
+  .hub-wrap { max-width: 920px; margin: 0 auto; padding: 18px 18px 80px; }
+  .crumb { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; font: 700 14px 'Hind Siliguri', sans-serif; color: #a16207; text-decoration: none; }
+  .crumb:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: 1fr; }
+    .lesson-card { grid-template-columns: 44px 1fr; }
+    .lesson-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<div class="hub-wrap">
+  <a class="crumb" href="../index.html">← সাধারণ গণিত অধ্যায় তালিকা</a>
+
+  <section class="hero">
+    <div class="kicker">🟦 নবম–দশম শ্রেণি · সাধারণ গণিত · অধ্যায় ১৫ (পৃ. ২৮৫–২৯৩)</div>
+    <h1>ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য</h1>
+    <p>সমান্তরাল ট্র্যাকে ত্রিভুজ-সামান্তরিকের স্থির ক্ষেত্রফল, ইউক্লিডের উইন্ডমিল পিথাগোরাস প্রমাণ, অ্যাপোলোনিয়াস আর ধীরগতির ক্ষেত্রফল-সমতুল্য সম্পাদ্য—সব হাতে-কলমে শেখো!</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="lesson-01-shear-area-theorems.html">🚀 পাঠ ১ শুরু করো</a>
+      <a class="btn btn-ghost" href="lesson-06-practice.html#rapid">⚡ ৩-মিনিট বেসিক চেক</a>
+      <button class="btn btn-ghost" id="openDrawerBtn" type="button">🟦 ক্ষেত্রফল ও পিথাগোরাস কার্ড</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="stDone">০ / ৬</b><span>সম্পন্ন পাঠ</span></div>
+    <div class="stat"><b id="stStars">০ / ২৩ ★</b><span>অর্জিত তারা</span></div>
+    <div class="stat"><b id="stPct">০%</b><span>অধ্যায়ের অগ্রগতি</span></div>
+  </div>
+
+  <div class="path" id="lessonPath"></div>
+</div>
+
+<script>
+const LESSONS = [
+  { id:'l1', n:'১', href:'lesson-01-shear-area-theorems.html', title:'একই ভূমিতে ত্রিভুজ ও সামান্তরিক (উপপাদ্য ৩৬–৩৭)', desc:'সমান্তরাল ট্র্যাকে শীর্ষবিন্দু সরালেও ক্ষেত্রফল অপরিবর্তিত থাকার লাইভ শিয়ার ল্যাব।', tag:'উপপাদ্য ৩৬–৩৭', max:4 },
+  { id:'l2', n:'২', href:'lesson-02-pythagoras-euclid.html', title:'পিথাগোরাসের উপপাদ্য: ইউক্লিডের উইন্ডমিল প্রমাণ (উপ. ৩৮)', desc:'বর্গক্ষেত্র ACGF ও BCHK কেটে আয়ত ADLM + BELM বানানোর ধীরগতির অ্যানিমেশন।', tag:'উপপাদ্য ৩৮', max:4 },
+  { id:'l3', n:'৩', href:'lesson-03-pythagoras-extensions.html', title:'পিথাগোরাসের বিস্তৃতি ও অ্যাপোলোনিয়াসের উপপাদ্য', desc:'স্থূলকোণ (+2BC·CD) বনাম সূক্ষ্মকোণ (−2BC·CD) লাইভ কোণ স্লাইডার ও নমুনা সৃজনশীল ৫।', tag:'অনু. ১০–১৩ · নমুনা ৫', max:4 },
+  { id:'l4', n:'৪', href:'lesson-04-const-13-14.html', title:'সমান ক্ষেত্রফল অঙ্কন: সম্পাদ্য ১৩ ও ১৪', desc:'ত্রিভুজ → সামান্তরিক এবং চতুর্ভুজ → ত্রিভুজ (CE ∥ DB) ধাপে ধাপে ধীরগতির অঙ্কন।', tag:'সম্পাদ্য ১৩–১৪', max:4 },
+  { id:'l5', n:'৫', href:'lesson-05-const-15-ex15.html', title:'চতুর্ভুজ → সামান্তরিক (সম্পাদ্য ১৫) ও অনুশীলনী ১৫', desc:'সম্পাদ্য ১৫ অ্যানিমেশন ও অনু. ১৫-এর মধ্যমা, কর্ণ-বর্গ ও অভ্যন্তরস্থ বিন্দু P প্রমাণ।', tag:'সম্পাদ্য ১৫ · অনু. ১৫', max:4 },
+  { id:'l6', n:'৬', href:'lesson-06-practice.html', title:'অনুশীলনী ১৫ ও বোর্ড সৃজনশীল', desc:'⚡ ৩-মিনিট বেসিক চেক, পিথাগোরিয়ান ত্রয়ী গোয়েন্দা, বোর্ড MCQ, সৃজনশীল ও ১২ ফ্ল্যাশকার্ড।', tag:'বোর্ড প্রস্তুতি', max:3 }
+];
+
+const pre = (window.NCTB_CHAPTER && window.NCTB_CHAPTER.storagePrefix) || 'nctb:c9-10:math:ch15:';
+function bn(n){ return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+
+let doneCount = 0, starCount = 0, maxTotal = 0;
+const pathEl = document.getElementById('lessonPath');
+LESSONS.forEach(ls => {
+  maxTotal += ls.max;
+  let earned = 0;
+  try {
+    const raw = localStorage.getItem(pre + ls.id);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      earned = Array.isArray(obj.stars) ? obj.stars.length : (obj.stars ? Object.keys(obj.stars).length : 0);
+    }
+  } catch (e) {}
+  if (earned > ls.max) earned = ls.max;
+  starCount += earned;
+  if (earned >= ls.max) doneCount++;
+  const a = document.createElement('a');
+  a.className = 'lesson-card';
+  a.href = ls.href;
+  a.innerHTML = `
+    <div class="lesson-num">${ls.n}</div>
+    <div class="lesson-meta">
+      <h3>${ls.title}</h3>
+      <p>${ls.desc}</p>
+    </div>
+    <div class="lesson-right">
+      <span class="tag-pill">${ls.tag}</span>
+      <span class="star-pill">${earned ? '★ ' + bn(earned) + ' / ' + bn(ls.max) : '☆ শুরু করো'}</span>
+    </div>`;
+  pathEl.appendChild(a);
+});
+
+document.getElementById('stDone').textContent = `${bn(doneCount)} / ${bn(LESSONS.length)}`;
+document.getElementById('stStars').textContent = `${bn(starCount)} / ${bn(maxTotal)} ★`;
+document.getElementById('stPct').textContent = `${bn(Math.round((starCount / maxTotal) * 100))}%`;
+
+const drBtn = document.getElementById('openDrawerBtn');
+if (drBtn) {
+  drBtn.addEventListener('click', () => {
+    const fab = document.querySelector('.pt-btn, .drawer-fab, #drawerFab');
+    if (fab) fab.click();
+  });
+}
+</script>
+</body>
+</html>

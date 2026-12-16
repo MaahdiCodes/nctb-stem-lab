@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: অনুশীলনী ১৫ ও বোর্ড সৃজনশীল — অধ্যায় ১৫</title>
+<!--#common-->
+<style>
+  .clf-card {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px;
+    padding: 18px; text-align: center; margin: 12px 0;
+  }
+  .clf-expr { font: 700 22px 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f172a; margin-bottom: 12px; }
+  .clf-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .clf-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1e293b; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .clf-btn:hover { border-color: #ca8a04; background: #fefce8; }
+  .cq-box { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .cq-box h3 { margin: 0 0 8px; font: 700 17.5px 'Hind Siliguri', sans-serif; color: #a16207; }
+  .cq-box details { margin-top: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; }
+  .cq-box summary { cursor: pointer; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #854d0e; }
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+  .fc {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px;
+    cursor: pointer; min-height: 110px; display: flex; flex-direction: column; justify-content: center;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .fc:hover { transform: translateY(-2px); border-color: #ca8a04; }
+  .fc.flipped { background: #fefce8; border-color: #ca8a04; }
+  .fc .q { font: 700 14.5px/1.45 'Hind Siliguri', sans-serif; color: #0f172a; }
+  .fc .a { font: 700 14px/1.5 'Hind Siliguri', sans-serif; color: #713f12; display: none; }
+  .fc.flipped .q { display: none; }
+  .fc.flipped .a { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card" id="rapid">
+    <h2>⚡ ৩-মিনিট বেসিক চেক: পরীক্ষার আগে চটজলদি রিভিশন!</h2>
+    <div id="rapidBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>১. দ্রুত চ্যালেঞ্জ: ত্রিভুজটি সমকোণী, স্থূলকোণী নাকি সূক্ষ্মকোণী?</h2>
+    <p>তিনটি বাহু দেখে <span class="m">a² + b²</span>-এর সাথে <span class="m">c²</span> তুলনা করে মুহূর্তেই ত্রিভুজের ধরন বলো!</p>
+    <div class="lab-stage" style="padding:12px">
+      <div class="clf-card">
+        <div class="muted" style="font-size:13px;margin-bottom:4px" id="clfProg">প্রশ্ন ১ / ৬</div>
+        <div class="clf-expr" id="clfExpr">5 সে.মি., 12 সে.মি., 13 সে.মি.</div>
+        <div class="clf-btns">
+          <button class="clf-btn" data-t="rgt" type="button">📐 সমকোণী (a²+b² = c²)</button>
+          <button class="clf-btn" data-t="obt" type="button">🔺 স্থূলকোণী (a²+b² &lt; c²)</button>
+          <button class="clf-btn" data-t="acu" type="button">🔹 সূক্ষ্মকোণী (a²+b² &gt; c²)</button>
+        </div>
+        <div id="clfFb" style="margin-top:10px;font:700 14px 'Hind Siliguri',sans-serif;min-height:22px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. বোর্ড MCQ প্র্যাকটিস (অনুশীলনী ১৫ ও নমুনা প্রশ্ন, পৃ. ২৯১–২৯৩)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. বোর্ড সৃজনশীল (CQ) সমাধান</h2>
+
+    <div class="cq-box">
+      <h3>🏆 সৃজনশীল ১ (বইয়ের নমুনা প্রশ্ন ৫ — অ্যাপোলোনিয়াস, পৃ. ২৯৩)</h3>
+      <p><span class="m">ΔPQR</span>-এ <span class="m">QD</span> একটি মধ্যমা।</p>
+      <p><b>(ক)</b> <span class="m">ABC</span> সমবাহু ত্রিভুজের <span class="m">AD ⊥ BC</span> হলে, <span class="m">ΔABD : ΔACD</span> নির্ণয় করো।<br>
+         <b>(খ)</b> প্রমাণ করো, <span class="m">PQ² + QR² = 2(PD² + QD²)</span>।<br>
+         <b>(গ)</b> যদি <span class="m">PQ = QR = PR</span> হয়, তাহলে প্রমাণ করো, <span class="m">4QD² = 3PQ²</span>।</p>
+      <details>
+        <summary>📖 পূর্ণ ধাপে ধাপে সমাধান দেখো</summary>
+        <p><b>(ক)</b> সমবাহু <span class="m">ΔABC</span>-এ <span class="m">AD ⊥ BC</span> হওয়ায় <span class="m">BD = CD</span>। উচ্চতা <span class="m">AD</span> সমান ⇒ <span class="m">ΔABD : ΔACD = BD : CD = <b>1 : 1</b></span>।</p>
+        <p><b>(খ)</b> <span class="m">Q</span> থেকে <span class="m">PR</span>-এর ওপর লম্ব <span class="m">QM</span> টানি। স্থূলকোণী <span class="m">ΔQDP</span>-এ <span class="m">PQ² = PD² + QD² + 2·PD·DM</span> এবং সূক্ষ্মকোণী <span class="m">ΔQDR</span>-এ <span class="m">QR² = DR² + QD² − 2·DR·DM</span>। যেহেতু <span class="m">PD = DR</span>, যোগ করে পাই: <b><span class="m">PQ² + QR² = 2(PD² + QD²)</span></b> (প্রমাণিত)।</p>
+        <p><b>(গ)</b> <span class="m">PQ = QR = PR</span> হলে <span class="m">PD = PR/2 = PQ/2</span>। (খ)-এ বসিয়ে: <span class="m">2PQ² = 2(PQ²/4 + QD²) ⇒ 4PQ² = PQ² + 4QD² ⇒ <b>4QD² = 3PQ²</b></span> (প্রমাণিত)।</p>
+      </details>
+    </div>
+
+    <div class="cq-box">
+      <h3>🏆 সৃজনশীল ২ (অনুশীলনী ১৫, প্রশ্ন ১৪ — পৃ. ২৯২)</h3>
+      <p><span class="m">ABCD</span> সামান্তরিকের <span class="m">AB = 5</span> সে.মি., <span class="m">AD = 4</span> সে.মি. এবং <span class="m">∠BAD = 75°</span>। অপর একটি সামান্তরিক <span class="m">APML</span>-এর <span class="m">∠LAP = 60°</span>। <span class="m">ΔAED</span> ও <span class="m">APML</span> সামান্তরিকের ক্ষেত্রফল <span class="m">ABCD</span> সামান্তরিকের ক্ষেত্রফলের সমান।</p>
+      <p><b>(ক)</b> পেন্সিল, কম্পাস ও স্কেল ব্যবহার করে <span class="m">∠BAD = 75°</span> আঁকো।<br>
+         <b>(খ)</b> <span class="m">ΔAED</span> অঙ্কন করো। [অঙ্কনের চিহ্ন ও বিবরণ আবশ্যক]<br>
+         <b>(গ)</b> <span class="m">APML</span> সামান্তরিকটি অঙ্কন করো। [অঙ্কনের চিহ্ন ও বিবরণ আবশ্যক]</p>
+      <details>
+        <summary>📖 পূর্ণ ধাপে ধাপে সমাধান দেখো</summary>
+        <p><b>(ক)</b> কম্পাস দিয়ে <span class="m">60°</span> ও <span class="m">90°</span> এঁকে তাদের মধ্যবর্তী <span class="m">30°</span> কোণকে সমদ্বিখণ্ডিত করলেই <span class="m">60° + 15° = <b>75°</b></span>!</p>
+        <p><b>(খ)</b> প্রথমে <span class="m">AB = 5</span> সে.মি., <span class="m">AD = 4</span> সে.মি., <span class="m">∠BAD = 75°</span> নিয়ে <span class="m">ABCD</span> সামান্তরিক আঁকি। এরপর <b>সম্পাদ্য ১৪</b> অনুযায়ী কর্ণ <span class="m">BD</span> যোগ করে <span class="m">C</span> দিয়ে <span class="m">CE ∥ DB</span> টানি যা বর্ধিত <span class="m">AB</span>-কে <span class="m">E</span> বিন্দুতে ছেদ করে (<span class="m">BE = AB = 5</span> সে.মি. ⇒ <span class="m">AE = 10</span> সে.মি.)। <span class="m">D, E</span> যোগ করলেই <b><span class="m">ΔAED = ABCD</span></b>!</p>
+        <p><b>(গ)</b> <b>সম্পাদ্য ১৩/১৫</b> অনুযায়ী <span class="m">AE</span>-এর মধ্যবিন্দু <span class="m">P</span> (যা আসলে <span class="m">B</span> বিন্দুই! <span class="m">AP = 5</span> সে.মি.) নিই। <span class="m">A</span> বিন্দুতে <span class="m">∠LAP = 60°</span> আঁকি, <span class="m">D</span> দিয়ে <span class="m">AE</span>-এর সমান্তরাল রেখা (যা <span class="m">DC</span> রেখাই!) টেনে <span class="m">L</span> বিন্দু পাই, এবং <span class="m">P</span> দিয়ে <span class="m">AL</span>-এর সমান্তরাল <span class="m">PM</span> টানি। ফলে <b><span class="m">APML</span></b>-ই নির্ণেয় সামান্তরিক!</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. বোর্ড ফাইনাল সলভার (নমুনা প্রশ্ন ৬ ও অনুশীলনী ১৫)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. ১২টি ফ্ল্যাশকার্ড (ক্লিক করে উত্তর উল্টে দেখো!)</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অধ্যায় ১৫ → পরিমিতি (অধ্যায় ১৬) ও স্থানাঙ্ক জ্যামিতি</summary>
+      <p>এই অধ্যায়ের ক্ষেত্রফল উপপাদ্য ও পিথাগোরাসের ভিত্তির ওপর দাঁড়িয়ে আছে আমাদের পরের অধ্যায়—<b>অধ্যায় ১৬ (পরিমিতি)</b>, যেখানে ত্রিভুজ, চতুর্ভুজ, সুষম বহুভুজ, বৃত্ত ও ত্রিমাত্রিক ঘনবস্তুর ক্ষেত্রফল ও আয়তন হিসাব করা হবে!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান ফাইনাল রিফ্লেকশন</h3>
+      <p>অধ্যায় ১৫-এর কোন প্রমাণ বা অঙ্কনটি তোমার কাছে সবচেয়ে চমকপ্রদ মনে হয়েছে (উপপাদ্য ৩৬ শিয়ার, ইউক্লিডের উইন্ডমিল পিথাগোরাস, অ্যাপোলোনিয়াস, নাকি সম্পাদ্য ১৩–১৫)? এক লাইনে লেখো:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ইউক্লিডের উইন্ডমিল প্রমাণে ACGF = ADLM দেখে পিথাগোরাস জলের মতো পরিষ্কার হয়ে গেছে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ সম্পন্ন করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l6',
+  title: 'অনুশীলনী ১৫ ও বোর্ড সৃজনশীল',
+  tag: 'অধ্যায় ১৫ · পাঠ ৬',
+  color: '#ca8a04',
+  maxStars: 3,
+  prev: { href: 'lesson-05-const-15-ex15.html', label: 'পাঠ ৫: সম্পাদ্য ১৫ ও অনুশীলনী ১৫' }
+});
+
+L.rapidCheck(L.$('#rapidBox'), [
+  '<b>সর্বসম বনাম সমান ক্ষেত্রফল:</b> সর্বসম ⇒ ক্ষেত্রফল সমান; কিন্তু ক্ষেত্রফল সমান ⇒ সর্বসম নাও হতে পারে!',
+  '<b>উপপাদ্য ৩৬–৩৭:</b> একই ভূমি ও সমান্তরাল যুগলের মাঝে সব ত্রিভুজ সমান, সব সামান্তরিক সমান, এবং <b>ত্রিভুজ = ½ × সামান্তরিক</b>।',
+  '<b>উপপাদ্য ৩৮ (পিথাগোরাস):</b> <span class="m">AB² = AC² + BC²</span> (ইউক্লিডের প্রমাণ: <span class="m">ADLM = ACGF</span> এবং <span class="m">BELM = BCHK</span>)।',
+  '<b>পিথাগোরাসের বিস্তৃতি:</b> স্থূলকোণে <span class="m">+2·BC·CD</span>; সূক্ষ্মকোণে <span class="m">−2·BC·CD</span>।',
+  '<b>অ্যাপোলোনিয়াস উপপাদ্য:</b> মধ্যমা <span class="m">QD</span> হলে <span class="m">PQ² + QR² = 2(PD² + QD²)</span>।',
+  '<b>বর্গ বনাম কর্ণের বর্গ:</b> অনুপাত = <b><span class="m">1 : 2</span></b>।',
+  '<b>মধ্যমা ও কর্ণ:</b> ত্রিভুজের মধ্যমা = ২ সমান অংশ; সামান্তরিকের কর্ণদ্বয় = ৪ সমান অংশ; মধ্যবিন্দু-ত্রিভুজ <span class="m">ΔAXY = ¼ ΔABC</span>।',
+  '<b>সম্পাদ্য ১৩–১৫:</b> ১৩ (Δ → ▱, ভূমি অর্ধেক); ১৪ (চতুর্ভুজ → Δ, <span class="m">CE ∥ DB</span>); ১৫ (চতুর্ভুজ → Δ → ▱)!'
+], '⚡ অধ্যায় ১৫: ৩-মিনিট বেসিক চেক');
+
+const CLF = [
+  { expr: '5 সে.মি., 12 সে.মি., 13 সে.মি.', t: 'rgt', why: '5² + 12² = 25 + 144 = 169 = 13² ⇒ সমকোণী!' },
+  { expr: '5 সে.মি., 7 সে.মি., 9 সে.মি.', t: 'obt', why: '5² + 7² = 74 < 81 = 9² ⇒ স্থূলকোণী (অনু. ১৫ প্রশ্ন ১)!' },
+  { expr: '6 সে.মি., 8 সে.মি., 10 সে.মি.', t: 'rgt', why: '6² + 8² = 36 + 64 = 100 = 10² ⇒ সমকোণী!' },
+  { expr: '6 সে.মি., 7 সে.মি., 8 সে.মি.', t: 'acu', why: '6² + 7² = 85 > 64 = 8² ⇒ সূক্ষ্মকোণী!' },
+  { expr: '8 সে.মি., 15 সে.মি., 17 সে.মি.', t: 'rgt', why: '8² + 15² = 64 + 225 = 289 = 17² ⇒ সমকোণী!' },
+  { expr: '4 সে.মি., 5 সে.মি., 7 সে.মি.', t: 'obt', why: '4² + 5² = 41 < 49 = 7² ⇒ স্থূলকোণী!' }
+];
+let ci = 0, cs = 0;
+const cP = L.$('#clfProg'), cE = L.$('#clfExpr'), cF = L.$('#clfFb');
+function showC(){
+  if (ci >= CLF.length) {
+    cP.textContent = `সম্পন্ন! স্কোর: ${L.BN(cs)} / ${L.BN(CLF.length)}`;
+    cE.textContent = '🎉 ত্রিভুজ গোয়েন্দা খেলা শেষ!';
+    cF.textContent = 'আবার খেলতে যেকোনো বাটনে চাপ দাও।';
+    if (cs >= 5) L.star('clf', 'পিথাগোরিয়ান ত্রয়ী গোয়েন্দা জয়!');
+    return;
+  }
+  cP.textContent = `প্রশ্ন ${L.BN(ci + 1)} / ${L.BN(CLF.length)}`;
+  cE.textContent = CLF[ci].expr;
+  cF.textContent = '';
+}
+document.querySelectorAll('.clf-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    if (ci >= CLF.length) { ci = 0; cs = 0; showC(); return; }
+    const it = CLF[ci];
+    if (b.dataset.t === it.t) {
+      cs++; L.good();
+      cF.style.color = '#047857';
+      cF.textContent = '✅ সঠিক! ' + it.why;
+    } else {
+      L.bad();
+      cF.style.color = '#dc2626';
+      cF.textContent = '❌ যাচাই করো: ' + it.why;
+    }
+    ci++;
+    setTimeout(showC, 1100);
+  });
+});
+showC();
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ১ (পৃ. ২৯২): একটি সমকোণী ত্রিভুজের দুটি বাহু <span class="m">12</span> সে.মি. ও <span class="m">13</span> সে.মি.। অপর বাহু কত সে.মি. হলে ত্রিভুজটি আঁকা সম্ভব?',
+    ['5', '17', '15', '9'],
+    'সঠিক! 5² + 12² = 25 + 144 = 169 = 13² ⇒ অপর বাহু 5 সে.মি.।',
+    '13² − 12²-এর বর্গমূল বের করো!'
+  ],
+  [
+    'নমুনা প্রশ্ন ৩ (পৃ. ২৯৩): <span class="m">ΔABC</span> সমবাহু (<span class="m">AB = 2</span>) এবং <span class="m">AD ⊥ BC</span> হলে <span class="m">BD</span> = কত?',
+    ['1', '√2', '2', '4'],
+    'সঠিক! সমবাহু ত্রিভুজে লম্ব AD ভূমি BC (= 2)-কে সমদ্বিখণ্ডিত করে ⇒ BD = 2 / 2 = 1।',
+    'BC = 2 এবং D হলো BC-এর মধ্যবিন্দু!'
+  ],
+  [
+    'নমুনা প্রশ্ন ৬-ক (পৃ. ২৯৩): একজোড়া সমান্তরাল রেখার মধ্যে অবস্থিত একটি সামান্তরিক ও একটি ত্রিভুজের ক্ষেত্রফল সমান হলে, সামান্তরিকের ভূমি ও ত্রিভুজের ভূমির অনুপাত কত?',
+    ['1 : 2', '2 : 1', '1 : 1', '1 : 4'],
+    'সঠিক! b₁·h = ½ b₂·h ⇒ b₁ : b₂ = 1 : 2।',
+    'সমান উচ্চতায় ত্রিভুজের সূত্রে ½ আছে—তাই সমান ক্ষেত্রফল পেতে ত্রিভুজের ভূমি দ্বিগুণ হতে হয়!'
+  ],
+  [
+    '<span class="m">ΔABC</span>-এ <span class="m">∠A = 90°</span> এবং <span class="m">D</span>, <span class="m">AC</span>-এর ওপর একটি বিন্দু হলে কোনটি সত্য? (অনু. ১৫ প্রশ্ন ১০)',
+    ['BC² + AD² = BD² + AC²', 'BC² + AC² = BD² + AD²', 'BC² − AD² = BD² + AC²', 'BD² + BC² = AC² + AD²'],
+    'সঠিক! ΔABC-এ BC² = AB² + AC² এবং ΔABD-এ BD² = AB² + AD²। বিয়োগ করে AB² বাদ দিলেই BC² − BD² = AC² − AD² ⇒ BC² + AD² = BD² + AC²!',
+    'দুটো সমকোণী ত্রিভুজ ΔABC ও ΔABD-এ পিথাগোরাস লিখে AB² অপনয়ন করো!'
+  ]
+], 'quiz', 'বোর্ড MCQ প্র্যাকটিস জয়!');
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> নমুনা প্রশ্ন ৬-ঘ: কোনো সমকোণী ত্রিভুজের অতিভুজ <span class="m">10</span> সে.মি. এবং ভূমি <span class="m">8</span> সে.মি. হলে এর ক্ষেত্রফল কত বর্গসে.মি.?',
+    ans: 24,
+    hint: 'লম্ব = √(10² − 8²) = 6; ক্ষেত্রফল = ½ × 8 × 6।',
+    exp: 'ক্ষেত্রফল = 24 বর্গসে.মি.।'
+  },
+  {
+    q: '<b>২.</b> একটি বর্গক্ষেত্রের ক্ষেত্রফল <span class="m">36</span> বর্গসে.মি.। এর কর্ণের ওপর অঙ্কিত বর্গক্ষেত্রের ক্ষেত্রফল কত বর্গসে.মি.?',
+    ans: 72,
+    hint: 'কর্ণের ওপর বর্গক্ষেত্র মূল বর্গক্ষেত্রের দ্বিগুণ (2 × 36)।',
+    exp: '2 × 36 = 72 বর্গসে.মি.।'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">ΔABC</span>-এ <span class="m">AB = 6, AC = 8</span> এবং <span class="m">∠A = 90°</span>। <span class="m">BC</span>-এর মধ্যবিন্দু <span class="m">D</span> হলে <span class="m">ΔABD</span>-এর ক্ষেত্রফল কত বর্গসে.মি.?',
+    ans: 12,
+    hint: 'পুরো ΔABC = ½ × 6 × 8 = 24; মধ্যমা AD ত্রিভুজকে সমান দুভাগে ভাগ করে!',
+    exp: '24 / 2 = 12 বর্গসে.মি.।'
+  }
+], 'solve', 'বোর্ড ফাইনাল সলভার সম্পন্ন!');
+
+const CARDS = [
+  ['ক্ষেত্রফল সমান হলেই কি ত্রিভুজ সর্বসম?', 'না! তবে সর্বসম হলে ক্ষেত্রফল অবশ্যই সমান।'],
+  ['উপপাদ্য ৩৬ (একই ভূমি ও সমান্তরাল)?', 'সব ত্রিভুজের ক্ষেত্রফল সমান (ΔABC = ΔDBC)।'],
+  ['অনুসিদ্ধান্ত ২ (ত্রিভুজ বনাম সামান্তরিক)?', 'একই ভূমি ও সমান্তরালে ত্রিভুজ = ½ × সামান্তরিক।'],
+  ['সমান ক্ষেত্রফলে সামান্তরিক ও ত্রিভুজের ভূমির অনুপাত?', '1 : 2 (ত্রিভুজের ভূমি সামান্তরিকের দ্বিগুণ)।'],
+  ['উপপাদ্য ৩৮ (পিথাগোরাস)?', 'AB² = AC² + BC² (আয়ত ADLM = ACGF, BELM = BCHK)।'],
+  ['বর্গক্ষেত্র : কর্ণের ওপর বর্গক্ষেত্র?', '1 : 2 (কর্ণের বর্গ = 2a²)।'],
+  ['স্থূলকোণে পিথাগোরাসের বিস্তৃতি?', 'AB² = AC² + BC² + 2·BC·CD'],
+  ['সূক্ষ্মকোণে পিথাগোরাসের বিস্তৃতি?', 'AB² = AC² + BC² − 2·BC·CD'],
+  ['অ্যাপোলোনিয়াসের উপপাদ্য (মধ্যমা QD)?', 'PQ² + QR² = 2(PD² + QD²)'],
+  ['সামান্তরিকের অভ্যন্তরে P বিন্দু হলে?', 'ΔPAB + ΔPCD = ½ × সামান্তরিক ABCD'],
+  ['সম্পাদ্য ১৩ (Δ → ▱) মূল কৌশল?', 'ভূমি BC-কে অর্ধেক (E) করে ∠x কোণে সমান্তরাল আঁকা।'],
+  ['সম্পাদ্য ১৪ (চতুর্ভুজ → Δ) মূল কৌশল?', 'কর্ণ DB টেনে C দিয়ে CE ∥ DB এঁকে ΔADE গঠন!']
+];
+const fcGrid = L.$('#fcGrid');
+CARDS.forEach(([q, a]) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="q">❓ ${q}</div><div class="a">✅ ${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 10) {
+    out.textContent = 'তোমার পছন্দের উপপাদ্য বা সম্পাদ্যটি অন্তত এক লাইনে লেখো!';
+    L.bad();
+    return;
+  }
+  out.textContent = '🎉 অভিনন্দন! অধ্যায় ১৫ (ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য) সম্পূর্ণ শেষ হয়েছে!';
+  L.fanfare();
+});
+</script>
+</body>
+</html>
