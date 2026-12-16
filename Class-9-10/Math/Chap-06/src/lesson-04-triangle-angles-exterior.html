@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: ত্রিভুজের তিন কোণের সমষ্টি 180° ও বহিঃস্থ কোণ — সাধারণ গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #16a34a; }
+  .rule-box { background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+  .read-box { background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px; padding: 11px 14px; text-align: center; font-weight: 800; color: #14532d; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔺 পাতা ১ · উপপাদ্য ৪: ত্রিভুজের তিন কোণের সমষ্টি 180° ও বহিঃস্থ কোণ ল্যাব (পৃ. ১২৪–১২৫)</span>
+  <h2>একটি সমান্তরাল রেখা <span class="m">CE || BA</span> আঁকলেই প্রমাণ শেষ!</h2>
+  <p><span class="m">△ABC</span>-এর <span class="m">BC</span> বাহুকে <span class="m">D</span> পর্যন্ত বর্ধিত করে <span class="m">C</span> বিন্দু দিয়ে <b><span class="m">CE || BA</span></b> আঁকো:<br>
+  • <span class="m">∠BAC = ∠ACE</span> (একান্তর কোণ) এবং <span class="m">∠ABC = ∠ECD</span> (অনুরূপ কোণ)<br>
+  • যোগ করে: <b><span class="m">∠A + ∠B = ∠ACE + ∠ECD = ∠ACD</span></b> (বহিঃস্থ কোণ = বিপরীত অন্তঃস্থ কোণদ্বয়ের সমষ্টি!)<br>
+  • উভয় পক্ষে <span class="m">∠ACB</span> যোগ করে: <b><span class="m">∠A + ∠B + ∠C = ∠ACD + ∠ACB = 180°</span></b>!</p>
+
+  <div class="lab-stage">
+    <div class="sl-grid">
+      <div class="sl-box"><label>কোণ ∠A <span id="vA">60°</span></label><input id="slA" type="range" min="20" max="120" step="5" value="60"></div>
+      <div class="sl-box"><label>কোণ ∠B <span id="vB">50°</span></label><input id="slB" type="range" min="20" max="120" step="5" value="50"></div>
+    </div>
+
+    <svg id="triSvg" viewBox="0 0 500 190" style="width:100%;max-width:500px;display:block;margin:0 auto">
+      <polygon points="180,32 80,152 300,152" fill="rgba(22,163,74,0.12)" stroke="#16a34a" stroke-width="3"/>
+      <line x1="300" y1="152" x2="430" y2="152" stroke="#16a34a" stroke-width="3"/>
+      <line x1="300" y1="152" x2="390" y2="44" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="180" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">A</text>
+      <text x="68" y="158" font-size="13" font-weight="800" fill="#15803d">B</text>
+      <text x="298" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">C</text>
+      <text x="438" y="158" font-size="13" font-weight="800" fill="#15803d">D</text>
+      <text x="398" y="42" font-size="13" font-weight="800" fill="#7c3aed">E (CE || BA)</text>
+      <text id="tA" x="180" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">∠A=60°</text>
+      <text id="tB" x="118" y="142" font-size="13" font-weight="800" fill="#2563eb">∠B=50°</text>
+      <text id="tC" x="266" y="142" text-anchor="end" font-size="13" font-weight="800" fill="#0f766e">∠C=70°</text>
+      <text id="tE1" x="315" y="114" font-size="12" font-weight="800" fill="#dc2626">x=60°</text>
+      <text id="tE2" x="348" y="142" font-size="12" font-weight="800" fill="#2563eb">y=50°</text>
+    </svg>
+
+    <div class="read-box" id="triRead"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">💎 পাতা ২ · বোর্ড সৃজনশীল ৬(গ): ∠BOC = 90° + ½∠A প্রমাণ! (পৃ. ১৩৫)</span>
+  <h2>দুই কোণের সমদ্বিখণ্ডক মিলিত হলে অদ্ভুত সুন্দর সূত্র!</h2>
+
+  <div class="rule-box">
+    <b>🔥 সৃজনশীল ৬(গ) (পৃ. ১৩৫):</b> <span class="m">△ABC</span>-এর <span class="m">∠B</span> ও <span class="m">∠C</span>-এর সমদ্বিখণ্ডকদ্বয় <span class="m">O</span> বিন্দুতে মিলিত হলে প্রমাণ করো যে, <b><span class="m">∠BOC = 90° + ½∠A</span></b>।<br>
+    <b>প্রমাণ (৪ লাইনে!):</b><br>
+    ১. <span class="m">△ABC</span>-এ: <span class="m">∠A + ∠B + ∠C = 180° ⇒ ½∠A + ½∠B + ½∠C = 90° ⇒ <b>½∠B + ½∠C = 90° − ½∠A</b></span>।<br>
+    ২. <span class="m">△BOC</span>-এ: <span class="m">∠BOC + ½∠B + ½∠C = 180°</span>।<br>
+    ৩. মান বসিয়ে: <span class="m">∠BOC = 180° − (90° − ½∠A) = <b>90° + ½∠A</b></span> (প্রমাণিত)!
+  </div>
+
+  <div class="rule-box">
+    <b>📌 আরও ৩টি ঝটপট অনুসিদ্ধান্ত (পৃ. ১২৫, ১৩৩):</b><br>
+    • <b>অনুসিদ্ধান্ত ৩:</b> বহিঃস্থ কোণ এর অন্তঃস্থ বিপরীত কোণ দুটির প্রত্যেকটি অপেক্ষা <b>বৃহত্তর</b>।<br>
+    • <b>অনুসিদ্ধান্ত ৪:</b> সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয় পরস্পর <b>পূরক</b> (<span class="m">∠A + ∠B = 90°</span>)।<br>
+    • <b>অনুশীলনী ৬.৩-এর ৬:</b> ত্রিভুজের যেকোনো দুটি বহিঃস্থ কোণের সমষ্টি সর্বদা <span class="m">180°</span>-এর বেশি! (কারণ <span class="m">(180°−B) + (180°−C) = 360° − (180°−A) = 180° + A &gt; 180°</span>!)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>ত্রিভুজ কোণ ড্রিল</h2>
+  <div id="solve4"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>বহুভুজের অন্তঃস্থ কোণের সমষ্টি <span class="m">(n − 2) × 180°</span>!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ত্রিভুজ থেকেই সব বহুভুজের কোণ-সমষ্টি!</summary>
+    <p>যেকোনো <span class="m">n</span>-বাহুবিশিষ্ট বহুভুজকে একটি শীর্ষ থেকে কর্ণ টেনে <span class="m">(n − 2)</span>টি ত্রিভুজে ভাগ করা যায়! তাই চতুর্ভুজে <span class="m">2 × 180° = 360°</span>, পঞ্চভুজে <span class="m">3 × 180° = 540°</span>, আর যেকোনো উত্তল বহুভুজের সব বহিঃস্থ কোণের সমষ্টি সর্বদা <b><span class="m">360°</span></b>!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>সমবাহু ত্রিভুজের একটি বাহুকে উভয়দিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণদ্বয়ের <b>বিয়োগফল</b> কত (নমুনা প্রশ্ন ১, পৃ. ১৩৪) এবং <b>যোগফল</b> কত? বন্ধুকে হিসাব করে বোঝাও!</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> সমবাহু ত্রিভুজের প্রতিটি অন্তঃস্থ কোণ <span class="m">60°</span>। তাই প্রতিটি বহিঃস্থ কোণ = <span class="m">180° − 60° = 120°</span>! দুটি বহিঃস্থ কোণই সমান (<span class="m">120°</span> ও <span class="m">120°</span>) হওয়ায় এদের <b>বিয়োগফল = <span class="m">120° − 120° = 0°</span></b> এবং যোগফল = <span class="m">240°</span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l4',
+  title: 'ত্রিভুজের তিন কোণের সমষ্টি 180° ও বহিঃস্থ কোণ',
+  tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ৪ (পৃ. ১২৩–১২৫, ১৩২–১৩৫)',
+  color: '#16a34a',
+  maxStars: 3,
+  next: 'lesson-05-triangle-congruence.html'
+});
+
+const slA = document.getElementById('slA'), slB = document.getElementById('slB');
+let tMoves = 0;
+function updTri() {
+  let a = +slA.value, b = +slB.value;
+  if (a + b >= 165) { b = 165 - a; slB.value = b; }
+  const c = 180 - a - b, ext = a + b;
+  document.getElementById('vA').textContent = a + '°';
+  document.getElementById('vB').textContent = b + '°';
+  document.getElementById('tA').textContent = `∠A=${a}°`;
+  document.getElementById('tB').textContent = `∠B=${b}°`;
+  document.getElementById('tC').textContent = `∠C=${c}°`;
+  document.getElementById('tE1').textContent = `x=${a}°`;
+  document.getElementById('tE2').textContent = `y=${b}°`;
+  document.getElementById('triRead').textContent = `বহিঃস্থ ∠ACD = x + y = ${a}° + ${b}° = ${ext}°  ·  ∠A + ∠B + ∠C = ${a}° + ${b}° + ${c}° = 180° ✓`;
+}
+[slA, slB].forEach(s => s.oninput = () => { updTri(); tMoves++; if (tMoves >= 3) L.star('l4-lab', 'উপপাদ্য ৪ ল্যাব'); });
+updTri();
+
+L.solve(document.getElementById('solve4'), [
+  {
+    q: 'অনুশীলনী ৬.৩-এর ২ নং (পৃ. ১৩২): △PQR-এ ∠Q = 30° ও ∠R = 40° হলে বহিঃস্থ কোণ ∠RPS কত ডিগ্রি?',
+    ans: 70,
+    hint: 'বহিঃস্থ কোণ = বিপরীত অন্তঃস্থ কোণদ্বয়ের সমষ্টি = 30° + 40°!'
+  },
+  {
+    q: 'সংক্ষিপ্ত ৭(ক) (পৃ. ১৩৫): △ABC-এ AB = AC, ∠BAC = 80° এবং BC-কে D পর্যন্ত বর্ধিত করলে বহিঃস্থ ∠ACD কত ডিগ্রি?',
+    ans: 130,
+    hint: 'AB=AC ⇒ ∠B = ∠C = (180°−80°)/2 = 50° ⇒ ∠ACD = 80° + 50° = 130°!'
+  },
+  {
+    q: 'সৃজনশীল ৬(গ) সূত্র: △ABC-এ ∠A = 60° এবং ∠B ও ∠C-এর সমদ্বিখণ্ডক O-তে মিলিত হলে ∠BOC কত ডিগ্রি?',
+    ans: 120,
+    hint: '∠BOC = 90° + ½(60°) = 90° + 30° = 120°!'
+  },
+  {
+    q: 'সৃজনশীল ৬(ক) (পৃ. ১৩৫): △PQR সমবাহু ত্রিভুজের QR-কে S পর্যন্ত বর্ধিত করলে R বিন্দুতে উৎপন্ন সন্নিহিত অন্তঃস্থ কোণ কত ডিগ্রি?',
+    ans: 60,
+    hint: 'সমবাহু ত্রিভুজের প্রতিটি অন্তঃস্থ কোণ 60°!'
+  }
+], 'l4-solve', 'ত্রিভুজ কোণ ড্রিল');
+
+L.quiz(document.getElementById('quiz4'), [
+  [
+    '১. (নমুনা প্রশ্ন ১, পৃ. ১৩৪) সমবাহু ত্রিভুজের একটি বাহুকে উভয়দিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণদ্বয়ের বিয়োগফল কত?',
+    ['0°', '120°', '180°', '240°'],
+    'উভয় বহিঃস্থ কোণই 120° ⇒ 120° − 120° = 0°!',
+    'দুটি বহিঃস্থ কোণের মানই সমান (120°) হলে তাদের বিয়োগফল কত?'
+  ],
+  [
+    '২. একটি ত্রিভুজে সর্বাধিক কয়টি স্থূলকোণ বা সমকোণ থাকতে পারে?',
+    ['1 টি', '2 টি', '3 টি', '0 টি'],
+    'দুটি কোণই ≥ 90° হলে তাদের সমষ্টিই ≥ 180° হয়ে যেত (তৃতীয় কোণের জায়গা থাকত না)! তাই সর্বাধিক ১টি!',
+    'তিন কোণের সমষ্টি 180° হতে হবে!'
+  ],
+  [
+    '৩. সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয়ের সম্পর্ক কী?',
+    ['পরস্পর পূরক (সমষ্টি 90°)', 'পরস্পর সম্পূরক (সমষ্টি 180°)', 'সর্বদা সমান', 'পরস্পর বিপ্রতীপ'],
+    'একটি কোণ 90° হওয়ায় বাকি দুটি সূক্ষ্মকোণের সমষ্টি 180° − 90° = 90° (পূরক)!',
+    '180° থেকে সমকোণ 90° বাদ দিলে কত বাকি থাকে?'
+  ]
+], 'l4-quiz', 'ত্রিভুজের কোণ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: ত্রিভুজের সর্বসমতা (SAS, SSS, ASA, RHS) ও সমদ্বিবাহু — সাধারণ গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .crow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .cbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .cbtn:hover { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+  .cbtn.on, .cbtn.on:hover:not(:disabled) { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+  .rule-box { background: #eff6ff; border-left: 5px solid #2563eb; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+  .read-box { background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 14px; padding: 11px 14px; text-align: center; font-weight: 800; color: #1e3a8a; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🪞 পাতা ১ · ত্রিভুজের সর্বসমতার ৪টি শর্ত ল্যাব (উপপাদ্য ৫, ৮, ৯, ১০, পৃ. ১২৬–১২৮)</span>
+  <h2>একটি ত্রিভুজ আরেকটির ওপর বসালে হুবহু মিলে গেলে তারা সর্বসম (<span class="m">≅</span>)!</h2>
+  <p>দুটি ত্রিভুজের সব ৬টি অংশ (৩ বাহু + ৩ কোণ) মাপার দরকার নেই — নিচের যেকোনো <b>১টি শর্ত</b> মিললেই <span class="m">△ABC ≅ △DEF</span>!</p>
+
+  <div class="lab-stage">
+    <div class="crow" id="cgRow">
+      <button class="cbtn on" data-k="SAS">✅ SAS (বাহু-কোণ-বাহু · উপ. ৫)</button>
+      <button class="cbtn" data-k="SSS">✅ SSS (বাহু-বাহু-বাহু · উপ. ৮)</button>
+      <button class="cbtn" data-k="ASA">✅ ASA (কোণ-বাহু-কোণ · উপ. ৯)</button>
+      <button class="cbtn" data-k="RHS">✅ RHS (অতিভুজ-বাহু · উপ. ১০)</button>
+      <button class="cbtn" data-k="AAA">❌ AAA (কেন সর্বসম নয়?)</button>
+    </div>
+
+    <svg id="cgSvg" viewBox="0 0 540 165" style="width:100%;max-width:540px;display:block;margin:0 auto"></svg>
+    <div class="read-box" id="cgRead"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ২ · সমদ্বিবাহু ত্রিভুজের উপপাদ্য ৬ ও ৭ (পৃ. ১২৬–১২৭) ও অনুশীলনী ১৩–১৪</span>
+  <h2>সমান বাহুর বিপরীত কোণ সমান, এবং সমান কোণের বিপরীত বাহু সমান!</h2>
+
+  <div class="rule-box">
+    <b>📌 উপপাদ্য ৬ ও ৭ (সমদ্বিবাহু ত্রিভুজ):</b><br>
+    • <b>উপপাদ্য ৬:</b> <span class="m">AB = AC ⇒ ∠ABC = ∠ACB</span>। (প্রমাণ: <span class="m">∠A</span>-এর সমদ্বিখণ্ডক <span class="m">AD</span> আঁকলে <b>SAS</b>-এ <span class="m">△ABD ≅ △ACD</span> ⇒ <span class="m">∠B = ∠C</span>, এবং সাথে সাথে <span class="m">BD = DC</span> ও <span class="m">AD ⊥ BC</span> — এটাই অনুশীলনী ৬.৩-এর ১৪ নং!)<br>
+    • <b>উপপাদ্য ৭ (বিপরীত — বিরোধ পদ্ধতিতে প্রমাণ):</b> <span class="m">∠B = ∠C ⇒ AB = AC</span>। যদি <span class="m">AB &gt; AC</span> হতো, তবে <span class="m">AB</span> থেকে <span class="m">AD = AC</span> কাটলে <span class="m">∠ADC = ∠ACD</span>, কিন্তু বহিঃস্থ <span class="m">∠ADC &gt; ∠B</span> ⇒ <span class="m">∠ACB &gt; ∠B</span> (শর্তবিরোধী!)। ∴ <span class="m">AB = AC</span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>সর্বসমতা ও সমদ্বিবাহু ড্রিল</h2>
+  <div id="solve5"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz5"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>সর্বসমতা (Congruence) বনাম সদৃশতা (Similarity)!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: AAA সর্বসম নয়, কিন্তু সদৃশ (Similar)!</summary>
+    <p>দুটি সমবাহু ত্রিভুজের একটির বাহু <span class="m">3</span> সে.মি. আর আরেকটির <span class="m">6</span> সে.মি. — দুটিরই সব কোণ <span class="m">60°</span> (AAA সমান!), কিন্তু তারা আকারে সমান (সর্বসম) নয়; তারা <b>সদৃশ (Similar, ∼)</b>! অধ্যায় ১৪-তে আমরা সদৃশতা নিয়ে বিস্তারিত শিখব!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৬.৩-এর ১৩ নং: <b>কোনো রেখাংশের লম্বসমদ্বিখণ্ডকের ওপর যেকোনো বিন্দু রেখাংশের প্রান্তবিন্দুদ্বয় থেকে সমদূরবর্তী।</b> কীভাবে মাত্র ১টি সর্বসমতা শর্ত (SAS) দিয়ে এটি ২ লাইনে প্রমাণ করবে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> ধরি <span class="m">AB</span> রেখাংশের মধ্যবিন্দু <span class="m">M</span>-এ লম্ব <span class="m">PM</span> অবস্থিত। <span class="m">△PAM</span> ও <span class="m">△PBM</span>-এ: <span class="m">AM = BM</span> (মধ্যবিন্দু), <span class="m">PM = PM</span> (সাধারণ বাহু), এবং অন্তর্ভুক্ত <span class="m">∠PMA = ∠PMB = 90°</span>! সুতরাং <b>SAS</b> শর্তে <span class="m">△PAM ≅ △PBM ⇒ <b>PA = PB</b></span> (প্রমাণিত)!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l5',
+  title: 'ত্রিভুজের সর্বসমতা (SAS, SSS, ASA, RHS) ও সমদ্বিবাহু',
+  tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ৫ (পৃ. ১২৫–১২৮)',
+  color: '#2563eb',
+  maxStars: 3,
+  next: 'lesson-06-triangle-inequality-medians.html'
+});
+
+const CGS = {
+  SAS: {
+    svg: `<polygon points="110,28 46,140 190,140" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="110" y1="28" x2="46" y2="140" stroke="#dc2626" stroke-width="4"/>
+          <line x1="46" y1="140" x2="190" y2="140" stroke="#16a34a" stroke-width="4"/>
+          <path d="M 66 140 A 20 20 0 0 0 56 123" fill="none" stroke="#d97706" stroke-width="3.5"/>
+          <polygon points="390,28 326,140 470,140" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="390" y1="28" x2="326" y2="140" stroke="#dc2626" stroke-width="4"/>
+          <line x1="326" y1="140" x2="470" y2="140" stroke="#16a34a" stroke-width="4"/>
+          <path d="M 346 140 A 20 20 0 0 0 336 123" fill="none" stroke="#d97706" stroke-width="3.5"/>
+          <text x="260" y="95" text-anchor="middle" font-size="24" font-weight="800" fill="#16a34a">≅</text>`,
+    txt: '✅ SAS (উপ. ৫): দুই বাহু (লাল, সবুজ) ও তাদের ঠিক অন্তর্ভুক্ত কোণ (কমলা) সমান হলে সর্বসম!'
+  },
+  SSS: {
+    svg: `<polygon points="110,28 46,140 190,140" fill="#eff6ff" stroke="#16a34a" stroke-width="3.8"/>
+          <polygon points="390,28 326,140 470,140" fill="#eff6ff" stroke="#16a34a" stroke-width="3.8"/>
+          <text x="260" y="95" text-anchor="middle" font-size="24" font-weight="800" fill="#16a34a">≅</text>`,
+    txt: '✅ SSS (উপ. ৮): এক ত্রিভুজের তিন বাহু অপরটির তিন বাহুর সমান হলেই সর্বসম!'
+  },
+  ASA: {
+    svg: `<polygon points="110,28 46,140 190,140" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="46" y1="140" x2="190" y2="140" stroke="#dc2626" stroke-width="4"/>
+          <circle cx="62" cy="132" r="7" fill="#d97706"/><circle cx="172" cy="132" r="7" fill="#7c3aed"/>
+          <polygon points="390,28 326,140 470,140" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="326" y1="140" x2="470" y2="140" stroke="#dc2626" stroke-width="4"/>
+          <circle cx="342" cy="132" r="7" fill="#d97706"/><circle cx="452" cy="132" r="7" fill="#7c3aed"/>
+          <text x="260" y="95" text-anchor="middle" font-size="24" font-weight="800" fill="#16a34a">≅</text>`,
+    txt: '✅ ASA (উপ. ৯): দুই কোণ ও তাদের সংলগ্ন বাহু (লাল) সমান হলে সর্বসম!'
+  },
+  RHS: {
+    svg: `<polygon points="60,30 60,140 190,140" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <rect x="60" y="126" width="14" height="14" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+          <line x1="60" y1="30" x2="190" y2="140" stroke="#dc2626" stroke-width="4"/>
+          <line x1="60" y1="30" x2="60" y2="140" stroke="#7c3aed" stroke-width="4"/>
+          <polygon points="340,30 340,140 470,140" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+          <rect x="340" y="126" width="14" height="14" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+          <line x1="340" y1="30" x2="470" y2="140" stroke="#dc2626" stroke-width="4"/>
+          <line x1="340" y1="30" x2="340" y2="140" stroke="#7c3aed" stroke-width="4"/>
+          <text x="265" y="95" text-anchor="middle" font-size="24" font-weight="800" fill="#16a34a">≅</text>`,
+    txt: '✅ RHS (উপ. ১০): দুটি সমকোণী ত্রিভুজের অতিভুজ (লাল) ও অপর এক বাহু (বেগুনি) সমান হলে সর্বসম!'
+  },
+  AAA: {
+    svg: `<polygon points="100,66 56,140 144,140" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+          <polygon points="390,16 318,140 462,140" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="100" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">60°,60°,60°</text>
+          <text x="390" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">60°,60°,60°</text>
+          <text x="235" y="95" text-anchor="middle" font-size="24" font-weight="800" fill="#dc2626">≇</text>`,
+    txt: '❌ AAA সর্বসমতা নয়! তিন কোণ সমান হলেও একটি ছোট আর আরেকটি বড় (সদৃশ) হতে পারে!'
+  }
+};
+let cgTried = new Set(['SAS']);
+function showCg(k) {
+  document.querySelectorAll('#cgRow .cbtn').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  document.getElementById('cgSvg').innerHTML = CGS[k].svg;
+  document.getElementById('cgRead').textContent = CGS[k].txt;
+}
+document.querySelectorAll('#cgRow .cbtn').forEach(b => {
+  b.onclick = () => {
+    const k = b.dataset.k;
+    showCg(k); L.pop();
+    cgTried.add(k);
+    if (cgTried.size >= 4) L.star('l5-lab', 'সর্বসমতা শর্ত ল্যাব');
+  };
+});
+showCg('SAS');
+
+L.solve(document.getElementById('solve5'), [
+  {
+    q: 'সমদ্বিবাহু △ABC-এ AB = AC এবং শিরঃকোণ ∠A = 44° হলে ভূমি সংলগ্ন কোণ ∠B কত ডিগ্রি?',
+    ans: 68,
+    hint: '(180° − 44°) / 2 = 136° / 2 = 68°!'
+  },
+  {
+    q: '△ABC ≅ △DEF; AB = 7 সে.মি., BC = 9 সে.মি. এবং △DEF-এর পরিসীমা 24 সে.মি. হলে AC কত সে.মি.?',
+    ans: 8,
+    hint: 'সর্বসম ত্রিভুজের পরিসীমা সমান ⇒ AC = 24 − (7 + 9) = 8!'
+  },
+  {
+    q: 'সমদ্বিবাহু ত্রিভুজের ভূমি সংলগ্ন একটি কোণ 52° হলে শিরঃকোণ কত ডিগ্রি?',
+    ans: 76,
+    hint: '180° − 2(52°) = 180° − 104° = 76°!'
+  }
+], 'l5-solve', 'সর্বসমতা ও সমদ্বিবাহু ড্রিল');
+
+L.quiz(document.getElementById('quiz5'), [
+  [
+    '১. (অনুশীলনী ৬.৩-এর ৩) একটি ত্রিভুজকে অপরটির ওপর স্থাপন করলে সর্বতোভাবে মিলে গেলে — (i) সর্বসম, (ii) অনুরূপ বাহু সমান, (iii) অনুরূপ কোণ সমান। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i, ii', 'i, iii', 'ii, iii'],
+    'সর্বসম ত্রিভুজের সকল অনুরূপ বাহু এবং সকল অনুরূপ কোণ পরস্পর সমান হয় — তিনটিই সঠিক!',
+    'পৃষ্ঠা ১২৬-এ সর্বসমতার সংজ্ঞা দেখো।'
+  ],
+  [
+    '২. নিচের কোন শর্তটি দুটি ত্রিভুজের সর্বসমতা নিশ্চিত করে না?',
+    ['কোণ-কোণ-কোণ (AAA)', 'বাহু-বাহু-বাহু (SSS)', 'বাহু-কোণ-বাহু (SAS)', 'অতিভুজ-বাহু (RHS)'],
+    'AAA হলে ত্রিভুজ দুটি সদৃশ হয়, কিন্তু আকারে সমান (সর্বসম) নাও হতে পারে!',
+    'অন্তত একটি বাহুর দৈর্ঘ্য সমান হওয়া জরুরি!'
+  ],
+  [
+    '৩. সমদ্বিবাহু ত্রিভুজের শিরঃকোণের সমদ্বিখণ্ডক ভূমির সাথে কত ডিগ্রি কোণ উৎপন্ন করে? (অনু. ৬.৩-এর ১৪)',
+    ['90° (লম্বভাবে সমদ্বিখণ্ডিত করে)', '60°', '45°', '120°'],
+    'SAS সর্বসমতায় △ABD ≅ △ACD ⇒ ∠ADB = ∠ADC এবং এদের সমষ্টি 180° ⇒ প্রত্যেকটি 90°!',
+    'ভূমির ওপর দুটি সমান সন্নিহিত কোণ মিলে 180° হলে প্রতিটি কত?'
+  ]
+], 'l5-quiz', 'সর্বসমতা কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

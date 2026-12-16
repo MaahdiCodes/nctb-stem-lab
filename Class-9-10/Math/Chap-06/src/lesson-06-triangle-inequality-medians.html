@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: ত্রিভুজ অসমতা (a+b>c), বাহু-কোণ ও মধ্যমা প্রমাণ — সাধারণ গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.86rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #db2777; }
+  .read-box { padding: 11px 14px; border-radius: 14px; text-align: center; font-weight: 800; margin-top: 8px; }
+  .read-box.ok { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+  .read-box.bad { background: #fee2e2; border: 2px solid #dc2626; color: #7f1d1d; }
+  .rule-box { background: #fdf2f8; border-left: 5px solid #db2777; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ১ · ত্রিভুজ অসমতা ল্যাব: a + b &gt; c (উপপাদ্য ১৩ ও অনুশীলনী ৬.৩-এর ১)</span>
+  <h2>ছোট দুই বাহুর যোগফল বড় বাহুর চেয়ে বড় না হলে ত্রিভুজ আঁকাই যাবে না!</h2>
+  <p>• <b>উপপাদ্য ১১–১২:</b> ত্রিভুজের বৃহত্তর বাহুর বিপরীত কোণ বৃহত্তর, এবং বৃহত্তর কোণের বিপরীত বাহু বৃহত্তর।<br>
+  • <b>উপপাদ্য ১৩:</b> ত্রিভুজের যেকোনো দুই বাহুর দৈর্ঘ্যের সমষ্টি তৃতীয় বাহু অপেক্ষা বৃহত্তর (<b><span class="m">a + b &gt; c</span></b>) এবং অন্তর তৃতীয় বাহু অপেক্ষা ক্ষুদ্রতর (<b><span class="m">|a − b| &lt; c</span></b>)।</p>
+
+  <div class="lab-stage">
+    <div class="sl-grid">
+      <div class="sl-box"><label>বাহু a <span id="vA">5</span></label><input id="slA" type="range" min="2" max="12" value="5"></div>
+      <div class="sl-box"><label>বাহু b <span id="vB">6</span></label><input id="slB" type="range" min="2" max="12" value="6"></div>
+      <div class="sl-box"><label>ভূমি c <span id="vC">7</span></label><input id="slC" type="range" min="3" max="14" value="7"></div>
+    </div>
+
+    <svg id="ineqSvg" viewBox="0 0 480 185" style="width:100%;max-width:480px;display:block;margin:0 auto"></svg>
+    <div id="ineqRead" class="read-box ok"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔥 পাতা ২ · বোর্ড পরীক্ষার ৩টি সেরা অসমতা ও মধ্যমা প্রমাণ (উদা. ১–২, অনু. ৭, ১৫)</span>
+  <h2>মধ্যমা বাড়িয়ে সর্বসম ত্রিভুজ বানালেই প্রমাণ শেষ!</h2>
+
+  <div class="rule-box">
+    <b>১. সৃজনশীল ৫(খ) ও অনুশীলনী ৭:</b> <span class="m">△ABC</span>-এর <span class="m">BC</span> বাহুর মধ্যবিন্দু <span class="m">D</span> হলে প্রমাণ করো: <b><span class="m">AB + AC &gt; 2AD</span></b>।<br>
+    <b>কৌশল:</b> <span class="m">AD</span>-কে <span class="m">E</span> পর্যন্ত এমনভাবে বর্ধিত করো যেন <span class="m">AD = DE</span> হয়; <span class="m">C, E</span> যোগ করো। <span class="m">△ABD ≅ △ECD</span> (SAS) ⇒ <span class="m">CE = AB</span>। এখন <span class="m">△ACE</span>-এ: <span class="m">AC + CE &gt; AE ⇒ AC + AB &gt; 2AD</span> (প্রমাণিত)!
+  </div>
+
+  <div class="rule-box">
+    <b>২. উদাহরণ ২ ও অনুশীলনী ১৫:</b> তিনটি মধ্যমার সমষ্টি পরিসীমা অপেক্ষা ক্ষুদ্রতর: <b><span class="m">PA + QB + RC &lt; PQ + QR + PR</span></b>।<br>
+    <b>কৌশল:</b> উপরের মতো তিনটি অসমতা <span class="m">PQ+PR &gt; 2PA</span>, <span class="m">PQ+QR &gt; 2QB</span>, <span class="m">PR+QR &gt; 2RC</span> যোগ করে ২ দিয়ে ভাগ করলেই প্রমাণিত!
+  </div>
+
+  <div class="rule-box">
+    <b>৩. উদাহরণ ১ (পৃ. ১৩০–১৩১):</b> <span class="m">AB = AC</span> এবং <span class="m">BA</span>-কে <span class="m">D</span> পর্যন্ত বাড়িয়ে <span class="m">AD = AC</span> করলে:<br>
+    • <span class="m">△BCD</span>-এ <span class="m">BC + CD &gt; BD = AB + AD = 2AC</span>।<br>
+    • এবং <span class="m">∠B = ∠ACB</span>, <span class="m">∠D = ∠ACD</span> ⇒ <span class="m">2∠BCD = 180° ⇒ <b>∠BCD = 90°</b></span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>ত্রিভুজ অসমতা ড্রিল</h2>
+  <div id="solve6"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>দুটি বিন্দুর মধ্যে সরলরেখাই ক্ষুদ্রতম দূরত্ব!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভেক্টর ও মেট্রিক স্পেসে Triangle Inequality</summary>
+    <p>ত্রিভুজ অসমতা <span class="m">d(A, C) ≤ d(A, B) + d(B, C)</span> শুধু জ্যামিতিতেই নয়, মেশিন লার্নিং, জিপিএস রাউটিং (Dijkstra অ্যালগরিদম) এবং উচ্চতর গণিতের Metric Space-এর অন্যতম মৌলিক স্বতঃসিদ্ধ!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৬.৩-এর ১ নং প্রশ্নে বাহু তিনটি <span class="m">3, 4, 7</span> হলে তো <span class="m">3 + 4 = 7</span> হয়! তবুও কেন <span class="m">3, 4, 7</span> দিয়ে ত্রিভুজ আঁকা যাবে না?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">7</span> এককের ভূমির ওপর <span class="m">3</span> আর <span class="m">4</span> এককের বাহু দুটি মিলতে গেলে তারা একদম মাটির সাথে মিশে একটি <b>সরলরেখা</b> হয়ে যাবে — কোনো উচ্চতা বা ক্ষেত্রফলই থাকবে না! ত্রিভুজ তৈরি হতে হলে দুই বাহুর যোগফলকে অবশ্যই তৃতীয় বাহুর চেয়ে <b>বড় (&gt;)</b> হতে হয়, সমান (=) হলে চলবে না!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l6',
+  title: 'ত্রিভুজ অসমতা (a+b>c), বাহু-কোণ ও মধ্যমা প্রমাণ',
+  tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ৬ (পৃ. ১২৮–১৩৩)',
+  color: '#db2777',
+  maxStars: 3,
+  next: 'lesson-07-midpoint-pythagoras.html'
+});
+
+const slA = document.getElementById('slA'), slB = document.getElementById('slB'), slC = document.getElementById('slC');
+let iqMoves = 0;
+
+function updIneq() {
+  const a = +slA.value, b = +slB.value, c = +slC.value;
+  document.getElementById('vA').textContent = a;
+  document.getElementById('vB').textContent = b;
+  document.getElementById('vC').textContent = c;
+  const ok = (a + b > c) && (a + c > b) && (b + c > a);
+  const sc = 22, xL = 240 - (c * sc) / 2, xR = 240 + (c * sc) / 2, yBase = 152;
+  const svg = document.getElementById('ineqSvg');
+  const rd = document.getElementById('ineqRead');
+
+  if (ok) {
+    const cosA = (a * a + c * c - b * b) / (2 * a * c);
+    const sinA = Math.sqrt(Math.max(0.01, 1 - cosA * cosA));
+    const tx = xL + a * sc * cosA, ty = yBase - a * sc * sinA;
+    svg.innerHTML = `
+      <polygon points="${tx.toFixed(1)},${ty.toFixed(1)} ${xL.toFixed(1)},${yBase} ${xR.toFixed(1)},${yBase}" fill="rgba(22,163,74,0.16)" stroke="#16a34a" stroke-width="3"/>
+      <text x="${((xL+tx)/2 - 12).toFixed(1)}" y="${((yBase+ty)/2).toFixed(1)}" font-size="13" font-weight="800" fill="#db2777">a=${a}</text>
+      <text x="${((xR+tx)/2 + 8).toFixed(1)}" y="${((yBase+ty)/2).toFixed(1)}" font-size="13" font-weight="800" fill="#2563eb">b=${b}</text>
+      <text x="240" y="${yBase + 18}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">c = ${c}</text>
+    `;
+    rd.className = 'read-box ok';
+    rd.textContent = `✅ ত্রিভুজ আঁকা সম্ভব! কারণ ${a}+${b}=${a+b} > ${c}, ${a}+${c}=${a+c} > ${b} এবং ${b}+${c}=${b+c} > ${a}`;
+  } else {
+    svg.innerHTML = `
+      <line x1="${xL.toFixed(1)}" y1="${yBase}" x2="${xR.toFixed(1)}" y2="${yBase}" stroke="#0f172a" stroke-width="4"/>
+      <line x1="${xL.toFixed(1)}" y1="${yBase}" x2="${(xL + a*sc*0.92).toFixed(1)}" y2="${(yBase - a*sc*0.35).toFixed(1)}" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 3"/>
+      <line x1="${xR.toFixed(1)}" y1="${yBase}" x2="${(xR - b*sc*0.92).toFixed(1)}" y2="${(yBase - b*sc*0.35).toFixed(1)}" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="6 3"/>
+      <text x="240" y="55" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">বাহু দুটি মিলতে পারছে না / ভেঙে পড়ছে!</text>
+      <text x="240" y="${yBase + 18}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">c = ${c} (a = ${a}, b = ${b})</text>
+    `;
+    rd.className = 'read-box bad';
+    rd.textContent = `❌ ত্রিভুজ আঁকা অসম্ভব! ছোট দুই বাহুর যোগফল বড় বাহুর চেয়ে বেশি নয়!`;
+  }
+}
+[slA, slB, slC].forEach(s => s.oninput = () => { updIneq(); iqMoves++; if (iqMoves >= 4) L.star('l6-lab', 'ত্রিভুজ অসমতা ল্যাব'); });
+updIneq();
+
+L.solve(document.getElementById('solve6'), [
+  {
+    q: 'কোনো ত্রিভুজের দুই বাহু 5 সে.মি. ও 8 সে.মি. হলে তৃতীয় বাহুর বৃহত্তম পূর্ণসংখ্যা দৈর্ঘ্য কত সে.মি. হতে পারে?',
+    ans: 12,
+    hint: 'তৃতীয় বাহু < 5 + 8 = 13 ⇒ বৃহত্তম পূর্ণসংখ্যা 12!'
+  },
+  {
+    q: 'কোনো ত্রিভুজের দুই বাহু 5 সে.মি. ও 8 সে.মি. হলে তৃতীয় বাহুর ক্ষুদ্রতম পূর্ণসংখ্যা দৈর্ঘ্য কত সে.মি. হতে পারে?',
+    ans: 4,
+    hint: 'তৃতীয় বাহু > 8 − 5 = 3 ⇒ ক্ষুদ্রতম পূর্ণসংখ্যা 4!'
+  },
+  {
+    q: 'একটি ত্রিভুজের পরিসীমা 24 সে.মি. হলে তিনটি মধ্যমার সমষ্টি সর্বোচ্চ পূর্ণসংখ্যায় কত সে.মি.-এর কম হবে?',
+    ans: 24,
+    hint: 'অনুশীলনী ৬.৩-এর ১৫: মধ্যমাত্রয়ের সমষ্টি সর্বদা পরিসীমা (24) অপেক্ষা ক্ষুদ্রতর!'
+  }
+], 'l6-solve', 'ত্রিভুজ অসমতা ড্রিল');
+
+L.quiz(document.getElementById('quiz6'), [
+  [
+    '১. (অনুশীলনী ৬.৩-এর ১) নিচে তিনটি বাহুর দৈর্ঘ্য দেওয়া হলো। কোন ক্ষেত্রে ত্রিভুজ অঙ্কন সম্ভব?',
+    ['5, 6, 7', '5, 7, 14', '3, 4, 7', '2, 4, 8'],
+    '5 + 6 = 11 > 7 — একমাত্র 5, 6, 7-এ ছোট দুই বাহুর সমষ্টি বড় বাহুর চেয়ে বড়!',
+    'প্রতিটি অপশনে ছোট দুটি সংখ্যা যোগ করে সবচেয়ে বড়টির চেয়ে বড় হয় কি না দেখো!'
+  ],
+  [
+    '২. △ABC-এ AB = 10 সে.মি., BC = 7 সে.মি., AC = 12 সে.মি. হলে কোন কোণটি সবচেয়ে বড়?',
+    ['∠B', '∠A', '∠C', 'সব সমান'],
+    'সবচেয়ে বড় বাহু AC (12 সে.মি.) এর বিপরীত কোণ হলো ∠B (উপপাদ্য ১১)!',
+    'বৃহত্তর বাহুর বিপরীত কোণ বৃহত্তর — AC বাহুর বিপরীত শীর্ষ কোনটি?'
+  ],
+  [
+    '৩. △ABC-এ ∠A = 80°, ∠B = 45°, ∠C = 55° হলে সবচেয়ে ছোট বাহু কোনটি?',
+    ['AC', 'BC', 'AB', 'সব সমান'],
+    'সবচেয়ে ছোট কোণ ∠B (45°) এর বিপরীত বাহু AC (উপপাদ্য ১২)!',
+    'ক্ষুদ্রতম কোণের বিপরীত বাহুই ক্ষুদ্রতম!'
+  ]
+], 'l6-quiz', 'ত্রিভুজ অসমতা কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

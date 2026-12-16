@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: মধ্যবিন্দু উপপাদ্য (DE=½BC) ও পিথাগোরাস — সাধারণ গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .trow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .tbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .tbtn:hover { border-color: #d97706; background: #fffbeb; color: #92400e; }
+  .tbtn.on, .tbtn.on:hover:not(:disabled) { background: #d97706; border-color: #b45309; color: #fff; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .step-box { background: #fff; border: 2px solid #fde68a; border-radius: 14px; padding: 12px 15px; margin-top: 10px; min-height: 115px; line-height: 1.82; }
+  .rule-box { background: #fffbeb; border-left: 5px solid #d97706; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧩 পাতা ১ · উপপাদ্য ১৪: মধ্যবিন্দু উপপাদ্য প্রমাণ থিয়েটার (পৃ. ১২৯ ও সৃজনশীল ৬খ)</span>
+  <h2>দুই বাহুর মধ্যবিন্দু যোগ করলে তা তৃতীয় বাহুর সমান্তরাল ও অর্ধেক!</h2>
+  <p><b>উপপাদ্য ১৪:</b> ত্রিভুজের যেকোনো দুই বাহুর মধ্যবিন্দুর সংযোজক রেখাংশ তৃতীয় বাহুর সমান্তরাল এবং দৈর্ঘ্যে তার অর্ধেক — অর্থাৎ <b><span class="m">DE || BC</span></b> এবং <b><span class="m">DE = ½BC</span></b>। নিচের স্লো-মো প্রমাণ থিয়েটারে প্রতিটি ধাপ দেখো:</p>
+
+  <div class="lab-stage">
+    <svg id="midSvg" viewBox="0 0 460 190" style="width:100%;max-width:460px;display:block;margin:0 auto">
+      <polygon points="150,24 62,164 268,164" fill="rgba(217,119,6,0.10)" stroke="#b45309" stroke-width="2.8"/>
+      <line x1="106" y1="94" x2="209" y2="94" stroke="#16a34a" stroke-width="3"/>
+      <line id="extEF" x1="209" y1="94" x2="312" y2="94" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="6 4" opacity="0"/>
+      <line id="extCF" x1="268" y1="164" x2="312" y2="94" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="6 4" opacity="0"/>
+      <polygon id="hiTri1" points="150,24 106,94 209,94" fill="#16a34a" opacity="0"/>
+      <polygon id="hiTri2" points="268,164 312,94 209,94" fill="#2563eb" opacity="0"/>
+      <text x="150" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">A</text>
+      <text x="50" y="170" font-size="13" font-weight="800" fill="#92400e">B</text>
+      <text x="272" y="172" font-size="13" font-weight="800" fill="#92400e">C</text>
+      <text x="92" y="92" font-size="13" font-weight="800" fill="#15803d">D</text>
+      <text x="206" y="84" font-size="13" font-weight="800" fill="#15803d">E</text>
+      <text id="lblF" x="320" y="94" font-size="13" font-weight="800" fill="#2563eb" opacity="0">F</text>
+    </svg>
+
+    <div class="trow">
+      <button class="tbtn on" id="playMid">▶ উপপাদ্য ১৪ প্রমাণ চালাও</button>
+      <button class="slow-toggle" id="slowMid">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="step-box" id="midSteps">▶ চাপলে অঙ্কন (DE = EF) থেকে সামান্তরিক BDFC পর্যন্ত পুরো প্রমাণ ধাপে ধাপে দেখা যাবে!</div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">📐 পাতা ২ · পিথাগোরাস (উপ. ১৫), অতিভুজের মধ্যমা (অনু. ১১) ও 30°-60°-90° (অনু. ৮)</span>
+  <h2>সমকোণী ত্রিভুজের ৩টি সুপার বোর্ড উপপাদ্য!</h2>
+
+  <div class="rule-box">
+    <b>১. উপপাদ্য ১৫ (পিথাগোরাস, পৃ. ১৩০):</b> সমকোণী <span class="m">△ABC</span>-এ <span class="m">∠B = 90°</span> হলে <b><span class="m">AC² = AB² + BC²</span></b>।<br>
+    <b>২. সৃজনশীল ৫(গ) ও অনুশীলনী ১১ (অতিভুজের মধ্যমা):</b> সমকোণী <span class="m">△ABC</span>-এ <span class="m">∠A = 90°</span> এবং অতিভুজ <span class="m">BC</span>-এর মধ্যবিন্দু <span class="m">D</span> হলে <b><span class="m">AD = ½BC</span></b>! (প্রমাণ: <span class="m">AB</span>-এর মধ্যবিন্দু <span class="m">E</span> নিলে উপপাদ্য ১৪-এ <span class="m">DE || AC</span> ⇒ <span class="m">DE ⊥ AB</span> ⇒ <span class="m">△ADE ≅ △BDE</span> (SAS) ⇒ <span class="m">AD = BD = ½BC</span>!)<br>
+    <b>৩. অনুশীলনী ৬.৩-এর ৮ (30°–60°–90° ত্রিভুজ):</b> <span class="m">∠C = 90°</span> ও <span class="m">∠B = 2∠A</span> (অর্থাৎ <span class="m">∠A = 30°, ∠B = 60°</span>) হলে <b><span class="m">AB = 2BC</span></b> (30°-এর বিপরীত বাহু অতিভুজের অর্ধেক)!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>মধ্যবিন্দু ও পিথাগোরাস ড্রিল</h2>
+  <div id="solve7"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz7"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>সমকোণী ত্রিভুজের অতিভুজের মধ্যবিন্দুই তার পরিকেন্দ্র!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: AD = BD = CD ⇒ অর্ধবৃত্তস্থ কোণ সমকোণ!</summary>
+    <p>অতিভুজ <span class="m">BC</span>-এর মধ্যবিন্দু <span class="m">D</span> থেকে তিন শীর্ষ <span class="m">A, B, C</span>-এর দূরত্ব সমান (<span class="m">DA = DB = DC = ½BC</span>)! অর্থাৎ <span class="m">D</span>-কে কেন্দ্র করে <span class="m">BC</span> ব্যাস নিয়ে বৃত্ত আঁকলে তা ঠিক <span class="m">A</span> বিন্দু দিয়ে যাবে — অধ্যায় ৮-এ এটাই বিখ্যাত <b>"অর্ধবৃত্তস্থ কোণ এক সমকোণ"</b> উপপাদ্য!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৬.৩-এর ৪ নং: <b>সমবাহু ত্রিভুজের তিন বাহুর মধ্যবিন্দুগুলো যোগ করলে যে নতুন ত্রিভুজ তৈরি হয়, সেটিও সমবাহু হয়!</b> উপপাদ্য ১৪ দিয়ে মাত্র ২ লাইনে প্রমাণটি বন্ধুকে বলো!</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> সমবাহু <span class="m">△ABC</span>-এ <span class="m">AB = BC = CA</span>। তিন বাহুর মধ্যবিন্দু <span class="m">D, E, F</span> হলে উপপাদ্য ১৪ অনুসারে <span class="m">DE = ½BC</span>, <span class="m">EF = ½AB</span> এবং <span class="m">FD = ½CA</span>। যেহেতু <span class="m">AB = BC = CA</span>, তাই <b><span class="m">DE = EF = FD</span></b> ⇒ <span class="m">△DEF</span> একটি সমবাহু ত্রিভুজ!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l7',
+  title: 'মধ্যবিন্দু উপপাদ্য (DE=½BC) ও পিথাগোরাস (উপ. ১৪–১৫)',
+  tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ৭ (পৃ. ১২৯–১৩০, ১৩৩, ১৩৫)',
+  color: '#d97706',
+  maxStars: 3,
+  next: 'lesson-08-practice.html'
+});
+
+let slowMid = false;
+const midCh = M.choreo(() => slowMid);
+document.getElementById('slowMid').onclick = function() { slowMid = !slowMid; this.classList.toggle('on', slowMid); L.pop(); };
+document.getElementById('playMid').onclick = () => {
+  midCh.clear();
+  ['extEF','extCF','lblF','hiTri1','hiTri2'].forEach(id => document.getElementById(id).setAttribute('opacity', '0'));
+  const box = document.getElementById('midSteps');
+  box.innerHTML = '';
+  const steps = [
+    [0, () => { document.getElementById('extEF').setAttribute('opacity','1'); document.getElementById('extCF').setAttribute('opacity','1'); document.getElementById('lblF').setAttribute('opacity','1'); box.innerHTML += '<div>১. <b>অঙ্কন:</b> DE-কে F পর্যন্ত বর্ধিত করি যেন DE = EF হয়; C, F যোগ করি।</div>'; L.pop(); }],
+    [700, () => { document.getElementById('hiTri1').setAttribute('opacity','0.25'); document.getElementById('hiTri2').setAttribute('opacity','0.25'); box.innerHTML += '<div>২. <b>সর্বসমতা (SAS):</b> △ADE ও △CEF-এ AE=EC, DE=EF, বিপ্রতীপ ∠AED=∠CEF ⇒ △ADE ≅ △CEF!</div>'; L.pop(); }],
+    [1500, () => { box.innerHTML += '<div>৩. <b>সামান্তরিক:</b> একান্তর ∠ADE=∠EFC ⇒ AD || CF এবং BD = AD = CF ⇒ <b>BDFC একটি সামান্তরিক!</b></div>'; L.pop(); }],
+    [2300, () => { box.innerHTML += '<div>৪. <b>সিদ্ধান্ত:</b> DF || BC ⇒ <b>DE || BC</b> এবং DF = BC ⇒ 2DE = BC ⇒ <b>DE = ½BC</b> (প্রমাণিত)!</div>'; L.good(); L.star('l7-lab', 'মধ্যবিন্দু প্রমাণ থিয়েটার'); }]
+  ];
+  steps.forEach(([t, fn]) => midCh.at(t, fn));
+};
+
+L.solve(document.getElementById('solve7'), [
+  {
+    q: '△ABC-এর AB ও AC বাহুর মধ্যবিন্দু D ও E; BC = 14 সে.মি. হলে DE কত সে.মি.?',
+    ans: 7,
+    hint: 'উপপাদ্য ১৪: DE = ½BC = ½ × 14!'
+  },
+  {
+    q: 'সমকোণী △ABC-এর অতিভুজ BC = 18 সে.মি. এবং BC-এর মধ্যবিন্দু D হলে মধ্যমা AD কত সে.মি.?',
+    ans: 9,
+    hint: 'সৃজনশীল ৫(গ): অতিভুজের মধ্যমা AD = ½BC = 9!'
+  },
+  {
+    q: 'সমকোণী △ABC-এ ∠C = 90°, ∠B = 2∠A এবং BC = 6 সে.মি. হলে অতিভুজ AB কত সে.মি.?',
+    ans: 12,
+    hint: 'অনুশীলনী ৮: 30°–60°–90° ত্রিভুজে AB = 2BC = 12!'
+  },
+  {
+    q: 'সমকোণী ত্রিভুজের লম্ব 5 সে.মি. ও ভূমি 12 সে.মি. হলে অতিভুজ কত সে.মি.?',
+    ans: 13,
+    hint: 'পিথাগোরাস: √(5² + 12²) = √169 = 13!'
+  }
+], 'l7-solve', 'মধ্যবিন্দু ও পিথাগোরাস ড্রিল');
+
+L.quiz(document.getElementById('quiz7'), [
+  [
+    '১. ত্রিভুজের দুই বাহুর মধ্যবিন্দুর সংযোজক রেখাংশ তৃতীয় বাহুর সাথে কী সম্পর্ক রাখে? (উপপাদ্য ১৪)',
+    ['সমান্তরাল এবং দৈর্ঘ্যে অর্ধেক', 'লম্ব এবং দৈর্ঘ্যে অর্ধেক', 'সমান্তরাল এবং সমান', 'অসমান্তরাল'],
+    'DE || BC এবং DE = ½BC (উপপাদ্য ১৪)!',
+    'পৃষ্ঠা ১২৯-এর উপপাদ্য ১৪-এর সাধারণ নির্বচন মনে করো!'
+  ],
+  [
+    '২. (সংক্ষিপ্ত ৭খ, পৃ. ১৩৫) সমদ্বিবাহু △PQR-এ PQ = PR; QR, PR ও PQ-এর মধ্যবিন্দু D, E, F হলে DE ও DF কেমন?',
+    ['DE = DF', 'DE = 2DF', 'DE > DF', 'DE < DF'],
+    'উপপাদ্য ১৪ মতে DE = ½PQ এবং DF = ½PR; যেহেতু PQ = PR, তাই DE = DF!',
+    'DE = ½PQ এবং DF = ½PR সম্পর্ক দুটি তুলনা করো!'
+  ],
+  [
+    '৩. সমকোণী ত্রিভুজের অতিভুজ 26 সে.মি. এবং এক বাহু 10 সে.মি. হলে অপর বাহু কত?',
+    ['24 সে.মি.', '16 সে.মি.', '20 সে.মি.', '18 সে.মি.'],
+    '√(26² − 10²) = √(676 − 100) = √576 = 24 সে.মি.!',
+    '26² − 10² = (26+10)(26−10) = 36 × 16 = 576!'
+  ]
+], 'l7-quiz', 'মধ্যবিন্দু ও পিথাগোরাস কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

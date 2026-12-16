@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সাধারণ গণিত অধ্যায় ৬: রেখা, কোণ ও ত্রিভুজ</title>
+<!--#common-->
+<style>
+  body { padding-bottom: 48px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 16px 14px 40px; }
+  .top-crumb { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .crumb-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 12px;
+    background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none;
+    font-weight: 700; font-size: 0.86rem; box-shadow: 0 2px 0 var(--line);
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .crumb-link:hover { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+
+  .hero-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 52%, #ecfdf5 100%);
+    border-radius: 28px; padding: 24px 22px 22px; border: 2px solid rgba(2, 132, 199, 0.24);
+    box-shadow: var(--shadow); text-align: center;
+  }
+  .hero-art { width: 268px; height: 96px; margin: 0 auto 4px; }
+  .hero-card h1 {
+    font-size: 1.82rem; margin: 4px 0 4px; line-height: 1.25;
+    background: linear-gradient(90deg, #0369a1, #2563eb, #0f766e);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); margin: 0 0 14px; font-size: 1rem; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 16px; }
+  .stat-pill { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 8px; box-shadow: 0 3px 0 #bae6fd; }
+  .stat-pill b { display: block; font-size: 1.14rem; color: var(--ink); font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .stat-pill small { color: var(--muted); font-size: 0.78rem; }
+
+  .foundation-box { background: #fff; border: 1.5px solid #7dd3fc; border-radius: 18px; padding: 12px 14px; text-align: left; margin-bottom: 16px; }
+  .foundation-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+
+  .go-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 18px;
+    background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; font-weight: 700; font-size: 1.04rem;
+    text-decoration: none; box-shadow: 0 5px 0 #075985, 0 10px 24px rgba(2, 132, 199, 0.25);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .go-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .go-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #075985; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 4px 10px; gap: 8px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: 1.18rem; color: var(--ink); }
+  .sec-head span { font-size: 0.85rem; color: var(--muted); }
+
+  .path { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+  .tile {
+    display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 12px;
+    padding: 13px 14px; border-radius: 20px; background: #fff; text-decoration: none;
+    color: var(--ink); border: 2px solid var(--line); border-left: 6px solid var(--tc);
+    box-shadow: 0 4px 0 #e2e8f0; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .tile:hover, .tile:focus { transform: translateY(-3px); border-color: var(--tc); box-shadow: 0 7px 0 #e2e8f0; outline: none; }
+  .tile.done { background: linear-gradient(135deg, #ffffff 70%, #f0fdf4 100%); border-color: #86efac; border-left-color: #16a34a; }
+  .medallion {
+    width: 54px; height: 54px; border-radius: 16px;
+    background: var(--tc-soft, #f0f9ff); border: 2px solid var(--tc-ring, #bae6fd);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 1.38rem; line-height: 1;
+  }
+  .medallion i { font-style: normal; font-size: 0.68rem; font-weight: 800; color: var(--tc); margin-top: 2px; font-family: "Hind Siliguri", sans-serif; }
+  .tile b { display: block; font-size: 0.98rem; line-height: 1.3; margin-bottom: 3px; font-family: "Hind Siliguri", sans-serif; }
+  .tile small { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.42; }
+  .st { font-size: 0.82rem; font-weight: 800; color: #92400e; background: #fef3c7; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+
+  .foot { margin-top: 26px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  #reset { margin-top: 8px; padding: 7px 14px; border-radius: 12px; border: 1.5px solid #fecaca; background: #fef2f2; color: #b91c1c; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-crumb">
+    <a class="crumb-link" href="../index.html">← সাধারণ গণিত অধ্যায় তালিকা</a>
+    <span style="font-size:0.84rem;color:var(--muted);font-weight:700">নবম-দশম শ্রেণি · সাধারণ গণিত অধ্যায় ৬</span>
+  </div>
+
+  <div class="hero-card">
+    <svg class="hero-art" viewBox="0 0 268 96" aria-hidden="true">
+      <!-- Triangle + Midsegment DE || BC -->
+      <polygon points="82,14 26,82 138,82" fill="rgba(2,132,199,0.12)" stroke="#0284c7" stroke-width="2.6"/>
+      <line x1="54" y1="48" x2="110" y2="48" stroke="#16a34a" stroke-width="2.6" stroke-dasharray="5 3"/>
+      <circle cx="54" cy="48" r="3.5" fill="#16a34a"/><circle cx="110" cy="48" r="3.5" fill="#16a34a"/>
+      <text x="82" y="10" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">A</text>
+      <text x="16" y="86" font-size="10" font-weight="800" fill="#0369a1">B</text>
+      <text x="142" y="86" font-size="10" font-weight="800" fill="#0369a1">C</text>
+      <text x="42" y="47" font-size="9.5" font-weight="800" fill="#15803d">D</text>
+      <text x="116" y="47" font-size="9.5" font-weight="800" fill="#15803d">E</text>
+      <!-- Parallel lines on right -->
+      <line x1="168" y1="30" x2="254" y2="30" stroke="#7c3aed" stroke-width="2.4"/>
+      <line x1="168" y1="68" x2="254" y2="68" stroke="#7c3aed" stroke-width="2.4"/>
+      <line x1="236" y1="12" x2="188" y2="86" stroke="#ea580c" stroke-width="2.4"/>
+      <text x="212" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">∠A+∠B+∠C=180° · DE=½BC</text>
+    </svg>
+
+    <h1>অধ্যায় ৬: রেখা, কোণ ও ত্রিভুজ</h1>
+    <p class="hero-sub">নবম-দশম শ্রেণি · সাধারণ গণিত (পৃষ্ঠা ১১১–১৩৫) · ইউক্লিডের স্বীকার্য, লাইভ চাঁদা, সমান্তরাল ছেদক, সর্বসমতা, অসমতা ও উপপাদ্য ১–১৫-এর ৮টি ইন্টারঅ্যাকটিভ পাঠ!</p>
+
+    <div class="stats-row">
+      <div class="stat-pill"><b id="total">⭐ ০</b><small>মোট অর্জিত তারা</small></div>
+      <div class="stat-pill"><b id="doneCount">০ / ৮</b><small>পাঠ সম্পন্ন</small></div>
+      <div class="stat-pill"><b id="rank">🌱 নবীন জ্যামিতিবিদ</b><small>তোমার পদবি</small></div>
+    </div>
+
+    <div class="foundation-box">
+      <div class="foundation-top">
+        <span>🚀 অধ্যায়ের অগ্রগতি মিটার</span>
+        <span id="foundPct" style="color:#0284c7">০%</span>
+      </div>
+      <div class="meter"><i id="foundBar" style="width:0%"></i></div>
+    </div>
+
+    <div class="hub-actions">
+      <a class="go-btn" id="go" href="lesson-01-euclid-axioms-points.html">▶ শুরু করো: পাঠ ১</a>
+      <a class="rapid-btn" href="lesson-08-practice.html">⚡ ৩-মিনিট বেসিক চেক</a>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>📐 ধাপ ১: ইউক্লিডের জ্যামিতি, কোণ ও সমান্তরাল সরলরেখা (৩টি পাঠ)</h2>
+    <span>পৃষ্ঠা ১১১–১২৩ · অনুশীলনী ৬.১ ও ৬.২ — স্বীকার্য, লাইভ চাঁদা ও সমান্তরাল-ছেদক</span>
+  </div>
+  <div class="path" id="g1"></div>
+
+  <div class="sec-head">
+    <h2>🔺 ধাপ ২: ত্রিভুজের উপপাদ্য ৪–১৫ ও ভিজ্যুয়াল প্রমাণ (৪টি পাঠ)</h2>
+    <span>পৃষ্ঠা ১২৩–১৩৩ · তিন কোণের সমষ্টি, সর্বসমতা, অসমতা, মধ্যমা, মধ্যবিন্দু ও পিথাগোরাস</span>
+  </div>
+  <div class="path" id="g2"></div>
+
+  <div class="sec-head">
+    <h2>🏆 ধাপ ৩: অনুশীলনী ৬.৩ ও বোর্ড সৃজনশীল প্রস্তুতি</h2>
+    <span>পৃষ্ঠা ১৩২–১৩৫ · ⚡ ৩-মিনিট বেসিক চেক, বইয়ের সব ৭ MCQ, সৃজনশীল ৫–৬, সংক্ষিপ্ত ৭ ও ফ্ল্যাশকার্ড</span>
+  </div>
+  <div class="path" id="g3"></div>
+
+  <div class="foot">
+    <p>প্রতিটি পাঠে ভিজ্যুয়াল ল্যাব চালাও, নিজে কোণ ও প্রমাণ যাচাই করো আর ⭐ জিতে নাও!</p>
+    <button id="reset">↺ সব অগ্রগতি মুছে নতুন করে শুরু</button>
+  </div>
+</div>
+
+<script>
+const PREFIX = window.NCTB_CHAPTER.storagePrefix;
+const LESSONS = [
+  [1, 'l1', 'lesson-01-euclid-axioms-points.html', '🌐', 'স্থান, তল, রেখা, বিন্দু ও ইউক্লিডের স্বীকার্য', 'মাত্রা-হ্রাস (3D→0D), ইউক্লিডের ৫টি স্বীকার্য, আপতন-দূরত্ব-রুলার স্বীকার্য ও বিরোধ পদ্ধতি (অনু. ৬.১)।', '#0284c7'],
+  [1, 'l2', 'lesson-02-angles-protractor.html', '📐', 'কোণের প্রকারভেদ, পূরক-সম্পূরক ও বিপ্রতীপ কোণ', 'লাইভ ঘূর্ণায়মান চাঁদা (0°–360°), সূক্ষ্ম-স্থূল-প্রবৃদ্ধ, পূরক-সম্পূরক ও উপপাদ্য ১–২ (অনু. ৬.২)।', '#7c3aed'],
+  [1, 'l3', 'lesson-03-parallel-transversal.html', '🛤️', 'সমান্তরাল সরলরেখা, ছেদক ও একান্তর-অনুরূপ কোণ', 'লাইভ সমান্তরাল-ছেদক ল্যাব (F-অনুরূপ, Z-একান্তর, C-অন্তঃস্থ) এবং নমুনা প্রশ্ন ৩–৪ সমাধান।', '#0f766e'],
+  [2, 'l4', 'lesson-04-triangle-angles-exterior.html', '🔺', 'ত্রিভুজের তিন কোণের সমষ্টি 180° ও বহিঃস্থ কোণ', 'উপপাদ্য ৪ অ্যানিমেটেড প্রমাণ, বহিঃস্থ কোণ ক্যালকুলেটর ও ∠BOC = 90° + ½∠A প্রমাণ!', '#16a34a'],
+  [2, 'l5', 'lesson-05-triangle-congruence.html', '🪞', 'ত্রিভুজের সর্বসমতা (SAS, SSS, ASA, RHS) ও সমদ্বিবাহু', '৪টি সর্বসমতা শর্ত যাচাইকারক, উপপাদ্য ৫–১০ এবং সমদ্বিবাহু ত্রিভুজের বিপরীত বাহু-কোণ প্রমাণ।', '#2563eb'],
+  [2, 'l6', 'lesson-06-triangle-inequality-medians.html', '⚖️', 'ত্রিভুজ অসমতা (a+b>c), বাহু-কোণ ও মধ্যমা প্রমাণ', 'লাইভ ত্রিভুজ-গঠন যাচাইকারক (উপ. ১১–১৩), উদাহরণ ১–২ এবং AB+AC > 2AD প্রমাণ!', '#db2777'],
+  [2, 'l7', 'lesson-07-midpoint-pythagoras.html', '🧩', 'মধ্যবিন্দু উপপাদ্য (DE=½BC) ও পিথাগোরাস (উপ. ১৪–১৫)', 'উপপাদ্য ১৪ স্লো-মো প্রমাণ থিয়েটার, পিথাগোরাস এবং সমকোণী ত্রিভুজের অতিভুজের মধ্যমা (AD=½BC)!', '#d97706'],
+  [3, 'l8', 'lesson-08-practice.html', '🏆', 'অনুশীলনী ৬.৩ ও বোর্ড সৃজনশীল প্রস্তুতি', '⚡ ৩-মিনিট বেসিক চেক, বইয়ের সব ৭ MCQ, সৃজনশীল ৫–৬, সংক্ষিপ্ত ৭ ও ১২টি উপপাদ্য ফ্ল্যাশকার্ড।', '#ea580c']
+];
+
+const BN = L.BN;
+let total = 0, doneLessons = 0, firstOpen = null;
+
+LESSONS.forEach(([g, id, href, emo, name, desc, col], i) => {
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem(PREFIX + id) || '[]'); } catch (e) {}
+  const done = got.includes('done'), stars = got.filter(x => x !== 'done').length;
+  total += stars;
+  if (done) doneLessons++;
+  if (!done && !firstOpen) firstOpen = [href, i + 1, name];
+
+  const a = document.createElement('a');
+  a.href = href;
+  a.className = 'tile' + (done ? ' done' : '');
+  a.style.setProperty('--tc', col);
+  a.style.setProperty('--tc-soft', L.mix(col, '#ffffff', 0.88));
+  a.style.setProperty('--tc-ring', L.mix(col, '#ffffff', 0.62));
+  a.innerHTML = `
+    <span class="medallion">${emo}<i>${BN(i + 1)}</i></span>
+    <span><b>পাঠ ${BN(i + 1)}: ${name}</b><small>${desc}</small></span>
+    <span class="st">${done ? '✅ ' : ''}⭐ ${BN(stars)}</span>
+  `;
+  document.getElementById('g' + g).append(a);
+});
+
+document.getElementById('total').textContent = '⭐ ' + BN(total);
+document.getElementById('doneCount').textContent = `${BN(doneLessons)} / ${BN(LESSONS.length)}`;
+const pct = Math.round((doneLessons / LESSONS.length) * 100);
+document.getElementById('foundPct').textContent = BN(pct) + '%';
+requestAnimationFrame(() => { document.getElementById('foundBar').style.width = pct + '%'; });
+
+const rank = total >= 20 ? '🏆 জ্যামিতি মাস্টার' : total >= 12 ? '📐 ইউক্লিড-বিশেষজ্ঞ' : total >= 4 ? '🔺 কৌতূহলী অভিযাত্রী' : '🌱 নবীন জ্যামিতিবিদ';
+document.getElementById('rank').textContent = rank;
+
+const go = document.getElementById('go');
+if (firstOpen) {
+  go.href = firstOpen[0];
+  go.textContent = (firstOpen[1] === 1 ? '▶ শুরু করো: ' : '▶ চালিয়ে যাও: ') + `পাঠ ${BN(firstOpen[1])} — ${firstOpen[2]}`;
+} else {
+  go.href = 'lesson-08-practice.html';
+  go.textContent = '🏆 সব শেষ! আবার রিভিশন দাও';
+}
+
+const reset = document.getElementById('reset');
+let armed = false;
+reset.onclick = () => {
+  if (!armed) {
+    armed = true;
+    reset.textContent = '⚠️ সব ⭐ আর ✅ মুছে যাবে। নিশ্চিত হলে আবার চাপো';
+    setTimeout(() => { armed = false; reset.textContent = '↺ সব অগ্রগতি মুছে নতুন করে শুরু'; }, 4000);
+    return;
+  }
+  try { Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+};
+</script>
+</body>
+</html>

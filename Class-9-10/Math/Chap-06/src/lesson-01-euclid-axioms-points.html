@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: স্থান, তল, রেখা, বিন্দু ও ইউক্লিডের স্বীকার্য — সাধারণ গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .drow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .dbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .dbtn:hover { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+  .dbtn.on, .dbtn.on:hover:not(:disabled) { background: #0284c7; border-color: #0369a1; color: #fff; }
+  .rule-box { background: #f0f9ff; border-left: 5px solid #0284c7; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌐 পাতা ১ · মাত্রা-হ্রাস ল্যাব: 3D ঘনবস্তু → 2D তল → 1D রেখা → 0D বিন্দু (পৃ. ১১১–১১৩)</span>
+  <h2>একটি ইটকে চেপ্টা করতে করতে শূন্য মাত্রার বিন্দুতে পৌঁছে যাও!</h2>
+  <p><b>জ্যামিতি (Geometry)</b> এসেছে গ্রিক <i>geo</i> (ভূমি) + <i>metron</i> (পরিমাপ) থেকে। গ্রিক গণিতবিদ <b>থেলিস</b> প্রথম জ্যামিতিক প্রমাণ দেন, আর খ্রিস্টপূর্ব ৩০০ অব্দে <b>ইউক্লিড</b> তাঁর ১৩ খণ্ডের কালজয়ী গ্রন্থ <b>‘Elements’</b>-এ ৪৬৫টি প্রতিজ্ঞা সাজিয়ে আধুনিক জ্যামিতির ভিত্তি গড়েন।</p>
+
+  <div class="lab-stage">
+    <div class="drow" id="dimRow">
+      <button class="dbtn on" data-d="3">📦 ৩ মাত্রা: ঘনবস্তু (Solid)</button>
+      <button class="dbtn" data-d="2">📄 ২ মাত্রা: তল (Surface)</button>
+      <button class="dbtn" data-d="1">📏 ১ মাত্রা: রেখা (Line)</button>
+      <button class="dbtn" data-d="0">• ০ মাত্রা: বিন্দু (Point)</button>
+    </div>
+    <svg id="dimSvg" viewBox="0 0 540 165" style="width:100%;max-width:540px;display:block;margin:0 auto"></svg>
+    <p id="dimRead" style="text-align:center;font-weight:800;color:#0369a1;margin:8px 0 0"></p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">📜 পাতা ২ · ইউক্লিডের ৫টি স্বীকার্য ও সমতল জ্যামিতির আধুনিক স্বীকার্য (পৃ. ১১৩–১১৭)</span>
+  <h2>প্রমাণ ছাড়াই যে মৌলিক সত্যগুলোকে ভিত্তি হিসেবে মেনে নেওয়া হয়!</h2>
+
+  <div class="rule-box">
+    <b>📌 ইউক্লিডের ৫টি স্বীকার্য (Postulates, পৃ. ১১৪):</b><br>
+    ১. একটি বিন্দু থেকে অন্য একটি বিন্দু পর্যন্ত একটি সরলরেখা আঁকা যায়।<br>
+    ২. খণ্ডিত রেখাকে যথেচ্ছভাবে বাড়ানো যায়।<br>
+    ৩. যেকোনো কেন্দ্র ও যেকোনো ব্যাসার্ধ নিয়ে বৃত্ত আঁকা যায়।<br>
+    ৪. সকল সমকোণ পরস্পর সমান।<br>
+    ৫. একটি সরলরেখা দুটি সরলরেখাকে ছেদ করলে যেদিকে অন্তঃস্থ কোণদ্বয়ের সমষ্টি দুই সমকোণের চেয়ে কম, রেখা দুটি সেদিকে বর্ধিত করলে মিলিত হয়।
+  </div>
+
+  <div class="rule-box">
+    <b>📌 আধুনিক সমতল জ্যামিতির গুরুত্বপূর্ণ স্বীকার্য (পৃ. ১১৪–১১৬):</b><br>
+    • <b>আপতন স্বীকার্য (১–৫):</b> দুটি ভিন্ন বিন্দু দিয়ে <b>একটি ও কেবল একটি</b> সরলরেখা যায়; অসমরেখ তিনটি ভিন্ন বিন্দু দিয়ে <b>একটি ও কেবল একটি</b> সমতল যায়।<br>
+    • <b>দূরত্ব ও রুলার স্বীকার্য (৬–৮):</b> <span class="m">PQ = QP ≥ 0</span>; সংখ্যারেখায় <span class="m">P(a)</span> ও <span class="m">Q(b)</span>-এর দূরত্ব <b><span class="m">PQ = |a − b|</span></b>।<br>
+    • <b>উপপাদ্যের ৪ ধাপ:</b> (১) সাধারণ নির্বচন, (২) চিত্র ও বিশেষ নির্বচন, (৩) অঙ্কন, (৪) যুক্তিনির্ভর প্রমাণ।
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>সংখ্যারেখা দূরত্ব ও স্বীকার্য ড্রিল</h2>
+  <div id="solve1"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>ইউক্লিডের ৫ম স্বীকার্য বদলালেই জন্ম নেয় নতুন জ্যামিতি!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অ-ইউক্লিডীয় জ্যামিতি ও আইনস্টাইনের আপেক্ষিকতা</summary>
+    <p>সমতল কাগজে ত্রিভুজের তিন কোণের সমষ্টি ঠিক <span class="m">180°</span>। কিন্তু পৃথিবীর মতো <b>গোলকের পৃষ্ঠে</b> (Spherical Geometry) উত্তর মেরু থেকে নিরক্ষরেখায় দুটি লম্ব টানলে ত্রিভুজের তিন কোণের সমষ্টি <b><span class="m">180°</span>-এর বেশি</b> হয়! আইনস্টাইনের সাধারণ আপেক্ষিকতা তত্ত্ব বক্র স্থানের এই অ-ইউক্লিডীয় জ্যামিতির ওপরই দাঁড়িয়ে আছে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p><b>রেখা (Line), রশ্মি (Ray) ও রেখাংশ (Line Segment)</b> — এই তিনটির মধ্যে প্রান্তবিন্দুর সংখ্যার পার্থক্য কী? বন্ধুকে সহজ ভাষায় বোঝাও!</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <b>রেখার</b> কোনো প্রান্তবিন্দু নেই (দুই দিকেই অসীম); <b>রশ্মির</b> ঠিক ১টি প্রান্তবিন্দু আছে (এক দিকে অসীম); আর <b>রেখাংশের</b> ২টি প্রান্তবিন্দু আছে (তাই কেবল রেখাংশেরই নির্দিষ্ট দৈর্ঘ্য মাপা যায়)!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'স্থান, তল, রেখা, বিন্দু ও ইউক্লিডের স্বীকার্য',
+  tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ১ (পৃ. ১১১–১১৮)',
+  color: '#0284c7',
+  maxStars: 3,
+  next: 'lesson-02-angles-protractor.html'
+});
+
+const DIMS = {
+  3: {
+    svg: `<polygon points="180,55 310,55 350,30 220,30" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2"/>
+          <rect x="180" y="55" width="130" height="80" fill="#38bdf8" opacity="0.7" stroke="#0284c7" stroke-width="2.2"/>
+          <polygon points="310,55 350,30 350,110 310,135" fill="#0284c7" opacity="0.65" stroke="#0369a1" stroke-width="2.2"/>
+          <text x="245" y="100" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">দৈর্ঘ্য × প্রস্থ × উচ্চতা</text>`,
+    txt: 'ঘনবস্তু ত্রিমাত্রিক (3D) — দৈর্ঘ্য, প্রস্থ ও উচ্চতা তিনটিই আছে!'
+  },
+  2: {
+    svg: `<polygon points="165,105 335,105 375,65 205,65" fill="#7dd3fc" opacity="0.82" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="270" y="90" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">শুধু দৈর্ঘ্য ও প্রস্থ (উচ্চতা = 0)</text>`,
+    txt: 'তল দ্বিমাত্রিক (2D) — দুটি তলের ছেদস্থানে রেখা উৎপন্ন হয়!'
+  },
+  1: {
+    svg: `<line x1="120" y1="84" x2="420" y2="84" stroke="#0284c7" stroke-width="4"/>
+          <polygon points="114,84 126,77 126,91" fill="#0284c7"/><polygon points="426,84 414,77 414,91" fill="#0284c7"/>
+          <text x="270" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">শুধু দৈর্ঘ্য (প্রস্থ = 0, উচ্চতা = 0)</text>`,
+    txt: 'রেখা একমাত্রিক (1D) — দুটি রেখার ছেদস্থানে বিন্দুর উৎপত্তি হয়!'
+  },
+  0: {
+    svg: `<circle cx="270" cy="84" r="7" fill="#dc2626"/>
+          <circle cx="270" cy="84" r="18" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="270" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">বিন্দু P (শুধু অবস্থান আছে — দৈর্ঘ্য, প্রস্থ, উচ্চতা নেই!)</text>`,
+    txt: 'বিন্দু শূন্য মাত্রার (0D) জ্যামিতিক উপাদান!'
+  }
+};
+let dimTried = new Set([3]);
+function showDim(d) {
+  document.querySelectorAll('#dimRow .dbtn').forEach(b => b.classList.toggle('on', +b.dataset.d === d));
+  document.getElementById('dimSvg').innerHTML = DIMS[d].svg;
+  document.getElementById('dimRead').textContent = DIMS[d].txt;
+}
+document.querySelectorAll('#dimRow .dbtn').forEach(b => {
+  b.onclick = () => {
+    const d = +b.dataset.d;
+    showDim(d); L.pop();
+    dimTried.add(d);
+    if (dimTried.size >= 4) L.star('l1-lab', 'মাত্রা-হ্রাস ল্যাব');
+  };
+});
+showDim(3);
+
+L.solve(document.getElementById('solve1'), [
+  {
+    q: 'রুলার স্বীকার্য (পৃ. ১১৫): সংখ্যারেখায় P বিন্দুর স্থানাঙ্ক −3 এবং Q বিন্দুর স্থানাঙ্ক 5 হলে দূরত্ব PQ = |a − b| কত?',
+    ans: 8,
+    hint: '|−3 − 5| = |−8| = 8!'
+  },
+  {
+    q: 'সমরেখ বিন্দু (পৃ. ১১৮): C বিন্দু A ও B-এর অন্তর্বর্তী; AC = 7 সে.মি. ও AB = 19 সে.মি. হলে CB কত সে.মি.?',
+    ans: 12,
+    hint: 'AC + CB = AB ⇒ 7 + CB = 19!'
+  },
+  {
+    q: 'একটি ঘনকের (বাক্সের) মোট কতটি সমতল পৃষ্ঠ আছে?',
+    ans: 6,
+    hint: 'পৃ. ১১২: একটি বাক্সের ৬টি পৃষ্ঠ ৬টি সমতলের প্রতিরূপ!'
+  }
+], 'l1-solve', 'স্বীকার্য ও দূরত্ব ড্রিল');
+
+L.quiz(document.getElementById('quiz1'), [
+  [
+    '১. ইউক্লিডের বিখ্যাত ‘Elements’ গ্রন্থটি কয়টি খণ্ডে রচিত এবং এতে কয়টি প্রতিজ্ঞা প্রমাণিত আছে?',
+    ['১৩ খণ্ড, ৪৬৫টি প্রতিজ্ঞা', '৫ খণ্ড, ১০০টি প্রতিজ্ঞা', '১০ খণ্ড, ৩০০টি প্রতিজ্ঞা', '৭ খণ্ড, ২৫০টি প্রতিজ্ঞা'],
+    'খ্রিস্টপূর্ব ৩০০ অব্দে ইউক্লিড ১৩ খণ্ডে ৪৬৫টি প্রতিজ্ঞা সুবিন্যস্ত করেন!',
+    'পৃষ্ঠা ১১১ ও ১১৪-এ ইউক্লিডের ‘Elements’ গ্রন্থের তথ্য দেখো।'
+  ],
+  [
+    '২. একই সরলরেখায় অবস্থিত নয় এমন তিনটি ভিন্ন বিন্দু দিয়ে কয়টি সমতল আঁকা যায়?',
+    ['একটি ও কেবল একটি', 'দুটি', 'অসংখ্য', 'কোনোটিই নয়'],
+    'আপতন স্বীকার্য ৩: অসমরেখ তিনটি ভিন্ন বিন্দু একটি অনন্য (একটি ও কেবল একটি) সমতল নির্ধারণ করে!',
+    'তিনপায়া টুল কখনো নড়ে না কেন? কারণ তিনটি অসমরেখ বিন্দু ঠিক একটি সমতল তৈরি করে!'
+  ],
+  [
+    '৩. যুক্তিমূলক প্রমাণের "বিরোধ পদ্ধতি" (Proof by Contradiction)-এর সূচনা করেন কোন দার্শনিক?',
+    ['অ্যারিস্টটল', 'ইউক্লিড', 'থেলিস', 'পিথাগোরাস'],
+    'পৃ. ১১৭: দার্শনিক অ্যারিস্টটল বিরোধ পদ্ধতির সূচনা করেন!',
+    'পৃষ্ঠা ১১৭-এর শীর্ষে দার্শনিকের নাম দেখো।'
+  ],
+  [
+    '৪. প্রথম জ্যামিতিক প্রমাণের (ব্যাস দ্বারা বৃত্ত দ্বিবিভক্ত হয়) কৃতিত্ব কোন গ্রিক গণিতবিদকে দেওয়া হয়?',
+    ['থেলিস', 'পিথাগোরাস', 'আর্কিমিডিস', 'রেনে দেকার্ত'],
+    'পৃ. ১১১: গ্রিক গণিতবিদ থেলিসকে প্রথম জ্যামিতিক প্রমাণের কৃতিত্ব দেওয়া হয়!',
+    'ইউক্লিড ও পিথাগোরাসেরও আগে কে প্রথম জ্যামিতিক প্রমাণ দিয়েছিলেন?'
+  ]
+], 'l1-quiz', 'ইউক্লিডীয় জ্যামিতি কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

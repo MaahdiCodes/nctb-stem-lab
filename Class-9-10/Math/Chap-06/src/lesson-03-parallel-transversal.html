@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: সমান্তরাল সরলরেখা, ছেদক ও একান্তর-অনুরূপ কোণ — সাধারণ গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .prow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .pbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .pbtn:hover { border-color: #0f766e; background: #f0fdfa; color: #115e59; }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #0f766e; border-color: #115e59; color: #fff; }
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0f766e; }
+  .rule-box { background: #f0fdfa; border-left: 5px solid #0f766e; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🛤️ পাতা ১ · লাইভ সমান্তরাল সরলরেখা ও ছেদক ল্যাব (পৃ. ১২১–১২২)</span>
+  <h2>F-আকৃতিতে অনুরূপ, Z-আকৃতিতে একান্তর, আর C-আকৃতিতে যোগফল 180°!</h2>
+  <p>দুটি সমান্তরাল সরলরেখা <span class="m">AB || CD</span>-কে একটি ছেদক <span class="m">EF</span> ছেদ করলে ৮টি কোণ তৈরি হয় — কিন্তু মাত্র <b>১টি কোণ জানলেই বাকি ৭টি বের করা যায়!</b></p>
+
+  <div class="lab-stage">
+    <div class="prow" id="pairRow">
+      <button class="pbtn on" data-k="corr">F: অনুরূপ কোণ (∠2 = ∠6)</button>
+      <button class="pbtn" data-k="alt">Z: একান্তর কোণ (∠3 = ∠6)</button>
+      <button class="pbtn" data-k="coint">C: একই পাশের অন্তঃস্থ (∠4 + ∠6 = 180°)</button>
+    </div>
+
+    <div class="sl-box">
+      <label>ছেদকের কোণ ∠2 = θ <span id="vAng">65°</span></label>
+      <input id="slAng" type="range" min="35" max="145" step="5" value="65">
+    </div>
+
+    <svg id="parSvg" viewBox="0 0 520 220" style="width:100%;max-width:520px;display:block;margin:0 auto"></svg>
+    <p id="parRead" style="text-align:center;font-weight:800;color:#0f766e;margin:8px 0 0"></p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🎯 পাতা ২ · পৃ. ১৩৪–১৩৫ নমুনা প্রশ্ন ৩–৪-এর সমান্তরাল জ্যামিতি ধাঁধা!</span>
+  <h2><span class="m">AB || EF || CD</span> এবং <span class="m">BD ⊥ CD</span> হলে কোণগুলো কীভাবে বের করবে?</h2>
+
+  <div class="rule-box">
+    <b>🔍 নমুনা চিত্র (পৃ. ১৩৪–১৩৫):</b> দেওয়া আছে <span class="m">AB || EF || CD</span>, <span class="m">BD ⊥ CD</span>, <span class="m">∠BAE = 120°</span> এবং <span class="m">∠ECD = 150°</span>।<br>
+    1. <span class="m">AB || EF</span> এবং <span class="m">AE</span> ছেদক ⇒ একই পাশের অন্তঃস্থ কোণ: <span class="m">∠BAE + ∠AEF = 180° ⇒ <b>∠AEF = 180° − 120° = 60°</b></span>! (নমুনা ৩ ✓)<br>
+    2. <span class="m">EF || CD</span> এবং <span class="m">CE</span> ছেদক ⇒ <span class="m">∠CEF = 180° − 150° = 30°</span> ⇒ মোট <span class="m">∠AEC = 60° + 30° = 90°</span>!<br>
+    3. যেহেতু <span class="m">BD ⊥ CD</span> এবং <span class="m">EF || CD</span>, তাই <span class="m">BD ⊥ EF</span> ⇒ <b><span class="m">∠BFE = 90°</span></b>! (নমুনা ৪ ✓)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>সমান্তরাল ও ছেদক কোণ ড্রিল</h2>
+  <div id="solve3"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>সমান্তরাল রেখার ৩টি সমতুল্য সংজ্ঞা (পৃ. ১২১–১২২)!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: স্থানাঙ্ক জ্যামিতিতে সমান্তরাল রেখার ঢাল (m₁ = m₂)</summary>
+    <p>পৃ. ১২২-এর সংজ্ঞা (গ) হলো ইউক্লিডের ৫ম স্বীকার্যের সমতুল্য: ছেদকের সাথে অনুরূপ কোণ সমান হলে রেখা দুটি সমান্তরাল! উচ্চতর গণিতে এই একই কথা লেখা হয়: দুটি সরলরেখার x-অক্ষের সাথে উৎপন্ন কোণ সমান (<span class="m">θ₁ = θ₂</span>) অর্থাৎ তাদের ঢাল সমান (<span class="m">m₁ = m₂</span>)!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>কোনো নির্দিষ্ট সরলরেখার বাইরের একটি বিন্দু দিয়ে ঐ রেখার সমান্তরাল করে কয়টি সরলরেখা আঁকা যায়? আর দুটি সমান্তরাল সরলরেখার মধ্যবর্তী লম্ব দূরত্ব সর্বদা কেমন থাকে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> ইউক্লিডের সমান্তরাল স্বীকার্য (প্লেফেয়ারের স্বীকার্য) অনুসারে নির্দিষ্ট সরলরেখার বাইরের একটি বিন্দু দিয়ে ঐ রেখার সমান্তরাল করে <b>একটি ও কেবল একটি</b> সরলরেখা আঁকা যায়! আর সমান্তরাল সরলরেখা দুটির মধ্যবর্তী লম্ব দূরত্ব সর্বদা <b>সমান (ধ্রুবক)</b> থাকে!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'সমান্তরাল সরলরেখা, ছেদক ও একান্তর-অনুরূপ কোণ',
+  tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ৩ (পৃ. ১২১–১২৩, ১৩৪–১৩৫)',
+  color: '#0f766e',
+  maxStars: 3,
+  next: 'lesson-04-triangle-angles-exterior.html'
+});
+
+const slAng = document.getElementById('slAng');
+const parSvg = document.getElementById('parSvg');
+let curPair = 'corr', triedPairs = new Set(['corr']);
+
+function drawPar() {
+  const th = +slAng.value, sup = 180 - th;
+  document.getElementById('vAng').textContent = th + '°';
+  const y1 = 68, y2 = 152, midX = 260;
+  const rad = th * Math.PI / 180;
+  const dx = Math.cos(rad) / Math.sin(rad) * 42;
+  const px1 = midX + dx, px2 = midX - dx;
+  const topX = px1 + Math.cos(rad)/Math.sin(rad) * 44;
+  const botX = px2 - Math.cos(rad)/Math.sin(rad) * 44;
+
+  let hi = '', msg = '';
+  if (curPair === 'corr') {
+    hi = `<circle cx="${(px1+18).toFixed(1)}" cy="${y1-14}" r="14" fill="#16a34a" opacity="0.28"/>
+          <circle cx="${(px2+18).toFixed(1)}" cy="${y2-14}" r="14" fill="#16a34a" opacity="0.28"/>`;
+    msg = `অনুরূপ কোণ (F-আকৃতি): ∠2 = ${th}° এবং ∠6 = ${th}° (সর্বদা সমান!)`;
+  } else if (curPair === 'alt') {
+    hi = `<circle cx="${(px1-18).toFixed(1)}" cy="${y1+14}" r="14" fill="#7c3aed" opacity="0.28"/>
+          <circle cx="${(px2+18).toFixed(1)}" cy="${y2-14}" r="14" fill="#7c3aed" opacity="0.28"/>`;
+    msg = `একান্তর কোণ (Z-আকৃতি): ∠3 = ${th}° এবং ∠6 = ${th}° (সর্বদা সমান!)`;
+  } else {
+    hi = `<circle cx="${(px1+18).toFixed(1)}" cy="${y1+14}" r="14" fill="#ea580c" opacity="0.28"/>
+          <circle cx="${(px2+18).toFixed(1)}" cy="${y2-14}" r="14" fill="#ea580c" opacity="0.28"/>`;
+    msg = `ছেদকের একই পাশের অন্তঃস্থ কোণ (C-আকৃতি): ∠4 (${sup}°) + ∠6 (${th}°) = 180° (সর্বদা সম্পূরক!)`;
+  }
+
+  parSvg.innerHTML = `
+    <line x1="40" y1="${y1}" x2="480" y2="${y1}" stroke="#0f766e" stroke-width="3"/>
+    <line x1="40" y1="${y2}" x2="480" y2="${y2}" stroke="#0f766e" stroke-width="3"/>
+    <line x1="${topX.toFixed(1)}" y1="24" x2="${botX.toFixed(1)}" y2="196" stroke="#dc2626" stroke-width="3"/>
+    ${hi}
+    <text x="50" y="${y1-8}" font-size="13" font-weight="800" fill="#0f766e">A</text>
+    <text x="466" y="${y1-8}" font-size="13" font-weight="800" fill="#0f766e">B</text>
+    <text x="50" y="${y2-8}" font-size="13" font-weight="800" fill="#0f766e">C</text>
+    <text x="466" y="${y2-8}" font-size="13" font-weight="800" fill="#0f766e">D</text>
+    <text x="${(px1+22).toFixed(1)}" y="${y1-10}" font-size="12" font-weight="800" fill="#1e293b">∠2=${th}°</text>
+    <text x="${(px1-50).toFixed(1)}" y="${y1+20}" font-size="12" font-weight="800" fill="#1e293b">∠3=${th}°</text>
+    <text x="${(px1+16).toFixed(1)}" y="${y1+20}" font-size="12" font-weight="800" fill="#1e293b">∠4=${sup}°</text>
+    <text x="${(px2+22).toFixed(1)}" y="${y2-10}" font-size="12" font-weight="800" fill="#1e293b">∠6=${th}°</text>
+  `;
+  document.getElementById('parRead').textContent = msg;
+}
+document.querySelectorAll('#pairRow .pbtn').forEach(b => {
+  b.onclick = () => {
+    curPair = b.dataset.k;
+    document.querySelectorAll('#pairRow .pbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    drawPar(); L.pop();
+    triedPairs.add(curPair);
+    if (triedPairs.size >= 3) L.star('l3-lab', 'সমান্তরাল ছেদক ল্যাব');
+  };
+});
+slAng.oninput = drawPar;
+drawPar();
+
+L.solve(document.getElementById('solve3'), [
+  {
+    q: 'নমুনা প্রশ্ন ৩ (পৃ. ১৩৫): AB || EF এবং ∠BAE = 120° হলে ছেদক AE-এর একই পাশের অন্তঃস্থ কোণ ∠AEF কত ডিগ্রি?',
+    ans: 60,
+    hint: '180° − 120° = 60°!'
+  },
+  {
+    q: 'নমুনা প্রশ্ন ৪ (পৃ. ১৩৫): AB || EF || CD এবং BD ⊥ CD হলে ∠BFE কত ডিগ্রি?',
+    ans: 90,
+    hint: 'EF || CD এবং BD ⊥ CD ⇒ BD ⊥ EF ⇒ 90°!'
+  },
+  {
+    q: 'দুটি সমান্তরাল সরলরেখাকে একটি ছেদক ছেদ করলে একই পাশের অন্তঃস্থ কোণদ্বয় (3x)° ও (2x + 30)°। x-এর মান কত?',
+    ans: 30,
+    hint: '3x + 2x + 30 = 180 ⇒ 5x = 150 ⇒ x = 30!'
+  }
+], 'l3-solve', 'সমান্তরাল কোণ ড্রিল');
+
+L.quiz(document.getElementById('quiz3'), [
+  [
+    '১. দুটি সমান্তরাল সরলরেখাকে একটি ছেদক ছেদ করলে ছেদকের একই পাশের অন্তঃস্থ কোণদ্বয়ের সমষ্টি কত?',
+    ['দুই সমকোণ (180°)', 'এক সমকোণ (90°)', 'চার সমকোণ (360°)', 'অসমান'],
+    'ইউক্লিডের ৫ম স্বীকার্য অনুসারে একই পাশের অন্তঃস্থ কোণদ্বয় পরস্পর সম্পূরক = 180°!',
+    'C-আকৃতির দুটি অন্তঃস্থ কোণ মিলে কত সমকোণ হয়?'
+  ],
+  [
+    '২. (পৃ. ১২১ চিত্র) AB || CD এবং EF ছেদক। ∠3 এবং ∠6 কী ধরনের কোণ?',
+    ['একান্তর কোণ (সমান)', 'অনুরূপ কোণ', 'বিপ্রতীপ কোণ', 'পূরক কোণ'],
+    'ছেদকের বিপরীত পাশে ভেতরের কোণ ∠3 ও ∠6 হলো একান্তর কোণ এবং এরা পরস্পর সমান!',
+    'Z-আকৃতির কোণগুলোকে কী বলে?'
+  ],
+  [
+    '৩. দুটি ভিন্ন সরলরেখার সর্বাধিক কতটি সাধারণ বিন্দু থাকতে পারে?',
+    ['1 টি', '2 টি', 'অসংখ্য', '0 টি'],
+    'পৃ. ১২১: দুটি ভিন্ন সরলরেখা পরস্পরচ্ছেদী হলে ঠিক ১টি সাধারণ বিন্দু থাকে, আর সমান্তরাল হলে ০টি — তাই সর্বাধিক ১টি!',
+    'দুটি ভিন্ন বিন্দু দিয়ে কেবল একটিই সরলরেখা যেতে পারে!'
+  ]
+], 'l3-quiz', 'সমান্তরাল সরলরেখা কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>
