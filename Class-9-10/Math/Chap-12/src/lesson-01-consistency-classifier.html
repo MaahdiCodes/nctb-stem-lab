@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: সমীকরণজোটের সমঞ্জসতা ও সমাধান-সংখ্যা — অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #9333ea; }
+  .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .p-btn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 7px 13px; border-radius: 12px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .p-btn.on, .p-btn.on:hover:not(:disabled) { background: #f3e8ff; color: #581c87; border-color: #9333ea; }
+  .out-card {
+    background: #faf5ff; border: 1.5px solid #e9d5ff; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #581c87;
+  }
+  .c-tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+  .c-tbl th, .c-tbl td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  .c-tbl th { background: #faf5ff; color: #581c87; font-family: 'Hind Siliguri', sans-serif; }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ১ · পৃ. ২২৪–২২৯ · অনুশীলনী ১২.১</span>
+  <h1>সমীকরণজোটের সমঞ্জসতা ও সমাধান-সংখ্যা</h1>
+  <p>দুই চলকবিশিষ্ট দুটি সরল সমীকরণ <span class="m">a₁x + b₁y = c₁</span> এবং <span class="m">a₂x + b₂y = c₂</span> সমাধান করার আগেই মাত্র ৩টি অনুপাত (<span class="m">a₁/a₂</span>, <span class="m">b₁/b₂</span>, <span class="m">c₁/c₂</span>) দেখেই বলে দেওয়া যায়—এদের <b>১টি সমাধান</b>, <b>অসংখ্য সমাধান</b>, নাকি <b>কোনো সমাধানই নেই</b>!</p>
+
+  <div class="predict">
+    <b>🤔 চটপট অনুমান:</b> <span class="m">2x + y = 12</span> এবং <span class="m">4x + 2y = 5</span> — এই সমীকরণজোটের কয়টি সমাধান থাকবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr0">কোনো সমাধান নেই (অসমঞ্জস!)</button>
+      <button class="btn ghost" id="prInf">অসংখ্য সমাধান</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#7e22ce"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ সমঞ্জসতা ও সরলরেখা ক্লাসিফায়ার</h2>
+  <p>প্রথম সমীকরণ <span class="m">2x + y = 6</span> স্থির রেখে দ্বিতীয় সমীকরণের <span class="m">a₂, b₂, c₂</span> পরিবর্তন করো (অথবা নিচের ৩টি প্রিসেট চাপো) এবং দেখো রেখা দুটি কীভাবে <b>ছেদকারী</b>, <b>সমাপতিত</b> বা <b>সমান্তরাল</b> হয়ে যায়!</p>
+
+  <div class="preset-row" id="preRow">
+    <button class="p-btn on" data-v="1,-1,1">১টি সমাধান (ছেদকারী)</button>
+    <button class="p-btn" data-v="4,2,12">অসংখ্য সমাধান (সমাপতিত)</button>
+    <button class="p-btn" data-v="4,2,4">কোনো সমাধান নেই (সমান্তরাল)</button>
+  </div>
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>a₂</span><b id="va">1</b></label><input id="sla" type="range" min="-4" max="6" step="1" value="1"></div>
+    <div class="sl-box"><label><span>b₂</span><b id="vb">-1</b></label><input id="slb" type="range" min="-4" max="6" step="1" value="-1"></div>
+    <div class="sl-box"><label><span>c₂</span><b id="vc">1</b></label><input id="slc" type="range" min="-6" max="14" step="1" value="1"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="clSvg" viewBox="0 0 600 265" width="100%" aria-label="দুই সরলরেখার সমঞ্জসতা গ্রাফ"></svg>
+  </div>
+  <div class="out-card" id="clOut"></div>
+</section>
+
+<section>
+  <h2>২. পৃষ্ঠা ২২৭-এর গোল্ডেন সারণি</h2>
+  <table class="c-tbl">
+    <thead>
+      <tr><th>অনুপাতের শর্ত</th><th>সমঞ্জসতা</th><th>নির্ভরশীলতা</th><th>সমাধান ও লেখচিত্র</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="m">a₁/a₂ ≠ b₁/b₂</span></td><td><b>সমঞ্জস</b></td><td>অনির্ভরশীল</td><td><b>একটিমাত্র (অনন্য)</b> · ছেদকারী সরলরেখা</td></tr>
+      <tr><td><span class="m">a₁/a₂ = b₁/b₂ = c₁/c₂</span></td><td><b>সমঞ্জস</b></td><td><b>নির্ভরশীল</b></td><td><b>অসংখ্য সমাধান</b> · সমাপতিত (একই) সরলরেখা</td></tr>
+      <tr><td><span class="m">a₁/a₂ = b₁/b₂ ≠ c₁/c₂</span></td><td><b>অসমঞ্জস</b></td><td>অনির্ভরশীল</td><td><b>কোনো সমাধান নেই</b> · সমান্তরাল সরলরেখা</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:14.5px;color:var(--muted)"><b>বিশেষ নোট (পৃ. ২২৭):</b> উভয় সমীকরণে ধ্রুবক পদ শূন্য (<span class="m">c₁ = c₂ = 0</span>) হলে সমীকরণজোট কখনো অসমঞ্জস হয় না (অন্তত <span class="m">(0, 0)</span> একটি সমাধান থাকেই!)।</p>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: নির্ণায়ক (Determinant) D = a₁b₂ − a₂b₁ ≠ 0</summary>
+    <p><span class="m">a₁/a₂ ≠ b₁/b₂</span> শর্তটিকে আড়গুণন করলে হয় <b><span class="m">a₁b₂ − a₂b₁ ≠ 0</span></b>! উচ্চতর গণিতে এই রাশিটিকে সহগ ম্যাট্রিক্সের <b>নির্ণায়ক (Determinant)</b> বলে—নির্ণায়ক অশূন্য হলেই কেবল ক্রেমারের নিয়মে অনন্য সমাধান পাওয়া যায়!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ১ লাইনে বলো—অনুশীলনী ১২.১ প্রশ্ন ৪ (<span class="m">3x+2y=0, 6x+4y=0</span>) আর প্রশ্ন ৫ (<span class="m">3x+2y=0, 9x−6y=0</span>)-এর মধ্যে কোনটির অসংখ্য সমাধান আর কোনটির একটিমাত্র সমাধান?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'সমীকরণজোটের সমঞ্জসতা ও সমাধান-সংখ্যা',
+  tag: 'অধ্যায় ১২ · পাঠ ১',
+  color: '#9333ea',
+  maxStars: 4,
+  next: 'lesson-02-substitution-elimination.html'
+});
+
+L.$('#pr0').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! ১ম সমীকরণকে ২ গুণ করলে 4x + 2y = 24 হয়, অথচ ২য় সমীকরণে 4x + 2y = 5 (24 = 5 অসম্ভব!)। তাই অসমঞ্জস ও কোনো সমাধান নেই!';
+  L.good();
+  L.star('pred', 'অসমঞ্জসতা অনুমান');
+};
+L.$('#prInf').onclick = () => {
+  L.$('#prOut').textContent = 'খেয়াল করো: 2/4 = 1/2 = 1/2 কিন্তু ধ্রুবক 12/5 ≠ 1/2! তাই রেখা দুটি সমান্তরাল—কোনো সমাধান নেই!';
+};
+
+const sla = L.$('#sla'), slb = L.$('#slb'), slc = L.$('#slc');
+const seenCases = new Set();
+
+function drawCl() {
+  const a1 = 2, b1 = 1, c1 = 6;
+  let a2 = +sla.value, b2 = +slb.value, c2 = +slc.value;
+  if (a2 === 0 && b2 === 0) { b2 = 1; slb.value = 1; }
+  L.$('#va').textContent = L.BN(a2);
+  L.$('#vb').textContent = L.BN(b2);
+  L.$('#vc').textContent = L.BN(c2);
+
+  const det = a1*b2 - a2*b1;
+  const cx = 300, cy = 140, sc = 22;
+  const toX = x => cx + x * sc, toY = y => cy - y * sc;
+
+  let s = `<rect x="0" y="0" width="600" height="265" fill="#f8fafc" rx="14"/>`;
+  /* Grid */
+  for (let i = -10; i <= 10; i++) {
+    s += `<line x1="${toX(i)}" y1="15" x2="${toX(i)}" y2="255" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+  for (let j = -5; j <= 5; j++) {
+    s += `<line x1="60" y1="${toY(j)}" x2="540" y2="${toY(j)}" stroke="#e2e8f0" stroke-width="1"/>`;
+  }
+  s += `<line x1="60" y1="${cy}" x2="540" y2="${cy}" stroke="#64748b" stroke-width="1.8"/>`;
+  s += `<line x1="${cx}" y1="15" x2="${cx}" y2="255" stroke="#64748b" stroke-width="1.8"/>`;
+
+  /* Draw line helper: ax + by = c */
+  function lineSeg(a, b, c, col, dash) {
+    let pts = [];
+    if (Math.abs(b) > 1e-6) {
+      pts = [[-10, (c - a*(-10))/b], [10, (c - a*10)/b]];
+    } else {
+      const xv = c / a;
+      pts = [[xv, -6], [xv, 6]];
+    }
+    return `<line x1="${toX(pts[0][0]).toFixed(1)}" y1="${toY(pts[0][1]).toFixed(1)}" x2="${toX(pts[1][0]).toFixed(1)}" y2="${toY(pts[1][1]).toFixed(1)}" stroke="${col}" stroke-width="3.2" ${dash ? 'stroke-dasharray="7 5"' : ''}/>`;
+  }
+  s += lineSeg(a1, b1, c1, '#2563eb', false);
+  s += lineSeg(a2, b2, c2, '#9333ea', det === 0 && a1*c2 === a2*c1);
+
+  let msg = '';
+  if (det !== 0) {
+    const ix = (c1*b2 - c2*b1) / det, iy = (a1*c2 - a2*c1) / det;
+    if (Math.abs(ix) <= 10 && Math.abs(iy) <= 5.5) {
+      s += `<circle cx="${toX(ix)}" cy="${toY(iy)}" r="6" fill="#dc2626"/>`;
+      s += `<text x="${toX(ix)+10}" y="${toY(iy)-8}" font-family="Fredoka" font-size="14" font-weight="700" fill="#dc2626">(${L.BN(ix.toFixed(1))}, ${L.BN(iy.toFixed(1))})</text>`;
+    }
+    msg = `✅ <b>সমঞ্জস, অনির্ভরশীল — একটিমাত্র সমাধান!</b> (<span class="m">a₁/a₂ ≠ b₁/b₂</span>) · ছেদবিন্দু = <b>(${L.BN(ix.toFixed(2))}, ${L.BN(iy.toFixed(2))})</b>।`;
+    seenCases.add('unique');
+  } else if (a1*c2 === a2*c1 && b1*c2 === b2*c1) {
+    msg = `🟣 <b>সমঞ্জস, পরস্পর নির্ভরশীল — অসংখ্য সমাধান!</b> (<span class="m">a₁/a₂ = b₁/b₂ = c₁/c₂</span>) · রেখা দুটি পরস্পরের ওপর সমাপতিত!`;
+    seenCases.add('inf');
+  } else {
+    msg = `❌ <b>অসমঞ্জস, অনির্ভরশীল — কোনো সমাধান নেই!</b> (<span class="m">a₁/a₂ = b₁/b₂ ≠ c₁/c₂</span>) · রেখা দুটি সমান্তরাল!`;
+    seenCases.add('none');
+  }
+  s += `<text x="72" y="34" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#2563eb">2x + y = 6</text>`;
+  s += `<text x="72" y="54" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#9333ea">${a2}x ${b2>=0?'+':'−'} ${Math.abs(b2)}y = ${c2}</text>`;
+  L.$('#clSvg').innerHTML = s;
+  L.$('#clOut').innerHTML = msg;
+  if (seenCases.size === 3) L.star('clLab', 'সমঞ্জসতা ক্লাসিফায়ার');
+}
+
+document.querySelectorAll('#preRow .p-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#preRow .p-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const [a, b, c] = btn.dataset.v.split(',').map(Number);
+    sla.value = a; slb.value = b; slc.value = c;
+    drawCl(); L.pop();
+  };
+});
+[sla, slb, slc].forEach(el => el.addEventListener('input', drawCl));
+drawCl();
+
+L.solve(L.$('#solveBox'), [
+  { q: '2x + y = 12 এবং x − y = 3 সমীকরণজোটের সমাধানে x-এর মান কত? (পৃ. ২২৫)', ans: 5, hint: 'সমীকরণ দুটি যোগ করো: 3x = 15 ⇒ x = 5!' },
+  { q: 'kx + 2y = 5 এবং 6x + 4y = 10 সমীকরণজোটের অসংখ্য সমাধান থাকতে হলে k-এর মান কত হতে হবে?', ans: 3, hint: 'k/6 = 2/4 = 5/10 = 1/2 ⇒ k = 3!' }
+], 'solve', 'সমঞ্জসতা গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নিচের কোন শর্তে ax + by + c = 0 ও px + qy + r = 0 সমীকরণজোটটি সমঞ্জস ও পরস্পর অনির্ভরশীল হবে? (অনু. ১২.৪, প্রশ্ন ১)',
+    ['a/p ≠ b/q', 'a/p = b/q = c/r', 'a/p = b/q ≠ c/r', 'a/p = b/q'],
+    'a/p ≠ b/q হলে সমীকরণজোট সমঞ্জস, অনির্ভরশীল ও একটিমাত্র অনন্য সমাধান থাকে!',
+    'পৃষ্ঠা ২২৭-এর প্রথম সারি মনে করো।'
+  ],
+  [
+    'নমুনা MCQ ২: x − y − 4 = 0 এবং 3x − 3y − 10 = 0 সমীকরণদ্বয়— (i) পরস্পর নির্ভরশীল (ii) পরস্পর সমঞ্জস (iii) সমাধানযোগ্য নয়। কোনটি সঠিক?',
+    ['iii', 'ii', 'i ও iii', 'ii ও iii'],
+    'এখানে 1/3 = (−1)/(−3) ≠ (−4)/(−10) ⇒ অসমঞ্জস, অনির্ভরশীল ও সমাধানযোগ্য নয় (কেবল iii সত্য)!',
+    'অনুপাত তিনটির মান যাচাই করো: 1/3 = 1/3 ≠ 2/5!'
+  ],
+  [
+    'অনু. ১২.১, প্রশ্ন ২: 2x + y = 3 এবং 4x + 2y = 6 সমীকরণজোটের কয়টি সমাধান আছে?',
+    ['অসংখ্য সমাধান (সমঞ্জস ও নির্ভরশীল)', 'একটিমাত্র সমাধান', 'কোনো সমাধান নেই', 'দুটি সমাধান'],
+    '2/4 = 1/2 = 3/6 = 1/2 ⇒ সমীকরণ দুটি অভিন্ন (নির্ভরশীল) এবং অসংখ্য সমাধান আছে!',
+    'প্রথম সমীকরণকে ২ দিয়ে গুণ করলে দ্বিতীয় সমীকরণ হুবহু মিলে যায়!'
+  ]
+], 'quiz', 'পাঠ ১ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক উত্তর:</b> প্রশ্ন ৪-এ <span class="m">3/6 = 2/4 = 1/2</span> (এবং <span class="m">c₁ = c₂ = 0</span>) ⇒ সমঞ্জস, নির্ভরশীল ও <b>অসংখ্য সমাধান</b>! আর প্রশ্ন ৫-এ <span class="m">3/9 = 1/3 ≠ 2/(−6) = −1/3</span> ⇒ সমঞ্জস, অনির্ভরশীল ও <b>একটিমাত্র সমাধান <span class="m">(0, 0)</span></b>!';
+  L.good();
+};
+</script>
+</body>
+</html>

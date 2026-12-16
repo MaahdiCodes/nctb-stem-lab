@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: বয়স, আয়তক্ষেত্র ও বেতন-বৃদ্ধি সমস্যা — অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #9333ea; }
+  .out-card {
+    background: #faf5ff; border: 1.5px solid #e9d5ff; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #581c87;
+  }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৬ · পৃ. ২৪৩–২৪৭ · উদা. ১৩–১৪ ও অনু. ১২.৪ (৯–১১)</span>
+  <h1>বয়স, আয়তক্ষেত্র ও বেতন-বৃদ্ধি সমস্যা</h1>
+  <p>বাস্তব জীবনে দুই অজানা রাশির সমীকরণজোট তৈরি করে সবচেয়ে বেশি সমাধান করা হয় <b>আয়তাকার বাগান ও রাস্তার খরচ</b> (উদাহরণ ১৪), <b>পিতা-মাতা-সন্তানের বয়স</b> (উদাহরণ ১৩, অনু. ৯), এবং <b>চাকরির শুরু বেতন ও বার্ষিক ইনক্রিমেন্ট</b> (অনু. ১১)!</p>
+
+  <div class="predict">
+    <b>🤔 বয়সের ফাঁদটা ধরো (অনু. ১২.৪, প্রশ্ন ৯):</b> মাতার বর্তমান বয়স তাঁর <b>দুই কন্যার বয়সের সমষ্টির</b> (<span class="m">y</span>) চারগুণ (<span class="m">x = 4y</span>)। <b>৫ বছর পর</b> দুই কন্যার বয়সের সমষ্টি কত বাড়বে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr10">10 বছর বাড়বে (y + 10 — কারণ কন্যা ২ জন!)</button>
+      <button class="btn ghost" id="pr5">5 বছর বাড়বে (y + 5)</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#7e22ce"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ বাগান ও চারপাশের রাস্তা সিমুলেটর (উদাহরণ ১৪)</h2>
+  <p>বাগানের দৈর্ঘ্য <span class="m">x</span>, প্রস্থ <span class="m">y</span> এবং বাইরের রাস্তার চওড়া <span class="m">w</span> বদলে দেখো—দুই পাশে রাস্তা যোগ হওয়ায় রাস্তাসহ দৈর্ঘ্য হয় <b><span class="m">x + 2w</span></b> এবং প্রস্থ হয় <b><span class="m">y + 2w</span></b>! (উদা. ১৪: <span class="m">30, 20, w=2 ⇒ রাস্তার ক্ষেত্রফল 216 বর্গমি.</span>!)</p>
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>দৈর্ঘ্য x</span><b id="vX">30 মি.</b></label><input id="slX" type="range" min="15" max="45" step="5" value="30"></div>
+    <div class="sl-box"><label><span>প্রস্থ y</span><b id="vY">20 মি.</b></label><input id="slY" type="range" min="10" max="30" step="5" value="20"></div>
+    <div class="sl-box"><label><span>রাস্তার চওড়া w</span><b id="vW">2 মি.</b></label><input id="slW" type="range" min="1" max="5" step="1" value="2"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="gdSvg" viewBox="0 0 600 225" width="100%" aria-label="বাগান ও বাইরের রাস্তার ক্ষেত্রফল ল্যাব"></svg>
+  </div>
+  <div class="out-card" id="gdOut"></div>
+</section>
+
+<section>
+  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫৩ উত্তর যাচাইকৃত)</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গার্মেন্টস বেতন-বৃদ্ধি (অনু. ১১) আসলে সমান্তর ধারা!</summary>
+    <p>অনুশীলনী ১২.৪ (প্রশ্ন ১১)-এ শুরুর বেতন <span class="m">x</span> ও প্রতি বছরের নির্দিষ্ট বৃদ্ধি <span class="m">y</span> হলে <span class="m">x + 4y = 4500</span> এবং <span class="m">x + 8y = 5000</span>। বিয়োগে <span class="m">4y = 500 ⇒ y = 125</span> টাকা এবং <span class="m">x = 4000</span> টাকা—পরের অধ্যায় ১৩ (<b>সমান্তর ধারা</b>)-তে ঠিক এই একই গাণিতিক মডেল পাবে!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> অনুশীলনী ১২.৪, প্রশ্ন ১০ বন্ধুকে বুঝিয়ে দাও: আয়তক্ষেত্রের দৈর্ঘ্য <span class="m">5</span> কম ও প্রস্থ <span class="m">3</span> বেশি হলে ক্ষেত্রফল <span class="m">9</span> কমে (<span class="m">(x−5)(y+3) = xy − 9</span>)—এখানে গুণ করলে <span class="m">xy</span> কীভাবে কেটে সরল সমীকরণ হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমীকরণ ও উত্তর দেখো</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l6',
+  title: 'বয়স, আয়তক্ষেত্র ও বেতন-বৃদ্ধি সমস্যা',
+  tag: 'অধ্যায় ১২ · পাঠ ৬',
+  color: '#9333ea',
+  maxStars: 4,
+  next: 'lesson-07-clocks-trains-puzzles.html'
+});
+
+L.$('#pr10').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! দুই কন্যার প্রত্যেকের বয়স 5 বছর করে বাড়বে, তাই সমষ্টি বাড়বে 5 + 5 = 10 বছর (y + 10)! অতএব x+5 = 2(y+10) ⇒ 4y+5 = 2y+20 ⇒ 2y = 15 ⇒ মাতার বয়স 4y = 30 বছর!';
+  L.good();
+  L.star('pred', 'দুই কন্যার বয়স অনুমান');
+};
+L.$('#pr5').onclick = () => {
+  L.$('#prOut').textContent = 'সাবধান! কন্যা ২ জন—তাই ৫ বছর পর প্রত্যেকের বয়স ৫ বছর করে মোট ১০ বছর বাড়বে!';
+};
+
+const slX = L.$('#slX'), slY = L.$('#slY'), slW = L.$('#slW');
+let mv = 0;
+
+function drawGd() {
+  const x = +slX.value, y = +slY.value, w = +slW.value;
+  L.$('#vX').textContent = L.BN(x) + ' মি.';
+  L.$('#vY').textContent = L.BN(y) + ' মি.';
+  L.$('#vW').textContent = L.BN(w) + ' মি.';
+
+  const ox = x + 2*w, oy = y + 2*w;
+  const gArea = x * y, oArea = ox * oy, pArea = oArea - gArea;
+  const cost = pArea * 110;
+
+  const sc = Math.min(340 / ox, 165 / oy);
+  const ow = ox * sc, oh = oy * sc;
+  const gw = x * sc, gh = y * sc;
+  const cx = 235, cy = 112;
+
+  let s = `<rect x="0" y="0" width="600" height="225" fill="#f8fafc" rx="14"/>`;
+  /* Outer road */
+  s += `<rect x="${cx-ow/2}" y="${cy-oh/2}" width="${ow}" height="${oh}" fill="#fed7aa" stroke="#ea580c" stroke-width="2.4" rx="4"/>`;
+  /* Inner garden */
+  s += `<rect x="${cx-gw/2}" y="${cy-gh/2}" width="${gw}" height="${gh}" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.4" rx="3"/>`;
+  s += `<text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#14532d">বাগান ${L.BN(x)}×${L.BN(y)} = ${L.BN(gArea)}</text>`;
+  s += `<text x="455" y="65" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#ea580c">রাস্তাসহ: ${L.BN(ox)} × ${L.BN(oy)} = ${L.BN(oArea)}</text>`;
+  s += `<text x="455" y="102" font-family="Hind Siliguri" font-size="15.5" font-weight="700" fill="#7e22ce">রাস্তা = ${L.BN(pArea)} বর্গমি.</text>`;
+  s += `<text x="455" y="140" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#0f172a">খরচ (১১০ টাকা): ${L.BN(cost)} ৳</text>`;
+  L.$('#gdSvg').innerHTML = s;
+  L.$('#gdOut').innerHTML = `<b>রাস্তার ক্ষেত্রফল = (${L.BN(x)}+${L.BN(2*w)})(${L.BN(y)}+${L.BN(2*w)}) − ${L.BN(x)}×${L.BN(y)} = ${L.BN(pArea)} বর্গমিটার</b> · প্রতি বর্গমিটার ১১০ টাকা হিসেবে মোট খরচ <b>${L.BN(cost)} টাকা</b>!`;
+}
+[slX, slY, slW].forEach(el => el.addEventListener('input', () => { drawGd(); mv++; if (mv >= 3) L.star('gdLab', 'বাগান ও রাস্তা সিমুলেটর'); }));
+drawGd();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'উদাহরণ ১৩: ৮ বছর পূর্বে পিতার বয়স পুত্রের বয়সের আটগুণ ছিল এবং ১০ বছর পর দ্বিগুণ হবে। বর্তমানে পিতার বয়স কত বছর?', ans: 32, unit: 'বছর', hint: 'x − 8 = 8(y − 8) এবং x + 10 = 2(y + 10) সমাধান করলে y = 11, x = 32!' },
+  { q: 'নমুনা MCQ ৩ ও ৪: একটি আয়তাকার ঘরের দৈর্ঘ্য প্রস্থ অপেক্ষা 2 মিটার বেশি এবং পরিসীমা 20 মিটার। প্রতি বর্গমিটার 900 টাকা দরে মেঝে মোজাইক করতে মোট কত টাকা খরচ হবে?', ans: 21600, unit: 'টাকা', hint: 'x + y = 10 এবং x − y = 2 ⇒ x = 6, y = 4 ⇒ ক্ষেত্রফল = 24 বর্গমি. ⇒ খরচ = 24 × 900 = 21600 টাকা!' }
+], 'solve', 'বয়স ও জ্যামিতি গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনু. ১২.৪, প্রশ্ন ১১: একজন শ্রমিকের মাসিক বেতন 4 বছর পর 4500 টাকা এবং 8 বছর পর 5000 টাকা হয়। তার শুরুর বেতন ও বার্ষিক বেতন-বৃদ্ধি কত?',
+    ['4000 টাকা ও 125 টাকা', '4200 টাকা ও 100 টাকা', '3800 টাকা ও 150 টাকা', '3500 টাকা ও 250 টাকা'],
+    '4 বছরের বৃদ্ধি = 5000 − 4500 = 500 টাকা ⇒ বার্ষিক বৃদ্ধি = 125 টাকা ⇒ শুরুর বেতন = 4500 − 500 = 4000 টাকা! (পৃ. ৩৫৩ ✓)',
+    '8 বছর ও 4 বছরের বেতনের পার্থক্যকে 4 দিয়ে ভাগ করো!'
+  ],
+  [
+    'অনু. ১২.৪, প্রশ্ন ৯: মাতার বর্তমান বয়স তাঁর দুই কন্যার বয়সের সমষ্টির চারগুণ এবং 5 বছর পর দ্বিগুণ হবে। মাতার বর্তমান বয়স কত?',
+    ['30 বছর', '32 বছর', '28 বছর', '36 বছর'],
+    'x = 4y এবং x + 5 = 2(y + 10) ⇒ 4y + 5 = 2y + 20 ⇒ 2y = 15 ⇒ x = 4y = 30 বছর!',
+    '5 বছর পর দুই কন্যার সমষ্টি হবে y + 10।'
+  ],
+  [
+    'নমুনা MCQ ৩: একটি ঘরের মেঝের দৈর্ঘ্য প্রস্থ অপেক্ষা 2 মিটার বেশি এবং পরিসীমা 20 মিটার হলে মেঝের দৈর্ঘ্য কত মিটার?',
+    ['6 মিটার', '10 মিটার', '8 মিটার', '4 মিটার'],
+    '2(x + y) = 20 ⇒ x + y = 10; এবং x − y = 2 ⇒ 2x = 12 ⇒ x = 6 মিটার!',
+    'অর্ধ-পরিসীমা x + y = 10 এবং x − y = 2 যোগ করো!'
+  ]
+], 'quiz', 'পাঠ ৬ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সমাধান (অনু. ১২.৪, প্রশ্ন ১০):</b> (১) <span class="m">(x−5)(y+3) = xy − 9 ⇒ xy + 3x − 5y − 15 = xy − 9 ⇒ <b>3x − 5y = 6</b></span> (<span class="m">xy</span> উভয় পক্ষ থেকে কেটে গেল!)। (২) <span class="m">(x+3)(y+2) = xy + 67 ⇒ <b>2x + 3y = 61</b></span>। সমাধান করে পাই <b>দৈর্ঘ্য <span class="m">17</span> মি. ও প্রস্থ <span class="m">9</span> মি.</b> (পৃ. ৩৫৩ ✓)!';
+  L.good();
+};
+</script>
+</body>
+</html>

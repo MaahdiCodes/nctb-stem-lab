@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: আড়গুণন (বজ্রগুণন) পদ্ধতি — অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .cm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .c-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 13px; border-radius: 12px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .c-tab.on, .c-tab.on:hover:not(:disabled) { background: #f3e8ff; color: #581c87; border-color: #9333ea; }
+  .out-card {
+    background: #faf5ff; border: 1.5px solid #e9d5ff; border-radius: 15px;
+    padding: 13px 16px; margin-top: 10px; font-size: 15px; color: #581c87;
+  }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৩ · পৃ. ২৩১–২৩৬ · উদা. ৪–৭ ও অনু. ১২.২ (৭–১৫)</span>
+  <h1>আড়গুণন (বজ্রগুণন) পদ্ধতি</h1>
+  <p><b>আড়গুণন (Cross Multiplication)</b> পদ্ধতিতে মাত্র ৩ লাইনে যেকোনো জটিল (এমনকি অক্ষরসহ!) সমীকরণজোট সমাধান করা যায়। তবে এর <b>১ নম্বর বাধ্যতামূলক নিয়ম</b>: আগে দুটি সমীকরণেরই ডানপক্ষ <b>শূন্য (<span class="m">= 0</span>)</b> বানাতে হবে (<span class="m">a₁x + b₁y + c₁ = 0</span>)!</p>
+
+  <div class="predict">
+    <b>🤔 চিহ্নের ফাঁদ যাচাই:</b> <span class="m">6x − y = 1</span> এবং <span class="m">3x + 2y = 13</span> (উদাহরণ ৪) সমীকরণ দুটিকে <span class="m">a₁x + b₁y + c₁ = 0</span> আকারে সাজালে <span class="m">c₁</span> ও <span class="m">c₂</span>-এর মান কী হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prNeg">c₁ = −1 এবং c₂ = −13 (বামপাশে আনলে চিহ্ন উল্টায়!)</button>
+      <button class="btn ghost" id="prPos">c₁ = 1 এবং c₂ = 13</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#7e22ce"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. ভিজ্যুয়াল বজ্রগুণন তীর-চিত্র স্টুডিও (<span class="m">b₁ c₁ a₁ b₁</span>)</h2>
+  <p>পাঠ্যবইয়ের যেকোনো উদাহরণ বেছে নিয়ে <b>তীর-চিত্র অ্যানিমেশন</b> চালাও! দেখো কীভাবে নিচের দিকের কোণাকুণি গুণ (<span class="m">↘</span>) থেকে ওপরের দিকের কোণাকুণি গুণ (<span class="m">↗</span>) বিয়োগ করে সরাসরি <span class="m">x</span> ও <span class="m">y</span> পাওয়া যায়:</p>
+
+  <div class="cm-tabs" id="cmTabs">
+    <button class="c-tab on" data-k="ex4">উদা. ৪: 6x−y=1, 3x+2y=13</button>
+    <button class="c-tab" data-k="ex5">উদা. ৫: 3x−4y=0, 2x−3y=−1</button>
+    <button class="c-tab" data-k="ex6">উদা. ৬: 3x+2y=48, 5x−12y=−12</button>
+    <button class="c-tab" data-k="q12">অনু. ১২: 3x−y−7=0, 2x+y−3=0</button>
+  </div>
+
+  <div class="lab-stage">
+    <svg id="cmSvg" viewBox="0 0 600 220" width="100%" aria-label="বজ্রগুণন তীর-চিত্র স্টুডিও"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="playCM">▶ ধাপে ধাপে বজ্রগুণন</button>
+    <button class="btn ghost" id="prevCM">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextCM">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowCM">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="out-card" id="cmOut"></div>
+</section>
+
+<section>
+  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫২ উত্তর যাচাইকৃত)</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আড়গুণন = ২×২ নির্ণায়ক (ক্রেমারের নিয়ম!)</summary>
+    <p>আড়গুণন সূত্রে হরের <span class="m">b₁c₂ − b₂c₁</span>, <span class="m">c₁a₂ − c₂a₁</span> এবং <span class="m">a₁b₂ − a₂b₁</span> আসলে ৩টি ২×২ <b>নির্ণায়ক (Determinants)</b>! তাই আড়গুণন আর ক্রেমারের নিয়ম (Cramer's Rule) একই গাণিতিক সূত্রের দুটি রূপ!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে মনে রাখার শর্টকাট বলে দাও—আড়গুণন ছকে ঠিক কোন অক্ষর দিয়ে শুরু করে কোন ক্রমে ৪টি কলাম লিখতে হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">ক্রমানুসারে মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'আড়গুণন (বজ্রগুণন) পদ্ধতি',
+  tag: 'অধ্যায় ১২ · পাঠ ৩',
+  color: '#9333ea',
+  maxStars: 4,
+  next: 'lesson-04-graphical-method.html'
+});
+
+L.$('#prNeg').onclick = () => {
+  L.$('#prOut').textContent = 'একদম ঠিক! 6x − y − 1 = 0 এবং 3x + 2y − 13 = 0 ⇒ c₁ = −1, c₂ = −13! চিহ্ন ঠিক রাখলে আড়গুণন কখনো ভুল হয় না!';
+  L.good();
+  L.star('pred', 'আড়গুণন চিহ্ন অনুমান');
+};
+L.$('#prPos').onclick = () => {
+  L.$('#prOut').textContent = 'সাবধান! ডানপক্ষের সংখ্যা বামপাশে আনলে তার চিহ্ন বদলে ঋণাত্মক (−1 ও −13) হয়ে যায়!';
+};
+
+const CMS = {
+  ex4: { eq1:'6x − y − 1 = 0', eq2:'3x + 2y − 13 = 0', a1:6, b1:-1, c1:-1, a2:3, b2:2, c2:-13 },
+  ex5: { eq1:'3x − 4y + 0 = 0', eq2:'2x − 3y + 1 = 0', a1:3, b1:-4, c1:0, a2:2, b2:-3, c2:1 },
+  ex6: { eq1:'3x + 2y − 48 = 0', eq2:'5x − 12y + 12 = 0', a1:3, b1:2, c1:-48, a2:5, b2:-12, c2:12 },
+  q12: { eq1:'3x − y − 7 = 0', eq2:'2x + y − 3 = 0', a1:3, b1:-1, c1:-7, a2:2, b2:1, c2:-3 }
+};
+
+let ck = 'ex4', cs = 0, cSlow = false;
+const chCM = M.choreo(() => cSlow);
+const seenCM = new Set();
+
+function renderCM() {
+  const m = CMS[ck];
+  const dx = m.b1*m.c2 - m.b2*m.c1;
+  const dy = m.c1*m.a2 - m.c2*m.a1;
+  const d1 = m.a1*m.b2 - m.a2*m.b1;
+  const x = dx / d1, y = dy / d1;
+
+  const xs = [115, 245, 375, 505];
+  const top = [m.b1, m.c1, m.a1, m.b1];
+  const bot = [m.b2, m.c2, m.a2, m.b2];
+  const lbl = ['b', 'c', 'a', 'b'];
+
+  let s = `<rect x="0" y="0" width="600" height="220" fill="#f8fafc" rx="14"/>`;
+  s += `<text x="300" y="26" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#581c87">${m.eq1}   |   ${m.eq2}</text>`;
+  /* Headers x, y, 1 between columns */
+  s += `<text x="${(xs[0]+xs[1])/2}" y="58" text-anchor="middle" font-family="Fredoka" font-size="18" font-weight="700" fill="#dc2626">x</text>`;
+  s += `<text x="${(xs[1]+xs[2])/2}" y="58" text-anchor="middle" font-family="Fredoka" font-size="18" font-weight="700" fill="#2563eb">y</text>`;
+  s += `<text x="${(xs[2]+xs[3])/2}" y="58" text-anchor="middle" font-family="Fredoka" font-size="18" font-weight="700" fill="#16a34a">1</text>`;
+
+  /* Cross arrows for active blocks */
+  const cols = ['#dc2626', '#2563eb', '#16a34a'];
+  for (let b = 0; b < 3; b++) {
+    if (cs >= b + 1) {
+      s += `<line x1="${xs[b]+18}" y1="92" x2="${xs[b+1]-18}" y2="152" stroke="${cols[b]}" stroke-width="3"/>`;
+      s += `<line x1="${xs[b]+18}" y1="152" x2="${xs[b+1]-18}" y2="92" stroke="${cols[b]}" stroke-width="2.2" stroke-dasharray="5 4"/>`;
+    }
+  }
+  /* Number nodes */
+  for (let i = 0; i < 4; i++) {
+    s += `<rect x="${xs[i]-28}" y="72" width="56" height="34" rx="9" fill="#fff" stroke="#9333ea" stroke-width="2"/>`;
+    s += `<text x="${xs[i]}" y="94" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#0f172a">${top[i]}</text>`;
+    s += `<rect x="${xs[i]-28}" y="138" width="56" height="34" rx="9" fill="#fff" stroke="#9333ea" stroke-width="2"/>`;
+    s += `<text x="${xs[i]}" y="160" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#0f172a">${bot[i]}</text>`;
+    s += `<text x="${xs[i]}" y="196" text-anchor="middle" font-family="Fredoka" font-size="12.5" fill="#64748b">${lbl[i]}₁ / ${lbl[i]}₂</text>`;
+  }
+  L.$('#cmSvg').innerHTML = s;
+
+  const notes = [
+    `<b>ধাপ ১:</b> সমীকরণ দুটিকে <span class="m">ax+by+c = 0</span> আকারে সাজিয়ে <b>b → c → a → b</b> ক্রমে সহগ বসাও।`,
+    `<b>ধাপ ২ (<span class="m">x</span>-এর হর):</b> <span class="m">b₁c₂ − b₂c₁ = (${m.b1})(${m.c2}) − (${m.b2})(${m.c1}) = <b>${dx}</b></span>`,
+    `<b>ধাপ ৩ (<span class="m">y</span>-এর হর):</b> <span class="m">c₁a₂ − c₂a₁ = (${m.c1})(${m.a2}) − (${m.c2})(${m.a1}) = <b>${dy}</b></span>`,
+    `<b>ধাপ ৪ (<span class="m">1</span>-এর হর ও সমাধান):</b> <span class="m">a₁b₂ − a₂b₁ = <b>${d1}</b></span> ⇒ <span class="m">x/${dx} = y/${dy} = 1/${d1}</span> ⇒ <b><span class="m">(x, y) = (${x}, ${y})</span> ✓</b>`
+  ];
+  L.$('#cmOut').innerHTML = notes[cs];
+}
+
+document.querySelectorAll('#cmTabs .c-tab').forEach(btn => {
+  btn.onclick = () => {
+    chCM.clear();
+    document.querySelectorAll('#cmTabs .c-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    ck = btn.dataset.k;
+    cs = 0;
+    renderCM();
+  };
+});
+L.$('#prevCM').onclick = () => { chCM.clear(); cs = Math.max(0, cs - 1); renderCM(); };
+L.$('#nextCM').onclick = () => { chCM.clear(); cs = Math.min(3, cs + 1); renderCM(); };
+L.$('#slowCM').onclick = () => { cSlow = !cSlow; L.$('#slowCM').textContent = cSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; };
+L.$('#playCM').onclick = () => {
+  chCM.clear(); cs = 0; renderCM();
+  [1, 2, 3].forEach((k, i) => chCM.at((i+1)*800, () => {
+    cs = k; renderCM();
+    if (k < 3) L.pop();
+    else { L.good(); seenCM.add(ck); if (seenCM.size >= 2) L.star('cmLab', 'বজ্রগুণন স্টুডিও'); }
+  }));
+};
+renderCM();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'অনু. ১২.২, প্রশ্ন ৯: x + 2y = 7 এবং 2x − 3y = 0 সমীকরণজোটের সমাধানে x-এর মান কত?', ans: 3, hint: 'a₁=1,b₁=2,c₁=−7; a₂=2,b₂=−3,c₂=0 ⇒ x/(0−21) = 1/(−3−4) ⇒ x = −21/(−7) = 3!' },
+  { q: 'অনু. ১২.২, প্রশ্ন ৮: 3x − 5y + 9 = 0 এবং 5x − 3y − 1 = 0 সমীকরণজোটের সমাধানে y-এর মান কত?', ans: 3, hint: 'x = 2, y = 3 (পৃ. ৩৫২ উত্তর ✓)!' }
+], 'solve', 'আড়গুণন গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'a₁x + b₁y + c₁ = 0 এবং a₂x + b₂y + c₂ = 0-এ আড়গুণন সূত্রে x-এর নিচের হর কোনটি?',
+    ['b₁c₂ − b₂c₁', 'a₁b₂ − a₂b₁', 'c₁a₂ − c₂a₁', 'b₂c₁ − b₁c₂'],
+    'x / (b₁c₂ − b₂c₁) = y / (c₁a₂ − c₂a₁) = 1 / (a₁b₂ − a₂b₁)!',
+    'b-c কলামের ওপর থেকে নিচে গুণ (b₁c₂) বিয়োগ নিচ থেকে ওপরে গুণ (b₂c₁)!'
+  ],
+  [
+    'উদাহরণ ৭: ax − by = ab এবং bx − ay = ab সমীকরণজোটের সমাধান কোনটি?',
+    ['(ab/(a+b), −ab/(a+b))', '(a, b)', '(ab/(a−b), ab/(a−b))', '(1, −1)'],
+    'উদাহরণ ৭ (পৃ. ২৩৫): x = ab/(a+b) এবং y = −ab/(a+b)!',
+    'x = ab/(a+b) বসালে ax − by = (a²b + ab²)/(a+b) = ab ✓!'
+  ],
+  [
+    'পৃ. ২৩২ কাজ: 4x − y − 7 = 0 এবং 3x + y = 0 সমীকরণজোটে c₂-এর মান কত?',
+    ['0', '−7', '1', '3'],
+    'দ্বিতীয় সমীকরণ 3x + 1·y + 0 = 0, তাই a₂ = 3, b₂ = 1, c₂ = 0!',
+    'ধ্রুবক পদ অনুপস্থিত থাকলে c₂-এর মান কত ধরতে হয়?'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>মনে রাখার শর্টকাট (“বিসা-বি”):</b> সবসময় মাঝের সহগ <b>b</b> দিয়ে শুরু করে চক্রাকারে <b><span class="m">b → c → a → b</span></b> লিখবে! প্রথম জোড়া (<span class="m">b, c</span>)-এর মাথায় <span class="m">x</span>, দ্বিতীয় জোড়া (<span class="m">c, a</span>)-এর মাথায় <span class="m">y</span>, আর তৃতীয় জোড়া (<span class="m">a, b</span>)-এর মাথায় <span class="m">1</span>!';
+  L.good();
+};
+</script>
+</body>
+</html>
