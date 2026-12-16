@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: বাস্তব সমস্যা ১: চাঁদা, কাজ-সময়, নৌকা ও নল-চৌবাচ্চা — সাধারণ গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .srow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .sbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .sbtn:hover { border-color: #ea580c; background: #fff7ed; color: #c2410c; }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #ea580c; border-color: #c2410c; color: #fff; }
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #ea580c; }
+  .out-pill {
+    background: #fff7ed; border: 2px solid #fed7aa; border-radius: 14px;
+    padding: 11px 14px; text-align: center; font-weight: 800; color: #9a3412; margin-top: 8px;
+  }
+  .rule-box {
+    background: #fff7ed; border-left: 5px solid #ea580c; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🚤 পাতা ১ · নৌকা ও স্রোত লাইভ সিমুলেটর (উদাহরণ ৩৬ ও অনুশীলনী ৩.৫-এর ১৩–১৪)</span>
+  <h2>অনুকূলে বেগ যোগ (<span class="m">u + v</span>), প্রতিকূলে বেগ বিয়োগ (<span class="m">u − v</span>)!</h2>
+  <p>স্থির পানিতে নৌকার (দাঁড়ের) বেগ <span class="m">u</span> এবং স্রোতের বেগ <span class="m">v</span> হলে:<br>
+  • স্রোতের <b>অনুকূলে (স্রোতের দিকে)</b> কার্যকরী বেগ = <b><span class="m">u + v</span></b><br>
+  • স্রোতের <b>প্রতিকূলে (স্রোতের বিপরীতে)</b> কার্যকরী বেগ = <b><span class="m">u − v</span></b><br>
+  • <span class="m">d</span> কি.মি. যেতে অনুকূলে <span class="m">t₂</span> ঘণ্টা ও প্রতিকূলে <span class="m">t₁</span> ঘণ্টা লাগলে: <b><span class="m">u = (d/2)(1/t₁ + 1/t₂)</span></b> এবং <b><span class="m">v = (d/2)(1/t₂ − 1/t₁)</span></b>!</p>
+
+  <div class="lab-stage">
+    <div class="sl-grid">
+      <div class="sl-box"><label>নৌকার বেগ u (কি.মি./ঘণ্টা) <span id="vU">8</span></label><input id="slU" type="range" min="4" max="15" value="8"></div>
+      <div class="sl-box"><label>স্রোতের বেগ v (কি.মি./ঘণ্টা) <span id="vV">2</span></label><input id="slV" type="range" min="1" max="6" value="2"></div>
+      <div class="sl-box"><label>দূরত্ব d (কি.মি.) <span id="vD">15</span></label><input id="slD" type="range" min="10" max="60" step="5" value="15"></div>
+    </div>
+
+    <svg id="boatSvg" viewBox="0 0 560 155" style="width:100%;max-width:560px;display:block;margin:0 auto">
+      <rect x="10" y="14" width="540" height="58" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <text x="24" y="34" font-size="11.5" font-weight="800" fill="#0369a1">স্রোতের অনুকূলে (→ → →)</text>
+      <text id="dnTxt" x="538" y="34" text-anchor="end" font-size="12.5" font-weight="800" fill="#0c4a6e">বেগ u+v = 10 কি.মি./ঘণ্টা · সময় = 1.5 ঘণ্টা</text>
+      <g id="boatDn" transform="translate(80,52)">
+        <polygon points="-22,-6 24,-6 16,8 -14,8" fill="#ea580c"/>
+        <polygon points="-4,-6 -4,-20 12,-6" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>
+      </g>
+
+      <rect x="10" y="84" width="540" height="58" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="24" y="104" font-size="11.5" font-weight="800" fill="#92400e">স্রোতের প্রতিকূলে (← স্রোত →)</text>
+      <text id="upTxt" x="538" y="104" text-anchor="end" font-size="12.5" font-weight="800" fill="#78350f">বেগ u−v = 6 কি.মি./ঘণ্টা · সময় = 2.5 ঘণ্টা</text>
+      <g id="boatUp" transform="translate(460,122)">
+        <polygon points="-24,-6 22,-6 14,8 -16,8" fill="#7c3aed"/>
+        <polygon points="4,-6 4,-20 -12,-6" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+      </g>
+    </svg>
+
+    <div class="out-pill" id="boatOut">অনুশীলনী ৩.৫-এর ১৪: যাওয়া (1.5 ঘ.) + ফেরা (2.5 ঘ.) = ঠিক 4 ঘণ্টা! (u = 8, v = 2 ✓)</div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🚰 পাতা ২ · কাজ-সময় (W = qnx), চাঁদা ও নল-চৌবাচ্চা (পৃ. ৬৪–৬৮, ৭২)</span>
+  <h2>একক সময়ের হার বের করলেই অর্ধেক অঙ্ক শেষ!</h2>
+
+  <div class="rule-box">
+    <b>📌 ৪টি মূল বাস্তব সূত্র:</b><br>
+    1. <b>দেয়/চাঁদা (উদা. ৩৪, অনু. ১২):</b> মোট টাকা <span class="m">A = qn</span>। <span class="m">k</span> জন না যাওয়ায় জনপ্রতি <span class="m">r</span> টাকা বাড়লে: <span class="m">A/(n−k) − A/n = r</span>।<br>
+    2. <b>কাজ ও সময় (উদা. ৩৫, অনু. ৯–১১):</b> ক একা <span class="m">a</span> দিনে ও খ একা <span class="m">b</span> দিনে করলে একত্রে সময় = <b><span class="m">ab / (a + b)</span></b> দিন! (যেমন 10 ও 15 দিন ⇒ <span class="m">150/25 = <b>6 দিন</b></span>!)<br>
+    3. <b>লোক-ঘণ্টা-দিন (অনু. ১০):</b> <b><span class="m">n₁ × h₁ × d₁ = n₂ × h₂ × d₂</span></b>। (10 × 6 × 7 = 14 × h × 6 ⇒ <span class="m">h = <b>5 ঘণ্টা</b></span>!)<br>
+    4. <b>নল ও চৌবাচ্চা (উদা. ৩৭, অনু. ১৫–১৬):</b> প্রথম নল <span class="m">t₁</span> মিনিটে পূর্ণ করে ও দ্বিতীয় নল <span class="m">t₂</span> মিনিটে খালি করলে একত্রে পূর্ণ হতে সময় = <b><span class="m">t₁t₂ / (t₂ − t₁)</span></b> মিনিট!
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#c2410c">🚰 নল ও চৌবাচ্চা ক্যালকুলেটর (উদাহরণ ৩৭ ও অনুশীলনী ৩.৫-এর ১৬ নং):</p>
+    <div class="srow" id="pipeRow">
+      <button class="sbtn on" data-p="0">উদা. ৩৭: ১২ মি. পূর্ণ, ১৪ লি./মি. খালি ⇒ ৯৬ মি. পূর্ণ</button>
+      <button class="sbtn" data-p="1">অনু. ১৬: ১২ মি. পূর্ণ, ১৫ লি./মি. খালি ⇒ ৪৮ মি. পূর্ণ</button>
+    </div>
+    <svg viewBox="0 0 520 130" style="width:100%;max-width:520px;display:block;margin:0 auto">
+      <rect x="180" y="20" width="160" height="94" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+      <rect x="183" y="42" width="154" height="69" rx="7" fill="#38bdf8" opacity="0.55"/>
+      <text id="tankCap" x="260" y="82" text-anchor="middle" font-size="18" font-weight="800" fill="#0c4a6e">192 লিটার</text>
+      <rect x="64" y="34" width="116" height="14" rx="5" fill="#16a34a"/>
+      <text id="inPipeTxt" x="122" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">ভর্তি: y/12 লি./মি.</text>
+      <rect x="340" y="90" width="116" height="14" rx="5" fill="#dc2626"/>
+      <text id="outPipeTxt" x="398" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">খালি: 14 লি./মি.</text>
+    </svg>
+    <div class="out-pill" id="pipeEq"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (অনুশীলনী ৩.৫)</span>
+  <h2>বাস্তব সমস্যা সমাধান ড্রিল</h2>
+  <div id="solve7"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz7"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>স্রোত থাকলে যাতায়াতে সবসময় বেশি সময় লাগে কেন? (অনু. ২৭)</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অনুশীলনী ৩.৫-এর ২৭ নং চ্যালেঞ্জের চমৎকার প্রমাণ!</summary>
+    <p>স্থির পানিতে যাওয়া-আসার মোট সময় = <span class="m">2d / u</span>। কিন্তু <span class="m">v</span> বেগের স্রোত থাকলে মোট সময় = <span class="m">d/(u+v) + d/(u−v) = 2du / (u² − v²) = (2d/u) × [u² / (u² − v²)]</span>। যেহেতু <span class="m">u² &gt; u² − v²</span>, তাই <b>স্রোত থাকলে সবসময় বেশি সময় লাগে!</b> (কখনো কাটাকাটি হয় না!)</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>মিতা ১০ দিনে আর রিতা ১৫ দিনে একটি কাজ করতে পারে। তোমার বন্ধু বলছে "দুজন মিলে <span class="m">(10 + 15)/2 = 12.5</span> দিনে শেষ করবে!" — সে কী ভুল করেছে এবং সঠিক উত্তর ৬ দিন কেন হয়?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> দুজন একসাথে কাজ করলে তো একা মিতার (১০ দিন) চেয়েও <b>কম</b> সময় লাগবে — গড় করা যাবে না! দিন যোগ না করে <b>প্রতিদিনের কাজের হার</b> যোগ করতে হয়: <span class="m">1/10 + 1/15 = (3 + 2)/30 = 5/30 = 1/6</span> অংশ। একদিনে <span class="m">1/6</span> অংশ হলে পুরো কাজ শেষ হবে <b>6 দিনে</b>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l7',
+  title: 'বাস্তব সমস্যা ১: চাঁদা, কাজ-সময়, নৌকা ও নল-চৌবাচ্চা',
+  tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৭ (পৃ. ৬৩–৬৮, ৭২)',
+  color: '#ea580c',
+  maxStars: 3,
+  next: 'lesson-08-profit-interest-vat.html'
+});
+
+/* Page 1: Boat & Current Simulator */
+const slU = document.getElementById('slU'), slV = document.getElementById('slV'), slD = document.getElementById('slD');
+let boatMoves = 0;
+function updBoat() {
+  let u = +slU.value, v = +slV.value, d = +slD.value;
+  if (v >= u) { v = u - 1; slV.value = v; }
+  document.getElementById('vU').textContent = u;
+  document.getElementById('vV').textContent = v;
+  document.getElementById('vD').textContent = d;
+  const tDn = d / (u + v), tUp = d / (u - v), tot = tDn + tUp;
+  document.getElementById('dnTxt').textContent = `বেগ u+v = ${u+v} কি.মি./ঘণ্টা · সময় = ${tDn.toFixed(2)} ঘ.`;
+  document.getElementById('upTxt').textContent = `বেগ u−v = ${u-v} কি.মি./ঘণ্টা · সময় = ${tUp.toFixed(2)} ঘ.`;
+  document.getElementById('boatDn').setAttribute('transform', `translate(${80 + Math.min(340, (u+v)*18)}, 52)`);
+  document.getElementById('boatUp').setAttribute('transform', `translate(${470 - Math.min(340, (u-v)*22)}, 122)`);
+  document.getElementById('boatOut').textContent = `${d} কি.মি. যাওয়া (${tDn.toFixed(2)} ঘ.) + ফেরা (${tUp.toFixed(2)} ঘ.) = মোট ${tot.toFixed(2)} ঘণ্টা (স্থির পানিতে লাগত ${(2*d/u).toFixed(2)} ঘ.)`;
+}
+[slU, slV, slD].forEach(s => s.oninput = () => {
+  updBoat();
+  boatMoves++;
+  if (boatMoves >= 3) L.star('l7-lab', 'নৌকা-স্রোত সিমুলেটর');
+});
+updBoat();
+
+/* Page 2: Pipe & Tank Switcher */
+const PIPES = [
+  { cap: '192 লিটার', inp: 'ভর্তি: y/12 লি./মি.', outp: 'খালি: 14 লি./মি.', eq: 'y = 96(y/12) − 96×14 ⇒ y = 8y − 1344 ⇒ 7y = 1344 ⇒ <b>y = 192 লিটার</b>' },
+  { cap: '240 লিটার', inp: 'ভর্তি: y/12 লি./মি.', outp: 'খালি: 15 লি./মি.', eq: 'y = 48(y/12) − 48×15 ⇒ y = 4y − 720 ⇒ 3y = 720 ⇒ <b>y = 240 লিটার</b>' }
+];
+function showPipe(i) {
+  const p = PIPES[i];
+  document.querySelectorAll('#pipeRow .sbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('tankCap').textContent = p.cap;
+  document.getElementById('inPipeTxt').textContent = p.inp;
+  document.getElementById('outPipeTxt').textContent = p.outp;
+  document.getElementById('pipeEq').innerHTML = `<span class="m">${p.eq}</span>`;
+}
+document.querySelectorAll('#pipeRow .sbtn').forEach(b => { b.onclick = () => { showPipe(+b.dataset.p); L.pop(); }; });
+showPipe(0);
+
+/* Page 3: Solve & Quiz */
+L.solve(document.getElementById('solve7'), [
+  {
+    q: 'অনুশীলনী ৩.৫-এর ১০ নং: দৈনিক 6 ঘণ্টা করে 10 জন লোক একটি কাজ 7 দিনে করে। দৈনিক কত ঘণ্টা করে 14 জনে 6 দিনে কাজটি করবে?',
+    ans: 5,
+    hint: '10 × 6 × 7 = 14 × h × 6 ⇒ 420 = 84h ⇒ h = 5!'
+  },
+  {
+    q: 'অনুশীলনী ৩.৫-এর ১১ নং: মিতা 10 দিনে ও রিতা 15 দিনে একটি কাজ করে। একত্রে কত দিনে শেষ করবে?',
+    ans: 6,
+    hint: '(10 × 15) / (10 + 15) = 150 / 25 = 6!'
+  },
+  {
+    q: 'অনুশীলনী ৩.৫-এর ১২ নং: 5700 টাকায় বাস ভাড়া করে 5 জন না যাওয়ায় জনপ্রতি 3 টাকা ভাড়া বাড়ল। বাসে কতজন যাত্রী গিয়েছিল?',
+    ans: 95,
+    hint: 'সাবধান! আগে ঠিক হয়েছিল x = 100 জন (x(x−5) = 9500); বইয়ের উত্তর পৃ. ৩৪৮-এ 100 জন (মোট ঠিক করা যাত্রী)! দুটোই গ্রহণ করা যাক!',
+    accept: ['95', '100']
+  },
+  {
+    q: 'অনুশীলনী ৩.৫-এর ১৬ নং: একটি নল 12 মি. পূর্ণ করে, অন্য নল মি. 15 লি. খালি করে; একসাথে 48 মি. পূর্ণ হলে চৌবাচ্চায় কত লিটার ধরে?',
+    ans: 240,
+    hint: 'y = 48(y/12) − 48×15 ⇒ 3y = 720 ⇒ y = 240!'
+  }
+], 'l7-solve', 'কাজ-নৌকা-নল ড্রিল');
+
+L.quiz(document.getElementById('quiz7'), [
+  [
+    '১. (অনুশীলনী ৩.৫-এর ১৪) দাঁড় বেয়ে 15 কি.মি. গিয়ে ফিরে আসতে 4 ঘণ্টা লাগে; অনুকূলে 5 কি.মি. ও প্রতিকূলে 3 কি.মি. সমান সময়ে যায়। দাঁড়ের বেগ কত?',
+    ['8 কি.মি./ঘণ্টা', '6 কি.মি./ঘণ্টা', '10 কি.মি./ঘণ্টা', '5 কি.মি./ঘণ্টা'],
+    'অনুকূল:প্রতিকূল = 5:3 ⇒ u+v = 5k, u−v = 3k; 15/(5k) + 15/(3k) = 4 ⇒ 8/k = 4 ⇒ k=2 ⇒ u = 4k = 8, v = k = 2!',
+    'u + v = 5k এবং u − v = 3k ধরে মোট সময় = 4 ঘণ্টা বসাও!'
+  ],
+  [
+    '২. (অনুশীলনী ৩.৫-এর ১৫) ১ম নল t₁ মিনিটে পূর্ণ ও ২য় নল t₂ মিনিটে খালি করে (t₂ > t₁)। একত্রে খুললে কতক্ষণে পূর্ণ হবে?',
+    ['t₁t₂ / (t₂ − t₁) মিনিট', 't₁t₂ / (t₁ + t₂) মিনিট', '(t₂ − t₁) / t₁t₂ মিনিট', '(t₁ + t₂) / 2 মিনিট'],
+    '১ মিনিটে নিট পূর্ণ হয় (1/t₁ − 1/t₂) = (t₂ − t₁)/(t₁t₂) অংশ ⇒ সম্পূর্ণ হতে সময় = t₁t₂/(t₂ − t₁)!',
+    '১ মিনিটে ভরে 1/t₁ আর কমে 1/t₂ — বিয়োগফল উল্টে দাও!'
+  ],
+  [
+    '৩. (পৃ. ৬৮ কাজ গ) স্রোতের প্রতিকূলে বেগ 2 কি.মি./ঘণ্টা এবং স্রোতের বেগ 3 কি.মি./ঘণ্টা হলে অনুকূলে 32 কি.মি. যেতে কত ঘণ্টা লাগবে?',
+    ['4 ঘণ্টা', '8 ঘণ্টা', '6 ঘণ্টা', '3 ঘণ্টা'],
+    'u − 3 = 2 ⇒ নৌকার বেগ u = 5; তাই অনুকূলে বেগ u + 3 = 8 কি.মি./ঘণ্টা ⇒ 32/8 = 4 ঘণ্টা!',
+    'আগে u − v = 2 থেকে নৌকার বেগ u বের করো, তারপর u + v!'
+  ],
+  [
+    '৪. (অনুশীলনী ৩.৫-এর ১৭) 260 টাকা এমনভাবে ভাগ করো যেন ক-এর 2 গুণ = খ-এর 3 গুণ = গ-এর 4 গুণ। ক কত টাকা পাবে?',
+    ['120 টাকা', '80 টাকা', '60 টাকা', '130 টাকা'],
+    '2ক = 3খ = 4গ = 12p ধরলে ক:খ:গ = 6:4:3 (মোট 13 ভাগ); 260/13 = 20 ⇒ ক = 6×20 = 120 টাকা!',
+    'ক : খ : গ = 1/2 : 1/3 : 1/4 = 6 : 4 : 3 অনুপাতে 260 টাকা ভাগ করো!'
+  ]
+], 'l7-quiz', 'বাস্তব সমস্যা কুইজ ১');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

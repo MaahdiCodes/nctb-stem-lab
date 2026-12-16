@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: ঘন সূত্রাবলি ও a³ ± b³ মান নির্ণয় — সাধারণ গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .qrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .qbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.9rem;
+  }
+  .qbtn:hover { border-color: #7c3aed; background: #f5f3ff; color: #5b21b6; }
+  .qbtn.on, .qbtn.on:hover:not(:disabled) { background: #7c3aed; border-color: #6d28d9; color: #fff; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .rule-box {
+    background: #f5f3ff; border-left: 5px solid #7c3aed; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .step-list { background: #fff; border: 1.5px solid #ddd6fe; border-radius: 14px; padding: 12px 14px; margin-top: 10px; min-height: 110px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧊 পাতা ১ · ঘনের ৪টি সোনালি সূত্র ও অনুসিদ্ধান্ত (পৃ. ৫০–৫১)</span>
+  <h2>একটি ঘনক ভেঙে ৪টি টুকরো, আর উল্টো দিকে জাদুর সরলীকরণ!</h2>
+
+  <div class="rule-box">
+    <b>📌 অনুশীলনী ৩.২-এর সব ঘন সূত্র এক নজরে:</b><br>
+    • <b>সূত্র ৬:</b> <span class="m">(a + b)³ = a³ + 3a²b + 3ab² + b³ = a³ + b³ + 3ab(a + b)</span><br>
+    • <b>সূত্র ৭:</b> <span class="m">(a − b)³ = a³ − 3a²b + 3ab² − b³ = a³ − b³ − 3ab(a − b)</span><br>
+    • <b>অনুসিদ্ধান্ত ৯ (মান নির্ণয়):</b> <b><span class="m">a³ + b³ = (a + b)³ − 3ab(a + b)</span></b><br>
+    • <b>অনুসিদ্ধান্ত ১০ (মান নির্ণয়):</b> <b><span class="m">a³ − b³ = (a − b)³ + 3ab(a − b)</span></b><br>
+    • <b>সূত্র ৮ ও ৯ (উৎপাদক):</b> <span class="m">a³ + b³ = (a + b)(a² − ab + b²)</span> · <span class="m">a³ − b³ = (a − b)(a² + ab + b²)</span>
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#5b21b6">🔬 ঘন-সংকোচন (Cube-Collapse) অ্যানিমেটর — বিশাল রাশিকে ১ সেকেন্ডে ছোট করো!</p>
+    <div class="qrow" id="cbRow">
+      <button class="qbtn on" data-c="0">উদা. ১৪: 8x³+72x²+216x+216 (x=37)</button>
+      <button class="qbtn" data-c="1">অনু. ৫: 8x³+36x²y+54xy²+27y³</button>
+      <button class="qbtn" data-c="2">অনু. ৬: 8a³+60a²+150a+130 (a=15)</button>
+      <button class="qbtn" data-c="3">অনু. ২(ক): (7x+3b)³−(5x+3b)³−…</button>
+      <button class="qbtn" data-c="4">অনু. ১৩: a+b+c=0 ⇒ a³+b³+c³=3abc</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="qbtn on" id="playCb">▶ ধাপে ধাপে চালাও</button>
+      <button class="slow-toggle" id="slowCb">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="step-list" id="cbSteps"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">💎 পাতা ২ · অনুশীলনী ৩.২-এর সবচেয়ে জনপ্রিয় প্রমাণ (প্রশ্ন ৭, ১৩, ১৪, ১৫)</span>
+  <h2>বোর্ড পরীক্ষার ৩টি নিশ্চিত প্রমাণ!</h2>
+
+  <div class="rule-box">
+    <b>১. অনুশীলনী ৩.২-এর ৭ নং:</b> <span class="m">a+b = m</span>, <span class="m">a²+b² = n</span>, <span class="m">a³+b³ = p³</span> হলে দেখাও যে, <b><span class="m">m³ + 2p³ = 3mn</span></b>।<br>
+    <b>প্রমাণ:</b> <span class="m">m³ + 2p³ = (a+b)³ + 2(a³+b³) = a³+3a²b+3ab²+b³ + 2a³+2b³ = 3a³+3a²b+3ab²+3b³ = 3a²(a+b)+3b²(a+b) = 3(a+b)(a²+b²) = <b>3mn</b></span>!
+  </div>
+
+  <div class="rule-box">
+    <b>২. অনুশীলনী ৩.২-এর ১৩(খ):</b> <span class="m">a + b + c = 0</span> হলে দেখাও যে, <span class="m">(b+c)²/(3bc) + (c+a)²/(3ca) + (a+b)²/(3ab) = 1</span>।<br>
+    <b>কৌশল:</b> <span class="m">b+c = −a</span>, <span class="m">c+a = −b</span>, <span class="m">a+b = −c</span> বসালে রাশিটি হয় <span class="m">a²/(3bc) + b²/(3ca) + c²/(3ab) = (a³+b³+c³)/(3abc) = 3abc/(3abc) = <b>1</b></span>!
+  </div>
+
+  <div class="rule-box">
+    <b>৩. অনুশীলনী ৩.২-এর ১৫ নং:</b> <span class="m">2x − 2/x = 3</span> হলে দেখাও যে, <span class="m">8(x³ − 1/x³) = 63</span>।<br>
+    <b>সমাধান:</b> <span class="m">x − 1/x = 3/2</span> ⇒ <span class="m">8[(x−1/x)³ + 3(x−1/x)] = 8[(27/8) + 9/2] = 27 + 36 = <b>63</b></span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (অনুশীলনী ৩.২)</span>
+  <h2>ঘন সূত্রাবলি মান নির্ণয় ড্রিল</h2>
+  <div id="solve3"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2><span class="m">a + b + c = 0 ⇒ a³ + b³ + c³ = 3abc</span> এর জাদু!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: এই সূত্রের সাধারণ রূপ</summary>
+    <p>আসলে সর্বদাই সত্য যে: <span class="m">a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca)</span>। তাই যখনই <span class="m">a + b + c = 0</span> (অথবা <span class="m">a = b = c</span>), ডানপক্ষ শূন্য হয়ে যায় এবং সাথে সাথে <span class="m">a³ + b³ + c³ = 3abc</span> পাওয়া যায়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৩.২-এর ৬ নং প্রশ্নে <span class="m">a = 15</span> হলে <span class="m">8a³ + 60a² + 150a + 130</span>-এর মান বের করতে <span class="m">130</span>-কে ভেঙে <b><span class="m">125 + 5</span></b> লেখা হলো কেন?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> প্রথম পদ <span class="m">8a³ = (2a)³</span> এবং দ্বিতীয় পদ <span class="m">60a² = 3·(2a)²·5</span>! তার মানে পূর্ণঘন <span class="m">(2a + 5)³</span> বানানোর জন্য ধ্রুবক পদ হিসেবে দরকার <span class="m">5³ = 125</span>। তাই <span class="m">130 = 125 + 5</span> ভাঙলেই রাশিটি হয় <span class="m">(2a + 5)³ + 5 = (35)³ + 5 = 42875 + 5 = <b>42880</b></span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'ঘন সূত্রাবলি ও a³ ± b³ মান নির্ণয়',
+  tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৩ (পৃ. ৫০–৫৪)',
+  color: '#7c3aed',
+  maxStars: 3,
+  next: 'lesson-04-radical-power5-chain.html'
+});
+
+const CBS = [
+  [
+    'প্রদত্ত: 8x³ + 72x² + 216x + 216, যেখানে x = 37',
+    '= (2x)³ + 3·(2x)²·6 + 3·(2x)·6² + 6³',
+    '= (2x + 6)³ = (2×37 + 6)³ = (80)³',
+    '∴ নির্ণেয় মান = <b>512000</b>!'
+  ],
+  [
+    'প্রদত্ত: 8x³ + 36x²y + 54xy² + 27y³ (x = 19, y = −12)',
+    '= (2x)³ + 3(2x)²(3y) + 3(2x)(3y)² + (3y)³ = (2x + 3y)³',
+    '= (2×19 + 3×(−12))³ = (38 − 36)³ = 2³',
+    '∴ নির্ণেয় মান = <b>8</b>!'
+  ],
+  [
+    'প্রদত্ত: 8a³ + 60a² + 150a + 130 (a = 15)',
+    '= (2a)³ + 3(2a)²·5 + 3(2a)·5² + 5³ + 5  [130 = 125 + 5]',
+    '= (2a + 5)³ + 5 = (30 + 5)³ + 5 = 35³ + 5 = 42875 + 5',
+    '∴ নির্ণেয় মান = <b>42880</b>!'
+  ],
+  [
+    'ধরি p = 7x + 3b এবং q = 5x + 3b ⇒ p − q = 2x',
+    'প্রদত্ত রাশি = p³ − q³ − 3(2x)pq = p³ − q³ − 3pq(p − q)',
+    '= (p − q)³ = (2x)³',
+    '∴ নির্ণেয় সরলফল = <b>8x³</b>!'
+  ],
+  [
+    'দেওয়া আছে: a + b + c = 0 ⇒ a + b = −c',
+    'উভয় পক্ষকে ঘন করে: (a + b)³ = (−c)³',
+    'a³ + b³ + 3ab(a + b) = −c³ ⇒ a³ + b³ + 3ab(−c) = −c³',
+    '∴ <b>a³ + b³ + c³ = 3abc</b> (প্রমাণিত)!'
+  ]
+];
+
+let curCb = 0, slowCb = false, cbPlays = 0;
+const cbCh = M.choreo(() => slowCb);
+function resetCb(i) {
+  cbCh.clear(); curCb = i;
+  document.querySelectorAll('#cbRow .qbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('cbSteps').innerHTML = `<div class="m" style="color:#64748b">${CBS[i][0]}<br><i>▶ ধাপে ধাপে চালাও চাপো!</i></div>`;
+}
+document.querySelectorAll('#cbRow .qbtn').forEach(b => { b.onclick = () => { resetCb(+b.dataset.c); L.pop(); }; });
+document.getElementById('slowCb').onclick = function() { slowCb = !slowCb; this.classList.toggle('on', slowCb); L.pop(); };
+document.getElementById('playCb').onclick = () => {
+  cbCh.clear();
+  const box = document.getElementById('cbSteps');
+  box.innerHTML = '';
+  CBS[curCb].forEach((line, idx) => {
+    cbCh.at(idx * 550, () => {
+      box.innerHTML += `<div class="m">• ${line}</div>`;
+      L.pop();
+    });
+  });
+  cbCh.at(CBS[curCb].length * 550 + 100, () => {
+    L.good();
+    cbPlays++;
+    if (cbPlays >= 2) L.star('l3-lab', 'ঘন-সংকোচন ল্যাব');
+  });
+};
+resetCb(0);
+
+L.solve(document.getElementById('solve3'), [
+  {
+    q: 'অনুশীলনী ৩.২-এর ৩ নং: a − b = 5 এবং ab = 36 হলে a³ − b³ এর মান কত?',
+    ans: 665,
+    hint: '(a−b)³ + 3ab(a−b) = 5³ + 3×36×5 = 125 + 540!'
+  },
+  {
+    q: 'অনুশীলনী ৩.২-এর ৪ নং: a³ − b³ = 513 এবং a − b = 3 হলে ab এর মান কত?',
+    ans: 54,
+    hint: '513 = 3³ + 3·ab·3 = 27 + 9ab ⇒ 9ab = 486 ⇒ ab = 54!'
+  },
+  {
+    q: 'অনুশীলনী ৩.২-এর ৮(খ): a + b = 3 এবং ab = 2 হলে a³ + b³ এর মান কত?',
+    ans: 9,
+    hint: '3³ − 3(2)(3) = 27 − 18 = 9!'
+  },
+  {
+    q: 'সংক্ষিপ্ত ৬(খ) (পৃ. ৭৪): x³ − y³ = 208 এবং x − y = 4 হলে xy-এর মান কত?',
+    ans: 12,
+    hint: '208 = 4³ + 3xy(4) = 64 + 12xy ⇒ 12xy = 144 ⇒ xy = 12!'
+  }
+], 'l3-solve', 'ঘন মান নির্ণয় ড্রিল');
+
+L.quiz(document.getElementById('quiz3'), [
+  [
+    '১. (অনুশীলনী ৩.৫-এর ২) x + 2/x = 3 হলে x³ + 8/x³ এর মান কত?',
+    ['9', '1', '8', '16'],
+    'x³ + (2/x)³ = (x + 2/x)³ − 3·x·(2/x)(x + 2/x) = 3³ − 6(3) = 27 − 18 = 9!',
+    'সাবধান! এখানে b = 2/x, তাই 3ab = 3·x·(2/x) = 6 হবে (3 নয়)!'
+  ],
+  [
+    '২. (নমুনা প্রশ্ন ৪, পৃ. ৭৪) x + 1/x = √3 হলে x³ + 1/x³ এর মান কত?',
+    ['0', '1', '2', '3'],
+    '(√3)³ − 3(√3) = 3√3 − 3√3 = 0! (চমৎকার শূন্য মান!)',
+    '(√3)³ = 3√3; তা থেকে 3√3 বিয়োগ করলে কত হয়?'
+  ],
+  [
+    '৩. (অনুশীলনী ৩.২-এর ১২) a − 1/a = 1 হলে a³ − 1/a³ এর মান কত?',
+    ['4', '2', '−2', '1'],
+    'a³ − 1/a³ = (a − 1/a)³ + 3(a − 1/a) = 1³ + 3(1) = 4!',
+    'বিয়োগের অনুসিদ্ধান্তে মাঝখানে + চিহ্ন বসে: p³ + 3p!'
+  ],
+  [
+    '৪. (অনুশীলনী ৩.৫-এর ৮) p³ − 1/64 এর উৎপাদক কোনগুলো? (i) p−1/4, (ii) p²+p/4+1/8, (iii) p²+p/4+1/16',
+    ['i, iii', 'i, ii', 'ii, iii', 'i, ii ও iii'],
+    'p³ − (1/4)³ = (p − 1/4)(p² + p/4 + (1/4)²) = (p − 1/4)(p² + p/4 + 1/16) ⇒ i ও iii সঠিক!',
+    '(1/4)² = 1/16, 1/8 নয়!'
+  ]
+], 'l3-quiz', 'ঘন সূত্রাবলি কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

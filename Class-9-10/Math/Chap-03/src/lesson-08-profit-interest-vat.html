@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৮: বাস্তব সমস্যা ২: লাভ-ক্ষতি, সরল-চক্রবৃদ্ধি মুনাফা ও ভ্যাট — সাধারণ গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #d97706; }
+  .fin-read {
+    background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px;
+    padding: 11px 14px; text-align: center; font-weight: 800; color: #92400e; margin-top: 8px;
+  }
+  .rule-box {
+    background: #fffbeb; border-left: 5px solid #d97706; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .pbtn {
+    padding: 7px 12px; border-radius: 11px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer; font-size: 0.86rem;
+  }
+  .pbtn:hover { border-color: #d97706; background: #fffbeb; color: #92400e; }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #d97706; border-color: #b45309; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">💰 পাতা ১ · সরল বনাম চক্রবৃদ্ধি মুনাফা লাইভ কম্পেয়ারেটর (পৃ. ৬৫, ৭০, ৭৩)</span>
+  <h2>সরল মুনাফা সোজা রেখায় বাড়ে, চক্রবৃদ্ধি মুনাফা সূচকীয়ভাবে লাফায়!</h2>
+  <p>• <b>সরল মুনাফা (Simple Interest):</b> <span class="m">I = Pnr</span> এবং সবৃদ্ধিমূল <b><span class="m">A = P(1 + nr)</span></b><br>
+  • <b>চক্রবৃদ্ধি সবৃদ্ধিমূল (Compound Amount):</b> <b><span class="m">C = P(1 + r)ⁿ</span></b> এবং চক্রবৃদ্ধি মুনাফা = <span class="m">C − P</span><br>
+  • <b>২ বছরের পার্থক্য শর্টকাট (অনু. ২২):</b> <b><span class="m">C − A = Pr²</span></b>!</p>
+
+  <div class="lab-stage">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px">
+      <button class="pbtn on" id="prEx25">অনু. ২৫ (P=8000, r=5%, n=3)</button>
+      <button class="pbtn" id="prEx41">উদা. ৪১ (P=15000, r=6%, n=3)</button>
+      <button class="pbtn" id="prEx22">অনু. ২২ (P=625, r=4%, n=2)</button>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-box"><label>মূলধন P (টাকা) <span id="vP">8000</span></label><input id="slP" type="range" min="500" max="20000" step="25" value="8000"></div>
+      <div class="sl-box"><label>মুনাফার হার r (%) <span id="vR">5</span>%</label><input id="slR" type="range" min="2" max="15" value="5"></div>
+      <div class="sl-box"><label>সময় n (বছর) <span id="vN">3</span></label><input id="slN" type="range" min="1" max="8" value="3"></div>
+    </div>
+
+    <svg id="finSvg" viewBox="0 0 540 190" style="width:100%;max-width:540px;display:block;margin:0 auto"></svg>
+    <div class="fin-read" id="finRead"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🏷️ পাতা ২ · লাভ-ক্ষতি ও ভ্যাট (VAT) কৌশল (পৃ. ৬৫, ৬৮–৭৩)</span>
+  <h2>বিক্রয়মূল্য, ক্রয়মূল্য এবং ভ্যাটের অঙ্ক ১ লাইনে!</h2>
+
+  <div class="rule-box">
+    <b>📌 লাভ-ক্ষতি ও ভ্যাটের ৪টি সূত্র:</b><br>
+    1. <b>বিক্রয়মূল্য:</b> লাভে <b><span class="m">S = C(1 + r)</span></b>, ক্ষতিতে <b><span class="m">S = C(1 − r)</span></b>। (অনু. ১৯: 10% লাভে 11 টাকা ⇒ <span class="m">C = 11 / 1.1 = <b>10 টাকা</b></span>!)<br>
+    2. <b>ক্ষতি ও লাভের অনুপাত (অনু. ২০):</b> 36 টাকায় বিক্রি করে ক্ষতি <span class="m">(C − 36)</span>, 72 টাকায় বিক্রি করে তার দ্বিগুণ লাভ <span class="m">(72 − C)</span> ⇒ <span class="m">72 − C = 2(C − 36) ⇒ 3C = 144 ⇒ <b>C = 48 টাকা</b></span>!<br>
+    3. <b>টাকায় কমলা/আইসক্রিম (উদা. ৩৯ ও ৪২):</b> টাকায় <span class="m">n</span>টি বিক্রয়ে <span class="m">r%</span> ক্ষতি হলে <span class="m">s%</span> লাভে টাকায় বিক্রয় করতে হবে = <b><span class="m">n(100 − r) / (100 + s)</span></b> টি!<br>
+    4. <b>ভ্যাট (VAT, অনু. ২৬):</b> <span class="m">x%</span> ভ্যাটসহ বিক্রয়মূল্য <span class="m">P</span> টাকা হলে, আসল দাম + ভ্যাট = <span class="m">P</span> ⇒ <b>ভ্যাট = <span class="m">Px / (100 + x)</span></b>! (<span class="m">x = 15, P = 2300</span> হলে ভ্যাট = <span class="m">2300 × 15 / 115 = <b>300 টাকা</b></span>!)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (অনুশীলনী ৩.৫-এর ১৮–২৬)</span>
+  <h2>লাভ-ক্ষতি, মুনাফা ও ভ্যাট ড্রিল</h2>
+  <div id="solve8"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz8"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>ভ্যাট 15% মানেই 2300-এর সরাসরি 15% নয় কেন?</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: চক্রবৃদ্ধি মুনাফা থেকে অয়লারের সংখ্যা e = 2.71828…!</summary>
+    <p>যদি বছরে ১ বারের বদলে প্রতিদিন, প্রতি ঘণ্টা বা প্রতি মুহূর্তে চক্রবৃদ্ধি মুনাফা যোগ হয় (<span class="m">n → ∞</span>), তবে <span class="m">(1 + 1/n)ⁿ</span> ধাবিত হয় প্রকৃতির বিখ্যাত ধ্রুবক <b><span class="m">e ≈ 2.71828</span></b>-এর দিকে! ফিন্যান্স ও ক্যালকুলাসে একে <i>Continuous Compounding (<span class="m">Peʳᵗ</span>)</i> বলে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৩.৫-এর ২৬ নং প্রশ্নে ১৫% ভ্যাটসহ মিষ্টির দাম ২৩০০ টাকা। তোমার বন্ধু ২৩০০-এর সরাসরি ১৫% বের করে ৩৪৫ টাকা ভ্যাট লিখেছে! সে কী ভুল করেছে এবং সঠিক উত্তর ৩০০ টাকা কেন?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> ভ্যাট ১৫% হিসাব হয় মিষ্টির <b>আসল দামের (১০০ টাকার)</b> ওপর, ভ্যাটসহ মোট দামের (১১৫ টাকার) ওপর নয়! তাই ১১৫ টাকার মধ্যে ভ্যাট ১৫ টাকা ⇒ ২৩০০ টাকায় ভ্যাট = <span class="m">2300 × 15 / 115 = <b>300 টাকা</b></span> (আসল দাম ২০০০ টাকা, আর ২০০০-এর ১৫% = ঠিক ৩০০ টাকা ✓)!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l8',
+  title: 'বাস্তব সমস্যা ২: লাভ-ক্ষতি, সরল-চক্রবৃদ্ধি মুনাফা ও ভ্যাট',
+  tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৮ (পৃ. ৬৫, ৬৮–৭৩)',
+  color: '#d97706',
+  maxStars: 3,
+  next: 'lesson-09-practice.html'
+});
+
+const slP = document.getElementById('slP'), slR = document.getElementById('slR'), slN = document.getElementById('slN');
+const finSvg = document.getElementById('finSvg');
+let finMoves = 0;
+
+function updFin() {
+  const P = +slP.value, r = +slR.value / 100, n = +slN.value;
+  document.getElementById('vP').textContent = P;
+  document.getElementById('vR').textContent = slR.value;
+  document.getElementById('vN').textContent = n;
+  const simp = P * n * r;
+  const comp = P * Math.pow(1 + r, n) - P;
+  const diff = comp - simp;
+
+  const maxV = Math.max(comp, simp, 10);
+  const w1 = Math.max(24, (simp / maxV) * 320);
+  const w2 = Math.max(24, (comp / maxV) * 320);
+  const w3 = Math.max(8, (diff / maxV) * 320);
+
+  finSvg.innerHTML = `
+    <rect x="14" y="14" width="512" height="162" rx="16" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="28" y="42" font-size="12.5" font-weight="800" fill="#1e293b">সরল মুনাফা (I = Pnr)</text>
+    <rect x="28" y="50" width="${w1.toFixed(1)}" height="24" rx="7" fill="#2563eb"/>
+    <text x="${(36 + w1).toFixed(1)}" y="67" font-size="13" font-weight="800" fill="#1d4ed8">${simp.toFixed(2)} টাকা</text>
+
+    <text x="28" y="98" font-size="12.5" font-weight="800" fill="#1e293b">চক্রবৃদ্ধি মুনাফা (C − P)</text>
+    <rect x="28" y="106" width="${w2.toFixed(1)}" height="24" rx="7" fill="#d97706"/>
+    <text x="${(36 + w2).toFixed(1)}" y="123" font-size="13" font-weight="800" fill="#b45309">${comp.toFixed(2)} টাকা</text>
+
+    <text x="28" y="158" font-size="13" font-weight="800" fill="#16a34a">পার্থক্য (চক্রবৃদ্ধি − সরল) = ${diff.toFixed(2)} টাকা</text>
+    <rect x="330" y="146" width="${Math.min(175, w3).toFixed(1)}" height="16" rx="5" fill="#16a34a"/>
+  `;
+  document.getElementById('finRead').innerHTML = `সরল সবৃদ্ধিমূল A = ${(P + simp).toFixed(2)} টাকা &nbsp;|&nbsp; চক্রবৃদ্ধি সবৃদ্ধিমূল C = ${(P + comp).toFixed(2)} টাকা &nbsp;|&nbsp; <b>পার্থক্য = ${diff.toFixed(2)} টাকা</b>`;
+}
+
+[slP, slR, slN].forEach(s => s.oninput = () => {
+  updFin(); finMoves++;
+  if (finMoves >= 3) L.star('l8-lab', 'সরল ও চক্রবৃদ্ধি মুনাফা ল্যাব');
+});
+function setPreset(btnId, P, R, N) {
+  document.getElementById(btnId).onclick = function() {
+    slP.value = P; slR.value = R; slN.value = N; updFin();
+    document.querySelectorAll('.pbtn').forEach(x => x.classList.remove('on'));
+    this.classList.add('on'); L.pop();
+    L.star('l8-lab', 'সরল ও চক্রবৃদ্ধি মুনাফা ল্যাব');
+  };
+}
+setPreset('prEx25', 8000, 5, 3);
+setPreset('prEx41', 15000, 6, 3);
+setPreset('prEx22', 625, 4, 2);
+updFin();
+
+L.solve(document.getElementById('solve8'), [
+  {
+    q: 'অনুশীলনী ৩.৫-এর ১৮ নং: একটি দ্রব্য x% ক্ষতিতে বিক্রির চেয়ে 3x% লাভে বিক্রি করলে 18x টাকা বেশি পাওয়া যায়। ক্রয়মূল্য কত টাকা?',
+    ans: 450,
+    hint: 'পার্থক্য = (3x − (−x))% = 4x% of C = 18x ⇒ 4C/100 = 18 ⇒ C = 450!'
+  },
+  {
+    q: 'অনুশীলনী ৩.৫-এর ২২ নং: 4% হার মুনাফায় কোনো টাকার 2 বছরের সরল ও চক্রবৃদ্ধি মুনাফার পার্থক্য 1 টাকা হলে মূলধন কত টাকা?',
+    ans: 625,
+    hint: '২ বছরের পার্থক্য = Pr² = P(4/100)² = P/625 = 1 ⇒ P = 625!'
+  },
+  {
+    q: 'অনুশীলনী ৩.৫-এর ২৫ নং: 5% হার মুনাফায় 8000 টাকার 3 বছরের সরল ও চক্রবৃদ্ধি মুনাফার পার্থক্য কত টাকা?',
+    ans: 61,
+    hint: 'সরল = 1200 টাকা, চক্রবৃদ্ধি = 8000(1.05)³ − 8000 = 1261 টাকা ⇒ পার্থক্য = 61 টাকা!'
+  },
+  {
+    q: 'সংক্ষিপ্ত ৬(গ) (পৃ. ৭৪): শতকরা বার্ষিক 5 টাকা হার সরল মুনাফায় কত টাকা 12 বছরে সবৃদ্ধিমূল 1280 টাকা হবে?',
+    ans: 800,
+    hint: 'A = P(1 + nr) = P(1 + 12 × 0.05) = 1.6P = 1280 ⇒ P = 1280/1.6 = 800!'
+  }
+], 'l8-solve', 'লাভ-ক্ষতি ও মুনাফা ড্রিল');
+
+L.quiz(document.getElementById('quiz8'), [
+  [
+    '১. (অনুশীলনী ৩.৫-এর ২৩) কোনো আসল ৩ বছরে সরল মুনাফাসহ 460 টাকা ও ৫ বছরে 600 টাকা হলে শতকরা মুনাফার হার কত?',
+    ['28%', '14%', '20%', '25%'],
+    '২ বছরের মুনাফা = 600 − 460 = 140 ⇒ ১ বছরের মুনাফা = 70 ⇒ ৩ বছরের 210 ⇒ আসল P = 460 − 210 = 250 ⇒ হার = (70/250)×100 = 28%!',
+    'আগে (৫ বছর − ৩ বছর) = ২ বছরের মুনাফা বের করে আসল P নির্ণয় করো!'
+  ],
+  [
+    '২. (অনুশীলনী ৩.৫-এর ২৪) শতকরা বার্ষিক 5 টাকা হার সরল মুনাফায় কত টাকা 13 বছরে সবৃদ্ধিমূল 990 টাকা হবে?',
+    ['600 টাকা', '650 টাকা', '550 টাকা', '700 টাকা'],
+    'P(1 + 13 × 0.05) = 1.65P = 990 ⇒ P = 990 / 1.65 = 600 টাকা!',
+    'A = P(1 + nr) সূত্রে n = 13, r = 5/100 বসাও।'
+  ],
+  [
+    '৩. (অনুশীলনী ৩.৫-এর ২১) একই হারে 300 টাকার 4 বছরের ও 400 টাকার 5 বছরের সরল মুনাফা একত্রে 128 টাকা হলে হার কত?',
+    ['4%', '5%', '6%', '3%'],
+    '300×4×r + 400×5×r = 3200r = 128 ⇒ r = 128/3200 = 0.04 = 4%!',
+    'মোট মুনাফা = (300×4 + 400×5)r = 3200r = 128 সমাধান করো।'
+  ],
+  [
+    '৪. (অনুশীলনী ৩.৫-এর ২০) একটি খাতা 36 টাকায় বিক্রয়ে যত ক্ষতি হলো, 72 টাকায় বিক্রয়ে তার দ্বিগুণ লাভ হতো। ক্রয়মূল্য কত?',
+    ['48 টাকা', '50 টাকা', '54 টাকা', '45 টাকা'],
+    '72 − C = 2(C − 36) ⇒ 3C = 144 ⇒ C = 48 টাকা!',
+    'ক্ষতি = C − 36 এবং লাভ = 72 − C; প্রশ্নমতে লাভ = 2 × ক্ষতি!'
+  ]
+], 'l8-quiz', 'লাভ-ক্ষতি ও মুনাফা কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

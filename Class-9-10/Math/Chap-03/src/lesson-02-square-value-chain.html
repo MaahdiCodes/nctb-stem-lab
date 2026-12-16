@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: মান নির্ণয় চেইন: x ± 1/x থেকে x² ও x⁴ — সাধারণ গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .crow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .cbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.9rem;
+  }
+  .cbtn:hover { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+  .cbtn.on, .cbtn.on:hover:not(:disabled) { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+  .chain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+  .cnode {
+    background: #fff; border: 2px solid #bfdbfe; border-radius: 16px;
+    padding: 12px; text-align: center;
+  }
+  .cnode b { display: block; font-size: 1.25rem; color: #1d4ed8; margin-top: 4px; font-family: "Fredoka", sans-serif; }
+  .cnode small { display: block; font-size: 0.8rem; color: #475569; margin-top: 4px; }
+  .rule-box {
+    background: #eff6ff; border-left: 5px solid #2563eb; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔗 পাতা ১ · x ± 1/x লাইভ মান নির্ণয় চেইন মেশিন (অনুশীলনী ৩.১-এর ৫, ৬, ৭)</span>
+  <h2>একবার বর্গ ⇒ <span class="m">x² + 1/x²</span> · দুবার বর্গ ⇒ <span class="m">x⁴ + 1/x⁴</span>!</h2>
+  <p>খেয়াল করো, <span class="m">x · (1/x) = 1</span> হয়ে কাটাকাটি হয়ে যায়! তাই:<br>
+  • <span class="m">x + 1/x = k</span> হলে → <b><span class="m">x² + 1/x² = k² − 2</span></b><br>
+  • <span class="m">x − 1/x = k</span> হলে → <b><span class="m">x² + 1/x² = k² + 2</span></b><br>
+  • এরপর আবার বর্গ করলে সবসময়: <b><span class="m">x⁴ + 1/x⁴ = (x² + 1/x²)² − 2</span></b>!</p>
+
+  <div class="lab-stage">
+    <div class="crow" id="chRow">
+      <button class="cbtn on" data-c="0">অনু. ৫: x − 1/x = 4</button>
+      <button class="cbtn" data-c="1">অনু. ৭: a + 1/a = 2</button>
+      <button class="cbtn" data-c="2">অনু. ৬: 2x + 2/x = 3</button>
+      <button class="cbtn" data-c="3">নমুনা ৩: x + 1/x = √3</button>
+      <button class="cbtn" data-c="4">সৃজনশীল ৫: x + 1/x = 3</button>
+    </div>
+
+    <svg id="chainSvg" viewBox="0 0 580 120" style="width:100%;max-width:580px;display:block;margin:0 auto">
+      <rect x="12" y="24" width="160" height="72" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="92" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">ধাপ ১ (প্রদত্ত)</text>
+      <text id="s1Txt" x="92" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#1d4ed8">x − 1/x = 4</text>
+
+      <line x1="176" y1="60" x2="206" y2="60" stroke="#2563eb" stroke-width="3"/>
+      <polygon points="210,60 201,54 201,66" fill="#2563eb"/>
+
+      <rect x="212" y="24" width="162" height="72" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+      <text x="293" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">ধাপ ২ (x² + 1/x²)</text>
+      <text id="s2Txt" x="293" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#5b21b6">4² + 2 = 18</text>
+
+      <line x1="378" y1="60" x2="408" y2="60" stroke="#7c3aed" stroke-width="3"/>
+      <polygon points="412,60 403,54 403,66" fill="#7c3aed"/>
+
+      <rect x="414" y="24" width="154" height="72" rx="16" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.5"/>
+      <text x="491" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">ধাপ ৩ (x⁴ + 1/x⁴)</text>
+      <text id="s3Txt" x="491" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#15803d">18² − 2 = 322</text>
+      <g id="chFx"></g>
+    </svg>
+
+    <p id="chNote" style="text-align:center;font-weight:700;color:#1e3a8a;margin:8px 0 0"></p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧩 পাতা ২ · বোর্ডের ৩টি বিশেষ কৌশল (উদা. ৭, ৮, ৯, ১০ ও অনুশীলনী ৩.১-এর ৮–১৫)</span>
+  <h2><span class="m">a⁴ + a²b² + b⁴</span>, <span class="m">8ab(a²+b²)</span> এবং ৩-পদের সূত্র!</h2>
+
+  <div class="rule-box">
+    <b>১. চতুর্ঘাত বিচ্ছেদ কৌশল (উদাহরণ ৭ ও অনুশীলনী ৩.১-এর ১৫):</b><br>
+    <span class="m">a⁴ + a²b² + b⁴ = (a² + b²)² − (ab)² = <b>(a² + ab + b²)(a² − ab + b²)</b></span>!<br>
+    অনুশীলনী ১৫-এ <span class="m">a⁴ + a²b² + b⁴ = 8</span> এবং <span class="m">a² + ab + b² = 4</span> হলে → <span class="m">a² − ab + b² = 8/4 = 2</span>!<br>
+    যোগ করে <span class="m">2(a² + b²) = 6 ⇒ <b>a² + b² = 3</b></span>; বিয়োগ করে <span class="m">2ab = 2 ⇒ <b>ab = 1</b></span>!
+  </div>
+
+  <div class="rule-box">
+    <b>২. গুণফল প্রমাণ (উদাহরণ ৮ ও অনুশীলনী ৩.১-এর ৮):</b><br>
+    <span class="m">8ab(a² + b²) = 4ab × 2(a² + b²) = [(a+b)² − (a−b)²][(a+b)² + (a−b)²] = <b>(a+b)⁴ − (a−b)⁴</b></span>!<br>
+    অনুশীলনী ৮-এ <span class="m">a+b = √7</span>, <span class="m">a−b = √5</span> বসালে: <span class="m">(7 − 5)(7 + 5) = 2 × 12 = <b>24</b></span> (মাত্র ২ লাইনে প্রমাণ!)।
+  </div>
+
+  <div class="rule-box">
+    <b>৩. তিন পদের বর্গ-চক্র (উদাহরণ ৯–১০ ও অনুশীলনী ৩.১-এর ৯–১১):</b><br>
+    • <span class="m">(a+b+c)² = a² + b² + c² + 2(ab + bc + ca)</span><br>
+    • <b><span class="m">(a−b)² + (b−c)² + (c−a)² = 2(a² + b² + c²) − 2(ab + bc + ca) = 3(a²+b²+c²) − (a+b+c)²</span></b>!<br>
+    অনুশীলনী ১১-তে <span class="m">a+b+c = 6</span>, <span class="m">a²+b²+c² = 14</span> বসালে: <span class="m">3(14) − 6² = 42 − 36 = <b>6</b></span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>অনুশীলনী ৩.১ মান নির্ণয় ড্রিল</h2>
+  <div id="solve2"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz2"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>একই সূত্র থেকে শর্টকাট বের করার দক্ষতা!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: a + 1/a = 2 হলে সব ঘাতের মান 2 হয় কেন?</summary>
+    <p><span class="m">a + 1/a = 2</span>-কে <span class="m">a</span> দিয়ে গুণ করলে <span class="m">a² − 2a + 1 = 0 ⇒ (a − 1)² = 0 ⇒ <b>a = 1</b></span>! তাই যেকোনো স্বাভাবিক ঘাত <span class="m">n</span>-এর জন্য <span class="m">aⁿ + 1/aⁿ = 1ⁿ + 1/1ⁿ = <b>2</b></span> (অনুশীলনী ৭-এর মজার রহস্য!)।</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৩.১-এর ৬ নং প্রশ্নে <span class="m">2x + 2/x = 3</span> দেওয়া আছে। সরাসরি বর্গ না করে আগে উভয় পক্ষকে <b><span class="m">2</span> দিয়ে ভাগ</b> করে নিলে অঙ্কটি কেন অনেক সহজ হয়ে যায়?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> উভয় পক্ষকে <span class="m">2</span> দিয়ে ভাগ করলে পাই <span class="m">x + 1/x = 3/2</span>। এখন সরাসরি <span class="m">x² + 1/x² = (x + 1/x)² − 2 = (3/2)² − 2 = 9/4 − 2 = <b>1/4</b></span>! (সরাসরি বর্গ করলে <span class="m">4(x² + 1/x²) + 8 = 9 ⇒ 4(x²+1/x²) = 1 ⇒ 1/4</span> — দুভাবেই একই উত্তর আসে, তবে আগে ভাগ করলে ভুলের ঝুঁকি কমে।)</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l2',
+  title: 'মান নির্ণয় চেইন: x ± 1/x থেকে x² ও x⁴',
+  tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ২ (পৃ. ৪৭–৪৯)',
+  color: '#2563eb',
+  maxStars: 3,
+  next: 'lesson-03-cubic-identities.html'
+});
+
+const CHAINS = [
+  { s1: 'x − 1/x = 4', s2: '4² + 2 = 18', s3: '18² − 2 = 322', note: 'অনুশীলনী ৩.১-এর ৫: বিয়োগ থেকে বর্গ করলে +2, এরপর যোগ থেকে বর্গ করলে −2 ⇒ 322 (প্রমাণিত)!' },
+  { s1: 'a + 1/a = 2', s2: '2² − 2 = 2', s3: '2² − 2 = 2', note: 'অনুশীলনী ৩.১-এর ৭: a² + 1/a² = 2 এবং a⁴ + 1/a⁴ = 2 — দুটোই সমান (আসলে a = 1)!' },
+  { s1: 'x + 1/x = 3/2', s2: '(3/2)² − 2 = 1/4', s3: '(1/4)² − 2 = −31/16', note: 'অনুশীলনী ৩.১-এর ৬: 2x + 2/x = 3 ⇒ x + 1/x = 3/2 ⇒ x² + 1/x² = 9/4 − 2 = 1/4!' },
+  { s1: 'x + 1/x = √3', s2: '(√3)² − 2 = 1', s3: '1² − 2 = −1', note: 'নমুনা প্রশ্ন ৩ (পৃ. ৭৪): x + 1/x = √3 হলে x² + 1/x² = 3 − 2 = 1!' },
+  { s1: 'x + 1/x = 3', s2: '3² − 2 = 7', s3: '7² − 2 = 47', note: 'সৃজনশীল ৫ (পৃ. ৭৪): p² + 1/p² = 7 হলে উল্টো পথে p + 1/p = √(7 + 2) = 3!' }
+];
+let chTried = new Set([0]);
+function showChain(i) {
+  const c = CHAINS[i];
+  document.querySelectorAll('#chRow .cbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('s1Txt').textContent = c.s1;
+  document.getElementById('s2Txt').textContent = c.s2;
+  document.getElementById('s3Txt').textContent = c.s3;
+  document.getElementById('chNote').textContent = c.note;
+}
+document.querySelectorAll('#chRow .cbtn').forEach(b => {
+  b.onclick = () => {
+    const i = +b.dataset.c;
+    showChain(i);
+    M.spark(document.getElementById('chFx'), 491, 60, { color: '#16a34a', count: 10 });
+    L.pop();
+    chTried.add(i);
+    if (chTried.size >= 4) L.star('l2-lab', 'মান নির্ণয় চেইন ল্যাব');
+  };
+});
+showChain(0);
+
+L.solve(document.getElementById('solve2'), [
+  {
+    q: 'অনুশীলনী ৩.১-এর ৯ নং: a + b + c = 9 এবং ab + bc + ca = 31 হলে a² + b² + c² এর মান কত?',
+    ans: 19,
+    hint: '(a+b+c)² − 2(ab+bc+ca) = 9² − 2(31) = 81 − 62!'
+  },
+  {
+    q: 'অনুশীলনী ৩.১-এর ১০ নং: a² + b² + c² = 9 এবং ab + bc + ca = 8 হলে (a + b + c)² এর মান কত?',
+    ans: 25,
+    hint: '9 + 2(8) = 9 + 16!'
+  },
+  {
+    q: 'অনুশীলনী ৩.১-এর ১১ নং: a + b + c = 6 এবং a² + b² + c² = 14 হলে (a−b)² + (b−c)² + (c−a)² = কত?',
+    ans: 6,
+    hint: '3(a²+b²+c²) − (a+b+c)² = 3(14) − 36 = 42 − 36!'
+  },
+  {
+    q: 'অনুশীলনী ৩.১-এর ১৫(ক): a⁴ + a²b² + b⁴ = 8 এবং a² + ab + b² = 4 হলে a² + b² এর মান কত?',
+    ans: 3,
+    hint: 'a² − ab + b² = 8/4 = 2; যোগ করলে 2(a²+b²) = 4 + 2 = 6!'
+  }
+], 'l2-solve', 'বর্গ মান নির্ণয় ড্রিল');
+
+L.quiz(document.getElementById('quiz2'), [
+  [
+    '১. (নমুনা প্রশ্ন ৩, পৃ. ৭৪) x + 1/x = √3 হলে x² + 1/x² এর মান কত?',
+    ['1', '2', '4', '0'],
+    'x² + 1/x² = (x + 1/x)² − 2 = (√3)² − 2 = 3 − 2 = 1!',
+    '(√3)² = 3 থেকে 2 বিয়োগ করো।'
+  ],
+  [
+    '২. (অনুশীলনী ৩.৫-এর ৭) a² + b² = 9 এবং ab = 3 হলে — (i) (a−b)²=3, (ii) (a+b)²=15, (iii) a²+b²+a²b²=18। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i, ii', 'i, iii', 'ii, iii'],
+    '(a−b)²=9−6=3 ✓; (a+b)²=9+6=15 ✓; a²+b²+(ab)²=9+3²=18 ✓ — তিনটিই সঠিক!',
+    'প্রতিটি রাশিতে a²+b²=9 এবং ab=3 বসিয়ে যাচাই করো!'
+  ],
+  [
+    '৩. (উদাহরণ ১০) a + b + c = 2 এবং ab + bc + ca = 1 হলে (a+b)² + (b+c)² + (c+a)² কত?',
+    ['6', '4', '8', '2'],
+    'রাশিটি = (a+b+c)² + (a²+b²+c²) = 2(a+b+c)² − 2(ab+bc+ca) = 2(4) − 2(1) = 6!',
+    '(a+b)²+(b+c)²+(c+a)² ভাঙলে 2(a²+b²+c²) + 2(ab+bc+ca) হয়।'
+  ],
+  [
+    '৪. (সংক্ষিপ্ত ৬ক, পৃ. ৭৪) a² + b² = 25 এবং ab = 12 হলে (a² − b²) এর মান কত?',
+    ['±7', '7', '±13', '1'],
+    '(a² − b²)² = (a² + b²)² − 4a²b² = 25² − 4(144) = 625 − 576 = 49 ⇒ a² − b² = ±7!',
+    '(a² − b²)² = (a² + b²)² − 4(ab)² সূত্রটি বসাও!'
+  ]
+], 'l2-quiz', 'মান নির্ণয় চেইন কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

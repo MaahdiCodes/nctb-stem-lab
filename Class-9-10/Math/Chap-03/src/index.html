@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সাধারণ গণিত অধ্যায় ৩: বীজগাণিতিক রাশি</title>
+<!--#common-->
+<style>
+  body { padding-bottom: 48px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 16px 14px 40px; }
+  .top-crumb { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .crumb-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 12px;
+    background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none;
+    font-weight: 700; font-size: 0.86rem; box-shadow: 0 2px 0 var(--line);
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .crumb-link:hover { border-color: #0f766e; background: #f0fdfa; color: #115e59; }
+
+  .hero-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 52%, #eff6ff 100%);
+    border-radius: 28px; padding: 24px 22px 22px; border: 2px solid rgba(15, 118, 110, 0.24);
+    box-shadow: var(--shadow); text-align: center;
+  }
+  .hero-art { width: 268px; height: 96px; margin: 0 auto 4px; }
+  .hero-card h1 {
+    font-size: 1.82rem; margin: 4px 0 4px; line-height: 1.25;
+    background: linear-gradient(90deg, #0f766e, #2563eb, #7c3aed);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); margin: 0 0 14px; font-size: 1rem; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 16px; }
+  .stat-pill { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 8px; box-shadow: 0 3px 0 #ccfbf1; }
+  .stat-pill b { display: block; font-size: 1.14rem; color: var(--ink); font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .stat-pill small { color: var(--muted); font-size: 0.78rem; }
+
+  .foundation-box { background: #fff; border: 1.5px solid #99f6e4; border-radius: 18px; padding: 12px 14px; text-align: left; margin-bottom: 16px; }
+  .foundation-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+
+  .go-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 18px;
+    background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff; font-weight: 700; font-size: 1.04rem;
+    text-decoration: none; box-shadow: 0 5px 0 #115e59, 0 10px 24px rgba(15, 118, 110, 0.25);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .go-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .go-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #115e59; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 4px 10px; gap: 8px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: 1.18rem; color: var(--ink); }
+  .sec-head span { font-size: 0.85rem; color: var(--muted); }
+
+  .path { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+  .tile {
+    display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 12px;
+    padding: 13px 14px; border-radius: 20px; background: #fff; text-decoration: none;
+    color: var(--ink); border: 2px solid var(--line); border-left: 6px solid var(--tc);
+    box-shadow: 0 4px 0 #e2e8f0; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .tile:hover, .tile:focus { transform: translateY(-3px); border-color: var(--tc); box-shadow: 0 7px 0 #e2e8f0; outline: none; }
+  .tile.done { background: linear-gradient(135deg, #ffffff 70%, #f0fdf4 100%); border-color: #86efac; border-left-color: #16a34a; }
+  .medallion {
+    width: 54px; height: 54px; border-radius: 16px;
+    background: var(--tc-soft, #f0fdfa); border: 2px solid var(--tc-ring, #99f6e4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 1.38rem; line-height: 1;
+  }
+  .medallion i { font-style: normal; font-size: 0.68rem; font-weight: 800; color: var(--tc); margin-top: 2px; font-family: "Hind Siliguri", sans-serif; }
+  .tile b { display: block; font-size: 0.98rem; line-height: 1.3; margin-bottom: 3px; font-family: "Hind Siliguri", sans-serif; }
+  .tile small { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.42; }
+  .st { font-size: 0.82rem; font-weight: 800; color: #92400e; background: #fef3c7; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+
+  .foot { margin-top: 26px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  #reset { margin-top: 8px; padding: 7px 14px; border-radius: 12px; border: 1.5px solid #fecaca; background: #fef2f2; color: #b91c1c; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-crumb">
+    <a class="crumb-link" href="../index.html">← সাধারণ গণিত অধ্যায় তালিকা</a>
+    <span style="font-size:0.84rem;color:var(--muted);font-weight:700">নবম-দশম শ্রেণি · সাধারণ গণিত অধ্যায় ৩</span>
+  </div>
+
+  <div class="hero-card">
+    <svg class="hero-art" viewBox="0 0 268 96" aria-hidden="true">
+      <!-- (a+b)^2 geometric tiles -->
+      <rect x="18" y="12" width="46" height="46" rx="6" fill="#0f766e"/>
+      <text x="41" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">a²</text>
+      <rect x="67" y="12" width="24" height="46" rx="5" fill="#2563eb"/>
+      <text x="79" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">ab</text>
+      <rect x="18" y="61" width="46" height="24" rx="5" fill="#2563eb"/>
+      <text x="41" y="77" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">ab</text>
+      <rect x="67" y="61" width="24" height="24" rx="5" fill="#7c3aed"/>
+      <text x="79" y="77" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">b²</text>
+      <!-- Formula Badges -->
+      <rect x="108" y="12" width="146" height="24" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+      <text x="181" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59">(a+b)² = a² + 2ab + b²</text>
+      <rect x="108" y="40" width="146" height="22" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="181" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">a³±b³ · f(a)=0 উৎপাদক</text>
+      <rect x="108" y="66" width="146" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+      <text x="181" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">কাজ · নৌকা · মুনাফা C=P(1+r)ⁿ</text>
+    </svg>
+
+    <h1>অধ্যায় ৩: বীজগাণিতিক রাশি</h1>
+    <p class="hero-sub">নবম-দশম শ্রেণি · সাধারণ গণিত (পৃষ্ঠা ৪৩–৭৪) · বর্গ-ঘন সূত্র, x±1/x চেইন, মধ্যপদ, ভাগশেষ উপপাদ্য ও বাস্তব সমস্যার ৯টি ইন্টারঅ্যাকটিভ পাঠ!</p>
+
+    <div class="stats-row">
+      <div class="stat-pill"><b id="total">⭐ ০</b><small>মোট অর্জিত তারা</small></div>
+      <div class="stat-pill"><b id="doneCount">০ / ৯</b><small>পাঠ সম্পন্ন</small></div>
+      <div class="stat-pill"><b id="rank">🌱 নবীন গণিতবিদ</b><small>তোমার পদবি</small></div>
+    </div>
+
+    <div class="foundation-box">
+      <div class="foundation-top">
+        <span>🚀 অধ্যায়ের অগ্রগতি মিটার</span>
+        <span id="foundPct" style="color:#0f766e">০%</span>
+      </div>
+      <div class="meter"><i id="foundBar" style="width:0%"></i></div>
+    </div>
+
+    <div class="hub-actions">
+      <a class="go-btn" id="go" href="lesson-01-square-identities.html">▶ শুরু করো: পাঠ ১</a>
+      <a class="rapid-btn" href="lesson-09-practice.html">⚡ ৩-মিনিট বেসিক চেক</a>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>🧱 ধাপ ১: বর্গ ও ঘন সূত্রাবলি এবং মান নির্ণয় (৪টি পাঠ)</h2>
+    <span>পৃষ্ঠা ৪৩–৫৪ · অনুশীলনী ৩.১ ও ৩.২ — ক্ষেত্রফল টাইলস, x±1/x চেইন, ঘন ও ঘাত-৫/৬</span>
+  </div>
+  <div class="path" id="g1"></div>
+
+  <div class="sec-head">
+    <h2>🧩 ধাপ ২: উৎপাদকে বিশ্লেষণ ও বাস্তব সমস্যা (৪টি পাঠ)</h2>
+    <span>পৃষ্ঠা ৫৫–৭৩ · অনুশীলনী ৩.৩, ৩.৪ ও ৩.৫ — মধ্যপদ, ভাগশেষ উপপাদ্য, কাজ-নৌকা-নল ও মুনাফা</span>
+  </div>
+  <div class="path" id="g2"></div>
+
+  <div class="sec-head">
+    <h2>🏆 ধাপ ৩: অনুশীলনী ৩.১–৩.৫ ও বোর্ড প্রস্তুতি</h2>
+    <span>পৃষ্ঠা ৭১–৭৪ · ⚡ ৩-মিনিট বেসিক চেক, বইয়ের সব ১২ MCQ, সৃজনশীল, সংক্ষিপ্ত ও ফ্ল্যাশকার্ড</span>
+  </div>
+  <div class="path" id="g3"></div>
+
+  <div class="foot">
+    <p>প্রতিটি পাঠে ভিজ্যুয়াল ল্যাব চালাও, নিজে অঙ্ক কষো আর ⭐ জিতে নাও!</p>
+    <button id="reset">↺ সব অগ্রগতি মুছে নতুন করে শুরু</button>
+  </div>
+</div>
+
+<script>
+const PREFIX = window.NCTB_CHAPTER.storagePrefix;
+const LESSONS = [
+  [1, 'l1', 'lesson-01-square-identities.html', '🟦', 'বর্গ সূত্রাবলি ও জ্যামিতিক ক্ষেত্রফল টাইলস', '(a±b)², a²−b², (a+b+c)² ও ab দুটি বর্গের অন্তররূপে প্রকাশ — লাইভ এরিয়া টাইলস (অনু. ৩.১)!', '#0f766e'],
+  [1, 'l2', 'lesson-02-square-value-chain.html', '🔗', 'মান নির্ণয় চেইন: x ± 1/x থেকে x² ও x⁴', 'x−1/x=4 ⇒ x⁴+1/x⁴=322, 8ab(a²+b²), a⁴+a²b²+b⁴ এবং ৩-পদের মান নির্ণয় (অনু. ৩.১)।', '#2563eb'],
+  [1, 'l3', 'lesson-03-cubic-identities.html', '🧊', 'ঘন সূত্রাবলি ও a³ ± b³ মান নির্ণয়', '(a±b)³, a³±b³ অনুসিদ্ধান্ত, সরলীকরণ ও a+b+c=0 ⇒ a³+b³+c³=3abc প্রমাণ (অনু. ৩.২)।', '#7c3aed'],
+  [1, 'l4', 'lesson-04-radical-power5-chain.html', '⚡', 'করণী (√3+√2), x³±1/x³ ও x⁵±1/x⁵ মাস্টার চেইন', '1/a নির্ণয়ের অনুবন্ধী কৌশল এবং x⁵+1/x⁵ ও x⁶+1/x⁶ সুপার বোর্ড সৃজনশীল (অনু. ৩.২, পৃ. ৭৪)!', '#db2777'],
+  [2, 'l5', 'lesson-05-factorization-middle-term.html', '🧩', 'উৎপাদকে বিশ্লেষণ ও মধ্যপদ বিভক্তিকরণ', 'কমন, পূর্ণবর্গ, a⁴+64b⁴ কৌশল, x²+px+q ও ax²+bx+c লাইভ মধ্যপদ ফ্যাক্টরাইজার (অনু. ৩.৩)।', '#0284c7'],
+  [2, 'l6', 'lesson-06-remainder-factor-theorem.html', '🎯', 'ভাগশেষ উপপাদ্য, উৎপাদক উপপাদ্য ও শূন্যায়ন পদ্ধতি', 'ভাগ না করে ভাগশেষ f(a) ও f(−b/a) এবং শূন্যায়ন (Vanishing Method) রুট স্ক্যানার (অনু. ৩.৪)।', '#16a34a'],
+  [2, 'l7', 'lesson-07-work-boat-pipe.html', '🚤', 'বাস্তব সমস্যা ১: চাঁদা, কাজ-সময়, নৌকা ও নল-চৌবাচ্চা', 'W=qnx, স্রোতের অনুকূল-প্রতিকূল (u±v) ও নল-চৌবাচ্চা (Q₀±qt) লাইভ সিমুলেটর (অনু. ৩.৫)।', '#ea580c'],
+  [2, 'l8', 'lesson-08-profit-interest-vat.html', '💰', 'বাস্তব সমস্যা ২: লাভ-ক্ষতি, সরল-চক্রবৃদ্ধি মুনাফা ও ভ্যাট', 'S=C(1±r), I=Pnr বনাম C=P(1+r)ⁿ তুলনামূলক গ্রাফ এবং ভ্যাট ও ২-বছরের পার্থক্য সূত্র (অনু. ৩.৫)।', '#d97706'],
+  [3, 'l9', 'lesson-09-practice.html', '🏆', 'অনুশীলনী ৩.১–৩.৫ ও বোর্ড সৃজনশীল প্রস্তুতি', '⚡ ৩-মিনিট বেসিক চেক, বইয়ের সব ১২ MCQ, সৃজনশীল ৫ ও ১৭, সংক্ষিপ্ত ৬ ও ১২টি ফ্ল্যাশকার্ড।', '#059669']
+];
+
+const BN = L.BN;
+let total = 0, doneLessons = 0, firstOpen = null;
+
+LESSONS.forEach(([g, id, href, emo, name, desc, col], i) => {
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem(PREFIX + id) || '[]'); } catch (e) {}
+  const done = got.includes('done'), stars = got.filter(x => x !== 'done').length;
+  total += stars;
+  if (done) doneLessons++;
+  if (!done && !firstOpen) firstOpen = [href, i + 1, name];
+
+  const a = document.createElement('a');
+  a.href = href;
+  a.className = 'tile' + (done ? ' done' : '');
+  a.style.setProperty('--tc', col);
+  a.style.setProperty('--tc-soft', L.mix(col, '#ffffff', 0.88));
+  a.style.setProperty('--tc-ring', L.mix(col, '#ffffff', 0.62));
+  a.innerHTML = `
+    <span class="medallion">${emo}<i>${BN(i + 1)}</i></span>
+    <span><b>পাঠ ${BN(i + 1)}: ${name}</b><small>${desc}</small></span>
+    <span class="st">${done ? '✅ ' : ''}⭐ ${BN(stars)}</span>
+  `;
+  document.getElementById('g' + g).append(a);
+});
+
+document.getElementById('total').textContent = '⭐ ' + BN(total);
+document.getElementById('doneCount').textContent = `${BN(doneLessons)} / ${BN(LESSONS.length)}`;
+const pct = Math.round((doneLessons / LESSONS.length) * 100);
+document.getElementById('foundPct').textContent = BN(pct) + '%';
+requestAnimationFrame(() => { document.getElementById('foundBar').style.width = pct + '%'; });
+
+const rank = total >= 22 ? '🏆 বীজগণিত মাস্টার' : total >= 14 ? '📐 রাশি-বিশেষজ্ঞ' : total >= 5 ? '🧩 কৌতূহলী অভিযাত্রী' : '🌱 নবীন গণিতবিদ';
+document.getElementById('rank').textContent = rank;
+
+const go = document.getElementById('go');
+if (firstOpen) {
+  go.href = firstOpen[0];
+  go.textContent = (firstOpen[1] === 1 ? '▶ শুরু করো: ' : '▶ চালিয়ে যাও: ') + `পাঠ ${BN(firstOpen[1])} — ${firstOpen[2]}`;
+} else {
+  go.href = 'lesson-09-practice.html';
+  go.textContent = '🏆 সব শেষ! আবার রিভিশন দাও';
+}
+
+const reset = document.getElementById('reset');
+let armed = false;
+reset.onclick = () => {
+  if (!armed) {
+    armed = true;
+    reset.textContent = '⚠️ সব ⭐ আর ✅ মুছে যাবে। নিশ্চিত হলে আবার চাপো';
+    setTimeout(() => { armed = false; reset.textContent = '↺ সব অগ্রগতি মুছে নতুন করে শুরু'; }, 4000);
+    return;
+  }
+  try { Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: উৎপাদকে বিশ্লেষণ ও মধ্যপদ বিভক্তিকরণ — সাধারণ গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .frow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .fbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .fbtn:hover { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+  .fbtn.on, .fbtn.on:hover:not(:disabled) { background: #0284c7; border-color: #0369a1; color: #fff; }
+  .pair-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+  .pchip {
+    padding: 7px 12px; border-radius: 12px; font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Noto Sans Bengali", sans-serif;
+    border: 2px solid #cbd5e1; background: #fff; color: #334155;
+  }
+  .pchip:hover { border-color: #0284c7; background: #f0f9ff; }
+  .pchip.hit, .pchip.hit:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .pchip.miss, .pchip.miss:hover:not(:disabled) { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .rule-box {
+    background: #f0f9ff; border-left: 5px solid #0284c7; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .steps-card { background: #fff; border: 2px solid #bae6fd; border-radius: 14px; padding: 12px 15px; margin-top: 10px; line-height: 1.78; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧩 পাতা ১ · ইন্টারঅ্যাকটিভ মধ্যপদ বিভক্তিকরণ ল্যাব (পৃ. ৫৬, অনুশীলনী ৩.৩)</span>
+  <h2>গুণফল = <span class="m">ac</span>, আর যোগফল = <span class="m">b</span> — সঠিক জোড়াটি ধরো!</h2>
+  <p><span class="m">ax² + bx + c</span> আকারের দ্বিঘাত বহুপদীকে উৎপাদকে বিশ্লেষণ করতে হলে প্রথমে <b>প্রান্তদ্বয়ের গুণফল <span class="m">a × c</span></b> বের করতে হয়, তারপর এমন দুটি সংখ্যা <span class="m">p, q</span> খুঁজতে হয় যেন <b><span class="m">p × q = ac</span></b> এবং <b><span class="m">p + q = b</span></b> হয়!</p>
+
+  <div class="lab-stage">
+    <div class="frow" id="mtRow">
+      <button class="fbtn on" data-m="0">উদা. ২৪: x² + 12x + 35</button>
+      <button class="fbtn" data-m="1">উদা. ২৫: x² + x − 20</button>
+      <button class="fbtn" data-m="2">উদা. ২৬: 3x² − x − 14</button>
+      <button class="fbtn" data-m="3">অনু. ৯: x² + 13x + 36</button>
+      <button class="fbtn" data-m="4">সৃজনশীল ৫(ক): a⁴ − 7a² − 18</button>
+    </div>
+
+    <div style="text-align:center;margin:6px 0">
+      <div id="mtPoly" class="m" style="font-size:1.25rem;font-weight:800;color:#0c4a6e"></div>
+      <div id="mtTarget" style="font-size:0.92rem;font-weight:700;color:#0369a1;margin-top:3px"></div>
+    </div>
+
+    <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin:6px 0">নিচের গুণনীয়ক জোড়াগুলো থেকে সঠিক (p, q) জোড়ায় ক্লিক করো:</p>
+    <div class="pair-grid" id="pairGrid"></div>
+    <div class="steps-card" id="mtSteps">সঠিক জোড়াটি বেছে নিলে সম্পূর্ণ উৎপাদকে বিশ্লেষণ দেখা যাবে!</div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔥 পাতা ২ · অনুশীলনী ৩.৩-এর ৫টি বিশেষ বোর্ড কৌশল (পৃ. ৫৫–৫৯)</span>
+  <h2>মধ্যপদ ছাড়াও যে ৫টি প্যাটার্ন পরীক্ষায় বারবার আসে!</h2>
+
+  <div class="rule-box">
+    <b>১. চতুর্ঘাত পূর্ণবর্গ + বিয়োগ (উদা. ২৩ ও অনু. ৩, ৪, ১৫):</b><br>
+    • <span class="m">a⁴ + 64b⁴ = (a² + 8b²)² − (4ab)² = <b>(a² + 4ab + 8b²)(a² − 4ab + 8b²)</b></span><br>
+    • <span class="m">a⁴ − 27a² + 1 = (a² − 1)² − 25a² = <b>(a² + 5a − 1)(a² − 5a − 1)</b></span> (অনু. ৩.৩-এর ৩!)<br>
+    • <span class="m">p⁴ + p² + 1 = (p² + 1)² − p² = <b>(p² + p + 1)(p² − p + 1)</b></span> (অনু. ৩.৫-এর ৩ MCQ!)
+  </div>
+
+  <div class="rule-box">
+    <b>২. ষষ্ঠ ঘাত <span class="m">a⁶ − 64</span> (উদাহরণ ২৮খ ও অনুশীলনী ২৪):</b><br>
+    <span class="m">a⁶ − 64 = (a³)² − 8² = (a³ + 8)(a³ − 8) = <b>(a + 2)(a − 2)(a² − 2a + 4)(a² + 2a + 4)</b></span>!
+  </div>
+
+  <div class="rule-box">
+    <b>৩. চারটি ক্রমিক উৎপাদকের জোড় (অনুশীলনী ৩.৩-এর ২৭ ও ২৮):</b><br>
+    <span class="m">(x+2)(x+3)(x+4)(x+5) − 48</span>: এখানে প্রথম-চতুর্থ ও দ্বিতীয়-তৃতীয় জোড়া বাঁধো (<span class="m">2+5 = 3+4 = 7</span>)!<br>
+    <span class="m">= (x²+7x+10)(x²+7x+12) − 48</span>; ধরি <span class="m">x²+7x = p</span> ⇒ <span class="m">(p+10)(p+12)−48 = p²+22p+72 = (p+4)(p+18) = <b>(x²+7x+4)(x²+7x+18)</b></span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>উৎপাদকে বিশ্লেষণ ড্রিল</h2>
+  <div id="solve5"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz5"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>ভগ্নাংশ সহগের উৎপাদক ও অখণ্ড রূপ!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভগ্নাংশ কমন নেওয়ার কৌশল (পৃ. ৫৮, কাজ ক–খ)</summary>
+    <p><span class="m">a³ + 1/27 = (1/27)(27a³ + 1) = (1/27)(3a + 1)(9a² − 3a + 1)</span> — এখানে চলক-সম্বলিত উৎপাদকগুলোর সহগ পূর্ণসংখ্যা হয়ে গেল! একইভাবে <span class="m">(1/2)x² + (7/6)x + 1/3 = (1/6)(3x² + 7x + 2) = (1/6)(3x + 1)(x + 2)</span>।</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p><span class="m">x² + px + q</span>-এ যখন ধ্রুবক পদ <span class="m">q</span> <b>ধনাত্মক</b> হয় (যেমন <span class="m">+36</span>) আর যখন <b>ঋণাত্মক</b> হয় (যেমন <span class="m">−20</span>), তখন দুটি মধ্যপদের চিহ্ন কেমন হয়?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">q &gt; 0</span> হলে দুটি উৎপাদক সংখ্যার চিহ্ন <b>একই</b> হবে (উভয়ই <span class="m">+</span> অথবা উভয়ই <span class="m">−</span>, মাঝের <span class="m">p</span>-এর চিহ্ন অনুযায়ী) এবং তাদের যোগফল <span class="m">|p|</span> হবে। আর <span class="m">q &lt; 0</span> হলে সংখ্যা দুটির চিহ্ন <b>বিপরীত</b> হবে (একটি <span class="m">+</span>, অন্যটি <span class="m">−</span>; বড়টির চিহ্ন <span class="m">p</span>-এর মতো) এবং তাদের বিয়োগফল <span class="m">|p|</span> হবে!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l5',
+  title: 'উৎপাদকে বিশ্লেষণ ও মধ্যপদ বিভক্তিকরণ',
+  tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৫ (পৃ. ৫৫–৫৯)',
+  color: '#0284c7',
+  maxStars: 3,
+  next: 'lesson-06-remainder-factor-theorem.html'
+});
+
+const MTS = [
+  {
+    poly: 'x² + 12x + 35', ac: 35, b: 12,
+    pairs: [[1, 35], [5, 7], [-5, -7]],
+    ansIdx: 1,
+    steps: 'x² + 5x + 7x + 35 = x(x + 5) + 7(x + 5) = <b>(x + 5)(x + 7)</b>'
+  },
+  {
+    poly: 'x² + x − 20', ac: -20, b: 1,
+    pairs: [[10, -2], [-5, 4], [5, -4], [20, -1]],
+    ansIdx: 2,
+    steps: 'x² + 5x − 4x − 20 = x(x + 5) − 4(x + 5) = <b>(x + 5)(x − 4)</b>'
+  },
+  {
+    poly: '3x² − x − 14', ac: -42, b: -1,
+    pairs: [[-7, 6], [7, -6], [-14, 3], [-21, 2]],
+    ansIdx: 0,
+    steps: '3x² − 7x + 6x − 14 = x(3x − 7) + 2(3x − 7) = <b>(3x − 7)(x + 2)</b>'
+  },
+  {
+    poly: 'x² + 13x + 36', ac: 36, b: 13,
+    pairs: [[6, 6], [4, 9], [3, 12], [2, 18]],
+    ansIdx: 1,
+    steps: 'x² + 4x + 9x + 36 = x(x + 4) + 9(x + 4) = <b>(x + 4)(x + 9)</b>'
+  },
+  {
+    poly: 'a⁴ − 7a² − 18', ac: -18, b: -7,
+    pairs: [[9, -2], [-9, 2], [-6, 3], [-18, 1]],
+    ansIdx: 1,
+    steps: 'a⁴ − 9a² + 2a² − 18 = (a² − 9)(a² + 2) = <b>(a + 3)(a − 3)(a² + 2)</b>!'
+  }
+];
+
+let curMt = 0, solvedMt = new Set();
+function renderMt(i) {
+  curMt = i;
+  const m = MTS[i];
+  document.querySelectorAll('#mtRow .fbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('mtPoly').textContent = m.poly;
+  document.getElementById('mtTarget').textContent = `খোঁজো: গুণফল (ac) = ${m.ac} এবং যোগফল (b) = ${m.b}`;
+  document.getElementById('mtSteps').innerHTML = 'সঠিক জোড়াটি বেছে নাও!';
+  const pg = document.getElementById('pairGrid');
+  pg.innerHTML = '';
+  m.pairs.forEach(([p, q], idx) => {
+    const b = document.createElement('button');
+    b.className = 'pchip';
+    b.textContent = `(${p}, ${q})  [যোগফল = ${p + q}]`;
+    b.onclick = () => {
+      if (idx === m.ansIdx) {
+        b.classList.add('hit');
+        document.getElementById('mtSteps').innerHTML = `<span class="m">✅ দারুণ! ${m.steps}</span>`;
+        L.good();
+        solvedMt.add(i);
+        if (solvedMt.size >= 3) L.star('l5-lab', 'মধ্যপদ ফ্যাক্টরাইজার ল্যাব');
+      } else {
+        b.classList.add('miss');
+        L.bad();
+        document.getElementById('mtSteps').innerHTML = `❌ (${p}) + (${q}) = ${p + q} ≠ ${m.b}। আবার চেষ্টা করো!`;
+      }
+    };
+    pg.append(b);
+  });
+}
+document.querySelectorAll('#mtRow .fbtn').forEach(b => { b.onclick = () => { renderMt(+b.dataset.m); L.pop(); }; });
+renderMt(0);
+
+L.solve(document.getElementById('solve5'), [
+  {
+    q: 'অনুশীলনী ৩.৩-এর ১১ নং: a² − 30a + 216 = (a − 18)(a − k) হলে k-এর মান কত?',
+    ans: 12,
+    hint: '18 + k = 30 এবং 18 × k = 216!'
+  },
+  {
+    q: 'অনুশীলনী ৩.৩-এর ১৩ নং: x² − 37x − 650 = (x + 13)(x − k) হলে k-এর মান কত?',
+    ans: 50,
+    hint: '650 ÷ 13 = 50 এবং 13 − 50 = −37!'
+  },
+  {
+    q: 'অনুশীলনী ৩.৫-এর ৫ নং: f(x) = x² − 5x + 6 এবং f(x) = 0 হলে x-এর বৃহত্তম মান কত?',
+    ans: 3,
+    hint: 'x² − 5x + 6 = (x − 2)(x − 3) = 0 ⇒ x = 2 বা 3!'
+  },
+  {
+    q: 'উদাহরণ ২৭: 8x³ + 36x²y + 54xy² + 27y³ = (2x + ky)³ হলে k-এর মান কত?',
+    ans: 3,
+    hint: '27y³ = (3y)³!'
+  }
+], 'l5-solve', 'মধ্যপদ উৎপাদক ড্রিল');
+
+L.quiz(document.getElementById('quiz5'), [
+  [
+    '১. (অনুশীলনী ৩.৫-এর ৩) p⁴ + p² + 1 এর উৎপাদকে বিশ্লেষিত রূপ নিচের কোনটি?',
+    ['(p² + p + 1)(p² − p + 1)', '(p² − p + 1)(p² + p − 1)', '(p² − p − 1)(p² + p + 1)', '(p² + p + 1)(p² + p + 1)'],
+    'p⁴ + 2p² + 1 − p² = (p² + 1)² − p² = (p² + p + 1)(p² − p + 1)!',
+    '(p² + 1)² − p² আকারে সাজিয়ে a² − b² সূত্র বসাও!'
+  ],
+  [
+    '২. (অনুশীলনী ৩.৩-এর ১০) x⁴ + x² − 20 এর সম্পূর্ণ উৎপাদক কোনটি?',
+    ['(x + 2)(x − 2)(x² + 5)', '(x² + 4)(x² − 5)', '(x + 5)(x − 4)', '(x² − 4)(x² − 5)'],
+    'x⁴ + 5x² − 4x² − 20 = (x² + 5)(x² − 4) = (x + 2)(x − 2)(x² + 5)!',
+    'x² − 4 কে আরও ভেঙে (x+2)(x−2) করতে ভুলবে না!'
+  ],
+  [
+    '৩. (অনুশীলনী ৩.৩-এর ১৬) ax² + (a² + 1)x + a এর উৎপাদক কোনটি?',
+    ['(x + a)(ax + 1)', '(ax + a)(x + 1)', '(x − a)(ax − 1)', '(x + 1)(a²x + a)'],
+    'ax² + a²x + x + a = ax(x + a) + 1(x + a) = (x + a)(ax + 1)!',
+    'বন্ধনী খুলে প্রথম দুটি ও শেষ দুটি পদ থেকে কমন নাও।'
+  ],
+  [
+    '৪. (পৃ. ৫৬ কাজ গ) 12x² + 17x + 6 এর উৎপাদক কোনটি?',
+    ['(3x + 2)(4x + 3)', '(6x + 1)(2x + 6)', '(3x + 3)(4x + 2)', '(12x + 1)(x + 6)'],
+    'ac = 72 = 8 × 9 এবং 8 + 9 = 17 ⇒ 12x² + 8x + 9x + 6 = 4x(3x+2) + 3(3x+2) = (3x+2)(4x+3)!',
+    '12 × 6 = 72; কোন দুটি গুণনীয়কের যোগফল 17?'
+  ]
+], 'l5-quiz', 'উৎপাদকে বিশ্লেষণ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

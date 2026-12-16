@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: ভাগশেষ উপপাদ্য, উৎপাদক উপপাদ্য ও শূন্যায়ন পদ্ধতি — সাধারণ গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .vrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .vbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .vbtn:hover { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+  .vbtn.on, .vbtn.on:hover:not(:disabled) { background: #16a34a; border-color: #15803d; color: #fff; }
+  .cand-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 10px 0; }
+  .rbtn {
+    padding: 7px 12px; border-radius: 11px; border: 2px solid #cbd5e1;
+    background: #fff; color: #1e293b; font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", sans-serif;
+  }
+  .rbtn:hover { border-color: #16a34a; background: #f0fdf4; }
+  .rbtn.zero, .rbtn.zero:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .rbtn.nz, .rbtn.nz:hover:not(:disabled) { background: #fee2e2; border-color: #fecaca; color: #991b1b; }
+  .rule-box {
+    background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .van-out { background: #fff; border: 2px solid #86efac; border-radius: 14px; padding: 12px 15px; margin-top: 10px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🎯 পাতা ১ · ভাগশেষ উপপাদ্য ও উৎপাদক উপপাদ্য (পৃ. ৫৯–৬১)</span>
+  <h2>দীর্ঘ ভাগ না করেই এক সেকেন্ডে ভাগশেষ বের করো!</h2>
+  <p>আমরা জানি, <b>ভাজ্য = ভাজক × ভাগফল + ভাগশেষ</b> ⇒ <span class="m">f(x) = (x − a)·h(x) + r</span>। উভয় পক্ষে <span class="m">x = a</span> বসালে <span class="m">(a − a) = 0</span> হয়ে পুরো ভাগফল উধাও হয়ে যায় এবং থাকে শুধু <b><span class="m">f(a) = r</span></b>!</p>
+
+  <div class="rule-box">
+    <b>📌 ৩টি সোনালি উপপাদ্য (পৃ. ৫৯–৬১):</b><br>
+    1. <b>ভাগশেষ উপপাদ্য (Remainder Theorem):</b> <span class="m">f(x)</span>-কে <span class="m">(x − a)</span> দ্বারা ভাগ করলে ভাগশেষ = <b><span class="m">f(a)</span></b>।<br>
+    2. <b>প্রতিজ্ঞা ১২:</b> <span class="m">f(x)</span>-কে <span class="m">(ax + b)</span> দ্বারা ভাগ করলে ভাগশেষ = <b><span class="m">f(−b/a)</span></b> (যেখানে <span class="m">a ≠ 0</span>)।<br>
+    3. <b>উৎপাদক উপপাদ্য (Factor Theorem / শূন্যায়ন পদ্ধতি):</b> <b><span class="m">f(a) = 0 ⇔ (x − a)</span></b> হলো <span class="m">f(x)</span>-এর একটি উৎপাদক! এবং <b><span class="m">f(−b/a) = 0 ⇔ (ax + b)</span></b> একটি উৎপাদক!
+  </div>
+
+  <p><b>উদাহরণ ৩৩(ক):</b> <span class="m">g(a) = a³ + a² + 10a − 8</span>-কে <span class="m">(a − 2)</span> দ্বারা ভাগ করলে ভাগশেষ = <span class="m">g(2) = 8 + 4 + 20 − 8 = <b>24</b></span>!</p>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · ইন্টারঅ্যাকটিভ শূন্যায়ন (Vanishing Method) রুট স্ক্যানার (পৃ. ৬১–৬৩, অনু. ৩.৪)</span>
+  <h2>কোন মান বসালে <span class="m">f(x) = 0</span> হয়? খুঁজে বের করো!</h2>
+  <p>ধ্রুবক পদের গুণনীয়কগুলো (<span class="m">±1, ±2, ±3, …</span>) বসিয়ে দেখো কোনটিতে <span class="m">f(x)</span> ঠিক <b>শূন্য</b> হয়! শূন্য পেলেই প্রথম উৎপাদক হাতে চলে আসবে, আর ৩ লাইনের "শূন্যায়ন পদ্ধতিতে" পুরো বহুপদী ভেঙে যাবে!</p>
+
+  <div class="lab-stage">
+    <div class="vrow" id="vanRow">
+      <button class="vbtn on" data-v="0">উদা. ৩০: x³ − x − 6</button>
+      <button class="vbtn" data-v="1">অনু. ৩: x³ + 2x² − 5x − 6</button>
+      <button class="vbtn" data-v="2">অনু. ১১: x³ + 6x² + 11x + 6</button>
+      <button class="vbtn" data-v="3">অনু. ১: 3a³ + 2a + 5</button>
+      <button class="vbtn" data-v="4">সংক্ষিপ্ত ৬(ঘ): 2x³ − 4x² + 3x − 1</button>
+    </div>
+
+    <div id="vanPoly" class="m" style="text-align:center;font-size:1.25rem;font-weight:800;color:#14532d;margin:6px 0"></div>
+    <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin:4px 0">নিচের মানগুলোতে ক্লিক করে পরীক্ষা করো কোন মানটি <span class="m">f(x) = 0</span> করে:</p>
+    <div class="cand-row" id="candRow"></div>
+    <div class="van-out" id="vanOut">একটি মান বেছে পরীক্ষা করো!</div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (অনুশীলনী ৩.৪)</span>
+  <h2>ভাগশেষ ও শূন্যায়ন পদ্ধতি ড্রিল</h2>
+  <div id="solve6"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>কেন শুধু ধ্রুবক পদের গুণনীয়কগুলোই পরীক্ষা করি?</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মূলদ মূল উপপাদ্য (Rational Root Theorem)</summary>
+    <p>কোনো পূর্ণসংখ্যা-সহগবিশিষ্ট বহুপদী <span class="m">aₙxⁿ + … + a₀</span>-এর যেকোনো মূলদ মূল <span class="m">p/q</span> হলে লব <span class="m">p</span> অবশ্যই ধ্রুবক <span class="m">a₀</span>-এর গুণনীয়ক এবং হর <span class="m">q</span> অবশ্যই সর্বোচ্চ ঘাতের সহগ <span class="m">aₙ</span>-এর গুণনীয়ক হয়! এ কারণেই অনুশীলনী ৩.৪-এর ১৫ নং <span class="m">4x³ − 5x² + 5x − 1</span>-এ আমরা সরাসরি <span class="m">x = 1/4</span> যাচাই করে <span class="m">(4x − 1)</span> উৎপাদক পাই!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>শূন্যায়ন পদ্ধতিতে <span class="m">f(−1) = 0</span> পেলে উৎপাদকটি <b><span class="m">(x + 1)</span></b> হয় (কেন <span class="m">(x − 1)</span> নয়?) এবং <span class="m">f(1/2) = 0</span> পেলে উৎপাদকটি <b><span class="m">(2x − 1)</span></b> হয় কীভাবে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> উৎপাদক উপপাদ্য বলে <span class="m">f(a) = 0</span> হলে উৎপাদক = <span class="m">(x − a)</span>। এখানে <span class="m">a = −1</span> বসালে <span class="m">x − (−1) = <b>x + 1</b></span> হয়! আর <span class="m">a = 1/2</span> বসালে উৎপাদক <span class="m">(x − 1/2) = (1/2)(2x − 1)</span>, অর্থাৎ <b><span class="m">(2x − 1)</span></b> হলো পূর্ণসংখ্যা সহগের উৎপাদক!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l6',
+  title: 'ভাগশেষ উপপাদ্য, উৎপাদক উপপাদ্য ও শূন্যায়ন পদ্ধতি',
+  tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৬ (পৃ. ৫৯–৬৩)',
+  color: '#16a34a',
+  maxStars: 3,
+  next: 'lesson-07-work-boat-pipe.html'
+});
+
+const VANS = [
+  {
+    poly: 'f(x) = x³ − x − 6',
+    fn: x => x**3 - x - 6,
+    cands: [-2, -1, 1, 2, 3],
+    factor: 'x − 2',
+    lines: 'x³ − x − 6 = x³ − 2x² + 2x² − 4x + 3x − 6<br>= x²(x−2) + 2x(x−2) + 3(x−2) = <b>(x − 2)(x² + 2x + 3)</b>'
+  },
+  {
+    poly: 'f(x) = x³ + 2x² − 5x − 6',
+    fn: x => x**3 + 2*x*x - 5*x - 6,
+    cands: [-3, -2, -1, 1, 2],
+    factor: 'x − 2 (বা x + 1, x + 3)',
+    lines: 'f(2) = 8 + 8 − 10 − 6 = 0 ⇒ (x−2) উৎপাদক:<br>= (x−2)(x² + 4x + 3) = <b>(x − 2)(x + 1)(x + 3)</b>'
+  },
+  {
+    poly: 'f(x) = x³ + 6x² + 11x + 6',
+    fn: x => x**3 + 6*x*x + 11*x + 6,
+    cands: [-3, -2, -1, 1, 2],
+    factor: 'x + 1 (বা x + 2, x + 3)',
+    lines: 'f(−1) = −1 + 6 − 11 + 6 = 0 ⇒ (x+1) উৎপাদক:<br>= (x+1)(x² + 5x + 6) = <b>(x + 1)(x + 2)(x + 3)</b>'
+  },
+  {
+    poly: 'f(a) = 3a³ + 2a + 5',
+    fn: a => 3*a**3 + 2*a + 5,
+    cands: [-2, -1, 1, 2, 5],
+    factor: 'a + 1',
+    lines: 'f(−1) = −3 − 2 + 5 = 0 ⇒ (a+1) উৎপাদক:<br>= 3a³ + 3a² − 3a² − 3a + 5a + 5 = <b>(a + 1)(3a² − 3a + 5)</b>'
+  },
+  {
+    poly: 'f(x) = 2x³ − 4x² + 3x − 1',
+    fn: x => 2*x**3 - 4*x*x + 3*x - 1,
+    cands: [-1, 0.5, 1, 2],
+    factor: 'x − 1 (এবং 2x − 1)',
+    lines: 'f(1) = 2 − 4 + 3 − 1 = 0 ⇒ (x−1) উৎপাদক:<br>= (x−1)(2x² − 2x + 1) — সম্পূর্ণ উৎপাদক: <b>(x − 1)(2x² − 2x + 1)</b>!'
+  }
+];
+
+let curV = 0, foundV = new Set();
+function renderVan(i) {
+  curV = i;
+  const v = VANS[i];
+  document.querySelectorAll('#vanRow .vbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('vanPoly').textContent = v.poly;
+  document.getElementById('vanOut').innerHTML = 'যেকোনো একটি মান বসিয়ে ভাগশেষ f(a) যাচাই করো!';
+  const cr = document.getElementById('candRow');
+  cr.innerHTML = '';
+  v.cands.forEach(x => {
+    const b = document.createElement('button');
+    b.className = 'rbtn';
+    b.textContent = x === 0.5 ? 'x = 1/2' : `x = ${x}`;
+    b.onclick = () => {
+      const val = Math.round(v.fn(x) * 1000) / 1000;
+      if (val === 0) {
+        b.classList.add('zero');
+        document.getElementById('vanOut').innerHTML = `<div class="m">🎉 <b>f(${x}) = 0!</b> তাই <b>(${v.factor})</b> একটি উৎপাদক!<br>${v.lines}</div>`;
+        L.good();
+        foundV.add(i);
+        if (foundV.size >= 3) L.star('l6-lab', 'শূন্যায়ন রুট স্ক্যানার');
+      } else {
+        b.classList.add('nz');
+        document.getElementById('vanOut').innerHTML = `<div class="m">f(${x}) = <b>${val}</b> ≠ 0 (অর্থাৎ ভাগশেষ ${val}) — আরেকটি মান পরীক্ষা করো!</div>`;
+        L.pop();
+      }
+    };
+    cr.append(b);
+  });
+}
+document.querySelectorAll('#vanRow .vbtn').forEach(b => { b.onclick = () => { renderVan(+b.dataset.v); L.pop(); }; });
+renderVan(0);
+
+L.solve(document.getElementById('solve6'), [
+  {
+    q: 'পৃ. ৫৯ উদাহরণ: f(x) = 6x² − 7x + 5 কে (x − 1) দ্বারা ভাগ করলে ভাগশেষ f(1) কত?',
+    ans: 4,
+    hint: 'f(1) = 6(1)² − 7(1) + 5!'
+  },
+  {
+    q: 'উদাহরণ ৩৩(ক): g(a) = a³ + a² + 10a − 8 কে (a − 2) দ্বারা ভাগ করলে ভাগশেষ কত?',
+    ans: 24,
+    hint: 'g(2) = 8 + 4 + 20 − 8!'
+  },
+  {
+    q: 'অনুশীলনী ৩.৫-এর ১ নং: f(x) = x² − 4x + 4 হলে f(2) এর মান কত?',
+    ans: 0,
+    hint: '2² − 4(2) + 4 = 4 − 8 + 4 = 0 (আসলে (x − 2)²!)।'
+  },
+  {
+    q: 'অনুশীলনী ৩.৪-এর ১০ নং: f(x) = x³ − x − 24 এর একটি উৎপাদক (x − k) হলে ধনাত্মক সংখ্যা k কত?',
+    ans: 3,
+    hint: '3³ − 3 − 24 = 27 − 27 = 0 ⇒ k = 3!'
+  }
+], 'l6-solve', 'ভাগশেষ উপপাদ্য ড্রিল');
+
+L.quiz(document.getElementById('quiz6'), [
+  [
+    '১. (প্রতিজ্ঞা ১২, পৃ. ৬০) কোনো বহুপদী f(x)-কে (ax + b) (a ≠ 0) দ্বারা ভাগ করলে ভাগশেষ কত হবে?',
+    ['f(−b/a)', 'f(b/a)', 'f(−a/b)', 'f(a/b)'],
+    'ভাজক ax + b = 0 থেকে x = −b/a পাওয়া যায় — তাই ভাগশেষ = f(−b/a)!',
+    'ax + b = 0 সমাধান করে x-এর মান কত পাও?'
+  ],
+  [
+    '২. (অনুশীলনী ৩.৪-এর ১৫) f(x) = 4x³ − 5x² + 5x − 1 এর একটি উৎপাদক কোনটি?',
+    ['4x − 1', '4x + 1', 'x − 1', 'x + 1'],
+    'x = 1/4 বসালে 4(1/64) − 5(1/16) + 5(1/4) − 1 = (1 − 5 + 20 − 16)/16 = 0 ⇒ (4x − 1) একটি উৎপাদক!',
+    'x = 1, −1, 1/4 বসিয়ে দেখো কোনটিতে f(x) = 0 হয়!'
+  ],
+  [
+    '৩. (অনুশীলনী ৩.৪-এর ৫) a³ + 3a + 36 এর একটি উৎপাদক কোনটি?',
+    ['a + 3', 'a − 3', 'a + 2', 'a − 2'],
+    'a = −3 বসালে (−3)³ + 3(−3) + 36 = −27 − 9 + 36 = 0 ⇒ (a + 3) একটি উৎপাদক!',
+    'সব পদ ধনাত্মক হওয়ায় ধনাত্মক a-তে শূন্য হবে না; ঋণাত্মক মান (−2, −3) বসাও!'
+  ],
+  [
+    '৪. (নমুনা প্রশ্ন ২, পৃ. ৭৪) 3a⁵ − 6a⁴ + 3a + 14 রাশিটির জন্য — (i) চলক a, (ii) মাত্রা 5, (iii) a⁴-এর সহগ 6। কোনটি সঠিক?',
+    ['i, ii', 'i, iii', 'ii, iii', 'i, ii ও iii'],
+    'সাবধান! a⁴-এর সহগ চিহ্নসহ −6 (শুধু 6 নয়!)। তাই কেবল (i) এবং (ii) সঠিক!',
+    'a⁴-এর সামনে কোন চিহ্ন আছে ভালো করে দেখো (−6 নাকি +6)!'
+  ]
+], 'l6-quiz', 'ভাগশেষ ও উৎপাদক উপপাদ্য কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

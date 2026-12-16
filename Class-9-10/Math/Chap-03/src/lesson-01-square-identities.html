@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: বর্গ সূত্রাবলি ও জ্যামিতিক ক্ষেত্রফল টাইলস — সাধারণ গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .trow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .tbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.9rem;
+  }
+  .tbtn:hover { border-color: #0f766e; background: #f0fdfa; color: #115e59; }
+  .tbtn.on, .tbtn.on:hover:not(:disabled) { background: #0f766e; border-color: #115e59; color: #fff; }
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0f766e; }
+  .area-read {
+    background: #f0fdfa; border: 2px solid #99f6e4; border-radius: 14px;
+    padding: 11px 14px; text-align: center; font-weight: 800; color: #115e59; margin-top: 10px;
+  }
+  .rule-box {
+    background: #f0fdfa; border-left: 5px solid #0f766e; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🟦 পাতা ১ · জ্যামিতিক ক্ষেত্রফল টাইলস ল্যাব: (a+b)² ও a² − b² (পৃ. ৪৪–৪৫)</span>
+  <h2>বর্গের সূত্র মুখস্থ নয় — ক্ষেত্রফল মেপেই চোখে দেখো!</h2>
+  <p>কেন <span class="m">(a + b)² ≠ a² + b²</span>? কারণ <span class="m">(a + b)</span> বাহুবিশিষ্ট বর্গক্ষেত্র কাটলে দুটি বর্গ (<span class="m">a²</span> ও <span class="m">b²</span>) ছাড়াও মাঝখানে দুটি আয়তক্ষেত্র (<b><span class="m">ab + ab = 2ab</span></b>) তৈরি হয়! নিচের স্লাইডার সরিয়ে <span class="m">a</span> ও <span class="m">b</span> বদলে দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="trow" id="modeRow">
+      <button class="tbtn on" data-m="plus">(a + b)² = a² + 2ab + b²</button>
+      <button class="tbtn" data-m="diff">a² − b² = (a + b)(a − b)</button>
+      <button class="tbtn" data-m="three">(a + b + c)² বিস্তৃতি</button>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-box"><label>বাহু a <span id="lblA">5</span></label><input id="slA" type="range" min="3" max="8" value="5"></div>
+      <div class="sl-box"><label>বাহু b <span id="lblB">2</span></label><input id="slB" type="range" min="1" max="4" value="2"></div>
+    </div>
+
+    <svg id="tileSvg" viewBox="0 0 540 240" style="width:100%;max-width:540px;display:block;margin:0 auto"></svg>
+    <div class="area-read" id="areaRead"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚡ পাতা ২ · অনুসিদ্ধান্ত ৬ (দুই বর্গের অন্তর) ও দ্রুত মানসিক বর্গ (পৃ. ৪৫–৪৯)</span>
+  <h2>যেকোনো গুণফলকে দুটি বর্গের বিয়োগফল বানাও!</h2>
+
+  <div class="rule-box">
+    <b>📌 অধ্যায় ৩.১-এর মূল সূত্র ও অনুসিদ্ধান্ত:</b><br>
+    • <b>সূত্র ১–২:</b> <span class="m">(a ± b)² = a² ± 2ab + b²</span><br>
+    • <b>সূত্র ৩–৪:</b> <span class="m">a² − b² = (a+b)(a−b)</span> · <span class="m">(x+a)(x+b) = x² + (a+b)x + ab</span><br>
+    • <b>সূত্র ৫:</b> <span class="m">(a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ca</span><br>
+    • <b>অনুসিদ্ধান্ত ৫:</b> <span class="m">2(a² + b²) = (a+b)² + (a−b)²</span><br>
+    • <b>অনুসিদ্ধান্ত ৬:</b> <b><span class="m">ab = ((a + b)/2)² − ((a − b)/2)²</span></b>
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#115e59">🔍 বইয়ের উদাহরণ ৩, ১১ এবং অনুশীলনী ৩.১-এর ১(জ), ২(গ–ঘ), ১৩, ১৪ ধাপে ধাপে:</p>
+    <div class="trow" id="exRow">
+      <button class="tbtn on" data-e="0">উদা. ৩: 996²</button>
+      <button class="tbtn" data-e="1">অনু. ১(জ): 1007²</button>
+      <button class="tbtn" data-e="2">অনু. ২(ঘ): (2345²−759²)/(2345−759)</button>
+      <button class="tbtn" data-e="3">অনু. ১৪: x² + 10x + 24</button>
+      <button class="tbtn" data-e="4">উদা. ১১: (2x+3y)(4x−5y)</button>
+    </div>
+    <div id="exOut" style="background:#fff;border:1.5px solid #99f6e4;border-radius:14px;padding:12px 15px;line-height:1.78"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (অনুশীলনী ৩.১)</span>
+  <h2>বর্গ সূত্রাবলি প্রয়োগ ড্রিল</h2>
+  <div id="solve1"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>বীজগণিত হলো পাটিগণিতের সার্বজনীন ভাষা!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: দ্বিপদী উপপাদ্য ও প্যাসকেলের ত্রিভুজ</summary>
+    <p><span class="m">(a + b)²</span>-এর সহগগুলো <code>1, 2, 1</code> এবং <span class="m">(a + b)³</span>-এর সহগগুলো <code>1, 3, 3, 1</code>। উচ্চতর গণিতে তুমি <b>দ্বিপদী বিস্তৃতি (Binomial Theorem)</b> শিখবে, যা দিয়ে <span class="m">(a + b)¹⁰⁰</span>-এর যেকোনো পদ এক সেকেন্ডে লেখা যায়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>ক্যালকুলেটর ছাড়াই ৫ সেকেন্ডে <span class="m">6.35 × 6.35 + 2 × 6.35 × 3.65 + 3.65 × 3.65</span> (অনুশীলনী ৩.১-এর ২(গ))-এর মান কীভাবে বের করবে? বন্ধুকে বোঝাও!</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">a = 6.35</span> এবং <span class="m">b = 3.65</span> ধরলে রাশিটি হুবহু <span class="m">a² + 2ab + b² = (a + b)²</span>! আর <span class="m">6.35 + 3.65 = 10</span>। তাই উত্তর <span class="m">10² = <b>100</b></span> — কোনো লম্বা দশমিক গুণই করতে হলো না!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'বর্গ সূত্রাবলি ও জ্যামিতিক ক্ষেত্রফল টাইলস',
+  tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ১ (পৃ. ৪৩–৪৯)',
+  color: '#0f766e',
+  maxStars: 3,
+  next: 'lesson-02-square-value-chain.html'
+});
+
+/* Page 1: Interactive Geometric Area Tiles */
+const tileSvg = document.getElementById('tileSvg');
+const areaRead = document.getElementById('areaRead');
+const slA = document.getElementById('slA'), slB = document.getElementById('slB');
+let mode = 'plus', triedModes = new Set(['plus']);
+
+function renderTiles() {
+  let a = +slA.value, b = +slB.value;
+  if (mode === 'diff' && b >= a) { b = a - 1; slB.value = b; }
+  document.getElementById('lblA').textContent = a;
+  document.getElementById('lblB').textContent = b;
+  const sc = 18;
+
+  if (mode === 'plus') {
+    const wa = a * sc, wb = b * sc, x0 = 160, y0 = 20;
+    tileSvg.innerHTML = `
+      <rect x="${x0}" y="${y0}" width="${wa}" height="${wa}" rx="6" fill="#0f766e" opacity="0.88" stroke="#fff" stroke-width="2"/>
+      <text x="${x0 + wa/2}" y="${y0 + wa/2 + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">a² = ${a*a}</text>
+      <rect x="${x0 + wa}" y="${y0}" width="${wb}" height="${wa}" rx="6" fill="#2563eb" opacity="0.85" stroke="#fff" stroke-width="2"/>
+      <text x="${x0 + wa + wb/2}" y="${y0 + wa/2 + 5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">ab=${a*b}</text>
+      <rect x="${x0}" y="${y0 + wa}" width="${wa}" height="${wb}" rx="6" fill="#2563eb" opacity="0.85" stroke="#fff" stroke-width="2"/>
+      <text x="${x0 + wa/2}" y="${y0 + wa + wb/2 + 5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">ab=${a*b}</text>
+      <rect x="${x0 + wa}" y="${y0 + wa}" width="${wb}" height="${wb}" rx="6" fill="#7c3aed" opacity="0.88" stroke="#fff" stroke-width="2"/>
+      <text x="${x0 + wa + wb/2}" y="${y0 + wa + wb/2 + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">b²=${b*b}</text>
+      <text x="${x0 + wa/2}" y="14" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">a = ${a}</text>
+      <text x="${x0 + wa + wb/2}" y="14" text-anchor="middle" font-size="12" font-weight="800" fill="#7c3aed">b = ${b}</text>
+    `;
+    areaRead.innerHTML = `<span class="m">(${a} + ${b})² = ${a+b}² = <b>${(a+b)**2}</b>  ≡  ${a*a} + 2(${a*b}) + ${b*b} = <b>${a*a + 2*a*b + b*b}</b></span>`;
+  } else if (mode === 'diff') {
+    const wa = a * sc, wb = b * sc;
+    tileSvg.innerHTML = `
+      <rect x="30" y="24" width="${wa}" height="${wa}" rx="6" fill="#0f766e" opacity="0.82"/>
+      <rect x="${30 + wa - wb}" y="${24 + wa - wb}" width="${wb}" height="${wb}" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="${30 + (wa-wb)/2}" y="${24 + wa/2}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">a² − b²</text>
+      <text x="${30 + wa - wb/2}" y="${24 + wa - wb/2 + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">−b²</text>
+      <text x="235" y="105" text-anchor="middle" font-size="22" font-weight="800" fill="#0f766e">=</text>
+      <rect x="275" y="40" width="${(a+b)*16}" height="${(a-b)*18}" rx="8" fill="#2563eb" opacity="0.86"/>
+      <text x="${275 + (a+b)*8}" y="${40 + (a-b)*9 + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">(a+b)(a−b) = ${a+b} × ${a-b}</text>
+    `;
+    areaRead.innerHTML = `<span class="m">${a}² − ${b}² = ${a*a} − ${b*b} = <b>${a*a - b*b}</b>  ≡  (${a}+${b})(${a}−${b}) = ${a+b} × ${a-b} = <b>${(a+b)*(a-b)}</b></span>`;
+  } else {
+    const c = 2, cols = ['#0f766e', '#2563eb', '#7c3aed'], labels = ['a', 'b', 'c'], vals = [a, b, c];
+    let html = '', y = 18;
+    const sz = [a * 16, b * 16, c * 16];
+    for (let r = 0; r < 3; r++) {
+      let x = 155;
+      for (let k = 0; k < 3; k++) {
+        const fill = r === k ? cols[r] : '#0284c7';
+        const txt = r === k ? `${labels[r]}²=${vals[r]*vals[r]}` : `${labels[r]}${labels[k]}=${vals[r]*vals[k]}`;
+        html += `<rect x="${x}" y="${y}" width="${sz[k]}" height="${sz[r]}" rx="4" fill="${fill}" opacity="${r===k?0.9:0.62}" stroke="#fff" stroke-width="1.5"/>
+                 <text x="${x+sz[k]/2}" y="${y+sz[r]/2+4}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${txt}</text>`;
+        x += sz[k];
+      }
+      y += sz[r];
+    }
+    tileSvg.innerHTML = html;
+    areaRead.innerHTML = `<span class="m">(${a}+${b}+${c})² = ${(a+b+c)**2}  ≡  ${a*a}+${b*b}+${c*c} + 2(${a*b}+${b*c}+${c*a}) = <b>${(a+b+c)**2}</b></span>`;
+  }
+}
+
+document.querySelectorAll('#modeRow .tbtn').forEach(b => {
+  b.onclick = () => {
+    mode = b.dataset.m;
+    document.querySelectorAll('#modeRow .tbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    renderTiles(); L.pop();
+    triedModes.add(mode);
+    if (triedModes.size >= 3) L.star('l1-lab', 'ক্ষেত্রফল টাইলস ল্যাব');
+  };
+});
+slA.oninput = renderTiles; slB.oninput = renderTiles;
+renderTiles();
+
+/* Page 2: Worked Examples */
+const EXS = [
+  `<div class="m"><b>উদাহরণ ৩:</b> (996)² = (1000 − 4)² = 1000² − 2×1000×4 + 4² = 1000000 − 8000 + 16 = <b>992016</b></div>`,
+  `<div class="m"><b>অনুশীলনী ৩.১-এর ১(জ):</b> (1007)² = (1000 + 7)² = 1000000 + 14000 + 49 = <b>1014049</b></div>`,
+  `<div class="m"><b>অনুশীলনী ৩.১-এর ২(ঘ):</b> (2345² − 759²) / (2345 − 759) = [(2345+759)(2345−759)] / (2345−759) = 2345 + 759 = <b>3104</b>!</div>`,
+  `<div class="m"><b>অনুশীলনী ৩.১-এর ১৪:</b> x² + 10x + 24 = (x² + 2·x·5 + 5²) − 25 + 24 = <b>(x + 5)² − 1²</b>!</div>`,
+  `<div class="m"><b>উদাহরণ ১১:</b> a = 2x+3y, b = 4x−5y ⇒ (a+b)/2 = (6x−2y)/2 = 3x−y এবং (a−b)/2 = (8y−2x)/2 = 4y−x ⇒ <b>(3x − y)² − (4y − x)²</b>!</div>`
+];
+const exOut = document.getElementById('exOut');
+function showEx(i) {
+  exOut.innerHTML = EXS[i];
+  document.querySelectorAll('#exRow .tbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+document.querySelectorAll('#exRow .tbtn').forEach(b => { b.onclick = () => { showEx(+b.dataset.e); L.pop(); }; });
+showEx(0);
+
+/* Page 3: Solve & Quiz */
+L.solve(document.getElementById('solve1'), [
+  {
+    q: 'অনুশীলনী ৩.১-এর ২(গ): 6.35 × 6.35 + 2 × 6.35 × 3.65 + 3.65 × 3.65 = কত?',
+    ans: 100,
+    hint: '(a + b)² = (6.35 + 3.65)² = 10²!'
+  },
+  {
+    q: 'অনুশীলনী ৩.১-এর ২(ঘ): (2345 × 2345 − 759 × 759) / (2345 − 759) = কত?',
+    ans: 3104,
+    hint: '(a² − b²)/(a − b) = a + b = 2345 + 759!'
+  },
+  {
+    q: 'অনুশীলনী ৩.১-এর ১২ নং: x = 3, y = 4, z = 5 হলে 9x² + 16y² + 4z² − 24xy − 16yz + 12zx = কত?',
+    ans: 9,
+    hint: 'এটি (3x − 4y + 2z)²! মান বসাও: (9 − 16 + 10)² = 3² = 9!'
+  },
+  {
+    q: 'অনুশীলনী ৩.১-এর ৩ নং: a − b = 4 এবং ab = 60 হলে (a + b)-এর ধনাত্মক মান কত?',
+    ans: 16,
+    hint: '(a+b)² = (a−b)² + 4ab = 16 + 240 = 256 ⇒ √256 = 16!'
+  }
+], 'l1-solve', 'বর্গ সূত্র ড্রিল');
+
+L.quiz(document.getElementById('quiz1'), [
+  [
+    '১. (অনুশীলনী ৩.৫-এর ৬) 9x² + 16y² এর সাথে কত যোগ করলে যোগফল পূর্ণবর্গ রাশি হবে?',
+    ['24xy', '12xy', '6xy', '144xy'],
+    '(3x)² + (4y)² এর সাথে 2·(3x)·(4y) = 24xy যোগ করলে তা (3x + 4y)² পূর্ণবর্গ হয়!',
+    'a = 3x এবং b = 4y ধরলে মাঝের পদ 2ab কত হয়?'
+  ],
+  [
+    '২. (নমুনা প্রশ্ন ১, পৃ. ৭৩) (1/2){(a + b)² − (a − b)²} এর মান নিচের কোনটি?',
+    ['2ab', '4ab', 'a² + b²', '2(a² + b²)'],
+    'আমরা জানি (a+b)² − (a−b)² = 4ab; এর অর্ধেক = (1/2) × 4ab = 2ab!',
+    '(a+b)² − (a−b)² সমান 4ab — তাকে 2 দিয়ে ভাগ করো!'
+  ],
+  [
+    '৩. (অনুশীলনী ৩.১-এর ৪) a + b = 9m এবং ab = 18m² হলে a − b এর মান কত?',
+    ['±3m', '3m', '±9m', '9m²'],
+    '(a−b)² = (a+b)² − 4ab = 81m² − 72m² = 9m² ⇒ a − b = ±3m!',
+    'বর্গমূল নেওয়ার সময় ± চিহ্ন দুটোই আসে!'
+  ],
+  [
+    '৪. (অনুশীলনী ৩.১-এর ১৪) x² + 10x + 24-কে দুটি বর্গের বিয়োগফলরূপে প্রকাশ করলে কোনটি পাওয়া যায়?',
+    ['(x + 5)² − 1²', '(x + 6)² − 4²', '(x + 4)² − 2²', '(x + 5)² − 5²'],
+    'x² + 10x + 25 − 1 = (x + 5)² − 1² (অথবা (x+6)(x+4) থেকে অনুসিদ্ধান্ত ৬ লাগিয়েও একই উত্তর আসে)!',
+    'x² + 10x-কে পূর্ণবর্গ করতে 25 দরকার, তাই +25 − 1 লেখো!'
+  ]
+], 'l1-quiz', 'বর্গ সূত্রাবলি কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>
