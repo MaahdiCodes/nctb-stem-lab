@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: অ্যামোনিয়া গ্যাস: ল্যাব ও হেবার পদ্ধতি — অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .tog { padding: 8px 13px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+  .tog.on, .tog.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4f46e5; color: #312e81; }
+  .cond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+  .cond-pill { background: #eef2ff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 10px; text-align: center; }
+  .cond-pill b { display: block; color: #312e81; font-size: 1.04rem; font-family: "Hind Siliguri", sans-serif; }
+  .cond-pill small { color: #4338ca; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<script>
+L.header({
+  lessonId: 'c12-l5',
+  title: 'পাঠ ৫: অ্যামোনিয়া গ্যাস: ল্যাব ও হেবার পদ্ধতি',
+  sub: '১২.২ অ্যামোনিয়া প্রস্তুতি · পৃষ্ঠা ৩০০',
+  prev: 'lesson-04-bleaching-powder-glass-cleaner.html',
+  next: 'lesson-06-agriculture-limestone-fertilizers.html'
+});
+</script>
+
+<main class="page">
+  <section class="card hook">
+    <span class="tag">🏭 শুরু করার আগে ভাবো</span>
+    <h2>গ্লাস ক্লিনার আর ইউরিয়া সার — দুটোরই মূল কাঁচামাল কোন গ্যাস, আর বাতাস থেকে তা কীভাবে তৈরি হয়?</h2>
+    <p>উত্তর হলো <b>অ্যামোনিয়া (NH₃)</b>! বাংলাদেশের অ্যামোনিয়া ও ইউরিয়া সার কারখানায় <b>বাতাসের ৭৮% নাইট্রোজেন (N₂)</b> ব্যবহার করে হেবার পদ্ধতিতে অ্যামোনিয়া তৈরি করা হয় (এটাই বইয়ের <b>সৃজনশীল ২(খ)</b>-এর উত্তর!)।</p>
+  </section>
+
+  <!-- LAB 1: Fig 12.04 Lab Preparation of NH3 -->
+  <section class="card">
+    <span class="tag">🔬 ল্যাব ১ · চিত্র ১২.০৪: অ্যামোনিয়া গ্যাসের পরীক্ষাগার প্রস্তুতি</span>
+    <h2>NH₄Cl-এর সাথে CaO অথবা Ca(OH)₂ উত্তপ্ত করে NH₃ গ্যাস সংগ্রহ</h2>
+    <p>পরীক্ষাগারে দুটি পদ্ধতিতে NH₃ তৈরি হয়। নিচে বিকারক বেছে নিয়ে বার্নার জ্বালাও এবং দেখো কেন গ্যাসজারটি <b>উল্টো করে</b> ধরা হয়েছে!</p>
+
+    <div class="ctrl-row">
+      <button class="tog on" id="labCaO" type="button">পদ্ধতি ১: NH₄Cl + CaO</button>
+      <button class="tog" id="labCaOH" type="button">পদ্ধতি ২: NH₄Cl + Ca(OH)₂</button>
+      <button class="btn" id="heatNH3Btn" type="button">🔥 উত্তপ্ত করো (NH₃ উৎপাদন)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="nh3LabSvg" viewBox="0 0 640 260" width="100%">
+        <rect x="0" y="0" width="640" height="260" fill="#eef2ff" rx="14"/>
+        <!-- Inverted Gas Jar on left -->
+        <rect x="112" y="34" width="64" height="120" rx="22" fill="#fff" stroke="#4f46e5" stroke-width="3"/>
+        <rect id="nh3Fill" x="116" y="38" width="56" height="0" rx="18" fill="#c7d2fe"/>
+        <text x="144" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">উল্টো গ্যাসজার (NH₃ হালকা)</text>
+        <!-- Delivery tube -->
+        <path d="M144,148 L144,174 L268,174 L268,136 L342,136" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+        <!-- Horizontal Test Tube -->
+        <rect x="342" y="114" width="196" height="44" rx="20" fill="#fff" stroke="#334155" stroke-width="3"/>
+        <rect x="440" y="132" width="88" height="20" rx="8" fill="#cbd5e1"/>
+        <text id="tubeMixTxt" x="450" y="104" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">NH₄Cl + CaO</text>
+        <!-- Burner -->
+        <rect x="468" y="188" width="24" height="18" rx="4" fill="#64748b"/>
+        <path id="nh3Flame" d="M472,188 Q480,158 488,188 Z" fill="#f97316" opacity="0.25"/>
+        <g id="nh3LabFx"></g>
+        <rect x="16" y="216" width="608" height="32" rx="8" fill="#1e293b"/>
+        <text id="nh3LabCap" x="320" y="237" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">2NH₄Cl + CaO —(Δ)→ 2NH₃↑ + CaCl₂ + H₂O</text>
+      </svg>
+    </div>
+
+    <div class="callout info">
+      <b>ল্যাবের দুটি সমীকরণ (পৃষ্ঠা ৩০০):</b><br>
+      ১. <code class="eq">2NH₄Cl + CaO —(Δ)→ 2NH₃ + CaCl₂ + H₂O</code><br>
+      ২. <code class="eq">2NH₄Cl(s) + Ca(OH)₂ —(Δ)→ 2NH₃ + CaCl₂ + 2H₂O</code><br>
+      💡 NH₃ গ্যাস বাতাসের চেয়ে হালকা (M = 17, বাতাস ≈ 29) বলে <b>বাতাসের নিম্নমুখী অপসারণ</b> দ্বারা উল্টো গ্যাসজারে সংগ্রহ করা হয়।
+    </div>
+  </section>
+
+  <!-- LAB 2: Haber-Bosch Industrial Process -->
+  <section class="card">
+    <span class="tag">⚙️ ল্যাব ২ · শিল্পকারখানায় অ্যামোনিয়া: হেবার পদ্ধতি (Haber Process)</span>
+    <h2>N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + 92 kJ</h2>
+    <p>হেবার পদ্ধতিতে N₂ ও H₂ গ্যাস <b>1 : 3</b> আয়তন অনুপাতে মিশিয়ে <b>Fe প্রভাবক</b>, <b>450°C–550°C</b> তাপমাত্রা এবং <b>200–250 atm</b> চাপে উত্তপ্ত করলে উভমুখী বিক্রিয়ায় NH₃ গ্যাস ও তাপ (92 kJ) উৎপন্ন হয়।</p>
+
+    <div class="cond-grid">
+      <div class="cond-pill"><b>N₂ : H₂ = ১ : ৩</b><small>H₂ : N₂ = ৩ : ১ (সাবধান!)</small></div>
+      <div class="cond-pill"><b>Fe প্রভাবক</b><small>আয়রন চূর্ণ</small></div>
+      <div class="cond-pill"><b>৪৫০°C – ৫৫০°C</b><small>অত্যানুকূল তাপমাত্রা</small></div>
+      <div class="cond-pill"><b>২০০ – ২৫০ atm</b><small>উচ্চ চাপ</small></div>
+    </div>
+
+    <div style="background:#f8fafc;border:1.5px solid var(--line);border-radius:16px;padding:14px;">
+      <label for="n2Vol"><b>নাইট্রোজেন (N₂)-এর আয়তন বাছাই করো:</b> <b id="n2Lbl" style="color:#4f46e5;">১০ লিটার</b></label>
+      <input id="n2Vol" type="range" min="1" max="50" value="10" style="width:100%;margin:8px 0;">
+      <div id="haberOut" class="callout tip" style="margin:6px 0 0;">
+        ✅ ১০ লিটার N₂-এর সাথে পূর্ণ বিক্রিয়ার জন্য <b>৩ গুণ অর্থাৎ ৩০ লিটার H₂</b> লাগবে → উৎপন্ন হবে সর্বোচ্চ <b>২০ লিটার NH₃</b>!
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>⚠️ বোর্ড MCQ ফাঁদ (বইয়ের বহুনির্বাচনি ১):</b> পরীক্ষায় প্রায়ই জিজ্ঞেস করে <i>"অ্যামোনিয়া গ্যাস উৎপাদনে ব্যবহৃত <b>হাইড্রোজেন ও নাইট্রোজেনের</b> অনুপাত কত?"</i> — আগে <b>হাইড্রোজেন (H₂)</b> বলা থাকলে উত্তর হবে <b>3 : 1</b>, আর আগে নাইট্রোজেন (N₂) বলা থাকলে <b>1 : 3</b>!
+    </div>
+  </section>
+
+  <!-- ACTIVE SOLVE -->
+  <section class="card">
+    <span class="tag">🧮 নিজে সমাধান করো</span>
+    <h2>হেবার পদ্ধতির অনুপাত ও আয়তন গণনা</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- BRIDGE -->
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: হেবার পদ্ধতিতে লা-শাতেলিয়ার নীতির সমঝোতা ও বাতাসের ভূমিকা</summary>
+    <div class="bridge-body">
+      <p>বিক্রিয়াটি তাপোৎপাদী (<code>ΔH = −92 kJ</code>) বলে লা-শাতেলিয়ার নীতি অনুযায়ী কম তাপমাত্রায় উৎপাদ বেশি হওয়ার কথা। কিন্তু কম তাপমাত্রায় বিক্রিয়ার গতি অত্যন্ত ধীর হয়ে যায়! তাই শিল্পে গতি ও উৎপাদের ভারসাম্য রাখতে <b>450–550°C</b> এবং <b>Fe প্রভাবক</b> (সাথে Al₂O₃ ও K₂O প্রভাবক সহায়ক) ব্যবহার করা হয়।</p>
+      <p><b>অ্যামোনিয়া শিল্পে বাতাসের ভূমিকা (সৃজনশীল ২খ):</b> অ্যামোনিয়া তৈরির প্রধান কাঁচামাল N₂ গ্যাস আমাদের বায়ুমণ্ডলের বাতাস (প্রায় ৭৮% N₂) থেকে আংশিক পাতনের মাধ্যমে সংগ্রহ করা হয়, আর H₂ আসে প্রাকৃতিক গ্যাস (CH₄) থেকে!</p>
+    </div>
+  </details>
+
+  <!-- QUIZ -->
+  <section class="card">
+    <span class="tag">🎯 স্মার্ট কুইজ</span>
+    <h2>পাঠ ৫ যাচাই করো</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- FEYNMAN -->
+  <section class="card">
+    <span class="tag">👩‍🏫 এবার তুমি শিক্ষক</span>
+    <h2>সৃজনশীল ২(খ)-এর উত্তর লেখো</h2>
+    <p>আমাদের দেশের অ্যামোনিয়া শিল্পে বাতাসের ভূমিকা কোথায়? এবং হেবার পদ্ধতির প্রভাবক, চাপ ও তাপমাত্রা লেখো।</p>
+    <div id="feynmanBox"></div>
+  </section>
+</main>
+
+<script>
+// --- LAB 1: NH3 Lab Prep ---
+let labMode = 'cao';
+const nh3LabFx = document.getElementById('nh3LabFx');
+document.getElementById('labCaO').addEventListener('click', () => {
+  labMode = 'cao';
+  document.getElementById('labCaO').classList.add('on');
+  document.getElementById('labCaOH').classList.remove('on');
+  document.getElementById('tubeMixTxt').textContent = 'NH₄Cl + CaO';
+  document.getElementById('nh3LabCap').textContent = '2NH₄Cl + CaO —(Δ)→ 2NH₃↑ + CaCl₂ + H₂O';
+});
+document.getElementById('labCaOH').addEventListener('click', () => {
+  labMode = 'caoh';
+  document.getElementById('labCaOH').classList.add('on');
+  document.getElementById('labCaO').classList.remove('on');
+  document.getElementById('tubeMixTxt').textContent = 'NH₄Cl + Ca(OH)₂';
+  document.getElementById('nh3LabCap').textContent = '2NH₄Cl(s) + Ca(OH)₂ —(Δ)→ 2NH₃↑ + CaCl₂ + 2H₂O';
+});
+document.getElementById('heatNH3Btn').addEventListener('click', () => {
+  nh3LabFx.innerHTML = '';
+  document.getElementById('nh3Flame').setAttribute('opacity', '1');
+  document.getElementById('nh3Fill').setAttribute('height', '96');
+  for (let i = 0; i < 7; i++) {
+    M.rise(nh3LabFx, 126 + i * 6, 138, { dy: -82, r: 4, color: '#4f46e5', dur: 900 + i * 110 });
+  }
+  M.burst(nh3LabFx, 144, 72, { count: 10, dist: 32, colors: ['#4f46e5', '#0284c7'] });
+});
+
+// --- LAB 2: Haber Volume Calculator ---
+document.getElementById('n2Vol').addEventListener('input', (e) => {
+  const n = +e.target.value;
+  document.getElementById('n2Lbl').textContent = `${L.bn(n)} লিটার`;
+  document.getElementById('haberOut').innerHTML =
+    `✅ ${L.bn(n)} লিটার N₂-এর সাথে পূর্ণ বিক্রিয়ার জন্য <b>৩ গুণ অর্থাৎ ${L.bn(n * 3)} লিটার H₂</b> লাগবে → উৎপন্ন হবে সর্বোচ্চ <b>${L.bn(n * 2)} লিটার NH₃</b>!`;
+});
+
+// --- SOLVE ---
+L.solve(document.getElementById('solveBox'), [
+  { q: 'হেবার পদ্ধতিতে ১৫ লিটার N₂ গ্যাসের সাথে সম্পূর্ণ বিক্রিয়া করতে কত লিটার H₂ গ্যাস লাগবে?', ans: 45, hint: 'N₂ : H₂ = 1 : 3, তাই N₂-এর আয়তনকে ৩ দিয়ে গুণ করো।' },
+  { q: 'হেবার পদ্ধতিতে কোন মৌল প্রভাবক হিসেবে ব্যবহৃত হয়? (প্রতীক লেখো)', ans: 'Fe', hint: 'আয়রন (লোহা)-এর রাসায়নিক প্রতীক।' },
+  { q: 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g) বিক্রিয়ায় কত kJ তাপ উৎপন্ন হয়?', ans: 92, hint: 'পৃষ্ঠা ৩০০-এর সমীকরণে + ... kJ দেখো!' }
+], 'c12-l5-solve', 'গণনা');
+
+// --- QUIZ ---
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'অ্যামোনিয়া গ্যাস উৎপাদনে ব্যবহৃত হাইড্রোজেন ও নাইট্রোজেনের অনুপাত কত? (বইয়ের বহুনির্বাচনি ১)',
+    ['3 : 1', '1 : 3', '1 : 2', '2 : 1'],
+    'প্রশ্নে আগে হাইড্রোজেন (3 মোল) এবং পরে নাইট্রোজেন (1 মোল) বলা হয়েছে — তাই H₂ : N₂ = 3 : 1!',
+    'সাবধান! প্রশ্নে N₂ : H₂ নয়, H₂ : N₂ (হাইড্রোজেন ও নাইট্রোজেন) চেয়েছে!'
+  ],
+  [
+    'হেবার পদ্ধতিতে অ্যামোনিয়া উৎপাদনে তাপমাত্রা ও চাপ কত রাখা হয়?',
+    ['450°C–550°C এবং 200–250 atm', '40°C এবং 1 atm', '130°C–150°C এবং 10 atm', '25°C–35°C এবং 50 atm'],
+    'হেবার পদ্ধতিতে Fe প্রভাবকের উপস্থিতিতে 450°C–550°C তাপমাত্রা ও 200–250 atm চাপ ব্যবহৃত হয়।',
+    'পৃষ্ঠা ৩০০-এর তীর চিহ্নের নিচে লেখা তাপমাত্রা ও চাপ মনে করো!'
+  ],
+  [
+    'পরীক্ষাগারে NH₄Cl-এর সাথে কোনটি মিশিয়ে উত্তপ্ত করলে অ্যামোনিয়া গ্যাস উৎপন্ন হয়?',
+    ['CaO বা Ca(OH)₂', 'H₂SO₄', 'NaCl', 'CH₃COOH'],
+    'পরীক্ষাগারে NH₄Cl-এর সাথে CaO অথবা কলিচুন Ca(OH)₂ মিশিয়ে উত্তপ্ত করলে NH₃ উৎপন্ন হয়।',
+    'অ্যামোনিয়াম লবণকে ক্ষারকীয় ক্যালসিয়াম যৌগের সাথে উত্তপ্ত করা হয়।'
+  ]
+], 'c12-l5-quiz', 'কুইজ');
+
+L.feynman(document.getElementById('feynmanBox'), 'c12-l5-feynman', [
+  'বাতাসে প্রায় ৭৮% নাইট্রোজেন (N₂) থাকে, যা অ্যামোনিয়া শিল্পে হেবার পদ্ধতির প্রধান কাঁচামাল হিসেবে ব্যবহৃত হয়।',
+  'হেবার পদ্ধতিতে Fe প্রভাবক, 450–550°C তাপমাত্রা এবং 200–250 atm চাপ ব্যবহৃত হয়।'
+]);
+L.markDone('c12-l5');
+</script>
+</body>
+</html>

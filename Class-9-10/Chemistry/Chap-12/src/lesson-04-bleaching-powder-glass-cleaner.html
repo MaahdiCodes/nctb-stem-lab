@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: ব্লিচিং পাউডার ও গ্লাস ক্লিনার — অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .eq-box { background: #fdf2f8; border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 12px 14px; line-height: 1.9; font-weight: 700; }
+  .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .cmp-card { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; }
+</style>
+</head>
+<body>
+<script>
+L.header({
+  lessonId: 'c12-l4',
+  title: 'পাঠ ৪: ব্লিচিং পাউডার ও গ্লাস ক্লিনার',
+  sub: '১২.২ পরিষ্কার-পরিচ্ছন্নতায় রসায়ন · পৃষ্ঠা ২৯৮–৩০০',
+  prev: 'lesson-03-detergent-micelle-cleaning.html',
+  next: 'lesson-05-ammonia-lab-haber.html'
+});
+</script>
+
+<main class="page">
+  <section class="card hook">
+    <span class="tag">✨ শুরু করার আগে ভাবো</span>
+    <h2>সাদা শার্টে বলপেনের কালি সাবানে না উঠলেও ব্লিচিং পাউডারে ওঠে কীভাবে? আর গ্লাস ক্লিনারে NaOH-এর বদলে NH₄OH থাকে কেন?</h2>
+    <p>দুটি দারুণ ব্যবহারিক প্রশ্ন! ব্লিচিং পাউডার হলো এক শক্তিশালী <b>বিরঞ্জক ও জীবাণুনাশক</b>, আর গ্লাস ক্লিনার তৈরি হয় কাচকে অক্ষত রেখে তেল-গ্রিজ দূর করার বুদ্ধিমত্তা দিয়ে।</p>
+  </section>
+
+  <!-- LAB 1: Bleaching Powder -->
+  <section class="card">
+    <span class="tag">🧪 ল্যাব ১ · ব্লিচিং পাউডার Ca(OCl)Cl (ক্যালসিয়াম ক্লোরো হাইপোক্লোরাইট)</span>
+    <h2>40°C-এ প্রস্তুতি এবং দাগ ও জীবাণু ধ্বংসের ধীরগতির ক্রিয়াকৌশল</h2>
+    <p><b>40°C</b> তাপমাত্রায় কঠিন <b>ক্যালসিয়াম হাইড্রোক্সাইড Ca(OH)₂</b>-এর মধ্যে ক্লোরিন গ্যাস (<b>Cl₂</b>) চালনা করলে ব্লিচিং পাউডার উৎপন্ন হয়:</p>
+    <div class="eq-box">
+      প্রস্তুতি: <code class="eq">Ca(OH)₂ + Cl₂ —(40°C, Δ)→ Ca(OCl)Cl + H₂O</code><br>
+      বিরঞ্জন ও জীবাণুনাশ: <code class="eq">Ca(OCl)Cl + H₂O → CaCl₂ + HOCl</code> → <code class="eq">HOCl → HCl + [O]</code><br>
+      <code class="eq">রঙিন দাগ + [O] → বর্ণহীন পদার্থ</code> &nbsp;|&nbsp; <code class="eq">জীবাণু + [O] → মৃত জীবাণু</code>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="btn" id="bpRunBtn" type="button">💧 পানি যোগ করে ব্লিচিং ক্রিয়া দেখো</button>
+      <button class="btn ghost" id="bpSlowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="bpSvg" viewBox="0 0 640 260" width="100%">
+        <rect x="0" y="0" width="640" height="260" fill="#fdf2f8" rx="14"/>
+        <!-- Powder pile -->
+        <rect x="34" y="54" width="166" height="126" rx="14" fill="#fff" stroke="#db2777" stroke-width="2.5"/>
+        <text x="117" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#9d174d">Ca(OCl)Cl</text>
+        <text id="bpStepTxt" x="117" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#be185d">ব্লিচিং পাউডার + H₂O</text>
+
+        <!-- Shirt with Ink Stain -->
+        <rect x="380" y="42" width="222" height="148" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+        <text x="491" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">সাদা শার্ট / মেঝে</text>
+        <circle id="inkSpot" cx="448" cy="126" r="28" fill="#1d4ed8"/>
+        <text id="inkTxt" x="448" y="130" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">কালির দাগ</text>
+        <circle id="bpGerm" cx="542" cy="126" r="26" fill="#16a34a"/>
+        <text id="bpGermTxt" x="542" y="130" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">🦠 জীবাণু</text>
+
+        <g id="bpFx"></g>
+        <rect x="16" y="208" width="608" height="38" rx="10" fill="#1e293b"/>
+        <text id="bpCap" x="320" y="232" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">বলপেনের কালি বা জীবাণুর ওপর ব্লিচিং পাউডার ও পানি দিলে জায়মান অক্সিজেন [O] তৈরি হয়।</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- LAB 2: Glass Cleaner -->
+  <section class="card">
+    <span class="tag">🪟 ল্যাব ২ · গ্লাস ক্লিনার (Glass Cleaner) — পৃষ্ঠা ২৯৯–৩০০</span>
+    <h2>অ্যামোনিয়াম হাইড্রোক্সাইড (NH₄OH) + আইসো-প্রোপাইল অ্যালকোহল CH₃CH(OH)CH₃</h2>
+    <p>কাচের মূল উপাদান হলো <b>সোডিয়াম সিলিকেট বা ক্যালসিয়াম সিলিকেট</b>। তাই এমন ক্লিনার দরকার যা তেল-চর্বি দূর করবে কিন্তু কাচের সিলিকেটের সাথে বিক্রিয়া করবে না! নিচের দুটি ক্লিনার জানালার কাচে স্প্রে করে পার্থক্য দেখো:</p>
+
+    <div class="ctrl-row">
+      <button class="btn" id="sprayGood" type="button">✅ গ্লাস ক্লিনার (NH₄OH + CH₃CH(OH)CH₃) স্প্রে করো</button>
+      <button class="btn ghost" id="sprayBad" type="button">❌ কস্টিক সোডা (NaOH) দিলে কী হয়?</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="glSvg" viewBox="0 0 640 230" width="100%">
+        <rect x="0" y="0" width="640" height="230" fill="#f0f9ff" rx="14"/>
+        <!-- Window frame -->
+        <rect id="glassPane" x="150" y="28" width="340" height="142" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="5"/>
+        <!-- Grease & Organic dirt -->
+        <g id="glassDirt">
+          <ellipse cx="250" cy="96" rx="34" ry="18" fill="#ca8a04" opacity="0.8"/>
+          <text x="250" y="100" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">তেল/গ্রিজ</text>
+          <ellipse cx="386" cy="108" rx="38" ry="18" fill="#7c2d12" opacity="0.8"/>
+          <text x="386" y="112" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">জৈব ময়লা</text>
+        </g>
+        <text id="glassState" x="320" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0c4a6e">জানালার কাচ (সোডিয়াম/ক্যালসিয়াম সিলিকেট)</text>
+        <g id="glFx"></g>
+        <rect x="16" y="184" width="608" height="34" rx="10" fill="#0f172a"/>
+        <text id="glCap" x="320" y="206" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">NH₄OH তেল-গ্রিজ দূর করে এবং আইসো-প্রোপাইল অ্যালকোহল জৈব পদার্থ দ্রবীভূত করে।</text>
+      </svg>
+    </div>
+
+    <div class="callout warn">
+      <b>😷 নিরাপত্তা সতর্কতা (পৃষ্ঠা ৩০০):</b> গ্লাস ক্লিনার ব্যবহারের সময় <b>নাকে ও মুখে মাস্ক</b> পরা উচিত, কারণ এর অ্যামোনিয়াম হাইড্রোক্সাইড থেকে অ্যামোনিয়া গ্যাস বের হয়ে নাক-মুখে যেতে পারে।
+    </div>
+
+    <div class="cmp-grid">
+      <div class="cmp-card"><b>🪟 গ্লাস ক্লিনার</b>মূল উপাদান: <b>NH₄OH</b> (অ্যামোনিয়া দ্রবণ) + আইসো-প্রোপাইল অ্যালকোহল। ক্ষারীয় হলেও মৃদু — কাচের ক্ষতি করে না।</div>
+      <div class="cmp-card"><b>🚽 টয়লেট ক্লিনার</b>মূল উপাদান: <b>HCl</b> + <b>NaOCl</b>। তীব্র অম্লীয় ও জারক — জায়মান অক্সিজেন [O] তৈরি করে কমোড ও বেসিন পরিষ্কার করে।</div>
+    </div>
+  </section>
+
+  <!-- ACTIVE SOLVE -->
+  <section class="card">
+    <span class="tag">🧮 নিজে সমাধান করো</span>
+    <h2>ব্লিচিং পাউডার ও গ্লাস ক্লিনার অনুশীলন</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- BRIDGE -->
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: Ca(OCl)Cl-এ দুটি ক্লোরিনের ভিন্ন জারণ মান ও কাচ ক্ষয়</summary>
+    <div class="bridge-body">
+      <p><b>ব্লিচিং পাউডারে Cl-এর জারণ মান:</b> <code>Ca(OCl)Cl</code> যৌগে দুটি ক্লোরিন পরমাণুর জারণ মান এক নয়! <code>OCl⁻</code> মূলকের Cl-এর জারণ মান <b>+1</b> এবং সরাসরি যুক্ত <code>Cl⁻</code>-এর জারণ মান <b>−1</b>।</p>
+      <p><b>NaOH কেন কাচ নষ্ট করে?</b> কাচে থাকা সিলিকন ডাই-অক্সাইড/সিলিকেট তীব্র ক্ষার NaOH-এর সাথে ধীরে বিক্রিয়া করে কাচকে ঘোলাটে (etched) করে ফেলে, কিন্তু মৃদু ক্ষার <code>NH₄OH</code> কাচের কোনো ক্ষতি করে না।</p>
+    </div>
+  </details>
+
+  <!-- QUIZ -->
+  <section class="card">
+    <span class="tag">🎯 স্মার্ট কুইজ</span>
+    <h2>পাঠ ৪ যাচাই করো</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- FEYNMAN -->
+  <section class="card">
+    <span class="tag">👩‍🏫 এবার তুমি শিক্ষক</span>
+    <h2>সৃজনশীল ১(খ) ও ২(ক) ঝালাই করো</h2>
+    <p>গ্লাস ক্লিনার ও টয়লেট ক্লিনারের দুটি পার্থক্য লেখো এবং গ্লাস ক্লিনার ব্যবহারের সময় মাস্ক পরা জরুরি কেন?</p>
+    <div id="feynmanBox"></div>
+  </section>
+</main>
+
+<script>
+// --- LAB 1: Bleaching Powder ---
+let bpSlow = false;
+const bpChoreo = M.choreo(() => bpSlow);
+const bpFx = document.getElementById('bpFx');
+const bpCap = document.getElementById('bpCap');
+
+document.getElementById('bpSlowBtn').addEventListener('click', (e) => {
+  bpSlow = !bpSlow;
+  e.target.textContent = bpSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+
+function mkTag(text, bg) {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('r', '14'); c.setAttribute('fill', bg);
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  t.setAttribute('text-anchor', 'middle'); t.setAttribute('y', '4');
+  t.setAttribute('fill', '#fff'); t.setAttribute('font-size', '11'); t.setAttribute('font-weight', '800');
+  t.textContent = text;
+  g.appendChild(c); g.appendChild(t);
+  return g;
+}
+
+document.getElementById('bpRunBtn').addEventListener('click', () => {
+  bpChoreo.clear();
+  bpFx.innerHTML = '';
+  document.getElementById('inkSpot').setAttribute('fill', '#1d4ed8');
+  document.getElementById('inkTxt').textContent = 'কালির দাগ';
+  document.getElementById('inkTxt').setAttribute('fill', '#fff');
+  document.getElementById('bpGerm').setAttribute('fill', '#16a34a');
+  document.getElementById('bpGermTxt').textContent = '🦠 জীবাণু';
+  document.getElementById('bpStepTxt').textContent = 'CaCl₂ + HOCl তৈরি হলো';
+  bpCap.textContent = 'ধাপ ১: Ca(OCl)Cl + H₂O → CaCl₂ + HOCl → HCl + [O] (জায়মান অক্সিজেন)...';
+
+  bpChoreo.at(850, () => {
+    const a = mkTag('[O]', '#db2777');
+    const b = mkTag('[O]', '#db2777');
+    bpFx.appendChild(a); bpFx.appendChild(b);
+    M.flyArc(a, { x: 180, y: 118 }, { x: 448, y: 126 }, {
+      duration: 900, arc: -45, trail: bpFx, color: '#db2777', slow: bpSlow,
+      onDone: () => {
+        a.remove();
+        document.getElementById('inkSpot').setAttribute('fill', '#f1f5f9');
+        document.getElementById('inkTxt').textContent = '✨ বর্ণহীন';
+        document.getElementById('inkTxt').setAttribute('fill', '#334155');
+        M.burst(bpFx, 448, 126, { count: 10, dist: 30, colors: ['#ec4899', '#38bdf8'] });
+      }
+    });
+    M.flyArc(b, { x: 180, y: 118 }, { x: 542, y: 126 }, {
+      duration: 1050, arc: 45, trail: bpFx, color: '#db2777', slow: bpSlow,
+      onDone: () => {
+        b.remove();
+        document.getElementById('bpGerm').setAttribute('fill', '#94a3b8');
+        document.getElementById('bpGermTxt').textContent = '💀 মৃত';
+        M.burst(bpFx, 542, 126, { count: 10, dist: 30, colors: ['#94a3b8', '#ec4899'] });
+        bpCap.textContent = '✅ জায়মান অক্সিজেন [O] বলপেনের রঙিন দাগকে বর্ণহীন এবং জীবাণুকে ধ্বংস করেছে!';
+      }
+    });
+  });
+});
+
+// --- LAB 2: Glass Cleaner ---
+const glFx = document.getElementById('glFx');
+document.getElementById('sprayGood').addEventListener('click', () => {
+  glFx.innerHTML = '';
+  document.getElementById('glassPane').setAttribute('fill', '#e0f2fe');
+  document.getElementById('glassDirt').setAttribute('opacity', '0');
+  document.getElementById('glassState').textContent = '✨ ঝকঝকে পরিষ্কার কাচ (সিলিকেট অক্ষত!)';
+  document.getElementById('glCap').textContent = '✅ NH₄OH তেল-গ্রিজ এবং আইসো-প্রোপাইল অ্যালকোহল জৈব ময়লা দূর করে — কাচের কোনো ক্ষতি হয় না!';
+  M.burst(glFx, 320, 100, { count: 14, dist: 50, colors: ['#0284c7', '#38bdf8', '#10b981'] });
+});
+document.getElementById('sprayBad').addEventListener('click', () => {
+  glFx.innerHTML = '';
+  document.getElementById('glassPane').setAttribute('fill', '#cbd5e1');
+  document.getElementById('glassDirt').setAttribute('opacity', '0.3');
+  document.getElementById('glassState').textContent = '⚠️ কাচ ঘোলাটে ও ক্ষয়প্রাপ্ত হয়ে গেছে!';
+  document.getElementById('glCap').textContent = '❌ তীব্র ক্ষার NaOH কাচের সোডিয়াম/ক্যালসিয়াম সিলিকেটের সাথে বিক্রিয়া করে কাচ নষ্ট করে দেয়!';
+});
+
+// --- SOLVE ---
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ব্লিচিং পাউডারের রাসায়নিক সংকেত লেখো (যেমন: Ca(OCl)Cl):', ans: 'Ca(OCl)Cl', hint: 'ক্যালসিয়াম ক্লোরো হাইপোক্লোরাইট।' },
+  { q: 'ব্লিচিং পাউডার (Ca(OCl)Cl)-এর আণবিক ভর কত? (Ca=40, O=16, Cl=35.5)', ans: 127, hint: '40 + 16 + 35.5 + 35.5 যোগ করো।' },
+  { q: 'কত ডিগ্রি সেলসিয়াস তাপমাত্রায় Ca(OH)₂-এ Cl₂ চালনা করে ব্লিচিং পাউডার তৈরি হয়?', ans: 40, hint: 'পৃষ্ঠা ২৯৮-এ তাপমাত্রাটি লেখা আছে: ৪০°C।' }
+], 'c12-l4-solve', 'গণনা');
+
+// --- QUIZ ---
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'কোনটি রঙিন পদার্থকে বর্ণহীন করে? (বইয়ের বহুনির্বাচনি ৩)',
+    ['Ca(OCl)Cl', 'NaOH', 'HCl', 'CH₃COOH'],
+    'ব্লিচিং পাউডার Ca(OCl)Cl পানির সাথে বিক্রিয়ায় HOCl ও জায়মান অক্সিজেন [O] তৈরি করে রঙিন পদার্থকে বর্ণহীন করে।',
+    'বিরঞ্জক বা ব্লিচিং পাউডারের সংকেতটি বেছে নাও!'
+  ],
+  [
+    'গ্লাস ক্লিনারের মূল উপাদান কোনটি?',
+    ['অ্যামোনিয়াম হাইড্রোক্সাইড (NH₄OH) ও আইসো-প্রোপাইল অ্যালকোহল', 'HCl ও NaOCl', 'NaOH ও গ্লিসারিন', 'Na₂CO₃ ও H₂O'],
+    'অ্যামোনিয়া গ্যাস পানিতে দ্রবীভূত করে তৈরি NH₄OH-এর সাথে আইসো-প্রোপাইল অ্যালকোহল CH₃CH(OH)CH₃ মিশিয়ে গ্লাস ক্লিনার তৈরি হয়।',
+    'কোন ক্ষার কাচের সিলিকেটের সাথে বিক্রিয়া করে না?'
+  ],
+  [
+    'গ্লাস ক্লিনারে থাকা কোন উপাদানটি কাচের জৈব পদার্থ দ্রবীভূত করে?',
+    ['আইসো-প্রোপাইল অ্যালকোহল CH₃CH(OH)CH₃', 'HCl', 'CaCl₂', 'Na₂SO₄'],
+    'NH₄OH তেল/চর্বি/গ্রিজ অপসারণ করে এবং আইসো-প্রোপাইল অ্যালকোহল জৈব পদার্থ দ্রবীভূত করে।',
+    'জৈব পদার্থকে দ্রবীভূত করতে একটি জৈব অ্যালকোহল ব্যবহৃত হয়।'
+  ]
+], 'c12-l4-quiz', 'কুইজ');
+
+L.feynman(document.getElementById('feynmanBox'), 'c12-l4-feynman', [
+  'গ্লাস ক্লিনারের মূল উপাদান NH₄OH ও আইসো-প্রোপাইল অ্যালকোহল; টয়লেট ক্লিনারের মূল উপাদান HCl ও NaOCl।',
+  'গ্লাস ক্লিনারের NH₄OH থেকে অ্যামোনিয়া গ্যাস বের হয়ে নাক-মুখে যেতে পারে বলে মাস্ক পরা জরুরি।'
+]);
+L.markDone('c12-l4');
+</script>
+</body>
+</html>

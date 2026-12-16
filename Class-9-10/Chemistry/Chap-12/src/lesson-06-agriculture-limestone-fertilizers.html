@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: কৃষি ও শিল্পে রসায়ন: চুনাপাথর, ইউরিয়া ও সার — অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .tog { padding: 8px 13px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+  .tog.on, .tog.on:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .eq-card { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 14px; padding: 12px 14px; line-height: 1.9; font-weight: 700; }
+</style>
+</head>
+<body>
+<script>
+L.header({
+  lessonId: 'c12-l6',
+  title: 'পাঠ ৬: কৃষি ও শিল্পে রসায়ন: চুনাপাথর ও সার',
+  sub: '১২.৩ কৃষি ও শিল্পক্ষেত্রে রসায়ন · পৃষ্ঠা ৩০১–৩০২',
+  prev: 'lesson-05-ammonia-lab-haber.html',
+  next: 'lesson-07-food-preservation-industrial-waste.html'
+});
+</script>
+
+<main class="page">
+  <section class="card hook">
+    <span class="tag">🌾 শুরু করার আগে ভাবো</span>
+    <h2>বাতাসে ৭৮% নাইট্রোজেন থাকার পরও কৃষকরা জমিতে ইউরিয়া সার দেন কেন?</h2>
+    <p>কারণ উদ্ভিদ বাতাস থেকে সরাসরি <b>N₂</b> শোষণ করতে পারে না! মাটিতে থাকা <b>ইউরিয়েজ (urease) এনজাইম</b> ইউরিয়াকে ভেঙে <b>NH₄⁺</b> আয়নে পরিণত করে, যা উদ্ভিদ শিকড় দিয়ে শোষণ করে। আজ আমরা চুনাপাথর, ইউরিয়া ও অ্যামোনিয়াম সালফেট — এই তিন কৃষি-রসায়ন নায়কের কাজ দেখবো।</p>
+  </section>
+
+  <!-- LAB 1: Soil pH Doctor (Limestone vs Ammonium Sulphate) -->
+  <section class="card">
+    <span class="tag">🌱 ল্যাব ১ · বাংলাদেশের মাটির pH ডাক্তার (চুনাপাথর বনাম অ্যামোনিয়াম সালফেট)</span>
+    <h2>অম্লীয় মাটিতে চুনাপাথর (CaCO₃) এবং ক্ষারীয় মাটিতে (NH₄)₂SO₄</h2>
+    <p>বাংলাদেশের <b>সুনামগঞ্জ জেলা ও সেন্টমার্টিন দ্বীপে</b> প্রচুর চুনাপাথর (<b>CaCO₃</b>) পাওয়া যায় — এটি সিমেন্ট তৈরির প্রধান উপাদান এবং অম্লীয় মাটির অম্লত্ব কমায়। আর মাটিতে ক্ষারক বেড়ে গেলে <b>অ্যামোনিয়াম সালফেট (NH₄)₂SO₄</b> দিয়ে ক্ষারত্ব কমানো হয় (যা উদ্ভিদকে <b>নাইট্রোজেন ও সালফার</b> দেয়)।</p>
+
+    <div class="ctrl-row">
+      <button class="tog on" id="soilAcid" type="button">🍋 অম্লীয় মাটি (H⁺ বেশি)</button>
+      <button class="tog" id="soilBase" type="button">🧼 ক্ষারীয় মাটি (OH⁻ বেশি)</button>
+      <button class="btn" id="treatSoilBtn" type="button">💊 সঠিক যৌগ প্রয়োগ করো</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="soilSvg" viewBox="0 0 640 230" width="100%">
+        <rect x="0" y="0" width="640" height="230" fill="#f0fdf4" rx="14"/>
+        <!-- Soil block -->
+        <rect id="soilRect" x="40" y="106" width="560" height="68" rx="12" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/>
+        <text id="soilTitle" x="320" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#991b1b">অম্লীয় মাটি (pH &lt; 6 — অতিরিক্ত H⁺ আয়ন)</text>
+        <text id="soilInside" x="320" y="146" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">H⁺  H⁺  H⁺  H⁺  (ফসলের বৃদ্ধি ব্যাহত)</text>
+        <g id="soilFx"></g>
+        <rect x="16" y="186" width="608" height="32" rx="8" fill="#1e293b"/>
+        <text id="soilCap" x="320" y="207" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">অম্লীয় মাটিতে চুনাপাথর: CaCO₃ + 2H⁺ → Ca²⁺ + CO₂ + H₂O</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- LAB 2: Urea Synthesis & Urease Enzyme Absorption -->
+  <section class="card">
+    <span class="tag">🏭 ল্যাব ২ · ইউরিয়া (NH₂-CO-NH₂) কারখানা ও মাটিতে ইউরিয়েজ এনজাইম</span>
+    <h2>CO₂ + 2NH₃ থেকে ইউরিয়া → মেলামাইন ও উদ্ভিদের NH₄⁺ পুষ্টি</h2>
+    <p>উচ্চ চাপে ও <b>130°C–150°C</b> তাপমাত্রায় CO₂ এবং NH₃ উত্তপ্ত করলে প্রথমে <b>অ্যামোনিয়াম কার্বামেট (NH₂COONH₄)</b> ও পরে তা ভেঙে <b>ইউরিয়া</b> উৎপন্ন হয়। শিল্পে ইউরিয়া থেকে <b>ম্যালামাইন পলিমার</b> তৈরি হয়!</p>
+
+    <div class="ctrl-row">
+      <button class="tog on" id="urStep0" type="button">১. কার্বামেট তৈরি (130–150°C)</button>
+      <button class="tog" id="urStep1" type="button">২. ইউরিয়া উৎপাদন</button>
+      <button class="tog" id="urStep2" type="button">৩. মাটিতে ইউরিয়েজ → NH₄⁺ শোষণ!</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="urSvg" viewBox="0 0 640 240" width="100%">
+        <rect x="0" y="0" width="640" height="240" fill="#ecfdf5" rx="14"/>
+        <rect x="64" y="42" width="512" height="128" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+        <text id="urEq" x="320" y="96" text-anchor="middle" font-size="17" font-weight="800" fill="#14532d">CO₂ + 2NH₃ —(Δ, উচ্চ চাপ)→ NH₂COONH₄</text>
+        <text id="urSub" x="320" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">ধাপ ১: 130°C–150°C তাপমাত্রায় অ্যামোনিয়াম কার্বামেট উৎপন্ন হয়</text>
+        <g id="urFx"></g>
+        <rect x="16" y="186" width="608" height="38" rx="10" fill="#0f172a"/>
+        <text id="urCap" x="320" y="210" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">উদ্ভিদ বায়ু থেকে সরাসরি N₂ নেয় না — ইউরিয়া থেকে প্রাপ্ত NH₄⁺ আয়ন শোষণ করে।</text>
+      </svg>
+    </div>
+
+    <div class="eq-card">
+      ইউরিয়া প্রস্তুতি: <code class="eq">CO₂ + 2NH₃ —(130–150°C)→ NH₂COONH₄ → NH₂-CO-NH₂ + H₂O</code><br>
+      মাটিতে বিয়োজন: <code class="eq">NH₂-CO-NH₂ + 3H₂O —(ইউরিয়েজ এনজাইম)→ 2NH₄⁺ + 2OH⁻ + CO₂</code><br>
+      অ্যামোনিয়াম সালফেট: <code class="eq">2NH₃ + H₂SO₄ → (NH₄)₂SO₄</code> (প্রশমন বিক্রিয়া; উৎপাদের জলীয় দ্রবণ অম্লীয়, <b>pH &lt; 7</b>!)
+    </div>
+  </section>
+
+  <!-- ACTIVE SOLVE -->
+  <section class="card">
+    <span class="tag">🧮 নিজে সমাধান করো</span>
+    <h2>ইউরিয়া ও অ্যামোনিয়াম সালফেটে নাইট্রোজেনের শতকরা পরিমাণ</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- BRIDGE -->
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: (NH₄)₂SO₄-এর জলীয় দ্রবণের pH কেন 7-এর কম? (বইয়ের MCQ ২!)</summary>
+    <div class="bridge-body">
+      <p><b>বইয়ের বহুনির্বাচনি ২-এর ব্যাখ্যা:</b> <code>2NH₃ + H₂SO₄ → (NH₄)₂SO₄</code> বিক্রিয়াটি একটি <b>প্রশমন বিক্রিয়া</b> (মৃদু ক্ষার + তীব্র এসিড) এবং উৎপাদ <code>(NH₄)₂SO₄</code> উদ্ভিদের গুরুত্বপূর্ণ পুষ্টি উপাদান (N ও S)।</p>
+      <p>যেহেতু এটি <b>তীব্র এসিড (H₂SO₄)</b> ও <b>মৃদু ক্ষার (NH₃)</b>-এর লবণ, তাই পানিতে <code>NH₄⁺ + H₂O ⇌ NH₄OH + H⁺</code> আর্দ্রবিশ্লেষণ ঘটে এবং অতিরিক্ত <code>H⁺</code> তৈরি হয় — ফলে এর জলীয় দ্রবণ <b>অম্লীয় (pH &lt; 7)</b> হয় (7-এর বেশি নয়)! এজন্যই ক্ষারীয় মাটির ক্ষারত্ব কমাতে (NH₄)₂SO₄ দেওয়া হয়।</p>
+    </div>
+  </details>
+
+  <!-- QUIZ -->
+  <section class="card">
+    <span class="tag">🎯 স্মার্ট কুইজ</span>
+    <h2>পাঠ ৬ যাচাই করো</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- FEYNMAN -->
+  <section class="card">
+    <span class="tag">👩‍🏫 এবার তুমি শিক্ষক</span>
+    <h2>নিজের ভাষায় বলো</h2>
+    <p>মাটিতে ইউরিয়া সার প্রয়োগ করলে উদ্ভিদ কোন আয়ন শোষণ করে এবং কীভাবে? আর কোন ধরনের মাটিতে চুনাপাথর বনাম অ্যামোনিয়াম সালফেট দেওয়া হয়?</p>
+    <div id="feynmanBox"></div>
+  </section>
+</main>
+
+<script>
+// --- LAB 1: Soil pH Doctor ---
+let soilType = 'acid';
+const soilFx = document.getElementById('soilFx');
+function resetSoil() {
+  soilFx.innerHTML = '';
+  document.getElementById('soilAcid').classList.toggle('on', soilType === 'acid');
+  document.getElementById('soilBase').classList.toggle('on', soilType === 'base');
+  if (soilType === 'acid') {
+    document.getElementById('soilRect').setAttribute('fill', '#fca5a5');
+    document.getElementById('soilTitle').textContent = 'অম্লীয় মাটি (pH < 6 — অতিরিক্ত H⁺ আয়ন)';
+    document.getElementById('soilTitle').setAttribute('fill', '#991b1b');
+    document.getElementById('soilInside').textContent = 'H⁺   H⁺   H⁺   H⁺   (ফসলের বৃদ্ধি ব্যাহত)';
+    document.getElementById('soilCap').textContent = 'অম্লীয় মাটিতে চুনাপাথর: CaCO₃ + 2H⁺ → Ca²⁺ + CO₂ + H₂O';
+  } else {
+    document.getElementById('soilRect').setAttribute('fill', '#bfdbfe');
+    document.getElementById('soilTitle').textContent = 'ক্ষারীয় মাটি (pH > 8 — অতিরিক্ত ক্ষারক)';
+    document.getElementById('soilTitle').setAttribute('fill', '#1e40af');
+    document.getElementById('soilInside').textContent = 'OH⁻   OH⁻   OH⁻   OH⁻   (ক্ষারত্ব বেশি)';
+    document.getElementById('soilCap').textContent = 'ক্ষারীয় মাটিতে অ্যামোনিয়াম সালফেট (NH₄)₂SO₄ ক্ষারত্ব কমায় ও N, S জোগায়।';
+  }
+}
+document.getElementById('soilAcid').addEventListener('click', () => { soilType = 'acid'; resetSoil(); });
+document.getElementById('soilBase').addEventListener('click', () => { soilType = 'base'; resetSoil(); });
+document.getElementById('treatSoilBtn').addEventListener('click', () => {
+  soilFx.innerHTML = '';
+  document.getElementById('soilRect').setAttribute('fill', '#86efac');
+  document.getElementById('soilTitle').setAttribute('fill', '#14532d');
+  if (soilType === 'acid') {
+    document.getElementById('soilTitle').textContent = '✅ চুনাপাথর (CaCO₃) প্রয়োগে মাটি উর্বর ও প্রশম!';
+    document.getElementById('soilInside').textContent = 'Ca²⁺ + H₂O (CO₂↑ বেরিয়ে গেছে — অম্লত্ব দূর!)';
+    for (let i = 0; i < 6; i++) M.rise(soilFx, 160 + i * 64, 120, { dy: -55, r: 4, color: '#0284c7', dur: 900 });
+  } else {
+    document.getElementById('soilTitle').textContent = '✅ (NH₄)₂SO₄ প্রয়োগে ক্ষারত্ব প্রশমিত — ফসল সতেজ!';
+    document.getElementById('soilInside').textContent = '🌾 উদ্ভিদ নাইট্রোজেন (N) ও সালফার (S) পুষ্টি পাচ্ছে!';
+    M.burst(soilFx, 320, 130, { count: 14, dist: 46, colors: ['#16a34a', '#0284c7', '#f59e0b'] });
+  }
+});
+
+// --- LAB 2: Urea Steps ---
+const urFx = document.getElementById('urFx');
+const urData = [
+  ['CO₂ + 2NH₃ —(Δ, উচ্চ চাপ)→ NH₂COONH₄', 'ধাপ ১: 130°C–150°C তাপমাত্রায় অ্যামোনিয়াম কার্বামেট উৎপন্ন হয়', 'উচ্চ চাপ ও 130–150°C তাপমাত্রায় প্রথমে অ্যামোনিয়াম কার্বামেট গঠিত হয়।'],
+  ['NH₂COONH₄ → NH₂-CO-NH₂ (ইউরিয়া) + H₂O', 'ধাপ ২: কার্বামেট ভেঙে ইউরিয়া হয় — শিল্পে এটি থেকে ম্যালামাইন পলিমার তৈরি হয়!', 'ইউরিয়ার আণবিক ভর 60 এবং এতে 46.67% নাইট্রোজেন থাকে!'],
+  ['NH₂-CO-NH₂ + 3H₂O —(ইউরিয়েজ)→ 2NH₄⁺ + 2OH⁻ + CO₂', 'ধাপ ৩: মাটিতে ইউরিয়েজ এনজাইম ইউরিয়াকে ভেঙে NH₄⁺ আয়ন তৈরি করে!', '✅ উদ্ভিদ শিকড় দিয়ে এই NH₄⁺ (অ্যামোনিয়াম আয়ন) শোষণ করে!']
+];
+[0,1,2].forEach(i => {
+  document.getElementById('urStep' + i).addEventListener('click', () => {
+    [0,1,2].forEach(j => document.getElementById('urStep' + j).classList.toggle('on', j === i));
+    document.getElementById('urEq').textContent = urData[i][0];
+    document.getElementById('urSub').textContent = urData[i][1];
+    document.getElementById('urCap').textContent = urData[i][2];
+    urFx.innerHTML = '';
+    if (i === 2) M.burst(urFx, 320, 96, { count: 14, dist: 45, colors: ['#16a34a', '#0d9488'] });
+  });
+});
+
+// --- SOLVE ---
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ইউরিয়া (NH₂-CO-NH₂)-এর আণবিক ভর কত? (N=14, H=1, C=12, O=16)', ans: 60, hint: '2×14 + 4×1 + 12 + 16 যোগ করো।' },
+  { q: 'ইউরিয়ায় নাইট্রোজেনের শতকরা পরিমাণ কত %? (দুই দশমিক বা পূর্ণসংখ্যা 46.67)', ans: 46.67, tol: 0.2, hint: '(28 / 60) × 100 হিসাব করো!' },
+  { q: 'অ্যামোনিয়াম সালফেট (NH₄)₂SO₄-এর আণবিক ভর কত? (N=14, H=1, S=32, O=16)', ans: 132, hint: '2×(14+4) + 32 + 64 যোগ করো।' }
+], 'c12-l6-solve', 'গণনা');
+
+// --- QUIZ ---
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'জমিতে ইউরিয়া প্রয়োগ করলে কোন আয়ন উদ্ভিদ দ্বারা পরিশোষিত হয়? (বইয়ের বহুনির্বাচনি ৪)',
+    ['NH₄⁺', 'OH⁻', 'H⁺', 'Cl⁻'],
+    'মাটিতে ইউরিয়েজ এনজাইমের উপস্থিতিতে ইউরিয়া পানির সাথে বিক্রিয়া করে NH₄⁺ তৈরি করে এবং উদ্ভিদ এই NH₄⁺ শোষণ করে।',
+    'উদ্ভিদ নাইট্রোজেন পুষ্টি কোন ধনাত্মক আয়ন রূপে নেয়?'
+  ],
+  [
+    'NH₃ + H₂SO₄ বিক্রিয়াটি: (i) প্রশমন বিক্রিয়া (ii) উৎপাদ উদ্ভিদের গুরুত্বপূর্ণ পুষ্টি উপাদান (iii) উৎপাদের জলীয় দ্রবণের pH > 7 — নিচের কোনটি সঠিক? (বইয়ের বহুনির্বাচনি ২)',
+    ['i ও ii', 'ii ও iii', 'i ও iii', 'i, ii ও iii'],
+    '(NH₄)₂SO₄ একটি অম্লীয় লবণ (তীব্র এসিড + মৃদু ক্ষার), তাই এর জলীয় দ্রবণের pH 7-এর কম (বেশি নয়)! তাই কেবল i ও ii সঠিক।',
+    '(NH₄)₂SO₄ ক্ষারীয় মাটির ক্ষারত্ব কমায় — তার মানে এর জলীয় দ্রবণ কি অম্লীয় (pH<7) নাকি ক্ষারীয় (pH>7)?'
+  ],
+  [
+    'বাংলাদেশের কোন দুটি স্থানে প্রচুর চুনাপাথর (CaCO₃) পাওয়া যায়?',
+    ['সুনামগঞ্জ জেলা ও সেন্টমার্টিন দ্বীপ', 'হরিপুর ও তিতাস', 'রূপপুর ও বড়পুকুরিয়া', 'দিনাজপুর ও রাজশাহী'],
+    'বাংলাদেশের সুনামগঞ্জ জেলা এবং সেন্টমার্টিন দ্বীপে প্রচুর চুনাপাথর পাওয়া যায়।',
+    'পৃষ্ঠা ৩০১-এর প্রথম অনুচ্ছেদের দ্বিতীয় লাইনটি মনে করো!'
+  ],
+  [
+    'শিল্পক্ষেত্রে ইউরিয়া থেকে কোন পলিমার তৈরি করা হয়?',
+    ['ম্যালামাইন পলিমার', 'নাইলন 6:6', 'PVC', 'পলিথিন'],
+    'শিল্পক্ষেত্রে ইউরিয়া থেকে ম্যালামাইন পলিমার তৈরি করা হয়।',
+    'বাসাবাড়ির ভাঙা-প্রতিরোধী প্লেট ও বাটি কোন পলিমারের তৈরি?'
+  ]
+], 'c12-l6-quiz', 'কুইজ');
+
+L.feynman(document.getElementById('feynmanBox'), 'c12-l6-feynman', [
+  'মাটিতে ইউরিয়েজ এনজাইমের উপস্থিতিতে ইউরিয়া পানির সাথে বিক্রিয়া করে NH₄⁺ আয়ন তৈরি করে যা উদ্ভিদ শোষণ করে।',
+  'অম্লীয় মাটিতে চুনাপাথর (CaCO₃) এবং ক্ষারীয় মাটিতে অ্যামোনিয়াম সালফেট (NH₄)₂SO₄ দেওয়া হয়।'
+]);
+L.markDone('c12-l6');
+</script>
+</body>
+</html>

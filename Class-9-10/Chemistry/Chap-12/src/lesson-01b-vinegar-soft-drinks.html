@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১খ: ভিনেগার ও কোমল পানীয় — অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .tog { padding: 8px 14px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+  .tog.on, .tog.on:hover:not(:disabled) { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+</style>
+</head>
+<body>
+<script>
+L.header({
+  lessonId: 'c12-l1b',
+  title: 'পাঠ ১খ: ভিনেগার ও কোমল পানীয়',
+  sub: '১২.১ গৃহস্থালির রসায়ন · পৃষ্ঠা ২৯১',
+  prev: 'lesson-01-salt-baking-powder.html',
+  next: 'lesson-01c-washing-soda-toilet-cleaner.html'
+});
+</script>
+
+<main class="page">
+  <section class="card hook">
+    <span class="tag">🍶 শুরু করার আগে ভাবো</span>
+    <h2>আচারের বয়ামে ভিনেগার দিলে পচে না কেন, আর কোমল পানীয় কি সত্যিই খাবার হজম করে?</h2>
+    <p>আমের আচার বছরের পর বছর ভালো রাখতে আমরা ভিনেগার দিই। আবার অনেকেই ভারী খাবারের পর কোমল পানীয় খান হজম হবে ভেবে — কিন্তু রসায়ন কী বলে? চলো, দুটি ল্যাবে সত্যটা দেখি!</p>
+  </section>
+
+  <!-- LAB 1: Vinegar Bioreactor & Pickle Preservation -->
+  <section class="card">
+    <span class="tag">🧪 ল্যাব ১ · ভিনেগার প্রস্তুতি ও খাদ্য সংরক্ষণ</span>
+    <h2>ইথানল থেকে ভিনেগার (4%–10% CH₃COOH) এবং H⁺-এর ব্যাকটেরিয়া বধ</h2>
+    <p><b>ভিনেগার বা সিরকা</b> হলো ইথানয়িক বা অ্যাসিটিক এসিডের <b>4%–10% জলীয় দ্রবণ</b>। <b>25°C–35°C</b> তাপমাত্রায় স্টিলের পাত্রে ইথানল ও <b>অ্যাসিটোব্যাকটর (Acetobacter)</b> ব্যাকটেরিয়া নিয়ে অক্সিজেন বুদবুদ চালনা করলে ভিনেগার তৈরি হয়:</p>
+    <div class="callout info">
+      <code class="eq">CH₃CH₂OH + O₂ —(অ্যাসিটোব্যাকটর, 25°C–35°C)→ CH₃COOH + H₂O</code>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="btn" id="makeVinBtn" type="button">🫧 অক্সিজেন চালনা করো (ভিনেগার তৈরি)</button>
+      <button class="btn" id="pourPickleBtn" type="button">🥭 আচারে ভিনেগার ঢালো</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="vinSvg" viewBox="0 0 640 270" width="100%">
+        <rect x="0" y="0" width="640" height="270" fill="#f8fafc" rx="14"/>
+        <!-- Left: Steel Tank -->
+        <rect x="34" y="42" width="240" height="162" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+        <rect id="vinLiq" x="42" y="96" width="224" height="100" rx="8" fill="#fef3c7"/>
+        <text x="154" y="68" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">স্টিলের পাত্র (25–35°C)</text>
+        <text id="tankFormula" x="154" y="142" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">CH₃CH₂OH + Acetobacter</text>
+        <text x="154" y="166" text-anchor="middle" font-size="11.5" fill="#78350f">এনজাইম জারণে সাহায্য করে</text>
+
+        <!-- Right: Pickle Jar -->
+        <rect x="366" y="48" width="236" height="156" rx="16" fill="#fffbeb" stroke="#b45309" stroke-width="3"/>
+        <rect x="410" y="34" width="148" height="16" rx="6" fill="#d97706"/>
+        <text x="484" y="76" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">আমের আচারের বয়াম</text>
+        <!-- Mango pieces -->
+        <ellipse cx="436" cy="148" rx="34" ry="22" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+        <ellipse cx="526" cy="152" rx="36" ry="22" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+        <!-- Bacteria -->
+        <g id="bactGroup">
+          <circle cx="430" cy="122" r="10" fill="#dc2626"/>
+          <text x="430" y="126" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">ব্যা</text>
+          <circle cx="496" cy="116" r="10" fill="#dc2626"/>
+          <text x="496" y="120" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">ব্যা</text>
+          <circle cx="546" cy="128" r="10" fill="#dc2626"/>
+          <text x="546" y="132" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">ব্যা</text>
+        </g>
+
+        <g id="vinFx"></g>
+        <rect x="16" y="220" width="608" height="36" rx="10" fill="#0f172a"/>
+        <text id="vinCap" x="320" y="243" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">প্রথমে স্টিলের পাত্রে অক্সিজেন বুদবুদ চালনা করে ভিনেগার তৈরি করো।</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- LAB 2: Soft Drinks Carbonator -->
+  <section class="card">
+    <span class="tag">🥤 ল্যাব ২ · কোমল পানীয় (Soft Drinks / Carbonated Soda)</span>
+    <h2>ঠান্ডা অবস্থা ও উচ্চ চাপে CO₂ দ্রবীভূত করে কার্বনিক এসিড (H₂CO₃)</h2>
+    <p>নিচের তাপমাত্রা ও চাপের বাটন পরিবর্তন করে দেখো কোন অবস্থায় পানিতে সবচেয়ে বেশি CO₂ দ্রবীভূত হয়ে কোমল পানীয় তৈরি হয়:</p>
+
+    <div class="ctrl-row">
+      <button class="tog on" id="tCold" type="button">❄️ ঠান্ডা (4°C)</button>
+      <button class="tog" id="tWarm" type="button">☀️ গরম (35°C)</button>
+      <button class="tog on" id="pHigh" type="button">⬇️ উচ্চ চাপ (High P)</button>
+      <button class="tog" id="pLow" type="button">⬆️ নিম্ন চাপ (Low P)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="sodaSvg" viewBox="0 0 640 250" width="100%">
+        <rect x="0" y="0" width="640" height="250" fill="#f0f9ff" rx="14"/>
+        <!-- Bottle -->
+        <path d="M250,42 L390,42 L410,92 L410,194 Q410,206 396,206 L244,206 Q230,206 230,194 L230,92 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+        <rect x="285" y="24" width="70" height="18" rx="4" fill="#dc2626"/>
+        <text id="sodaEq" x="320" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="#0c4a6e">CO₂ + H₂O → H₂CO₃</text>
+        <text id="sodaStatus" x="320" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">✅ প্রচুর CO₂ দ্রবীভূত (ঝাঁঝালো কোমল পানীয়!)</text>
+        <g id="sodaFx"></g>
+        <rect x="16" y="214" width="608" height="30" rx="8" fill="#1e293b"/>
+        <text id="sodaCap" x="320" y="234" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">ঠান্ডা অবস্থা ও উচ্চ চাপে পানিতে সর্বোচ্চ CO₂ দ্রবীভূত হয়ে কার্বনিক এসিড (H₂CO₃) তৈরি করে।</text>
+      </svg>
+    </div>
+
+    <div class="callout warn">
+      <b>⚠️ ভ্রান্ত ধারণা বনাম বিজ্ঞান (পৃষ্ঠা ২৯১):</b> অনেকেই খাবার হজম বা পরিপাক হওয়ার জন্য কোমল পানীয় পান করেন — কিন্তু এর <b>কোনো বৈজ্ঞানিক ভিত্তি (scientific evidence) নেই!</b>
+    </div>
+  </section>
+
+  <!-- ACTIVE SOLVE -->
+  <section class="card">
+    <span class="tag">🧮 নিজে সমাধান করো</span>
+    <h2>ভিনেগার ও কার্বনিক এসিড গণনা</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- BRIDGE -->
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: হেনরির সূত্র (Henry's Law) ও মৃদু এসিডের pH</summary>
+    <div class="bridge-body">
+      <p><b>হেনরির সূত্র:</b> স্থির তাপমাত্রায় কোনো তরলে গ্যাসের দ্রাব্যতা তার ওপর প্রযুক্ত চাপের সমানুপাতিক (<code>S = kH · P</code>)। আবার তাপমাত্রা কমালে গ্যাসের গতিশক্তি কমে, তাই ঠান্ডা ও উচ্চ চাপে CO₂ সবচেয়ে বেশি দ্রবীভূত থাকে। বোতলের ছিপি খুললেই চাপ কমে যায় আর অতিরিক্ত CO₂ বুদবুদ (ফিজ) হয়ে বেরিয়ে আসে!</p>
+      <p><b>ভিনেগার কেন ব্যাকটেরিয়া মারে?</b> CH₃COOH একটি মৃদু এসিড হলেও এর বিয়োজনে তৈরি <code>H⁺</code> আয়ন আচারের pH কমিয়ে ~2.5–3.0-এ নামিয়ে আনে, যে অম্লীয় পরিবেশে পচনকারী ব্যাকটেরিয়ার এনজাইম নষ্ট হয়ে যায়।</p>
+    </div>
+  </details>
+
+  <!-- QUIZ -->
+  <section class="card">
+    <span class="tag">🎯 স্মার্ট কুইজ</span>
+    <h2>পাঠ ১খ যাচাই করো</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- FEYNMAN -->
+  <section class="card">
+    <span class="tag">👩‍🏫 এবার তুমি শিক্ষক</span>
+    <h2>নিজের ভাষায় ব্যাখ্যা করো</h2>
+    <p>আচারে ভিনেগার দিলে কীভাবে ব্যাকটেরিয়া ধ্বংস হয়, আর কোমল পানীয় কীভাবে তৈরি করা হয়?</p>
+    <div id="feynmanBox"></div>
+  </section>
+</main>
+
+<script>
+// --- LAB 1: Vinegar ---
+const vinFx = document.getElementById('vinFx');
+const vinCap = document.getElementById('vinCap');
+const tankFormula = document.getElementById('tankFormula');
+const bactGroup = document.getElementById('bactGroup');
+
+document.getElementById('makeVinBtn').addEventListener('click', () => {
+  vinFx.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    M.rise(vinFx, 64 + i * 26, 188, { dy: -85, r: 4.5, color: '#0284c7', dur: 1000 + i * 110 });
+  }
+  setTimeout(() => {
+    document.getElementById('vinLiq').setAttribute('fill', '#dcfce7');
+    tankFormula.textContent = 'CH₃COOH + H₂O (ভিনেগার প্রস্তুত!)';
+    tankFormula.setAttribute('fill', '#166534');
+    vinCap.textContent = '✅ 25–35°C-এ অ্যাসিটোব্যাকটরের এনজাইম ইথানল ও O₂ থেকে ইথানয়িক এসিড (ভিনেগার) তৈরি করেছে!';
+  }, 650);
+});
+
+document.getElementById('pourPickleBtn').addEventListener('click', () => {
+  vinFx.innerHTML = '';
+  const targets = [{x:430,y:122},{x:496,y:116},{x:546,y:128}];
+  targets.forEach((pt, idx) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', '10'); c.setAttribute('fill', '#0d9488');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('y', '4');
+    t.setAttribute('fill', '#fff'); t.setAttribute('font-size', '10'); t.setAttribute('font-weight', '800');
+    t.textContent = 'H⁺';
+    g.appendChild(c); g.appendChild(t);
+    vinFx.appendChild(g);
+    M.flyArc(g, { x: 260, y: 120 }, pt, {
+      duration: 750 + idx * 140, arc: -45, trail: vinFx, color: '#0d9488',
+      onDone: () => {
+        M.burst(vinFx, pt.x, pt.y, { count: 8, dist: 24, colors: ['#10b981', '#0284c7'] });
+        if (idx === targets.length - 1) {
+          bactGroup.setAttribute('opacity', '0.18');
+          vinCap.textContent = '🛡️ ইথানয়িক এসিড থেকে ত্যাগকৃত H⁺ প্রোটন ব্যাকটেরিয়া ধ্বংস করে আচারকে দীর্ঘদিন ভালো রাখল!';
+        }
+      }
+    });
+  });
+});
+
+// --- LAB 2: Soda ---
+let isCold = true, isHighP = true;
+const sodaFx = document.getElementById('sodaFx');
+function updateSoda() {
+  document.getElementById('tCold').classList.toggle('on', isCold);
+  document.getElementById('tWarm').classList.toggle('on', !isCold);
+  document.getElementById('pHigh').classList.toggle('on', isHighP);
+  document.getElementById('pLow').classList.toggle('on', !isHighP);
+  sodaFx.innerHTML = '';
+  const st = document.getElementById('sodaStatus');
+  const cap = document.getElementById('sodaCap');
+  if (isCold && isHighP) {
+    st.textContent = '✅ প্রচুর CO₂ দ্রবীভূত (ঝাঁঝালো কোমল পানীয়!)';
+    st.setAttribute('fill', '#0369a1');
+    cap.textContent = 'ঠান্ডা অবস্থা ও উচ্চ চাপে পানিতে সর্বোচ্চ CO₂ দ্রবীভূত হয়ে কার্বনিক এসিড (H₂CO₃) তৈরি করে।';
+  } else if (!isCold && !isHighP) {
+    st.textContent = '❌ প্রায় সব CO₂ বেরিয়ে গেছে (পানসে সোডা)';
+    st.setAttribute('fill', '#dc2626');
+    cap.textContent = 'গরম ও নিম্ন চাপে CO₂ দ্রবীভূত থাকতে পারে না — দ্রুত গ্যাস হয়ে উড়ে যায়!';
+    for (let i = 0; i < 8; i++) M.rise(sodaFx, 255 + i * 18, 170, { dy: -110, r: 4, color: '#64748b', dur: 900 });
+  } else {
+    st.textContent = '⚠️ মাঝারি দ্রাব্যতা — সেরা কোমল পানীয়ের জন্য ঠান্ডা + উচ্চ চাপ দুটোই চাই';
+    st.setAttribute('fill', '#b45309');
+    cap.textContent = 'ঠান্ডা এবং উচ্চ চাপ — এই দুটি শর্ত একসাথে রাখলেই সর্বোচ্চ CO₂ দ্রবীভূত হয়।';
+    for (let i = 0; i < 4; i++) M.rise(sodaFx, 275 + i * 30, 170, { dy: -80, r: 3.5, color: '#0284c7', dur: 1100 });
+  }
+}
+document.getElementById('tCold').addEventListener('click', () => { isCold = true; updateSoda(); });
+document.getElementById('tWarm').addEventListener('click', () => { isCold = false; updateSoda(); });
+document.getElementById('pHigh').addEventListener('click', () => { isHighP = true; updateSoda(); });
+document.getElementById('pLow').addEventListener('click', () => { isHighP = false; updateSoda(); });
+
+// --- SOLVE ---
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ভিনেগার তৈরি করতে ইথানয়িক এসিডের (CH₃COOH) আণবিক ভর কত? (C=12, H=1, O=16)', ans: 60, hint: '2×12 + 4×1 + 2×16 হিসাব করো।' },
+  { q: 'কোমল পানীয়তে CO₂ ও পানি বিক্রিয়া করে যে এসিড তৈরি করে তার সংকেত লেখো:', ans: 'H2CO3', hint: 'কার্বনিক এসিড: H₂O + CO₂ যোগ করে দেখো!' },
+  { q: '100 mL পানিতে 6% ভিনেগার বানাতে কত mL বিশুদ্ধ ইথানয়িক এসিড (CH₃COOH) থাকে?', ans: 6, hint: '6% মানে প্রতি 100 mL দ্রবণে 6 mL দ্রব।' }
+], 'c12-l1b-solve', 'গণনা');
+
+// --- QUIZ ---
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'ইথানয়িক এসিডের কত শতাংশ জলীয় দ্রবণকে ভিনেগার বলে?',
+    ['4% – 10%', '40% – 50%', '95.6%', '0.5% – 1%'],
+    'ইথানয়িক এসিডের 4%–10% জলীয় দ্রবণকে ভিনেগার বা সিরকা বলে।',
+    '40% হলো ফরমালিন, 95.6% হলো রেকটিফাইড স্পিরিট — ভিনেগার অনেক লঘু (১০%-এর কম)!'
+  ],
+  [
+    'ইথানল থেকে ভিনেগার প্রস্তুতিতে কোন ব্যাকটেরিয়া এনজাইম নিঃসৃত করে?',
+    ['অ্যাসিটোব্যাকটর (Acetobacter)', 'ইস্ট (Yeast)', 'ল্যাকটোব্যাসিলাস', 'রাইজোবিয়াম'],
+    '25°C–35°C তাপমাত্রায় অ্যাসিটোব্যাকটর ব্যাকটেরিয়া ইথানলকে অক্সিজেনের সাথে বিক্রিয়ায় সাহায্য করে।',
+    'অ্যাসিটিক এসিড তৈরির ব্যাকটেরিয়ার নামের শুরুতেই "অ্যাসিটো" আছে!'
+  ],
+  [
+    'ভিনেগারের কোন কণা আচারের ব্যাকটেরিয়াকে ধ্বংস করে?',
+    ['প্রোটন বা H⁺ আয়ন', 'OH⁻ আয়ন', 'Na⁺ আয়ন', 'CO₂ গ্যাস'],
+    'ভিনেগারের ইথানয়িক এসিড কর্তৃক ত্যাগকৃত প্রোটন (H⁺) ব্যাকটেরিয়া ধ্বংস করে খাদ্য সংরক্ষণ করে।',
+    'এসিড পানিতে কোন ধনাত্মক আয়ন দান করে?'
+  ],
+  [
+    'কোমল পানীয় তৈরির শর্ত কোনটি?',
+    ['ঠান্ডা অবস্থা ও উচ্চ চাপ', 'গরম অবস্থা ও নিম্ন চাপ', 'ঠান্ডা অবস্থা ও নিম্ন চাপ', 'গরম অবস্থা ও উচ্চ চাপ'],
+    'ঠান্ডা অবস্থায় ও উচ্চ চাপে পানিতে CO₂ গ্যাস দ্রবীভূত করে কোমল পানীয় তৈরি করা হয়।',
+    'গ্যাসকে তরলে আটকে রাখতে ঠান্ডা ও বেশি চাপ দরকার।'
+  ]
+], 'c12-l1b-quiz', 'কুইজ');
+
+L.feynman(document.getElementById('feynmanBox'), 'c12-l1b-feynman', [
+  'ভিনেগারের ইথানয়িক এসিড থেকে ত্যাগকৃত H⁺ প্রোটন ব্যাকটেরিয়া ধ্বংস করে।',
+  'ঠান্ডা অবস্থায় ও উচ্চ চাপে পানিতে CO₂ দ্রবীভূত করে H₂CO₃ (কোমল পানীয়) তৈরি করা হয়।'
+]);
+L.markDone('c12-l1b');
+</script>
+</body>
+</html>
