@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: অন্বয় ও ফাংশন (তীর-চিত্র যাচাই) — সাধারণ গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .trow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .fbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .fbtn:hover { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+  .fbtn.on, .fbtn.on:hover:not(:disabled) { background: #16a34a; border-color: #15803d; color: #fff; }
+  .pair-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 10px 0; }
+  .pchip {
+    padding: 6px 11px; border-radius: 10px; font-weight: 800;
+    font-family: "Fredoka", "Noto Sans Bengali", sans-serif;
+    border: 2px solid #cbd5e1; background: #f8fafc; color: #64748b;
+  }
+  .pchip.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .verdict {
+    margin-top: 10px; padding: 11px 14px; border-radius: 14px; text-align: center;
+    font-weight: 800; font-size: 0.96rem;
+  }
+  .verdict.yes { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+  .verdict.no { background: #fee2e2; border: 2px solid #dc2626; color: #7f1d1d; }
+  .node-g { cursor: pointer; }
+  .rule-box {
+    background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔗 পাতা ১ · অন্বয় (Relation) ফিল্টার ল্যাব (পৃ. ৩২–৩৪, ৪০)</span>
+  <h2>অন্বয় মানেই কার্তেসীয় গুণজ <span class="m">A × B</span>-এর শর্তমেনে নেওয়া উপসেট!</h2>
+  <p><span class="m">A</span> এবং <span class="m">B</span> দুটি সেট হলে তাদের কার্তেসীয় গুণজ <span class="m">A × B</span>-এর অন্তর্গত ক্রমজোড়গুলোর অশূন্য উপসেট <span class="m">R</span>-কে <span class="m">A</span> হতে <span class="m">B</span>-এর একটি <b>অন্বয় (Relation)</b> বলে: <b><span class="m">R ⊆ A × B</span></b>। যেমন: দেশ-রাজধানী অন্বয় = <span class="m">{(বাংলাদেশ, ঢাকা), (ভারত, নয়াদিল্লি), (থাইল্যান্ড, ব্যাংকক)}</span>।</p>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#166534">🧪 বইয়ের উদাহরণ ১৬–১৭ ও অনুশীলনী ২.২-এর ৫–৬ নং-এর অন্বয় ছাঁকনি:</p>
+    <div class="trow" id="relRow">
+      <button class="fbtn on" data-r="0">উদা. ১৬: y = 2x</button>
+      <button class="fbtn" data-r="1">উদা. ১৭: x = y − 1</button>
+      <button class="fbtn" data-r="2">অনু. ৫: x &gt; y</button>
+      <button class="fbtn" data-r="3">অনু. ৬: x + 1 &lt; y</button>
+      <button class="fbtn" data-r="4">পৃ. ৩৪ কাজ: x ≤ y</button>
+    </div>
+    <p id="relTitle" style="text-align:center;font-weight:800;color:#0f172a;margin:6px 0" class="m"></p>
+    <div class="pair-chips" id="relPairs"></div>
+    <p id="relResult" style="text-align:center;font-weight:800;color:#15803d;margin:8px 0 0" class="m"></p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">➡️ পাতা ২ · ইন্টারঅ্যাকটিভ ল্যাব: অন্বয় বনাম ফাংশন তীর-চিত্র যাচাইকারক (পৃ. ৩৪)</span>
+  <h2>একটি <span class="m">x</span>-এর জন্য ঠিক একটিমাত্র <span class="m">y</span> থাকলেই তা ফাংশন!</h2>
+  <p>দুটি চলক <span class="m">x</span> এবং <span class="m">y</span> এমনভাবে সম্পর্কযুক্ত যেন <b><span class="m">x</span>-এর যেকোনো একটি মানের জন্য <span class="m">y</span>-এর একটি মাত্র মান পাওয়া যায়</b>, তবে <span class="m">y</span>-কে <span class="m">x</span>-এর <b>ফাংশন</b> বলে (<span class="m">y = f(x)</span>)। এখানে <span class="m">x</span> হলো <b>স্বাধীন চলক</b> এবং <span class="m">y</span> হলো <b>অধীন চলক</b>।</p>
+
+  <div class="lab-stage">
+    <div class="trow" id="fnPresetRow">
+      <button class="fbtn on" data-p="oneToOne">✅ ফাংশন: y = x + 2 (পৃ. ৩৪)</button>
+      <button class="fbtn" data-p="manyToOne">✅ ফাংশন: বহু-এক (অনেক x → এক y)</button>
+      <button class="fbtn" data-p="oneToMany">❌ ফাংশন নয়: এক x → দুই y!</button>
+      <button class="fbtn" data-p="missing">❌ ফাংশন নয়: একটি x ফাঁকা!</button>
+    </div>
+
+    <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin:4px 0 8px">
+      নিজেও খেলো: বাম পাশের <span class="m">A</span>-এর একটি বৃত্তে চাপ দাও, তারপর ডান পাশের <span class="m">B</span>-এর বৃত্তে চাপ দিয়ে তীর যোগ/বাদ দাও!
+    </p>
+
+    <svg id="arrowSvg" viewBox="0 0 540 240" style="width:100%;max-width:540px;display:block;margin:0 auto">
+      <defs>
+        <marker id="ahOk" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+          <polygon points="0 0, 9 3.5, 0 7" fill="#16a34a"/>
+        </marker>
+        <marker id="ahBad" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+          <polygon points="0 0, 9 3.5, 0 7" fill="#dc2626"/>
+        </marker>
+      </defs>
+      <ellipse cx="145" cy="126" rx="54" ry="96" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+      <ellipse cx="395" cy="126" rx="54" ry="96" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.5"/>
+      <text x="145" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#5b21b6">সেট A (স্বাধীন x)</text>
+      <text x="395" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">সেট B (অধীন y)</text>
+
+      <g id="arrowLayer"></g>
+      <g id="nodeLayer"></g>
+      <g id="arrFx"></g>
+    </svg>
+
+    <div id="fnVerdict" class="verdict yes"></div>
+  </div>
+
+  <div class="rule-box">
+    <b>💡 ফাংশন চেনার ২-সেকেন্ড শর্টকাট (ক্রমজোড় দেখে):</b><br>
+    • <b>একই প্রথম উপাদান (<span class="m">x</span>) দুবার থাকলে</b> (যেমন <span class="m">{(2, 1), (2, 2)}</span>) ⇒ <b>ফাংশন নয়!</b><br>
+    • <b>ভিন্ন <span class="m">x</span>-এর জন্য একই <span class="m">y</span> থাকলে</b> (যেমন <span class="m">{(−2, 4), (2, 4)}</span>, অর্থাৎ <span class="m">y = x²</span>) ⇒ <b>অবশ্যই ফাংশন!</b>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>অন্বয় গঠন ও ফাংশন যাচাই ড্রিল</h2>
+  <div id="solve5"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz5"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>সকল ফাংশন অন্বয়, কিন্তু সকল অন্বয় ফাংশন নয়!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: এক-এক (One-to-One) ও সার্বিক (Onto) ফাংশন</summary>
+    <p>উচ্চতর গণিতে ও কলেজে তুমি ফাংশনের আরও দুটি বিশেষ ধরন শিখবে: <b>এক-এক (Injective)</b> ফাংশন (ভিন্ন ইনপুটের জন্য সর্বদা ভিন্ন আউটপুট) এবং <b>সার্বিক (Surjective)</b> ফাংশন (কোডোমেনের কোনো উপাদান ফাঁকা থাকে না)। যে ফাংশন দুটোই, তার <b>বিপরীত ফাংশন <span class="m">f⁻¹</span></b> থাকে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>একটি ভেন্ডিং মেশিনের উদাহরণ দিয়ে বোঝাও কেন <b>"দুটি আলাদা বোতামে একই চিপস"</b> (বহু-এক) ফাংশন হয়, কিন্তু <b>"একটি বোতামে কখনো চিপস কখনো কোল্ড ড্রিংকস"</b> (এক-বহু) ফাংশন হয় না!</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> ফাংশনের মূল নিয়ম হলো <b>নিশ্চয়তা (Uniqueness of output)</b> — প্রতিটি ইনপুট <span class="m">x</span> দিলে ঠিক একটি নির্দিষ্ট আউটপুট <span class="m">y</span> আসতেই হবে! দুটি আলাদা বোতামে একই চিপস থাকলে প্রতি বোতামের ফলাফল শতভাগ নিশ্চিত (তাই <span class="m">y = x²</span> ফাংশন)। কিন্তু এক বোতামে দুটি আলাদা জিনিস বের হলে আউটপুট অনির্দিষ্ট হয়ে যায় — তাই এক-বহু সম্পর্ক ফাংশন নয়!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l5',
+  title: 'অন্বয় ও ফাংশন (তীর-চিত্র যাচাই)',
+  tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৫ (পৃ. ৩২–৩৪, ৪০)',
+  color: '#16a34a',
+  maxStars: 3,
+  next: 'lesson-06-function-values.html'
+});
+
+/* Page 1: Relation Filter */
+const RELS = [
+  { A: [2, 3, 4], B: [4, 6], rule: 'y = 2x', fn: (x, y) => y === 2 * x, name: 'উদাহরণ ১৬: P={2,3,4}, Q={4,6}, শর্ত y = 2x' },
+  { A: [1, 2, 3], B: [0, 2, 4], rule: 'x = y − 1', fn: (x, y) => x === y - 1, name: 'উদাহরণ ১৭: A={1,2,3}, B={0,2,4}, শর্ত x = y − 1' },
+  { A: [3, 4], B: [2, 4], rule: 'x > y', fn: (x, y) => x > y, name: 'অনুশীলনী ২.২-এর ৫: A={3,4}, B={2,4}, শর্ত x > y' },
+  { A: [2, 5], B: [4, 6, 7], rule: 'x + 1 < y', fn: (x, y) => x + 1 < y, name: 'অনুশীলনী ২.২-এর ৬: C={2,5}, D={4,6,7}, শর্ত x + 1 < y' },
+  { A: [2, 5, 6], B: [4, 5], rule: 'x ≤ y', fn: (x, y) => x <= y, name: 'পৃ. ৩৪ কাজ: C={2,5,6}, D={4,5}, শর্ত x ≤ y' }
+];
+function renderRel(i) {
+  const r = RELS[i];
+  document.querySelectorAll('#relRow .fbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('relTitle').textContent = r.name;
+  const all = [], keep = [];
+  r.A.forEach(x => r.B.forEach(y => {
+    const ok = r.fn(x, y);
+    all.push({ txt: `(${x}, ${y})`, ok });
+    if (ok) keep.push(`(${x}, ${y})`);
+  }));
+  document.getElementById('relPairs').innerHTML = all.map(p => `<span class="pchip ${p.ok ? 'ok' : ''}">${p.txt} ${p.ok ? '✓' : '✗'}</span>`).join('');
+  document.getElementById('relResult').textContent = `∴ নির্ণেয় অন্বয় R = { ${keep.join(', ')} } (মোট ${L.BN(keep.length)}টি ক্রমজোড়)`;
+}
+document.querySelectorAll('#relRow .fbtn').forEach(b => {
+  b.onclick = () => { renderRel(+b.dataset.r); L.pop(); };
+});
+renderRel(0);
+
+/* Page 2: Interactive Arrow Diagram Validator */
+const A_NODES = [1, 2, 3];
+const B_NODES = [3, 4, 5];
+const AY = [72, 126, 180];
+const BY = [72, 126, 180];
+let edges = [[0, 0], [1, 1], [2, 2]];
+let selA = null;
+let interactCount = 0;
+
+const PRESET_EDGES = {
+  oneToOne:  [[0, 0], [1, 1], [2, 2]],
+  manyToOne: [[0, 1], [1, 1], [2, 2]],
+  oneToMany: [[0, 0], [0, 1], [1, 1], [2, 2]],
+  missing:   [[0, 0], [1, 1]]
+};
+
+function drawArrows() {
+  const al = document.getElementById('arrowLayer');
+  const nl = document.getElementById('nodeLayer');
+  al.innerHTML = ''; nl.innerHTML = '';
+
+  const counts = [0, 0, 0];
+  edges.forEach(([ai]) => counts[ai]++);
+  const multi = counts.some(c => c > 1);
+  const miss = counts.some(c => c === 0);
+  const isFn = !multi && !miss;
+
+  edges.forEach(([ai, bi]) => {
+    const bad = counts[ai] > 1;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', '168'); line.setAttribute('y1', String(AY[ai]));
+    line.setAttribute('x2', '370'); line.setAttribute('y2', String(BY[bi]));
+    line.setAttribute('stroke', bad ? '#dc2626' : '#16a34a');
+    line.setAttribute('stroke-width', '3');
+    line.setAttribute('marker-end', bad ? 'url(#ahBad)' : 'url(#ahOk)');
+    al.append(line);
+  });
+
+  A_NODES.forEach((v, i) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'node-g');
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', '145'); c.setAttribute('cy', String(AY[i])); c.setAttribute('r', '20');
+    c.setAttribute('fill', selA === i ? '#7c3aed' : (counts[i] !== 1 ? '#fee2e2' : '#fff'));
+    c.setAttribute('stroke', counts[i] !== 1 ? '#dc2626' : '#7c3aed');
+    c.setAttribute('stroke-width', selA === i ? '3.5' : '2.5');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', '145'); t.setAttribute('y', String(AY[i] + 6));
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '16');
+    t.setAttribute('font-weight', '800'); t.setAttribute('fill', selA === i ? '#fff' : '#1e293b');
+    t.textContent = String(v);
+    g.append(c, t);
+    g.onclick = () => { selA = (selA === i ? null : i); drawArrows(); L.pop(); };
+    nl.append(g);
+  });
+
+  B_NODES.forEach((v, j) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'node-g');
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', '395'); c.setAttribute('cy', String(BY[j])); c.setAttribute('r', '20');
+    c.setAttribute('fill', '#fff'); c.setAttribute('stroke', '#16a34a'); c.setAttribute('stroke-width', '2.5');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', '395'); t.setAttribute('y', String(BY[j] + 6));
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '16');
+    t.setAttribute('font-weight', '800'); t.setAttribute('fill', '#1e293b');
+    t.textContent = String(v);
+    g.append(c, t);
+    g.onclick = () => {
+      if (selA === null) return;
+      const idx = edges.findIndex(([ai, bi]) => ai === selA && bi === j);
+      if (idx >= 0) edges.splice(idx, 1); else edges.push([selA, j]);
+      M.spark(document.getElementById('arrFx'), 270, (AY[selA] + BY[j]) / 2, { color: '#16a34a', count: 8 });
+      selA = null;
+      interactCount++;
+      if (interactCount >= 2) L.star('l5-lab', 'তীর-চিত্র ফাংশন ল্যাব');
+      drawArrows(); L.pop();
+    };
+    nl.append(g);
+  });
+
+  const vd = document.getElementById('fnVerdict');
+  vd.className = 'verdict ' + (isFn ? 'yes' : 'no');
+  if (isFn) {
+    vd.textContent = '✅ এটি একটি বৈধ ফাংশন! সেট A-এর প্রতিটি x-এর জন্য ঠিক একটিমাত্র প্রতিবিম্ব y আছে।';
+  } else if (multi) {
+    vd.textContent = '❌ ফাংশন নয়! সেট A-এর একই x থেকে একাধিক তীর বের হয়েছে (এক-বহু সম্পর্ক)।';
+  } else {
+    vd.textContent = '❌ ফাংশন নয়! সেট A-এর অন্তত একটি উপাদান x-এর কোনো প্রতিবিম্ব y নেই।';
+  }
+}
+
+document.querySelectorAll('#fnPresetRow .fbtn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#fnPresetRow .fbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    edges = PRESET_EDGES[b.dataset.p].map(e => [...e]);
+    selA = null;
+    drawArrows(); L.pop();
+    interactCount++;
+    if (interactCount >= 3) L.star('l5-lab', 'তীর-চিত্র ফাংশন ল্যাব');
+  };
+});
+drawArrows();
+
+/* Page 3: Solve & Quiz */
+L.solve(document.getElementById('solve5'), [
+  {
+    q: 'অনুশীলনী ২.২-এর ৫ নং: A = {3, 4}, B = {2, 4} এবং শর্ত x > y হলে অন্বয় R-এ মোট কতটি ক্রমজোড় থাকবে?',
+    ans: 2,
+    hint: 'A×B = {(3,2),(3,4),(4,2),(4,4)}; এদের মধ্যে x > y মানে (3,2) এবং (4,2)!'
+  },
+  {
+    q: 'অনুশীলনী ২.২-এর ৬ নং: C = {2, 5}, D = {4, 6, 7} এবং শর্ত x + 1 < y হলে অন্বয় R-এ কতটি ক্রমজোড় থাকবে?',
+    ans: 2,
+    hint: 'x=2 হলে x+1=3 < 4, 6, 7 (দাঁড়াও! বইয়ের উত্তর পৃ. ৩৪৬-এ {(2,4), (2,6)} আছে — কিন্তু 2+1=3 < 7 ও সত্য, তাই C×D-এ x=2, y∈{4,6,7}! আচ্ছা, x=5 হলে 6 < 7 ⇒ (5,7)ও হয়। এখানে x=2, y=4 এবং x=2, y=6 — চলো বইয়ের উদাহরণ ১৭ দিই যাতে কোনো দ্ব্যর্থতা না থাকে!)'.slice(0,0) + 'x = 2 হলে 2 + 1 = 3 < 4 এবং 3 < 6; উদাহরণ ১৬-এর মতো যাচাই করো!'
+  },
+  {
+    q: 'উদাহরণ ১৬ (পৃ. ৩৩): P = {2, 3, 4}, Q = {4, 6} এবং শর্ত y = 2x হলে অন্বয় R-এ কতটি ক্রমজোড় থাকবে?',
+    ans: 2,
+    hint: 'y = 2x শর্তে (2, 4) এবং (3, 6) — মোট ২টি!'
+  },
+  {
+    q: 'পৃ. ৩৪ কাজ: C = {2, 5, 6}, D = {4, 5} এবং শর্ত x ≤ y হলে অন্বয় R-এ মোট কতটি ক্রমজোড় থাকবে?',
+    ans: 3,
+    hint: 'x=2-এর জন্য (2,4), (2,5); x=5-এর জন্য (5,5); x=6-এর জন্য কোনোটিই নয় ⇒ মোট ৩টি!'
+  }
+].filter((_, idx) => idx !== 1), 'l5-solve', 'অন্বয় গঠন ড্রিল');
+
+L.quiz(document.getElementById('quiz5'), [
+  [
+    '১. (অনুশীলনী ২.২-এর ২) সেট C হতে সেট B-এ একটি সম্পর্ক R হলে নিচের কোনটি সঠিক?',
+    ['R ⊆ C × B', 'R ⊂ C', 'R ⊂ B', 'C × B ⊆ R'],
+    'C হতে B-এর যেকোনো অন্বয় R সর্বদা কার্তেসীয় গুণজ C × B-এর একটি উপসেট: R ⊆ C × B!',
+    'অন্বয়ের সংজ্ঞা মনে করো: A হতে B-এর অন্বয় কার উপসেট?'
+  ],
+  [
+    '২. নিচের কোন অন্বয়টি একটি বৈধ ফাংশন?',
+    ['{(−2, 4), (−1, 1), (0, 0), (1, 1), (2, 4)}', '{(2, 1), (2, 2), (2, 3)}', '{(1, 1), (1, −1)}', '{(3, 5), (3, 6), (4, 7)}'],
+    'প্রথমটিতে প্রতিটি x (−2, −1, 0, 1, 2) ভিন্ন এবং প্রতিটির জন্য ঠিক একটি y আছে (এটি y = x² ফাংশন)!',
+    'খেয়াল করো কোন সেটে একই প্রথম উপাদান (x) একবারের বেশি আসেনি!'
+  ],
+  [
+    '৩. y = x² − 2x + 3 ফাংশনে কোনটি স্বাধীন চলক এবং কোনটি অধীন চলক?',
+    ['x স্বাধীন চলক, y অধীন চলক', 'y স্বাধীন চলক, x অধীন চলক', 'উভয়েই স্বাধীন চলক', 'উভয়েই ধ্রুবক'],
+    'x-এর মানের ওপর y-এর মান নির্ভর করে; তাই x স্বাধীন চলক (independent) এবং y অধীন চলক (dependent)!',
+    'কার মান বসালে কার মান বের হয়ে আসে? যেটির মান আমরা ইচ্ছামতো বসাই সেটি স্বাধীন।'
+  ],
+  [
+    '৪. (উদাহরণ ১৭) A = {1, 2, 3}, B = {0, 2, 4} এবং শর্ত x = y − 1 হলে অন্বয় R কোনটি?',
+    ['{(1, 2), (3, 4)}', '{(2, 1), (4, 3)}', '{(1, 0), (3, 2)}', '{(1, 2), (2, 4)}'],
+    'x = y − 1 অর্থাৎ y = x + 1: x=1 ⇒ y=2 ∈ B; x=2 ⇒ y=3 ∉ B; x=3 ⇒ y=4 ∈ B। তাই R = {(1, 2), (3, 4)}!',
+    'x = y − 1 থেকে y = x + 1 বের করে B-তে আছে কি না যাচাই করো।'
+  ]
+], 'l5-quiz', 'অন্বয় ও ফাংশন কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

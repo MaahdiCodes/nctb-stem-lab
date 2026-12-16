@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: সেট ও প্রকাশের পদ্ধতি — সাধারণ গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.9rem;
+  }
+  .pbtn:hover { border-color: #7c3aed; background: #f5f3ff; color: #5b21b6; }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #7c3aed; border-color: #6d28d9; color: #fff; }
+  .cand-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+  .cchip {
+    min-width: 44px; padding: 7px 11px; border-radius: 12px; text-align: center;
+    font-weight: 800; font-family: "Fredoka", "Noto Sans Bengali", sans-serif;
+    border: 2px solid #cbd5e1; background: #f8fafc; color: #475569;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .cchip.pass { background: #dcfce7; border-color: #16a34a; color: #14532d; transform: scale(1.06); }
+  .cchip.fail { background: #fef2f2; border-color: #fecaca; color: #991b1b; opacity: 0.58; text-decoration: line-through; }
+  .cchip.active { box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35); }
+  .ctrl-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .rule-card {
+    background: linear-gradient(135deg, #f5f3ff, #eff6ff); border: 2px solid #c4b5fd;
+    border-radius: 16px; padding: 13px 15px; margin: 10px 0;
+  }
+  .mem-box { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+  .mbtn {
+    padding: 8px 14px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Noto Sans Bengali", sans-serif;
+  }
+  .mbtn:hover { border-color: #7c3aed; background: #f5f3ff; color: #5b21b6; }
+  .mbtn.yes, .mbtn.yes:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .mbtn.no, .mbtn.no:hover:not(:disabled) { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">📦 পাতা ১ · সেট কী ও কেন সুসংজ্ঞায়িত? (পৃ. ২১–২২)</span>
+  <h2>বাস্তব বা চিন্তা জগতের সুসংজ্ঞায়িত সংগ্রহই সেট!</h2>
+  <p>জার্মান গণিতবিদ <b>জর্জ ক্যান্টর (১৮৪৫–১৯১৮)</b> আধুনিক সেট তত্ত্বের জনক। তাঁর মতে, <b>বাস্তব বা চিন্তা জগতের সুসংজ্ঞায়িত (well-defined) বস্তুর সমাবেশ বা সংগ্রহকে সেট বলে।</b></p>
+
+  <div class="rule-card">
+    <b>🔍 "সুসংজ্ঞায়িত" বলতে কী বোঝায়?</b><br>
+    • <b>সেট হবে:</b> <span class="m">A = {2, 4, 6}</span>, প্রথম ১০টি বিজোড় স্বাভাবিক সংখ্যা, নবম শ্রেণির বাংলা-ইংরেজি-গণিত বই — কারণ যে কেউ দেখেই বলে দিতে পারবে কোনটি ভেতরে আছে আর কোনটি নেই।<br>
+    • <b>সেট হবে না:</b> "তোমার ক্লাসের সেরা ৩ জন শিক্ষার্থী" বা "পৃথিবীর সবচেয়ে সুন্দর ফুল" — কারণ "সেরা" বা "সুন্দর" ব্যক্তিভেদে বদলে যায়!
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;font-weight:700;color:#5b21b6">🧪 উপাদান (∈) বনাম উপাদান নয় (∉) যাচাই করো — ধরো <span class="m">B = {2, 4, 6, 14, 28}</span>:</p>
+    <svg id="bagSvg" viewBox="0 0 560 150" style="width:100%;max-width:560px;display:block;margin:0 auto">
+      <rect x="20" y="16" width="250" height="118" rx="22" fill="#f5f3ff" stroke="#7c3aed" stroke-width="3"/>
+      <text x="145" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#5b21b6">সেট B = { 2, 4, 6, 14, 28 }</text>
+      <g id="bagBalls">
+        <circle cx="66" cy="86" r="21" fill="#7c3aed"/><text x="66" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2</text>
+        <circle cx="116" cy="86" r="21" fill="#7c3aed"/><text x="116" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4</text>
+        <circle cx="166" cy="86" r="21" fill="#7c3aed"/><text x="166" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">6</text>
+        <circle cx="216" cy="86" r="21" fill="#7c3aed"/><text x="216" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">14</text>
+      </g>
+      <rect x="300" y="24" width="240" height="102" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+      <text id="memSymbol" x="420" y="72" text-anchor="middle" font-size="28" font-weight="800" fill="#334155">যেকোনো সংখ্যা চাপো</text>
+      <text id="memNote" x="420" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">∈ মানে সদস্য · ∉ মানে সদস্য নয়</text>
+      <g id="bagFx"></g>
+    </svg>
+    <div class="mem-box" style="justify-content:center">
+      <button class="mbtn" data-n="2">2</button>
+      <button class="mbtn" data-n="5">5</button>
+      <button class="mbtn" data-n="6">6</button>
+      <button class="mbtn" data-n="7">7</button>
+      <button class="mbtn" data-n="14">14</button>
+      <button class="mbtn" data-n="28">28</button>
+      <button class="mbtn" data-n="30">30</button>
+    </div>
+  </div>
+  <p style="font-size:0.92rem;color:var(--muted)">মনে রাখো: সেটকে বড় হাতের অক্ষর <span class="m">A, B, C, …, Z</span> দিয়ে এবং উপাদানকে ছোট হাতের অক্ষর বা সংখ্যা দিয়ে লেখা হয়, আর সব উপাদান দ্বিতীয় বন্ধনী <span class="m">{ }</span>-এর ভেতর কমা দিয়ে থাকে।</p>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · ইন্টারঅ্যাকটিভ ল্যাব: সেট গঠন ↔ তালিকা ফিল্টার মেশিন (পৃ. ২২–২৩, ৩১)</span>
+  <h2>শর্ত দিয়ে সংখ্যা ছাঁকনি (Set Builder → Roster Machine)</h2>
+  <p>সেট প্রকাশের পদ্ধতি ২টি: <b>১) তালিকা পদ্ধতি (Roster / Tabular Method)</b> — সব উপাদান কমা দিয়ে সরাসরি লেখা; <b>২) সেট গঠন পদ্ধতি (Set Builder / Rule Method)</b> — সাধারণ শর্ত বা নিয়ম লিখে প্রকাশ করা (যেখানে <span class="m">':'</span> মানে <i>"এরূপ যেন / such that"</i>)।</p>
+
+  <div class="lab-stage">
+    <div class="preset-row" id="presetRow"></div>
+    <svg id="filterSvg" viewBox="0 0 600 185" style="width:100%;max-width:600px;display:block;margin:0 auto">
+      <rect x="14" y="10" width="572" height="44" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text id="ruleTxt" x="300" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#4c1d95"></text>
+
+      <polygon points="230,62 370,62 340,104 260,104" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2"/>
+      <text id="condGate" x="300" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">শর্ত ছাঁকনি</text>
+
+      <rect x="14" y="118" width="572" height="54" rx="14" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.2"/>
+      <text x="30" y="138" font-size="11.5" font-weight="800" fill="#15803d">তালিকা পদ্ধতি (Roster):</text>
+      <text id="rosterOut" x="300" y="158" text-anchor="middle" font-size="18" font-weight="800" fill="#14532d">{ ... }</text>
+      <g id="fltFx"></g>
+    </svg>
+
+    <div class="cand-grid" id="candGrid"></div>
+
+    <div class="ctrl-bar">
+      <button class="pbtn on" id="runFilter">▶ ছাঁকনি চালাও</button>
+      <button class="slow-toggle" id="slowBtn">🐢 ধীরগতিতে</button>
+      <span id="stepLog" style="font-size:0.9rem;font-weight:700;color:#475569">একটি উদাহরণ বা অনুশীলনী বেছে নিয়ে ▶ চাপো!</span>
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <b>⚠️ বোর্ড পরীক্ষার সবচেয়ে বড় ফাঁদ (<span class="m">ℕ</span> বনাম <span class="m">ℤ</span>):</b><br>
+    • <span class="m">x ∈ ℕ</span> হলে শুধু ধনাত্মক পূর্ণসংখ্যা <span class="m">1, 2, 3, …</span> যাচাই করবে (শূন্য বা ঋণাত্মক নয়!)।<br>
+    • <span class="m">x ∈ ℤ</span> হলে ঋণাত্মক, শূন্য ও ধনাত্মক সব পূর্ণসংখ্যা <span class="m">…, −3, −2, −1, 0, 1, 2, 3, …</span> যাচাই করবে! যেমন অনুশীলনী ২.১-এর ১(খ): <span class="m">{x ∈ ℤ : x² &gt; 5 এবং x³ ≤ 36}</span>-এ <span class="m">x = −3, −4, −5, …</span> সবগুলোরই বর্গ <span class="m">&gt; 5</span> এবং ঘন ঋণাত্মক (<span class="m">≤ 36</span>) — তাই এটি অসীম সেট <span class="m">{…, −5, −4, −3, 3}</span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ড্রিল ও কুইজ (উদাহরণ ১–৩, কাজ ও অনুশীলনী ২.১)</span>
+  <h2>নিজে তালিকা ও সেট গঠন নির্ণয় করো!</h2>
+  <p>বইয়ের উদাহরণ, পৃ. ২৩ কাজ ও অনুশীলনী ২.১-এর প্রশ্ন ১–২ থেকে সরাসরি অনুশীলন করো:</p>
+  <div id="solve1"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ (ভুল করলে সূত্রের ইঙ্গিত পাবে!)</h3>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>গভীর ধারণা ও নিজের ভাষায় ব্যাখ্যা</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: রাসেল প্যারাডক্স ও প্রোগ্রামিংয়ে Set Comprehension</summary>
+    <p>উচ্চতর গণিতে দেখা গেছে, "যেকোনো শর্ত" দিয়ে সেট বানাতে গেলে <i>রাসেল প্যারাডক্স</i> (যেমন "নিজের উপাদান নয় এমন সব সেটের সেট") তৈরি হতে পারে — তাই আধুনিক গণিতে সব সেট একটি নির্দিষ্ট সার্বিক সেট বা <b>ZFC স্বতঃসিদ্ধ</b> থেকে গঠন করা হয়।</p>
+    <p>আর Python-এ তুমি ঠিক সেট গঠন পদ্ধতির মতোই কোড লিখতে পারো: <code>{x for x in range(1, 10) if x**2 &gt; 9 and x**3 &lt; 130}</code> → ফলাফল <code>{4, 5}</code>!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>ধরো তোমার এক বন্ধু বলল, <span class="m">{x ∈ ℤ : x² &gt; 5 এবং x³ ≤ 36}</span>-এর তালিকা পদ্ধতি হলো শুধু <span class="m">{3}</span>। সে কী ভুল করেছে এবং কেন <span class="m">−3, −4, −5, …</span> ও এই সেটে থাকবে — নিজের ভাষায় বলো!</p>
+    <button id="teachBtn">💡 আমি বন্ধুকে বুঝিয়েছি — আদর্শ ব্যাখ্যা মেলাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> এখানে <span class="m">x ∈ ℤ</span> (সকল পূর্ণসংখ্যা, শুধু স্বাভাবিক সংখ্যা নয়!)। ঋণাত্মক পূর্ণসংখ্যা <span class="m">−3, −4, −5, …</span>-এর বর্গ ধনাত্মক এবং <span class="m">5</span>-এর চেয়ে বড় (<span class="m">(−3)² = 9 &gt; 5</span>), আর এদের ঘন ঋণাত্মক হওয়ায় তা অবশ্যই <span class="m">36</span>-এর চেয়ে ছোট (<span class="m">(−3)³ = −27 ≤ 36</span>)। কিন্তু <span class="m">−2, −1, 0, 1, 2</span>-এর বর্গ <span class="m">5</span>-এর বেশি নয়, আর <span class="m">4³ = 64 &gt; 36</span>। তাই সঠিক উত্তর <span class="m">{…, −5, −4, −3, 3}</span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'সেট ও প্রকাশের পদ্ধতি (তালিকা ↔ সেট গঠন)',
+  tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ১ (পৃ. ২১–২৩, ৩১)',
+  color: '#7c3aed',
+  maxStars: 3,
+  next: 'lesson-02-finite-empty-subset.html'
+});
+
+/* Page 1: Membership probe */
+const B_SET = [2, 4, 6, 14, 28];
+const memSymbol = document.getElementById('memSymbol');
+const memNote = document.getElementById('memNote');
+const bagFx = document.getElementById('bagFx');
+let probed = new Set();
+document.querySelectorAll('.mbtn').forEach(btn => {
+  btn.onclick = () => {
+    const n = Number(btn.dataset.n);
+    const inside = B_SET.includes(n);
+    btn.classList.remove('yes', 'no');
+    btn.classList.add(inside ? 'yes' : 'no');
+    memSymbol.textContent = inside ? `${n} ∈ B` : `${n} ∉ B`;
+    memSymbol.setAttribute('fill', inside ? '#16a34a' : '#dc2626');
+    memNote.textContent = inside ? `${n}, সেট B-এর উপাদান (belongs to B)` : `${n}, সেট B-এর উপাদান নয় (does not belong)`;
+    M.spark(bagFx, 420, 68, { color: inside ? '#16a34a' : '#dc2626', count: 8 });
+    inside ? L.good() : L.pop();
+    probed.add(n);
+    if (probed.size >= 4) L.star('l1-mem', '∈ ও ∉ যাচাই');
+  };
+});
+
+/* Page 2: Set Builder -> Roster Filter Machine */
+const PRESETS = [
+  {
+    label: 'উদা. ২ (28-এর গুণনীয়ক)',
+    rule: 'B = { x ∈ ℕ : x, 28 এর গুণনীয়ক }',
+    cond: '28 % x === 0',
+    cands: [1, 2, 3, 4, 6, 7, 12, 14, 21, 28],
+    test: x => 28 % x === 0,
+    explain: x => 28 % x === 0 ? `28 ÷ ${x} = ${28/x} (নিঃশেষে বিভাজ্য ✓)` : `28, ${x} দ্বারা বিভাজ্য নয় ✗`
+  },
+  {
+    label: 'উদা. ৩ (x² < 18)',
+    rule: 'C = { x ∈ ℕ : x² < 18 }',
+    cond: 'x² < 18',
+    cands: [1, 2, 3, 4, 5, 6],
+    test: x => x * x < 18,
+    explain: x => `${x}² = ${x*x} ${x*x < 18 ? '< 18 ✓' : '≥ 18 ✗'}`
+  },
+  {
+    label: 'অনু. ১(ক) (x²>9, x³<130)',
+    rule: '{ x ∈ ℕ : x² > 9 এবং x³ < 130 }',
+    cond: 'x² > 9 এবং x³ < 130',
+    cands: [1, 2, 3, 4, 5, 6],
+    test: x => x * x > 9 && x * x * x < 130,
+    explain: x => `x=${x}: x²=${x*x}, x³=${x*x*x} ${(x*x>9 && x*x*x<130) ? '✓' : '✗'}`
+  },
+  {
+    label: 'অনু. ১(গ) (36 গুণনীয়ক, 6 গুণিতক)',
+    rule: '{ x ∈ ℕ : x, 36 এর গুণনীয়ক এবং 6 এর গুণিতক }',
+    cond: '36%x=0 ও x%6=0',
+    cands: [1, 2, 3, 4, 6, 9, 12, 18, 24, 36],
+    test: x => 36 % x === 0 && x % 6 === 0,
+    explain: x => `x=${x}: 36-এর গুণনীয়ক(${36%x===0?'✓':'✗'}), 6-এর গুণিতক(${x%6===0?'✓':'✗'})`
+  },
+  {
+    label: 'অনু. ১(ঘ) (x³>25, x⁴<264)',
+    rule: '{ x ∈ ℕ : x³ > 25 এবং x⁴ < 264 }',
+    cond: 'x³ > 25 এবং x⁴ < 264',
+    cands: [1, 2, 3, 4, 5],
+    test: x => x ** 3 > 25 && x ** 4 < 264,
+    explain: x => `x=${x}: x³=${x**3}, x⁴=${x**4} ${(x**3>25 && x**4<264) ? '✓' : '✗'}`
+  }
+];
+
+let curPreset = 0, isSlow = false;
+const ch = M.choreo(() => isSlow);
+const presetRow = document.getElementById('presetRow');
+const ruleTxt = document.getElementById('ruleTxt');
+const condGate = document.getElementById('condGate');
+const rosterOut = document.getElementById('rosterOut');
+const candGrid = document.getElementById('candGrid');
+const stepLog = document.getElementById('stepLog');
+const fltFx = document.getElementById('fltFx');
+let ranCount = 0;
+
+function renderPreset(idx) {
+  ch.clear();
+  curPreset = idx;
+  const p = PRESETS[idx];
+  document.querySelectorAll('#presetRow .pbtn').forEach((b, i) => b.classList.toggle('on', i === idx));
+  ruleTxt.textContent = p.rule;
+  condGate.textContent = p.cond;
+  rosterOut.textContent = '{ যাচাই শুরু করতে ▶ চাপো }';
+  candGrid.innerHTML = p.cands.map((x, i) => `<div class="cchip" id="cc_${i}">${x}</div>`).join('');
+  stepLog.textContent = 'প্রস্তুত — ▶ ছাঁকনি চালাও চাপো!';
+}
+
+PRESETS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'pbtn' + (i === 0 ? ' on' : '');
+  b.textContent = p.label;
+  b.onclick = () => renderPreset(i);
+  presetRow.append(b);
+});
+renderPreset(0);
+
+document.getElementById('slowBtn').onclick = function() {
+  isSlow = !isSlow;
+  this.classList.toggle('on', isSlow);
+  L.pop();
+};
+
+document.getElementById('runFilter').onclick = () => {
+  ch.clear();
+  const p = PRESETS[curPreset];
+  const accepted = [];
+  p.cands.forEach((_, i) => {
+    const el = document.getElementById('cc_' + i);
+    el.className = 'cchip';
+  });
+  rosterOut.textContent = '{ }';
+  p.cands.forEach((x, i) => {
+    ch.at(i * 340, () => {
+      document.querySelectorAll('.cchip').forEach(c => c.classList.remove('active'));
+      const el = document.getElementById('cc_' + i);
+      el.classList.add('active');
+      const ok = p.test(x);
+      el.classList.add(ok ? 'pass' : 'fail');
+      stepLog.textContent = p.explain(x);
+      if (ok) {
+        accepted.push(x);
+        rosterOut.textContent = `{ ${accepted.join(', ')} }`;
+        M.spark(fltFx, 300, 146, { color: '#16a34a', count: 7 });
+        L.pop();
+      }
+    });
+  });
+  ch.at(p.cands.length * 340 + 180, () => {
+    document.querySelectorAll('.cchip').forEach(c => c.classList.remove('active'));
+    stepLog.textContent = `সম্পন্ন! মোট ${L.BN(accepted.length)}টি উপাদান শর্ত মেনেছে।`;
+    M.burst(fltFx, 300, 146, { color: '#7c3aed', count: 14 });
+    L.good();
+    ranCount++;
+    if (ranCount >= 2) L.star('l1-lab', 'ছাঁকনি মেশিন ল্যাব');
+  });
+};
+
+/* Page 3: Active Solve & Smart Quiz */
+L.solve(document.getElementById('solve1'), [
+  {
+    q: 'উদাহরণ ২: B = {x ∈ ℕ : x, 28-এর গুণনীয়ক} সেটে মোট কতটি উপাদান আছে?',
+    ans: 6,
+    hint: '28 = 1×28 = 2×14 = 4×7 — সবগুলো গুণনীয়ক গোনো!'
+  },
+  {
+    q: 'অনুশীলনী ২.১-এর ১(ক): {x ∈ ℕ : x² > 9 এবং x³ < 130}-এর বৃহত্তম উপাদান কত?',
+    ans: 5,
+    hint: '4²=16>9, 4³=64<130; 5²=25>9, 5³=125<130; কিন্তু 6³=216>130।'
+  },
+  {
+    q: 'অনুশীলনী ২.১-এর ১(গ): {x ∈ ℕ : x, 36-এর গুণনীয়ক এবং 6-এর গুণিতক} সেটে কতটি উপাদান আছে?',
+    ans: 4,
+    hint: '36-এর গুণনীয়কগুলোর মধ্যে 6 দ্বারা বিভাজ্য হলো 6, 12, 18, 36।'
+  },
+  {
+    q: 'অনুশীলনী ২.১-এর ২(গ): {4, 8, 12, 16, 20, 24, 28, 32, 36, 40} সেটের উপাদান সংখ্যা কত?',
+    ans: 10,
+    hint: '4×1 থেকে 4×10 পর্যন্ত প্রতিটি 4-এর গুণিতক আছে।'
+  }
+], 'l1-solve', 'তালিকা ও সেট গঠন ড্রিল');
+
+L.quiz(document.getElementById('quiz1'), [
+  [
+    '১. (নমুনা প্রশ্ন ৩, পৃ. ৪২) A = {6, 7, 8, 9, 10, 11, 12, 13} সেটটির সেট গঠন পদ্ধতি কোনটি?',
+    ['{x ∈ ℕ : 6 ≤ x ≤ 13}', '{x ∈ ℕ : 6 < x < 13}', '{x ∈ ℕ : 6 ≤ x < 13}', '{x ∈ ℕ : 6 < x ≤ 13}'],
+    'এখানে প্রান্তের দুটি সংখ্যা 6 এবং 13 উভয়েই সেটের ভেতর আছে, তাই দুই দিকেই ≤ চিহ্ন বসবে!',
+    'লক্ষ করো 6 এবং 13 উভয়েই A সেটে আছে কি না — থাকলে < নয়, ≤ বসবে।'
+  ],
+  [
+    '২. (অনুশীলনী ২.২-এর ১) 8-এর গুণনীয়ক সেট কোনটি?',
+    ['{1, 2, 4, 8}', '{8, 16, 24, …}', '{2, 4, 8}', '{1, 2}'],
+    '8 = 1×8 = 2×4, তাই 8-এর সকল গুণনীয়কের সেট {1, 2, 4, 8}। ({8, 16, 24, …} হলো গুণিতকের সেট!)',
+    'গুণনীয়ক (divisor) আর গুণিতক (multiple) গুলিয়ে ফেলো না! 1 সব সংখ্যারই গুণনীয়ক।'
+  ],
+  [
+    '৩. (অনুশীলনী ২.১-এর ১(ঘ)) {x ∈ ℕ : x³ > 25 এবং x⁴ < 264} এর তালিকা পদ্ধতি কোনটি?',
+    ['{3, 4}', '{3, 4, 5}', '{2, 3, 4}', '{4}'],
+    'x=3 হলে 3³=27>25 ও 3⁴=81<264; x=4 হলে 4³=64>25 ও 4⁴=256<264; কিন্তু 5⁴=625>264!',
+    'x = 2, 3, 4, 5 বসিয়ে x³ এবং x⁴ বের করে দেখো কোনগুলো উভয় শর্ত মানে।'
+  ],
+  [
+    '৪. সেট গঠন পদ্ধতিতে A = {x : x, 7-এর গুণিতক এবং 0 < x ≤ 28}-এ ":" চিহ্নটির অর্থ কী?',
+    ['এরূপ যেন (such that)', 'অনুপাত (ratio)', 'ভাগ চিহ্ন', 'সমান নয়'],
+    'সেট গঠন পদ্ধতিতে ":" (বা "|") চিহ্ন দিয়ে "এরূপ যেন" (such that) বোঝানো হয়।',
+    'পৃষ্ঠা ২২-এ সেট গঠন পদ্ধতির সংজ্ঞায় ":" চিহ্নের বাংলা অর্থ দেখো।'
+  ]
+], 'l1-quiz', 'সেট প্রকাশ কুইজ');
+
+/* Teach-back */
+document.getElementById('teachBtn').onclick = () => {
+  const out = document.getElementById('teachOut');
+  out.hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

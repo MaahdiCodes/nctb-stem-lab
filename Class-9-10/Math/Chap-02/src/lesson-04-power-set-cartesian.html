@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: শক্তি সেট, ক্রমজোড় ও কার্তেসীয় গুণজ — সাধারণ গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .tab-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+  .tbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.9rem;
+  }
+  .tbtn:hover { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+  .tbtn.on, .tbtn.on:hover:not(:disabled) { background: #0284c7; border-color: #0369a1; color: #fff; }
+  .grid-table { border-collapse: separate; border-spacing: 6px; margin: 10px auto; }
+  .grid-table th {
+    padding: 7px 12px; border-radius: 10px; background: #e0f2fe; color: #0c4a6e;
+    font-family: "Fredoka", "Noto Sans Bengali", sans-serif; font-weight: 800;
+  }
+  .grid-table td {
+    padding: 9px 13px; border-radius: 12px; background: #fff; border: 2px solid #bae6fd;
+    font-family: "Fredoka", "Noto Sans Bengali", sans-serif; font-weight: 800;
+    color: #0f172a; text-align: center; cursor: pointer; transition: transform 0.14s, background 0.14s;
+  }
+  .grid-table td:hover { transform: scale(1.06); background: #f0f9ff; border-color: #0284c7; }
+  .grid-table td.lit { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .rule-box {
+    background: #f0f9ff; border-left: 5px solid #0284c7; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .rem-box {
+    background: #fff; border: 2px solid var(--line); border-radius: 16px;
+    padding: 13px 15px; margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚡ পাতা ১ · শক্তি সেট P(A) ও ক্রমজোড় (পৃ. ২৮–২৯)</span>
+  <h2>সকল উপসেটের সেটই শক্তি সেট <span class="m">P(A)</span>!</h2>
+  <p>কোনো সেটের সকল উপসেট নিয়ে গঠিত সেটকে ওই সেটের <b>শক্তি সেট (Power Set)</b> বলে এবং <b><span class="m">P(A)</span></b> দিয়ে প্রকাশ করা হয়।</p>
+
+  <div class="rule-box">
+    <b>📌 উদাহরণ ১০ ও অনুশীলনী ২.১-এর ৫–৬ নং-এর মূল সূত্র:</b><br>
+    • <span class="m">A = ∅</span> ⇒ <span class="m">P(A) = {∅}</span> → উপাদান সংখ্যা = <b><span class="m">2⁰ = 1</span></b><br>
+    • <span class="m">Q = {x, y}</span> ⇒ <span class="m">P(Q) = {∅, {x}, {y}, {x, y}}</span> → উপাদান সংখ্যা = <b><span class="m">2² = 4</span></b><br>
+    • <span class="m">R = {m, n, l}</span> ⇒ <span class="m">P(R)</span>-এর উপাদান সংখ্যা = <b><span class="m">2³ = 8</span></b><br>
+    • সাধারণ সূত্র: <span class="m">n(A) = n</span> হলে <b><span class="m">n(P(A)) = 2ⁿ</span></b>! (বাইরের দ্বিতীয় বন্ধনী <b><span class="m">{ … }</span></b> দিতে ভুলবে না!)
+  </div>
+
+  <h3>👫 ক্রমজোড় (Ordered Pair, পৃ. ২৮–২৯)</h3>
+  <p>একজোড়া উপাদানের মধ্যে কোনটি প্রথম অবস্থানে আর কোনটি দ্বিতীয় অবস্থানে থাকবে তা নির্দিষ্ট করে <span class="m">(x, y)</span> আকারে লিখলে তাকে <b>ক্রমজোড়</b> বলে।<br>
+  <b>সমতার শর্ত:</b> <b><span class="m">(x, y) = (a, b) ⇔ x = a</span> এবং <span class="m">y = b</span></b>। (তাই <span class="m">(2, 3) ≠ (3, 2)</span>, কিন্তু সেটে <span class="m">{2, 3} = {3, 2}</span>!)</p>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;font-weight:700;color:#0369a1">🔍 উদাহরণ ১১ ও অনুশীলনী ২.১-এর ৭ নং — ক্রমজোড় সমীকরণ সমাধানকারী:</p>
+    <div class="tab-row" id="opEqRow">
+      <button class="tbtn on" data-i="0">উদা. ১১: (2x+y, 3) = (6, x−y)</button>
+      <button class="tbtn" data-i="1">অনু. ৭(ক): (x−1, y+2) = (y−2, 2x+1)</button>
+      <button class="tbtn" data-i="2">অনু. ৭(খ): (ax−cy, a²−c²) = (0, ay−cx)</button>
+      <button class="tbtn" data-i="3">অনু. ৭(গ): (6x−y, 13) = (1, 3x+2y)</button>
+    </div>
+    <div id="opEqOut" style="background:#fff;border:1.5px solid #bae6fd;border-radius:14px;padding:12px 14px;line-height:1.75"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ২ · ইন্টারঅ্যাকটিভ ল্যাব: কার্তেসীয় গুণজ (A × B) গ্রিড মেশিন (পৃ. ২৯–৩২)</span>
+  <h2>প্রথম সেট থেকে প্রথম উপাদান, দ্বিতীয় সেট থেকে দ্বিতীয় উপাদান!</h2>
+  <p><span class="m">A</span> এবং <span class="m">B</span> দুটি সেট হলে তাদের <b>কার্তেসীয় গুণজ</b> হলো: <b><span class="m">A × B = {(x, y) : x ∈ A এবং y ∈ B}</span></b>।<br>
+  • উপাদান সংখ্যা: <b><span class="m">n(A × B) = n(A) × n(B)</span></b>।<br>
+  • সাধারণত <b><span class="m">A × B ≠ B × A</span></b> (ক্রম বদলে যায়!)।</p>
+
+  <div class="lab-stage">
+    <div class="tab-row" id="cartRow">
+      <button class="tbtn on" data-c="0">দেয়ালের রং: {সাদা, নীল} × {লাল, হলুদ, সবুজ}</button>
+      <button class="tbtn" data-c="1">অনু. ৮(ক): P×Q বনাম Q×P</button>
+      <button class="tbtn" data-c="2">অনু. ৮(খ): (A∩B) × C</button>
+      <button class="tbtn" data-c="3">অনু. ৮(গ): (P∪Q) × (P\Q)</button>
+    </div>
+    <p id="cartDesc" style="text-align:center;font-weight:700;color:#0369a1;margin:4px 0"></p>
+    <div id="cartTableWrap" style="overflow-x:auto"></div>
+    <div style="text-align:center;margin-top:8px">
+      <button class="tbtn on" id="swapBtn">⇄ ক্রম উল্টাও (A×B ↔ B×A)</button>
+    </div>
+    <p id="cartSetOut" style="text-align:center;font-weight:800;color:#0c4a6e;margin:10px 0 0;font-family:'Fredoka','Noto Sans Bengali',sans-serif"></p>
+  </div>
+
+  <div class="rem-box">
+    <b>💡 বিশেষ বোর্ড প্রশ্ন: ভাগশেষের সাধারণ গুণনীয়ক (উদাহরণ ১৩ ও অনুশীলনী ২.১-এর ১০ নং)</b>
+    <p style="margin:6px 0"><b>প্রশ্ন (অনু. ১০, পৃ. ৩২):</b> যে সকল স্বাভাবিক সংখ্যা দ্বারা <b>346</b> এবং <b>556</b>-কে ভাগ করলে প্রতি ক্ষেত্রে <b>31</b> অবশিষ্ট থাকে, এদের সেট নির্ণয় করো।</p>
+    <p style="margin:6px 0"><b>যুক্তি:</b> ভাজক অবশ্যই অবশিষ্ট <b>31 অপেক্ষা বড়</b> হবে এবং <span class="m">346 − 31 = <b>315</b></span> ও <span class="m">556 − 31 = <b>525</b></span> উভয়েরই সাধারণ গুণনীয়ক হবে!<br>
+    • 31-এর চেয়ে বড় 315-এর গুণনীয়ক <span class="m">A = {35, 45, 63, 105, 315}</span><br>
+    • 31-এর চেয়ে বড় 525-এর গুণনীয়ক <span class="m">B = {35, 75, 105, 175, 525}</span><br>
+    • নির্ণেয় সেট: <b><span class="m">A ∩ B = {35, 105}</span></b>! (যাচাই: <span class="m">346 = 35×9 + 31 = 105×3 + 31</span> ✓)</p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>শক্তি সেট, ক্রমজোড় ও কার্তেসীয় গুণজ ড্রিল</h2>
+  <div id="solve4"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>ডেটাবেস টেবিল ও স্থানাঙ্ক জ্যামিতির জন্ম!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ℝ × ℝ সমতল এবং SQL CROSS JOIN</summary>
+    <p>ফরাসি গণিতবিদ রেনে দেকার্তের (Descartes) নাম থেকেই "কার্তেসীয় গুণজ" নাম এসেছে — পুরো 2D গ্রাফ পেপার আসলে বাস্তব সংখ্যার কার্তেসীয় গুণজ <b><span class="m">ℝ × ℝ</span></b>!</p>
+    <p>আর সফটওয়্যার ইঞ্জিনিয়ারিংয়ে SQL ডেটাবেসের <code>SELECT * FROM A CROSS JOIN B</code> ঠিক <span class="m">A × B</span> তৈরি করে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>ধরো <span class="m">P = {a}</span> ও <span class="m">Q = {b, c}</span>। তোমার বন্ধু বলছে <span class="m">P × Q = Q × P</span>, কারণ দুই দিকেই উপাদান ২টি করে! সে কেন ভুল বলছে, সহজ ভাষায় বোঝাও।</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> কার্তেসীয় গুণজের উপাদানগুলো <b>ক্রমজোড়</b>, যেখানে অবস্থান বদলালে মান বদলে যায়! <span class="m">P × Q = {(a, b), (a, c)}</span> (প্রথম উপাদান <span class="m">a</span>), কিন্তু <span class="m">Q × P = {(b, a), (c, a)}</span> (দ্বিতীয় উপাদান <span class="m">a</span>)। যেহেতু <span class="m">(a, b) ≠ (b, a)</span> (যখন <span class="m">a ≠ b</span>), তাই উপাদান সংখ্যা সমান হলেও <b><span class="m">P × Q ≠ Q × P</span></b>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l4',
+  title: 'শক্তি সেট, ক্রমজোড় ও কার্তেসীয় গুণজ',
+  tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৪ (পৃ. ২৮–৩২)',
+  color: '#0284c7',
+  maxStars: 3,
+  next: 'lesson-05-relation-function.html'
+});
+
+/* Page 1: Ordered Pair Equation Stepper */
+const OP_EQS = [
+  `<div class="m"><b>প্রদত্ত:</b> (2x + y, 3) = (6, x − y)<br>
+   ① 2x + y = 6 এবং ② x − y = 3<br>
+   (১) ও (২) যোগ করে: 3x = 9 ⇒ <b>x = 3</b><br>
+   (১)-এ x = 3 বসিয়ে: 6 + y = 6 ⇒ <b>y = 0</b><br>
+   ∴ নির্ণেয় <b>(x, y) = (3, 0)</b></div>`,
+  `<div class="m"><b>প্রদত্ত:</b> (x − 1, y + 2) = (y − 2, 2x + 1)<br>
+   ① x − 1 = y − 2 ⇒ x − y = −1<br>
+   ② y + 2 = 2x + 1 ⇒ 2x − y = 1<br>
+   (২) থেকে (১) বিয়োগ করে: <b>x = 2</b> ⇒ y = x + 1 = <b>3</b><br>
+   ∴ নির্ণেয় <b>(x, y) = (2, 3)</b></div>`,
+  `<div class="m"><b>প্রদত্ত:</b> (ax − cy, a² − c²) = (0, ay − cx)<br>
+   ① ax − cy = 0 এবং ② ay − cx = a² − c²<br>
+   ①×a − ②×c ⇒ (a² − c²)x = −c(−(a²−c²)) ⇒ <b>x = c</b><br>
+   ①-এ x = c বসিয়ে: ac − cy = 0 ⇒ <b>y = a</b><br>
+   ∴ নির্ণেয় <b>(x, y) = (c, a)</b></div>`,
+  `<div class="m"><b>প্রদত্ত:</b> (6x − y, 13) = (1, 3x + 2y)<br>
+   ① 6x − y = 1 এবং ② 3x + 2y = 13<br>
+   ①×2 + ② ⇒ 15x = 15 ⇒ <b>x = 1</b><br>
+   ①-এ x = 1 বসিয়ে: 6 − y = 1 ⇒ <b>y = 5</b><br>
+   ∴ নির্ণেয় <b>(x, y) = (1, 5)</b></div>`
+];
+const opEqOut = document.getElementById('opEqOut');
+function showEq(i) {
+  opEqOut.innerHTML = OP_EQS[i];
+  document.querySelectorAll('#opEqRow .tbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+document.querySelectorAll('#opEqRow .tbtn').forEach(b => {
+  b.onclick = () => { showEq(+b.dataset.i); L.pop(); };
+});
+showEq(0);
+
+/* Page 2: Cartesian Product Grid Machine */
+const CARTS = [
+  { A: ['সাদা', 'নীল'], B: ['লাল', 'হলুদ', 'সবুজ'], labelA: 'A (ভিতর)', labelB: 'B (বাহির)' },
+  { A: ['a'], B: ['b', 'c'], labelA: 'P', labelB: 'Q' },
+  { A: ['4', '5'], B: ['x', 'y'], labelA: 'A∩B', labelB: 'C' },
+  { A: ['3', '5', '7'], B: ['3'], labelA: 'P∪Q', labelB: 'R = P\\Q' }
+];
+let curCart = 0, swapped = false, clickedCells = 0;
+
+function renderCart() {
+  const c = CARTS[curCart];
+  const X = swapped ? c.B : c.A, Y = swapped ? c.A : c.B;
+  const nX = swapped ? c.labelB : c.labelA, nY = swapped ? c.labelA : c.labelB;
+  document.getElementById('cartDesc').textContent = `${nX} = {${X.join(', ')}}  ×  ${nY} = {${Y.join(', ')}}  (মোট ${L.BN(X.length)} × ${L.BN(Y.length)} = ${L.BN(X.length * Y.length)}টি ক্রমজোড়)`;
+  let html = `<table class="grid-table"><tr><th>${nX} \\ ${nY}</th>${Y.map(y => `<th>${y}</th>`).join('')}</tr>`;
+  const pairs = [];
+  X.forEach(x => {
+    html += `<tr><th>${x}</th>`;
+    Y.forEach(y => {
+      pairs.push(`(${x}, ${y})`);
+      html += `<td class="cCell">(${x}, ${y})</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</table>';
+  document.getElementById('cartTableWrap').innerHTML = html;
+  document.getElementById('cartSetOut').textContent = `${nX} × ${nY} = { ${pairs.join(', ')} }`;
+  document.querySelectorAll('.cCell').forEach(td => {
+    td.onclick = () => {
+      td.classList.toggle('lit');
+      L.pop();
+      clickedCells++;
+      if (clickedCells >= 3) L.star('l4-lab', 'কার্তেসীয় গুণজ গ্রিড');
+    };
+  });
+}
+
+document.querySelectorAll('#cartRow .tbtn').forEach(b => {
+  b.onclick = () => {
+    curCart = +b.dataset.c; swapped = false;
+    document.querySelectorAll('#cartRow .tbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    renderCart(); L.pop();
+  };
+});
+document.getElementById('swapBtn').onclick = () => {
+  swapped = !swapped;
+  renderCart();
+  L.good();
+  L.star('l4-lab', 'কার্তেসীয় গুণজ গ্রিড');
+};
+renderCart();
+
+/* Page 3: Solve & Quiz */
+L.solve(document.getElementById('solve4'), [
+  {
+    q: 'নমুনা প্রশ্ন ১ (পৃ. ৪১): A = {2, 3, 4} এবং B = {1, 2} হলে (A × B) সেটের উপাদান সংখ্যা কয়টি?',
+    ans: 6,
+    hint: 'n(A × B) = n(A) × n(B) = 3 × 2।'
+  },
+  {
+    q: 'অনুশীলনী ২.২-এর ৩ নং: A = {1, 2}, B = {2, 5} হলে P(A ∩ B)-এর সদস্য সংখ্যা কত?',
+    ans: 2,
+    hint: 'প্রথমে A ∩ B = {2} (১টি উপাদান); তারপর P({2}) = {∅, {2}} ⇒ 2¹ = 2টি!'
+  },
+  {
+    q: 'অনুশীলনী ২.১-এর ১২(ক): (1, x + y) = (2x − y, 5) হলে y-এর মান কত?',
+    ans: 3,
+    hint: '2x − y = 1 এবং x + y = 5 যোগ করলে 3x = 6 ⇒ x = 2 ⇒ y = 5 − 2 = 3!'
+  },
+  {
+    q: 'উদাহরণ ১৩ (পৃ. ২৯–৩০): কোন স্বাভাবিক সংখ্যা দ্বারা 311 ও 419-কে ভাগ করলে প্রতি ক্ষেত্রে 23 অবশিষ্ট থাকে?',
+    ans: 36,
+    hint: '311 − 23 = 288 এবং 419 − 23 = 396-এর 23 অপেক্ষা বড় সাধারণ গুণনীয়ক বের করো!'
+  }
+], 'l4-solve', 'শক্তি সেট ও কার্তেসীয় গুণজ ড্রিল');
+
+L.quiz(document.getElementById('quiz4'), [
+  [
+    '১. A = ∅ হলে P(A)-এর উপাদান সংখ্যা কত?',
+    ['1', '0', '2', 'অসীম'],
+    'P(∅) = {∅}, যার ভেতর ∅ নামের ঠিক 1টি (2⁰ = 1) উপাদান আছে!',
+    'সূত্র 2ⁿ-এ n = 0 বসিয়ে দেখো: 2⁰ কত হয়?'
+  ],
+  [
+    '২. (অনুশীলনী ২.১-এর ৬) A = {a, b}, B = {a, b, c} এবং C = A ∪ B হলে P(C)-এর উপাদান সংখ্যা কত?',
+    ['8', '4', '16', '32'],
+    'C = A ∪ B = {a, b, c} (উপাদান 3টি) ⇒ P(C)-এর উপাদান সংখ্যা 2³ = 8টি!',
+    'আগে C = A ∪ B নির্ণয় করে তার উপাদান সংখ্যা n বের করো, তারপর 2ⁿ।'
+  ],
+  [
+    '৩. (উদাহরণ ১২) P = {1, 2, 3}, Q = {3, 4} এবং R = P ∩ Q হলে R × Q কোনটি?',
+    ['{(3, 3), (3, 4)}', '{(1, 3), (2, 3), (3, 3)}', '{(3, 3), (4, 3)}', '{(3, 4)}'],
+    'R = P ∩ Q = {3}; তাই R × Q = {3} × {3, 4} = {(3, 3), (3, 4)}।',
+    'R = {3} প্রথমে বসবে এবং Q = {3, 4} দ্বিতীয় অবস্থানে বসবে।'
+  ],
+  [
+    '৪. (পৃ. ২৯ কাজ ক) (x/2 + y/3, 1) = (1, x/3 + y/2) হলে (x, y) কত?',
+    ['(6/5, 6/5)', '(1, 1)', '(2, 3)', '(3/5, 2/5)'],
+    'দুটি সমীকরণ যোগ করলে (5/6)(x + y) = 2 ⇒ x + y = 12/5 এবং বিয়োগ করলে x = y ⇒ x = y = 6/5!',
+    'সমীকরণ দুটি যোগ ও বিয়োগ করে দেখো x ও y প্রতিসম কি না!'
+  ]
+], 'l4-quiz', 'শক্তি সেট ও গুণজ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

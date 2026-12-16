@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: ডোমেন, রেঞ্জ ও ফাংশনের লেখচিত্র — সাধারণ গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .grow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .gbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .gbtn:hover { border-color: #d97706; background: #fffbeb; color: #92400e; }
+  .gbtn.on, .gbtn.on:hover:not(:disabled) { background: #d97706; border-color: #b45309; color: #fff; }
+  .dr-box {
+    background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  .val-tbl { border-collapse: collapse; margin: 0 auto; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .val-tbl th, .val-tbl td { border: 1.5px solid #cbd5e1; padding: 6px 12px; text-align: center; font-weight: 700; }
+  .val-tbl th { background: #fef3c7; color: #78350f; }
+  .val-tbl td.bad { background: #fee2e2; color: #991b1b; text-decoration: line-through; }
+  .val-tbl td.ok { background: #dcfce7; color: #14532d; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🎯 পাতা ১ · ডোমেন (Domain) ও রেঞ্জ (Range) (পৃ. ৩৫, ৪১)</span>
+  <h2>প্রথম উপাদানগুলো ডোমেন, দ্বিতীয় উপাদানগুলো রেঞ্জ!</h2>
+  <p>কোনো অন্বয়ের ক্রমজোড়গুলোর <b>প্রথম উপাদানসমূহের সেটকে ডোমেন (ডোম R)</b> এবং <b>দ্বিতীয় উপাদানসমূহের সেটকে রেঞ্জ (রেঞ্জ R)</b> বলে।<br>
+  <b>সতর্কতা:</b> সেটে একই সংখ্যা দুবার লেখা হয় না! যেমন <span class="m">S = {(2,1), (2,2), (3,2), (4,5)}</span> হলে <b>ডোম S = <span class="m">{2, 3, 4}</span></b> এবং <b>রেঞ্জ S = <span class="m">{1, 2, 5}</span></b>।</p>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#92400e">🔍 উদাহরণ ২১ ও অনুশীলনী ২.২-এর ১৩ নং — তালিকা তৈরি ও ডোমেন-রেঞ্জ ফিল্টার:</p>
+    <div class="grow" id="drRow">
+      <button class="gbtn on" data-d="0">উদা. ২১: A={0,1,2,3}, y = x + 1</button>
+      <button class="gbtn" data-d="1">অনু. ১৩(ক): A={−2,−1,0,1,2}, x + y = 1</button>
+      <button class="gbtn" data-d="2">অনু. ১৩(খ): C={−1,0,1,2,3}, y = 2x</button>
+      <button class="gbtn" data-d="3">উদা. ২৫(গ): A={4,5,6,7}, y = x + 1</button>
+    </div>
+    <div class="tbl-wrap" id="drTable"></div>
+    <div class="dr-box" id="drSummary" style="text-align:center"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">📈 পাতা ২ · ইন্টারঅ্যাকটিভ কার্তেসীয় ছক কাগজ ও ফাংশনের লেখচিত্র (পৃ. ৩৫–৩৭, ৪১)</span>
+  <h2>রেনে দেকার্তের ছক কাগজে বিন্দু ও সরলরেখা আঁকো!</h2>
+  <p>ফরাসি গণিতবিদ <b>রেনে দেকার্ত (১৫৯৬–১৬৫০)</b> পরস্পর লম্ব <span class="m">x</span>-অক্ষ (<span class="m">XOX'</span>) ও <span class="m">y</span>-অক্ষ (<span class="m">YOY'</span>) এবং মূলবিন্দু <span class="m">O(0, 0)</span>-এর মাধ্যমে বিন্দুর অবস্থান <b><span class="m">(x, y)</span></b> নির্ণয় করেন — এখানে <span class="m">x</span> হলো <b>ভুজ (abscissa)</b> এবং <span class="m">y</span> হলো <b>কোটি (ordinate)</b>।</p>
+
+  <div class="lab-stage">
+    <div class="grow" id="graphRow">
+      <button class="gbtn on" data-g="ex22">উদা. ২২: y = 2x (−3 ≤ x ≤ 3)</button>
+      <button class="gbtn" data-g="ex16a">অনু. ১৬(ক): y = 3x + 5</button>
+      <button class="gbtn" data-g="ex16b">অনু. ১৬(খ): x + y = 2</button>
+      <button class="gbtn" data-g="ex15">অনু. ১৫: সমরেখ (1,2), (−1,1), (11,7)</button>
+    </div>
+
+    <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin:4px 0 6px">
+      ছক কাগজের যেকোনো জায়গায় ক্লিক করে নিজের বিন্দু <span class="m">(x, y)</span>-এর ভুজ ও কোটি যাচাই করো!
+    </p>
+
+    <svg id="coordSvg" viewBox="0 0 460 360" style="width:100%;max-width:460px;display:block;margin:0 auto;background:#fff;border-radius:14px;border:2px solid #e2e8f0;cursor:crosshair">
+      <g id="gridG"></g>
+      <g id="axisG"></g>
+      <g id="plotG"></g>
+      <g id="clickPtG"></g>
+    </svg>
+
+    <div class="dr-box" id="graphInfo" style="text-align:center"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>ডোমেন, রেঞ্জ ও স্থানাঙ্ক ড্রিল</h2>
+  <div id="solve7"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz7"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>উল্লম্ব রেখা পরীক্ষা (Vertical Line Test)</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রাফ দেখেই কীভাবে বুঝবে সেটি ফাংশন কি না?</summary>
+    <p>কোনো লেখচিত্রের ওপর একটি <b>উল্লম্ব রেখা (<span class="m">y</span>-অক্ষের সমান্তরাল)</b> টানলে সেটি যদি গ্রাফটিকে সর্বোচ্চ <b>১টি বিন্দুতে</b> ছেদ করে, তবে সেটি একটি বৈধ ফাংশন! যেমন <span class="m">y = 2x</span> বা <span class="m">y = x²</span> ফাংশন, কিন্তু বৃত্ত <span class="m">x² + y² = 25</span>-কে উল্লম্ব রেখা ২ বিন্দুতে ছেদ করে বলে তা একক ফাংশন নয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>উদাহরণ ২১-এ <span class="m">A = {0, 1, 2, 3}</span> এবং <span class="m">R = {(x, y) : x ∈ A, y ∈ A এবং y = x + 1}</span>। <span class="m">x = 3</span> বসালে তো <span class="m">y = 4</span> হয় — তবুও কেন <span class="m">3</span> ডোমেনে থাকল না আর <span class="m">(3, 4)</span> কেন <span class="m">R</span>-এ ঢুকল না?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> অন্বয় <span class="m">R</span>-এর শর্তেই বলা আছে <b><span class="m">x ∈ A</span> এবং <span class="m">y ∈ A</span></b> উভয়ই হতে হবে! <span class="m">x = 3</span> হলে <span class="m">y = 3 + 1 = 4</span>, কিন্তু <span class="m">4 ∉ A</span>! তাই <span class="m">(3, 4) ∉ R</span>। ফলে <span class="m">R = {(0, 1), (1, 2), (2, 3)}</span>, যার ডোমেন <span class="m">{0, 1, 2}</span> এবং রেঞ্জ <span class="m">{1, 2, 3}</span>।</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l7',
+  title: 'ডোমেন, রেঞ্জ ও ফাংশনের লেখচিত্র',
+  tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৭ (পৃ. ৩৫–৩৭, ৪১)',
+  color: '#d97706',
+  maxStars: 3,
+  next: 'lesson-08-practice.html'
+});
+
+/* Page 1: Domain & Range Table Filter */
+const DR_CASES = [
+  { set: [0, 1, 2, 3], fn: x => x + 1, cond: 'y = x + 1', setName: 'A' },
+  { set: [-2, -1, 0, 1, 2], fn: x => 1 - x, cond: 'x + y = 1 ⇒ y = 1 − x', setName: 'A' },
+  { set: [-1, 0, 1, 2, 3], fn: x => 2 * x, cond: 'y = 2x', setName: 'C' },
+  { set: [4, 5, 6, 7], fn: x => x + 1, cond: 'y = x + 1', setName: 'A' }
+];
+function renderDR(i) {
+  const c = DR_CASES[i];
+  document.querySelectorAll('#drRow .gbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  const rowsX = [], rowsY = [], pairs = [], dom = [], ran = [];
+  c.set.forEach(x => {
+    const y = c.fn(x);
+    const ok = c.set.includes(y);
+    rowsX.push(`<td>${x}</td>`);
+    rowsY.push(`<td class="${ok ? 'ok' : 'bad'}">${y}${ok ? ' ✓' : ' ∉ ' + c.setName}</td>`);
+    if (ok) { pairs.push(`(${x}, ${y})`); dom.push(x); ran.push(y); }
+  });
+  document.getElementById('drTable').innerHTML = `<table class="val-tbl">
+    <tr><th>x ∈ ${c.setName}</th>${rowsX.join('')}</tr>
+    <tr><th>${c.cond}</th>${rowsY.join('')}</tr>
+  </table>`;
+  const uniqDom = [...new Set(dom)], uniqRan = [...new Set(ran)];
+  document.getElementById('drSummary').innerHTML = `
+    <div class="m"><b>তালিকা পদ্ধতি:</b> R = { ${pairs.join(', ')} }<br>
+    <b>ডোম R</b> = { ${uniqDom.join(', ')} } &nbsp;·&nbsp; <b>রেঞ্জ R</b> = { ${uniqRan.join(', ')} }</div>`;
+}
+document.querySelectorAll('#drRow .gbtn').forEach(b => {
+  b.onclick = () => { renderDR(+b.dataset.d); L.pop(); };
+});
+renderDR(0);
+
+/* Page 2: Interactive Coordinate Plane & Function Grapher */
+const svg = document.getElementById('coordSvg');
+const gridG = document.getElementById('gridG');
+const axisG = document.getElementById('axisG');
+const plotG = document.getElementById('plotG');
+const clickPtG = document.getElementById('clickPtG');
+const CX = 230, CY = 180;
+let SCALE = 24;
+let graphsTried = new Set(['ex22']);
+
+function toPx(x, y) { return [CX + x * SCALE, CY - y * SCALE]; }
+
+function drawGrid(scale) {
+  SCALE = scale;
+  gridG.innerHTML = ''; axisG.innerHTML = '';
+  const maxX = Math.floor(210 / SCALE), maxY = Math.floor(165 / SCALE);
+  for (let x = -maxX; x <= maxX; x++) {
+    const px = CX + x * SCALE;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', px); l.setAttribute('y1', '14'); l.setAttribute('x2', px); l.setAttribute('y2', '346');
+    l.setAttribute('stroke', '#e2e8f0'); l.setAttribute('stroke-width', '1');
+    gridG.append(l);
+  }
+  for (let y = -maxY; y <= maxY; y++) {
+    const py = CY - y * SCALE;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', '18'); l.setAttribute('y1', py); l.setAttribute('x2', '442'); l.setAttribute('y2', py);
+    l.setAttribute('stroke', '#e2e8f0'); l.setAttribute('stroke-width', '1');
+    gridG.append(l);
+  }
+  axisG.innerHTML = `
+    <line x1="18" y1="${CY}" x2="442" y2="${CY}" stroke="#334155" stroke-width="2.2"/>
+    <line x1="${CX}" y1="14" x2="${CX}" y2="346" stroke="#334155" stroke-width="2.2"/>
+    <text x="438" y="${CY - 6}" text-anchor="end" font-size="12" font-weight="800" fill="#334155">X</text>
+    <text x="22" y="${CY - 6}" font-size="12" font-weight="800" fill="#334155">X'</text>
+    <text x="${CX + 8}" y="26" font-size="12" font-weight="800" fill="#334155">Y</text>
+    <text x="${CX + 8}" y="344" font-size="12" font-weight="800" fill="#334155">Y'</text>
+    <text x="${CX - 10}" y="${CY + 14}" font-size="11" font-weight="800" fill="#475569">O</text>
+  `;
+}
+
+const GRAPHS = {
+  ex22: {
+    scale: 24,
+    pts: [[-3,-6],[-2,-4],[-1,-2],[0,0],[1,2],[2,4],[3,6]],
+    line: [[-3.4,-6.8],[3.4,6.8]],
+    col: '#d97706',
+    info: '<b>উদাহরণ ২২: y = 2x (−3 ≤ x ≤ 3)</b> — মূলবিন্দু O(0, 0) গামী সরলরেখা! বিন্দু: (−3,−6), (−1,−2), (0,0), (1,2), (3,6)।'
+  },
+  ex16a: {
+    scale: 20,
+    pts: [[-3,-4],[-2,-1],[-1,2],[0,5],[1,8]],
+    line: [[-3.8,-6.4],[1.1,8.3]],
+    col: '#7c3aed',
+    info: '<b>অনুশীলনী ১৬(ক): y = 3x + 5</b> — y-অক্ষকে (0, 5) বিন্দুতে ছেদ করে! বিন্দু: (−3,−4), (−2,−1), (−1,2), (0,5), (1,8)।'
+  },
+  ex16b: {
+    scale: 24,
+    pts: [[-2,4],[-1,3],[0,2],[1,1],[2,0],[4,-2]],
+    line: [[-4.5,6.5],[6.5,-4.5]],
+    col: '#0f766e',
+    info: '<b>অনুশীলনী ১৬(খ): x + y = 2 ⇒ y = 2 − x</b> — x-অক্ষকে (2,0) ও y-অক্ষকে (0,2) বিন্দুতে ছেদ করে!'
+  },
+  ex15: {
+    scale: 16,
+    pts: [[-1,1],[1,2],[11,7]],
+    line: [[-5,-1],[12.5,7.75]],
+    col: '#dc2626',
+    info: '<b>অনুশীলনী ১৫: (−1,1), (1,2), (11,7)</b> — তিনটি বিন্দুই একই সরলরেখা y = (x + 3)/2-এর ওপর অবস্থিত (সমরেখ)!'
+  }
+};
+
+function renderGraph(key) {
+  const g = GRAPHS[key];
+  drawGrid(g.scale);
+  plotG.innerHTML = ''; clickPtG.innerHTML = '';
+  const [x1, y1] = toPx(g.line[0][0], g.line[0][1]);
+  const [x2, y2] = toPx(g.line[1][0], g.line[1][1]);
+  const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);
+  ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
+  ln.setAttribute('stroke', g.col); ln.setAttribute('stroke-width', '3');
+  plotG.append(ln);
+
+  g.pts.forEach(([x, y]) => {
+    const [px, py] = toPx(x, y);
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', px); c.setAttribute('cy', py); c.setAttribute('r', '5.5');
+    c.setAttribute('fill', g.col); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '2');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', px + 8); t.setAttribute('y', py - 6);
+    t.setAttribute('font-size', '11'); t.setAttribute('font-weight', '800'); t.setAttribute('fill', '#1e293b');
+    t.textContent = `(${x},${y})`;
+    plotG.append(c, t);
+  });
+  document.getElementById('graphInfo').innerHTML = g.info;
+}
+
+document.querySelectorAll('#graphRow .gbtn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#graphRow .gbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    renderGraph(b.dataset.g);
+    L.pop();
+    graphsTried.add(b.dataset.g);
+    if (graphsTried.size >= 3) L.star('l7-lab', 'লেখচিত্র ও ছক কাগজ ল্যাব');
+  };
+});
+
+svg.onclick = (e) => {
+  const pt = L.svgPt(svg, e);
+  const gx = Math.round((pt.x - CX) / SCALE);
+  const gy = Math.round((CY - pt.y) / SCALE);
+  const [px, py] = toPx(gx, gy);
+  const quad = gx > 0 && gy > 0 ? '১ম চতুর্ভাগ (+, +)' : gx < 0 && gy > 0 ? '২য় চতুর্ভাগ (−, +)' : gx < 0 && gy < 0 ? '৩য় চতুর্ভাগ (−, −)' : gx > 0 && gy < 0 ? '৪র্থ চতুর্ভাগ (+, −)' : 'অক্ষের ওপর / মূলবিন্দু';
+  clickPtG.innerHTML = `
+    <line x1="${px}" y1="${CY}" x2="${px}" y2="${py}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="${CX}" y1="${py}" x2="${px}" y2="${py}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="${px}" cy="${py}" r="6" fill="#2563eb"/>
+    <text x="${px + 8}" y="${py + 14}" font-size="12" font-weight="800" fill="#1d4ed8">P(${gx}, ${gy})</text>
+  `;
+  document.getElementById('graphInfo').innerHTML = `📍 তুমি স্থাপন করেছ <b>P(${gx}, ${gy})</b> · ভুজ x = ${gx}, কোটি y = ${gy} · অবস্থান: <b>${quad}</b>`;
+  L.pop();
+};
+renderGraph('ex22');
+
+/* Page 3: Solve & Quiz */
+L.solve(document.getElementById('solve7'), [
+  {
+    q: 'অনুশীলনী ২.২-এর ১২(ক): R = {(2,1), (2,2), (2,3)} অন্বয়টির ডোমেনের উপাদান সংখ্যা কত?',
+    ans: 1,
+    hint: 'সব ক্রমজোড়ের প্রথম উপাদান একই (2) ⇒ ডোম R = {2} (মাত্র ১টি উপাদান)!'
+  },
+  {
+    q: 'অনুশীলনী ২.২-এর ১৩(খ): C = {−1, 0, 1, 2, 3} এবং F = {(x,y) : x,y ∈ C এবং y = 2x} হলে F-এ মোট কতটি ক্রমজোড় থাকবে?',
+    ans: 2,
+    hint: 'x=0 ⇒ y=0 ∈ C; x=1 ⇒ y=2 ∈ C; বাকি x-এর জন্য 2x ∉ C! তাই F = {(0,0), (1,2)}।'
+  },
+  {
+    q: 'অনুশীলনী ২.২-এর ১৬(ক): y = 3x + 5 ফাংশনের লেখচিত্রে x = −2 বসালে কোটি y কত হবে?',
+    ans: -1,
+    hint: 'y = 3(−2) + 5 = −6 + 5!'
+  },
+  {
+    q: 'অনুশীলনী ২.২-এর ১৬(খ): x + y = 2 সরলরেখাটি x-অক্ষকে যে বিন্দুতে ছেদ করে, তার ভুজ (x) কত?',
+    ans: 2,
+    hint: 'x-অক্ষের ওপর কোটি y = 0 ⇒ x + 0 = 2!'
+  }
+], 'l7-solve', 'ডোমেন-রেঞ্জ ও লেখচিত্র ড্রিল');
+
+L.quiz(document.getElementById('quiz7'), [
+  [
+    '১. (অনুশীলনী ২.২-এর ১২খ) S = {(−2, 4), (−1, 1), (0, 0), (1, 1), (2, 4)} এর রেঞ্জ কোনটি?',
+    ['{0, 1, 4}', '{−2, −1, 0, 1, 2}', '{0, 1, 1, 4, 4}', '{1, 4}'],
+    'দ্বিতীয় উপাদানগুলো 4, 1, 0, 1, 4 — পুনরাবৃত্তি বাদ দিলে রেঞ্জ S = {0, 1, 4}!',
+    'ক্রমজোড়ের দ্বিতীয় উপাদানগুলো নাও এবং পুনরাবৃত্ত সংখ্যা একবার লেখো।'
+  ],
+  [
+    '২. (অনুশীলনী ২.২-এর ১৪) (−3, 2) বিন্দুটি কোন চতুর্ভাগে অবস্থিত?',
+    ['২য় চতুর্ভাগ (−, +)', '১ম চতুর্ভাগ (+, +)', '৩য় চতুর্ভাগ (−, −)', '৪র্থ চতুর্ভাগ (+, −)'],
+    'ভুজ x = −3 ঋণাত্মক (বামে) এবং কোটি y = +2 ধনাত্মক (উপরে) — তাই এটি ২য় চতুর্ভাগে!',
+    'x ঋণাত্মক (বামে) আর y ধনাত্মক (উপরে) — ছক কাগজের ওপর-বামের ভাগ কোনটি?'
+  ],
+  [
+    '৩. (পৃ. ৩৫ কাজ খ) A = {−3, −2, −1, 0} এবং S = {(x, y) : x, y ∈ A এবং y − x = 1} হলে ডোম S কোনটি?',
+    ['{−3, −2, −1}', '{−3, −2, −1, 0}', '{−2, −1, 0}', '{−1, 0}'],
+    'y = x + 1: x=−3→−2, x=−2→−1, x=−1→0 (সব ∈ A), কিন্তু x=0→1 ∉ A! তাই ডোম S = {−3, −2, −1}।',
+    'y = x + 1 বসিয়ে দেখো কোন x-এর জন্য y আবার A সেটের ভেতরেই থাকে!'
+  ],
+  [
+    '৪. কার্তেসীয় স্থানাঙ্ক (x, y)-এ x এবং y-কে যথাক্রমে কী বলা হয়?',
+    ['ভুজ (abscissa) ও কোটি (ordinate)', 'কোটি ও ভুজ', 'ডোমেন ও মূলবিন্দু', 'অক্ষ ও সমতল'],
+    'x-স্থানাঙ্ক = ভুজ (abscissa, y-অক্ষ থেকে দূরত্ব) এবং y-স্থানাঙ্ক = কোটি (ordinate, x-অক্ষ থেকে দূরত্ব)!',
+    'পৃষ্ঠা ৩৬-এর সংজ্ঞা মনে করো: x = ভুজ, y = কোটি!'
+  ]
+], 'l7-quiz', 'ডোমেন-রেঞ্জ ও গ্রাফ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

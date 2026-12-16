@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: ফাংশনের মান নির্ণয় ও বীজগাণিতিক প্রমাণ — সাধারণ গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .frow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .mbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.9rem;
+  }
+  .mbtn:hover { border-color: #db2777; background: #fdf2f8; color: #9d174d; }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) { background: #db2777; border-color: #be185d; color: #fff; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .proof-card {
+    background: #fff; border: 2px solid var(--line); border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .proof-card details { margin-top: 8px; background: #fdf2f8; border: 1.5px solid #fbcfe8; border-radius: 12px; padding: 10px 13px; }
+  .proof-card summary { cursor: pointer; font-weight: 800; color: #9d174d; font-family: "Hind Siliguri", sans-serif; }
+  .step-box {
+    background: #fdf2f8; border: 2px solid #f9a8d4; border-radius: 14px;
+    padding: 11px 14px; margin-top: 10px; text-align: center; font-weight: 700; color: #831843;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🎛️ পাতা ১ · অ্যানিমেটেড ফাংশন মেশিন x ↦ f(x) (পৃ. ৩৪, ৪০)</span>
+  <h2>ইনপুট <span class="m">x</span> দাও, সূত্রের ভেতর ঢুকে আউটপুট <span class="m">f(x)</span> বের হোক!</h2>
+  <p>ফাংশন <span class="m">f(x)</span>-এ কোনো মান বসাতে হলে পুরো রাশিতে যেখানে যেখানে <span class="m">x</span> আছে, ঠিক সেখানেই বন্ধনীসহ নতুন মানটি বসিয়ে হিসাব করতে হয়। নিচের মেশিনে অনুশীলনী ২.২-এর ৭ নং <span class="m">f(x) = x⁴ + 5x − 3</span> এবং উদাহরণ ১৮ চালাও!</p>
+
+  <div class="lab-stage">
+    <div class="frow" id="fnSel">
+      <button class="mbtn on" data-fn="0">উদা. ১৮: f(x) = x² − 4x + 3</button>
+      <button class="mbtn" data-fn="1">অনু. ৭: f(x) = x⁴ + 5x − 3</button>
+      <button class="mbtn" data-fn="2">সৃজনশীল ৫: f(x) = (4x−7)/(2x−4)</button>
+    </div>
+    <div class="frow" id="inSel">
+      <button class="mbtn" data-x="-1">x = −1</button>
+      <button class="mbtn" data-x="2">x = 2</button>
+      <button class="mbtn" data-x="0.5">x = 1/2</button>
+      <button class="mbtn" data-x="-0.5">x = −1/2</button>
+      <button class="mbtn" data-x="0">x = 0</button>
+      <button class="slow-toggle" id="slowFn">🐢 ধীরগতিতে</button>
+    </div>
+
+    <svg id="machSvg" viewBox="0 0 580 180" style="width:100%;max-width:580px;display:block;margin:0 auto">
+      <!-- Conveyor -->
+      <line x1="65" y1="92" x2="175" y2="92" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+      <line x1="405" y1="92" x2="515" y2="92" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+      <!-- Machine body -->
+      <rect x="175" y="34" width="230" height="114" rx="22" fill="#fdf2f8" stroke="#db2777" stroke-width="3"/>
+      <text x="290" y="62" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9d174d">ফাংশন মেশিন</text>
+      <text id="mRule" x="290" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#831843">f(x) = x² − 4x + 3</text>
+      <text id="mSub" x="290" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#be185d">ইনপুট বেছে নাও!</text>
+
+      <!-- Input / Output Pads -->
+      <circle cx="60" cy="92" r="28" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+      <text id="inPad" x="60" y="98" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">x</text>
+      <text x="60" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">ইনপুট</text>
+
+      <circle cx="520" cy="92" r="28" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.5"/>
+      <text id="outPad" x="520" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">f(x)</text>
+      <text x="520" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">আউটপুট</text>
+
+      <!-- Trail & Moving Token -->
+      <g id="fxTrail"></g>
+      <g id="tokenG" opacity="0">
+        <circle cx="0" cy="0" r="16" fill="#db2777"/>
+        <text id="tokTxt" x="0" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">x</text>
+      </g>
+    </svg>
+
+    <div class="step-box" id="calcSteps">একটি ইনপুট মান (যেমন x = −1 বা x = 1/2) চাপো আর দেখো কীভাবে হিসাব হয়!</div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">📜 পাতা ২ · বোর্ড পরীক্ষার ৪টি সুপার-ইম্পর্ট্যান্ট বীজগাণিতিক প্রমাণ (পৃ. ৩৭, ৪০, ৪২)</span>
+  <h2>যোজন-বিয়োজন ও প্রতিস্থাপনের জাদু!</h2>
+  <p>এসএসসি বোর্ড পরীক্ষায় অধ্যায় ২ থেকে এই ৪টি বীজগাণিতিক ফাংশন প্রমাণ সবচেয়ে বেশি আসে। প্রতিটি ধাপ খুলে মন দিয়ে দেখো:</p>
+
+  <div class="proof-card">
+    <b>১. উদাহরণ ২৩ (পৃ. ৩৭):</b> <span class="m">f(y) = (y³ − 3y² + 1) / [y(1 − y)]</span> হলে দেখাও যে, <b><span class="m">f(1/y) = f(1 − y)</span></b>।
+    <details>
+      <summary>💡 ধাপে ধাপে প্রমাণ দেখো</summary>
+      <p><b>বামপক্ষ:</b> <span class="m">f(1/y) = ((1/y)³ − 3(1/y)² + 1) / [(1/y)(1 − 1/y)]</span><br>
+      <span class="m">= [(1 − 3y + y³)/y³] ÷ [(y − 1)/y²] = (1 − 3y + y³) / [y(y − 1)]</span>।</p>
+      <p><b>ডানপক্ষ:</b> <span class="m">f(1 − y) = ((1−y)³ − 3(1−y)² + 1) / [(1−y)(1 − (1−y))]</span><br>
+      <span class="m">= (1 − 3y + 3y² − y³ − 3 + 6y − 3y² + 1) / [y(1−y)]</span><br>
+      <span class="m">= (−1 + 3y − y³) / [y(1 − y)] = −(1 − 3y + y³) / [−y(y − 1)] = (1 − 3y + y³) / [y(y − 1)]</span>।<br>
+      ∴ <b><span class="m">f(1/y) = f(1 − y)</span></b> (দেখানো হলো)।</p>
+    </details>
+  </div>
+
+  <div class="proof-card">
+    <b>২. অনুশীলনী ২.২-এর ১০ নং (পৃ. ৪০):</b> <span class="m">f(x) = (2x + 1)/(2x − 1)</span> হলে <b><span class="m">[f(1/x²) + 1] / [f(1/x²) − 1]</span></b>-এর মান নির্ণয় করো।
+    <details>
+      <summary>💡 ধাপে ধাপে সমাধান দেখো</summary>
+      <p><span class="m">f(1/x²) = (2/x² + 1) / (2/x² − 1) = (2 + x²) / (2 − x²)</span>।<br>
+      এখন যোজন-বিয়োজন (Componendo-Dividendo) করে:<br>
+      <span class="m">[f(1/x²) + 1] / [f(1/x²) − 1] = [(2 + x²) + (2 − x²)] / [(2 + x²) − (2 − x²)]</span><br>
+      <span class="m">= 4 / (2x²) = <b>2 / x²</b></span>! (পৃ. ৩৪৬-এর উত্তর মিলিয়ে দেখো ✓)</p>
+    </details>
+  </div>
+
+  <div class="proof-card">
+    <b>৩. অনুশীলনী ২.২-এর ১১ নং (পৃ. ৪০):</b> <span class="m">g(x) = (1 + x² + x⁴) / x²</span> হলে দেখাও যে, <b><span class="m">g(1/x²) = g(x²)</span></b>।
+    <details>
+      <summary>💡 ধাপে ধাপে প্রমাণ দেখো</summary>
+      <p><b>বামপক্ষ:</b> <span class="m">g(1/x²) = (1 + 1/x⁴ + 1/x⁸) / (1/x⁴) = x⁴ + 1 + 1/x⁴ = (x⁸ + x⁴ + 1) / x⁴</span>।<br>
+      <b>ডানপক্ষ:</b> <span class="m">g(x²) = (1 + (x²)² + (x²)⁴) / (x²)² = (1 + x⁴ + x⁸) / x⁴</span>।<br>
+      ∴ <b><span class="m">g(1/x²) = g(x²)</span></b> (দেখানো হলো)।</p>
+    </details>
+  </div>
+
+  <div class="proof-card">
+    <b>৪. সৃজনশীল ৫(গ) (পৃ. ৪২):</b> <span class="m">y = f(x) = (4x − 7)/(2x − 4)</span> হলে দেখাও যে, <b><span class="m">f(y) = x</span></b> (নিজের বিপরীত ফাংশন!)।
+    <details>
+      <summary>💡 ধাপে ধাপে প্রমাণ দেখো</summary>
+      <p><span class="m">f(y) = (4y − 7) / (2y − 4)</span>। এখানে <span class="m">y = (4x − 7)/(2x − 4)</span> বসিয়ে লব ও হরকে <span class="m">(2x − 4)</span> দিয়ে গুণ করে:<br>
+      লব = <span class="m">4(4x − 7) − 7(2x − 4) = 16x − 28 − 14x + 28 = <b>2x</b></span>।<br>
+      হর = <span class="m">2(4x − 7) − 4(2x − 4) = 8x − 14 − 8x + 16 = <b>2</b></span>।<br>
+      ∴ <span class="m">f(y) = 2x / 2 = <b>x</b></span> (দেখানো হলো)! (বিঃদ্রঃ এখানে <span class="m">x ≠ 2</span> হতে হবে, নইলে হর <span class="m">0</span> হয়ে যায়!)</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (উদাহরণ ১৮–১৯, অনুশীলনী ২.২-এর ৭–১০)</span>
+  <h2>ফাংশনের মান ও অজানা ধ্রুবক নির্ণয় ড্রিল</h2>
+  <div id="solve6"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>আত্ম-বিপরীত ফাংশন (Involution) ও কম্পিউটার কোডিং</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: f(f(x)) = x (Self-Inverse Function)</summary>
+    <p>পৃ. ৪২-এর সৃজনশীল ৫(গ)-এ <span class="m">y = f(x)</span> হলে <span class="m">f(y) = x</span> — অর্থাৎ <b><span class="m">f(f(x)) = x</span></b>! যে ফাংশন দুইবার প্রয়োগ করলে আবার মূল ইনপুট <span class="m">x</span> ফিরে আসে, তাকে উচ্চতর গণিতে <b>Involution</b> বলে (যেমন <span class="m">f(x) = 1/x</span> বা ক্রিপ্টোগ্রাফির <code>XOR</code> সাইফার)!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p><span class="m">f(x) = (4x − 7)/(2x − 4)</span> ফাংশনে <span class="m">x = 2</span> বসালে কেন কোনো বাস্তব মান পাওয়া যাবে না? এবং <span class="m">f(−1)</span> বের করতে গিয়ে ঋণাত্মক সংখ্যার বর্গ <span class="m">(−1)²</span> লেখার সময় বন্ধনী না দিলে কী বিপর্যয় ঘটে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">x = 2</span> বসালে হর <span class="m">2(2) − 4 = 0</span> হয়ে যায়, আর গণিতে <span class="m">0</span> দিয়ে ভাগ অসংজ্ঞায়িত! তাই <span class="m">x = 2</span> এই ফাংশনের ডোমেনে নেই। আর <span class="m">(−1)² = +1</span>, কিন্তু বন্ধনী ছাড়া <span class="m">−1² = −1</span> হয়ে যায় — তাই ঋণাত্মক মান বসানোর সময় সর্বদা বন্ধনী ব্যবহার করা জরুরি!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l6',
+  title: 'ফাংশনের মান নির্ণয় ও বীজগাণিতিক প্রমাণ',
+  tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৬ (পৃ. ৩৪, ৩৭, ৪০, ৪২)',
+  color: '#db2777',
+  maxStars: 3,
+  next: 'lesson-07-domain-range-graph.html'
+});
+
+/* Page 1: Animated Function Machine */
+const FNS = [
+  {
+    rule: 'f(x) = x² − 4x + 3',
+    eval: x => {
+      const v = x * x - 4 * x + 3;
+      const fmtX = x === 0.5 ? '1/2' : x === -0.5 ? '−1/2' : String(x);
+      const out = x === 0.5 ? '5/4' : x === -0.5 ? '21/4' : String(v);
+      return { out, steps: `f(${fmtX}) = (${fmtX})² − 4(${fmtX}) + 3 = <b>${out}</b>` };
+    }
+  },
+  {
+    rule: 'f(x) = x⁴ + 5x − 3',
+    eval: x => {
+      const fmtX = x === 0.5 ? '1/2' : x === -0.5 ? '−1/2' : String(x);
+      let out;
+      if (x === 0.5) out = '−7/16';
+      else if (x === -0.5) out = '−87/16';
+      else out = String(x ** 4 + 5 * x - 3);
+      return { out, steps: `f(${fmtX}) = (${fmtX})⁴ + 5(${fmtX}) − 3 = <b>${out}</b>` };
+    }
+  },
+  {
+    rule: 'f(x) = (4x − 7) / (2x − 4)',
+    eval: x => {
+      if (x === 2) return { out: 'অসংজ্ঞায়িত!', steps: 'x = 2 বসালে হর 2(2) − 4 = 0 ⇒ <b>অসংজ্ঞায়িত!</b> (x ≠ 2)' };
+      const fmtX = x === 0.5 ? '1/2' : x === -0.5 ? '−1/2' : String(x);
+      const map = { '-1': '11/6', '0.5': '5/3', '-0.5': '9/5', '0': '7/4' };
+      const out = map[String(x)] || String(((4*x - 7)/(2*x - 4)).toFixed(2));
+      return { out, steps: `f(${fmtX}) = [4(${fmtX}) − 7] / [2(${fmtX}) − 4] = <b>${out}</b>` };
+    }
+  }
+];
+
+let curFn = 0, slowFn = false, runCnt = 0;
+const fnCh = M.choreo(() => slowFn);
+const fxTrail = document.getElementById('fxTrail');
+const tokenG = document.getElementById('tokenG');
+const tokTxt = document.getElementById('tokTxt');
+
+document.querySelectorAll('#fnSel .mbtn').forEach(b => {
+  b.onclick = () => {
+    curFn = +b.dataset.fn;
+    document.querySelectorAll('#fnSel .mbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('mRule').textContent = FNS[curFn].rule;
+    document.getElementById('mSub').textContent = 'ইনপুট বেছে নাও!';
+    document.getElementById('inPad').textContent = 'x';
+    document.getElementById('outPad').textContent = 'f(x)';
+    L.pop();
+  };
+});
+
+document.getElementById('slowFn').onclick = function() {
+  slowFn = !slowFn;
+  this.classList.toggle('on', slowFn);
+  L.pop();
+};
+
+document.querySelectorAll('#inSel .mbtn').forEach(b => {
+  b.onclick = () => {
+    fnCh.clear();
+    fxTrail.innerHTML = '';
+    const x = parseFloat(b.dataset.x);
+    const fmtX = x === 0.5 ? '1/2' : x === -0.5 ? '−1/2' : String(x);
+    const res = FNS[curFn].eval(x);
+    document.getElementById('inPad').textContent = fmtX;
+    document.getElementById('outPad').textContent = '...';
+    document.getElementById('mSub').textContent = `x = ${fmtX} বসানো হচ্ছে...`;
+    tokTxt.textContent = fmtX;
+    tokenG.setAttribute('opacity', '1');
+    L.pop();
+
+    const c1 = M.flyArc(tokenG, { x: 60, y: 92 }, { x: 290, y: 92 }, {
+      duration: 520, arc: -26, trail: fxTrail, color: '#2563eb', slow: slowFn,
+      onDone: () => {
+        M.spark(fxTrail, 290, 92, { color: '#db2777', count: 10 });
+        tokTxt.textContent = res.out.length > 6 ? '!' : res.out;
+        const c2 = M.flyArc(tokenG, { x: 290, y: 92 }, { x: 520, y: 92 }, {
+          duration: 520, arc: -26, trail: fxTrail, color: '#16a34a', slow: slowFn,
+          onDone: () => {
+            tokenG.setAttribute('opacity', '0');
+            document.getElementById('outPad').textContent = res.out.length > 7 ? 'অসং.' : res.out;
+            document.getElementById('mSub').textContent = `আউটপুট = ${res.out}`;
+            document.getElementById('calcSteps').innerHTML = res.steps;
+            M.burst(fxTrail, 520, 92, { color: '#16a34a', count: 12 });
+            L.good();
+            runCnt++;
+            if (runCnt >= 3) L.star('l6-lab', 'ফাংশন মেশিন ল্যাব');
+          }
+        });
+        fnCh.track(c2);
+      }
+    });
+    fnCh.track(c1);
+  };
+});
+
+/* Page 3: Solve & Quiz */
+L.solve(document.getElementById('solve6'), [
+  {
+    q: 'উদাহরণ ১৮ (পৃ. ৩৪): f(x) = x² − 4x + 3 হলে f(−1)-এর মান কত?',
+    ans: 8,
+    hint: '(−1)² − 4(−1) + 3 = 1 + 4 + 3!'
+  },
+  {
+    q: 'অনুশীলনী ২.২-এর ৭ নং: f(x) = x⁴ + 5x − 3 হলে f(2)-এর মান কত?',
+    ans: 23,
+    hint: '2⁴ + 5(2) − 3 = 16 + 10 − 3!'
+  },
+  {
+    q: 'অনুশীলনী ২.২-এর ৮ নং: f(y) = y³ + ky² − 4y − 8 এবং f(−2) = 0 হলে k-এর মান কত?',
+    ans: 2,
+    hint: 'f(−2) = −8 + 4k + 8 − 8 = 4k − 8 = 0 ⇒ k = 2!'
+  },
+  {
+    q: 'সংক্ষিপ্ত ৬(গ) (পৃ. ৪২): f(x) = x³ − 3x² + 3x − 1 এবং f(a) = 0 হলে a-এর মান কত?',
+    ans: 1,
+    hint: 'লক্ষ করো x³ − 3x² + 3x − 1 = (x − 1)³! তাই (a − 1)³ = 0 ⇒ a = 1!'
+  }
+], 'l6-solve', 'ফাংশন মান নির্ণয় ড্রিল');
+
+L.quiz(document.getElementById('quiz6'), [
+  [
+    '১. (অনুশীলনী ২.২-এর ৭) f(x) = x⁴ + 5x − 3 হলে f(1/2)-এর মান কত?',
+    ['−7/16', '7/16', '−9/16', '−1/2'],
+    'f(1/2) = 1/16 + 5/2 − 3 = (1 + 40 − 48)/16 = −7/16! (পৃ. ৩৪৬-এর উত্তর ✓)',
+    '(1/2)⁴ = 1/16 এবং 5(1/2) = 40/16 এবং −3 = −48/16 — সবগুলোকে 16 হরে যোগ করো!'
+  ],
+  [
+    '২. (অনুশীলনী ২.২-এর ৯) f(x) = x³ − 6x² + 11x − 6 হলে x-এর কোন মানগুলোর জন্য f(x) = 0 হবে?',
+    ['1, 2 বা 3', '−1, −2 বা −3', '1, 2 বা 6', '0, 1 বা 2'],
+    'x³ − 6x² + 11x − 6 = (x − 1)(x − 2)(x − 3) = 0 ⇒ x = 1, 2 বা 3!',
+    'x = 1 বসিয়ে দেখো: 1 − 6 + 11 − 6 = 0; একইভাবে x = 2 ও x = 3 যাচাই করো!'
+  ],
+  [
+    '৩. (সৃজনশীল ৫ক, পৃ. ৪২) f(x) = (4x − 7)/(2x − 4) হলে f(−1/2)-এর মান কত?',
+    ['9/5', '−9/5', '5/9', '7/4'],
+    'লব = 4(−1/2) − 7 = −2 − 7 = −9; হর = 2(−1/2) − 4 = −1 − 4 = −5 ⇒ (−9)/(−5) = 9/5!',
+    'লব ও হর উভয়ই ঋণাত্মক হবে, তাই মাইনাসে মাইনাসে প্লাস হয়ে যাবে!'
+  ],
+  [
+    '৪. (উদাহরণ ১৯) g(x) = x³ + ax² − 3x − 6 এবং g(−2) = 0 হলে a-এর মান কত?',
+    ['2', '−2', '4', '0'],
+    'g(−2) = −8 + 4a + 6 − 6 = 4a − 8 = 0 ⇒ 4a = 8 ⇒ a = 2।',
+    '(−2)³ = −8, (−2)² = +4 এবং −3(−2) = +6 বসিয়ে 0-এর সমান করো।'
+  ]
+], 'l6-quiz', 'ফাংশন মান ও প্রমাণ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

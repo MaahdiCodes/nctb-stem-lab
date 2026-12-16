@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: ভেনচিত্র, সংযোগ-ছেদ-পূরক ও ডি-মর্গান বিধি — সাধারণ গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .op-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 12px; }
+  .opbtn {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.9rem;
+  }
+  .opbtn:hover { border-color: #0f766e; background: #f0fdfa; color: #115e59; }
+  .opbtn.on, .opbtn.on:hover:not(:disabled) { background: #0f766e; border-color: #115e59; color: #fff; }
+  .venn-readout {
+    background: #f0fdfa; border: 2px solid #99f6e4; border-radius: 14px;
+    padding: 11px 14px; margin-top: 10px; text-align: center;
+  }
+  .venn-readout b { color: #0f766e; font-size: 1.06rem; }
+  .dm-card {
+    background: #fff; border: 2px solid var(--line); border-radius: 16px;
+    padding: 13px 15px; margin-top: 12px;
+  }
+  .dm-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  @media (max-width: 560px) { .dm-steps { grid-template-columns: 1fr; } }
+  .dm-col { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px; font-size: 0.9rem; }
+  .dm-col.hi { background: #ecfdf5; border-color: #16a34a; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .survey-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sctrl { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 11px; }
+  .sctrl label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.86rem; margin-bottom: 4px; }
+  .sctrl input[type=range] { width: 100%; accent-color: #0f766e; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔵 পাতা ১ · ইন্টারঅ্যাকটিভ ভেনচিত্র ল্যাব (পৃ. ২৫–২৭, ৩১)</span>
+  <h2>সংযোগ (∪), ছেদ (∩), অন্তর (\) ও পূরক (A') — চোখে দেখে বুঝে নাও!</h2>
+  <p>গণিতবিদ <b>জন ভেন (১৮৩৪–১৯২৩)</b> আয়তক্ষেত্র (সার্বিক সেট <span class="m">U</span>) ও বৃত্তের সাহায্যে সেটের সম্পর্ককে জাদুর মতো সহজ করে দেন। নিচের প্রতিটি প্রক্রিয়ায় চাপ দাও আর দেখো কোন অঞ্চল ও কোন উপাদানগুলো জ্বলে ওঠে!</p>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#115e59">
+      ধরো <span class="m">U = {1, 2, 3, 4, 5, 6, 7}</span>, <span class="m">A = {1, 2, 3, 5}</span>, <span class="m">B = {2, 4, 5, 6}</span>
+    </p>
+    <div class="op-row" id="opRow">
+      <button class="opbtn on" data-op="union">A ∪ B (সংযোগ)</button>
+      <button class="opbtn" data-op="inter">A ∩ B (ছেদ)</button>
+      <button class="opbtn" data-op="diffAB">A \ B (A বাদ B)</button>
+      <button class="opbtn" data-op="diffBA">B \ A (B বাদ A)</button>
+      <button class="opbtn" data-op="compA">A' = U \ A (পূরক)</button>
+      <button class="opbtn" data-op="demorgan1">(A ∪ B)' = A' ∩ B'</button>
+      <button class="opbtn" data-op="demorgan2">(A ∩ B)' = A' ∪ B'</button>
+    </div>
+
+    <svg id="vennSvg" viewBox="0 0 540 250" style="width:100%;max-width:540px;display:block;margin:0 auto">
+      <defs>
+        <clipPath id="clipA"><circle cx="215" cy="130" r="82"/></clipPath>
+        <clipPath id="clipB"><circle cx="325" cy="130" r="82"/></clipPath>
+        <mask id="maskOnlyA"><rect width="540" height="250" fill="white"/><circle cx="325" cy="130" r="82" fill="black"/></mask>
+        <mask id="maskOnlyB"><rect width="540" height="250" fill="white"/><circle cx="215" cy="130" r="82" fill="black"/></mask>
+        <mask id="maskOut"><rect width="540" height="250" fill="white"/><circle cx="215" cy="130" r="82" fill="black"/><circle cx="325" cy="130" r="82" fill="black"/></mask>
+      </defs>
+
+      <!-- Universal Box -->
+      <rect x="24" y="14" width="492" height="222" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/>
+      <!-- Shaded Regions -->
+      <rect id="regOut" x="24" y="14" width="492" height="222" rx="18" fill="#14b8a6" opacity="0" mask="url(#maskOut)"/>
+      <circle id="regOnlyA" cx="215" cy="130" r="82" fill="#14b8a6" opacity="0.45" mask="url(#maskOnlyA)"/>
+      <circle id="regOnlyB" cx="325" cy="130" r="82" fill="#14b8a6" opacity="0.45" mask="url(#maskOnlyB)"/>
+      <circle id="regBoth" cx="215" cy="130" r="82" fill="#0f766e" opacity="0.55" clip-path="url(#clipB)"/>
+
+      <!-- Circle Outlines -->
+      <circle cx="215" cy="130" r="82" fill="none" stroke="#7c3aed" stroke-width="3"/>
+      <circle cx="325" cy="130" r="82" fill="none" stroke="#2563eb" stroke-width="3"/>
+
+      <!-- Labels -->
+      <text x="498" y="38" text-anchor="end" font-size="16" font-weight="800" fill="#475569">U</text>
+      <text x="150" y="64" text-anchor="middle" font-size="17" font-weight="800" fill="#5b21b6">A</text>
+      <text x="390" y="64" text-anchor="middle" font-size="17" font-weight="800" fill="#1d4ed8">B</text>
+
+      <!-- Elements in exact regions -->
+      <g font-family="Fredoka, sans-serif" font-size="17" font-weight="800" fill="#0f172a">
+        <text x="172" y="116" text-anchor="middle">1</text>
+        <text x="172" y="154" text-anchor="middle">3</text>
+        <text x="270" y="116" text-anchor="middle">2</text>
+        <text x="270" y="154" text-anchor="middle">5</text>
+        <text x="368" y="116" text-anchor="middle">4</text>
+        <text x="368" y="154" text-anchor="middle">6</text>
+        <text x="466" y="210" text-anchor="middle">7</text>
+      </g>
+      <g id="vennFx"></g>
+    </svg>
+
+    <div class="venn-readout">
+      <b id="vTitle">A ∪ B = {1, 2, 3, 4, 5, 6}</b>
+      <div id="vDesc" style="font-size:0.9rem;color:#334155;margin-top:3px">A এবং B-এর সকল উপাদান একত্রে (কোনোটিই দুবার লেখা হয় না)।</div>
+    </div>
+  </div>
+
+  <p><b>নিশ্ছেদ সেট (Disjoint Set, পৃ. ২৭):</b> দুটি সেটের কোনো সাধারণ উপাদান না থাকলে, অর্থাৎ <b><span class="m">A ∩ B = ∅</span></b> হলে তারা পরস্পর নিশ্ছেদ সেট। যেমন <span class="m">{1, 2, 3}</span> ও <span class="m">{4, 5}</span>।</p>
+</section>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ২ · ডি-মর্গান বিধি ও বণ্টন বিধি যাচাই মেশিন (অনুশীলনী ২.১-এর ৪ নং, পৃ. ৩১)</span>
+  <h2>বামপক্ষ = ডানপক্ষ ধাপে ধাপে দেখো!</h2>
+  <p>অনুশীলনী ২.১-এর ৪ নং প্রশ্নে দেওয়া আছে: <span class="m">U = {1, 2, 3, 4, 5, 6, 7}</span>, <span class="m">A = {1, 3, 5}</span>, <span class="m">B = {2, 4, 6}</span>, <span class="m">C = {3, 4, 5, 6, 7}</span>। যেকোনো বিধি বেছে নিয়ে লাইভ প্রমাণ চালাও:</p>
+
+  <div class="dm-card">
+    <div class="op-row" id="lawRow">
+      <button class="opbtn on" data-law="0">৪(ক) (A ∪ B)' = A' ∩ B'</button>
+      <button class="opbtn" data-law="1">৪(খ) (B ∩ C)' = B' ∪ C'</button>
+      <button class="opbtn" data-law="2">৪(গ) (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C)</button>
+      <button class="opbtn" data-law="3">৪(ঘ) (A ∩ B) ∪ C = (A ∪ C) ∩ (B ∪ C)</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="opbtn on" id="runLaw">▶ প্রমাণ চালাও</button>
+      <button class="slow-toggle" id="slowLaw">🐢 ধীরগতিতে</button>
+      <span id="lawBadge" style="font-weight:800;color:#0f766e"></span>
+    </div>
+    <div class="dm-steps">
+      <div class="dm-col" id="lhsBox"><b>বামপক্ষ (LHS):</b><div id="lhsLines"></div></div>
+      <div class="dm-col" id="rhsBox"><b>ডানপক্ষ (RHS):</b><div id="rhsLines"></div></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:20px">📊 ভেনচিত্রের বাস্তব জরিপ সিমুলেটর (উদাহরণ ১৪ ও অনুশীলনী ২.১-এর ১১ নং)</h3>
+  <p>মনে রাখো: <b>উভয়টিতে থাকা সংখ্যা (<span class="m">Q = A ∩ B</span>)</b> প্রথমে মাঝখানে বসাবে, তারপর দুই পাশ থেকে <span class="m">Q</span> বিয়োগ করে "শুধু A" এবং "শুধু B" বের করবে!</p>
+  <div class="lab-stage">
+    <div class="op-row">
+      <button class="opbtn on" id="svEx14">উদাহরণ ১৪ (১০০ শিক্ষার্থী: বাংলা ৮৮, গণিত ৮০, উভয় ৭০)</button>
+      <button class="opbtn" id="svEx11">অনু. ২.১-এর ১১ (৩০ শিক্ষার্থী: ফুটবল ২০, ক্রিকেট ১৫, উভয় ১০)</button>
+    </div>
+    <div class="survey-sliders">
+      <div class="sctrl"><label>মোট n(U) <span id="vU">100</span></label><input id="slU" type="range" min="20" max="120" value="100"></div>
+      <div class="sctrl"><label>প্রথম দল n(A) <span id="vA">88</span></label><input id="slA" type="range" min="5" max="100" value="88"></div>
+      <div class="sctrl"><label>দ্বিতীয় দল n(B) <span id="vB">80</span></label><input id="slB" type="range" min="5" max="100" value="80"></div>
+      <div class="sctrl"><label>উভয় n(A∩B) <span id="vBoth">70</span></label><input id="slBoth" type="range" min="0" max="80" value="70"></div>
+    </div>
+    <svg viewBox="0 0 520 185" style="width:100%;max-width:520px;display:block;margin:0 auto">
+      <rect x="16" y="10" width="488" height="165" rx="16" fill="#fff" stroke="#64748b" stroke-width="2"/>
+      <text id="svUtxt" x="492" y="30" text-anchor="end" font-size="12.5" font-weight="800" fill="#475569">U = 100</text>
+      <circle cx="205" cy="96" r="64" fill="rgba(124,58,237,0.16)" stroke="#7c3aed" stroke-width="2.5"/>
+      <circle cx="295" cy="96" r="64" fill="rgba(15,118,110,0.16)" stroke="#0f766e" stroke-width="2.5"/>
+      <text x="168" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">শুধু A</text>
+      <text id="svOnlyA" x="168" y="112" text-anchor="middle" font-size="22" font-weight="800" fill="#4c1d95">18</text>
+      <text x="250" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">উভয়</text>
+      <text id="svMid" x="250" y="112" text-anchor="middle" font-size="22" font-weight="800" fill="#115e59">70</text>
+      <text x="332" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">শুধু B</text>
+      <text id="svOnlyB" x="332" y="112" text-anchor="middle" font-size="22" font-weight="800" fill="#115e59">10</text>
+      <rect x="378" y="132" width="114" height="32" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+      <text id="svOut" x="435" y="153" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b">বাইরে F = 2</text>
+    </svg>
+    <p id="svFormula" style="text-align:center;font-weight:700;margin:8px 0 0;color:#0f766e"></p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · অনুশীলনী ২.১-এর গণনা ও কুইজ</span>
+  <h2>ভেনচিত্র ও সেট প্রক্রিয়া ড্রিল</h2>
+  <div id="solve3"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>ডি-মর্গান বিধি থেকে ডিজিটাল সার্কিট!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অন্তর্ভুক্তি-বর্জন নীতি ও কম্পিউটার লজিক গেট</summary>
+    <p>ভেনচিত্রের সূত্র <span class="m">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</span>-কে গণিতে বলে <b>Inclusion-Exclusion Principle</b>। তিন সেটের জন্য তা হয়: <span class="m">n(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B)−n(B∩C)−n(C∩A) + n(A∩B∩C)</span>।</p>
+    <p>আর কম্পিউটারের প্রসেসরে <b>NAND</b> ও <b>NOR</b> গেটগুলো কাজ করে সরাসরি ডি-মর্গানের বিধি <code>!(A || B) === (!A && !B)</code> মেনে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>একটি শ্রেণিতে ৩০ জনের মধ্যে ২০ জন ফুটবল, ১৫ জন ক্রিকেট এবং ১০ জন দুটিই পছন্দ করে। কেন <span class="m">20 + 15 = 35</span> (মোট শিক্ষার্থীর চেয়ে বেশি!) হয়ে গেল — ভেনচিত্রের ভাষায় বন্ধুকে বোঝাও।</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> যে ১০ জন ফুটবল ও ক্রিকেট <b>উভয়ই</b> পছন্দ করে, তারা ২০ জনের মধ্যে একবার এবং ১৫ জনের মধ্যে আরেকবার — মোট <b>দুবার</b> গোনা হয়ে গেছে! তাই অন্তত একটি খেলা পছন্দ করে <span class="m">20 + 15 − 10 = 25</span> জন (অথবা শুধু ফুটবল ১০ + উভয় ১০ + শুধু ক্রিকেট ৫ = ২৫ জন)। ফলে দুটি খেলার কোনোটিই পছন্দ করে না <span class="m">30 − 25 = 5</span> জন!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'ভেনচিত্র, সংযোগ-ছেদ-পূরক ও ডি-মর্গান বিধি',
+  tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৩ (পৃ. ২৫–২৭, ৩০–৩২)',
+  color: '#0f766e',
+  maxStars: 3,
+  next: 'lesson-04-power-set-cartesian.html'
+});
+
+/* Page 1: Interactive Venn Diagram */
+const OPS = {
+  union:     { r: [1,1,1,0], title: 'A ∪ B = {1, 2, 3, 4, 5, 6}', desc: 'A অথবা B-এর অন্তত একটিতে থাকা সব উপাদান।' },
+  inter:     { r: [0,1,0,0], title: 'A ∩ B = {2, 5}', desc: 'A এবং B উভয় সেটের সাধারণ (common) উপাদানগুলো।' },
+  diffAB:    { r: [1,0,0,0], title: 'A \\ B = {1, 3}', desc: 'A-এর যে উপাদানগুলো B-তে নেই (A থেকে B বাদ)।' },
+  diffBA:    { r: [0,0,1,0], title: 'B \\ A = {4, 6}', desc: 'B-এর যে উপাদানগুলো A-তে নেই (B থেকে A বাদ)।' },
+  compA:     { r: [0,0,1,1], title: "A' = U \\ A = {4, 6, 7}", desc: 'সার্বিক সেট U-এর যে উপাদানগুলো A-এর বাইরে আছে।' },
+  demorgan1: { r: [0,0,0,1], title: "(A ∪ B)' = A' ∩ B' = {7}", desc: 'ডি-মর্গান ১ম বিধি: A ও B দুটি বৃত্তেরই বাইরের অঞ্চল!' },
+  demorgan2: { r: [1,0,1,1], title: "(A ∩ B)' = A' ∪ B' = {1, 3, 4, 6, 7}", desc: 'ডি-মর্গান ২য় বিধি: মাঝখানের ছেদ (2, 5) বাদে পুরো U!' }
+};
+const regIds = ['regOnlyA', 'regBoth', 'regOnlyB', 'regOut'];
+const vennFx = document.getElementById('vennFx');
+let opsTried = new Set(['union']);
+
+function showVenn(key) {
+  const o = OPS[key];
+  regIds.forEach((id, i) => {
+    document.getElementById(id).setAttribute('opacity', o.r[i] ? (i === 1 ? '0.62' : '0.45') : '0');
+  });
+  document.getElementById('vTitle').textContent = o.title;
+  document.getElementById('vDesc').textContent = o.desc;
+}
+document.querySelectorAll('#opRow .opbtn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#opRow .opbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    showVenn(b.dataset.op);
+    M.spark(vennFx, 270, 130, { color: '#0f766e', count: 10 });
+    L.pop();
+    opsTried.add(b.dataset.op);
+    if (opsTried.size >= 4) L.star('l3-venn', 'ভেনচিত্র ল্যাব');
+  };
+});
+showVenn('union');
+
+/* Page 2: De Morgan & Distributive Law Verifier (Ex 2.1 Q4) */
+const LAWS = [
+  {
+    lhs: ['A ∪ B = {1,3,5} ∪ {2,4,6} = {1,2,3,4,5,6}', "(A ∪ B)' = U \\ {1,2,3,4,5,6} = <b>{7}</b>"],
+    rhs: ["A' = U \\ {1,3,5} = {2,4,6,7}", "B' = U \\ {2,4,6} = {1,3,5,7}", "A' ∩ B' = <b>{7}</b>"]
+  },
+  {
+    lhs: ['B ∩ C = {2,4,6} ∩ {3,4,5,6,7} = {4,6}', "(B ∩ C)' = U \\ {4,6} = <b>{1,2,3,5,7}</b>"],
+    rhs: ["B' = {1,3,5,7}", "C' = U \\ {3,4,5,6,7} = {1,2}", "B' ∪ C' = <b>{1,2,3,5,7}</b>"]
+  },
+  {
+    lhs: ['A ∪ B = {1,2,3,4,5,6}', '(A ∪ B) ∩ C = <b>{3,4,5,6}</b>'],
+    rhs: ['A ∩ C = {3,5}', 'B ∩ C = {4,6}', '(A ∩ C) ∪ (B ∩ C) = <b>{3,4,5,6}</b>']
+  },
+  {
+    lhs: ['A ∩ B = {1,3,5} ∩ {2,4,6} = ∅', '(A ∩ B) ∪ C = ∅ ∪ {3,4,5,6,7} = <b>{3,4,5,6,7}</b>'],
+    rhs: ['A ∪ C = {1,3,4,5,6,7}', 'B ∪ C = {2,3,4,5,6,7}', '(A ∪ C) ∩ (B ∪ C) = <b>{3,4,5,6,7}</b>']
+  }
+];
+let curLaw = 0, slowLaw = false;
+const lawCh = M.choreo(() => slowLaw);
+document.querySelectorAll('#lawRow .opbtn').forEach(b => {
+  b.onclick = () => {
+    lawCh.clear();
+    curLaw = Number(b.dataset.law);
+    document.querySelectorAll('#lawRow .opbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('lhsLines').innerHTML = '';
+    document.getElementById('rhsLines').innerHTML = '';
+    document.getElementById('lhsBox').classList.remove('hi');
+    document.getElementById('rhsBox').classList.remove('hi');
+    document.getElementById('lawBadge').textContent = '';
+  };
+});
+document.getElementById('slowLaw').onclick = function() { slowLaw = !slowLaw; this.classList.toggle('on', slowLaw); L.pop(); };
+document.getElementById('runLaw').onclick = () => {
+  lawCh.clear();
+  const Lobj = LAWS[curLaw];
+  const lEl = document.getElementById('lhsLines'), rEl = document.getElementById('rhsLines');
+  lEl.innerHTML = ''; rEl.innerHTML = '';
+  document.getElementById('lhsBox').classList.remove('hi');
+  document.getElementById('rhsBox').classList.remove('hi');
+  document.getElementById('lawBadge').textContent = 'যাচাই চলছে...';
+  let t = 0;
+  Lobj.lhs.forEach(line => {
+    lawCh.at(t, () => { lEl.innerHTML += `<div style="margin-top:5px" class="m">• ${line}</div>`; L.pop(); });
+    t += 550;
+  });
+  Lobj.rhs.forEach(line => {
+    lawCh.at(t, () => { rEl.innerHTML += `<div style="margin-top:5px" class="m">• ${line}</div>`; L.pop(); });
+    t += 550;
+  });
+  lawCh.at(t + 150, () => {
+    document.getElementById('lhsBox').classList.add('hi');
+    document.getElementById('rhsBox').classList.add('hi');
+    document.getElementById('lawBadge').textContent = '✅ বামপক্ষ = ডানপক্ষ (সত্যতা যাচাই হলো!)';
+    L.good();
+  });
+};
+
+/* Survey Simulator */
+const slU = document.getElementById('slU'), slA = document.getElementById('slA'), slB = document.getElementById('slB'), slBoth = document.getElementById('slBoth');
+function updSurvey() {
+  let u = +slU.value, a = Math.min(+slA.value, u), b = Math.min(+slB.value, u);
+  let both = Math.min(+slBoth.value, a, b);
+  const onlyA = a - both, onlyB = b - both;
+  const union = onlyA + both + onlyB;
+  if (union > u) { u = union; slU.value = u; }
+  const out = u - union;
+  slA.value = a; slB.value = b; slBoth.value = both;
+  document.getElementById('vU').textContent = u;
+  document.getElementById('vA').textContent = a;
+  document.getElementById('vB').textContent = b;
+  document.getElementById('vBoth').textContent = both;
+  document.getElementById('svUtxt').textContent = `U = ${u}`;
+  document.getElementById('svOnlyA').textContent = onlyA;
+  document.getElementById('svMid').textContent = both;
+  document.getElementById('svOnlyB').textContent = onlyB;
+  document.getElementById('svOut').textContent = `বাইরে F = ${out}`;
+  document.getElementById('svFormula').textContent = `n(A ∪ B) = ${onlyA} + ${both} + ${onlyB} = ${union}  ⇒  বাইরে F = ${u} − ${union} = ${out} জন`;
+}
+[slU, slA, slB, slBoth].forEach(s => s.oninput = updSurvey);
+document.getElementById('svEx14').onclick = function() {
+  slU.value = 100; slA.value = 88; slB.value = 80; slBoth.value = 70; updSurvey();
+  this.classList.add('on'); document.getElementById('svEx11').classList.remove('on'); L.pop();
+};
+document.getElementById('svEx11').onclick = function() {
+  slU.value = 30; slA.value = 20; slB.value = 15; slBoth.value = 10; updSurvey();
+  this.classList.add('on'); document.getElementById('svEx14').classList.remove('on'); L.pop();
+};
+updSurvey();
+
+/* Page 3: Solve & Quiz */
+L.solve(document.getElementById('solve3'), [
+  {
+    q: 'অনুশীলনী ২.১-এর ১১ নং: ৩০ জন শিক্ষার্থীর মধ্যে ২০ জন ফুটবল, ১৫ জন ক্রিকেট ও ১০ জন উভয়টি পছন্দ করে। কতজন দুটি খেলার কোনোটিই পছন্দ করে না?',
+    ans: 5,
+    hint: 'অন্তত একটি পছন্দ করে = 20 + 15 − 10 = 25 জন; বাকি 30 − 25!'
+  },
+  {
+    q: 'অনুশীলনী ২.১-এর ১২ নং: ১০০ জনের মধ্যে ৬৫ জন বাংলায়, ৪৮ জন উভয় বিষয়ে পাশ এবং ১৫ জন উভয় বিষয়ে ফেল করেছে। শুধু ইংরেজিতে পাশ করেছে কতজন?',
+    ans: 20,
+    hint: 'অন্তত এক বিষয়ে পাশ = 100 − 15 = 85; শুধু বাংলায় = 65 − 48 = 17; শুধু ইংরেজিতে = 85 − 65 = 20!'
+  },
+  {
+    q: 'অনুশীলনী ২.১-এর ৩(ক): B = {1, 2, a} এবং C = {2, a, b} হলে B \\ C সেটের উপাদান সংখ্যা কত?',
+    ans: 1,
+    hint: 'B থেকে C-এর উপাদান 2 ও a বাদ দিলে থাকে শুধু {1}।'
+  },
+  {
+    q: 'অনুশীলনী ২.১-এর ৯ নং: A ও B যথাক্রমে 35 ও 45-এর গুণনীয়কের সেট হলে, A ∩ B-এর বৃহত্তম উপাদান কত?',
+    ans: 5,
+    hint: '35-এর গুণনীয়ক {1,5,7,35} ও 45-এর {1,3,5,9,15,45} ⇒ A ∩ B = {1, 5}।'
+  }
+], 'l3-solve', 'ভেনচিত্র ও সেট প্রক্রিয়া ড্রিল');
+
+L.quiz(document.getElementById('quiz3'), [
+  [
+    '১. ডি-মর্গানের বিধি অনুযায়ী (A ∪ B)\' এর সমান কোনটি?',
+    ["A' ∩ B'", "A' ∪ B'", 'A ∩ B', 'U \\ (A ∩ B)'],
+    "ডি-মর্গানের বিধিতে পূরক চিহ্ন ভেতরে ঢুকলে ∪ উল্টে ∩ হয়ে যায়: (A ∪ B)' = A' ∩ B'!",
+    'মনে রাখো: বন্ধনীর বাইরের পূরক ভেতরে ঢুকলে সংযোগ (∪) ও ছেদ (∩) চিহ্ন উল্টে যায়!'
+  ],
+  [
+    '২. (সংক্ষিপ্ত ৬খ, পৃ. ৪২) 10-এর মৌলিক গুণনীয়কের সেট A = {2, 5} ও 21-এর মৌলিক গুণনীয়কের সেট B = {3, 7} হলে A ও B কেমন সেট?',
+    ['নিশ্ছেদ সেট (A ∩ B = ∅)', 'সমান সেট', 'একটি অপরটির উপসেট', 'সার্বিক সেট'],
+    '{2, 5} ∩ {3, 7} = ∅ — কোনো সাধারণ উপাদান না থাকায় এরা পরস্পর নিশ্ছেদ সেট!',
+    'A ও B-এর মধ্যে কোনো সাধারণ উপাদান আছে কি না যাচাই করো।'
+  ],
+  [
+    '৩. (উদাহরণ ৭) U = {1, 2, 3, 4, 5, 6, 7} এবং A = {2, 4, 6, 7} হলে Aᶜ (A-এর পূরক) কোনটি?',
+    ['{1, 3, 5}', '{2, 4, 6}', '{1, 3, 5, 7}', '{1, 2, 3}'],
+    'Aᶜ = U \\ A = {1, 2, 3, 4, 5, 6, 7} \\ {2, 4, 6, 7} = {1, 3, 5}।',
+    'U থেকে A-এর সব উপাদান (2, 4, 6, 7) বাদ দিয়ে বাকিগুলো লেখো।'
+  ],
+  [
+    '৪. (পৃ. ২৭ কাজ) U = {1, 3, 5, 7, 9, 11}, E = {1, 5, 9}, F = {3, 7, 11} হলে Eᶜ ∩ Fᶜ সমান কত?',
+    ['∅', '{1, 3, 5, 7, 9, 11}', '{1, 5, 9}', '{3, 7, 11}'],
+    'Eᶜ = {3, 7, 11} এবং Fᶜ = {1, 5, 9}; এদের কোনো সাধারণ উপাদান নেই ⇒ Eᶜ ∩ Fᶜ = ∅ (অথবা E ∪ F = U ⇒ (E∪F)ᶜ = ∅)!',
+    'E ও F মিলে পুরো U হয়ে গেছে — ডি-মর্গানের বিধি (E∪F)ᶜ = Eᶜ ∩ Fᶜ লাগাও!'
+  ]
+], 'l3-quiz', 'ভেনচিত্র ও ডি-মর্গান কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

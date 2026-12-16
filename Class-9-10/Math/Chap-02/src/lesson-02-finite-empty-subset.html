@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: সসীম-অসীম, ফাঁকা সেট, উপসেট ও সমতা — সাধারণ গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .nbtn-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+  .nbtn {
+    padding: 8px 14px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .nbtn:hover { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+  .nbtn.on, .nbtn.on:hover:not(:disabled) { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+  .sub-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+  .schip {
+    padding: 7px 12px; border-radius: 12px; font-weight: 800;
+    font-family: "Fredoka", "Noto Sans Bengali", sans-serif; font-size: 0.95rem;
+    border: 2px solid #93c5fd; background: #eff6ff; color: #1e3a8a;
+  }
+  .schip.self { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .schip.empty { background: #f3e8ff; border-color: #9333ea; color: #581c87; }
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+  }
+  .sbox { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 9px; text-align: center; }
+  .sbox b { display: block; font-size: 1.15rem; color: #1d4ed8; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .sbox small { font-size: 0.78rem; color: var(--muted); }
+  .info-box {
+    background: #eff6ff; border-left: 5px solid #2563eb; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .trap-box {
+    background: #fef2f2; border: 2px solid #fecaca; border-radius: 16px;
+    padding: 12px 14px; margin: 12px 0;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">♾️ পাতা ১ · সসীম সেট, অসীম সেট ও ফাঁকা সেট (পৃ. ২৩–২৪)</span>
+  <h2>উপাদান কি গুনে শেষ করা যাবে?</h2>
+  <p>• <b>সসীম সেট (Finite Set):</b> উপাদান সংখ্যা গণনা করে নির্ধারণ করা যায়। যেমন: <span class="m">D = {x, y, z}</span> (৩টি), <span class="m">E = {3, 6, 9, …, 60}</span> (২০টি)।<br>
+  • <b>অসীম সেট (Infinite Set):</b> উপাদান সংখ্যা গণনা করে শেষ করা যায় না। যেমন: <span class="m">ℕ = {1, 2, 3, …}</span>, <span class="m">ℤ</span>, <span class="m">ℚ</span>, <span class="m">ℝ</span>।<br>
+  • <b>ফাঁকা সেট (Empty Set):</b> কোনো উপাদান নেই — প্রকাশ করা হয় <b><span class="m">∅</span></b> অথবা <b><span class="m">{}</span></b> দিয়ে। যেমন: <span class="m">{x ∈ ℕ : 10 &lt; x &lt; 11} = ∅</span>, <span class="m">{x ∈ ℕ : x মৌলিক এবং 23 &lt; x &lt; 29} = ∅</span>।</p>
+
+  <div class="info-box">
+    <b>💡 উদাহরণ ৪ (পৃ. ২৩) — ℕ কেন অসীম সেট? (বিপরীত অনুমান প্রমাণ):</b><br>
+    ধরো <span class="m">ℕ</span> একটি সসীম সেট। তবে এর একটি <b>সর্বোচ্চ উপাদান <span class="m">K ∈ ℕ</span></b> থাকতেই হবে! কিন্তু স্বাভাবিক সংখ্যার নিয়ম অনুযায়ী <span class="m">K + 1</span> ও একটি স্বাভাবিক সংখ্যা এবং <span class="m">K + 1 &gt; K</span>। অর্থাৎ <span class="m">K</span> সর্বোচ্চ হতে পারে না! একইভাবে <span class="m">K + 2, K + 3, …</span> সবই <span class="m">ℕ</span>-এ আছে ⇒ <b><span class="m">ℕ</span> অসীম সেট</b>।
+  </div>
+
+  <div class="trap-box">
+    <b>🚨 সবচেয়ে বড় MCQ ফাঁদ: <span class="m">∅</span> বনাম <span class="m">{∅}</span>!</b><br>
+    • <b><span class="m">∅</span></b> বা <b><span class="m">{}</span></b> = ফাঁকা সেট (উপাদান সংখ্যা <b>0</b>)।<br>
+    • <b><span class="m">{∅}</span></b> = ফাঁকা সেট <b>নয়</b>! এর ভেতর <span class="m">∅</span> নামের <b>1টি</b> উপাদান আছে! (অনুশীলনী ২.২-এর ৪ নং প্রশ্ন দেখো!)
+  </div>
+
+  <h3>🗂️ পৃ. ২৪-এর কাজ: সসীম বনাম অসীম সেট বাছাই করো!</h3>
+  <div id="sortBox"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧩 পাতা ২ · ইন্টারঅ্যাকটিভ ল্যাব: উপসেট (2ⁿ) ও প্রকৃত উপসেট (2ⁿ − 1) জেনারেটর (পৃ. ২৪–২৫)</span>
+  <h2>একটি সেট থেকে কতটি উপসেট তৈরি হয়?</h2>
+  <p>কোনো সেট <span class="m">A</span> থেকে যতগুলো সেট গঠন করা যায়, তাদের প্রত্যেকটিকে <span class="m">A</span>-এর <b>উপসেট (<span class="m">B ⊆ A</span>)</b> বলে।<br>
+  • <b>প্রত্যেকটি সেট নিজের উপসেট</b> (<span class="m">A ⊆ A</span>) এবং <b>ফাঁকা সেট (<span class="m">∅</span>) যেকোনো সেটের উপসেট</b>।<br>
+  • <b>প্রকৃত উপসেট (<span class="m">B ⊂ A</span>):</b> যে উপসেটগুলোর উপাদান সংখ্যা প্রদত্ত সেটের উপাদান সংখ্যার চেয়ে <b>কম</b> (অর্থাৎ নিজে বাদে বাকি সবগুলো)! তাই প্রকৃত উপসেট সংখ্যা = <b><span class="m">2ⁿ − 1</span></b>।</p>
+
+  <div class="lab-stage">
+    <div class="nbtn-row" id="nRow">
+      <button class="nbtn" data-n="0">n = 0 (∅)</button>
+      <button class="nbtn" data-n="1">n = 1 ({a})</button>
+      <button class="nbtn" data-n="2">n = 2 ({a, b})</button>
+      <button class="nbtn on" data-n="3">n = 3 ({x, y, z})</button>
+      <button class="nbtn" data-n="4">n = 4 ({1, 2, 3, 4})</button>
+    </div>
+
+    <svg id="subSvg" viewBox="0 0 560 120" style="width:100%;max-width:560px;display:block;margin:0 auto">
+      <rect x="14" y="12" width="532" height="96" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <text id="setHead" x="280" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">মূল সেট P = { x, y, z }</text>
+      <text id="formulaLine" x="280" y="72" text-anchor="middle" font-size="15" font-weight="800" fill="#2563eb">মোট উপসেট = 2³ = 8 · প্রকৃত উপসেট = 2³ − 1 = 7</text>
+      <text x="280" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">হলুদ = মূল সেটের সমান (প্রকৃত নয়) · বেগুনি = ফাঁকা সেট (∅) · নীল = অন্যান্য প্রকৃত উপসেট</text>
+      <g id="subFx"></g>
+    </svg>
+
+    <div class="sub-grid" id="subGrid"></div>
+
+    <div class="stat-strip">
+      <div class="sbox"><b id="stN">3</b><small>উপাদান সংখ্যা (n)</small></div>
+      <div class="sbox"><b id="stAll">8</b><small>মোট উপসেট (2ⁿ)</small></div>
+      <div class="sbox"><b id="stProp">7</b><small>প্রকৃত উপসেট (2ⁿ − 1)</small></div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <b>⚖️ সেটের সমতা (Equal Sets, পৃ. ২৫):</b> দুটি সেটের উপাদান একই হলে তারা সমান (<span class="m">A = B ⇔ A ⊆ B এবং B ⊆ A</span>)।<br>
+    উপাদানের <b>ক্রম বদলালে</b> বা <b>পুনরাবৃত্তি করলে</b> সেট বদলায় না! তাই <span class="m">{3, 5, 7} = {5, 3, 3, 7} = {7, 7, 3, 5, 5}</span>।
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>উপসেট ও প্রকৃত উপসেট গণনা ড্রিল</h2>
+  <div id="solve2"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz2"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>বাইনারি বিট ও উপসেটের জাদু!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: উপসেট সংখ্যা কেন ঠিক 2ⁿ হয়?</summary>
+    <p>ধরো <span class="m">P = {x, y, z}</span>। একটি উপসেট বানানোর সময় প্রতিটি উপাদানের জন্য ঠিক <b>২টি পছন্দ</b> থাকে: "নেব (1)" অথবা "নেব না (0)"!</p>
+    <p>তাই ৩টি উপাদানের জন্য মোট বাইনারি কোড = <span class="m">2 × 2 × 2 = 2³ = 8</span>টি (<code>000</code> মানে <span class="m">∅</span>, আর <code>111</code> মানে <span class="m">{x, y, z}</span>)। কম্পিউটার সায়েন্সের <b>Bitmask DP</b>-তে এই <code>2ⁿ</code> ধারণাটিই সরাসরি ব্যবহার হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>কোনো সেটের উপাদান <span class="m">n</span> থেকে মাত্র ১টি বাড়ালে (<span class="m">n + 1</span> করলে) তার উপসেট সংখ্যা হঠাৎ <b>দ্বিগুণ</b> হয়ে যায় কেন? আর ফাঁকা সেট <span class="m">∅</span>-এর উপসেট সংখ্যা <span class="m">0</span> না হয়ে <span class="m">1</span> হয় কেন?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> নতুন উপাদানটি যোগ করলে আগের প্রতিটি উপসেট দুইভাবে পাওয়া যায় — নতুন উপাদানটি ছাড়া এবং নতুন উপাদানটি নিয়ে! তাই <span class="m">2ⁿ × 2 = 2ⁿ⁺¹</span> (দ্বিগুণ) হয়। আর <span class="m">∅</span>-এর ক্ষেত্রে কোনো উপাদান না থাকলেও সে নিজে নিজের উপসেট (<span class="m">∅ ⊆ ∅</span>), তাই এর উপসেট ঠিক <span class="m">2⁰ = 1</span>টি (নিজেই <span class="m">∅</span>)!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l2',
+  title: 'সসীম-অসীম, ফাঁকা সেট, উপসেট ও সমতা',
+  tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ২ (পৃ. ২৩–২৫)',
+  color: '#2563eb',
+  maxStars: 3,
+  next: 'lesson-03-venn-operations.html'
+});
+
+/* Page 1: Finite vs Infinite Sorter (Textbook p.24 Kaj) */
+L.sort(document.getElementById('sortBox'), [
+  ['সসীম সেট (Finite)', '#16a34a'],
+  ['অসীম সেট (Infinite)', '#7c3aed']
+], [
+  ['{3, 5, 7} — ৩টি উপাদান', 0],
+  ['{1, 2, 2², …, 2¹⁰} — ১১টি উপাদান', 0],
+  ['{3, 3², 3³, …} — শেষ নেই', 1],
+  ['{x : x পূর্ণসংখ্যা এবং x < 4} — {…, −1, 0, 1, 2, 3}', 1],
+  ['{y ∈ ℕ : y² < 100 < y³} — {5, 6, 7, 8, 9}', 0],
+  ['{p/q : p, q সহমৌলিক এবং q > 1}', 1]
+], 'l2-sort', 'সসীম-অসীম বাছাই');
+
+/* Page 2: Subset Generator Lab */
+const SETS = {
+  0: [],
+  1: ['a'],
+  2: ['a', 'b'],
+  3: ['x', 'y', 'z'],
+  4: ['1', '2', '3', '4']
+};
+const subGrid = document.getElementById('subGrid');
+const setHead = document.getElementById('setHead');
+const formulaLine = document.getElementById('formulaLine');
+const subFx = document.getElementById('subFx');
+let triedN = new Set([3]);
+
+function buildSubsets(n) {
+  const arr = SETS[n];
+  const total = 1 << n;
+  const subs = [];
+  for (let mask = total - 1; mask >= 0; mask--) {
+    const cur = [];
+    for (let i = 0; i < n; i++) if (mask & (1 << i)) cur.push(arr[i]);
+    subs.push(cur);
+  }
+  setHead.textContent = n === 0 ? 'মূল সেট A = ∅ (উপাদান নেই)' : `মূল সেট P = { ${arr.join(', ')} }`;
+  const prop = n === 0 ? 0 : total - 1;
+  formulaLine.textContent = `মোট উপসেট = 2^${n} = ${total} · প্রকৃত উপসেট = ${n === 0 ? '0 (∅-এর প্রকৃত উপসেট নেই)' : `2^${n} − 1 = ${prop}`}`;
+  document.getElementById('stN').textContent = L.BN(n);
+  document.getElementById('stAll').textContent = L.BN(total);
+  document.getElementById('stProp').textContent = L.BN(prop);
+
+  subGrid.innerHTML = subs.map(s => {
+    const isSelf = s.length === n && n > 0;
+    const isEmpty = s.length === 0;
+    const cls = isEmpty ? 'schip empty' : isSelf ? 'schip self' : 'schip';
+    const txt = isEmpty ? '∅' : `{${s.join(', ')}}`;
+    return `<span class="${cls}">${txt}</span>`;
+  }).join('');
+}
+
+document.querySelectorAll('.nbtn').forEach(b => {
+  b.onclick = () => {
+    const n = Number(b.dataset.n);
+    document.querySelectorAll('.nbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    buildSubsets(n);
+    M.spark(subFx, 280, 60, { color: '#2563eb', count: 10 });
+    L.pop();
+    triedN.add(n);
+    if (triedN.size >= 4) L.star('l2-lab', 'উপসেট জেনারেটর ল্যাব');
+  };
+});
+buildSubsets(3);
+
+/* Page 3: Solve & Quiz */
+L.solve(document.getElementById('solve2'), [
+  {
+    q: 'কোনো সেটের উপাদান সংখ্যা 5 হলে মোট উপসেট সংখ্যা (2⁵) কত?',
+    ans: 32,
+    hint: '2⁵ = 2 × 2 × 2 × 2 × 2 হিসাব করো।'
+  },
+  {
+    q: 'A = {a, b, c, d} সেটের প্রকৃত উপসেট সংখ্যা (2ⁿ − 1) কত?',
+    ans: 15,
+    hint: 'n = 4 হলে 2⁴ − 1 = 16 − 1।'
+  },
+  {
+    q: 'B = {5, 3, 3, 7, 5, 7} সেটের প্রকৃতপক্ষে স্বতন্ত্র উপাদান সংখ্যা কত?',
+    ans: 3,
+    hint: 'সেটে পুনরাবৃত্ত উপাদান একবারই গোনা হয়: {3, 5, 7}।'
+  },
+  {
+    q: 'কোনো সেটের প্রকৃত উপসেট সংখ্যা 63 হলে, মূল সেটের উপাদান সংখ্যা n কত?',
+    ans: 6,
+    hint: '2ⁿ − 1 = 63 ⇒ 2ⁿ = 64 = 2⁶!'
+  }
+], 'l2-solve', 'উপসেট গণনা ড্রিল');
+
+L.quiz(document.getElementById('quiz2'), [
+  [
+    '১. (অনুশীলনী ২.২-এর ৪) {x ∈ ℕ : 13 < x < 17 এবং x মৌলিক সংখ্যা} সেটটির তালিকা পদ্ধতি কোনটি?',
+    ['∅', '{∅}', '{13, 17}', '{14, 15, 16}'],
+    '14, 15, 16 কোনোটিই মৌলিক সংখ্যা নয়! তাই সেটটি ফাঁকা সেট ∅। (মনে রাখো: {∅} ফাঁকা সেট নয়, এর ১টি উপাদান আছে!)',
+    '13 ও 17-এর মাঝে (14, 15, 16) কোনো মৌলিক সংখ্যা আছে কি? আর ফাঁকা সেটের সঠিক প্রতীক ∅, {∅} নয়!'
+  ],
+  [
+    '২. নিচের কোন দুটি সেট পরস্পর সমান?',
+    ['{3, 5, 7} এবং {7, 3, 5, 5}', '{1, 2} এবং {1, 2, 3}', '∅ এবং {0}', '{a, b} এবং {a, c}'],
+    'ক্রম বদলালে বা উপাদান পুনরাবৃত্তি করলে সেটের পরিবর্তন হয় না; {3, 5, 7} ও {7, 3, 5, 5}-এর উপাদান একই।',
+    'পুনরাবৃত্তি বাদ দিয়ে প্রতিটি সেটের স্বতন্ত্র উপাদানগুলো মেলাও।'
+  ],
+  [
+    '৩. (পৃ. ২৪ কাজ চ) {y ∈ ℕ : y² < 100 < y³} সেটের উপাদান কোনগুলো?',
+    ['{5, 6, 7, 8, 9}', '{4, 5, 6, 7, 8, 9}', '{5, 6, 7, 8, 9, 10}', 'অসীম সেট'],
+    'y² < 100 ⇒ y ≤ 9; এবং y³ > 100 ⇒ y ≥ 5 (কারণ 4³=64 < 100, 5³=125 > 100)। তাই {5, 6, 7, 8, 9}!',
+    '4³ = 64 আর 5³ = 125 এবং 10² = 100 — দুই পাশের সীমা যাচাই করো।'
+  ],
+  [
+    '৪. A = {a, b, c} সেটের উপসেটগুলোর মধ্যে কোনটি প্রকৃত উপসেট নয়?',
+    ['{a, b, c}', '∅', '{a, b}', '{c}'],
+    'মূল সেটের সমান উপসেট {a, b, c} প্রকৃত উপসেট নয়; বাকি 7টি (∅ সহ) প্রকৃত উপসেট!',
+    'প্রকৃত উপসেটের উপাদান সংখ্যা অবশ্যই মূল সেটের উপাদান সংখ্যার চেয়ে কম হতে হয়।'
+  ]
+], 'l2-quiz', 'উপসেট ও প্রকারভেদ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>
