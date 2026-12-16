@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: বৈজ্ঞানিক রূপ (a × 10ⁿ) ও সাধারণ বনাম স্বাভাবিক লগ — সাধারণ গণিত অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .srow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .sbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .sbtn:hover { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #0284c7; border-color: #0369a1; color: #fff; }
+  .rule-box {
+    background: #f0f9ff; border-left: 5px solid #0284c7; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  @media (max-width: 560px) { .cmp-grid { grid-template-columns: 1fr; } }
+  .cmp-card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 13px 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🚀 পাতা ১ · সংখ্যার বৈজ্ঞানিক বা আদর্শ রূপ a × 10ⁿ (পৃ. ৮৭, ৯১–৯২)</span>
+  <h2>বিশাল আলোর গতি কিংবা ক্ষুদ্র পরমাণু — সবই <span class="m">a × 10ⁿ</span>!</h2>
+  <p>কোনো সংখ্যাকে <b><span class="m">a × 10ⁿ</span></b> আকারে প্রকাশ করলে যেখানে <b><span class="m">1 ≤ a &lt; 10</span></b> এবং <b><span class="m">n ∈ ℤ</span></b> (পূর্ণসংখ্যা), তখন তাকে সংখ্যাটির <b>বৈজ্ঞানিক বা আদর্শ রূপ (Scientific / Standard Form)</b> বলে।</p>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#0369a1">🔍 দশমিক-লাফ কনভার্টার (বই পৃ. ৮৭, অনুশীলনী ৪.৩-এর ৬ ও নমুনা ৩):</p>
+    <div class="srow" id="sciRow">
+      <button class="sbtn on" data-i="0">আলোর গতি: 300000000</button>
+      <button class="sbtn" data-i="1">H-পরমাণু: 0.0000000037</button>
+      <button class="sbtn" data-i="2">নমুনা ৩: 0.0225</button>
+      <button class="sbtn" data-i="3">অনু. ৬(ক): 6530</button>
+      <button class="sbtn" data-i="4">অনু. ৬(গ): 0.000245</button>
+      <button class="sbtn" data-i="5">অনু. ৬(ঙ): 0.00000014</button>
+    </div>
+
+    <svg viewBox="0 0 560 146" style="width:100%;max-width:560px;display:block;margin:0 auto">
+      <rect x="14" y="12" width="532" height="52" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="28" y="32" font-size="11" font-weight="800" fill="#64748b">সাধারণ দশমিক সংখ্যা:</text>
+      <text id="scRaw" x="280" y="52" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">300000000</text>
+
+      <rect x="14" y="76" width="532" height="58" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.2"/>
+      <text id="scDir" x="280" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">দশমিক বিন্দু ৮ ঘর বামে সরল ⇒ ঘাত +8</text>
+      <text id="scOut" x="280" y="122" text-anchor="middle" font-size="21" font-weight="800" fill="#0c4a6e">3 × 10⁸</text>
+      <g id="scFx"></g>
+    </svg>
+  </div>
+
+  <div class="rule-box">
+    <b>💡 ২-সেকেন্ড নিয়ম:</b><br>
+    • দশমিক <b>বামে</b> সরালে (বড় সংখ্যা ≥ 10) ⇒ <span class="m">10</span>-এর ঘাত <b>ধনাত্মক (<span class="m">+n</span>)</b>।<br>
+    • দশমিক <b>ডানে</b> সরালে (ছোট সংখ্যা &lt; 1) ⇒ <span class="m">10</span>-এর ঘাত <b>ঋণাত্মক (<span class="m">−n</span>)</b>।<br>
+    • <b>সতর্কতা:</b> <span class="m">a</span> কখনো <span class="m">1</span>-এর ছোট (<span class="m">0.225</span>) বা <span class="m">10</span>-এর সমান/বড় (<span class="m">22.5</span>) হতে পারবে না! সর্বদা <b><span class="m">1 ≤ a &lt; 10</span></b>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">📚 পাতা ২ · লগারিদমের দুই পদ্ধতি: নেপিয়ার (ln) বনাম ব্রিগস (log₁₀) (পৃ. ৮৭)</span>
+  <h2>সাধারণ লগারিদম ও স্বাভাবিক লগারিদম</h2>
+
+  <div class="cmp-grid">
+    <div class="cmp-card" style="border-color:#c4b5fd;background:#faf5ff">
+      <b style="color:#6d28d9;font-size:1.02rem">১. স্বাভাবিক লগারিদম (Natural Log)</b>
+      <p style="margin:6px 0;font-size:0.92rem">• প্রবর্তক: স্কটল্যান্ডের গণিতবিদ <b>জন নেপিয়ার (১৫৫০–১৬১৭)</b>, ১৬১৪ সালে।<br>
+      • ভিত্তি: অমূলদ সংখ্যা <b><span class="m">e = 2.71828…</span></b><br>
+      • প্রতীক: <b><span class="m">logₑx</span></b> বা সংক্ষেপে <b><span class="m">ln x</span></b> (নেপিরিয়ান বা তত্ত্বীয় লগারিদম)।</p>
+    </div>
+    <div class="cmp-card" style="border-color:#7dd3fc;background:#f0f9ff">
+      <b style="color:#0369a1;font-size:1.02rem">২. সাধারণ লগারিদম (Common Log)</b>
+      <p style="margin:6px 0;font-size:0.92rem">• প্রবর্তক: ইংল্যান্ডের গণিতবিদ <b>হেনরি ব্রিগস (১৫৬১–১৬৩০)</b>, ১৬২৪ সালে।<br>
+      • ভিত্তি: <b><span class="m">10</span></b><br>
+      • প্রতীক: <b><span class="m">log₁₀x</span></b> বা শুধু <b><span class="m">log x</span></b> (ব্রিগস বা ব্যাবহারিক লগারিদম)।</p>
+    </div>
+  </div>
+  <p><b>দ্রষ্টব্য (পৃ. ৮৭):</b> লগারিদমের ভিত্তি উল্লেখ না থাকলে <b>বীজগণিতীয় রাশির ক্ষেত্রে <span class="m">e</span></b> এবং <b>সংখ্যার ক্ষেত্রে <span class="m">10</span></b> ভিত্তি ধরা হয়।</p>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>বৈজ্ঞানিক রূপ কনভার্সন ড্রিল</h2>
+  <div id="solve5"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz5"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>কম্পিউটারে ফ্লোটিং-পয়েন্ট সংখ্যা ও বৈজ্ঞানিক রূপ!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: IEEE-754 এবং ক্যালকুলেটরের "E" নোটেশন</summary>
+    <p>সায়েন্টিফিক ক্যালকুলেটর বা Python-এ <code>3.7e-9</code> দেখলে ঘাবড়ে যেও না — ওটা আসলে <code>3.7 × 10⁻⁹</code>! কম্পিউটারের ভেতরে সব দশমিক সংখ্যা (IEEE-754 floating point) ঠিক এই <code>mantissa × base^exponent</code> কাঠামোতেই সংরক্ষিত থাকে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>নমুনা প্রশ্ন ৩-এ <span class="m">0.0225</span> সংখ্যাটিকে <span class="m">22.5 × 10⁻³</span> বা <span class="m">0.225 × 10⁻¹</span> লিখলে মান তো একই থাকে — তবুও সেগুলোকে <b>বৈজ্ঞানিক রূপ</b> বলা যাবে না কেন?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> বৈজ্ঞানিক বা আদর্শ রূপ <span class="m">a × 10ⁿ</span>-এর বাধ্যতামূলক শর্ত হলো <b><span class="m">1 ≤ a &lt; 10</span></b> (দশমিক বিন্দুর বামে ঠিক একটিমাত্র অশূন্য অঙ্ক থাকবে)! <span class="m">22.5</span> দশের চেয়ে বড় এবং <span class="m">0.225</span> একের চেয়ে ছোট — একমাত্র <b><span class="m">2.25 × 10⁻²</span></b> এই শর্ত মানে!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l5',
+  title: 'বৈজ্ঞানিক রূপ (a × 10ⁿ) ও সাধারণ বনাম স্বাভাবিক লগ',
+  tag: 'সাধারণ গণিত অধ্যায় ৪ · পাঠ ৫ (পৃ. ৮৭, ৯১–৯২)',
+  color: '#0284c7',
+  maxStars: 3,
+  next: 'lesson-06-characteristic-mantissa.html'
+});
+
+const SCIS = [
+  ['300000000', 'দশমিক বিন্দু ৮ ঘর বামে সরল ⇒ ঘাত +8', '3 × 10⁸ মি./সে.'],
+  ['0.0000000037', 'দশমিক বিন্দু ৯ ঘর ডানে সরল ⇒ ঘাত −9', '3.7 × 10⁻⁹ সে.মি.'],
+  ['0.0225', 'দশমিক বিন্দু ২ ঘর ডানে সরল ⇒ ঘাত −2', '2.25 × 10⁻²'],
+  ['6530', 'দশমিক বিন্দু ৩ ঘর বামে সরল ⇒ ঘাত +3', '6.530 × 10³'],
+  ['0.000245', 'দশমিক বিন্দু ৪ ঘর ডানে সরল ⇒ ঘাত −4', '2.45 × 10⁻⁴'],
+  ['0.00000014', 'দশমিক বিন্দু ৭ ঘর ডানে সরল ⇒ ঘাত −7', '1.4 × 10⁻⁷']
+];
+let scTried = new Set([0]);
+function showSci(i) {
+  const s = SCIS[i];
+  document.querySelectorAll('#sciRow .sbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('scRaw').textContent = s[0];
+  document.getElementById('scDir').textContent = s[1];
+  document.getElementById('scOut').textContent = s[2];
+}
+document.querySelectorAll('#sciRow .sbtn').forEach(b => {
+  b.onclick = () => {
+    const i = +b.dataset.i;
+    showSci(i);
+    M.spark(document.getElementById('scFx'), 280, 112, { color: '#0284c7', count: 10 });
+    L.pop();
+    scTried.add(i);
+    if (scTried.size >= 4) L.star('l5-lab', 'বৈজ্ঞানিক রূপ কনভার্টার');
+  };
+});
+showSci(0);
+
+L.solve(document.getElementById('solve5'), [
+  {
+    q: 'অনুশীলনী ৪.৩-এর ৬(ঘ): 37500000 = 3.75 × 10ⁿ হলে n-এর মান কত?',
+    ans: 7,
+    hint: '3-এর পরে মোট ৭টি অঙ্ক আছে ⇒ দশমিক ৭ ঘর বামে সরবে!'
+  },
+  {
+    q: 'অনুশীলনী ৪.৩-এর ৭(গ): 2.53 × 10⁴ এর সাধারণ দশমিক মান কত?',
+    ans: 25300,
+    hint: 'দশমিক বিন্দু ৪ ঘর ডানে সরাও: 25300!'
+  },
+  {
+    q: 'পৃ. ৮৭ কাজ (খ): 0.000512 = 5.12 × 10ⁿ হলে n-এর মান কত?',
+    ans: -4,
+    hint: 'দশমিক ৪ ঘর ডানে সরাতে হচ্ছে ⇒ n = −4!'
+  },
+  {
+    q: 'অনুশীলনী ৪.৩-এর ৬(খ): 60.831 = 6.0831 × 10ⁿ হলে n-এর মান কত?',
+    ans: 1,
+    hint: 'দশমিক মাত্র ১ ঘর বামে সরল ⇒ n = 1!'
+  }
+], 'l5-solve', 'বৈজ্ঞানিক রূপ ড্রিল');
+
+L.quiz(document.getElementById('quiz5'), [
+  [
+    '১. (অনুশীলনী ৪.৩-এর ৪) একটি সংখ্যাকে বৈজ্ঞানিক রূপ a × 10ⁿ আকারে লেখার জন্য শর্ত কোনটি?',
+    ['1 ≤ a < 10', '1 < a < 10', '1 ≤ a ≤ 10', '1 < a ≤ 10'],
+    'a-এর মান 1 হতে পারে (যেমন 1 × 10⁵), কিন্তু 10 বা তার বেশি হতে পারে না ⇒ 1 ≤ a < 10!',
+    'খেয়াল করো a = 1 হতে পারে কিন্তু a = 10 হতে পারে না!'
+  ],
+  [
+    '২. (নমুনা প্রশ্ন ৩, পৃ. ৯২) 0.0225 সংখ্যাটির বৈজ্ঞানিক আকার নিচের কোনটি?',
+    ['2.25 × 10⁻²', '225 × 10⁻⁴', '22.5 × 10⁻³', '0.225 × 10⁻¹'],
+    'দশমিক ২ ঘর ডানে সরালে 2.25 পাওয়া যায় (যা 1 ≤ a < 10 মানে) ⇒ 2.25 × 10⁻²!',
+    'কোন অপশনে প্রথম সংখ্যাটি 1 থেকে 10-এর মধ্যে আছে?'
+  ],
+  [
+    '৩. 10 ভিত্তিক সাধারণ লগারিদমের সারণি কে তৈরি করেন?',
+    ['হেনরি ব্রিগস', 'জন নেপিয়ার', 'জর্জ ক্যান্টর', 'রেনে দেকার্ত'],
+    'ইংল্যান্ডের গণিতবিদ হেনরি ব্রিগস ১৬২৪ সালে 10 ভিত্তিক সাধারণ লগারিদম টেবিল তৈরি করেন!',
+    'জন নেপিয়ার করেছিলেন e-ভিত্তিক স্বাভাবিক লগ; 10-ভিত্তিকটি করেছিলেন কে?'
+  ],
+  [
+    '৪. (অনুশীলনী ৪.৩-এর ৭ঘ) 9.813 × 10⁻³ এর সাধারণ দশমিক রূপ কোনটি?',
+    ['0.009813', '0.09813', '0.0009813', '9813'],
+    'ঘাত −3 মানে দশমিক ৩ ঘর বামে সরবে: 0.009813!',
+    '10⁻³ দিয়ে গুণ করলে দশমিক বিন্দু ৩ ঘর বামে যায়।'
+  ]
+], 'l5-quiz', 'বৈজ্ঞানিক রূপ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

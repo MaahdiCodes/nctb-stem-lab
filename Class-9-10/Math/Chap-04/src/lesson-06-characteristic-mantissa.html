@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: সাধারণ লগের পূর্ণক ও অংশক — সাধারণ গণিত অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .crow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .cbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .cbtn:hover { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+  .cbtn.on, .cbtn.on:hover:not(:disabled) { background: #16a34a; border-color: #15803d; color: #fff; }
+  .rule-box {
+    background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .bar-n { text-decoration: overline; font-weight: 800; }
+  .dec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .dbox { background: #fff; border: 2px solid #bbf7d0; border-radius: 14px; padding: 10px; text-align: center; }
+  .dbox b { display: block; font-size: 1.24rem; color: #15803d; font-family: "Fredoka", sans-serif; margin-top: 3px; }
+  .dbox small { font-size: 0.78rem; color: #475569; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🎯 পাতা ১ · ক্যালকুলেটর ছাড়াই সাধারণ লগের পূর্ণক (Characteristic) (পৃ. ৮৮–৮৯)</span>
+  <h2>বৈজ্ঞানিক রূপের ঘাত <span class="m">n</span>-ই হলো সাধারণ লগের পূর্ণক!</h2>
+  <p><span class="m">N = a × 10ⁿ</span> (<span class="m">1 ≤ a &lt; 10</span>) হলে উভয় পক্ষে ১০ ভিত্তিক লগ নিয়ে পাই:<br>
+  <b><span class="m">log₁₀N = n + log₁₀a</span></b> — এখানে পূর্ণসংখ্যা <b><span class="m">n</span></b> হলো <b>পূর্ণক (Characteristic)</b> এবং দশমিক অংশ <b><span class="m">log₁₀a</span></b> (<span class="m">0 ≤ log₁₀a &lt; 1</span>) হলো <b>অংশক (Mantissa)</b>!</p>
+
+  <div class="rule-box">
+    <b>⚡ ক্যালকুলেটর ছাড়াই পূর্ণক বের করার ২টি শর্টকাট (পৃ. ৮৮–৮৯):</b><br>
+    1. <b>সংখ্যাটি ≥ 1 হলে (পূর্ণ অংশে <span class="m">m</span>টি অঙ্ক):</b> পূর্ণক = <b><span class="m">m − 1</span></b>। (যেমন <span class="m">5570</span>-এ ৪টি অঙ্ক ⇒ পূর্ণক <span class="m">4 − 1 = 3</span>; <span class="m">1.734</span>-এ ১টি অঙ্ক ⇒ <span class="m">1 − 1 = 0</span>)।<br>
+    2. <b>সংখ্যাটি &lt; 1 হলে (দশমিক ও ১ম সার্থক অঙ্কের মাঝে <span class="m">k</span>টি শূন্য):</b> পূর্ণক = <b><span class="m">−(k + 1)</span></b>। (যেমন <span class="m">0.0035</span>-এ ২টি শূন্য ⇒ পূর্ণক <span class="m">−(2 + 1) = −3 = <span class="bar-n">3</span></span>!)
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#166534">🔬 পূর্ণক ও অংশক লাইভ ডিকোডার (উদাহরণ ১১–১৪ ও অনুশীলনী ৪.৩-এর ৫, ৮, ৯):</p>
+    <div class="crow" id="cmRow">
+      <button class="cbtn on" data-i="0">উদা. ১২: 2717</button>
+      <button class="cbtn" data-i="1">উদা. ১৩: 43.517</button>
+      <button class="cbtn" data-i="2">উদা. ১৪: 0.00836</button>
+      <button class="cbtn" data-i="3">অনু. ৫: 0.0035</button>
+      <button class="cbtn" data-i="4">নমুনা ৪: 0.0225</button>
+      <button class="cbtn" data-i="5">সংক্ষিপ্ত ৬ঘ: 1234567</button>
+    </div>
+
+    <div id="cmSci" class="m" style="text-align:center;font-size:1.15rem;font-weight:800;color:#14532d;margin:6px 0"></div>
+    <div class="dec-grid">
+      <div class="dbox"><small>পূর্ণক (Characteristic)</small><b id="cmChar">3</b></div>
+      <div class="dbox"><small>অংশক (Mantissa ≥ 0)</small><b id="cmMant">.43409</b></div>
+      <div class="dbox"><small>লগ মান (বার আকারে)</small><b id="cmFull">3.43409</b></div>
+    </div>
+    <p id="cmExplain" style="text-align:center;font-weight:700;color:#334155;margin:10px 0 0;font-size:0.92rem"></p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚠️ পাতা ২ · ঋণাত্মক পূর্ণকে বার চিহ্ন (<span class="bar-n">3</span>.92221) কেন? (পৃ. ৮৮–৯০)</span>
+  <h2>অংশক সর্বদা ধনাত্মক (অঋণাত্মক), তাই মাইনাস যায় শুধু পূর্ণকের মাথায়!</h2>
+  <p>ক্যালকুলেটরে <code>log(0.00836)</code> চাপলে দেখায় <b><span class="m">−2.07779</span></b>। এখানে <code>−2</code> আর <code>−0.07779</code> দুটোই ঋণাত্মক! কিন্তু অংশক কখনো ঋণাত্মক হতে পারে না — তাই <code>−1</code> ও <code>+1</code> সমন্বয় করো:</p>
+  <div class="rule-box">
+    <div class="m" style="font-size:1.05rem;font-weight:800">
+      −2.07779 = (−2 − 1) + (1 − 0.07779) = −3 + 0.92221 = <b><span class="bar-n">3</span>.92221</b>
+    </div>
+    <p style="margin:6px 0 0">∴ পূর্ণক = <b><span class="m">−3</span> (বা <span class="m"><span class="bar-n">3</span></span>)</b> এবং অংশক = <b><span class="m">.92221</span></b> (ধনাত্মক!)।</p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>পূর্ণক ও অংশক ড্রিল (ক্যালকুলেটর ছাড়াই!)</h2>
+  <div id="solve6"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>লগ টেবিল দিয়ে বিশাল সংখ্যার অঙ্ক সংখ্যা গণনা!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: 2¹⁰⁰ সংখ্যাটিতে মোট কয়টি অঙ্ক আছে?</summary>
+    <p>আমরা জানি <span class="m">log₁₀2 ≈ 0.30103</span> ⇒ <span class="m">log₁₀(2¹⁰⁰) = 100 × 0.30103 = 30.103</span>। এর পূর্ণক = <span class="m">30</span>! যেহেতু পূর্ণক = <span class="m">m − 1</span>, তাই অঙ্ক সংখ্যা <span class="m">m = 30 + 1 = <b>31টি অঙ্ক</b></span>! কোনো গুণ ছাড়াই ১ সেকেন্ডে বের হয়ে গেল!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>ক্যালকুলেটরে <code>log(0.0456) = −1.34104</code> আসল। তোমার বন্ধু বলল "এর পূর্ণক <span class="m">−1</span> এবং অংশক <span class="m">.34104</span>!" — সে কী ভুল করেছে এবং সঠিক পূর্ণক (<span class="m"><span class="bar-n">2</span></span>) ও অংশক (<span class="m">.65896</span>) কীভাবে বের করবে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <code>−1.34104</code> মানে <code>−1 − 0.34104</code> (অর্থাৎ দশমিক অংশটিও ঋণাত্মক!)। কিন্তু লগের অংশক সর্বদা ধনাত্মক (<span class="m">0</span> থেকে <span class="m">1</span>-এর মধ্যে) হতে হয়। তাই <span class="m">−1.34104 = −2 + (1 − 0.34104) = −2 + 0.65896 = <b><span class="bar-n">2</span>.65896</b></span> — পূর্ণক <span class="m"><span class="bar-n">2</span></span> এবং অংশক <span class="m">.65896</span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l6',
+  title: 'সাধারণ লগের পূর্ণক (Characteristic) ও অংশক (Mantissa)',
+  tag: 'সাধারণ গণিত অধ্যায় ৪ · পাঠ ৬ (পৃ. ৮৮–৯১)',
+  color: '#16a34a',
+  maxStars: 3,
+  next: 'lesson-07-practice.html'
+});
+
+const CMS = [
+  { n: 2717, sci: '2717 = 2.717 × 10³', ch: '3', mn: '.43409', full: '3.43409', exp: 'পূর্ণ অংশে ৪টি অঙ্ক ⇒ পূর্ণক = 4 − 1 = 3।' },
+  { n: 43.517, sci: '43.517 = 4.3517 × 10¹', ch: '1', mn: '.63866', full: '1.63866', exp: 'পূর্ণ অংশে ২টি অঙ্ক (43) ⇒ পূর্ণক = 2 − 1 = 1।' },
+  { n: 0.00836, sci: '0.00836 = 8.36 × 10⁻³', ch: '<span class="bar-n">3</span> (−3)', mn: '.92221', full: '<span class="bar-n">3</span>.92221', exp: 'দশমিকের পর ২টি শূন্য ⇒ পূর্ণক = −(2+1) = −3; ক্যালকুলেটরে −2.07779 = −3 + 0.92221।' },
+  { n: 0.0035, sci: '0.0035 = 3.5 × 10⁻³', ch: '<span class="bar-n">3</span> (−3)', mn: '.54407', full: '<span class="bar-n">3</span>.54407', exp: 'দশমিক ও 3-এর মাঝে ২টি শূন্য ⇒ পূর্ণক = −(2+1) = −3 = 3̄ (অনু. ৪.৩-এর ৫ ✓)।' },
+  { n: 0.0225, sci: '0.0225 = 2.25 × 10⁻²', ch: '<span class="bar-n">2</span> (−2)', mn: '.35218', full: '<span class="bar-n">2</span>.35218', exp: 'দশমিক ও 2-এর মাঝে ১টি শূন্য ⇒ পূর্ণক = −(1+1) = −2 = 2̄ (নমুনা ৪ ✓)।' },
+  { n: 1234567, sci: '1234567 = 1.234567 × 10⁶', ch: '6', mn: '.09151', full: '6.09151', exp: 'পূর্ণ অংশে ৭টি অঙ্ক ⇒ পূর্ণক = 7 − 1 = 6 (সংক্ষিপ্ত ৬ঘ ✓)।' }
+];
+let cmTried = new Set([0]);
+function showCm(i) {
+  const c = CMS[i];
+  document.querySelectorAll('#cmRow .cbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('cmSci').textContent = c.sci;
+  document.getElementById('cmChar').innerHTML = c.ch;
+  document.getElementById('cmMant').textContent = c.mn;
+  document.getElementById('cmFull').innerHTML = c.full;
+  document.getElementById('cmExplain').textContent = c.exp;
+}
+document.querySelectorAll('#cmRow .cbtn').forEach(b => {
+  b.onclick = () => {
+    const i = +b.dataset.i;
+    showCm(i); L.pop();
+    cmTried.add(i);
+    if (cmTried.size >= 4) L.star('l6-lab', 'পূর্ণক-অংশক ডিকোডার');
+  };
+});
+showCm(0);
+
+L.solve(document.getElementById('solve6'), [
+  {
+    q: 'সংক্ষিপ্ত ৬(ঘ) (পৃ. ৯২): ক্যালকুলেটর ব্যবহার না করে 1234567-এর সাধারণ লগের পূর্ণক কত?',
+    ans: 6,
+    hint: 'মোট ৭টি অঙ্ক ⇒ পূর্ণক = 7 − 1 = 6!'
+  },
+  {
+    q: 'অনুশীলনী ৪.৩-এর ৮(ক): 4820-এর সাধারণ লগের পূর্ণক কত?',
+    ans: 3,
+    hint: '৪টি অঙ্ক ⇒ 4 − 1 = 3!'
+  },
+  {
+    q: 'অনুশীলনী ৪.৩-এর ৮(গ): 1.734-এর সাধারণ লগের পূর্ণক কত?',
+    ans: 0,
+    hint: 'পূর্ণ অংশে ১টি অঙ্ক (1) ⇒ 1 − 1 = 0!'
+  },
+  {
+    q: 'অনুশীলনী ৪.৩-এর ৮(ঙ): 0.000036-এর সাধারণ লগের পূর্ণক কত? (যেমন −5 লেখো)',
+    ans: -5,
+    hint: 'দশমিকের পর ৪টি শূন্য ⇒ −(4 + 1) = −5!'
+  }
+], 'l6-solve', 'পূর্ণক নির্ণয় ড্রিল');
+
+L.quiz(document.getElementById('quiz6'), [
+  [
+    '১. (অনুশীলনী ৪.৩-এর ৫) 0.0035 এর সাধারণ লগের পূর্ণক কত?',
+    ['3̄ (−3)', '2̄ (−2)', '3', '1'],
+    'দশমিকের পর প্রথম সার্থক অঙ্ক 3-এর আগে ২টি শূন্য আছে ⇒ পূর্ণক = −(2 + 1) = −3 = 3̄!',
+    '0.0035 = 3.5 × 10⁻³ — 10-এর ঘাত কত?'
+  ],
+  [
+    '২. (নমুনা প্রশ্ন ৪, পৃ. ৯২) 0.0225 সংখ্যাটির সাধারণ লগের পূর্ণক কত?',
+    ['2̄ (−2)', '1̄ (−1)', '0', '2'],
+    '0.0225 = 2.25 × 10⁻² ⇒ পূর্ণক = −2 = 2̄!',
+    'বৈজ্ঞানিক রূপ 2.25 × 10⁻² থেকে ঘাতটি দেখো!'
+  ],
+  [
+    '৩. কোনো সংখ্যার সাধারণ লগের অংশক (Mantissa) সম্পর্কে নিচের কোনটি সর্বদা সত্য?',
+    ['সর্বদা অঋণাত্মক এবং 1-এর চেয়ে ছোট', 'ঋণাত্মক হতে পারে', 'সর্বদা পূর্ণসংখ্যা', '1-এর চেয়ে বড় হতে পারে'],
+    'অংশক = log₁₀a (যেখানে 1 ≤ a < 10) ⇒ সর্বদা 0 ≤ অংশক < 1!',
+    'a-এর মান 1 থেকে 10-এর মধ্যে হলে log₁₀a-এর মান কত থেকে কত-এর মধ্যে থাকে?'
+  ],
+  [
+    '৪. (উদাহরণ ১৫, পৃ. ৯০) logₑ10 (বা ln 10) এর আসন্ন মান কত?',
+    ['2.30259', '0.43429', '1.00000', '2.71828'],
+    'logₑ10 = 1 / log₁₀e = 1 / 0.43429 ≈ 2.30259 (পদার্থবিজ্ঞান ও রসায়নের খুব পরিচিত রূপান্তর ধ্রুবক!)।',
+    'ln 10 = 1 / log₁₀(2.71828) ≈ 2.303!'
+  ]
+], 'l6-quiz', 'পূর্ণক ও অংশক কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

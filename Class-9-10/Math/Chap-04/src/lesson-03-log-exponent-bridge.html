@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: লগারিদমের ধারণা ও সূচক ↔ লগ সেতু — সাধারণ গণিত অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .brow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .bbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.9rem;
+  }
+  .bbtn:hover { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+  .bbtn.on, .bbtn.on:hover:not(:disabled) { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+  .rule-box {
+    background: #eff6ff; border-left: 5px solid #2563eb; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .warn-box {
+    background: #fef2f2; border: 2px solid #fecaca; border-radius: 14px;
+    padding: 11px 14px; margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔄 পাতা ১ · সূচক ↔ লগ রূপান্তর সেতু (পৃ. ৮২, ৮৪–৮৬)</span>
+  <h2>লগারিদম মানেই "ভিত্তির মাথায় কত ঘাত বসালে সংখ্যাটি পাব?"</h2>
+  <p>আমরা জানি <span class="m">2³ = 8</span>। প্রশ্ন করি: <i>"2-এর মাথায় কত ঘাত বসালে 8 হবে?"</i> উত্তর <b>3</b> — গণিতের ভাষায় এটাই <b><span class="m">log₂8 = 3</span></b>!<br>
+  সুতরাং সাধারণ সূত্র: <b><span class="m">aˣ = N  ⇔  x = logₐN</span></b> (শর্ত: <b><span class="m">a &gt; 0, a ≠ 1, N &gt; 0</span></b>)।</p>
+
+  <div class="lab-stage">
+    <div class="brow" id="brRow">
+      <button class="bbtn on" data-i="0">2³ = 8</button>
+      <button class="bbtn" data-i="1">2⁻³ = 1/8</button>
+      <button class="bbtn" data-i="2">10² = 100</button>
+      <button class="bbtn" data-i="3">3⁻² = 1/9</button>
+      <button class="bbtn" data-i="4">(√3)⁸ = 81</button>
+      <button class="bbtn" data-i="5">(2√5)⁴ = 400</button>
+      <button class="bbtn" data-i="6">a⁰ = 1</button>
+      <button class="bbtn" data-i="7">a¹ = a</button>
+    </div>
+
+    <svg viewBox="0 0 560 150" style="width:100%;max-width:560px;display:block;margin:0 auto">
+      <rect x="14" y="18" width="224" height="114" rx="18" fill="#fdf2f8" stroke="#db2777" stroke-width="2.5"/>
+      <text x="126" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#9d174d">সূচকীয় রূপ (aˣ = N)</text>
+      <text id="expForm" x="126" y="88" text-anchor="middle" font-size="23" font-weight="800" fill="#831843">2³ = 8</text>
+      <text id="expHint" x="126" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be185d">ভিত্তি a = 2, ঘাত x = 3</text>
+
+      <text x="280" y="84" text-anchor="middle" font-size="28" font-weight="800" fill="#2563eb">⇔</text>
+
+      <rect x="322" y="18" width="224" height="114" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="434" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">লগারিদম রূপ (logₐN = x)</text>
+      <text id="logForm" x="434" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">log₂8 = 3</text>
+      <text id="logHint" x="434" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">8-এর 2 ভিত্তিক লগ = 3</text>
+      <g id="brFx"></g>
+    </svg>
+  </div>
+
+  <div class="warn-box">
+    <b>⚠️ অত্যন্ত জরুরি শর্ত (বই পৃ. ৮২ ও অনু. ৪.৩-এর ৩):</b><br>
+    • <b>শুধু ধনাত্মক সংখ্যারই (<span class="m">N &gt; 0</span>) বাস্তব লগ আছে!</b> শূন্য বা ঋণাত্মক সংখ্যার কোনো বাস্তব লগ নেই।<br>
+    • <b>ভিত্তি সর্বদা <span class="m">a &gt; 0</span> এবং <span class="m">a ≠ 1</span></b>! (তাই <span class="m">logₓ4 = 2</span>-এ <span class="m">x² = 4</span> হলেও উত্তর শুধু <b><span class="m">x = 2</span></b>, <span class="m">±2</span> নয় — নমুনা প্রশ্ন ১, পৃ. ৯২!)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">💡 পাতা ২ · অনুশীলনী ৪.২-এর ১ ও ২ নং মান নির্ণয়ের কৌশল (পৃ. ৮৪–৮৬)</span>
+  <h2>ভিত্তির ঘাত বানিয়েই মান বের করো!</h2>
+  <div class="rule-box">
+    <b>উদাহরণ ও অনুশীলনী ৪.২-এর সেরা অঙ্কগুলো:</b><br>
+    • <span class="m">log_√3 81 = log_√3 (3⁴) = log_√3 ((√3)⁸) = 8 log_√3 √3 = <b>8</b></span> (উদা. ৬গ)<br>
+    • <span class="m">log₅(∛5 · √5) = log₅(5^(1/3 + 1/2)) = log₅(5^(5/6)) = <b>5/6</b></span> (অনু. ৪.২-এর ১ঙ)<br>
+    • <span class="m">log_(2√5) 400</span>: এখানে <span class="m">400 = 20² = ((2√5)²)² = (2√5)⁴</span> ⇒ উত্তর <b><span class="m">4</span></b> (অনু. ৪.২-এর ১ঘ)<br>
+    • <span class="m">logₓ(1/16) = −2 ⇒ x⁻² = 1/16 = 4⁻² ⇒ <b>x = 4</b></span> (অনু. ৪.২-এর ২গ)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>লগ ↔ সূচক মান নির্ণয় ড্রিল</h2>
+  <div id="solve3"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>ভিত্তি কখনো ঋণাত্মক বা 1 হয় না কেন?</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভূমিকম্পের রিখটার স্কেল ও রসায়নের pH!</summary>
+    <p>তুমি রসায়ন অধ্যায় ৯-এ পড়েছ <b><span class="m">pH = −log₁₀[H⁺]</span></b>! এসিড ঘনমাত্রা ১০ গুণ বাড়লে pH ঠিক ১ কমে! একইভাবে ভূমিকম্পের রিখটার স্কেল ও শব্দের ডেসিবেল (dB) — সবই লগারিদম স্কেলে মাপা হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>পৃ. ৯২-এর নমুনা প্রশ্ন ১-এ <span class="m">logₓ4 = 2</span> হলে <span class="m">x² = 4</span> হয়। বীজগণিতে তো <span class="m">x = ±2</span> হয় — তবুও এখানে সঠিক উত্তর শুধু <b><span class="m">2</span></b> (<span class="m">±2</span> নয়) কেন?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> লগারিদমের সংজ্ঞানুযায়ী লগের ভিত্তি <span class="m">x</span> অবশ্যই ধনাত্মক (<span class="m">x &gt; 0</span>) এবং <span class="m">x ≠ 1</span> হতে হয়! ঋণাত্মক ভিত্তি <span class="m">−2</span> গ্রহণযোগ্য নয়, তাই <span class="m">x² = 4</span> থেকে কেবল ধনাত্মক মান <b><span class="m">x = 2</span></b>-ই সঠিক উত্তর!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'লগারিদমের ধারণা ও সূচক ↔ লগ সেতু',
+  tag: 'সাধারণ গণিত অধ্যায় ৪ · পাঠ ৩ (পৃ. ৮২, ৮৪–৮৬)',
+  color: '#2563eb',
+  maxStars: 3,
+  next: 'lesson-04-log-laws.html'
+});
+
+const BRS = [
+  ['2³ = 8', 'ভিত্তি a=2, ঘাত x=3', 'log₂8 = 3', '8-এর 2 ভিত্তিক লগ = 3'],
+  ['2⁻³ = 1/8', 'ভিত্তি a=2, ঘাত x=−3', 'log₂(1/8) = −3', 'ভগ্নাংশের লগ ঋণাত্মক হয়!'],
+  ['10² = 100', 'ভিত্তি a=10, ঘাত x=2', 'log₁₀100 = 2', '100-এর সাধারণ লগ = 2'],
+  ['3⁻² = 1/9', 'ভিত্তি a=3, ঘাত x=−2', 'log₃(1/9) = −2', 'উদা. ৬(খ): মান = −2'],
+  ['(√3)⁸ = 81', 'ভিত্তি √3, ঘাত 8', 'log_√3 81 = 8', 'উদা. ৬(গ): 81 = 3⁴ = (√3)⁸'],
+  ['(2√5)⁴ = 400', 'ভিত্তি 2√5, ঘাত 4', 'log_(2√5) 400 = 4', 'অনু. ৪.২-এর ১(ঘ): মান = 4'],
+  ['a⁰ = 1', 'যেখানে a > 0, a ≠ 1', 'logₐ1 = 0', 'সূত্র ৬(ক): 1-এর লগ সর্বদা 0'],
+  ['a¹ = a', 'যেখানে a > 0, a ≠ 1', 'logₐa = 1', 'সূত্র ৬(খ): নিজের ভিত্তির লগ 1']
+];
+let brTried = new Set([0]);
+function showBr(i) {
+  const b = BRS[i];
+  document.querySelectorAll('#brRow .bbtn').forEach((el, k) => el.classList.toggle('on', k === i));
+  document.getElementById('expForm').textContent = b[0];
+  document.getElementById('expHint').textContent = b[1];
+  document.getElementById('logForm').textContent = b[2];
+  document.getElementById('logHint').textContent = b[3];
+}
+document.querySelectorAll('#brRow .bbtn').forEach(el => {
+  el.onclick = () => {
+    const i = +el.dataset.i;
+    showBr(i);
+    M.spark(document.getElementById('brFx'), 280, 75, { color: '#2563eb', count: 10 });
+    L.pop();
+    brTried.add(i);
+    if (brTried.size >= 4) L.star('l3-lab', 'সূচক↔লগ সেতু ল্যাব');
+  };
+});
+showBr(0);
+
+L.solve(document.getElementById('solve3'), [
+  {
+    q: 'অনুশীলনী ৪.২-এর ১(ক): log₃81 এর মান কত?',
+    ans: 4,
+    hint: '81 = 3⁴ ⇒ log₃(3⁴) = 4!'
+  },
+  {
+    q: 'অনুশীলনী ৪.২-এর ২(ক): log₅x = 3 হলে x-এর মান কত?',
+    ans: 125,
+    hint: 'x = 5³ = 125!'
+  },
+  {
+    q: 'অনুশীলনী ৪.২-এর ২(খ): logₓ25 = 2 হলে x-এর মান কত?',
+    ans: 5,
+    hint: 'x² = 25 এবং x > 0 ⇒ x = 5!'
+  },
+  {
+    q: 'সৃজনশীল ৫(ক) (পৃ. ৯২): √3 ভিত্তিতে 9-এর লগ (log_√3 9) কত?',
+    ans: 4,
+    hint: '9 = 3² = (√3)⁴ ⇒ উত্তর 4!'
+  }
+], 'l3-solve', 'লগ মান নির্ণয় ড্রিল');
+
+L.quiz(document.getElementById('quiz3'), [
+  [
+    '১. (নমুনা প্রশ্ন ১, পৃ. ৯২) logₓ4 = 2 হলে x-এর মান কত?',
+    ['2', '±2', '4', '10'],
+    'x² = 4; কিন্তু লগের ভিত্তি x > 0 হওয়ায় কেবল x = 2 সঠিক!',
+    'লগের ভিত্তি কখনো ঋণাত্মক হতে পারে না!'
+  ],
+  [
+    '২. (অনুশীলনী ৪.৩-এর ৩) logₐa = 1 সঠিক কোন শর্তে?',
+    ['a > 0, a ≠ 1', 'a > 0', 'a ≠ 1', 'a ≠ 0, a > 1'],
+    'ভিত্তি ধনাত্মক এবং 1-এর সমান নয় (যেমন a = 1/2 হলেও log_(1/2)(1/2) = 1 হয়, তাই a > 1 নয়, a > 0 ও a ≠ 1)!',
+    'খেয়াল করো a = 1/2 (যা 0 ও 1-এর মাঝে) ভিত্তি হতে পারে কি না!'
+  ],
+  [
+    '৩. (অনুশীলনী ৪.২-এর ১ঙ) log₅(∛5 · √5) এর মান কোনটি?',
+    ['5/6', '1/6', '2/3', '3/2'],
+    '∛5 · √5 = 5^(1/3) · 5^(1/2) = 5^(5/6) ⇒ log₅(5^(5/6)) = 5/6!',
+    '1/3 + 1/2 যোগ করলে কত হয়?'
+  ],
+  [
+    '৪. (সংক্ষিপ্ত ৬গ, পৃ. ৯২) log_y 27 = 6 হলে y-এর মান কত?',
+    ['√3', '3', '9', '∛3'],
+    'y⁶ = 27 = 3³ = (√3)⁶ ⇒ y = √3!',
+    '27 = 3³ = (√3)⁶ লেখো, তারপর ঘাত 6 মেলাও!'
+  ]
+], 'l3-quiz', 'লগ সেতু কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

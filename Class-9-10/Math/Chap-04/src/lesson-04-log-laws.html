@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: লগারিদমের সূত্রাবলি, ভিত্তি পরিবর্তন ও সরলীকরণ — সাধারণ গণিত অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .lrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .lbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .lbtn:hover { border-color: #0f766e; background: #f0fdfa; color: #115e59; }
+  .lbtn.on, .lbtn.on:hover:not(:disabled) { background: #0f766e; border-color: #115e59; color: #fff; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .rule-box {
+    background: #f0fdfa; border-left: 5px solid #0f766e; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .step-box { background: #fff; border: 2px solid #99f6e4; border-radius: 14px; padding: 13px 15px; margin-top: 10px; min-height: 110px; line-height: 1.82; }
+  .warn-box { background: #fef2f2; border: 2px solid #fecaca; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧩 পাতা ১ · লগারিদমের ৪টি মহাশক্তি ও ভিত্তি পরিবর্তন (পৃ. ৮২–৮৪)</span>
+  <h2>লগ গুণকে করে যোগ, ভাগকে করে বিয়োগ, ঘাতকে আনে সামনে!</h2>
+
+  <div class="rule-box">
+    <b>📌 লগারিদমের সূত্রাবলি (শর্ত: <span class="m">a, b &gt; 0, a, b ≠ 1, M, N &gt; 0</span>):</b><br>
+    • <b>সূত্র ৭ (গুণফলের লগ):</b> <b><span class="m">logₐ(MN) = logₐM + logₐN</span></b><br>
+    • <b>সূত্র ৮ (ভাগফলের লগ):</b> <b><span class="m">logₐ(M/N) = logₐM − logₐN</span></b><br>
+    • <b>সূত্র ৯ (ঘাতের লগ):</b> <b><span class="m">logₐMʳ = r logₐM</span></b><br>
+    • <b>সূত্র ১০ (ভিত্তি পরিবর্তন):</b> <b><span class="m">logₐM = log_b M × logₐb</span></b> ⇒ <b><span class="m">log_b M = logₐM / logₐb</span></b><br>
+    • <b>অনুসিদ্ধান্ত ১:</b> <b><span class="m">logₐb = 1 / log_b a</span></b>
+  </div>
+
+  <div class="warn-box">
+    <b>🚨 ২টি মারাত্মক ভুল থেকে সাবধান (পৃ. ৮৩ দ্রষ্টব্য):</b><br>
+    1. <b><span class="m">logₐ(M + N) ≠ logₐM + logₐN</span></b>! (যেমন নমুনা ২-এ <span class="m">log₂3 + log₂5 = log₂15</span>, <span class="m">log₂8</span> নয়!)<br>
+    2. <b><span class="m">(logₐM)ʳ ≠ r logₐM</span></b>! (যেমন <span class="m">(log₂4)⁵ = 2⁵ = 32</span>, কিন্তু <span class="m">5 log₂4 = 10</span>!)
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔬 পাতা ২ · বোর্ড সরলীকরণ ও প্রমাণ ল্যাব (উদা. ৯–১০, অনুশীলনী ৪.২-এর ৩–৪)</span>
+  <h2>বড় লগ রাশিকে মৌলিক উৎপাদকে (<span class="m">2, 3, 5</span>) ভেঙে সরল করো!</h2>
+
+  <div class="lab-stage">
+    <div class="lrow" id="lgRow">
+      <button class="lbtn on" data-i="0">উদা. ১০: (log√27 + log8 − log√1000) / log1.2</button>
+      <button class="lbtn" data-i="1">অনু. ৪(ক): 7log(10/9) − 2log(25/24) + 3log(81/80)</button>
+      <button class="lbtn" data-i="2">অনু. ৪(খ): log₇(⁵√7·√7) − log₃∛3 + log₄2</button>
+      <button class="lbtn" data-i="3">অনু. ৩(গ): 3log2 + 2log3 + log5 = log360</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="lbtn on" id="playLg">▶ ধাপে ধাপে চালাও</button>
+      <button class="slow-toggle" id="slowLg">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="step-box" id="lgSteps"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>লগ সূত্র প্রয়োগ ড্রিল</h2>
+  <div id="solve4"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>ভিত্তি পরিবর্তন সূত্র দিয়ে ক্যালকুলেটরে যেকোনো ভিত্তির লগ!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সায়েন্টিফিক ক্যালকুলেটরে log₂100 কীভাবে বের করবে?</summary>
+    <p>সাধারণ ক্যালকুলেটরে শুধু <code>log</code> (ভিত্তি 10) আর <code>ln</code> (ভিত্তি <span class="m">e</span>) বোতাম থাকে। ভিত্তি পরিবর্তন সূত্র <span class="m">log_b M = log₁₀M / log₁₀b</span> দিয়ে তুমি যেকোনো ভিত্তির লগ বের করতে পারো: যেমন <span class="m">log₂100 = log₁₀100 / log₁₀2 = 2 / 0.30103 ≈ 6.64386</span>!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>পৃ. ৯২-এর নমুনা প্রশ্ন ২-এ <span class="m">a = log₂3</span> ও <span class="m">b = log₂5</span> দেওয়া আছে। (i) <span class="m">a/b = log₅3</span> কেন সত্য, আর (ii) <span class="m">a + b = log₂8</span> কেন ভুল — বন্ধুকে বোঝাও!</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> (i) ভিত্তি পরিবর্তন সূত্রমতে <span class="m">log₅3 = log₂3 / log₂5 = a/b</span> — একদম সত্য! কিন্তু (ii) গুণের লগ সূত্রমতে <span class="m">a + b = log₂3 + log₂5 = log₂(3 × 5) = <b>log₂15</b></span> (3 + 5 = 8 নয়!)।</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l4',
+  title: 'লগারিদমের সূত্রাবলি, ভিত্তি পরিবর্তন ও সরলীকরণ',
+  tag: 'সাধারণ গণিত অধ্যায় ৪ · পাঠ ৪ (পৃ. ৮২–৮৬)',
+  color: '#0f766e',
+  maxStars: 3,
+  next: 'lesson-05-scientific-notation.html'
+});
+
+const LGS = [
+  [
+    'উদা. ১০: (log₁₀√27 + log₁₀8 − log₁₀√1000) / log₁₀(1.2)',
+    'লব = (3/2)log3 + 3log2 − (3/2)log10 = (3/2)(log3 + 2log2 − 1)',
+    'হর = log(12/10) = log(3×2²) − log10 = log3 + 2log2 − 1',
+    'লব ও হরের বন্ধনী কেটে গেলে উত্তর = <b>3/2</b>!'
+  ],
+  [
+    'অনু. ৪(ক): 7log(10/9) − 2log(25/24) + 3log(81/80)',
+    '= log[(10/9)⁷ × (24/25)² × (81/80)³]',
+    '= log[(2⁷·5⁷ / 3¹⁴) × (2⁶·3² / 5⁴) × (3¹² / (2¹²·5³))]',
+    'সব ঘাত যোগ-বিয়োগ করে: 2^(7+6−12) · 3^(2+12−14) · 5^(7−4−3) = 2¹ ⇒ <b>log₁₀2</b>!'
+  ],
+  [
+    'অনু. ৪(খ): log₇(⁵√7 · √7) − log₃∛3 + log₄2',
+    '= log₇(7^(1/5 + 1/2)) − log₃(3^(1/3)) + log₄(4^(1/2))',
+    '= 7/10 − 1/3 + 1/2 = (21 − 10 + 15) / 30',
+    '= 26 / 30 = <b>13/15</b>!'
+  ],
+  [
+    'অনু. ৩(গ): 3log₁₀2 + 2log₁₀3 + log₁₀5',
+    '= log₁₀(2³) + log₁₀(3²) + log₁₀5 = log₁₀8 + log₁₀9 + log₁₀5',
+    '= log₁₀(8 × 9 × 5)',
+    '= <b>log₁₀360</b> (দেখানো হলো)!'
+  ]
+];
+
+let curLg = 0, slowLg = false, lgPlays = 0;
+const lgCh = M.choreo(() => slowLg);
+function resetLg(i) {
+  lgCh.clear(); curLg = i;
+  document.querySelectorAll('#lgRow .lbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('lgSteps').innerHTML = `<div class="m" style="color:#64748b">${LGS[i][0]}<br><i>▶ ধাপে ধাপে চালাও চাপো!</i></div>`;
+}
+document.querySelectorAll('#lgRow .lbtn').forEach(b => { b.onclick = () => { resetLg(+b.dataset.i); L.pop(); }; });
+document.getElementById('slowLg').onclick = function() { slowLg = !slowLg; this.classList.toggle('on', slowLg); L.pop(); };
+document.getElementById('playLg').onclick = () => {
+  lgCh.clear();
+  const box = document.getElementById('lgSteps');
+  box.innerHTML = '';
+  LGS[curLg].forEach((line, idx) => {
+    lgCh.at(idx * 550, () => { box.innerHTML += `<div class="m">• ${line}</div>`; L.pop(); });
+  });
+  lgCh.at(LGS[curLg].length * 550 + 100, () => {
+    L.good(); lgPlays++;
+    if (lgPlays >= 2) L.star('l4-lab', 'লগ সরলীকরণ ল্যাব');
+  });
+};
+resetLg(0);
+
+L.solve(document.getElementById('solve4'), [
+  {
+    q: 'উদাহরণ ৯ (পৃ. ৮৫): 3log₁₀2 + log₁₀5 = log₁₀k হলে k-এর মান কত?',
+    ans: 40,
+    hint: 'log(2³ × 5) = log(8 × 5) = log 40!'
+  },
+  {
+    q: 'অনুশীলনী ৪.২-এর ৩(ক): 5log₁₀5 − log₁₀25 = log₁₀k হলে k-এর মান কত?',
+    ans: 125,
+    hint: '5⁵ / 5² = 5³ = 125!'
+  },
+  {
+    q: 'অনুশীলনী ৪.২-এর ৪(গ): logₑ(a³b³/c³) + logₑ(b³c³/d³) + logₑ(c³d³/a³) − 3logₑ(b²c) এর মান কত?',
+    ans: 0,
+    hint: 'সব গুণ করে a³b⁶c³d³ / (a³c³d³) = b⁶c³ = (b²c)³ ⇒ 3log(b²c) − 3log(b²c) = 0!'
+  },
+  {
+    q: 'অনুশীলনী ৪.২-এর ৪(খ): log₇(⁵√7·√7) − log₃∛3 + log₄2 এর মান ভগ্নাংশে লেখো (যেমন 13/15):',
+    ans: '13/15',
+    hint: '7/10 − 1/3 + 1/2 = (21 − 10 + 15)/30 = 26/30 = 13/15!'
+  }
+], 'l4-solve', 'লগ সূত্র ড্রিল');
+
+L.quiz(document.getElementById('quiz4'), [
+  [
+    '১. (উদাহরণ ১০, পৃ. ৮৫) (log₁₀√27 + log₁₀8 − log₁₀√1000) / log₁₀(1.2) এর সরল মান কত?',
+    ['3/2', '2/3', '1', '3'],
+    'লব = (3/2)(log3 + 2log2 − 1) এবং হর = (log3 + 2log2 − 1) ⇒ উত্তর 3/2!',
+    '√27 = 3^(3/2), 8 = 2³, √1000 = 10^(3/2) লিখে 3/2 কমন নাও!'
+  ],
+  [
+    '২. log₂3 × log₃4 × log₄8 এর মান কত?',
+    ['3', '2', '4', '1'],
+    'ভিত্তি পরিবর্তন সূত্রমতে log₂3 × log₃4 × log₄8 = log₂8 = log₂(2³) = 3!',
+    'শিকলের মতো ভিত্তি ও সংখ্যা কেটে গিয়ে log₂8 বাকি থাকে!'
+  ],
+  [
+    '৩. (অনু. ৪.৩-এর ১১ক) log3 = 0.47712 হলে log9 এর মান কত?',
+    ['0.95424', '0.47712', '1.43136', '0.23856'],
+    'log9 = log(3²) = 2 log3 = 2 × 0.47712 = 0.95424!',
+    '9 = 3² ⇒ log9 = 2 log3।'
+  ],
+  [
+    '৪. (অনু. ৪.২-এর ৪ক) 7log₁₀(10/9) − 2log₁₀(25/24) + 3log₁₀(81/80) এর সরল মান কোনটি?',
+    ['log₁₀2', 'log₁₀3', 'log₁₀5', '1'],
+    'সবগুলোকে মৌলিক উৎপাদকে (2, 3, 5) ভাঙলে 3 ও 5 সব কেটে গিয়ে শুধু 2¹ থাকে ⇒ log₁₀2!',
+    '10=2×5, 9=3², 24=2³×3, 25=5², 81=3⁴, 80=2⁴×5 বসিয়ে ঘাত যোগ-বিয়োগ করো!'
+  ]
+], 'l4-quiz', 'লগারিদমের বিধি কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

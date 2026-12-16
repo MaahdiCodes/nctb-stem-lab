@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: সূচকের বিধি, শূন্য-ঋণাত্মক সূচক ও n-তম মূল — সাধারণ গণিত অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .erow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .ebtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .ebtn:hover { border-color: #db2777; background: #fdf2f8; color: #9d174d; }
+  .ebtn.on, .ebtn.on:hover:not(:disabled) { background: #db2777; border-color: #be185d; color: #fff; }
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #db2777; }
+  .rule-box {
+    background: #fdf2f8; border-left: 5px solid #db2777; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .step-out { background: #fff; border: 2px solid #fbcfe8; border-radius: 14px; padding: 12px 15px; margin-top: 10px; line-height: 1.82; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚡ পাতা ১ · সূচকের ৫টি মূল বিধি, a⁰ = 1 ও ঋণাত্মক সূচক (পৃ. ৭৬–৭৮)</span>
+  <h2>ভিত্তি এক হলে গুণ মানে ঘাতের যোগ, ভাগ মানে ঘাতের বিয়োগ!</h2>
+  <p>একই সংখ্যা <span class="m">a</span>-কে <span class="m">n</span> বার গুণ করলে লিখি <b><span class="m">aⁿ</span></b> — এখানে <span class="m">a</span> হলো <b>ভিত্তি (base)</b> এবং <span class="m">n</span> হলো <b>সূচক বা ঘাত (exponent/index)</b>।</p>
+
+  <div class="rule-box">
+    <b>📌 সূচকের সব সূত্র এক নজরে:</b><br>
+    • <b>সূত্র ১ (গুণ):</b> <span class="m">aᵐ × aⁿ = aᵐ⁺ⁿ</span> &nbsp;|&nbsp; <b>সূত্র ২ (ভাগ):</b> <span class="m">aᵐ / aⁿ = aᵐ⁻ⁿ</span><br>
+    • <b>সূত্র ৩–৪:</b> <span class="m">(ab)ⁿ = aⁿbⁿ</span> &nbsp;|&nbsp; <span class="m">(a/b)ⁿ = aⁿ/bⁿ</span> (<span class="m">b ≠ 0</span>)<br>
+    • <b>সূত্র ৫ (ঘাতের ঘাত):</b> <span class="m">(aᵐ)ⁿ = aᵐⁿ</span><br>
+    • <b>শূন্য সূচক:</b> <b><span class="m">a⁰ = 1</span></b> (শর্ত: <b><span class="m">a ≠ 0</span></b>; কারণ <span class="m">aⁿ/aⁿ = aⁿ⁻ⁿ = a⁰ = 1</span>!)<br>
+    • <b>ঋণাত্মক সূচক:</b> <b><span class="m">a⁻ⁿ = 1 / aⁿ</span></b> (<span class="m">a ≠ 0</span>) — মাইনাস ঘাত মানেই উল্টে নিচে চলে যাওয়া!<br>
+    • <b>n-তম মূল (পৃ. ৭৯):</b> <b><span class="m">ⁿ√a = a^(1/n)</span></b> (যেমন <span class="m">√5 = 5^(1/2)</span>, <span class="m">∛5 = 5^(1/3)</span>)
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#9d174d">🔬 সূচক স্লাইডার ল্যাব: ঘাত <span class="m">m</span> ও <span class="m">n</span> বদলে <span class="m">2ᵐ × 2ⁿ</span>, <span class="m">2ᵐ ÷ 2ⁿ</span> এবং <span class="m">2⁰</span> দেখো!</p>
+    <div class="sl-grid">
+      <div class="sl-box"><label>ঘাত m <span id="vM">3</span></label><input id="slM" type="range" min="-3" max="5" value="3"></div>
+      <div class="sl-box"><label>ঘাত n <span id="vN">2</span></label><input id="slN" type="range" min="-3" max="5" value="2"></div>
+    </div>
+    <svg viewBox="0 0 560 118" style="width:100%;max-width:560px;display:block;margin:0 auto">
+      <rect x="10" y="12" width="170" height="94" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+      <text x="95" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9d174d">গুণ (সূচক যোগ)</text>
+      <text id="mulL" x="95" y="64" text-anchor="middle" font-size="15.5" font-weight="800" fill="#831843">2³ × 2² = 2⁵</text>
+      <text id="mulV" x="95" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#be185d">= 32</text>
+
+      <rect x="195" y="12" width="170" height="94" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="280" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">ভাগ (সূচক বিয়োগ)</text>
+      <text id="divL" x="280" y="64" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e3a8a">2³ ÷ 2² = 2¹</text>
+      <text id="divV" x="280" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2563eb">= 2</text>
+
+      <rect x="380" y="12" width="170" height="94" rx="14" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+      <text x="465" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">ঘাতের ঘাত (গুণ)</text>
+      <text id="powL" x="465" y="64" text-anchor="middle" font-size="15.5" font-weight="800" fill="#14532d">(2³)² = 2⁶</text>
+      <text id="powV" x="465" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#16a34a">= 64</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧪 পাতা ২ · অনুশীলনী ৪.১-এর ১–৮ সরলীকরণ সিমপ্লিফায়ার (পৃ. ৮০)</span>
+  <h2>মৌলিক ভিত্তিতে ভাঙো — তারপর এক সেকেন্ডে সরল করো!</h2>
+  <p>বড় সংখ্যা যেমন <span class="m">4, 8, 9, 16, 125</span> দেখলেই আগে <b>মৌলিক ভিত্তি</b> (<span class="m">2, 3, 5</span>)-এ ভেঙে ফেলো! অনুশীলনী ৪.১-এর প্রতিটি গুরুত্বপূর্ণ সরল ধাপে ধাপে দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="erow" id="simRow">
+      <button class="ebtn on" data-i="0">অনু. ১: (7³×7⁻³)/(3×3⁻⁴)</button>
+      <button class="ebtn" data-i="1">অনু. ২: (∛7²·∛7)/√7</button>
+      <button class="ebtn" data-i="2">অনু. ৩: (2⁻¹ + 5⁻¹)⁻¹</button>
+      <button class="ebtn" data-i="3">অনু. ৬: √(x⁻¹y)·√(y⁻¹z)·√(z⁻¹x)</button>
+      <button class="ebtn" data-i="4">অনু. ৭: (2ⁿ⁺⁴ − 4·2ⁿ⁺¹)/(2ⁿ⁺²÷2)</button>
+      <button class="ebtn" data-i="5">অনু. ৮: 3ᵐ⁺¹/(3ᵐ)ᵐ⁻¹ ÷ 9ᵐ⁺¹/(3ᵐ⁻¹)ᵐ⁺¹</button>
+    </div>
+    <div class="step-out" id="simOut"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>সূচক সরলীকরণ ড্রিল (বইয়ের উত্তর যাচাইকৃত)</h2>
+  <div id="solve1"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2><span class="m">0⁰</span> অসংজ্ঞায়িত কেন, আর <span class="m">(2⁻¹ + 5⁻¹)⁻¹ ≠ 2 + 5</span> কেন?</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভগ্নাংশ ও অমূলদ সূচক</summary>
+    <p>পৃষ্ঠা ৭৬-এ বলা আছে সূচক <span class="m">n</span> মূলদ সংখ্যা (<span class="m">ℚ</span>) হলে <span class="m">a^(p/q) = ᵠ√(aᵖ)</span>। উচ্চতর গণিত ও ক্যালকুলাসে সূচক <span class="m">2^π</span>-এর মতো অমূলদ সংখ্যাও হতে পারে — সেটি সংজ্ঞায়িত হয় <b><span class="m">e^(π ln 2)</span></b> দিয়ে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৪.১-এর ৩ নং অঙ্কে <span class="m">(2⁻¹ + 5⁻¹)⁻¹</span>-এর মান অনেক শিক্ষার্থী তাড়াহুড়ো করে <span class="m">2 + 5 = 7</span> লিখে ফেলে! এটা কেন ভুল এবং সঠিক উত্তর <b><span class="m">10/7</span></b> কীভাবে আসে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> সূচকের বণ্টন সূত্র শুধু <b>গুণ ও ভাগের</b> ক্ষেত্রে খাটে, যোগের ক্ষেত্রে নয় (<span class="m">(a+b)⁻¹ ≠ a⁻¹ + b⁻¹</span>)! তাই আগে ভেতরের ভগ্নাংশ দুটি যোগ করতে হবে: <span class="m">1/2 + 1/5 = (5 + 2)/10 = 7/10</span>। তারপর পুরোটিকে উল্টে দিলে <span class="m">(7/10)⁻¹ = <b>10/7</b></span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'সূচকের বিধি, শূন্য-ঋণাত্মক সূচক ও n-তম মূল',
+  tag: 'সাধারণ গণিত অধ্যায় ৪ · পাঠ ১ (পৃ. ৭৫–৮০)',
+  color: '#db2777',
+  maxStars: 3,
+  next: 'lesson-02-exponent-proofs-equations.html'
+});
+
+const slM = document.getElementById('slM'), slN = document.getElementById('slN');
+let slMoves = 0;
+function fmtPow2(p) {
+  if (p >= 0) return String(Math.pow(2, p));
+  return `1/${Math.pow(2, -p)}`;
+}
+function updExp() {
+  const m = +slM.value, n = +slN.value;
+  document.getElementById('vM').textContent = m;
+  document.getElementById('vN').textContent = n;
+  document.getElementById('mulL').textContent = `2^(${m}) × 2^(${n}) = 2^(${m+n})`;
+  document.getElementById('mulV').textContent = `= ${fmtPow2(m + n)}`;
+  document.getElementById('divL').textContent = `2^(${m}) ÷ 2^(${n}) = 2^(${m-n})`;
+  document.getElementById('divV').textContent = `= ${fmtPow2(m - n)}`;
+  document.getElementById('powL').textContent = `(2^(${m}))^(${n}) = 2^(${m*n})`;
+  document.getElementById('powV').textContent = Math.abs(m * n) <= 10 ? `= ${fmtPow2(m * n)}` : `= 2^(${m*n})`;
+}
+[slM, slN].forEach(s => s.oninput = () => { updExp(); slMoves++; if (slMoves >= 3) L.star('l1-lab', 'সূচক স্লাইডার ল্যাব'); });
+updExp();
+
+const SIMS = [
+  `<div class="m"><b>অনু. ৪.১-এর ১:</b> (7³ × 7⁻³) / (3¹ × 3⁻⁴) = 7^(3−3) / 3^(1−4) = 7⁰ / 3⁻³ = 1 / (1/3³) = 3³ = <b>27</b></div>`,
+  `<div class="m"><b>অনু. ৪.১-এর ২:</b> (∛7² · ∛7) / √7 = (7^(2/3) · 7^(1/3)) / 7^(1/2) = 7¹ / 7^(1/2) = 7^(1/2) = <b>√7</b></div>`,
+  `<div class="m"><b>অনু. ৪.১-এর ৩:</b> (2⁻¹ + 5⁻¹)⁻¹ = (1/2 + 1/5)⁻¹ = (7/10)⁻¹ = <b>10/7</b></div>`,
+  `<div class="m"><b>অনু. ৪.১-এর ৬:</b> √(y/x) · √(z/y) · √(x/z) = √[(y·z·x)/(x·y·z)] = √1 = <b>1</b></div>`,
+  `<div class="m"><b>অনু. ৪.১-এর ৭:</b> (2ⁿ·16 − 4·2ⁿ·2) / (2ⁿ·4 / 2) = 2ⁿ(16 − 8) / (2·2ⁿ) = 8 / 2 = <b>4</b></div>`,
+  `<div class="m"><b>অনু. ৪.১-এর ৮:</b> 3^(m+1 − m²+m) ÷ 3^(2m+2 − (m²−1)) = 3^(2m+1−m²) ÷ 3^(2m+3−m²) = 3^(−2) = <b>1/9</b></div>`
+];
+function showSim(i) {
+  document.getElementById('simOut').innerHTML = SIMS[i];
+  document.querySelectorAll('#simRow .ebtn').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+document.querySelectorAll('#simRow .ebtn').forEach(b => { b.onclick = () => { showSim(+b.dataset.i); L.pop(); }; });
+showSim(0);
+
+L.solve(document.getElementById('solve1'), [
+  {
+    q: 'উদাহরণ ২(ক) (পৃ. ৭৮): (5⁴ × 8 × 16) / (2⁵ × 125) এর মান কত?',
+    ans: 20,
+    hint: '5⁴/5³ = 5 এবং (2³ × 2⁴)/2⁵ = 2² = 4 ⇒ 5 × 4 = 20!'
+  },
+  {
+    q: 'অনুশীলনী ৪.১-এর ১ নং: (7³ × 7⁻³) / (3 × 3⁻⁴) এর মান কত?',
+    ans: 27,
+    hint: '7⁰ / 3⁻³ = 1 × 3³ = 27!'
+  },
+  {
+    q: 'অনুশীলনী ৪.১-এর ৭ নং: (2ⁿ⁺⁴ − 4 · 2ⁿ⁺¹) / (2ⁿ⁺² ÷ 2) এর সরল মান কত?',
+    ans: 4,
+    hint: 'লবে 2ⁿ কমন নিলে 16 − 8 = 8, হরে 2·2ⁿ ⇒ 8/2 = 4!'
+  },
+  {
+    q: 'পৃ. ৭৮ কাজ (গ): a² × a^□ = a⁻³ হলে খালি ঘরে কত বসবে?',
+    ans: -5,
+    hint: '2 + □ = −3 ⇒ □ = −5!'
+  }
+], 'l1-solve', 'সূচক সরলীকরণ ড্রিল');
+
+L.quiz(document.getElementById('quiz1'), [
+  [
+    '১. (অনুশীলনী ৪.৩-এর ১) কোন শর্তে a⁰ = 1 সঠিক?',
+    ['a ≠ 0', 'a = 0', 'a > 0', 'a ≠ 1'],
+    'শূন্য ছাড়া যেকোনো বাস্তব সংখ্যা a (অর্থাৎ a ≠ 0) এর শূন্য ঘাত 1! (যেমন (−5)⁰ = 1, কিন্তু 0⁰ অসংজ্ঞায়িত!)',
+    'ঋণাত্মক সংখ্যারও (−5)⁰ = 1 হয়, শুধু কোন একটি সংখ্যা বাদে?'
+  ],
+  [
+    '২. (অনুশীলনী ৪.৩-এর ২) ∛5 · ∛5 এর মান নিচের কোনটি?',
+    ['∛25', '⁶√5', '(∛5)³', '(√5)³'],
+    '5^(1/3) · 5^(1/3) = 5^(2/3) = ∛(5²) = ∛25!',
+    'একই মূল চিহ্ন ∛-এর ভেতর 5 × 5 গুণ করে দেখো!'
+  ],
+  [
+    '৩. (অনুশীলনী ৪.১-এর ৪) (2a⁻¹ + 3b⁻¹)⁻¹ এর সরল মান কোনটি?',
+    ['ab / (3a + 2b)', 'ab / (2a + 3b)', 'a/2 + b/3', '(2a + 3b) / ab'],
+    '(2/a + 3/b)⁻¹ = [(2b + 3a)/ab]⁻¹ = ab / (3a + 2b)!',
+    'ভেতরে 2/a + 3/b যোগ করে তারপর ভগ্নাংশটি উল্টে দাও!'
+  ],
+  [
+    '৪. (অনুশীলনী ৪.১-এর ৫) (a²b⁻¹ / a⁻²b)² এর সরল মান কোনটি?',
+    ['a⁸ / b⁴', 'a⁴ / b²', '1', 'a⁸ b⁴'],
+    '(a^(2−(−2)) · b^(−1−1))² = (a⁴ b⁻²)² = a⁸ b⁻⁴ = a⁸ / b⁴!',
+    'ভাগের সময় ঘাত বিয়োগ হয়: 2 − (−2) = 4 এবং −1 − 1 = −2!'
+  ]
+], 'l1-quiz', 'সূচকের বিধি কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

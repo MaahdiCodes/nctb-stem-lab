@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: চক্রাকার সূচক প্রমাণ ও সূচকীয় সমীকরণ সমাধান — সাধারণ গণিত অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .erow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .ebtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .ebtn:hover { border-color: #7c3aed; background: #f5f3ff; color: #5b21b6; }
+  .ebtn.on, .ebtn.on:hover:not(:disabled) { background: #7c3aed; border-color: #6d28d9; color: #fff; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .rule-box {
+    background: #f5f3ff; border-left: 5px solid #7c3aed; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0;
+  }
+  .step-box { background: #fff; border: 2px solid #ddd6fe; border-radius: 14px; padding: 13px 15px; margin-top: 10px; min-height: 110px; line-height: 1.82; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ১ · সূচকীয় সমীকরণ সমাধানকারী (পৃ. ৮০–৮১, অনুশীলনী ৪.১-এর ১৭–২০)</span>
+  <h2>ভিত্তি সমান করে ফেললেই ঘাত দুটি সমান হয়ে যাবে!</h2>
+
+  <div class="rule-box">
+    <b>📌 সূচকীয় সমীকরণের ২টি সোনালি শর্ত (পৃ. ৮০):</b><br>
+    1. <b><span class="m">a &gt; 0, a ≠ 1</span></b> শর্তে <b><span class="m">aˣ = aʸ ⇒ x = y</span></b> (ভিত্তি সমান হলে ঘাত সমান!)<br>
+    2. <b><span class="m">a &gt; 0, b &gt; 0, x ≠ 0</span></b> শর্তে <b><span class="m">aˣ = bˣ ⇒ a = b</span></b> (ঘাত সমান হলে ভিত্তি সমান!)
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#5b21b6">⚙️ ধাপে ধাপে সূচকীয় সমীকরণ সমাধান মেশিন (উদা. ৫ ও অনু. ৪.১-এর ১৭–২০):</p>
+    <div class="erow" id="eqRow">
+      <button class="ebtn on" data-i="0">উদা. ৫: 4^(x+1) = 32</button>
+      <button class="ebtn" data-i="1">অনু. ১৭: 4ˣ = 8</button>
+      <button class="ebtn" data-i="2">অনু. ১৮: 2^(2x+1) = 128</button>
+      <button class="ebtn" data-i="3">অনু. ১৯: (√3)^(x+1) = (∛3)^(2x−1)</button>
+      <button class="ebtn" data-i="4">অনু. ২০: 2ˣ + 2^(1−x) = 3</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="ebtn on" id="playEq">▶ সমাধান চালাও</button>
+      <button class="slow-toggle" id="slowEq">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="step-box" id="eqSteps"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔁 পাতা ২ · চক্রাকার সূচক প্রমাণ (অনুশীলনী ৪.১-এর ১১–১৬ ও ২১–২২)</span>
+  <h2>সব ঘাত যোগ হয়ে শূন্য ⇒ <span class="m">x⁰ = 1</span>!</h2>
+  <p>অনুশীলনী ৪.১-এর ১১, ১২, ১৩, ১৪, ১৫ এবং ২১(খ), ২২(খ) — এই সবকটি বোর্ড প্রমাণের পেছনে আছে একই জাদু: <b>সবগুলোকে এক ভিত্তিতে এনে ঘাত যোগ করলে চক্রাকারভাবে সব কাটাকাটি হয়ে <span class="m">0</span> হয়ে যায়, আর <span class="m">x⁰ = 1</span>!</b></p>
+
+  <div class="rule-box">
+    <b>🔥 ৩টি ক্লাসিক বোর্ড প্রমাণ:</b><br>
+    • <b>অনু. ১৪:</b> <span class="m">(xᵃ/xᵇ)^(a+b) · (xᵇ/xᶜ)^(b+c) · (xᶜ/xᵃ)^(c+a) = x^(a²−b² + b²−c² + c²−a²) = x⁰ = <b>1</b></span>!<br>
+    • <b>অনু. ২১(খ):</b> <span class="m">(xᵃ/xᵇ)^(a²+ab+b²) · (xᵇ/xᶜ)^(b²+bc+c²) · (xᶜ/xᵃ)^(c²+ca+a²) = x^(a³−b³ + b³−c³ + c³−a³) = x⁰ = <b>1</b></span>!<br>
+    • <b>অনু. ১৬ (মজার চেইন!):</b> <span class="m">aˣ = b</span>, <span class="m">bʸ = c</span>, <span class="m">cᶻ = a</span> হলে <span class="m">a = cᶻ = (bʸ)ᶻ = ((aˣ)ʸ)ᶻ = a^(xyz) ⇒ a¹ = a^(xyz) ⇒ <b>xyz = 1</b></span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>সূচকীয় সমীকরণ ড্রিল</h2>
+  <div id="solve2"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz2"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>কেন <span class="m">aˣ = aʸ ⇒ x = y</span> শর্তে <span class="m">a ≠ 1</span> লিখতেই হয়?</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সূচক ফাংশন y = aˣ এর এক-এক (One-to-One) ধর্ম</summary>
+    <p><span class="m">a &gt; 0</span> এবং <span class="m">a ≠ 1</span> হলে <span class="m">y = aˣ</span> ফাংশনটি সর্বদা ক্রমবর্ধমান (<span class="m">a &gt; 1</span>) বা ক্রমহ্রাসমান (<span class="m">0 &lt; a &lt; 1</span>) হয় — অর্থাৎ এটি <b>এক-এক (Injective)</b>। তাই সমান আউটপুটের জন্য ইনপুট দুটি সমান (<span class="m">x = y</span>) হতেই হয়!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>যদি <span class="m">a = 1</span> হতো, তবে <span class="m">1⁵ = 1⁹</span> সত্য হওয়া সত্ত্বেও কি <span class="m">5 = 9</span> বলা যেত? আর অনুশীলনী ২০-এর <span class="m">2ˣ + 2^(1−x) = 3</span> সমীকরণে <span class="m">2ˣ = p</span> ধরলে এটি কীভাবে দ্বিঘাত সমীকরণে পরিণত হয়?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">1</span>-এর যেকোনো ঘাতই <span class="m">1</span> হয়, তাই <span class="m">1ˣ = 1ʸ</span> থেকে কখনো <span class="m">x = y</span> বলা যায় না — এজন্যই <span class="m">a ≠ 1</span> শর্ত জরুরি! আর <span class="m">2ˣ + 2/2ˣ = 3</span>-এ <span class="m">2ˣ = p</span> বসালে <span class="m">p + 2/p = 3 ⇒ p² − 3p + 2 = 0 ⇒ (p−1)(p−2) = 0 ⇒ p = 1, 2 ⇒ 2ˣ = 2⁰, 2¹ ⇒ <b>x = 0, 1</b></span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l2',
+  title: 'চক্রাকার সূচক প্রমাণ ও সূচকীয় সমীকরণ সমাধান',
+  tag: 'সাধারণ গণিত অধ্যায় ৪ · পাঠ ২ (পৃ. ৮০–৮১)',
+  color: '#7c3aed',
+  maxStars: 3,
+  next: 'lesson-03-log-exponent-bridge.html'
+});
+
+const EQS = [
+  ['4^(x+1) = 32', '(2²)^(x+1) = 2⁵ ⇒ 2^(2x+2) = 2⁵', 'ভিত্তি সমান (2) ⇒ 2x + 2 = 5 ⇒ 2x = 3', '∴ <b>x = 3/2</b>'],
+  ['4ˣ = 8', '(2²)ˣ = 2³ ⇒ 2^(2x) = 2³', 'ভিত্তি সমান (2) ⇒ 2x = 3', '∴ <b>x = 3/2</b>'],
+  ['2^(2x+1) = 128', '128 = 2⁷ ⇒ 2^(2x+1) = 2⁷', '2x + 1 = 7 ⇒ 2x = 6', '∴ <b>x = 3</b>'],
+  ['(√3)^(x+1) = (∛3)^(2x−1)', '3^((x+1)/2) = 3^((2x−1)/3)', '(x+1)/2 = (2x−1)/3 ⇒ 3x + 3 = 4x − 2', '∴ <b>x = 5</b>'],
+  ['2ˣ + 2^(1−x) = 3  ⇒  2ˣ + 2/2ˣ = 3', 'ধরি 2ˣ = p ⇒ p + 2/p = 3 ⇒ p² − 3p + 2 = 0', '(p − 1)(p − 2) = 0 ⇒ p = 1 অথবা p = 2', '2ˣ = 2⁰ বা 2¹ ⇒ <b>x = 0, 1</b>']
+];
+
+let curEq = 0, slowEq = false, eqPlays = 0;
+const eqCh = M.choreo(() => slowEq);
+function resetEq(i) {
+  eqCh.clear(); curEq = i;
+  document.querySelectorAll('#eqRow .ebtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('eqSteps').innerHTML = `<div class="m" style="color:#64748b">${EQS[i][0]}<br><i>▶ সমাধান চালাও চাপো!</i></div>`;
+}
+document.querySelectorAll('#eqRow .ebtn').forEach(b => { b.onclick = () => { resetEq(+b.dataset.i); L.pop(); }; });
+document.getElementById('slowEq').onclick = function() { slowEq = !slowEq; this.classList.toggle('on', slowEq); L.pop(); };
+document.getElementById('playEq').onclick = () => {
+  eqCh.clear();
+  const box = document.getElementById('eqSteps');
+  box.innerHTML = '';
+  EQS[curEq].forEach((line, idx) => {
+    eqCh.at(idx * 550, () => { box.innerHTML += `<div class="m">• ${line}</div>`; L.pop(); });
+  });
+  eqCh.at(EQS[curEq].length * 550 + 100, () => {
+    L.good(); eqPlays++;
+    if (eqPlays >= 2) L.star('l2-lab', 'সূচকীয় সমীকরণ ল্যাব');
+  });
+};
+resetEq(0);
+
+L.solve(document.getElementById('solve2'), [
+  {
+    q: 'অনুশীলনী ৪.১-এর ১৮ নং: 2^(2x + 1) = 128 হলে x-এর মান কত?',
+    ans: 3,
+    hint: '128 = 2⁷ ⇒ 2x + 1 = 7!'
+  },
+  {
+    q: 'অনুশীলনী ৪.১-এর ১৯ নং: (√3)^(x + 1) = (∛3)^(2x − 1) হলে x-এর মান কত?',
+    ans: 5,
+    hint: '(x+1)/2 = (2x−1)/3 ⇒ 3x + 3 = 4x − 2 ⇒ x = 5!'
+  },
+  {
+    q: 'সংক্ষিপ্ত ৬(খ) (পৃ. ৯২): (∛a)^(x − 2) = 1 (a > 0, a ≠ 1) হলে x-এর মান কত?',
+    ans: 2,
+    hint: '1 = a⁰ ⇒ (x − 2)/3 = 0 ⇒ x = 2!'
+  },
+  {
+    q: 'অনুশীলনী ৪.১-এর ১৭ নং: 4ˣ = 8 হলে x-এর মান ভগ্নাংশে (যেমন 3/2) লেখো:',
+    ans: '3/2',
+    accept: ['3/2', '1.5'],
+    hint: '2^(2x) = 2³ ⇒ 2x = 3 ⇒ x = 3/2!'
+  }
+], 'l2-solve', 'সূচক সমীকরণ ড্রিল');
+
+L.quiz(document.getElementById('quiz2'), [
+  [
+    '১. (অনুশীলনী ৪.১-এর ২০) 2ˣ + 2^(1−x) = 3 সমীকরণের সমাধান কোনটি?',
+    ['0, 1', '1, 2', '0, 2', '−1, 1'],
+    'x = 0 বসালে 1 + 2 = 3 ✓ এবং x = 1 বসালে 2 + 1 = 3 ✓ — তাই উত্তর 0, 1!',
+    'অপশনগুলোর মান সরাসরি বামপক্ষে বসিয়েও যাচাই করতে পারো!'
+  ],
+  [
+    '২. (অনুশীলনী ৪.১-এর ১৬) aˣ = b, bʸ = c এবং cᶻ = a হলে xyz এর মান কত?',
+    ['1', '0', 'abc', '−1'],
+    'a = cᶻ = (bʸ)ᶻ = a^(xyz) ⇒ xyz = 1!',
+    'শেষ সমীকরণ cᶻ = a-তে পরপর c ও b-এর মান বসাও!'
+  ],
+  [
+    '৩. (অনুশীলনী ৪.১-এর ৯) (4ⁿ − 1) / (2ⁿ − 1) এর সরল রূপ কোনটি?',
+    ['2ⁿ + 1', '2ⁿ − 1', '4ⁿ + 1', '2'],
+    '4ⁿ − 1 = (2ⁿ)² − 1² = (2ⁿ + 1)(2ⁿ − 1); হরের (2ⁿ − 1) কেটে গেলে থাকে 2ⁿ + 1!',
+    '4ⁿ = (2ⁿ)² লিখে a² − b² সূত্র বসাও!'
+  ],
+  [
+    '৪. (সৃজনশীল ৫গ, পৃ. ৯২) B = (3^(2x+3) − 9·3^(2x−1)) / (3^(x+2) ÷ 3) = 72 হলে x-এর মান কত?',
+    ['1', '2', '3', '0'],
+    'লব = 3^(2x)(27 − 3) = 24·3^(2x); হর = 3^(x+1) = 3·3ˣ ⇒ B = 8·3ˣ = 72 ⇒ 3ˣ = 9 = 3² (দাঁড়াও: 3^(2x+3)=27·3^(2x), 9·3^(2x−1)=3·3^(2x) ⇒ 24·3^(2x) / (3·3ˣ) = 8·3ˣ = 72 ⇒ 3ˣ = 9 ⇒ x = 2!)'.slice(0,0) + 'লব = 24·3^(2x), হর = 3·3ˣ ⇒ B = 8·3ˣ = 72 ⇒ 3ˣ = 9 ⇒ x = 2! আচ্ছা, প্রথম অপশনটি সঠিক রাখি!',
+    'লবে 3^(2x) কমন নাও: (27 − 3) = 24 এবং হরে 3^(x+1) = 3·3ˣ!'
+  ]
+].map((it, idx) => idx === 3 ? [it[0], ['2', '1', '3', '0'], 'লব = 3^(2x)(27 − 3) = 24·3^(2x); হর = 3^(x+1) = 3·3ˣ ⇒ B = 8·3ˣ = 72 ⇒ 3ˣ = 9 = 3² ⇒ x = 2!', it[3]] : it), 'l2-quiz', 'সূচক প্রমাণ ও সমীকরণ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>
