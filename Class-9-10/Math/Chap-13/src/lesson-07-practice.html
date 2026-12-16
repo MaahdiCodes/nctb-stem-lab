@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৭: অনুশীলনী ১৩.১–১৩.২ ও বোর্ড সৃজনশীল — অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .clf-card {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px;
+    padding: 18px; text-align: center; margin: 12px 0;
+  }
+  .clf-expr { font: 700 22px 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f172a; margin-bottom: 12px; }
+  .clf-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .clf-btn {
+    padding: 9px 16px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1e293b; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .clf-btn:hover { border-color: #059669; background: #ecfdf5; }
+  .cq-box { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .cq-box h3 { margin: 0 0 8px; font: 700 17.5px 'Hind Siliguri', sans-serif; color: #047857; }
+  .cq-box details { margin-top: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; }
+  .cq-box summary { cursor: pointer; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #065f46; }
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+  .fc {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px;
+    cursor: pointer; min-height: 112px; display: flex; flex-direction: column; justify-content: center;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .fc:hover { transform: translateY(-2px); border-color: #059669; }
+  .fc.flipped { background: #ecfdf5; border-color: #059669; }
+  .fc .q { font: 700 14.5px/1.45 'Hind Siliguri', sans-serif; color: #0f172a; }
+  .fc .a { font: 700 14px/1.5 'Hind Siliguri', sans-serif; color: #065f46; display: none; }
+  .fc.flipped .q { display: none; }
+  .fc.flipped .a { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card" id="rapid">
+    <h2>⚡ ৩-মিনিট বেসিক চেক: পরীক্ষার আগে চটজলদি রিভিশন!</h2>
+    <div id="rapidBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>১. দ্রুত চ্যালেঞ্জ: সমান্তর (AP), গুণোত্তর (GP) নাকি বর্গ/ঘন?</h2>
+    <p>বোর্ড পরীক্ষার ১ নম্বরের সবচেয়ে বড় ফাঁদ হলো ধারা চিনতে ভুল করা! নিচের ৬টি ধারা সঠিকভাবে শ্রেণিবিন্যাস করো:</p>
+    <div class="lab-stage" style="padding:12px">
+      <div class="clf-card">
+        <div class="muted" style="font-size:13px;margin-bottom:4px" id="clfProg">প্রশ্ন ১ / ৬</div>
+        <div class="clf-expr" id="clfExpr">log 2 + log 4 + log 8 + ...</div>
+        <div class="clf-btns">
+          <button class="clf-btn" data-t="ap" type="button">🪜 সমান্তর ধারা (AP)</button>
+          <button class="clf-btn" data-t="gp" type="button">🚀 গুণোত্তর ধারা (GP)</button>
+          <button class="clf-btn" data-t="pow" type="button">🧱 বর্গ / ঘন ধারা (Σr², Σr³)</button>
+        </div>
+        <div id="clfFb" style="margin-top:10px;font:700 14px 'Hind Siliguri',sans-serif;min-height:22px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. বোর্ড MCQ প্র্যাকটিস (অনু. ১৩.১–১৩.২ ও নমুনা প্রশ্ন, পৃ. ২৫৫–২৬৫)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. বোর্ড সৃজনশীল (CQ) ও সংক্ষিপ্ত প্রশ্ন সমাধান</h2>
+
+    <div class="cq-box">
+      <h3>🏆 সৃজনশীল ১ (অনুশীলনী ১৩.১, প্রশ্ন ২৪ — পৃ. ২৫৬)</h3>
+      <p>কোনো সমান্তর ধারার <span class="m">l</span>-তম পদ <span class="m">l²</span> এবং <span class="m">k</span>-তম পদ <span class="m">k²</span>।</p>
+      <p><b>(ক)</b> ধারাটির প্রথম পদ <span class="m">a</span> ও সাধারণ অন্তর <span class="m">d</span> ধরে দুটি সমীকরণ গঠন করো।<br>
+         <b>(খ)</b> ধারাটির <span class="m">(l + k)</span>-তম পদ নির্ণয় করো।<br>
+         <b>(গ)</b> প্রমাণ করো যে, ধারাটির প্রথম <span class="m">(l + k)</span> সংখ্যক পদের সমষ্টি <span class="m">((l + k)/2)(l² + k² + l + k)</span>।</p>
+      <details>
+        <summary>📖 পূর্ণ ধাপে ধাপে সমাধান দেখো</summary>
+        <p><b>(ক)</b> <span class="m">a + (l − 1)d = l²</span> ...(i) এবং <span class="m">a + (k − 1)d = k²</span> ...(ii)।</p>
+        <p><b>(খ)</b> (i) − (ii) করে পাই: <span class="m">(l − k)d = l² − k² = (l − k)(l + k) ⇒ <b>d = l + k</b></span>।<br>
+        (i)-এ বসিয়ে: <span class="m">a = l² − (l − 1)(l + k) = l + k − lk</span>।<br>
+        সুতরাং <span class="m">(l + k)</span>-তম পদ <span class="m">= a + (l + k − 1)d = (l + k − lk) + (l + k − 1)(l + k) = <b>l² + lk + k²</b></span>।</p>
+        <p><b>(গ)</b> প্রথম <span class="m">(l + k)</span> পদের সমষ্টি <span class="m">= ((l + k)/2){a + Tₗ₊ₖ} = ((l + k)/2){(l + k − lk) + (l² + lk + k²)} = <b>((l + k)/2)(l² + k² + l + k)</b></span> (প্রমাণিত)।</p>
+      </details>
+    </div>
+
+    <div class="cq-box">
+      <h3>🏆 সৃজনশীল ২ (অনুশীলনী ১৩.২, প্রশ্ন ১৭ — পৃ. ২৬৪)</h3>
+      <p>একটি বিদ্যালয়ের SSC পরীক্ষার ফলাফল দুপুর ১:১৫ মিনিটে ১ জন (<span class="m">1³</span>), ১:২০ মিনিটে ৮ জন (<span class="m">2³</span>), ১:২৫ মিনিটে ২৭ জন (<span class="m">3³</span>) এভাবে জানতে পারল।</p>
+      <p><b>(ক)</b> তথ্যগুলোকে দুটি গাণিতিক অনুক্রমে প্রকাশ করো।<br>
+         <b>(খ)</b> ঠিক দুপুর ২:১০ মিনিটে কতজন এবং ওই সময় পর্যন্ত মোট কতজন ফলাফল জেনেছে?<br>
+         <b>(গ)</b> মোট <span class="m">61,75,225</span> জন ফলাফল জানতে কয়টা বাজবে?</p>
+      <details>
+        <summary>📖 পূর্ণ ধাপে ধাপে সমাধান দেখো</summary>
+        <p><b>(ক)</b> সময়ের অনুক্রম: <span class="m">1:15, 1:20, 1:25, ...</span> (সমান্তর, অন্তর ৫ মিনিট); এবং লোকসংখ্যার অনুক্রম: <span class="m">1³, 2³, 3³, ... , n³</span>।</p>
+        <p><b>(খ)</b> ১:১৫ থেকে ২:১০ পর্যন্ত সময় = ৫৫ মিনিট ⇒ পদসংখ্যা <span class="m">n = (55 / 5) + 1 = 12</span>।<br>
+        • ঠিক ২:১০ মিনিটে জেনেছে = <span class="m">12³ = <b>1728</b></span> জন।<br>
+        • ২:১০ পর্যন্ত মোট জেনেছে = <span class="m">{12 × 13 / 2}² = 78² = <b>6084</b></span> জন।</p>
+        <p><b>(গ)</b> ধরি <span class="m">n</span>-তম ধাপে মোট <span class="m">61,75,225</span> জন জেনেছে।<br>
+        <span class="m">{n(n + 1)/2}² = 6175225 = 2485² ⇒ n(n + 1)/2 = 2485 ⇒ n² + n − 4970 = 0 ⇒ (n − 70)(n + 71) = 0 ⇒ <b>n = 70</b></span>।<br>
+        মোট সময় = <span class="m">(70 − 1) × 5 = 345</span> মিনিট = ৫ ঘণ্টা ৪৫ মিনিট।<br>
+        সুতরাং সময় বাজবে: দুপুর ১:১৫ + ৫ ঘণ্টা ৪৫ মিনিট = <b>সন্ধ্যা ৭:০০ টা</b>!</p>
+      </details>
+    </div>
+
+    <div class="cq-box">
+      <h3>🏆 সৃজনশীল ৩ (বইয়ের নমুনা প্রশ্ন ৫ — পৃ. ২৬৫)</h3>
+      <p>একজন ছাত্র প্রথম সপ্তাহে <span class="m">10</span> টাকা, দ্বিতীয় সপ্তাহে <span class="m">15</span> টাকা, তৃতীয় সপ্তাহে <span class="m">20</span> টাকা... এভাবে সঞ্চয় করে।</p>
+      <p><b>(ক)</b> প্রথম ২০টি স্বাভাবিক সংখ্যার সমষ্টি কত?<br>
+         <b>(খ)</b> ছাত্রটির সঞ্চয়ের ধারাটি লিখে ২১ সপ্তাহে মোট সঞ্চয় নির্ণয় করো।<br>
+         <b>(গ)</b> কোনো গুণোত্তর ধারার প্রথম পদ <span class="m">10</span> ও সাধারণ অনুপাত <span class="m">10</span> হলে প্রথম ৮টি পদের সমষ্টি কত?</p>
+      <details>
+        <summary>📖 পূর্ণ ধাপে ধাপে সমাধান দেখো</summary>
+        <p><b>(ক)</b> <span class="m">20 × 21 / 2 = <b>210</b></span>।</p>
+        <p><b>(খ)</b> ধারাটি: <span class="m">10 + 15 + 20 + ...</span> (<span class="m">a = 10, d = 5</span>)।<br>
+        ২১ সপ্তাহে মোট সঞ্চয় <span class="m">= (21/2){2×10 + 20×5} = (21/2) × 120 = 21 × 60 = <b>1260</b></span> টাকা।</p>
+        <p><b>(গ)</b> <span class="m">S₈ = 10(10⁸ − 1) / (10 − 1) = 10 × 99999999 / 9 = <b>11,11,11,110</b></span>!</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. বোর্ড ফাইনাল সলভার (সংক্ষিপ্ত ও অনুশীলনী প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. ১২টি ফ্ল্যাশকার্ড (ক্লিক করে উত্তর উল্টে দেখো!)</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অধ্যায় ১৩ → উচ্চতর গণিত অসীম ধারা ও ক্যালকুলাস</summary>
+      <p>এই অধ্যায়ের সসীম ধারাগুলোর ওপর দাঁড়িয়ে আছে উচ্চতর গণিতের <b>অসীম গুণোত্তর ধারা</b>, এইচএসসি-র <b>টেলিস্কোপিং ধারা</b>, এবং ভার্সিটির <b>টেলর ও ম্যাকলরিন ধারা (Taylor Series)</b>—যা দিয়ে ক্যালকুলেটর <span class="m">sin x, cos x, eˣ, ln(1+x)</span>-এর মান বের করে!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান ফাইনাল রিফ্লেকশন</h3>
+      <p>অধ্যায় ১৩-এর কোন সূত্র বা কৌশলটি তোমার কাছে সবচেয়ে কাজের মনে হয়েছে (যেমন গাউস কৌশল, মধ্যপদ শর্টকাট, <span class="m">Σr³ = (Σr)²</span>, নাকি লগ-ধারার ট্রিক)? এক লাইনে লেখো:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: বিজোড় পদের সমষ্টির মধ্যপদ শর্টকাট S₃₃ = 33·T₁₇ দারুণ সময় বাঁচায়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ সম্পন্ন করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l7',
+  title: 'অনুশীলনী ১৩.১–১৩.২ ও বোর্ড সৃজনশীল',
+  tag: 'অধ্যায় ১৩ · পাঠ ৭',
+  color: '#059669',
+  maxStars: 3,
+  prev: { href: 'lesson-06-gp-sum-apps.html', label: 'পাঠ ৬: গুণোত্তর ধারার সমষ্টি' }
+});
+
+L.rapidCheck(L.$('#rapidBox'), [
+  '<b>অনুক্রম বনাম ধারা:</b> কমা (,) দিয়ে সাজালে <b>অনুক্রম</b> (<span class="m">2, 4, 6</span>); যোগচিহ্ন (+) দিলে <b>ধারা</b> (<span class="m">2 + 4 + 6</span>)।',
+  '<b>সমান্তর <span class="m">n</span>-তম পদ:</b> <span class="m">Tₙ = a + (n − 1)d</span>, যেখানে সাধারণ অন্তর <span class="m">d = দ্বিতীয় পদ − প্রথম পদ</span>।',
+  '<b>সমান্তর সমষ্টি:</b> <span class="m">Sₙ = (n/2){2a + (n − 1)d} = (n/2)(a + p)</span>।',
+  '<b>মধ্যপদ শর্টকাট:</b> <span class="m">S₂ₖ₋₁ = (2k − 1) · Tₖ</span> (যেমন <span class="m">S₂₃ = 23·T₁₂</span>, <span class="m">S₃₁ = 31·T₁₆</span>, <span class="m">S₃₃ = 33·T₁₇</span>)!',
+  '<b>প্রথম <span class="m">n</span> স্বাভাবিক সংখ্যা:</b> সমষ্টি <span class="m">n(n+1)/2</span>; বিজোড় সংখ্যার সমষ্টি <span class="m">n²</span>।',
+  '<b>বর্গ ও ঘনের সমষ্টি:</b> <span class="m">Σr² = n(n+1)(2n+1)/6</span> এবং <span class="m">Σr³ = {n(n+1)/2}² = (Σr)²</span>!',
+  '<b>গুণোত্তর <span class="m">n</span>-তম পদ:</b> <span class="m">Tₙ = a · rⁿ⁻¹</span>, যেখানে <span class="m">r = দ্বিতীয় পদ / প্রথম পদ</span>।',
+  '<b>গুণোত্তর সমষ্টি:</b> <span class="m">r &gt; 1</span> হলে <span class="m">a(rⁿ − 1)/(r − 1)</span>; <span class="m">r &lt; 1</span> হলে <span class="m">a(1 − rⁿ)/(1 − r)</span>।',
+  '<b>লগ-ধারার ফাঁদ:</b> <span class="m">log 2 + log 4 + log 8 + ... = log 2 + 2 log 2 + 3 log 2 + ...</span> — এটি <b>সমান্তর ধারা</b> (<span class="m">d = log 2</span>)!'
+], '⚡ অধ্যায় ১৩: ৩-মিনিট বেসিক চেক');
+
+// Classifier mini-game
+const ITEMS = [
+  { expr: 'log 2 + log 4 + log 8 + ...', t: 'ap', why: 'log 2 + 2 log 2 + 3 log 2 + ... → সাধারণ অন্তর d = log 2 (সমান্তর)!' },
+  { expr: '128 + 64 + 32 + 16 + ...', t: 'gp', why: 'প্রতিটি পদ আগেরটির অর্ধেক → r = 1/2 (গুণোত্তর)!' },
+  { expr: '1³ + 2³ + 3³ + ... + 12³', t: 'pow', why: 'স্বাভাবিক সংখ্যার ঘনের সমষ্টি → {n(n+1)/2}²!' },
+  { expr: '2 − 5 − 12 − 19 − ...', t: 'ap', why: 'প্রতিবার −7 যোগ হচ্ছে → d = −7 (সমান্তর)!' },
+  { expr: '2 − 4 + 8 − 16 + ...', t: 'gp', why: 'প্রতিবার (−2) গুণ হচ্ছে → r = −2 (গুণোত্তর)!' },
+  { expr: '8² + 9² + 10² + ... + 15²', t: 'pow', why: 'স্বাভাবিক সংখ্যার বর্গের সমষ্টি: Σ₁¹⁵ r² − Σ₁⁷ r²!' }
+];
+let cIdx = 0, cScore = 0;
+const cProg = L.$('#clfProg'), cExpr = L.$('#clfExpr'), cFb = L.$('#clfFb');
+function showClf(){
+  if (cIdx >= ITEMS.length) {
+    cProg.textContent = `সম্পন্ন! স্কোর: ${L.BN(cScore)} / ${L.BN(ITEMS.length)}`;
+    cExpr.textContent = '🎉 সব ধারা চেনার খেলা শেষ!';
+    cFb.innerHTML = 'পুনরায় খেলতে যেকোনো বাটনে চাপ দাও।';
+    if (cScore >= 5) L.star('clf', 'ধারা চেনার চ্যালেঞ্জ জয়!');
+    return;
+  }
+  cProg.textContent = `প্রশ্ন ${L.BN(cIdx + 1)} / ${L.BN(ITEMS.length)}`;
+  cExpr.textContent = ITEMS[cIdx].expr;
+  cFb.textContent = '';
+}
+document.querySelectorAll('.clf-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    if (cIdx >= ITEMS.length) { cIdx = 0; cScore = 0; showClf(); return; }
+    const it = ITEMS[cIdx];
+    if (b.dataset.t === it.t) {
+      cScore++; L.good();
+      cFb.style.color = '#047857';
+      cFb.textContent = '✅ সঠিক! ' + it.why;
+    } else {
+      L.bad();
+      cFb.style.color = '#dc2626';
+      cFb.textContent = '❌ আরেকটু ভাবো: ' + it.why;
+    }
+    cIdx++;
+    setTimeout(showClf, 1100);
+  });
+});
+showClf();
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '<span class="m">5 + 8 + 11 + ... + 62</span> ধারাটির ক্ষেত্রে: (i) সসীম ধারা, (ii) গুণোত্তর ধারা, (iii) ১৯তম পদ <span class="m">59</span>। কোনটি সঠিক? (অনু. ১৩.১ প্রশ্ন ২)',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'সঠিক! শেষ পদ 62 থাকায় সসীম (i ✓); অন্তর 3 সমান তাই সমান্তর, গুণোত্তর নয় (ii ✕); ১৯তম পদ = 5 + 18×3 = 59 (iii ✓)।',
+    'পরপর পদের পার্থক্য সমান (8−5 = 11−8 = 3), অনুপাত সমান নয়! আর 5 + 18×3 হিসাব করো!'
+  ],
+  [
+    '<span class="m">a, b, c, d</span> সমান্তর অনুক্রমভুক্ত হলে নিচের কোনটি সঠিক? (অনু. ১৩.২ প্রশ্ন ১)',
+    ['c = (b + d) / 2', 'b = (c + d) / 2', 'a = (b + c) / 2', 'd = (a + c) / 2'],
+    'সঠিক! সমান্তর ধারায় যেকোনো পদ তার ঠিক আগের ও পরের পদের গড়ের সমান: c − b = d − c ⇒ c = (b + d)/2।',
+    'পরপর তিনটি পদ b, c, d সমান্তর হলে c − b = d − c সমীকরণ থেকে c বের করো!'
+  ],
+  [
+    '<span class="m">3 + 8 + 13 + ... + 73</span> ধারাটির ক্ষেত্রে: (i) সসীম, (ii) সমান্তর, (iii) ১১তম পদ <span class="m">53</span>। কোনটি সঠিক? (নমুনা প্রশ্ন ২)',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'সঠিক! শেষ পদ আছে (সসীম), অন্তর d = 5 (সমান্তর), এবং ১১তম পদ = 3 + 10×5 = 53—তিনটিই সঠিক!',
+    '১১তম পদ = a + 10d = 3 + 10 × 5 হিসাব করে যাচাই করো!'
+  ],
+  [
+    '<span class="m">log 2 + log 4 + log 8 + ...</span> ধারাটির সাধারণ অন্তর কত? (নমুনা প্রশ্ন ৩)',
+    ['log 2', '2', 'log 4', '4'],
+    'সঠিক! log 4 − log 2 = log(4/2) = log 2।',
+    'দ্বিতীয় পদ থেকে প্রথম পদ বিয়োগ করো: log 4 − log 2 = log(4/2)!'
+  ]
+], 'quiz', 'বোর্ড MCQ প্র্যাকটিস জয়!');
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> <span class="m">3, 7, 11, 15, ...</span> অনুক্রমটির ২৫তম পদ কত? (নমুনা প্রশ্ন ৬-ক: সাধারণ পদ <span class="m">4n − 1</span>)',
+    ans: 99,
+    hint: '4n − 1-এ n = 25 বসাও!',
+    exp: '4 × 25 − 1 = 100 − 1 = 99।'
+  },
+  {
+    q: '<b>২.</b> প্রথম <span class="m">n</span> স্বাভাবিক সংখ্যার সমষ্টি <span class="m">210</span> হলে <span class="m">n</span>-এর মান কত? (অনু. ১৩.২ প্রশ্ন ১৬-এর সমতুল্য)',
+    ans: 20,
+    hint: 'n(n + 1)/2 = 210 ⇒ n(n + 1) = 420 = 20 × 21।',
+    exp: 'n = 20!'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">10 + 15 + 20 + ...</span> ধারাটির প্রথম ২১টি পদের সমষ্টি কত? (নমুনা সৃজনশীল ৫-খ)',
+    ans: 1260,
+    hint: 'S₂₁ = (21/2){2×10 + 20×5} = 21 × 60।',
+    exp: 'S₂₁ = 21 × 60 = 1260।'
+  }
+], 'solve', 'বোর্ড ফাইনাল সলভার সম্পন্ন!');
+
+const CARDS = [
+  ['অনুক্রম ও ধারার পার্থক্য?', 'অনুক্রমে কমা (,) থাকে; ধারায় যোগচিহ্ন (+) থাকে।'],
+  ['সমান্তর ধারার n-তম পদ?', 'Tₙ = a + (n − 1)d'],
+  ['সমান্তর ধারার n পদের সমষ্টি?', 'Sₙ = (n/2){2a + (n−1)d} = (n/2)(a + p)'],
+  ['মধ্যপদ শর্টকাট কী?', 'বিজোড় পদ (2k−1)-এর সমষ্টি = (2k−1) × মধ্যপদ Tₖ।'],
+  ['প্রথম n স্বাভাবিক সংখ্যার সমষ্টি?', 'n(n + 1) / 2'],
+  ['প্রথম n বিজোড় সংখ্যার সমষ্টি?', '1 + 3 + 5 + ... + (2n−1) = n²'],
+  ['প্রথম n সংখ্যার বর্গের সমষ্টি?', 'Σr² = n(n + 1)(2n + 1) / 6'],
+  ['প্রথম n সংখ্যার ঘনের সমষ্টি?', 'Σr³ = {n(n + 1) / 2}² = (Σr)²'],
+  ['গুণোত্তর ধারার n-তম পদ?', 'Tₙ = a · rⁿ⁻¹ (r = ২য় পদ / ১ম পদ)'],
+  ['গুণোত্তর সমষ্টি (r > 1)?', 'Sₙ = a(rⁿ − 1) / (r − 1)'],
+  ['গুণোত্তর সমষ্টি (r < 1)?', 'Sₙ = a(1 − rⁿ) / (1 − r)'],
+  ['log 2 + log 4 + log 8 + ... কী ধারা?', 'সমান্তর ধারা! কারণ = log 2 + 2 log 2 + 3 log 2 + ... (d = log 2)']
+];
+const fcGrid = L.$('#fcGrid');
+CARDS.forEach(([q, a]) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="q">❓ ${q}</div><div class="a">✅ ${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 10) {
+    out.textContent = 'তোমার প্রিয় কৌশলটি অন্তত এক লাইনে লেখো!';
+    L.bad();
+    return;
+  }
+  out.textContent = '🎉 অভিনন্দন! অধ্যায় ১৩ (সসীম ধারা) সম্পূর্ণ শেষ হয়েছে!';
+  L.fanfare();
+});
+</script>
+</body>
+</html>

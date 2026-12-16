@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সসীম ধারা — নবম-দশম গণিত অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .hero {
+    background: linear-gradient(135deg, #059669 0%, #047857 55%, #0d9488 100%);
+    color: #fff; border-radius: 26px; padding: 34px 28px 28px; position: relative; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(5,150,105,.24);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -44px; top: -44px; width: 230px; height: 230px;
+    border-radius: 50%; background: rgba(255,255,255,.10); pointer-events: none;
+  }
+  .hero .kicker {
+    display: inline-flex; align-items: center; gap: 7px; font: 700 13px 'Hind Siliguri', sans-serif;
+    background: rgba(255,255,255,.18); padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { font: 700 clamp(26px, 4.4vw, 38px)/1.18 'Hind Siliguri', sans-serif; color: #fff; margin: 0 0 10px; }
+  .hero p { margin: 0 0 18px; color: rgba(255,255,255,.94); max-width: 660px; font-size: 16.5px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hero-actions .btn-white { background: #fff; color: #047857; }
+  .hero-actions .btn-white:hover { background: #ecfdf5; }
+  .hero-actions .btn-ghost { background: rgba(255,255,255,.18); color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+  .hero-actions .btn-ghost:hover { background: rgba(255,255,255,.28); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 18px 0 22px; }
+  .stat {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 14px 16px; box-shadow: 0 4px 14px rgba(15,23,42,.04);
+  }
+  .stat b { display: block; font: 700 22px 'Hind Siliguri', sans-serif; color: #047857; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  .path { display: grid; gap: 12px; margin-top: 12px; }
+  .lesson-card {
+    display: grid; grid-template-columns: 54px 1fr auto; gap: 14px; align-items: center;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+    padding: 15px 18px; text-decoration: none; color: inherit;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .lesson-card:hover { transform: translateY(-2px); border-color: #059669; box-shadow: 0 10px 24px rgba(5,150,105,.12); }
+  .lesson-num {
+    width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center;
+    font: 700 22px 'Fredoka', 'Hind Siliguri', sans-serif; color: #fff;
+    background: linear-gradient(135deg, #059669, #0d9488);
+  }
+  .lesson-meta h3 { margin: 0 0 3px; font: 700 18px/1.28 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .lesson-meta p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .lesson-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .tag-pill {
+    font: 700 12px 'Hind Siliguri', sans-serif; padding: 3px 10px; border-radius: 999px;
+    background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; white-space: nowrap;
+  }
+  .star-pill { font: 700 13px 'Hind Siliguri', sans-serif; color: #d97706; }
+
+  .hub-wrap { max-width: 920px; margin: 0 auto; padding: 18px 18px 80px; }
+  .crumb { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; font: 700 14px 'Hind Siliguri', sans-serif; color: #047857; text-decoration: none; }
+  .crumb:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: 1fr; }
+    .lesson-card { grid-template-columns: 44px 1fr; }
+    .lesson-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<div class="hub-wrap">
+  <a class="crumb" href="../index.html">← সাধারণ গণিত অধ্যায় তালিকা</a>
+
+  <section class="hero">
+    <div class="kicker">∑ নবম–দশম শ্রেণি · সাধারণ গণিত · অধ্যায় ১৩ (পৃ. ২৪৯–২৬৫)</div>
+    <h1>সসীম ধারা</h1>
+    <p>অনুক্রম থেকে সমান্তর ও গুণোত্তর ধারার জাদু! গাউসের উল্টো সিঁড়ি, বর্গ-ঘনের ব্লক-প্রমাণ, সূচকীয় বৃদ্ধির বৃক্ষ আর বোর্ডের সব সৃজনশীল—হাতে-কলমে শিখো!</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="lesson-01-sequence-series.html">🚀 পাঠ ১ শুরু করো</a>
+      <a class="btn btn-ghost" href="lesson-07-practice.html#rapid">⚡ ৩-মিনিট বেসিক চেক</a>
+      <button class="btn btn-ghost" id="openDrawerBtn" type="button">∑ ধারা সূত্র কার্ড</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="stDone">০ / ৭</b><span>সম্পন্ন পাঠ</span></div>
+    <div class="stat"><b id="stStars">০ / ২৭ ★</b><span>অর্জিত তারা</span></div>
+    <div class="stat"><b id="stPct">০%</b><span>অধ্যায়ের অগ্রগতি</span></div>
+  </div>
+
+  <div class="path" id="lessonPath"></div>
+</div>
+
+<script>
+const LESSONS = [
+  { id:'l1', n:'১', href:'lesson-01-sequence-series.html', title:'অনুক্রম, ধারা ও সমান্তর ধারার n-তম পদ', desc:'কমা বনাম যোগচিহ্ন, সাধারণ পদ ও a + (n − 1)d সিঁড়ি ভিজুয়ালাইজার (পৃ. ২৪৯–২৫২)।', tag:'অনু. ১৩.১ (১–৭)', max:4 },
+  { id:'l2', n:'২', href:'lesson-02-ap-sum.html', title:'সমান্তর ধারার সমষ্টি ও গাউস কৌশল', desc:'দুটি উল্টো সিঁড়ি জুড়ে আয়তক্ষেত্র বানিয়ে Sₙ ও রশিদের সঞ্চয় সমস্যা (উদা. ৪–৬)।', tag:'পৃ. ২৫২–২৫৫', max:4 },
+  { id:'l3', n:'৩', href:'lesson-03-ap-board-problems.html', title:'সমান্তর ধারার বিশেষ সমস্যা ও বোর্ড শর্টকাট', desc:'মধ্যপদ শর্টকাট S₃₃ = 33·T₁₇, m-তম পদ n হলে এবং অনুশীলনী ১৩.১ (১৪–২৪)।', tag:'অনু. ১৩.১ (১৪–২৪)', max:4 },
+  { id:'l4', n:'৪', href:'lesson-04-squares-cubes.html', title:'স্বাভাবিক সংখ্যার বর্গ ও ঘনের সমষ্টি', desc:'Σn, Σn² এবং Σn³ = (Σn)²-এর দারুণ জ্যামিতিক বর্গ-ব্লক প্রমাণ (পৃ. ২৫৭–২৫৯)।', tag:'পৃ. ২৫৭–২৫৯', max:4 },
+  { id:'l5', n:'৫', href:'lesson-05-gp-nth-term.html', title:'গুণোত্তর ধারা ও n-তম পদ', desc:'সাধারণ অনুপাত r, সূচকীয় বৃদ্ধির গ্রাফ ও a·rⁿ⁻¹ সূত্র (উদা. ৭–৯, অনু. ১৩.২)।', tag:'অনু. ১৩.২ (২–৮)', max:4 },
+  { id:'l6', n:'৬', href:'lesson-06-gp-sum-apps.html', title:'গুণোত্তর ধারার সমষ্টি, লগ ধারা ও বাস্তব প্রয়োগ', desc:'r > 1 বনাম r < 1, log 2 + log 4 + ... ট্রিক এবং পলাশ সরকারের বেতন-ব্যাংক হিসাব।', tag:'উদা. ১০–১২ · অনু. ১৩.২', max:4 },
+  { id:'l7', n:'৭', href:'lesson-07-practice.html', title:'অনুশীলনী ১৩.১–১৩.২ ও বোর্ড সৃজনশীল', desc:'⚡ ৩-মিনিট বেসিক চেক, AP বনাম GP ক্লাসিফায়ার, বোর্ড MCQ, সৃজনশীল ও ১২ ফ্ল্যাশকার্ড।', tag:'বোর্ড প্রস্তুতি', max:3 }
+];
+
+const pre = (window.NCTB_CHAPTER && window.NCTB_CHAPTER.storagePrefix) || 'nctb:c9-10:math:ch13:';
+function bn(n){ return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+
+let doneCount = 0, starCount = 0, maxTotal = 0;
+const pathEl = document.getElementById('lessonPath');
+LESSONS.forEach(ls => {
+  maxTotal += ls.max;
+  let earned = 0;
+  try {
+    const raw = localStorage.getItem(pre + ls.id);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      earned = Array.isArray(obj.stars) ? obj.stars.length : (obj.stars ? Object.keys(obj.stars).length : 0);
+    }
+  } catch (e) {}
+  if (earned > ls.max) earned = ls.max;
+  starCount += earned;
+  if (earned >= ls.max) doneCount++;
+  const a = document.createElement('a');
+  a.className = 'lesson-card';
+  a.href = ls.href;
+  a.innerHTML = `
+    <div class="lesson-num">${ls.n}</div>
+    <div class="lesson-meta">
+      <h3>${ls.title}</h3>
+      <p>${ls.desc}</p>
+    </div>
+    <div class="lesson-right">
+      <span class="tag-pill">${ls.tag}</span>
+      <span class="star-pill">${earned ? '★ ' + bn(earned) + ' / ' + bn(ls.max) : '☆ শুরু করো'}</span>
+    </div>`;
+  pathEl.appendChild(a);
+});
+
+document.getElementById('stDone').textContent = `${bn(doneCount)} / ${bn(LESSONS.length)}`;
+document.getElementById('stStars').textContent = `${bn(starCount)} / ${bn(maxTotal)} ★`;
+document.getElementById('stPct').textContent = `${bn(Math.round((starCount / maxTotal) * 100))}%`;
+
+const drBtn = document.getElementById('openDrawerBtn');
+if (drBtn) {
+  drBtn.addEventListener('click', () => {
+    const fab = document.querySelector('.pt-btn, .drawer-fab, #drawerFab');
+    if (fab) fab.click();
+  });
+}
+</script>
+</body>
+</html>

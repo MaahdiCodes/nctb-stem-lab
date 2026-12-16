@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: অনুক্রম, ধারা ও সমান্তর ধারার n-তম পদ — অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .ctrl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+  .ctrl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #059669; }
+  .formula-ribbon {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;
+    background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 11px 14px;
+    font: 700 16px 'Fredoka', 'Hind Siliguri', sans-serif; color: #065f46; margin-top: 10px;
+  }
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mode-tab {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-tab.on, .mode-tab.on:hover:not(:disabled) {
+    background: #d1fae5; border-color: #059669; color: #065f46;
+  }
+  .compare-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .cmp-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; }
+  .cmp-card h4 { margin: 0 0 6px; font: 700 16px 'Hind Siliguri', sans-serif; color: #047857; }
+  @media (max-width: 640px) { .ctrl-grid, .compare-two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. আগে অনুমান করো: সিঁড়ির ১০০তম ধাপ কত উঁচু?</h2>
+    <p>ধরো একটি অদ্ভুত সিঁড়ির প্রথম ধাপের উচ্চতা <span class="m">5</span> সে.মি., আর প্রতিটি নতুন ধাপ আগের ধাপের চেয়ে ঠিক <span class="m">3</span> সে.মি. বেশি উঁচু: <span class="m">5, 8, 11, 14, ...</span>।</p>
+    <p>১ থেকে ১০০ পর্যন্ত হাতে গুনে না গিয়ে কি এক সেকেন্ডে বলা যাবে <b>১০০তম ধাপের</b> উচ্চতা কত?</p>
+    <div class="compare-two">
+      <div class="cmp-card">
+        <h4>📝 অনুক্রম (Sequence)</h4>
+        <p style="margin:0;font-size:15px">নির্দিষ্ট নিয়মে সাজানো সংখ্যার তালিকা, মাঝে <b>কমা (,)</b> থাকে।<br>যেমন: <span class="m">2, 4, 6, 8, ... , 2n</span></p>
+      </div>
+      <div class="cmp-card">
+        <h4>➕ ধারা (Series)</h4>
+        <p style="margin:0;font-size:15px">অনুক্রমের পদগুলোকে <b>যোগচিহ্ন (+)</b> দিয়ে যুক্ত করলে ধারা হয়।<br>যেমন: <span class="m">2 + 4 + 6 + 8 + ...</span></p>
+      </div>
+    </div>
+    <div class="callout">
+      <b>💡 কেন <span class="m">(n − 1)</span> গুণ করি, <span class="m">n</span> নয়?</b> প্রথম ধাপে দাঁড়িয়ে থাকতে <b>০টি</b> লাফ দিতে হয়! ২য় ধাপে যেতে ১টি লাফ, ৩য় ধাপে ২টি লাফ... তাই <span class="m">n</span>-তম ধাপে পৌঁছাতে ঠিক <b><span class="m">(n − 1)</span>টি</b> সমান লাফ (<span class="m">d</span>) দিতে হয়!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: সমান্তর সিঁড়ি ও n-তম পদ (পৃ. ২৫০–২৫২)</h2>
+    <p>স্লাইডার টেনে প্রথম পদ <span class="m">a</span>, সাধারণ অন্তর <span class="m">d</span> (ধনাত্মক বা ঋণাত্মক!) এবং পদসংখ্যা <span class="m">n</span> বদলাও—দেখো প্রতিটি লাফে কীভাবে <span class="m">Tₙ = a + (n − 1)d</span> তৈরি হয়!</p>
+
+    <div class="mode-tabs" id="presetTabs">
+      <button class="mode-tab on" data-a="5" data-d="3" data-n="7" type="button">৫ + ৮ + ১১ + ...</button>
+      <button class="mode-tab" data-a="2" data-d="-7" data-n="6" type="button">২ − ৫ − ১২ − ১৯ (অনু. ৫)</button>
+      <button class="mode-tab" data-a="8" data-d="3" data-n="8" type="button">৮ + ১১ + ১৪ + ... (অনু. ৬)</button>
+      <button class="mode-tab" data-a="4" data-d="3" data-n="8" type="button">৪ + ৭ + ১০ + ... (অনু. ৭)</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="ctrl-box">
+        <label><span>প্রথম পদ (<span class="m">a</span>)</span><b id="vA">৫</b></label>
+        <input id="slA" type="range" min="-6" max="15" step="1" value="5">
+      </div>
+      <div class="ctrl-box">
+        <label><span>সাধারণ অন্তর (<span class="m">d</span>)</span><b id="vD">+৩</b></label>
+        <input id="slD" type="range" min="-8" max="8" step="1" value="3">
+      </div>
+      <div class="ctrl-box">
+        <label><span>পদ সংখ্যা (<span class="m">n</span>)</span><b id="vN">৭</b></label>
+        <input id="slN" type="range" min="3" max="10" step="1" value="7">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="apSvg" viewBox="0 0 680 260" width="100%" aria-label="সমান্তর ধারার সিঁড়ি ও লাফ চিত্র"></svg>
+    </div>
+
+    <div class="row" style="justify-content:center;gap:10px;margin-top:10px">
+      <button class="btn" id="hopBtn" type="button">🦘 লাফিয়ে দেখাও (T₁ → Tₙ)</button>
+      <button class="btn ghost" id="slowBtn" type="button">🐢 ধীরগতিতে</button>
+    </div>
+
+    <div class="formula-ribbon" id="apRibbon">T₇ = 5 + (7 − 1)×3 = 23</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="apHint">২টি ভিন্ন প্রেসেট বা স্লাইডার পরীক্ষা করো + একবার লাফ অ্যানিমেশন চালাও ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. খাতায় সূত্র ও উদাহরণ (পৃ. ২৫১–২৫২)</h2>
+    <div class="callout">
+      <b>সমান্তর ধারার (Arithmetic Series) মূল সূত্র:</b><br>
+      যদি কোনো ধারার যেকোনো পদ ও তার পূর্ববর্তী পদের পার্থক্য সর্বদা সমান হয়, তাকে <b>সমান্তর ধারা</b> বলে।<br>
+      • প্রথম পদ = <span class="m">a</span>, সাধারণ অন্তর = <span class="m">d = দ্বিতীয় পদ − প্রথম পদ</span><br>
+      • <b><span class="m">n</span>-তম পদ (সাধারণ পদ) = <span class="m">a + (n − 1)d</span></b>
+    </div>
+    <p><b>বইয়ের অনুশীলনী ১৩.১ — প্রশ্ন ৫:</b> <span class="m">2 − 5 − 12 − 19 − ...</span> ধারাটির সাধারণ অন্তর ও ১২তম পদ নির্ণয় করো।</p>
+    <ul>
+      <li>প্রথম পদ <span class="m">a = 2</span>, সাধারণ অন্তর <span class="m">d = −5 − 2 = −7</span>।</li>
+      <li>১২তম পদ <span class="m">= a + (12 − 1)d = 2 + 11 × (−7) = 2 − 77 = −75</span>।</li>
+    </ul>
+    <p><b>বইয়ের অনুশীলনী ১৩.১ — প্রশ্ন ৬:</b> <span class="m">8 + 11 + 14 + 17 + ...</span> ধারাটির কোন পদ <span class="m">392</span>?</p>
+    <ul>
+      <li>ধরি <span class="m">n</span>-তম পদ <span class="m">= 392</span>। এখানে <span class="m">a = 8, d = 11 − 8 = 3</span>।</li>
+      <li><span class="m">8 + (n − 1) × 3 = 392 ⇒ 3(n − 1) = 384 ⇒ n − 1 = 128 ⇒ n = 129</span> তম পদ!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৩.১)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: অনুক্রম ও n-তম পদ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অনুক্রম আসলে একটি ফাংশন!</summary>
+      <p>উচ্চতর গণিত ও রিয়েল অ্যানালাইসিসে অনুক্রম হলো স্বাভাবিক সংখ্যার সেট <span class="m">ℕ = {1, 2, 3, ...}</span> থেকে বাস্তব সংখ্যার সেট <span class="m">ℝ</span>-এ সংজ্ঞায়িত একটি ফাংশন <span class="m">f: ℕ → ℝ</span>, যেখানে <span class="m">f(n) = Tₙ</span>। আর সমান্তর ধারার <span class="m">Tₙ = dn + (a − d)</span> আসলে <span class="m">n</span>-এর একটি <b>রৈখিক (Linear) ফাংশন</b>—যার ঢাল হলো সাধারণ অন্তর <span class="m">d</span>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: বন্ধুকে বুঝিয়ে দাও!</h3>
+      <p>তোমার ছোট ভাই জানতে চাইল: “ভাইয়া, ১০ম পদ বের করতে কেন <span class="m">a + 10d</span> না লিখে <span class="m">a + 9d</span> লিখি?” এক লাইনে নিজের ভাষায় বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ১ম পদ নিজেই a, তাই ২য় থেকে ১০ম পদে যেতে মোট ৯ বার d যোগ করতে হয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'অনুক্রম, ধারা ও সমান্তর ধারার n-তম পদ',
+  tag: 'অধ্যায় ১৩ · পাঠ ১',
+  color: '#059669',
+  maxStars: 4,
+  next: { href: 'lesson-02-ap-sum.html', label: 'পাঠ ২: সমান্তর ধারার সমষ্টি' }
+});
+
+const svg = L.$('#apSvg');
+const slA = L.$('#slA'), slD = L.$('#slD'), slN = L.$('#slN');
+const vA = L.$('#vA'), vD = L.$('#vD'), vN = L.$('#vN');
+const ribbon = L.$('#apRibbon'), hintEl = L.$('#apHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let isSlow = false, explored = 0, didHop = false;
+const ch = M.choreo(() => isSlow);
+let pts = [];
+
+function checkLabStar(){
+  if (explored >= 2 && didHop) {
+    L.star('lab', 'সমান্তর সিঁড়ি ও লাফ অ্যানিমেশন আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি সমান্তর ধারার লাফ-নিয়ম হাতে-কলমে দেখেছ!';
+  }
+}
+
+function drawAP(){
+  ch.clear();
+  const a = +slA.value, d = +slD.value, n = +slN.value;
+  vA.textContent = L.BN(a);
+  vD.textContent = (d >= 0 ? '+' : '−') + L.BN(Math.abs(d));
+  vN.textContent = L.BN(n);
+
+  const terms = [];
+  for (let i = 0; i < n; i++) terms.push(a + i * d);
+  const tn = terms[n - 1];
+  const minV = Math.min(0, ...terms), maxV = Math.max(0, ...terms);
+  const span = Math.max(10, maxV - minV);
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 260, rx: 14, fill: '#f8fafc' }, svg);
+
+  const zeroY = 200 - ((0 - minV) / span) * 140;
+  el('line', { x1: 36, y1: zeroY, x2: 650, y2: zeroY, stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+  const zTxt = el('text', { x: 24, y: zeroY + 4, 'font-size': 12, fill: '#64748b', 'text-anchor': 'end', 'font-weight': 700 }, svg);
+  zTxt.textContent = '0';
+
+  const padL = 52, padR = 36, usableW = 680 - padL - padR;
+  const barW = Math.min(46, (usableW / n) * 0.62);
+  const stepX = usableW / n;
+  pts = [];
+
+  const trailLayer = el('g', {}, svg);
+  const barLayer = el('g', {}, svg);
+  const hopLayer = el('g', {}, svg);
+
+  terms.forEach((val, idx) => {
+    const cx = padL + idx * stepX + stepX / 2;
+    const yTop = 200 - ((val - minV) / span) * 140;
+    const isLast = idx === n - 1;
+    const top = Math.min(yTop, zeroY);
+    const h = Math.max(4, Math.abs(zeroY - yTop));
+    const fill = isLast ? '#059669' : (val >= 0 ? '#34d399' : '#fb7185');
+    const stroke = isLast ? '#065f46' : (val >= 0 ? '#059669' : '#e11d48');
+
+    el('rect', { x: cx - barW / 2, y: top, width: barW, height: h, rx: 7, fill, stroke, 'stroke-width': isLast ? 2.4 : 1.5 }, barLayer);
+
+    const valY = val >= 0 ? top - 8 : top + h + 15;
+    const vt = el('text', { x: cx, y: valY, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: isLast ? '#065f46' : '#1e293b' }, barLayer);
+    vt.textContent = val;
+
+    const nt = el('text', { x: cx, y: 242, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: isLast ? '#047857' : '#64748b' }, barLayer);
+    nt.textContent = `T${idx + 1}`;
+
+    pts.push({ x: cx, y: val >= 0 ? top - 24 : top + h + 26, idx, val });
+  });
+
+  // Draw small jump arches between consecutive bars
+  for (let i = 0; i < n - 1; i++) {
+    const p1 = pts[i], p2 = pts[i + 1];
+    const mx = (p1.x + p2.x) / 2, my = Math.min(p1.y, p2.y) - 18;
+    el('path', {
+      d: `M ${p1.x} ${Math.max(24, Math.min(220, p1.y))} Q ${mx} ${Math.max(12, my)} ${p2.x} ${Math.max(24, Math.min(220, p2.y))}`,
+      fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.5, 'stroke-dasharray': '3 3'
+    }, trailLayer);
+  }
+
+  // Jumper token
+  const jumper = el('g', { id: 'jumper', transform: `translate(${pts[0].x},${Math.max(26, Math.min(215, pts[0].y))})` }, hopLayer);
+  el('circle', { r: 9, fill: '#f59e0b', stroke: '#fff', 'stroke-width': 2.5 }, jumper);
+
+  const dStr = d >= 0 ? `${d}` : `(${d})`;
+  ribbon.innerHTML = `<span>T<sub>${n}</sub> = a + (${n} − 1)d = ${a} + ${n - 1} × ${dStr} = <b>${tn}</b></span><span style="font-size:13.5px;color:#047857">(${L.BN(n - 1)}টি লাফ!)</span>`;
+  svg._trailLayer = trailLayer;
+  svg._jumper = jumper;
+}
+
+function runHop(){
+  ch.clear();
+  const jumper = svg._jumper, trail = svg._trailLayer;
+  if (!jumper || pts.length < 2) return;
+  const stepMs = 340;
+  L.pop();
+  for (let i = 0; i < pts.length - 1; i++) {
+    const from = { x: pts[i].x, y: Math.max(26, Math.min(215, pts[i].y)) };
+    const to = { x: pts[i + 1].x, y: Math.max(26, Math.min(215, pts[i + 1].y)) };
+    ch.at(i * stepMs, () => {
+      M.flyArc(jumper, from, to, {
+        duration: stepMs - 40, arc: -28, trail, color: '#f59e0b', slow: isSlow,
+        onDone: () => {
+          M.spark(svg, to.x, to.y, { color: '#059669', count: 5 });
+          if (i === pts.length - 2) {
+            M.burst(svg, to.x, to.y, { color: '#059669', count: 14 });
+            L.good();
+            didHop = true;
+            checkLabStar();
+          }
+        }
+      });
+    });
+  }
+}
+
+[slA, slD, slN].forEach(s => s.addEventListener('input', () => { explored++; drawAP(); checkLabStar(); }));
+L.$('#presetTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mode-tab');
+  if (!b) return;
+  L.$('#presetTabs').querySelectorAll('.mode-tab').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  slA.value = b.dataset.a; slD.value = b.dataset.d; slN.value = b.dataset.n;
+  explored++;
+  drawAP();
+  checkLabStar();
+});
+L.$('#hopBtn').addEventListener('click', runHop);
+L.$('#slowBtn').addEventListener('click', e => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+});
+drawAP();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> <span class="m">2 − 5 − 12 − 19 − ...</span> সমান্তর ধারাটির ১২তম পদ কত? (অনু. ১৩.১ প্রশ্ন ৫)',
+    ans: -75,
+    hint: 'এখানে a = 2 এবং d = −5 − 2 = −7। সূত্র: a + 11d = 2 + 11×(−7)।',
+    exp: '১২তম পদ = 2 + (12 − 1)(−7) = 2 − 77 = −75।'
+  },
+  {
+    q: '<b>২.</b> <span class="m">8 + 11 + 14 + 17 + ...</span> ধারাটির কোন পদ <span class="m">392</span>? (অনু. ১৩.১ প্রশ্ন ৬ — শুধু পদসংখ্যা লেখো)',
+    ans: 129,
+    hint: '8 + (n − 1)×3 = 392 সমাধান করো: 3(n − 1) = 384।',
+    exp: 'n − 1 = 384 / 3 = 128 ⇒ n = 129 তম পদ।'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">4 + 7 + 10 + 13 + ...</span> ধারাটির কোন পদ <span class="m">301</span>? (অনু. ১৩.১ প্রশ্ন ৭)',
+    ans: 100,
+    hint: 'a = 4, d = 3। 4 + 3(n − 1) = 301 ⇒ 3(n − 1) = 297।',
+    exp: 'n − 1 = 297 / 3 = 99 ⇒ n = 100 তম পদ।'
+  }
+], 'solve', 'n-তম পদের হিসাব দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '<span class="m">5, 8, 11, 14, ...</span> অনুক্রমটির সাধারণ পদ (<span class="m">n</span>-তম পদ) কোনটি? (বইয়ের নমুনা প্রশ্ন ১)',
+    ['3n + 2', '3n − 2', '5n + 3', '2n + 3'],
+    'সঠিক! n = 1 বসালে 3(1) + 2 = 5, n = 2 বসালে 3(2) + 2 = 8 হয়। সূত্র: a + (n−1)d = 5 + 3(n−1) = 3n + 2।',
+    'n = 1 বসালে প্রথম পদ 5 এবং n = 2 বসালে দ্বিতীয় পদ 8 কোন অপশনে মেলে যাচাই করো!'
+  ],
+  [
+    '<span class="m">13 + 20 + 27 + 34 + ... + 111</span> ধারাটির পদসংখ্যা কত? (অনু. ১৩.১ প্রশ্ন ১)',
+    ['15', '14', '16', '18'],
+    'সঠিক! a = 13, d = 7। 13 + 7(n − 1) = 111 ⇒ 7(n − 1) = 98 ⇒ n − 1 = 14 ⇒ n = 15।',
+    'শেষ পদ 111 থেকে প্রথম পদ 13 বিয়োগ করে সাধারণ অন্তর 7 দিয়ে ভাগ করো, তারপর 1 যোগ করতে ভুলো না!'
+  ],
+  [
+    '<span class="m">7 + 13 + 19 + 25 + ...</span> ধারাটির ১৫তম পদ কোনটি? (অনু. ১৩.১ প্রশ্ন ৩)',
+    ['91', '85', '97', '104'],
+    'সঠিক! a = 7, d = 6 ⇒ T₁₅ = 7 + 14 × 6 = 7 + 84 = 91।',
+    '১৫তম পদের জন্য a-এর সাথে কতটি d যোগ করবে? (15 − 1) = 14টি!'
+  ]
+], 'quiz', 'অনুক্রম ও n-তম পদ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'আরেকটু স্পষ্ট করে অন্তত ১টি পূর্ণ বাক্যে বোঝাও কেন (n − 1) বার d যোগ হয়!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 চমৎকার ব্যাখ্যা! ১ম পদেই আমরা <span class="m">a</span>-তে দাঁড়িয়ে থাকি (০টি ধাপ), তাই <span class="m">n</span>-তম পদে যেতে মোট <span class="m">(n − 1)</span>টি ধাপ এগোতে হয়।';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

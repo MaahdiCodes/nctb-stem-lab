@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: স্বাভাবিক সংখ্যার বর্গ ও ঘনের সমষ্টি — অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .n-ctrl {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 11px 16px; margin: 10px 0;
+  }
+  .n-ctrl input[type=range] { flex: 1; min-width: 160px; accent-color: #059669; }
+  .three-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+  .sum-card {
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 13px; text-align: center;
+  }
+  .sum-card .lbl { font: 700 13.5px 'Hind Siliguri', sans-serif; color: #475569; }
+  .sum-card .val { font: 700 24px 'Fredoka', 'Hind Siliguri', sans-serif; color: #059669; margin: 4px 0; }
+  .sum-card .fml { font-size: 13px; color: #64748b; }
+  .mode-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mode-btn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) {
+    background: #d1fae5; border-color: #059669; color: #065f46;
+  }
+  @media (max-width: 640px) { .three-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. গণিতের সবচেয়ে বিস্ময়কর সমতা: <span class="m">1³ + 2³ + 3³ + ... + n³ = (1 + 2 + ... + n)²</span>!</h2>
+    <p>একটু থেমে পরখ করে দেখো তো!</p>
+    <ul>
+      <li><span class="m">n = 2</span>: <span class="m">1³ + 2³ = 1 + 8 = <b>9</b></span>, আর <span class="m">(1 + 2)² = 3² = <b>9</b></span>!</li>
+      <li><span class="m">n = 3</span>: <span class="m">1³ + 2³ + 3³ = 1 + 8 + 27 = <b>36</b></span>, আর <span class="m">(1 + 2 + 3)² = 6² = <b>36</b></span>!</li>
+      <li><span class="m">n = 4</span>: <span class="m">1³ + 2³ + 3³ + 4³ = 1 + 8 + 27 + 64 = <b>100</b></span>, আর <span class="m">(1 + 2 + 3 + 4)² = 10² = <b>100</b></span>!</li>
+    </ul>
+    <p>এটা কি কাকতালীয়? একদমই না! নিচের ল্যাবে দেখো কীভাবে <span class="m">k³</span>-এর প্রতিটি ঘনবস্তুকে ঠিক <span class="m">k</span>টি <span class="m">(k × k)</span> বর্গে ভেঙে একটি নিখুঁত বড় বর্গক্ষেত্রে সাজানো যায়!</p>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: বর্গ ও ঘনের জ্যামিতিক প্রমাণ (পৃ. ২৫৭–২৫৮)</h2>
+    <p>স্লাইডার ঘুরিয়ে <span class="m">n</span> বদলাও (<span class="m">n = 1</span> থেকে <span class="m">6</span>) এবং <b>ঘনের সমষ্টি (<span class="m">Σr³</span>)</b> বনাম <b>বর্গের সমষ্টি (<span class="m">Σr²</span>)</b> দৃশ্য দেখো!</p>
+
+    <div class="mode-row" id="visMode">
+      <button class="mode-btn on" data-m="cube" type="button">🧊 ঘনের বর্গক্ষেত্র জাদু: Σr³ = (Σr)²</button>
+      <button class="mode-btn" data-m="sq" type="button">🧱 বর্গের পিরামিড: Σr² = n(n+1)(2n+1)/6</button>
+    </div>
+
+    <div class="n-ctrl">
+      <label style="font:700 14.5px 'Hind Siliguri',sans-serif;color:#1e293b">পদ সংখ্যা <span class="m">n</span> = <b id="vN" style="color:#059669">৪</b></label>
+      <input id="slN" type="range" min="1" max="6" step="1" value="4">
+      <button class="btn ghost" id="animBtn" type="button">✨ ধাপে ধাপে সাজাও</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="powSvg" viewBox="0 0 680 300" width="100%" aria-label="বর্গ ও ঘনের সমষ্টি জ্যামিতিক চিত্র"></svg>
+    </div>
+
+    <div class="three-grid">
+      <div class="sum-card">
+        <div class="lbl">স্বাভাবিক সমষ্টি (Σr)</div>
+        <div class="val" id="oS1">10</div>
+        <div class="fml">n(n + 1) / 2</div>
+      </div>
+      <div class="sum-card">
+        <div class="lbl">বর্গের সমষ্টি (Σr²)</div>
+        <div class="val" id="oS2">30</div>
+        <div class="fml">n(n + 1)(2n + 1) / 6</div>
+      </div>
+      <div class="sum-card" style="border-color:#059669;background:#ecfdf5">
+        <div class="lbl">ঘনের সমষ্টি (Σr³)</div>
+        <div class="val" id="oS3">100 = 10²</div>
+        <div class="fml">{n(n + 1) / 2}² = (Σr)²</div>
+      </div>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">দুটি মোডই দেখো এবং n বদলে ধাপে ধাপে অ্যানিমেশন চালাও ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. তিনটি সোনার সূত্র ও বোর্ড প্রয়োগ (পৃ. ২৫৭–২৫৮, অনু. ১৩.২ প্রশ্ন ১৪–১৬)</h2>
+    <div class="callout">
+      ১. <b><span class="m">1 + 2 + 3 + ... + n = n(n + 1) / 2</span></b><br>
+      ২. <b><span class="m">1² + 2² + 3² + ... + n² = n(n + 1)(2n + 1) / 6</span></b><br>
+      ৩. <b><span class="m">1³ + 2³ + 3³ + ... + n³ = {n(n + 1) / 2}²</span></b>
+    </div>
+    <p><b>📌 বোর্ড ট্রিক — মাঝখান থেকে শুরু হলে (যেমন <span class="m">8² + 9² + ... + 15²</span>, নমুনা প্রশ্ন ৬-গ):</b></p>
+    <ul>
+      <li>সরাসরি ১ থেকে ১৫-এর সমষ্টি থেকে ১ থেকে ৭-এর সমষ্টি বিয়োগ করো!</li>
+      <li><span class="m">Σ₁¹⁵ r² = (15 × 16 × 31)/6 = 1240</span> এবং <span class="m">Σ₁⁷ r² = (7 × 8 × 15)/6 = 140</span>।</li>
+      <li>সুতরাং <span class="m">8² + 9² + ... + 15² = 1240 − 140 = <b>1100</b></span>!</li>
+    </ul>
+    <p><b>📌 অনুশীলনী ১৩.২ প্রশ্ন ১৪:</b> প্রথম <span class="m">n</span> সংখ্যক স্বাভাবিক সংখ্যার ঘনের সমষ্টি <span class="m">441</span> হলে <span class="m">n</span> ও তাদের সমষ্টি নির্ণয় করো।</p>
+    <ul>
+      <li><span class="m">{n(n + 1)/2}² = 441 = 21² ⇒ <b>n(n + 1)/2 = 21</b></span> (অর্থাৎ স্বাভাবিক সংখ্যার সমষ্টি <b>21</b>!)</li>
+      <li><span class="m">n(n + 1) = 42 = 6 × 7 ⇒ <b>n = 6</b></span>!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৩.২ প্রশ্ন ১৪–১৬ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: বর্গ ও ঘনের সমষ্টি</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: Faulhaber's Formula ও নিকোমাকাসের উপপাদ্য</summary>
+      <p><span class="m">Σr³ = (Σr)²</span> সূত্রটিকে বলা হয় <b>নিকোমাকাসের উপপাদ্য (Nicomachus's Theorem)</b>, যা প্রায় ২,০০০ বছর আগে আবিষ্কৃত! আর যেকোনো ঘাত <span class="m">p</span>-এর জন্য <span class="m">Σ rᵖ</span> বের করার সাধারণ সূত্র হলো <b>Faulhaber's Formula</b> (বার্নোলি সংখ্যা ব্যবহার করে)। যেমন <span class="m">Σ r⁴ = n(n+1)(2n+1)(3n²+3n−1)/30</span>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: বর্গমূল শর্টকাট!</h3>
+      <p>কোনো অঙ্কে যদি দেওয়া থাকে <span class="m">1³ + 2³ + ... + n³ = 225</span>, তাহলে <span class="m">n</span> না বের করেই এক সেকেন্ডে <span class="m">1 + 2 + ... + n</span> কত বলবে? কীভাবে?</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ঘনের সমষ্টি = (স্বাভাবিক সমষ্টি)², তাই শুধু 225-এর বর্গমূল 15 নিলেই..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'স্বাভাবিক সংখ্যার বর্গ ও ঘনের সমষ্টি',
+  tag: 'অধ্যায় ১৩ · পাঠ ৪',
+  color: '#059669',
+  maxStars: 4,
+  prev: { href: 'lesson-03-ap-board-problems.html', label: 'পাঠ ৩: বিশেষ সমস্যা ও অনু. ১৩.১' },
+  next: { href: 'lesson-05-gp-nth-term.html', label: 'পাঠ ৫: গুণোত্তর ধারা ও n-তম পদ' }
+});
+
+const svg = L.$('#powSvg');
+const slN = L.$('#slN'), vN = L.$('#vN');
+const oS1 = L.$('#oS1'), oS2 = L.$('#oS2'), oS3 = L.$('#oS3');
+const hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const COLS = ['#059669', '#0284c7', '#7c3aed', '#ea580c', '#db2777', '#ca8a04'];
+let mode = 'cube', sawModes = new Set(['cube']), didAnim = false;
+const ch = M.choreo(() => false);
+
+function checkStar(){
+  if (sawModes.size >= 2 && didAnim) {
+    L.star('lab', 'বর্গ ও ঘনের জ্যামিতিক প্রমাণ পর্যবেক্ষণ!');
+    hintEl.textContent = '★ অসাধারণ! তুমি Σr³ = (Σr)² এবং Σr² দুটোই চাক্ষুষ দেখেছ!';
+  }
+}
+
+function drawPow(limitK){
+  const n = +slN.value;
+  const kMax = limitK == null ? n : limitK;
+  vN.textContent = L.BN(n);
+  const s1 = n * (n + 1) / 2;
+  const s2 = n * (n + 1) * (2 * n + 1) / 6;
+  const s3 = s1 * s1;
+  oS1.textContent = s1;
+  oS2.textContent = s2;
+  oS3.textContent = `${s3} = ${s1}²`;
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 300, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'cube') {
+    // Draw the (s1 x s1) big square tiled by L-shaped bands of area k^3 = k * (k x k)
+    const sidePx = 224;
+    const x0 = 56, y0 = 40;
+    const u = sidePx / s1;
+
+    el('rect', { x: x0, y: y0, width: sidePx, height: sidePx, fill: '#fff', stroke: '#cbd5e1', 'stroke-width': 2 }, svg);
+
+    for (let k = 1; k <= kMax; k++) {
+      const prev = (k - 1) * k / 2;
+      const cur = k * (k + 1) / 2;
+      const col = COLS[(k - 1) % COLS.length];
+      // L-shaped region: bottom strip (0..cur, prev..cur) + right strip (prev..cur, 0..prev)
+      // Specifically split into k squares of size k x k (for odd k, exact; for even k, one splits in two halves)
+      const g = el('g', {}, svg);
+      // Draw the L-band with clean dashed sub-blocks
+      el('rect', { x: x0, y: y0 + prev * u, width: cur * u, height: k * u, fill: col, opacity: 0.85, stroke: '#fff', 'stroke-width': 1.5 }, g);
+      el('rect', { x: x0 + prev * u, y: y0, width: k * u, height: prev * u, fill: col, opacity: 0.85, stroke: '#fff', 'stroke-width': 1.5 }, g);
+      // Corner square highlight
+      const lblX = x0 + (prev + k / 2) * u;
+      const lblY = y0 + (prev + k / 2) * u + 5;
+      const t = el('text', { x: lblX, y: lblY, 'text-anchor': 'middle', fill: '#fff', 'font-size': Math.max(10, Math.min(15, k * u * 0.45)), 'font-weight': 700 }, g);
+      t.textContent = `${k}³`;
+    }
+
+    // Side length labels
+    const topL = el('text', { x: x0 + sidePx / 2, y: 26, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+    topL.textContent = `পাশের দৈর্ঘ্য = 1+2+...+${n} = ${s1}`;
+    const botL = el('text', { x: x0 + sidePx / 2, y: 286, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#047857' }, svg);
+    botL.textContent = `মোট ক্ষেত্রফল = ${s1} × ${s1} = ${s3}`;
+
+    // Right legend showing each L-band = k³
+    const lx = 324;
+    const hd = el('text', { x: lx, y: 54, 'font-size': 15.5, 'font-weight': 700, fill: '#065f46' }, svg);
+    hd.textContent = 'প্রতিটি রঙিন L-ব্যান্ডের ক্ষেত্রফল = k³:';
+    let running = 0;
+    for (let k = 1; k <= kMax; k++) {
+      running += k * k * k;
+      const ry = 82 + (k - 1) * 32;
+      el('rect', { x: lx, y: ry - 14, width: 18, height: 18, rx: 4, fill: COLS[(k - 1) % COLS.length] }, svg);
+      const tx = el('text', { x: lx + 28, y: ry, 'font-size': 14, 'font-weight': 700, fill: '#334155' }, svg);
+      tx.textContent = `k = ${k}: ক্ষেত্রফল ${k}³ = ${k*k*k}  (মোট = ${running})`;
+    }
+  } else {
+    // Squares pyramid: stacks of k^2 squares side by side
+    const title = el('text', { x: 340, y: 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#065f46' }, svg);
+    title.textContent = `বর্গের সমষ্টি: 1² + 2² + ... + ${n}² = ${s2}`;
+    const gap = 14;
+    const totalUnitW = n * (n + 1) / 2;
+    const cell = Math.min(26, (580 - (n - 1) * gap) / totalUnitW);
+    let curX = 48;
+    const baseY = 248;
+
+    for (let k = 1; k <= kMax; k++) {
+      const col = COLS[(k - 1) % COLS.length];
+      const w = k * cell;
+      for (let r = 0; r < k; r++) {
+        for (let c = 0; c < k; c++) {
+          el('rect', {
+            x: curX + c * cell, y: baseY - (r + 1) * cell,
+            width: cell - 1.5, height: cell - 1.5, rx: 3,
+            fill: col, opacity: 0.88
+          }, svg);
+        }
+      }
+      const lb = el('text', { x: curX + w / 2, y: baseY + 22, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: col }, svg);
+      lb.textContent = `${k}²=${k*k}`;
+      curX += w + gap;
+    }
+    const fml = el('text', { x: 340, y: 290, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#334155' }, svg);
+    fml.textContent = `সূত্র: n(n+1)(2n+1)/6 = ${n}×${n+1}×${2*n+1} / 6 = ${s2}`;
+  }
+}
+
+function runAnim(){
+  ch.clear();
+  const n = +slN.value;
+  L.pop();
+  for (let k = 1; k <= n; k++) {
+    ch.at((k - 1) * 380, () => {
+      drawPow(k);
+      M.spark(svg, 170, 150, { color: COLS[(k - 1) % COLS.length], count: 7 });
+      if (k === n) {
+        M.burst(svg, 220, 150, { color: '#059669', count: 14 });
+        L.good();
+        didAnim = true;
+        checkStar();
+      }
+    });
+  }
+}
+
+L.$('#visMode').addEventListener('click', e => {
+  const b = e.target.closest('.mode-btn');
+  if (!b) return;
+  ch.clear();
+  L.$('#visMode').querySelectorAll('.mode-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.m;
+  sawModes.add(mode);
+  drawPow();
+  checkStar();
+});
+slN.addEventListener('input', () => { ch.clear(); drawPow(); });
+L.$('#animBtn').addEventListener('click', runAnim);
+drawPow();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> প্রথম <span class="m">n</span> সংখ্যক স্বাভাবিক সংখ্যার ঘনের সমষ্টি <span class="m">441</span> হলে <span class="m">n</span>-এর মান কত? (অনু. ১৩.২ প্রশ্ন ১৪)',
+    ans: 6,
+    hint: '{n(n + 1)/2}² = 441 ⇒ n(n + 1)/2 = 21 ⇒ n(n + 1) = 42।',
+    exp: 'n(n + 1) = 42 = 6 × 7 ⇒ n = 6 (এবং প্রথম ৬টি সংখ্যার সমষ্টি = 21)।'
+  },
+  {
+    q: '<b>২.</b> <span class="m">1² + 2² + 3² + ... + 10²</span> = কত?',
+    ans: 385,
+    hint: 'সূত্র: n(n + 1)(2n + 1)/6-এ n = 10 বসাও ⇒ (10 × 11 × 21)/6।',
+    exp: '(10 × 11 × 21) / 6 = 2310 / 6 = 385।'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">8² + 9² + 10² + ... + 15²</span> = কত? (বইয়ের নমুনা প্রশ্ন ৬-গ)',
+    ans: 1100,
+    hint: '(1²+...+15²) − (1²+...+7²) = 1240 − 140।',
+    exp: 'Σ₁¹⁵ r² = (15×16×31)/6 = 1240; Σ₁⁷ r² = (7×8×15)/6 = 140। বিয়োগফল = 1240 − 140 = 1100।'
+  }
+], 'solve', 'বর্গ ও ঘনের সমষ্টি দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'প্রথম <span class="m">n</span> সংখ্যক স্বাভাবিক সংখ্যার ঘনের সমষ্টি <span class="m">225</span> হলে, ওই সংখ্যাগুলোর সমষ্টি (<span class="m">1 + 2 + ... + n</span>) কত? (অনু. ১৩.২ প্রশ্ন ১৫-এর ধারণা)',
+    ['15', '25', '5', '45'],
+    'সঠিক! যেহেতু Σr³ = (Σr)², তাই Σr = √225 = 15 (যেখানে n = 5)!',
+    'ঘনের সমষ্টি সবসময় স্বাভাবিক সংখ্যার সমষ্টির বর্গ! তাই 225-এর বর্গমূল নাও!'
+  ],
+  [
+    '<span class="m">1³ + 2³ + 3³ + ... + n³ = 210</span>? না, <span class="m">n = 10</span> হলে <span class="m">1³ + 2³ + ... + 10³</span>-এর মান কত?',
+    ['3025', '385', '550', '2025'],
+    'সঠিক! 1+2+...+10 = 55 ⇒ ঘনের সমষ্টি = 55² = 3025!',
+    'আগে 1 + 2 + ... + 10 = 10×11/2 = 55 বের করো, তারপর তাকে বর্গ (55²) করো!'
+  ],
+  [
+    'একটি স্কুলে SSC ফল প্রকাশে দুপুর ১:১৫-এ ১ জন (<span class="m">1³</span>), ১:২০-এ ৮ জন (<span class="m">2³</span>), ১:২৫-এ ২৭ জন (<span class="m">3³</span>)... জানতে পারল। ২:১০ মিনিটে (<span class="m">n = 12</span>) মোট কতজন ফল জেনেছে? (অনু. ১৩.২ সৃজনশীল ১৭)',
+    ['6084 জন', '1728 জন', '3025 জন', '78 জন'],
+    'সঠিক! ২:১০ মিনিটে ১২তম ধাপ: শুধু ওই ধাপে 12³ = 1728 জন, আর মোট = {12×13/2}² = 78² = 6084 জন!',
+    'মোট জানতে চাওয়া হয়েছে: Σ₁¹² r³ = (12 × 13 / 2)² = 78² হিসাব করো!'
+  ]
+], 'quiz', 'বর্গ ও ঘন সমষ্টি কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'আরেকটু স্পষ্ট করে বর্গমূলের কারণটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! যেহেতু <span class="m">Σr³ = (Σr)²</span>, তাই ঘনের সমষ্টি <span class="m">225</span> হলে তার বর্গমূল <span class="m">√225 = 15</span>-ই হলো <span class="m">1 + 2 + ... + n</span>!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

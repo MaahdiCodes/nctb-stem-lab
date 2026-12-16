@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সমান্তর ধারার বিশেষ সমস্যা ও বোর্ড শর্টকাট — অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .prob-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .prob-tab {
+    padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .prob-tab.on, .prob-tab.on:hover:not(:disabled) {
+    background: #d1fae5; border-color: #059669; color: #065f46;
+  }
+  .step-panel {
+    background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 16px;
+    padding: 13px 16px; margin-top: 10px; font-size: 15.5px; color: #064e3b;
+  }
+  .trick-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 12px 0; }
+  .trick-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; }
+  .trick-card h4 { margin: 0 0 6px; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #047857; }
+  @media (max-width: 640px) { .trick-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. বোর্ড পরীক্ষার প্রিয় ধাঁধা: <span class="m">a</span> আর <span class="m">d</span> না জেনেই সমষ্টি!</h2>
+    <p>ধরো তোমাকে বলা হলো: <i>“কোনো সমান্তর ধারার ১২তম পদ <span class="m">77</span>। ধারাটির প্রথম ২৩টি পদের সমষ্টি কত?”</i> (অনুশীলনী ১৩.১, প্রশ্ন ১৩)</p>
+    <p>প্রথম দেখায় মনে হবে—অসম্ভব! সমীকরণ মাত্র একটা (<span class="m">a + 11d = 77</span>), অজানা চলক দুটো (<span class="m">a</span> ও <span class="m">d</span>)! কিন্তু জাদুটা দেখো:</p>
+    <div class="callout">
+      <b>⚡ মধ্যপদ শর্টকাট (Middle-Term Magic):</b><br>
+      <span class="m">S₂₃ = (23 / 2){2a + 22d} = (23 / 2) × 2(a + 11d) = <b>23 × T₁₂</b> = 23 × 77 = <b>1771</b></span>!<br>
+      যেকোনো বিজোড় সংখ্যক পদের সমষ্টি = <b>পদসংখ্যা × ঠিক মাঝের পদ</b>! কারণ ঠিক মাঝের পদের বাম ও ডানের জোড়াগুলোর গড় সবসময় মাঝের পদের সমান হয়!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: মধ্যপদ ভারসাম্য ও বোর্ডের ৪টি বিশেষ টাইপ (পৃ. ২৫৫–২৫৬)</h2>
+    <p>নিচের ৪টি বোর্ড-ফেভারিট সমস্যার ট্যাব চাপো এবং <b>“▶ ধাপে ধাপে দেখাও”</b> চালিয়ে জ্যামিতিক ও বীজগাণিতিক ভারসাম্যটা চোখের সামনে দেখো!</p>
+
+    <div class="prob-tabs" id="probTabs">
+      <button class="prob-tab on" data-idx="0" type="button">১. মধ্যপদ জাদু (প্রশ্ন ১৩–১৪)</button>
+      <button class="prob-tab" data-idx="1" type="button">২. m-তম = n, n-তম = m (প্রশ্ন ৮)</button>
+      <button class="prob-tab" data-idx="2" type="button">৩. Sₘ = n, Sₙ = m (প্রশ্ন ২০)</button>
+      <button class="prob-tab" data-idx="3" type="button">৪. অনু. ১৩.১ প্রশ্ন ২৪ (l², k²)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="specSvg" viewBox="0 0 680 265" width="100%" aria-label="সমান্তর ধারার বিশেষ সমস্যা ভিজুয়ালাইজার"></svg>
+    </div>
+
+    <div class="row" style="justify-content:center;gap:10px;margin-top:10px">
+      <button class="btn" id="playBtn" type="button">▶ ধাপে ধাপে দেখাও</button>
+      <button class="btn ghost" id="slowBtn" type="button">🐢 ধীরগতিতে</button>
+    </div>
+
+    <div class="step-panel" id="stepPanel">ট্যাব বেছে “▶ ধাপে ধাপে দেখাও” বোতামে চাপ দাও!</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৩টি বিশেষ টাইপ পর্যবেক্ষণ করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. অনুশীলনী ১৩.১-এর মাস্টার শর্টকাট ছক (পৃ. ২৫৫–২৫৬)</h2>
+    <div class="trick-grid">
+      <div class="trick-card">
+        <h4>⚖️ টাইপ A: k-তম পদ দেওয়া থাকলে (২k−১) পদের সমষ্টি</h4>
+        <p style="margin:0;font-size:14.5px">• প্রশ্ন ১৩: <span class="m">T₁₂ = 77 ⇒ S₂₃ = 23 × 77 = 1771</span><br>• প্রশ্ন ১৪: <span class="m">T₁₆ = −20 ⇒ S₃₁ = 31 × (−20) = −620</span><br>• নমুনা প্রশ্ন ৬(ঘ): <span class="m">T₁₇ = 43 ⇒ S₃₃ = 33 × 43 = 1419</span></p>
+      </div>
+      <div class="trick-card">
+        <h4>🔄 টাইপ B: <span class="m">Tₘ = n</span> এবং <span class="m">Tₙ = m</span> হলে (প্রশ্ন ৮)</h4>
+        <p style="margin:0;font-size:14.5px">বিয়োগ করলে <span class="m">(m − n)d = n − m ⇒ <b>d = −1</b></span>।<br>তাই <span class="m">Tₘ₊ₙ = Tₘ + n·d = n + n(−1) = <b>0</b></span>! (কিংবা <span class="m">Tₚ = m + n − p</span>)</p>
+      </div>
+      <div class="trick-card">
+        <h4>🧱 টাইপ C: সমষ্টি দেওয়া থাকলে পদসংখ্যা <span class="m">n</span> (প্রশ্ন ১৫–১৬)</h4>
+        <p style="margin:0;font-size:14.5px">প্রশ্ন ১৫: <span class="m">9 + 7 + 5 + ...</span>-এর <span class="m">n</span> পদের সমষ্টি <span class="m">−144</span>:<br><span class="m">(n/2){18 − 2(n−1)} = −144 ⇒ n² − 10n − 144 = 0 ⇒ (n−18)(n+8)=0 ⇒ <b>n = 18</b></span>!</p>
+      </div>
+      <div class="trick-card">
+        <h4>🎯 টাইপ D: অনু. ১৩.১ প্রশ্ন ১৯ ও ২০</h4>
+        <p style="margin:0;font-size:14.5px">• প্রশ্ন ১৯: <span class="m">S₁₂ = 144, S₂₀ = 560 ⇒ a = 1, d = 2</span> ⇒ প্রথম ৬ পদের সমষ্টি <span class="m">= 36</span>? (সতর্কতা: বইয়ের ১৯নং প্রশ্ন হলো <span class="m">S₁₂=144, S₂₀=560</span> হলে প্রথম ৬ পদের সমষ্টি <span class="m">S₆ = 36</span>; আর <span class="m">Sₘ = Sₙ</span> হলে <span class="m">Sₘ₊ₙ = 0</span>!)<br>• প্রশ্ন ২০: <span class="m">Sₘ = n, Sₙ = m ⇒ Sₘ₊ₙ = −(m + n)</span>!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৩.১)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: বিশেষ বোর্ড সমস্যা</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মধ্যপদ ও প্রতিসমতা (Symmetry)</summary>
+      <p>সমান্তর ধারার পদগুলো সংখ্যা-রেখায় সমদূরত্বে থাকে। ফলে <span class="m">T₁ + T₂₃ = T₂ + T₂₂ = ... = 2·T₁₂</span>। এই <b>প্রতিসম গড় (Symmetric Mean)</b> নীতিই পরিসংখ্যানে সুষম বিন্যাসের গড় = মধ্যক হওয়ার মূল কারণ, আর সমাকলনে (Integration) Simpson's Rule-এর ভিত্তি!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">a</span> আর <span class="m">d</span> ছাড়াই সমষ্টি!</h3>
+      <p>বন্ধুকে কীভাবে বোঝাবে যে কোনো সমান্তর ধারার ১৭তম পদ ৪৩ জানলেই (আলাদা করে <span class="m">a, d</span> না জেনেও) প্রথম ৩৩ পদের সমষ্টি ৩৩ × ৪৩ বের করা যায়?</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ৩৩টি পদের ঠিক মাঝের পদটি হলো ১৭তম পদ, আর ২a + ৩২d = ২(a + ১৬d)..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সমান্তর ধারার বিশেষ সমস্যা ও বোর্ড শর্টকাট',
+  tag: 'অধ্যায় ১৩ · পাঠ ৩',
+  color: '#059669',
+  maxStars: 4,
+  prev: { href: 'lesson-02-ap-sum.html', label: 'পাঠ ২: সমান্তর ধারার সমষ্টি' },
+  next: { href: 'lesson-04-squares-cubes.html', label: 'পাঠ ৪: বর্গ ও ঘনের সমষ্টি' }
+});
+
+const svg = L.$('#specSvg');
+const panel = L.$('#stepPanel');
+const hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const CASES = [
+  {
+    title: 'মধ্যপদ ভারসাম্য: T₁₂ = 77 ⇒ S₂₃ = 23 × 77 = 1771',
+    steps: [
+      'ধাপ ১: দেওয়া আছে, ১২তম পদ T₁₂ = a + 11d = 77। (a ও d আলাদা করে জানার দরকার নেই!)',
+      'ধাপ ২: ২৩ পদের সমষ্টি S₂₃ = (23/2){2a + (23−1)d} = (23/2)(2a + 22d)।',
+      'ধাপ ৩: ২ কমন নাও! S₂₃ = (23/2) × 2(a + 11d) = 23(a + 11d) = 23 × 77 = 1771!'
+    ],
+    draw(s, step){
+      // Draw seesaw / symmetric pairs around T12
+      const cx = 340, cy = 152;
+      el('polygon', { points: `${cx-22},${cy+55} ${cx+22},${cy+55} ${cx},${cy+8}`, fill: '#059669' }, s);
+      el('line', { x1: 80, y1: cy + 8, x2: 600, y2: cy + 8, stroke: '#0f172a', 'stroke-width': 4, 'stroke-linecap': 'round' }, s);
+      // Center badge T12
+      el('rect', { x: cx - 44, y: cy - 42, width: 88, height: 38, rx: 10, fill: '#059669' }, s);
+      const tMid = el('text', { x: cx, y: cy - 18, 'text-anchor': 'middle', fill: '#fff', 'font-size': 14, 'font-weight': 700 }, s);
+      tMid.textContent = 'T₁₂ = 77';
+      // Symmetric pairs
+      const pairs = [
+        { l: 'T₁', r: 'T₂₃', dx: 230, c: '#0ea5e9' },
+        { l: 'T₂', r: 'T₂₂', dx: 162, c: '#8b5cf6' },
+        { l: 'T₁₁', r: 'T₁₃', dx: 92, c: '#f59e0b' }
+      ];
+      pairs.forEach((p, i) => {
+        const show = step >= i;
+        const op = show ? 1 : 0.25;
+        el('circle', { cx: cx - p.dx, cy: cy - 12, r: 19, fill: p.c, opacity: op }, s);
+        const tl = el('text', { x: cx - p.dx, y: cy - 7, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12.5, 'font-weight': 700, opacity: op }, s);
+        tl.textContent = p.l;
+        el('circle', { cx: cx + p.dx, cy: cy - 12, r: 19, fill: p.c, opacity: op }, s);
+        const tr = el('text', { x: cx + p.dx, y: cy - 7, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12.5, 'font-weight': 700, opacity: op }, s);
+        tr.textContent = p.r;
+        if (show) {
+          el('path', { d: `M ${cx - p.dx} ${cy - 34} Q ${cx} ${42 - i * 10} ${cx + p.dx} ${cy - 34}`, fill: 'none', stroke: p.c, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, s);
+        }
+      });
+      const cap = el('text', { x: cx, y: 238, 'text-anchor': 'middle', fill: '#065f46', 'font-size': 15, 'font-weight': 700 }, s);
+      cap.textContent = step >= 2 ? 'প্রতিটি জোড়ার যোগফল = 2 × T₁₂ ⇒ S₂₃ = 23 × 77 = 1771 ✓' : 'বাম-ডান প্রতিটি জোড়ার গড় = ঠিক মাঝের পদ T₁₂!';
+    }
+  },
+  {
+    title: 'প্রশ্ন ৮: m-তম পদ = n এবং n-তম পদ = m ⇒ (m + n)-তম পদ = 0',
+    steps: [
+      'ধাপ ১: a + (m − 1)d = n ... (i) এবং a + (n − 1)d = m ... (ii)।',
+      'ধাপ ২: (i) − (ii) করে পাই: (m − n)d = n − m = −(m − n) ⇒ d = −1!',
+      'ধাপ ৩: (m + n)-তম পদ = a + (m + n − 1)d = {a + (m − 1)d} + n·d = n + n(−1) = 0!'
+    ],
+    draw(s, step){
+      // Example m=3, n=7 -> T3=7, T7=3, d=-1, T10=0
+      const vals = [9,8,7,6,5,4,3,2,1,0];
+      el('line', { x1: 50, y1: 205, x2: 630, y2: 205, stroke: '#94a3b8', 'stroke-width': 1.5 }, s);
+      vals.forEach((v, i) => {
+        const x = 75 + i * 58;
+        const y = 205 - v * 15;
+        const isM = i === 2, isN = i === 6, isZero = i === 9;
+        const col = isZero ? '#dc2626' : (isM || isN ? '#059669' : '#64748b');
+        const show = step >= 2 || !isZero;
+        el('circle', { cx: x, cy: y, r: (isM || isN || isZero) ? 10 : 6, fill: col, opacity: show ? 1 : 0.2 }, s);
+        if (i < 9) el('line', { x1: x, y1: y, x2: 75 + (i + 1) * 58, y2: 205 - vals[i + 1] * 15, stroke: '#94a3b8', 'stroke-width': 2 }, s);
+        const lb = el('text', { x, y: 224, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#334155', 'font-weight': 700 }, s);
+        lb.textContent = isM ? 'T₃(m)' : (isN ? 'T₇(n)' : (isZero ? 'T₁₀(m+n)' : `T${i+1}`));
+        if (isM || isN || (isZero && step >= 2)) {
+          const vl = el('text', { x, y: y - 15, 'text-anchor': 'middle', 'font-size': 13, fill: col, 'font-weight': 700 }, s);
+          vl.textContent = isM ? '7 (=n)' : (isN ? '3 (=m)' : '0 ✓');
+        }
+      });
+      const h = el('text', { x: 340, y: 38, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#065f46' }, s);
+      h.textContent = step >= 1 ? 'প্রতি ধাপে ঠিক ১ করে কমছে (d = −1), তাই (m + n)-তম পদে মান শূন্য!' : 'উদাহরণ: T₃ = 7 এবং T₇ = 3 হলে রেখাটি নিচের দিকে নামে';
+    }
+  },
+  {
+    title: 'প্রশ্ন ২০: প্রথম m পদের সমষ্টি n এবং n পদের সমষ্টি m ⇒ Sₘ₊ₙ = −(m + n)',
+    steps: [
+      'ধাপ ১: (m/2){2a+(m−1)d} = n ⇒ 2a + (m−1)d = 2n/m; এবং 2a + (n−1)d = 2m/n।',
+      'ধাপ ২: বিয়োগ করে (m − n)d = 2(n² − m²)/(mn) ⇒ d = −2(m + n)/(mn)।',
+      'ধাপ ৩: Sₘ₊ₙ = ((m+n)/2){2a+(m−1)d + n·d} = ((m+n)/2){2n/m − 2(m+n)/m} = −(m + n)!'
+    ],
+    draw(s, step){
+      const boxes = [
+        { x: 42, y: 68, w: 180, h: 118, bg: '#ecfdf5', bd: '#059669', t1: 'দেওয়া আছে', t2: 'Sₘ = n,  Sₙ = m', show: true },
+        { x: 252, y: 68, w: 180, h: 118, bg: '#fef3c7', bd: '#d97706', t1: 'অন্তর d বের করো', t2: 'd = −2(m+n)/(mn)', show: step >= 1 },
+        { x: 462, y: 68, w: 180, h: 118, bg: '#fee2e2', bd: '#dc2626', t1: 'চূড়ান্ত ফল', t2: 'Sₘ₊ₙ = −(m + n) ✓', show: step >= 2 }
+      ];
+      boxes.forEach((b, i) => {
+        const op = b.show ? 1 : 0.28;
+        el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 14, fill: b.bg, stroke: b.bd, 'stroke-width': 2.2, opacity: op }, s);
+        const l1 = el('text', { x: b.x + b.w / 2, y: b.y + 44, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1e293b', opacity: op }, s);
+        l1.textContent = b.t1;
+        const l2 = el('text', { x: b.x + b.w / 2, y: b.y + 82, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: b.bd, opacity: op }, s);
+        l2.textContent = b.t2;
+        if (i < 2) {
+          const ar = el('text', { x: b.x + b.w + 15, y: b.y + 66, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#059669', opacity: boxes[i + 1].show ? 1 : 0.25 }, s);
+          ar.textContent = '→';
+        }
+      });
+      const note = el('text', { x: 340, y: 226, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#334155' }, s);
+      note.textContent = 'যাচাই: m = 2, n = 3 হলে S₂ = 3, S₃ = 2 ⇒ T₃ = −1, T₁ = 2, T₂ = 1, T₄ = −3, T₅ = −5 ⇒ S₅ = −5 = −(2+3)!';
+    }
+  },
+  {
+    title: 'প্রশ্ন ২৪ (সৃজনশীল): l-তম পদ = l² এবং k-তম পদ = k²',
+    steps: [
+      'ধাপ ১: a + (l − 1)d = l² এবং a + (k − 1)d = k²। বিয়োগ: (l − k)d = l² − k² ⇒ d = l + k!',
+      'ধাপ ২: (l + k)-তম পদ = a + (l + k − 1)d = l² + k(l + k) = l² + lk + k²।',
+      'ধাপ ৩: Sₗ₊ₖ = ((l+k)/2){a + Tₗ₊ₖ} = ((l+k)/2){(l+k−lk) + (l²+lk+k²)} = ((l+k)/2)(l² + k² + l + k) ✓'
+    ],
+    draw(s, step){
+      const rows = [
+        { y: 55, txt: '১) (l − k)d = l² − k² = (l − k)(l + k)  ⇒  d = l + k', bg: '#ecfdf5', c: '#065f46', show: true },
+        { y: 118, txt: '২) Tₗ₊ₖ = Tₗ + k·d = l² + k(l + k) = l² + lk + k²', bg: '#e0f2fe', c: '#075985', show: step >= 1 },
+        { y: 181, txt: '৩) Sₗ₊ₖ = ((l + k)/2)(l² + k² + l + k)  [প্রমাণিত!]', bg: '#fef3c7', c: '#92400e', show: step >= 2 }
+      ];
+      rows.forEach(r => {
+        const op = r.show ? 1 : 0.25;
+        el('rect', { x: 46, y: r.y, width: 588, height: 48, rx: 12, fill: r.bg, stroke: r.c, 'stroke-width': 1.8, opacity: op }, s);
+        const t = el('text', { x: 340, y: r.y + 30, 'text-anchor': 'middle', 'font-size': 15.5, 'font-weight': 700, fill: r.c, opacity: op }, s);
+        t.textContent = r.txt;
+      });
+    }
+  }
+];
+
+let curIdx = 0, isSlow = false;
+const seen = new Set([0]);
+const ch = M.choreo(() => isSlow);
+
+function renderCase(step){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+  CASES[curIdx].draw(svg, step);
+  panel.innerHTML = `<b>${CASES[curIdx].title}</b><br>${CASES[curIdx].steps[step]}`;
+}
+
+function playCase(){
+  ch.clear();
+  L.pop();
+  renderCase(0);
+  ch.at(900, () => { renderCase(1); M.spark(svg, 340, 120, { color: '#059669', count: 8 }); });
+  ch.at(1900, () => {
+    renderCase(2);
+    M.burst(svg, 340, 130, { color: '#059669', count: 14 });
+    L.good();
+    seen.add(curIdx);
+    if (seen.size >= 3) {
+      L.star('lab', 'সমান্তর ধারার বিশেষ বোর্ড কৌশল আয়ত্ত!');
+      hintEl.textContent = '★ চমৎকার! তুমি বোর্ডের গুরুত্বপূর্ণ বিশেষ টাইপগুলো দেখেছ!';
+    }
+  });
+}
+
+L.$('#probTabs').addEventListener('click', e => {
+  const b = e.target.closest('.prob-tab');
+  if (!b) return;
+  ch.clear();
+  L.$('#probTabs').querySelectorAll('.prob-tab').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curIdx = +b.dataset.idx;
+  seen.add(curIdx);
+  renderCase(2);
+  if (seen.size >= 3) {
+    L.star('lab', 'সমান্তর ধারার বিশেষ বোর্ড কৌশল আয়ত্ত!');
+    hintEl.textContent = '★ চমৎকার! তুমি বোর্ডের গুরুত্বপূর্ণ বিশেষ টাইপগুলো দেখেছ!';
+  }
+});
+L.$('#playBtn').addEventListener('click', playCase);
+L.$('#slowBtn').addEventListener('click', e => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+});
+renderCase(0);
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> কোনো সমান্তর ধারার ১৬তম পদ <span class="m">−20</span> হলে, এর প্রথম ৩১টি পদের সমষ্টি কত? (অনু. ১৩.১ প্রশ্ন ১৪)',
+    ans: -620,
+    hint: '৩১টি পদের ঠিক মাঝের পদ হলো ১৬তম পদ! তাই S₃₁ = 31 × T₁₆।',
+    exp: 'S₃₁ = (31/2)(2a + 30d) = 31(a + 15d) = 31 × (−20) = −620।'
+  },
+  {
+    q: '<b>২.</b> <span class="m">2 + 4 + 6 + 8 + ...</span> ধারাটির প্রথম <span class="m">n</span> পদের সমষ্টি <span class="m">2550</span> হলে, <span class="m">n</span>-এর মান কত? (অনু. ১৩.১ প্রশ্ন ১৬)',
+    ans: 50,
+    hint: '2 + 4 + ... + 2n = n(n + 1) = 2550। পরপর দুটি কোন সংখ্যার গুণফল 2550? (50 × 51!)',
+    exp: 'n(n + 1) = 2550 ⇒ n² + n − 2550 = 0 ⇒ (n + 51)(n − 50) = 0 ⇒ n = 50।'
+  },
+  {
+    q: '<b>৩.</b> একটি সমান্তর ধারার ১৭তম পদ <span class="m">43</span> হলে প্রথম ৩৩টি পদের সমষ্টি কত? (বইয়ের নমুনা প্রশ্ন ৬-ঘ)',
+    ans: 1419,
+    hint: 'S₃₃ = (33/2)(2a + 32d) = 33(a + 16d) = 33 × 43।',
+    exp: 'S₃₃ = 33 × 43 = 1419।'
+  }
+], 'solve', 'বিশেষ সমস্যার সমাধান দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'কোনো সমান্তর ধারার <span class="m">m</span>-তম পদ <span class="m">n</span> এবং <span class="m">n</span>-তম পদ <span class="m">m</span> হলে, <span class="m">(m + n)</span>-তম পদ কত? (অনু. ১৩.১ প্রশ্ন ৮)',
+    ['0', 'm + n', '−(m + n)', '1'],
+    'সঠিক! সাধারণ অন্তর d = −1 হয়, ফলে Tₘ₊ₙ = Tₘ + n·d = n − n = 0।',
+    'দুটো সমীকরণ বিয়োগ করে আগে d বের করো: (m − n)d = n − m ⇒ d = −1।'
+  ],
+  [
+    '<span class="m">9 + 7 + 5 + ...</span> ধারাটির প্রথম <span class="m">n</span> সংখ্যক পদের সমষ্টি <span class="m">−144</span> হলে, <span class="m">n</span> = কত? (অনু. ১৩.১ প্রশ্ন ১৫)',
+    ['18', '16', '20', '12'],
+    'সঠিক! a = 9, d = −2 ⇒ (n/2){18 − 2(n−1)} = −144 ⇒ n(10 − n) = −144 ⇒ n² − 10n − 144 = 0 ⇒ n = 18।',
+    'n(10 − n) = −144 সমীকরণে অপশনগুলো বসিয়ে যাচাই করে নাও: 18 × (−8) = কত?'
+  ],
+  [
+    'কোনো সমান্তর ধারার প্রথম <span class="m">m</span> পদের সমষ্টি <span class="m">n</span> এবং প্রথম <span class="m">n</span> পদের সমষ্টি <span class="m">m</span> হলে, প্রথম <span class="m">(m + n)</span> পদের সমষ্টি কত? (অনু. ১৩.১ প্রশ্ন ২০)',
+    ['−(m + n)', 'm + n', '0', 'mn'],
+    'সঠিক! বিখ্যাত বোর্ড প্রমাণ: Sₘ₊ₙ = −(m + n)।',
+    'মনে করো m = 1, n = 2: S₁ = 2 ⇒ T₁ = 2; S₂ = 1 ⇒ T₂ = −1 ⇒ d = −3 ⇒ T₃ = −4 ⇒ S₃ = 2−1−4 = −3 = −(1+2)!'
+  ]
+], 'quiz', 'বিশেষ সমান্তর ধারা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'আরেকটু স্পষ্ট করে মধ্যপদের সাথে (2a + 32d)-এর সম্পর্কটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! <span class="m">S₃₃ = (33/2)(2a + 32d) = 33(a + 16d) = 33 × T₁₇</span>—তাই আলাদা করে <span class="m">a</span> বা <span class="m">d</span> জানার প্রয়োজনই পড়ে না!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>
