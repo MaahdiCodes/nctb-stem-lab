@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: ছেদক ও স্পর্শক (উপপাদ্য ২৫ ও ২৬) — অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #dc2626; }
+  .readout {
+    background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #7f1d1d;
+  }
+  .card-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+  .c3 { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 15px; padding: 12px; }
+  .c3 b { display: block; font: 700 15px 'Hind Siliguri', sans-serif; color: #b91c1c; margin-bottom: 4px; }
+  .c3 p { margin: 0; font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) { .sl-grid, .card-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৪ · পৃ. ১৬৩–১৬৫ · উপপাদ্য ২৫ ও ২৬</span>
+  <h1>ছেদক ও স্পর্শক (Secant &amp; Tangent)</h1>
+  <p>সমতলে একটি বৃত্ত ও একটি সরলরেখার সর্বোচ্চ <b>২টি</b> সাধারণ বিন্দু থাকতে পারে। ২টি বিন্দুতে কাটলে রেখাটি <b>ছেদক (Secant)</b>, আর ঠিক <b>১টি ও কেবল ১টি</b> বিন্দুতে ছুঁয়ে গেলে সেটি <b>স্পর্শক (Tangent)</b>! স্পর্শকের সাথে ব্যাসার্ধের সম্পর্কই হলো অধ্যায় ৮-এর অন্যতম সেরা অস্ত্র।</p>
+
+  <div class="predict">
+    <b>🤔 অনুমান করো:</b> বৃত্তের বাইরের কোনো বিন্দু <span class="m">P</span> থেকে বৃত্তটিতে সর্বোচ্চ কয়টি স্পর্শক আঁকা যায়, এবং বৃত্তের ভেতরের কোনো বিন্দু থেকে কয়টি?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr20">বাইরে থেকে ২টি, ভেতর থেকে ০টি!</button>
+      <button class="btn ghost" id="pr11">উভয় ক্ষেত্রেই ১টি করে</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b91c1c"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ ল্যাব: স্পর্শক ⊥ ব্যাসার্ধ (উপ. ২৫) ও PA = PB (উপ. ২৬)</h2>
+  <p>ব্যাসার্ধ <span class="m">r</span> এবং কেন্দ্র থেকে বহিঃস্থ বিন্দু <span class="m">P</span>-এর দূরত্ব <span class="m">OP</span> পরিবর্তন করে দেখো—<span class="m">∠OAP = ∠OBP = 90°</span> হওয়ায় পিথাগোরাসে <b><span class="m">PA = PB = √(OP² − r²)</span></b> এবং চতুর্ভুজ <span class="m">OAPB</span>-এ <b><span class="m">∠AOB + ∠APB = 180°</span></b>!</p>
+
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>ব্যাসার্ধ r</span><b id="vr">5 সে.মি.</b></label><input id="slR" type="range" min="3" max="8" step="1" value="5"></div>
+    <div class="sl-box"><label><span>কেন্দ্র থেকে দূরত্ব OP</span><b id="vd">13 সে.মি.</b></label><input id="slD" type="range" min="6" max="17" step="1" value="13"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="tanSvg" viewBox="0 0 600 270" width="100%" aria-label="বহিঃস্থ বিন্দু থেকে বৃত্তের দুটি সমান স্পর্শক ল্যাব"></svg>
+  </div>
+  <div class="readout" id="tanOut"></div>
+</section>
+
+<section>
+  <h2>২. উপপাদ্য ২৫–২৬ এবং সাধারণ স্পর্শকের ২ ধরন</h2>
+  <div class="card-3">
+    <div class="c3">
+      <b>উপপাদ্য ২৫ (PT ⊥ OP)</b>
+      <p>স্পর্শবিন্দু <span class="m">P</span> ছাড়া স্পর্শকের বাকি সব বিন্দু <span class="m">Q</span> বৃত্তের বাইরে থাকে ⇒ <span class="m">OQ &gt; OP</span>। অর্থাৎ <span class="m">OP</span> ক্ষুদ্রতম দূরত্ব ⇒ <b><span class="m">PT ⊥ OP</span></b>!</p>
+    </div>
+    <div class="c3">
+      <b>উপপাদ্য ২৬ (PA = PB)</b>
+      <p>সমকোণী <span class="m">△PAO</span> ও <span class="m">△PBO</span>-এ অতিভুজ <span class="m">PO</span> সাধারণ এবং <span class="m">OA = OB = r</span>। তাই <b>RHS</b> শর্তে সর্বসম ⇒ <b><span class="m">PA = PB</span></b> এবং <span class="m">PO</span> হলো <span class="m">∠APB</span>-এর সমদ্বিখণ্ডক!</p>
+    </div>
+    <div class="c3">
+      <b>সাধারণ স্পর্শক (পৃ. ১৬৪)</b>
+      <p><b>সরল সাধারণ স্পর্শক:</b> দুই বৃত্তের কেন্দ্র স্পর্শকের <b>একই পাশে</b>।<br><b>তির্যক সাধারণ স্পর্শক:</b> কেন্দ্রদ্বয় স্পর্শকের <b>বিপরীত পাশে</b>।</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ক্যালকুলাসে স্পর্শক = অন্তরজ (Derivative)</summary>
+    <p>বৃত্তের <span class="m">P</span> বিন্দুতে স্পর্শক ব্যাসার্ধের ওপর লম্ব—এই ধারণাটিই কলেজে <b>ডিফারেনশিয়াল ক্যালকুলাসে</b> বক্ররেখার যেকোনো বিন্দুতে স্পর্শকের ঢাল <span class="m">dy/dx</span> ও অভিলম্বের (Normal) ধারণা তৈরি করে!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ৩ লাইনে বুঝিয়ে দাও—উপপাদ্য ২৬-এ বহিঃস্থ <span class="m">P</span> থেকে দুটি স্পর্শক <span class="m">PA, PB</span> আঁকলে কেন <span class="m">OP</span> রেখাংশ স্পর্শ-জ্যা <span class="m">AB</span>-এর লম্ব সমদ্বিখণ্ডক হয়? (অনু. ৮.৪, প্রশ্ন ১ ও ৫গ)
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর দেখে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l4',
+  title: 'ছেদক ও স্পর্শক (উপপাদ্য ২৫ ও ২৬)',
+  tag: 'অধ্যায় ৮ · পাঠ ৪',
+  color: '#dc2626',
+  maxStars: 4,
+  next: 'lesson-05-touching-circles.html'
+});
+
+L.$('#pr20').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! বৃত্তের ভেতর থেকে ০টি, বৃত্তের ওপর কোনো বিন্দুতে ঠিক ১টি (অনুসিদ্ধান্ত ৮), আর বাইরের বিন্দু থেকে ঠিক ২টি সমান স্পর্শক আঁকা যায়!';
+  L.good();
+  L.star('pred', 'স্পর্শক সংখ্যা অনুমান');
+};
+L.$('#pr11').onclick = () => {
+  L.$('#prOut').textContent = 'ভেতরের বিন্দু দিয়ে যে রেখাই টানো তা বৃত্তকে ২ বিন্দুতে ছেদ করবে (স্পর্শক হবে না)—তাই ভেতর থেকে ০টি, আর বাইরে থেকে ২টি!';
+};
+
+const tanSvg = L.$('#tanSvg'), slR = L.$('#slR'), slD = L.$('#slD');
+let moves = 0;
+
+function drawTan() {
+  const r = +slR.value;
+  slD.min = r + 1;
+  if (+slD.value <= r) slD.value = r + 1;
+  const op = +slD.value;
+  const pa = Math.sqrt(op*op - r*r);
+  const halfP = Math.asin(r / op) * 180 / Math.PI;
+  const angP = Math.round(2 * halfP);
+  const angO = 180 - angP;
+
+  L.$('#vr').textContent = L.BN(r) + ' সে.মি.';
+  L.$('#vd').textContent = L.BN(op) + ' সে.মি.';
+
+  const Ox = 410, Oy = 135;
+  const scale = Math.min(82 / r, 310 / op);
+  const Rpx = r * scale, Dpx = op * scale;
+  const Px = Ox - Dpx, Py = Oy;
+  const alpha = Math.acos(r / op);
+  const Ax = Ox - Rpx * Math.cos(alpha), Ay = Oy - Rpx * Math.sin(alpha);
+  const Bx = Ox - Rpx * Math.cos(alpha), By = Oy + Rpx * Math.sin(alpha);
+
+  let s = `<rect x="0" y="0" width="600" height="270" fill="#f8fafc" rx="14"/>`;
+  s += `<circle cx="${Ox}" cy="${Oy}" r="${Rpx.toFixed(1)}" fill="rgba(220,38,38,.07)" stroke="#dc2626" stroke-width="3"/>`;
+  /* Triangles & tangents */
+  s += `<polygon points="${Px},${Py} ${Ax},${Ay} ${Ox},${Oy}" fill="rgba(37,99,235,.12)"/>`;
+  s += `<line x1="${Px}" y1="${Py}" x2="${Ax}" y2="${Ay}" stroke="#15803d" stroke-width="3.2"/>`;
+  s += `<line x1="${Px}" y1="${Py}" x2="${Bx}" y2="${By}" stroke="#15803d" stroke-width="3.2"/>`;
+  s += `<line x1="${Ox}" y1="${Oy}" x2="${Ax}" y2="${Ay}" stroke="#dc2626" stroke-width="2.4"/>`;
+  s += `<line x1="${Ox}" y1="${Oy}" x2="${Bx}" y2="${By}" stroke="#dc2626" stroke-width="2.4"/>`;
+  s += `<line x1="${Px}" y1="${Py}" x2="${Ox}" y2="${Oy}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+
+  s += `<circle cx="${Ox}" cy="${Oy}" r="4.5" fill="#dc2626"/><text x="${Ox+8}" y="${Oy+5}" font-family="Fredoka" font-size="16" font-weight="700" fill="#dc2626">O</text>`;
+  s += `<circle cx="${Px}" cy="${Py}" r="5" fill="#2563eb"/><text x="${Px-20}" y="${Py+5}" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">P</text>`;
+  s += `<circle cx="${Ax}" cy="${Ay}" r="4.5" fill="#15803d"/><text x="${Ax-6}" y="${Ay-10}" font-family="Fredoka" font-size="15" font-weight="700">A (90°)</text>`;
+  s += `<circle cx="${Bx}" cy="${By}" r="4.5" fill="#15803d"/><text x="${Bx-6}" y="${By+20}" font-family="Fredoka" font-size="15" font-weight="700">B (90°)</text>`;
+  s += `<text x="${(Px+Ax)/2 - 14}" y="${(Py+Ay)/2 - 10}" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#15803d">PA=${L.BN(pa.toFixed(2))}</text>`;
+
+  tanSvg.innerHTML = s;
+  L.$('#tanOut').innerHTML = `<b>স্পর্শক PA = PB = √(${L.BN(op)}² − ${L.BN(r)}²) = ${L.BN(pa.toFixed(2))} সে.মি.</b> · <b>∠APB ≈ ${L.BN(angP)}°</b> · <b>∠AOB ≈ ${L.BN(angO)}°</b> (যোগফল = ১৮০°)!`;
+}
+[slR, slD].forEach(el => el.addEventListener('input', () => {
+  drawTan();
+  moves++;
+  if (moves >= 3) L.star('tanLab', 'স্পর্শক ল্যাব পরীক্ষা');
+}));
+drawTan();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'O কেন্দ্রবিশিষ্ট বৃত্তের ব্যাসার্ধ 6 সে.মি. এবং কেন্দ্র থেকে 10 সে.মি. দূরের বিন্দু P থেকে অঙ্কিত স্পর্শক PA-এর দৈর্ঘ্য কত সে.মি.?', ans: 8, unit: 'সে.মি.', hint: 'সমকোণী △OAP-এ PA = √(OP² − OA²) = √(10² − 6²) = √64 = 8!' },
+  { q: 'বহিঃস্থ বিন্দু A থেকে বৃত্তে অঙ্কিত দুটি স্পর্শক AB ও AC-এর অন্তর্ভুক্ত কোণ ∠BAC = 60° হলে কেন্দ্রে উৎপন্ন ∠BOC কত ডিগ্রি? (নমুনা MCQ ৩)', ans: 120, unit: '°', hint: 'চতুর্ভুজ OBAC-এ ∠B = ∠C = 90° ⇒ ∠BOC = 180° − 60° = 120°!' }
+], 'solve', 'স্পর্শক গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'বৃত্তের কোনো বিন্দুতে অঙ্কিত স্পর্শক ও স্পর্শবিন্দুগামী ব্যাসার্ধের মধ্যবর্তী কোণ কত ডিগ্রি? (উপপাদ্য ২৫)',
+    ['90° (এক সমকোণ)', '60°', '180°', '45°'],
+    'উপপাদ্য ২৫: বৃত্তের যেকোনো বিন্দুতে অঙ্কিত স্পর্শক স্পর্শবিন্দুগামী ব্যাসার্ধের ওপর লম্ব (90°)!',
+    'কেন্দ্র থেকে স্পর্শকের ক্ষুদ্রতম দূরত্বই হলো লম্ব ব্যাসার্ধ।'
+  ],
+  [
+    'কোনো বৃত্তে এমন দুইটি স্পর্শক আঁকতে চাও যেন তাদের অন্তর্ভুক্ত কোণ 60° হয় (অনু. ৮.৫, প্রশ্ন ৬)। তবে দুটি স্পর্শবিন্দুগামী ব্যাসার্ধের অন্তর্ভুক্ত কোণ কত ডিগ্রি নিতে হবে?',
+    ['120°', '60°', '90°', '30°'],
+    '∠AOB + ∠APB = 180° ⇒ ∠AOB = 180° − 60° = 120°! কেন্দ্রে 120° কোণে দুটি ব্যাসার্ধ এঁকে তাদের প্রান্তে 90° লম্ব টানলেই স্পর্শকদ্বয়ের কোণ হবে 60°!',
+    'স্পর্শবিন্দুতে দুটি কোণই 90° করে—তাহলে বাকি দুই কোণের যোগফল 180°!'
+  ],
+  [
+    'দুইটি বৃত্তের সাধারণ স্পর্শকের দুই বিপরীত পাশে বৃত্তদ্বয়ের কেন্দ্র অবস্থান করলে সেই স্পর্শককে কী বলে? (পৃ. ১৬৪)',
+    ['তির্যক সাধারণ স্পর্শক', 'সরল সাধারণ স্পর্শক', 'ছেদক রেখা', 'স্পর্শ-জ্যা'],
+    'কেন্দ্রদ্বয় স্পর্শকের একই পাশে থাকলে সরল সাধারণ স্পর্শক, আর বিপরীত পাশে থাকলে তির্যক সাধারণ স্পর্শক!',
+    'পাঠ্যবইয়ের পৃষ্ঠা ১৬৪-এর (খ) চিত্রের নাম মনে করো।'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক প্রমাণ:</b> ধরি <span class="m">OP</span> ও স্পর্শ-জ্যা <span class="m">AB</span> পরস্পর <span class="m">M</span> বিন্দুতে ছেদ করে। <span class="m">△PAM</span> ও <span class="m">△PBM</span>-এ <span class="m">PA = PB</span> (উপ. ২৬), <span class="m">∠APM = ∠BPM</span> (<span class="m">△PAO ≅ △PBO</span> থেকে), এবং <span class="m">PM</span> সাধারণ বাহু। তাই <b>SAS</b> শর্তে <span class="m">△PAM ≅ △PBM</span> ⇒ <span class="m">AM = BM</span> এবং <span class="m">∠PMA = ∠PMB = 90°</span>! অর্থাৎ <span class="m">OP</span> হলো <span class="m">AB</span>-এর লম্ব সমদ্বিখণ্ডক।';
+  L.good();
+};
+</script>
+</body>
+</html>

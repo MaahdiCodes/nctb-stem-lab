@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: বৃত্তস্থ চতুর্ভুজ (উপপাদ্য ২৩ ও ২৪) — অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #dc2626; }
+  .readout {
+    background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #7f1d1d;
+  }
+  .proof-card {
+    background: #f8fafc; border-left: 4px solid #dc2626; border-radius: 14px;
+    padding: 13px 16px; margin: 12px 0; font-size: 15px;
+  }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৩ · পৃ. ১৬০–১৬৩ · উপপাদ্য ২৩ ও ২৪</span>
+  <h1>বৃত্তস্থ চতুর্ভুজ (Cyclic Quadrilateral)</h1>
+  <p>কোনো চতুর্ভুজের চারটি শীর্ষবিন্দুই যদি একই বৃত্তের পরিধির ওপর থাকে, তবে তাকে <b>বৃত্তস্থ চতুর্ভুজ (বৃত্তে অন্তর্লিখিত চতুর্ভুজ)</b> বলে। সাধারণ চতুর্ভুজে চার কোণের সমষ্টি <span class="m">360°</span> হয়—কিন্তু বৃত্তস্থ চতুর্ভুজে আরও শক্তিশালী এক জাদু কাজ করে!</p>
+
+  <div class="predict">
+    <b>🤔 অনুমান করো:</b> বৃত্তে অন্তর্লিখিত একটি <b>সামান্তরিক</b> আসলে কী ধরনের চতুর্ভুজ হতে বাধ্য? (অনুসিদ্ধান্ত ৭)
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prRect">আয়তক্ষেত্র (প্রতিটি কোণ 90°!)</button>
+      <button class="btn ghost" id="prRhom">যেকোনো রম্বস</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b91c1c"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ ল্যাব: বিপরীত কোণের সমষ্টি 180° ও বহিঃস্থ কোণ ধর্ম</h2>
+  <p>শীর্ষ <span class="m">A</span> এবং <span class="m">C</span>-এর অবস্থান ঘুরিয়ে দেখো—<span class="m">∠A</span> ও <span class="m">∠C</span> যতই বদলাক, তাদের যোগফল সবসময় <b><span class="m">180°</span></b> এবং <span class="m">BC</span>-কে <span class="m">E</span> পর্যন্ত বাড়ালে বহিঃস্থ <b><span class="m">∠DCE = ∠A</span></b>!</p>
+
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>শীর্ষ A ঘুরাও</span><b id="vA">130°</b></label><input id="slA" type="range" min="100" max="165" step="5" value="130"></div>
+    <div class="sl-box"><label><span>শীর্ষ D ঘুরাও</span><b id="vD">25°</b></label><input id="slD" type="range" min="-15" max="65" step="5" value="25"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="cycSvg" viewBox="0 0 600 285" width="100%" aria-label="বৃত্তস্থ চতুর্ভুজ লাইভ ল্যাব"></svg>
+  </div>
+  <div class="readout" id="cycOut"></div>
+</section>
+
+<section>
+  <h2>২. উপপাদ্য ২৩, অনুসিদ্ধান্ত ৬–৭ ও উপপাদ্য ২৪-এর মূল যুক্তি</h2>
+  <div class="proof-card">
+    <b>উপপাদ্য ২৩ (বিপরীত কোণদ্বয়ের সমষ্টি দুই সমকোণ):</b> কেন্দ্র <span class="m">O</span> থেকে <span class="m">O, A</span> ও <span class="m">O, C</span> যোগ করো। চাপ <span class="m">ADC</span>-এর ওপর প্রবৃদ্ধ <span class="m">∠AOC = 2∠ABC</span> এবং চাপ <span class="m">ABC</span>-এর ওপর <span class="m">∠AOC = 2∠ADC</span>। যোগ করলে: <span class="m">2(∠ABC + ∠ADC) = 360° ⇒ <b>∠ABC + ∠ADC = 180°</b></span>!
+  </div>
+  <div class="proof-card">
+    <b>অনুসিদ্ধান্ত ৬ (বহিঃস্থ কোণ):</b> <span class="m">BC</span>-কে <span class="m">E</span> পর্যন্ত বাড়ালে <span class="m">∠BCD + ∠DCE = 180°</span> এবং <span class="m">∠BCD + ∠BAD = 180°</span> ⇒ <b><span class="m">∠DCE = ∠BAD</span></b> (বহিঃস্থ কোণ = বিপরীত অন্তঃস্থ কোণ)!<br>
+    <b>উপপাদ্য ২৪ (বিপরীত উপপাদ্য):</b> কোনো চতুর্ভুজের দুইটি বিপরীত কোণ সম্পূরক (<span class="m">180°</span>) হলে তার চারটি শীর্ষবিন্দু <b>সমবৃত্ত</b> হয় (পরোক্ষ প্রমাণে <span class="m">E</span> ও <span class="m">D</span> বিন্দু অভিন্ন প্রমাণিত হয়)।
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: টলেমির উপপাদ্য ও ব্রহ্মগুপ্তের সূত্র</summary>
+    <p>বৃত্তস্থ চতুর্ভুজের চারটি বাহু <span class="m">a, b, c, d</span> এবং দুইটি কর্ণ <span class="m">p, q</span> হলে <b>টলেমির উপপাদ্য</b> বলে: <span class="m">pq = ac + bd</span>। আর এর ক্ষেত্রফল (<b>ব্রহ্মগুপ্তের সূত্র</b>): <span class="m">√((s−a)(s−b)(s−c)(s−d))</span>, যেখানে অর্ধ-পরিসীমা <span class="m">s = (a+b+c+d)/2</span>!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে বুঝিয়ে দাও—কোনো বৃত্তস্থ ট্রাপিজিয়াম <span class="m">ABCD</span>-এ <span class="m">AD ∥ BC</span> হলে কেন এর তির্যক বাহুদ্বয় <span class="m">AB</span> ও <span class="m">CD</span> পরস্পর সমান হয়? (অনু. ৮.২, প্রশ্ন ৩)
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'বৃত্তস্থ চতুর্ভুজ (উপপাদ্য ২৩ ও ২৪)',
+  tag: 'অধ্যায় ৮ · পাঠ ৩',
+  color: '#dc2626',
+  maxStars: 4,
+  next: 'lesson-04-tangents.html'
+});
+
+L.$('#prRect').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! সামান্তরিকের বিপরীত কোণ সমান (∠A = ∠C), আবার বৃত্তস্থ বলে ∠A + ∠C = 180° ⇒ 2∠A = 180° ⇒ ∠A = 90°! তাই এটি অবশ্যই আয়তক্ষেত্র!';
+  L.good();
+  L.star('pred', 'বৃত্তস্থ সামান্তরিক অনুমান');
+};
+L.$('#prRhom').onclick = () => {
+  L.$('#prOut').textContent = 'রম্বসের বিপরীত কোণ সমান হলেও তা 90° না-ও হতে পারে—আর 90° না হলে বিপরীত কোণের যোগফল 180° হবে না! তাই বৃত্তস্থ সামান্তরিক সবসময় আয়তক্ষেত্র (বা বর্গ)।';
+};
+
+const cycSvg = L.$('#cycSvg'), slA = L.$('#slA'), slD = L.$('#slD');
+let moved = 0;
+
+function pXY(cx, cy, r, deg) {
+  const rad = deg * Math.PI / 180;
+  return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
+}
+function angDeg(P, V, Q) {
+  const ux = P.x - V.x, uy = P.y - V.y;
+  const vx = Q.x - V.x, vy = Q.y - V.y;
+  const cos = (ux*vx + uy*vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy));
+  return Math.round(Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI);
+}
+
+function drawCyc() {
+  const aDeg = +slA.value, dDeg = +slD.value;
+  L.$('#vA').textContent = L.BN(aDeg) + '°';
+  L.$('#vD').textContent = L.BN(dDeg) + '°';
+
+  const cx = 270, cy = 142, R = 108;
+  const A = pXY(cx, cy, R, aDeg);
+  const B = pXY(cx, cy, R, -135);
+  const C = pXY(cx, cy, R, -45);
+  const D = pXY(cx, cy, R, dDeg);
+  const E = { x: C.x + 115, y: C.y };
+
+  const mA = angDeg(B, A, D);
+  const mC = 180 - mA;
+  const mB = angDeg(A, B, C);
+  const mD = 180 - mB;
+
+  let s = `<rect x="0" y="0" width="600" height="285" fill="#f8fafc" rx="14"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>`;
+  s += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="rgba(220,38,38,.12)" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>`;
+  /* Extended BC to E */
+  s += `<line x1="${C.x}" y1="${C.y}" x2="${E.x}" y2="${E.y}" stroke="#2563eb" stroke-width="3"/>`;
+
+  s += `<circle cx="${A.x}" cy="${A.y}" r="5" fill="#dc2626"/><text x="${A.x-22}" y="${A.y-8}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">A (${L.BN(mA)}°)</text>`;
+  s += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x-42}" y="${B.y+18}" font-family="Fredoka" font-size="15" font-weight="700">B (${L.BN(mB)}°)</text>`;
+  s += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x-10}" y="${C.y+22}" font-family="Fredoka" font-size="15" font-weight="700">C (${L.BN(mC)}°)</text>`;
+  s += `<circle cx="${D.x}" cy="${D.y}" r="5" fill="#15803d"/><text x="${D.x+10}" y="${D.y-4}" font-family="Fredoka" font-size="15" font-weight="700" fill="#15803d">D (${L.BN(mD)}°)</text>`;
+  s += `<text x="${E.x+6}" y="${E.y+5}" font-family="Fredoka" font-size="15" font-weight="700" fill="#2563eb">E</text>`;
+  s += `<text x="${C.x+24}" y="${C.y-12}" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#2563eb">বহিঃস্থ ∠DCE = ${L.BN(mA)}°</text>`;
+
+  cycSvg.innerHTML = s;
+  L.$('#cycOut').innerHTML = `<b>∠A + ∠C = ${L.BN(mA)}° + ${L.BN(mC)}° = ১৮০°</b> · <b>∠B + ∠D = ${L.BN(mB)}° + ${L.BN(mD)}° = ১৮০°</b> · বহিঃস্থ <b>∠DCE = ∠A = ${L.BN(mA)}°</b>!`;
+}
+[slA, slD].forEach(el => el.addEventListener('input', () => {
+  drawCyc();
+  moved++;
+  if (moved >= 4) L.star('cycLab', 'বৃত্তস্থ চতুর্ভুজ ল্যাব');
+}));
+drawCyc();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'বৃত্তে অন্তর্লিখিত চতুর্ভুজ PQRS-এর ∠PQR = 110° হলে এর বিপরীত কোণ ∠PSR কত ডিগ্রি? (নমুনা সৃজনশীল ৫ক)', ans: 70, unit: '°', hint: 'বিপরীত কোণদ্বয়ের সমষ্টি 180°, তাই ∠PSR = 180° − 110° = 70°!' },
+  { q: 'বৃত্তস্থ ABCD চতুর্ভুজের ∠A = 80° এবং BC বাহুকে E পর্যন্ত বর্ধিত করা হলো। তবে ½∠ECD এর মান কত ডিগ্রি? (অনু. ৮.৫, প্রশ্ন ২)', ans: 40, unit: '°', hint: 'বহিঃস্থ ∠ECD = বিপরীত অন্তঃস্থ ∠A = 80°, তাই ½∠ECD = 40°!' }
+], 'solve', 'বৃত্তস্থ চতুর্ভুজ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'বৃত্তে অন্তর্লিখিত চতুর্ভুজ ABCD-এ কেন্দ্র O এবং কেন্দ্রস্থ ∠BOD = 108° (উপচাপ BCD-এর ওপর)। তবে ∠BCD-এর মান কত ডিগ্রি? (নমুনা MCQ ১)',
+    ['126°', '108°', '72°', '54°'],
+    'বৃত্তস্থ ∠BAD = ½ × ∠BOD = ½ × 108° = 54°। যেহেতু ABCD বৃত্তস্থ চতুর্ভুজ, তাই ∠BCD = 180° − 54° = 126°!',
+    'আগে ∠BAD = ½∠BOD বের করো, তারপর বৃত্তস্থ চতুর্ভুজের বিপরীত কোণের নিয়ম লাগাও!'
+  ],
+  [
+    'নিচের কোন চতুর্ভুজটি সর্বদা বৃত্তস্থ চতুর্ভুজ হয়?',
+    ['আয়তক্ষেত্র ও বর্গক্ষেত্র', 'যেকোনো সামান্তরিক', 'যেকোনো রম্বস', 'যেকোনো ট্রাপিজিয়াম'],
+    'আয়তক্ষেত্র ও বর্গক্ষেত্রের বিপরীত কোণগুলো 90° + 90° = 180° (সম্পূরক), তাই উপপাদ্য ২৪ অনুযায়ী এরা সর্বদা বৃত্তস্থ!',
+    'উপপাদ্য ২৪ মনে করো: বিপরীত কোণের সমষ্টি কত হলে চারটি শীর্ষ সমবৃত্ত হয়?'
+  ],
+  [
+    'একটি বৃত্তস্থ চতুর্ভুজের একটি কোণ 75° হলে এর বিপরীত কোণ এবং ওই বিপরীত কোণের বহিঃস্থ কোণ যথাক্রমে কত?',
+    ['105° ও 75°', '75° ও 105°', '105° ও 105°', '90° ও 90°'],
+    'বিপরীত কোণ = 180° − 75° = 105°, এবং এর বহিঃস্থ কোণ = 180° − 105° = 75° (যা বিপরীত অন্তঃস্থ কোণের সমান)!',
+    'বিপরীত কোণ = 180° − 75° এবং বহিঃস্থ কোণ = বিপরীত অন্তঃস্থ কোণ।'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক প্রমাণ:</b> <span class="m">AD ∥ BC</span> হওয়ায় ছেদক <span class="m">AC</span>-এর একান্তর কোণ <span class="m">∠DAC = ∠ACB</span>। একই বৃত্তে সমান বৃত্তস্থ কোণ সমান চাপ ও সমান জ্যা তৈরি করে—অর্থাৎ চাপ <span class="m">CD =</span> চাপ <span class="m">AB</span> ⇒ তির্যক বাহু <b><span class="m">AB = CD</span></b>!';
+  L.good();
+};
+</script>
+</body>
+</html>

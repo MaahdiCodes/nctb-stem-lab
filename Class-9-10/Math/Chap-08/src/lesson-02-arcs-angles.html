@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: বৃত্তচাপ, কেন্দ্রস্থ ও বৃত্তস্থ কোণ (উপ. ২০–২২) — অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #dc2626; }
+  .readout {
+    background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #7f1d1d;
+  }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .proof-note {
+    background: #f8fafc; border-left: 4px solid #dc2626; border-radius: 12px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px;
+  }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ২ · পৃ. ১৫৭–১৬০ · উপপাদ্য ২০–২২</span>
+  <h1>বৃত্তচাপ, কেন্দ্রস্থ ও বৃত্তস্থ কোণ (উপপাদ্য ২০–২২)</h1>
+  <p>বৃত্তের পরিধির অংশকে <b>বৃত্তচাপ (Arc)</b> বলে—ছোট অংশ <b>উপচাপ</b>, বড় অংশ <b>অধিচাপ</b>। একই চাপ <span class="m">BC</span>-এর দুই প্রান্ত কেন্দ্রে যে কোণ তৈরি করে তা <b>কেন্দ্রস্থ কোণ (<span class="m">∠BOC</span>)</b>, আর পরিধির অন্য কোনো বিন্দু <span class="m">A</span>-তে যে কোণ তৈরি করে তা <b>বৃত্তস্থ কোণ (<span class="m">∠BAC</span>)</b>।</p>
+
+  <div class="predict">
+    <b>🤔 চমৎকার অনুমান:</b> একই চাপ <span class="m">BC</span>-এর ওপর দণ্ডায়মান কেন্দ্রস্থ কোণ <span class="m">∠BOC = 100°</span> হলে, পরিধির ওপর থাকা বৃত্তস্থ কোণ <span class="m">∠BAC</span>-এর মান কত হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr50">50° (ঠিক অর্ধেক!)</button>
+      <button class="btn ghost" id="pr200">200° (দ্বিগুণ)</button>
+      <button class="btn ghost" id="pr100">100° (সমান)</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b91c1c"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ ইন্টারেক্টিভ ল্যাব: ∠BOC = 2∠BAC ও অর্ধবৃত্তস্থ কোণ 90°</h2>
+  <p>নিচের দুটি স্লাইডার ঘুরিয়ে দেখো: (১) <b>চাপের কোণ</b> বাড়ালে-কমালে <span class="m">∠BOC</span> ও <span class="m">∠BAC</span> ঠিক <b>২ : ১</b> অনুপাতে বদলায় (এবং <span class="m">∠BOC = 180°</span> হলে <b>অর্ধবৃত্তস্থ কোণ <span class="m">∠BAC = 90°</span></b>!)। (২) <b>বিন্দু A-এর অবস্থান</b> ঘুরালেও <span class="m">∠BAC</span> এক চুলও বদলায় না (<b>উপপাদ্য ২১</b>)!</p>
+
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>কেন্দ্রস্থ কোণ ∠BOC</span><b id="vCen">100°</b></label><input id="slCen" type="range" min="40" max="240" step="10" value="100"></div>
+    <div class="sl-box"><label><span>পরিধিতে A-এর অবস্থান</span><b id="vPos">90°</b></label><input id="slPos" type="range" min="50" max="130" step="5" value="90"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="angSvg" viewBox="0 0 600 290" width="100%" aria-label="কেন্দ্রস্থ ও বৃত্তস্থ কোণ লাইভ ল্যাব"></svg>
+  </div>
+  <div class="readout" id="angOut"></div>
+</section>
+
+<section>
+  <h2>২. ধাপে ধাপে প্রমাণ থিয়েটার: উপপাদ্য ২০ (∠BOC = 2∠BAC)</h2>
+  <p>বোর্ড পরীক্ষার সবচেয়ে গুরুত্বপূর্ণ উপপাদ্য! <b>অ্যানিমেশন চালিয়ে</b> ৫ লাইনের নিখুঁত প্রমাণটি আয়ত্ত করে নাও:</p>
+  <div class="lab-stage">
+    <svg id="prfSvg" viewBox="0 0 560 250" width="100%" aria-label="উপপাদ্য ২০ প্রমাণ চিত্র"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="playP">▶ প্রমাণ চালাও</button>
+    <button class="btn ghost" id="prevP">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextP">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowP">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="proof-note" id="prfNote"></div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: থ্যালেসের উপপাদ্য (অর্ধবৃত্তস্থ কোণ = 90°)</summary>
+    <p>উপপাদ্য ২২-কে পৃথিবীজুড়ে <b>থ্যালেসের উপপাদ্য (Thales' Theorem)</b> বলা হয়—যা জ্যামিতির ইতিহাসের প্রথম আনুষ্ঠানিক প্রমাণ! এর অনুসিদ্ধান্ত ৪ অনুযায়ী, যেকোনো সমকোণী ত্রিভুজের অতিভুজকে ব্যাস ধরে বৃত্ত আঁকলে সেটি সমকৌণিক শীর্ষবিন্দু দিয়ে যায়—অর্থাৎ সমকোণী ত্রিভুজের <b>পরিকেন্দ্র হলো অতিভুজের মধ্যবিন্দু</b>!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে বুঝিয়ে দাও—কেন বৃত্তের <b>অধিচাপে</b> অন্তর্লিখিত কোণ সর্বদা <b>সূক্ষ্মকোণ</b>, কিন্তু <b>উপচাপে</b> অন্তর্লিখিত কোণ সর্বদা <b>স্থূলকোণ</b> হয়? (অনুসিদ্ধান্ত ৫ ও পৃ. ১৬০ কাজ)
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর দেখে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l2',
+  title: 'বৃত্তচাপ, কেন্দ্রস্থ ও বৃত্তস্থ কোণ (উপ. ২০–২২)',
+  tag: 'অধ্যায় ৮ · পাঠ ২',
+  color: '#dc2626',
+  maxStars: 4,
+  next: 'lesson-03-cyclic-quads.html'
+});
+
+L.$('#pr50').onclick = () => {
+  L.$('#prOut').textContent = 'একদম ঠিক! একই চাপের ওপর কেন্দ্রস্থ কোণ বৃত্তস্থ কোণের দ্বিগুণ, অর্থাৎ ∠BAC = ½ × 100° = 50°!';
+  L.good();
+  L.star('pred', 'কেন্দ্রস্থ-বৃত্তস্থ অনুমান');
+};
+L.$('#pr200').onclick = () => { L.$('#prOut').textContent = 'উল্টো হয়ে গেছে! কেন্দ্রস্থ কোণটি বড় (দ্বিগুণ), আর পরিধির বৃত্তস্থ কোণটি ছোট (অর্ধেক)!'; };
+L.$('#pr100').onclick = () => { L.$('#prOut').textContent = 'সমান নয়—কেন্দ্রে কোণটি পরিধির তুলনায় ঠিক ২ গুণ চওড়া হয়!'; };
+
+/* Lab 1: Draggable angle explorer */
+const angSvg = L.$('#angSvg'), slCen = L.$('#slCen'), slPos = L.$('#slPos');
+let labMoves = 0;
+
+function ptC(cx, cy, r, deg) {
+  const rad = deg * Math.PI / 180;
+  return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
+}
+
+function drawLiveAng() {
+  const cen = +slCen.value;
+  const pos = +slPos.value;
+  const ins = cen / 2;
+  L.$('#vCen').textContent = L.BN(cen) + '°';
+  L.$('#vPos').textContent = L.BN(pos) + '°';
+
+  const cx = 300, cy = 148, R = 112;
+  /* Put arc BC centered at bottom (-90 deg) */
+  const bDeg = -90 - cen / 2, cDeg = -90 + cen / 2;
+  const B = ptC(cx, cy, R, bDeg), C = ptC(cx, cy, R, cDeg);
+  const A = ptC(cx, cy, R, pos);
+  const largeArc = cen > 180 ? 1 : 0;
+
+  let s = `<rect x="0" y="0" width="600" height="290" fill="#f8fafc" rx="14"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>`;
+  /* Highlight arc BC */
+  s += `<path d="M ${B.x.toFixed(1)} ${B.y.toFixed(1)} A ${R} ${R} 0 ${largeArc} 0 ${C.x.toFixed(1)} ${C.y.toFixed(1)}" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>`;
+  /* Central angle rays */
+  s += `<line x1="${cx}" y1="${cy}" x2="${B.x}" y2="${B.y}" stroke="#dc2626" stroke-width="2.6"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${C.x}" y2="${C.y}" stroke="#dc2626" stroke-width="2.6"/>`;
+  /* Inscribed angle rays */
+  s += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2563eb" stroke-width="2.8"/>`;
+  s += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#2563eb" stroke-width="2.8"/>`;
+
+  s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#dc2626"/><text x="${cx+10}" y="${cy-4}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">O (${L.BN(cen)}°)</text>`;
+  s += `<circle cx="${A.x}" cy="${A.y}" r="5.5" fill="#2563eb"/><text x="${A.x}" y="${A.y-12}" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">A (${L.BN(ins)}°)</text>`;
+  s += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x-18}" y="${B.y+12}" font-family="Fredoka" font-size="15" font-weight="700">B</text>`;
+  s += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x+8}" y="${C.y+12}" font-family="Fredoka" font-size="15" font-weight="700">C</text>`;
+
+  const kind = cen < 180 ? 'অধিচাপে অন্তর্লিখিত → সূক্ষ্মকোণ (< 90°)' : (cen === 180 ? '🎉 অর্ধবৃত্তস্থ কোণ = ঠিক এক সমকোণ (90°)!' : 'উপচাপে অন্তর্লিখিত → স্থূলকোণ (> 90°)');
+  angSvg.innerHTML = s;
+  L.$('#angOut').innerHTML = `<b>কেন্দ্রস্থ ∠BOC = ${L.BN(cen)}°</b> · <b>বৃত্তস্থ ∠BAC = ½ × ${L.BN(cen)}° = ${L.BN(ins)}°</b><br>${kind}`;
+}
+[slCen, slPos].forEach(el => el.addEventListener('input', () => {
+  drawLiveAng();
+  labMoves++;
+  if (labMoves >= 4) L.star('liveAng', 'কেন্দ্রস্থ-বৃত্তস্থ ল্যাব');
+}));
+drawLiveAng();
+
+/* Lab 2: Theorem 20 Proof Theater */
+const prfSvg = L.$('#prfSvg');
+let pSt = 0, pSlow = false;
+const chP = M.choreo(() => pSlow);
+const PSTEPS = [
+  'অঙ্কন: বৃত্তস্থ ∠BAC ও কেন্দ্রস্থ ∠BOC একই উপচাপ BC-এর ওপর দণ্ডায়মান। A ও O যোগ করে D পর্যন্ত বর্ধিত করি।',
+  'ধাপ ১: △AOB-এ বহিঃস্থ কোণ ∠BOD = বিপরীত অন্তঃস্থ ∠BAO + ∠ABO।',
+  'ধাপ ২: যেহেতু OA = OB (একই বৃত্তের ব্যাসার্ধ), তাই ∠BAO = ∠ABO ⇒ ∠BOD = 2∠BAO।',
+  'ধাপ ৩: একইভাবে △AOC-এ OA = OC হওয়ায় বহিঃস্থ ∠COD = 2∠CAO।',
+  'ধাপ ৪: যোগ করে পাই ∠BOD + ∠COD = 2(∠BAO + ∠CAO) ⇒ <b>∠BOC = 2∠BAC</b> (প্রমাণিত)!'
+];
+
+function drawPrf() {
+  const cx = 280, cy = 128, R = 95;
+  const A = ptC(cx, cy, R, 108), B = ptC(cx, cy, R, -142), C = ptC(cx, cy, R, -38), D = ptC(cx, cy, R, -72);
+  let s = `<rect x="0" y="0" width="560" height="250" fill="#f8fafc" rx="14"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>`;
+  s += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2563eb" stroke-width="2.5"/>`;
+  s += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#2563eb" stroke-width="2.5"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${B.x}" y2="${B.y}" stroke="#dc2626" stroke-width="2.5"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${C.x}" y2="${C.y}" stroke="#dc2626" stroke-width="2.5"/>`;
+  s += `<line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+  if (pSt === 1 || pSt === 2) s += `<polygon points="${A.x},${A.y} ${cx},${cy} ${B.x},${B.y}" fill="rgba(37,99,235,.18)"/>`;
+  if (pSt === 3) s += `<polygon points="${A.x},${A.y} ${cx},${cy} ${C.x},${C.y}" fill="rgba(234,88,12,.18)"/>`;
+  if (pSt === 4) s += `<text x="415" y="130" font-family="Hind Siliguri" font-size="16" font-weight="700" fill="#15803d">∠BOC = 2∠BAC ✓</text>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="4" fill="#dc2626"/><text x="${cx+8}" y="${cy-4}" font-family="Fredoka" font-size="14" font-weight="700">O</text>`;
+  s += `<text x="${A.x-8}" y="${A.y-8}" font-family="Fredoka" font-size="15" font-weight="700">A</text>`;
+  s += `<text x="${B.x-16}" y="${B.y+10}" font-family="Fredoka" font-size="15" font-weight="700">B</text>`;
+  s += `<text x="${C.x+8}" y="${C.y+10}" font-family="Fredoka" font-size="15" font-weight="700">C</text>`;
+  s += `<text x="${D.x+4}" y="${D.y+16}" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">D</text>`;
+  prfSvg.innerHTML = s;
+  L.$('#prfNote').innerHTML = PSTEPS[pSt];
+}
+L.$('#prevP').onclick = () => { chP.clear(); pSt = Math.max(0, pSt - 1); drawPrf(); };
+L.$('#nextP').onclick = () => { chP.clear(); pSt = Math.min(4, pSt + 1); drawPrf(); };
+L.$('#slowP').onclick = () => { pSlow = !pSlow; L.$('#slowP').textContent = pSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; };
+L.$('#playP').onclick = () => {
+  chP.clear(); pSt = 0; drawPrf();
+  [1, 2, 3, 4].forEach((k, i) => chP.at((i+1)*800, () => { pSt = k; drawPrf(); k < 4 ? L.pop() : L.good(); }));
+};
+drawPrf();
+
+L.solve(L.$('#solveBox'), [
+  { q: '△ABC একটি সমবাহু ত্রিভুজ এবং এর পরিকেন্দ্র O হলে ∠BOC-এর মান কত ডিগ্রি? (অনু. ৮.৫, প্রশ্ন ৩)', ans: 120, unit: '°', hint: 'সমবাহু ত্রিভুজের ∠BAC = 60°; কেন্দ্রস্থ কোণ ∠BOC = 2 × ∠BAC = 120°!' },
+  { q: 'একটি বৃত্তের ব্যাস AB এবং পরিধিস্থ একটি বিন্দু C। যদি ∠CAB = 35° হয়, তবে ∠ABC কত ডিগ্রি?', ans: 55, unit: '°', hint: 'অর্ধবৃত্তস্থ কোণ ∠ACB = 90°, তাই ∠ABC = 90° − 35° = 55°!' }
+], 'solve', 'কোণ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'কোনো বৃত্তের অধিচাপে অন্তর্লিখিত কোণ নিচের কোনটি? (অনু. ৮.৫, প্রশ্ন ১)',
+    ['সূক্ষ্মকোণ', 'স্থূলকোণ', 'সমকোণ', 'পূরককোণ'],
+    'অধিচাপে অন্তর্লিখিত কোণ উপচাপের ওপর দণ্ডায়মান হয়। উপচাপের কেন্দ্রস্থ কোণ < 180°, তাই এর অর্ধেক বৃত্তস্থ কোণ < 90° (সূক্ষ্মকোণ)!',
+    'অধিচাপে শীর্ষ থাকলে কোণটি দাঁড়ায় ছোট চাপের (উপচাপের) ওপর—তার কেন্দ্রস্থ কোণ 180°-এর চেয়ে ছোট।'
+  ],
+  [
+    'O কেন্দ্রবিশিষ্ট বৃত্তে একই চাপের ওপর দণ্ডায়মান বৃত্তস্থ কোণ ∠BAD = 42° হলে অপর বৃত্তস্থ কোণ ∠BED এবং কেন্দ্রস্থ কোণ ∠BOD যথাক্রমে কত?',
+    ['42° ও 84°', '84° ও 42°', '42° ও 42°', '21° ও 84°'],
+    'একই চাপের ওপর সব বৃত্তস্থ কোণ সমান (∠BED = 42°) এবং কেন্দ্রস্থ কোণ দ্বিগুণ (∠BOD = 2 × 42° = 84°)!',
+    'উপপাদ্য ২০ ও ২১ একসাথে ব্যবহার করো।'
+  ],
+  [
+    'অর্ধবৃত্তস্থ কোণের মান সর্বদা কত ডিগ্রি? (উপপাদ্য ২২)',
+    ['90° (এক সমকোণ)', '180° (দুই সমকোণ)', '60°', '45°'],
+    'অর্ধবৃত্তের কেন্দ্রস্থ কোণ একটি সরলকোণ (180°), তাই এর অর্ধেক বৃত্তস্থ কোণ = ½ × 180° = 90°!',
+    'সরলকোণের অর্ধেক কত?'
+  ]
+], 'quiz', 'পাঠ ২ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক ব্যাখ্যা:</b> অধিচাপে অন্তর্লিখিত কোণটি দাঁড়ায় <b>উপচাপের</b> ওপর, যার কেন্দ্রস্থ কোণ <span class="m">&lt; 180°</span> ⇒ অর্ধেক বৃত্তস্থ কোণ <span class="m">&lt; 90°</span> (সূক্ষ্মকোণ)। আর উপচাপে অন্তর্লিখিত কোণটি দাঁড়ায় <b>অধিচাপের</b> ওপর, যার প্রবৃদ্ধ কেন্দ্রস্থ কোণ <span class="m">&gt; 180°</span> ⇒ অর্ধেক বৃত্তস্থ কোণ <span class="m">&gt; 90°</span> (স্থূলকোণ)!';
+  L.good();
+};
+</script>
+</body>
+</html>

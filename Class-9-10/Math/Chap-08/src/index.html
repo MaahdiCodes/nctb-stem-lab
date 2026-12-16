@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বৃত্ত — নবম-দশম গণিত অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .hero {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 55%, #ea580c 100%);
+    color: #fff; border-radius: 26px; padding: 34px 28px 28px; position: relative; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(220,38,38,.24);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -44px; top: -44px; width: 230px; height: 230px;
+    border-radius: 50%; background: rgba(255,255,255,.10); pointer-events: none;
+  }
+  .hero .kicker {
+    display: inline-flex; align-items: center; gap: 7px; font: 700 13px 'Hind Siliguri', sans-serif;
+    background: rgba(255,255,255,.18); padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { font: 700 clamp(26px, 4.4vw, 38px)/1.18 'Hind Siliguri', sans-serif; color: #fff; margin: 0 0 10px; }
+  .hero p { margin: 0 0 18px; color: rgba(255,255,255,.94); max-width: 650px; font-size: 16.5px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hero-actions .btn-white { background: #fff; color: #b91c1c; }
+  .hero-actions .btn-white:hover { background: #fef2f2; }
+  .hero-actions .btn-ghost { background: rgba(255,255,255,.18); color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+  .hero-actions .btn-ghost:hover { background: rgba(255,255,255,.28); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 18px 0 22px; }
+  .stat {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 14px 16px; box-shadow: 0 4px 14px rgba(15,23,42,.04);
+  }
+  .stat b { display: block; font: 700 22px 'Hind Siliguri', sans-serif; color: #dc2626; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  .path { display: grid; gap: 12px; margin-top: 12px; }
+  .lesson-card {
+    display: grid; grid-template-columns: 54px 1fr auto; gap: 14px; align-items: center;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+    padding: 15px 18px; text-decoration: none; color: inherit;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .lesson-card:hover { transform: translateY(-2px); border-color: #dc2626; box-shadow: 0 10px 24px rgba(220,38,38,.12); }
+  .lesson-num {
+    width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center;
+    font: 700 22px 'Fredoka', 'Hind Siliguri', sans-serif; color: #fff;
+    background: linear-gradient(135deg, #dc2626, #ea580c);
+  }
+  .lesson-meta h3 { margin: 0 0 3px; font: 700 18px/1.28 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .lesson-meta p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .lesson-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .tag-pill {
+    font: 700 12px 'Hind Siliguri', sans-serif; padding: 3px 10px; border-radius: 999px;
+    background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; white-space: nowrap;
+  }
+  .star-pill { font: 700 13px 'Hind Siliguri', sans-serif; color: #d97706; }
+
+  .hub-wrap { max-width: 920px; margin: 0 auto; padding: 18px 18px 80px; }
+  .crumb { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; font: 700 14px 'Hind Siliguri', sans-serif; color: #b91c1c; text-decoration: none; }
+  .crumb:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: 1fr; }
+    .lesson-card { grid-template-columns: 44px 1fr; }
+    .lesson-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<div class="hub-wrap">
+  <a class="crumb" href="../index.html">← সাধারণ গণিত অধ্যায় তালিকা</a>
+
+  <section class="hero">
+    <div class="kicker">⭕ নবম–দশম শ্রেণি · সাধারণ গণিত · অধ্যায় ৮ (পৃ. ১৫২–১৭৩)</div>
+    <h1>বৃত্ত (Circle)</h1>
+    <p>এসএসসি জ্যামিতির সবচেয়ে জনপ্রিয় অধ্যায়! জ্যা, কেন্দ্রস্থ-বৃত্তস্থ কোণ, বৃত্তস্থ চতুর্ভুজ, স্পর্শক (উপপাদ্য ১৭–২৭) এবং পরিবৃত্ত–অন্তর্বৃত্ত–বহির্বৃত্ত (সম্পাদ্য ৬–১১) — সবকিছু ইন্টারেক্টিভ ল্যাবে দেখে ও চালিয়ে শিখো!</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="lesson-01-circle-chords.html">🚀 পাঠ ১ শুরু করো</a>
+      <a class="btn btn-ghost" href="lesson-08-practice.html#rapid">⚡ ৩-মিনিট বেসিক চেক</a>
+      <button class="btn btn-ghost" id="openDrawerBtn" type="button">⭕ বৃত্ত কার্ড</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="stDone">০ / ৮</b><span>সম্পন্ন পাঠ</span></div>
+    <div class="stat"><b id="stStars">০ / ৩১ ★</b><span>অর্জিত তারা</span></div>
+    <div class="stat"><b id="stPct">০%</b><span>অধ্যায়ের অগ্রগতি</span></div>
+  </div>
+
+  <div class="path" id="lessonPath"></div>
+</div>
+
+<script>
+const LESSONS = [
+  { id:'l1', n:'১', href:'lesson-01-circle-chords.html', title:'বৃত্তের গঠন ও জ্যা উপপাদ্য ১৭–১৯', desc:'কেন্দ্র থেকে জ্যা-এর ওপর লম্ব, সমান জ্যা ও সমদূরত্ব, পিথাগোরাস ল্যাব ও অনুশীলনী ৮.১।', tag:'উপপাদ্য ১৭–১৯', max:4 },
+  { id:'l2', n:'২', href:'lesson-02-arcs-angles.html', title:'বৃত্তচাপ, কেন্দ্রস্থ ও বৃত্তস্থ কোণ (উপ. ২০–২২)', desc:'কেন্দ্রস্থ কোণ = ২×বৃত্তস্থ কোণ, একই চাপে সমান কোণ, অর্ধবৃত্তস্থ কোণ ৯০° ও অনু. ৮.২।', tag:'উপপাদ্য ২০–২২', max:4 },
+  { id:'l3', n:'৩', href:'lesson-03-cyclic-quads.html', title:'বৃত্তস্থ চতুর্ভুজ (উপপাদ্য ২৩ ও ২৪)', desc:'বিপরীত কোণের সমষ্টি ১৮০°, বহিঃস্থ কোণ ধর্ম, ৪ বিন্দু সমবৃত্তের শর্ত ও অনুশীলনী ৮.৩।', tag:'উপপাদ্য ২৩–২৪', max:4 },
+  { id:'l4', n:'৪', href:'lesson-04-tangents.html', title:'ছেদক ও স্পর্শক (উপপাদ্য ২৫ ও ২৬)', desc:'স্পর্শক ⊥ ব্যাসার্ধ, বহিঃস্থ বিন্দু থেকে দুটি সমান স্পর্শক ও সাধারণ স্পর্শকের ধরন।', tag:'উপপাদ্য ২৫–২৬', max:4 },
+  { id:'l5', n:'৫', href:'lesson-05-touching-circles.html', title:'স্পর্শকারী দুইটি বৃত্ত (উপপাদ্য ২৭ ও অনু. ৮.৪)', desc:'বহিঃস্পর্শে দূরত্ব r₁+r₂, অন্তঃস্পর্শে |r₁−r₂|, ৫টি আপেক্ষিক অবস্থান ও সাধারণ স্পর্শক সংখ্যা।', tag:'উপপাদ্য ২৭ · অনু. ৮.৪', max:4 },
+  { id:'l6', n:'৬', href:'lesson-06-constructions-6-8.html', title:'বৃত্তের কেন্দ্র ও স্পর্শক অঙ্কন (সম্পাদ্য ৬–৮)', desc:'বৃত্তচাপের কেন্দ্র নির্ণয়, বৃত্তস্থ বিন্দুতে স্পর্শক এবং বহিঃস্থ বিন্দু থেকে দুই স্পর্শকের অ্যানিমেটেড ল্যাব।', tag:'সম্পাদ্য ৬–৮', max:4 },
+  { id:'l7', n:'৭', href:'lesson-07-constructions-9-11.html', title:'পরিবৃত্ত, অন্তর্বৃত্ত ও বহির্বৃত্ত (সম্পাদ্য ৯–১১)', desc:'ত্রিভুজের তিন বিশেষ বৃত্তের অ্যানিমেটেড স্কেল-কম্পাস স্টুডিও ও পরিকেন্দ্রের অবস্থান।', tag:'সম্পাদ্য ৯–১১', max:4 },
+  { id:'l8', n:'৮', href:'lesson-08-practice.html', title:'অনুশীলনী ৮.১–৮.৫ ও বোর্ড সৃজনশীল', desc:'⚡ ৩-মিনিট বেসিক চেক, বোর্ড MCQ, অনু. ৮.৫ ও নমুনা সৃজনশীল সমাধান এবং ১২টি ফ্ল্যাশকার্ড।', tag:'বোর্ড প্রস্তুতি', max:3 }
+];
+
+const pre = (window.NCTB_CHAPTER && window.NCTB_CHAPTER.storagePrefix) || 'nctb:c9-10:math:ch08:';
+function bn(n){ return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+
+let doneCount = 0, starCount = 0, maxTotal = 0;
+const pathEl = document.getElementById('lessonPath');
+LESSONS.forEach(ls => {
+  maxTotal += ls.max;
+  let earned = 0;
+  try {
+    const raw = localStorage.getItem(pre + ls.id);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      earned = Array.isArray(obj.stars) ? obj.stars.length : (obj.stars ? Object.keys(obj.stars).length : 0);
+    }
+  } catch (e) {}
+  if (earned > ls.max) earned = ls.max;
+  starCount += earned;
+  if (earned >= ls.max) doneCount++;
+  const a = document.createElement('a');
+  a.className = 'lesson-card';
+  a.href = ls.href;
+  a.innerHTML = `
+    <div class="lesson-num">${ls.n}</div>
+    <div class="lesson-meta">
+      <h3>${ls.title}</h3>
+      <p>${ls.desc}</p>
+    </div>
+    <div class="lesson-right">
+      <span class="tag-pill">${ls.tag}</span>
+      <span class="star-pill">${earned ? '★ ' + bn(earned) + ' / ' + bn(ls.max) : '☆ শুরু করো'}</span>
+    </div>`;
+  pathEl.appendChild(a);
+});
+
+document.getElementById('stDone').textContent = `${bn(doneCount)} / ${bn(LESSONS.length)}`;
+document.getElementById('stStars').textContent = `${bn(starCount)} / ${bn(maxTotal)} ★`;
+document.getElementById('stPct').textContent = `${bn(Math.round((starCount / maxTotal) * 100))}%`;
+
+const drBtn = document.getElementById('openDrawerBtn');
+if (drBtn) {
+  drBtn.addEventListener('click', () => {
+    const fab = document.querySelector('.pt-btn, .drawer-fab, #drawerFab');
+    if (fab) fab.click();
+  });
+}
+</script>
+</body>
+</html>

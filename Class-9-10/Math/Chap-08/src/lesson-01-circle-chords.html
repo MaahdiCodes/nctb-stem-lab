@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: বৃত্তের গঠন ও জ্যা উপপাদ্য ১৭–১৯ — অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #dc2626; }
+  .readout {
+    background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #7f1d1d;
+  }
+  .thm-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .t-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .t-tab.on, .t-tab.on:hover:not(:disabled) {
+    background: #fee2e2; color: #7f1d1d; border-color: #dc2626;
+  }
+  .proof-card {
+    background: #f8fafc; border-left: 4px solid #dc2626; border-radius: 14px;
+    padding: 13px 16px; margin-top: 10px; font-size: 15px;
+  }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ১ · পৃ. ১৫২–১৫৬ · উপপাদ্য ১৭–১৯</span>
+  <h1>বৃত্তের গঠন ও জ্যা উপপাদ্য ১৭–১৯</h1>
+  <p>সমতলের একটি নির্দিষ্ট বিন্দু (<b>কেন্দ্র <span class="m">O</span></b>) থেকে সমদূরবর্তী (<span class="m">r</span>) সব বিন্দুর সেটই <b>বৃত্ত</b>। বৃত্তের যেকোনো দুই বিন্দুর সংযোজক রেখাংশকে <b>জ্যা (Chord)</b> বলে, আর কেন্দ্রগামী জ্যা-ই হলো <b>ব্যাস (Diameter = <span class="m">2r</span>)</b>—যা বৃত্তের <b>বৃহত্তম জ্যা</b>।</p>
+
+  <div class="predict">
+    <b>🤔 আগে অনুমান করো:</b> একই বৃত্তের মধ্যে একটি জ্যা-এর দৈর্ঘ্য যত <b>বড়</b> হয়, কেন্দ্র থেকে তার লম্ব দূরত্ব তত কী হয়?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prClose">কমে যায় (কেন্দ্রের কাছে চলে আসে!)</button>
+      <button class="btn ghost" id="prFar">বেড়ে যায় (কেন্দ্র থেকে দূরে সরে যায়)</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b91c1c"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. হাতে-কলমে ল্যাব: জ্যা, কেন্দ্রের দূরত্ব ও পিথাগোরাসের সম্পর্ক</h2>
+  <p>ব্যাসার্ধ <span class="m">r</span> এবং কেন্দ্র থেকে জ্যা-এর দূরত্ব <span class="m">d</span> স্লাইড করে দেখো—কীভাবে কেন্দ্র থেকে লম্ব <span class="m">OM</span> সবসময় জ্যা <span class="m">AB</span>-কে সমদ্বিখণ্ডিত করে এবং সমকোণী <span class="m">△OAM</span>-এ <b><span class="m">r² = d² + (AB/2)²</span></b> মেনে চলে!</p>
+
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>ব্যাসার্ধ r</span><b id="vr">5 সে.মি.</b></label><input id="slR" type="range" min="5" max="13" step="1" value="5"></div>
+    <div class="sl-box"><label><span>কেন্দ্র থেকে দূরত্ব d (OM)</span><b id="vd">3 সে.মি.</b></label><input id="slD" type="range" min="0" max="4" step="1" value="3"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="chordSvg" viewBox="0 0 600 280" width="100%" aria-label="বৃত্তের জ্যা ও কেন্দ্র থেকে লম্ব দূরত্ব ল্যাব"></svg>
+  </div>
+  <div class="readout" id="chordOut"></div>
+</section>
+
+<section>
+  <h2>২. ধাপে ধাপে উপপাদ্য থিয়েটার: উপপাদ্য ১৭, ১৮ ও ১৯</h2>
+  <div class="thm-tabs" id="thmTabs">
+    <button class="t-tab on" data-t="17">উপপাদ্য ১৭ (OM ⊥ AB)</button>
+    <button class="t-tab" data-t="18">উপপাদ্য ১৮ (সমান জ্যা ⇒ সমদূরবর্তী)</button>
+    <button class="t-tab" data-t="19">উপপাদ্য ১৯ (সমদূরবর্তী ⇒ সমান জ্যা)</button>
+  </div>
+  <div class="proof-card" id="thmBody"></div>
+  <p style="margin-top:10px;font-size:14.5px;color:var(--muted)"><b>অনুসিদ্ধান্ত ১–৩:</b> (১) বৃত্তের যেকোনো জ্যা-এর লম্বদ্বিখণ্ডক কেন্দ্রগামী। (২) যেকোনো সরলরেখা একটি বৃত্তকে দুইয়ের অধিক বিন্দুতে ছেদ করতে পারে না। (৩) বৃত্তের ব্যাসই বৃহত্তম জ্যা।</p>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: স্থানাঙ্ক জ্যামিতিতে জ্যা-এর দৈর্ঘ্য</summary>
+    <p>উচ্চতর গণিত ও কলেজ স্থানাঙ্ক জ্যামিতিতে <span class="m">x² + y² = r²</span> বৃত্তে যেকোনো রেখা <span class="m">ax + by + c = 0</span> দ্বারা খণ্ডিত জ্যা-এর দৈর্ঘ্য ঠিক এই একই উপপাদ্য ১৭ থেকেই আসে: <span class="m">L = 2√(r² − d²)</span>, যেখানে কেন্দ্র থেকে রেখার লম্ব দূরত্ব <span class="m">d = |c| / √(a² + b²)</span>!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ৩ লাইনে প্রমাণ করে দাও—দুইটি সমকেন্দ্রিক বৃত্তের বড় বৃত্তের একটি জ্যা <span class="m">AB</span> ছোট বৃত্তকে <span class="m">C, D</span> বিন্দুতে ছেদ করলে কেন সর্বদা <span class="m">AC = BD</span> হয়? (অনু. ৮.১, প্রশ্ন ৪)
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">প্রমাণটা মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'বৃত্তের গঠন ও জ্যা উপপাদ্য ১৭–১৯',
+  tag: 'অধ্যায় ৮ · পাঠ ১',
+  color: '#dc2626',
+  maxStars: 4,
+  next: 'lesson-02-arcs-angles.html'
+});
+
+L.$('#prClose').onclick = () => {
+  L.$('#prOut').textContent = 'একদম ঠিক! জ্যা যত বড় হয়, তা কেন্দ্রের তত কাছে আসে; আর কেন্দ্রের ঠিক ওপর দিয়ে গেলে দূরত্ব d = 0 এবং জ্যাটি হয় বৃহত্তম জ্যা অর্থাৎ ব্যাস (2r)!';
+  L.good();
+  L.star('pred', 'জ্যা ও দূরত্ব অনুমান');
+};
+L.$('#prFar').onclick = () => {
+  L.$('#prOut').textContent = 'উল্টোটা! বৃত্তের কিনারার দিকে জ্যা ছোট হতে থাকে, আর কেন্দ্রের কাছে এলে জ্যা বড় হতে হতে ব্যাস হয়ে যায়।';
+};
+
+const chordSvg = L.$('#chordSvg'), slR = L.$('#slR'), slD = L.$('#slD');
+let movedLab = 0;
+
+function drawChord() {
+  const r = +slR.value;
+  slD.max = r - 1;
+  if (+slD.value >= r) slD.value = r - 1;
+  const d = +slD.value;
+  const half = Math.sqrt(r*r - d*d);
+  const chord = 2 * half;
+
+  L.$('#vr').textContent = L.BN(r) + ' সে.মি.';
+  L.$('#vd').textContent = L.BN(d) + ' সে.মি.';
+
+  const cx = 300, cy = 140, Rpx = 112;
+  const dPx = (d / r) * Rpx;
+  const halfPx = Math.sqrt(Math.max(0, Rpx*Rpx - dPx*dPx));
+  const My = cy + dPx;
+  const Ax = cx - halfPx, Bx = cx + halfPx;
+
+  let s = `<rect x="0" y="0" width="600" height="280" fill="#f8fafc" rx="14"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${Rpx}" fill="rgba(220,38,38,.06)" stroke="#dc2626" stroke-width="3"/>`;
+  /* Right triangle OAM */
+  s += `<polygon points="${cx},${cy} ${Ax},${My} ${cx},${My}" fill="rgba(37,99,235,.14)" stroke="none"/>`;
+  s += `<line x1="${Ax}" y1="${My}" x2="${Bx}" y2="${My}" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${My}" stroke="#2563eb" stroke-width="2.6"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${Ax}" y2="${My}" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="5 4"/>`;
+  s += `<line x1="${cx}" y1="${cy}" x2="${Bx}" y2="${My}" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+  if (d > 0) s += `<rect x="${cx}" y="${My-13}" width="13" height="13" fill="none" stroke="#2563eb" stroke-width="2"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#0f172a"/><text x="${cx-6}" y="${cy-12}" font-family="Fredoka" font-size="16" font-weight="700">O</text>`;
+  s += `<circle cx="${Ax}" cy="${My}" r="4.5" fill="#15803d"/><text x="${Ax-18}" y="${My+6}" font-family="Fredoka" font-size="16" font-weight="700">A</text>`;
+  s += `<circle cx="${Bx}" cy="${My}" r="4.5" fill="#15803d"/><text x="${Bx+8}" y="${My+6}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+  s += `<circle cx="${cx}" cy="${My}" r="4" fill="#2563eb"/><text x="${cx-6}" y="${My+20}" font-family="Fredoka" font-size="15" font-weight="700" fill="#2563eb">M</text>`;
+
+  s += `<text x="${(cx+Ax)/2 - 22}" y="${(cy+My)/2 - 4}" font-family="Fredoka" font-size="14" font-weight="700" fill="#dc2626">r=${L.BN(r)}</text>`;
+  if (d > 0) s += `<text x="${cx+8}" y="${(cy+My)/2 + 4}" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">d=${L.BN(d)}</text>`;
+  s += `<text x="${(cx+Ax)/2}" y="${My+20}" text-anchor="middle" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#15803d">AM=${L.BN(half.toFixed(2))}</text>`;
+
+  chordSvg.innerHTML = s;
+  L.$('#chordOut').innerHTML = `<b>লাইভ হিসাব:</b> সমকোণী <span class="m">△OAM</span>-এ অর্ধ-জ্যা <span class="m">AM = √(r² − d²) = √(${L.BN(r)}² − ${L.BN(d)}²) = <b>${L.BN(half.toFixed(2))}</b> সে.মি.</span> ⇒ সম্পূর্ণ জ্যা <span class="m">AB = 2 × AM = <b>${L.BN(chord.toFixed(2))}</b> সে.মি.</span>। ${d === 0 ? '<b>🎉 d = 0 হওয়ায় AB এখন বৃত্তের ব্যাস (বৃহত্তম জ্যা)!</b>' : ''}`;
+}
+[slR, slD].forEach(el => el.addEventListener('input', () => {
+  drawChord();
+  movedLab++;
+  if (movedLab >= 3) L.star('lab', 'জ্যা-দূরত্ব ল্যাব পরীক্ষা');
+}));
+drawChord();
+
+const THMS = {
+  17: `<b>উপপাদ্য ১৭:</b> বৃত্তের কেন্দ্র ও ব্যাস ভিন্ন কোনো জ্যা-এর মধ্যবিন্দুর সংযোজক রেখাংশ ওই জ্যা-এর ওপর লম্ব।<br>
+       <b>প্রমাণ (SSS সর্বসমতা):</b> <span class="m">O, A</span> ও <span class="m">O, B</span> যোগ করি। <span class="m">△OAM</span> ও <span class="m">△OBM</span>-এ <span class="m">AM = BM</span> (মধ্যবিন্দু), <span class="m">OA = OB</span> (একই বৃত্তের ব্যাসার্ধ), <span class="m">OM = OM</span> (সাধারণ বাহু)। অতএব <span class="m">△OAM ≅ △OBM</span> ⇒ <span class="m">∠OMA = ∠OMB</span>। কিন্তু রৈখিক যুগল কোণ বলে <span class="m">∠OMA + ∠OMB = 180°</span> ⇒ প্রতিটি <span class="m">90°</span> ⇒ <b><span class="m">OM ⊥ AB</span></b>!`,
+  18: `<b>উপপাদ্য ১৮:</b> বৃত্তের সকল সমান জ্যা কেন্দ্র থেকে সমদূরবর্তী।<br>
+       <b>প্রমাণ (RHS সর্বসমতা):</b> <span class="m">AB = CD</span> এবং <span class="m">OE ⊥ AB, OF ⊥ CD</span>। কেন্দ্র থেকে লম্ব জ্যা-কে সমদ্বিখণ্ডিত করে বলে <span class="m">AE = ½AB = ½CD = CF</span>। এখন সমকোণী <span class="m">△OAE</span> ও <span class="m">△OCF</span>-এ অতিভুজ <span class="m">OA = OC</span> (ব্যাসার্ধ) এবং <span class="m">AE = CF</span>। অতএব <b>RHS</b> শর্তে <span class="m">△OAE ≅ △OCF</span> ⇒ <b><span class="m">OE = OF</span></b>!`,
+  19: `<b>উপপাদ্য ১৯:</b> বৃত্তের কেন্দ্র থেকে সমদূরবর্তী সকল জ্যা পরস্পর সমান।<br>
+       <b>প্রমাণ (RHS সর্বসমতা):</b> দেওয়া আছে <span class="m">OE = OF</span> এবং <span class="m">OE ⊥ AB, OF ⊥ CD</span>। সমকোণী <span class="m">△OAE</span> ও <span class="m">△OCF</span>-এ অতিভুজ <span class="m">OA = OC</span> ও <span class="m">OE = OF</span> ⇒ <span class="m">△OAE ≅ △OCF</span> ⇒ <span class="m">AE = CF</span>। যেহেতু <span class="m">AE = ½AB</span> ও <span class="m">CF = ½CD</span>, অতএব <b><span class="m">AB = CD</span></b>!`
+};
+L.$('#thmBody').innerHTML = THMS[17];
+document.querySelectorAll('#thmTabs .t-tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#thmTabs .t-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.$('#thmBody').innerHTML = THMS[btn.dataset.t];
+    L.pop();
+  };
+});
+
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি বৃত্তের ব্যাসার্ধ 5 সে.মি. এবং কেন্দ্র থেকে একটি জ্যা-এর লম্ব দূরত্ব 3 সে.মি. হলে জ্যাটির দৈর্ঘ্য কত সে.মি.?', ans: 8, unit: 'সে.মি.', hint: 'অর্ধ-জ্যা = √(5² − 3²) = 4 সে.মি., তাই পূর্ণ জ্যা = 2 × 4 = 8 সে.মি.!' },
+  { q: 'একটি বৃত্তের ব্যাস 26 সে.মি. এবং একটি জ্যা-এর দৈর্ঘ্য 24 সে.মি. হলে কেন্দ্র থেকে জ্যাটির লম্ব দূরত্ব কত সে.মি.?', ans: 5, unit: 'সে.মি.', hint: 'ব্যাসার্ধ r = 26/2 = 13, অর্ধ-জ্যা = 24/2 = 12 ⇒ d = √(13² − 12²) = 5!' }
+], 'solve', 'জ্যা ও দূরত্ব গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'বৃত্তের কোনো জ্যা-এর লম্ব সমদ্বিখণ্ডক সর্বদা কোন বিন্দু দিয়ে যায়? (অনুসিদ্ধান্ত ১)',
+    ['বৃত্তের কেন্দ্র দিয়ে', 'জ্যা-এর প্রান্তবিন্দু দিয়ে', 'স্পর্শবিন্দু দিয়ে', 'বৃত্তের বাইরের যেকোনো বিন্দু দিয়ে'],
+    'উপপাদ্য ১৭ থেকে অনুসিদ্ধান্ত ১: বৃত্তের যেকোনো জ্যা-এর লম্ব সমদ্বিখণ্ডক সর্বদা কেন্দ্রগামী!',
+    'উপপাদ্য ১৭-এ OM লম্বটি কোথা থেকে টানা হয়েছিল?'
+  ],
+  [
+    'একটি বৃত্তের দুটি জ্যা AB = 10 সে.মি. এবং CD = 6 সে.মি. হলে কোন জ্যাটি কেন্দ্রের অধিক নিকটতর?',
+    ['AB জ্যাটি (বৃহত্তর জ্যা কেন্দ্রের কাছে থাকে)', 'CD জ্যাটি', 'উভয়েই সমদূরবর্তী', 'নির্ণয় করা সম্ভব নয়'],
+    'বৃহত্তর জ্যা ক্ষুদ্রতর জ্যা অপেক্ষা কেন্দ্রের নিকটতর (অনু. ৮.১, প্রশ্ন ৭)। কারণ d = √(r² − (c/2)²) হওয়ায় c বড় হলে d ছোট হয়!',
+    'ব্যাস হলো সবচেয়ে বড় জ্যা, আর কেন্দ্র থেকে ব্যাসের দূরত্ব শূন্য!'
+  ],
+  [
+    'বৃত্তের কেন্দ্র থেকে 4 সে.মি. দূরে অবস্থিত একটি জ্যা-এর দৈর্ঘ্য 6 সে.মি. হলে বৃত্তটির ব্যাস কত সে.মি.?',
+    ['10 সে.মি.', '5 সে.মি.', '8 সে.মি.', '12 সে.মি.'],
+    'অর্ধ-জ্যা = 3 সে.মি., দূরত্ব d = 4 সে.মি. ⇒ ব্যাসার্ধ r = √(3² + 4²) = 5 সে.মি. ⇒ ব্যাস = 2 × 5 = 10 সে.মি.!',
+    'ব্যাসার্ধ বের করার পর ২ দিয়ে গুণ করে ব্যাস বানাতে ভুলো না!'
+  ]
+], 'quiz', 'পাঠ ১ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক প্রমাণ:</b> সাধারণ কেন্দ্র <span class="m">O</span> থেকে <span class="m">AB</span> জ্যা-এর ওপর লম্ব <span class="m">OM</span> আঁকো। বড় বৃত্তে <span class="m">OM ⊥ AB ⇒ AM = BM</span>; আর ছোট বৃত্তে <span class="m">OM ⊥ CD ⇒ CM = DM</span>। বিয়োগ করে পাই: <span class="m">AM − CM = BM − DM ⇒ <b>AC = BD</b></span> (মাত্র ৩ লাইনে প্রমাণিত)!';
+  L.good();
+};
+</script>
+</body>
+</html>

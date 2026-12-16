@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: বৃত্তের কেন্দ্র ও স্পর্শক অঙ্কন (সম্পাদ্য ৬–৮) — অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .m-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-tab.on, .m-tab.on:hover:not(:disabled) {
+    background: #fee2e2; color: #7f1d1d; border-color: #dc2626;
+  }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .step-note {
+    background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #7f1d1d;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৬ · পৃ. ১৬৭–১৬৮ · সম্পাদ্য ৬, ৭ ও ৮</span>
+  <h1>বৃত্তের কেন্দ্র ও স্পর্শক অঙ্কন (সম্পাদ্য ৬–৮)</h1>
+  <p>তোমাকে যদি একটি চুড়ি বা ভাঙা থালার বাঁকা অংশ (<b>বৃত্তচাপ</b>) দেওয়া হয়, তবে স্কেল-কম্পাস দিয়ে তার <b>গোপন কেন্দ্র</b> কীভাবে খুঁজে বের করবে? কিংবা বৃত্তের বাইরের একটি বিন্দু থেকে চোখের আন্দাজ ছাড়াই নিখুঁত <b>দুটি স্পর্শক</b> কীভাবে আঁকবে? চলো অ্যানিমেটেড স্টুডিওতে দেখি!</p>
+
+  <div class="predict">
+    <b>🤔 মূল উপপাদ্যটা ধরো:</b> সম্পাদ্য ৮-এ বহিঃস্থ বিন্দু <span class="m">P</span> থেকে বৃত্তে স্পর্শক আঁকতে আমরা <span class="m">PO</span>-কে ব্যাস ধরে একটি নতুন সহায়ক বৃত্ত আঁকি যা মূল বৃত্তকে <span class="m">A, B</span> বিন্দুতে কাটে। এর ফলে কোন উপপাদ্যের কারণে <span class="m">∠PAO = 90°</span> হয়ে যায়?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prSemi">অর্ধবৃত্তস্থ কোণ এক সমকোণ (উপপাদ্য ২২)!</button>
+      <button class="btn ghost" id="prCyc">বৃত্তস্থ চতুর্ভুজ (উপপাদ্য ২৩)</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b91c1c"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. অ্যানিমেটেড স্কেল-কম্পাস স্টুডিও: সম্পাদ্য ৬, ৭ ও ৮</h2>
+  <div class="mode-tabs" id="cTabs">
+    <button class="m-tab on" data-m="c6">সম্পাদ্য ৬: বৃত্ত/চাপের কেন্দ্র নির্ণয়</button>
+    <button class="m-tab" data-m="c7">সম্পাদ্য ৭: বৃত্তস্থ বিন্দুতে স্পর্শক</button>
+    <button class="m-tab" data-m="c8">সম্পাদ্য ৮: বহিঃস্থ বিন্দু থেকে ২ স্পর্শক</button>
+  </div>
+
+  <div class="lab-stage">
+    <svg id="cSvg" viewBox="0 0 620 300" width="100%" aria-label="সম্পাদ্য ৬, ৭ ও ৮ অ্যানিমেটেড অঙ্কন"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="playC">▶ ধাপে ধাপে আঁকো</button>
+    <button class="btn ghost" id="prevC">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextC">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowC">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="step-note" id="noteC"></div>
+</section>
+
+<section>
+  <h2>২. অনুশীলনী ৮.৫-এর স্মার্ট স্পর্শক প্রশ্ন (প্রশ্ন ৪–৬)</h2>
+  <p><b>প্রশ্ন ৪ (নির্দিষ্ট রেখা <span class="m">l</span>-এর সমান্তরাল স্পর্শক):</b> কেন্দ্র <span class="m">O</span> থেকে <span class="m">l</span>-এর ওপর লম্ব আঁকো যা বৃত্তকে <span class="m">A</span> বিন্দুতে কাটে; তারপর <span class="m">A</span>-তে ব্যাসার্ধ <span class="m">OA</span>-এর ওপর লম্ব (স্পর্শক) আঁকলেই সেটি <span class="m">l</span>-এর সমান্তরাল হবে!<br>
+  <b>প্রশ্ন ৫ (<span class="m">l</span>-এর ওপর লম্ব স্পর্শক):</b> <span class="m">O</span> দিয়ে <span class="m">l</span>-এর সমান্তরাল ব্যাসার্ধ <span class="m">OA</span> এঁকে <span class="m">A</span>-তে লম্ব স্পর্শক আঁকো!<br>
+  <b>প্রশ্ন ৬ (অন্তর্ভুক্ত কোণ <span class="m">60°</span>):</b> কেন্দ্রে <span class="m">180° − 60° = 120°</span> কোণে দুটি ব্যাসার্ধ <span class="m">OA, OB</span> এঁকে <span class="m">A</span> ও <span class="m">B</span>-তে <span class="m">90°</span> স্পর্শক টানলেই তাদের ছেদবিন্দুতে কোণ হবে ঠিক <span class="m">60°</span>!</p>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভাঙা প্রত্নতাত্ত্বিক মৃৎপাত্রের ব্যাস নির্ণয়</summary>
+    <p>প্রত্নতাত্ত্বিকেরা যখন হাজার বছরের পুরোনো ভাঙা মাটির হাঁড়ির একটি বাঁকা টুকরা (বৃত্তচাপ) পান, তখন ঠিক <b>সম্পাদ্য ৬</b> ব্যবহার করে তার ওপর ৩টি বিন্দু <span class="m">A, B, C</span> নিয়ে দুটি জ্যা-এর লম্ব সমদ্বিখণ্ডকের ছেদবিন্দু থেকে মূল হাঁড়িটির কেন্দ্র ও ব্যাস নিখুঁতভাবে বের করেন!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ৩ ধাপে বলে দাও—বহিঃস্থ বিন্দু <span class="m">P</span> থেকে <span class="m">O</span>-কেন্দ্রিক বৃত্তে দুটি স্পর্শক আঁকতে (সম্পাদ্য ৮) কীভাবে <span class="m">PO</span> রেখাংশ ও একটি সহায়ক বৃত্ত ব্যবহার করা হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">ধাপগুলো মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l6',
+  title: 'বৃত্তের কেন্দ্র ও স্পর্শক অঙ্কন (সম্পাদ্য ৬–৮)',
+  tag: 'অধ্যায় ৮ · পাঠ ৬',
+  color: '#dc2626',
+  maxStars: 4,
+  next: 'lesson-07-constructions-9-11.html'
+});
+
+L.$('#prSemi').onclick = () => {
+  L.$('#prOut').textContent = 'একদম ঠিক! PO ব্যাস হওয়ায় সহায়ক বৃত্তে অর্ধবৃত্তস্থ ∠PAO = 90° ⇒ OA ⊥ PA ⇒ PA নিখুঁত স্পর্শক!';
+  L.good();
+  L.star('pred', 'সম্পাদ্য ৮ উপপাদ্য অনুমান');
+};
+L.$('#prCyc').onclick = () => {
+  L.$('#prOut').textContent = 'সহায়ক বৃত্তের ব্যাস হলো PO—আর ব্যাসের ওপর পরিধিস্থ কোণ ∠PAO সর্বদা 90° হয় (অর্ধবৃত্তস্থ কোণ = এক সমকোণ, উপপাদ্য ২২)!';
+};
+
+const cSvg = L.$('#cSvg');
+let cm = 'c6', cs = 0, cSlow = false;
+const chC = M.choreo(() => cSlow);
+const seenC = new Set();
+
+const CDATA = {
+  c6: [
+    'ধাপ ১: প্রদত্ত বৃত্ত বা বৃত্তচাপের ওপর সুবিধামতো তিনটি বিন্দু A, B ও C নিই।',
+    'ধাপ ২: A, B এবং B, C যোগ করে দুটি অসমরেখ জ্যা AB ও BC পাই।',
+    'ধাপ ৩: কম্পাস দিয়ে জ্যা AB-এর লম্ব সমদ্বিখণ্ডক EF এবং জ্যা BC-এর লম্ব সমদ্বিখণ্ডক GH আঁকি।',
+    'ধাপ ৪: লম্ব সমদ্বিখণ্ডকদ্বয়ের ছেদবিন্দু O-ই হলো প্রদত্ত বৃত্ত বা বৃত্তচাপের কেন্দ্র! (অনুসিদ্ধান্ত ১)'
+  ],
+  c7: [
+    'ধাপ ১: O কেন্দ্রবিশিষ্ট বৃত্তের ওপর প্রদত্ত বিন্দু A নিই।',
+    'ধাপ ২: কেন্দ্র O এবং বিন্দু A যোগ করে স্পর্শবিন্দুগামী ব্যাসার্ধ OA পাই।',
+    'ধাপ ৩: কম্পাসের সাহায্যে A বিন্দুতে OA ব্যাসার্ধের ওপর 90° লম্ব AP আঁকি।',
+    'ধাপ ৪: তাহলে AP-ই A বিন্দুতে বৃত্তটির একমাত্র স্পর্শক! (অনুসিদ্ধান্ত ১০)'
+  ],
+  c8: [
+    'ধাপ ১: O কেন্দ্রবিশিষ্ট বৃত্তের বাইরের বিন্দু P ও কেন্দ্র O যোগ করে রেখাংশ PO আঁকি।',
+    'ধাপ ২: PO-এর লম্ব সমদ্বিখণ্ডক এঁকে এর মধ্যবিন্দু M নির্ণয় করি।',
+    'ধাপ ৩: M-কে কেন্দ্র করে MO (= MP) ব্যাসার্ধ নিয়ে একটি সহায়ক বৃত্ত আঁকি যা মূল বৃত্তকে A ও B বিন্দুতে ছেদ করে।',
+    'ধাপ ৪: P, A এবং P, B যোগ করি। অর্ধবৃত্তস্থ ∠PAO = ∠PBO = 90° হওয়ায় PA ও PB-ই নির্ণেয় দুটি সমান স্পর্শক!'
+  ]
+};
+
+function pXY(cx, cy, r, deg) {
+  const rad = deg * Math.PI / 180;
+  return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
+}
+
+function drawC6() {
+  const cx = 310, cy = 152, R = 104;
+  const A = pXY(cx, cy, R, -145), B = pXY(cx, cy, R, -45), C = pXY(cx, cy, R, 55);
+  let g = `<rect x="0" y="0" width="620" height="300" fill="#f8fafc" rx="14"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#dc2626" stroke-width="3"/>`;
+  g += `<circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#0f172a"/><text x="${A.x-18}" y="${A.y+12}" font-family="Fredoka" font-size="15" font-weight="700">A</text>`;
+  g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x+8}" y="${B.y+12}" font-family="Fredoka" font-size="15" font-weight="700">B</text>`;
+  g += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x+8}" y="${C.y-6}" font-family="Fredoka" font-size="15" font-weight="700">C</text>`;
+  if (cs >= 1) {
+    g += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2563eb" stroke-width="2.8"/>`;
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#ea580c" stroke-width="2.8"/>`;
+  }
+  if (cs >= 2) {
+    /* Perpendicular bisectors pass through O and midpoints of AB & BC */
+    const mAB = { x: (A.x+B.x)/2, y: (A.y+B.y)/2 }, mBC = { x: (B.x+C.x)/2, y: (B.y+C.y)/2 };
+    const ext = (M) => ({ x1: cx + (M.x-cx)*1.8, y1: cy + (M.y-cy)*1.8, x2: cx - (M.x-cx)*1.2, y2: cy - (M.y-cy)*1.2 });
+    const l1 = ext(mAB), l2 = ext(mBC);
+    g += `<line x1="${l1.x1}" y1="${l1.y1}" x2="${l1.x2}" y2="${l1.y2}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<line x1="${l2.x1}" y1="${l2.y1}" x2="${l2.x2}" y2="${l2.y2}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  }
+  if (cs >= 3) {
+    g += `<circle cx="${cx}" cy="${cy}" r="6" fill="#16a34a"/><text x="${cx+10}" y="${cy-8}" font-family="Fredoka" font-size="16" font-weight="700" fill="#15803d">O (কেন্দ্র ✓)</text>`;
+  }
+  return g;
+}
+
+function drawC7() {
+  const cx = 250, cy = 135, R = 95;
+  const A = { x: cx, y: cy + R };
+  let g = `<rect x="0" y="0" width="620" height="300" fill="#f8fafc" rx="14"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#dc2626" stroke-width="3"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#0f172a"/><text x="${cx-6}" y="${cy-12}" font-family="Fredoka" font-size="16" font-weight="700">O</text>`;
+  g += `<circle cx="${A.x}" cy="${A.y}" r="5" fill="#2563eb"/><text x="${A.x-6}" y="${A.y+22}" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">A</text>`;
+  if (cs >= 1) {
+    g += `<line x1="${cx}" y1="${cy}" x2="${A.x}" y2="${A.y}" stroke="#2563eb" stroke-width="3"/>`;
+  }
+  if (cs >= 2) {
+    g += `<rect x="${A.x}" y="${A.y-16}" width="16" height="16" fill="none" stroke="#16a34a" stroke-width="2"/>`;
+    g += `<line x1="${A.x-80}" y1="${A.y}" x2="${A.x+240}" y2="${A.y}" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>`;
+    g += `<text x="${A.x+246}" y="${A.y+5}" font-family="Fredoka" font-size="16" font-weight="700" fill="#15803d">P</text>`;
+  }
+  if (cs >= 3) {
+    g += `<text x="410" y="135" font-family="Hind Siliguri" font-size="16" font-weight="700" fill="#15803d">✓ AP ⊥ OA ⇒ AP স্পর্শক!</text>`;
+  }
+  return g;
+}
+
+function drawC8() {
+  const O = { x: 405, y: 150 }, R = 82;
+  const P = { x: 145, y: 150 };
+  const M = { x: (O.x + P.x) / 2, y: 150 };
+  const Rm = (O.x - P.x) / 2;
+  /* Intersection of (O, R) and (M, Rm) */
+  const d = O.x - P.x;
+  const alpha = Math.acos(R / d);
+  const A = { x: O.x - R * Math.cos(alpha), y: O.y - R * Math.sin(alpha) };
+  const B = { x: O.x - R * Math.cos(alpha), y: O.y + R * Math.sin(alpha) };
+
+  let g = `<rect x="0" y="0" width="620" height="300" fill="#f8fafc" rx="14"/>`;
+  g += `<circle cx="${O.x}" cy="${O.y}" r="${R}" fill="#fff" stroke="#dc2626" stroke-width="3"/>`;
+  g += `<line x1="${P.x}" y1="${P.y}" x2="${O.x}" y2="${O.y}" stroke="#475569" stroke-width="2.4"/>`;
+  g += `<circle cx="${O.x}" cy="${O.y}" r="4.5" fill="#dc2626"/><text x="${O.x+8}" y="${O.y+5}" font-family="Fredoka" font-size="16" font-weight="700">O</text>`;
+  g += `<circle cx="${P.x}" cy="${P.y}" r="5" fill="#2563eb"/><text x="${P.x-20}" y="${P.y+5}" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">P</text>`;
+
+  if (cs >= 1) {
+    g += `<line x1="${M.x}" y1="30" x2="${M.x}" y2="270" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+    g += `<circle cx="${M.x}" cy="${M.y}" r="4.5" fill="#ea580c"/><text x="${M.x-18}" y="${M.y-10}" font-family="Fredoka" font-size="15" font-weight="700" fill="#ea580c">M</text>`;
+  }
+  if (cs >= 2) {
+    g += `<circle cx="${M.x}" cy="${M.y}" r="${Rm}" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<circle cx="${A.x}" cy="${A.y}" r="5" fill="#16a34a"/><text x="${A.x-4}" y="${A.y-10}" font-family="Fredoka" font-size="15" font-weight="700" fill="#15803d">A</text>`;
+    g += `<circle cx="${B.x}" cy="${B.y}" r="5" fill="#16a34a"/><text x="${B.x-4}" y="${B.y+22}" font-family="Fredoka" font-size="15" font-weight="700" fill="#15803d">B</text>`;
+  }
+  if (cs >= 3) {
+    g += `<line x1="${P.x}" y1="${P.y}" x2="${A.x}" y2="${A.y}" stroke="#16a34a" stroke-width="3.5"/>`;
+    g += `<line x1="${P.x}" y1="${P.y}" x2="${B.x}" y2="${B.y}" stroke="#16a34a" stroke-width="3.5"/>`;
+    g += `<line x1="${O.x}" y1="${O.y}" x2="${A.x}" y2="${A.y}" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 4"/>`;
+    g += `<line x1="${O.x}" y1="${O.y}" x2="${B.x}" y2="${B.y}" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 4"/>`;
+  }
+  return g;
+}
+
+function renderC() {
+  cSvg.innerHTML = cm === 'c6' ? drawC6() : (cm === 'c7' ? drawC7() : drawC8());
+  L.$('#noteC').textContent = CDATA[cm][cs];
+}
+
+document.querySelectorAll('#cTabs .m-tab').forEach(btn => {
+  btn.onclick = () => {
+    chC.clear();
+    document.querySelectorAll('#cTabs .m-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    cm = btn.dataset.m;
+    cs = 0;
+    renderC();
+  };
+});
+L.$('#prevC').onclick = () => { chC.clear(); cs = Math.max(0, cs - 1); renderC(); };
+L.$('#nextC').onclick = () => { chC.clear(); cs = Math.min(3, cs + 1); renderC(); };
+L.$('#slowC').onclick = () => { cSlow = !cSlow; L.$('#slowC').textContent = cSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; };
+L.$('#playC').onclick = () => {
+  chC.clear(); cs = 0; renderC();
+  [1, 2, 3].forEach((k, i) => chC.at((i+1)*800, () => {
+    cs = k; renderC();
+    if (k < 3) L.pop();
+    else { L.good(); seenC.add(cm); if (seenC.size >= 2) L.star('cStudio', 'সম্পাদ্য ৬–৮ স্টুডিও'); }
+  }));
+};
+renderC();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'সম্পাদ্য ৮-এ কেন্দ্র O থেকে বহিঃস্থ বিন্দু P-এর দূরত্ব PO = 10 সে.মি. হলে M-কে কেন্দ্র করে যে সহায়ক বৃত্ত আঁকা হবে তার ব্যাসার্ধ MO কত সে.মি.?', ans: 5, unit: 'সে.মি.', hint: 'M হলো PO-এর মধ্যবিন্দু, তাই MO = ½ × PO = 5 সে.মি.!' },
+  { q: 'একটি বৃত্তের ওপর অবস্থিত কোনো বিন্দুতে সর্বোচ্চ কয়টি স্পর্শক আঁকা যায়?', ans: 1, unit: 'টি', hint: 'অনুসিদ্ধান্ত ৮: বৃত্তের কোনো বিন্দুতে একটিমাত্র স্পর্শক আঁকা যায়।' }
+], 'solve', 'সম্পাদ্য ৬–৮ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'সম্পাদ্য ৬ অনুযায়ী একটি বৃত্তচাপের কেন্দ্র নির্ণয় করতে ন্যূনতম কয়টি জ্যা-এর লম্ব সমদ্বিখণ্ডক আঁকতে হয়?',
+    ['২টি', '১টি', '৩টি', '৪টি'],
+    'বৃত্তচাপের ওপর ৩টি বিন্দু নিয়ে ২টি জ্যা এঁকে তাদের লম্ব সমদ্বিখণ্ডক আঁকলেই ছেদবিন্দুটি কেন্দ্র হয়ে যায়!',
+    'দুটি অসমান্তরাল রেখার ছেদবিন্দু পেতে কয়টি রেখা লাগে?'
+  ],
+  [
+    'সম্পাদ্য ৭-এ বৃত্তস্থ বিন্দু A-তে স্পর্শক আঁকার জন্য কী আঁকতে হয়?',
+    ['OA ব্যাসার্ধের ওপর A বিন্দুতে লম্ব', 'OA ব্যাসার্ধের লম্ব সমদ্বিখণ্ডক', 'O বিন্দুতে 60° কোণ', 'A বিন্দু দিয়ে জ্যা'],
+    'স্পর্শবিন্দুতে ব্যাসার্ধের ওপর অঙ্কিত লম্বই ওই বিন্দুতে বৃত্তের স্পর্শক (অনুসিদ্ধান্ত ১০)!',
+    'স্পর্শক ও ব্যাসার্ধের মধ্যবর্তী কোণ কত ডিগ্রি?'
+  ],
+  [
+    'বৃত্তের বহিঃস্থ বিন্দু P থেকে সম্পাদ্য ৮-এ অঙ্কিত দুটি স্পর্শক PA ও PB-এর দৈর্ঘ্যের অনুপাত কত?',
+    ['1 : 1 (পরস্পর সমান)', '1 : 2', '2 : 1', '1 : √2'],
+    'উপপাদ্য ২৬ অনুযায়ী বহিঃস্থ বিন্দু থেকে অঙ্কিত দুটি স্পর্শক সর্বদা সমান (PA = PB), তাই অনুপাত 1 : 1!',
+    'PA ও PB-এর সম্পর্ক কী?'
+  ]
+], 'quiz', 'পাঠ ৬ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>৩ ধাপে সম্পাদ্য ৮:</b> (১) <span class="m">P, O</span> যোগ করে মধ্যবিন্দু <span class="m">M</span> বের করো · (২) <span class="m">M</span>-কে কেন্দ্র করে <span class="m">MO</span> ব্যাসার্ধে বৃত্ত আঁকো যা মূল বৃত্তকে <span class="m">A, B</span>-তে কাটে · (৩) <span class="m">PA, PB</span> যোগ করো! যেহেতু <span class="m">PO</span> ব্যাস, অর্ধবৃত্তস্থ <span class="m">∠PAO = ∠PBO = 90°</span> ⇒ <span class="m">PA, PB</span> নিখুঁত স্পর্শক!';
+  L.good();
+};
+</script>
+</body>
+</html>

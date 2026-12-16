@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৭: পরিবৃত্ত, অন্তর্বৃত্ত ও বহির্বৃত্ত (সম্পাদ্য ৯–১১) — অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .m-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-tab.on, .m-tab.on:hover:not(:disabled) {
+    background: #fee2e2; color: #7f1d1d; border-color: #dc2626;
+  }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .step-note {
+    background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #7f1d1d;
+  }
+  .cmp-tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+  .cmp-tbl th, .cmp-tbl td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; }
+  .cmp-tbl th { background: #fef2f2; color: #7f1d1d; font-family: 'Hind Siliguri', sans-serif; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৭ · পৃ. ১৬৮–১৭০ · সম্পাদ্য ৯, ১০ ও ১১</span>
+  <h1>পরিবৃত্ত, অন্তর্বৃত্ত ও বহির্বৃত্ত (সম্পাদ্য ৯–১১)</h1>
+  <p>ত্রিভুজের তিনটি বিশেষ বৃত্ত আছে এবং বোর্ড পরীক্ষায় এই ৩টি সম্পাদ্যের যেকোনো একটি প্রায় প্রতি বছর আসে! সবচেয়ে বড় ভুল যেটা শিক্ষার্থীরা করে: <b>“কোন বৃত্তে বাহুর লম্ব সমদ্বিখণ্ডক, আর কোন বৃত্তে কোণের সমদ্বিখণ্ডক আঁকতে হয়?”</b> আজ সেটা চিরতরে পরিষ্কার হয়ে যাবে!</p>
+
+  <div class="predict">
+    <b>🤔 চটপট অনুমান:</b> একটি ত্রিভুজের মোট কয়টি <b>পরিবৃত্ত</b>, কয়টি <b>অন্তর্বৃত্ত</b> এবং কয়টি <b>বহির্বৃত্ত</b> আঁকা যায়?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr113">১টি পরিবৃত্ত, ১টি অন্তর্বৃত্ত, ৩টি বহির্বৃত্ত!</button>
+      <button class="btn ghost" id="pr111">সবগুলোই ১টি করে</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b91c1c"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. অ্যানিমেটেড স্টুডিও: সম্পাদ্য ৯, ১০ ও ১১</h2>
+  <div class="mode-tabs" id="bTabs">
+    <button class="m-tab on" data-m="c9">সম্পাদ্য ৯: পরিবৃত্ত (Circumcircle)</button>
+    <button class="m-tab" data-m="c10">সম্পাদ্য ১০: অন্তর্বৃত্ত (Incircle)</button>
+    <button class="m-tab" data-m="c11">সম্পাদ্য ১১: বহির্বৃত্ত (Excircle)</button>
+  </div>
+
+  <div class="lab-stage">
+    <svg id="bSvg" viewBox="0 0 620 315" width="100%" aria-label="পরিবৃত্ত, অন্তর্বৃত্ত ও বহির্বৃত্ত অঙ্কন"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="playB">▶ ধাপে ধাপে আঁকো</button>
+    <button class="btn ghost" id="prevB">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextB">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowB">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="step-note" id="noteB"></div>
+</section>
+
+<section>
+  <h2>২. তিন বৃত্তের গোল্ডেন তুলনা ছক (ভুল হবে না কখনো!)</h2>
+  <table class="cmp-tbl">
+    <thead>
+      <tr><th>বৃত্তের নাম</th><th>কেন্দ্র কীভাবে বের করব?</th><th>ব্যাসার্ধ কী?</th><th>কয়টি হয়?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>পরিবৃত্ত (সম্পাদ্য ৯)</b><br>৩টি শীর্ষবিন্দু দিয়ে যায়</td><td>দুই <b>বাহুর লম্ব সমদ্বিখণ্ডকের</b> ছেদবিন্দু <span class="m">O</span> (পরিকেন্দ্র)</td><td>শীর্ষ পর্যন্ত দূরত্ব <span class="m">OA = OB = OC</span></td><td><b>১টি</b></td></tr>
+      <tr><td><b>অন্তর্বৃত্ত (সম্পাদ্য ১০)</b><br>ভেতর থেকে ৩ বাহুকে স্পর্শ করে</td><td>দুই <b>অন্তঃকোণের সমদ্বিখণ্ডকের</b> ছেদবিন্দু <span class="m">O</span> (অন্তঃকেন্দ্র)</td><td>বাহুর ওপর লম্ব <span class="m">OD ⊥ BC</span></td><td><b>১টি</b></td></tr>
+      <tr><td><b>বহির্বৃত্ত (সম্পাদ্য ১১)</b><br>১ বাহু ও অপর ২ বাহুর বর্ধিতাংশ স্পর্শ করে</td><td>দুই <b>বহিঃকোণের সমদ্বিখণ্ডকের</b> ছেদবিন্দু <span class="m">E</span> (বহিঃকেন্দ্র)</td><td>বাহুর ওপর লম্ব <span class="m">EH ⊥ BC</span></td><td><b>৩টি</b></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:15px"><b>পরিকেন্দ্রের অবস্থান (পৃ. ১৬৯):</b> সূক্ষ্মকোণী ত্রিভুজে পরিকেন্দ্র থাকে <b>অভ্যন্তরে</b>, সমকোণী ত্রিভুজে <b>অতিভুজের মধ্যবিন্দুতে</b>, এবং স্থূলকোণী ত্রিভুজে <b>বহির্ভাগে</b>!</p>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অন্তঃব্যাসার্ধ r = Δ/s এবং পরিব্যাসার্ধ R = abc/(4Δ)</summary>
+    <p>ত্রিভুজের ক্ষেত্রফল <span class="m">Δ</span> এবং অর্ধ-পরিসীমা <span class="m">s = (a+b+c)/2</span> হলে অন্তর্বৃত্তের ব্যাসার্ধ <b><span class="m">r = Δ/s</span></b>, পরিবৃত্তের ব্যাসার্ধ <b><span class="m">R = abc / (4Δ)</span></b>, এবং বাহু <span class="m">a</span>-এর বিপরীত বহির্বৃত্তের ব্যাসার্ধ <b><span class="m">r₁ = Δ / (s − a)</span></b>! (যেমন 3-4-5 সমকোণী ত্রিভুজে <span class="m">Δ = 6, s = 6 ⇒ r = 1</span> এবং <span class="m">R = 2.5</span>!)</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে এক নিঃশ্বাসে মনে রাখার কৌশল বলে দাও—পরিবৃত্তে <b>বাহু</b>, অন্তর্বৃত্তে <b>অন্তঃকোণ</b>, আর বহির্বৃত্তে <b>বহিঃকোণ</b> কেন সমদ্বিখণ্ডিত করা হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">যুক্তিটা মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l7',
+  title: 'পরিবৃত্ত, অন্তর্বৃত্ত ও বহির্বৃত্ত (সম্পাদ্য ৯–১১)',
+  tag: 'অধ্যায় ৮ · পাঠ ৭',
+  color: '#dc2626',
+  maxStars: 4,
+  next: 'lesson-08-practice.html'
+});
+
+L.$('#pr113').onclick = () => {
+  L.$('#prOut').textContent = 'একদম ঠিক! যেকোনো ত্রিভুজের ঠিক ১টি পরিবৃত্ত, ১টি অন্তর্বৃত্ত এবং প্রতিটি বাহুর বিপরীতে ১টি করে মোট ৩টি বহির্বৃত্ত আঁকা যায়!';
+  L.good();
+  L.star('pred', 'বৃত্তের সংখ্যা অনুমান');
+};
+L.$('#pr111').onclick = () => {
+  L.$('#prOut').textContent = 'পরিবৃত্ত ও অন্তর্বৃত্ত ১টি করে, কিন্তু ত্রিভুজের ৩টি বাহুর প্রতিটির বাইরে আলাদা বহির্বৃত্ত আঁকা যায়—তাই বহির্বৃত্ত মোট ৩টি!';
+};
+
+const bSvg = L.$('#bSvg');
+let bm = 'c9', bs = 0, bSlow = false;
+const chB = M.choreo(() => bSlow);
+const seenB = new Set();
+
+const BDATA = {
+  c9: [
+    'ধাপ ১: প্রদত্ত △ABC আঁকি। আমাদের এমন বৃত্ত আঁকতে হবে যা A, B, C তিনটি শীর্ষ দিয়েই যায়।',
+    'ধাপ ২: AB ও AC বাহুর লম্ব সমদ্বিখণ্ডক যথাক্রমে EM ও FN আঁকি; এরা পরস্পরকে O বিন্দুতে ছেদ করে।',
+    'ধাপ ৩: O, A যোগ করি। লম্ব সমদ্বিখণ্ডকের ধর্ম অনুসারে OA = OB = OC।',
+    'ধাপ ৪: O-কে কেন্দ্র করে OA ব্যাসার্ধে বৃত্ত আঁকি—এটিই △ABC-এর নির্ণেয় পরিবৃত্ত!'
+  ],
+  c10: [
+    'ধাপ ১: প্রদত্ত △ABC আঁকি। এমন বৃত্ত আঁকতে হবে যা ভেতর থেকে AB, BC ও AC তিন বাহুকেই স্পর্শ করে।',
+    'ধাপ ২: ∠ABC ও ∠ACB-এর সমদ্বিখণ্ডক BL ও CM আঁকি; এরা পরস্পরকে O বিন্দুতে ছেদ করে।',
+    'ধাপ ৩: O থেকে BC বাহুর ওপর OD লম্ব আঁকি (অন্তঃব্যাসার্ধ OD = OE = OF)।',
+    'ধাপ ৪: O-কে কেন্দ্র করে OD ব্যাসার্ধে বৃত্ত আঁকি—এটিই △ABC-এর নির্ণেয় অন্তর্বৃত্ত!'
+  ],
+  c11: [
+    'ধাপ ১: প্রদত্ত △ABC-এর AB ও AC বাহুকে যথাক্রমে D ও F পর্যন্ত বর্ধিত করি।',
+    'ধাপ ২: বহিঃকোণ ∠DBC ও ∠FCB-এর সমদ্বিখণ্ডক BM ও CN আঁকি; এরা পরস্পরকে E বিন্দুতে ছেদ করে।',
+    'ধাপ ৩: E থেকে BC বাহুর ওপর EH লম্ব আঁকি (EH = EG = EL)।',
+    'ধাপ ৪: E-কে কেন্দ্র করে EH ব্যাসার্ধে বৃত্ত আঁকি—এটিই BC বাহুকে স্পর্শকারী △ABC-এর বহির্বৃত্ত!'
+  ]
+};
+
+function drawC9() {
+  /* Triangle A(290,52), B(188,225), C(418,225) -> circumcenter exact math */
+  const A = { x: 290, y: 55 }, B = { x: 192, y: 222 }, C = { x: 416, y: 222 };
+  const D = 2 * (A.x*(B.y-C.y) + B.x*(C.y-A.y) + C.x*(A.y-B.y));
+  const Ox = ((A.x*A.x+A.y*A.y)*(B.y-C.y) + (B.x*B.x+B.y*B.y)*(C.y-A.y) + (C.x*C.x+C.y*C.y)*(A.y-B.y)) / D;
+  const Oy = ((A.x*A.x+A.y*A.y)*(C.x-B.x) + (B.x*B.x+B.y*B.y)*(A.x-C.x) + (C.x*C.x+C.y*C.y)*(B.x-A.x)) / D;
+  const R = Math.hypot(A.x - Ox, A.y - Oy);
+  const mAB = { x: (A.x+B.x)/2, y: (A.y+B.y)/2 }, mAC = { x: (A.x+C.x)/2, y: (A.y+C.y)/2 };
+
+  let g = `<rect x="0" y="0" width="620" height="315" fill="#f8fafc" rx="14"/>`;
+  g += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(220,38,38,.08)" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+  g += `<text x="${A.x-6}" y="${A.y-10}" font-family="Fredoka" font-size="16" font-weight="700">A</text>`;
+  g += `<text x="${B.x-18}" y="${B.y+18}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+  g += `<text x="${C.x+8}" y="${C.y+18}" font-family="Fredoka" font-size="16" font-weight="700">C</text>`;
+  if (bs >= 1) {
+    const ext = (M) => ({ x1: Ox + (M.x-Ox)*1.8, y1: Oy + (M.y-Oy)*1.8, x2: Ox - (M.x-Ox)*1.1, y2: Oy - (M.y-Oy)*1.1 });
+    const l1 = ext(mAB), l2 = ext(mAC);
+    g += `<line x1="${l1.x1}" y1="${l1.y1}" x2="${l1.x2}" y2="${l1.y2}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<line x1="${l2.x1}" y1="${l2.y1}" x2="${l2.x2}" y2="${l2.y2}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<circle cx="${Ox}" cy="${Oy}" r="5" fill="#dc2626"/><text x="${Ox+10}" y="${Oy+4}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">O</text>`;
+  }
+  if (bs >= 2) {
+    g += `<line x1="${Ox}" y1="${Oy}" x2="${A.x}" y2="${A.y}" stroke="#dc2626" stroke-width="2.5"/>`;
+  }
+  if (bs >= 3) {
+    g += `<circle cx="${Ox}" cy="${Oy}" r="${R.toFixed(1)}" fill="none" stroke="#16a34a" stroke-width="3.2"/>`;
+    g += `<text x="455" y="42" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ পরিবৃত্ত (OA=OB=OC)</text>`;
+  }
+  return g;
+}
+
+function drawC10() {
+  const A = { x: 295, y: 42 }, B = { x: 165, y: 258 }, C = { x: 455, y: 258 };
+  const a = Math.hypot(B.x-C.x, B.y-C.y), b = Math.hypot(A.x-C.x, A.y-C.y), c = Math.hypot(A.x-B.x, A.y-B.y);
+  const per = a + b + c;
+  const Ox = (a*A.x + b*B.x + c*C.x) / per, Oy = (a*A.y + b*B.y + c*C.y) / per;
+  const r = B.y - Oy;
+
+  let g = `<rect x="0" y="0" width="620" height="315" fill="#f8fafc" rx="14"/>`;
+  g += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(220,38,38,.08)" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+  g += `<text x="${A.x-6}" y="${A.y-10}" font-family="Fredoka" font-size="16" font-weight="700">A</text>`;
+  g += `<text x="${B.x-18}" y="${B.y+18}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+  g += `<text x="${C.x+8}" y="${C.y+18}" font-family="Fredoka" font-size="16" font-weight="700">C</text>`;
+  if (bs >= 1) {
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${Ox + (Ox-B.x)*0.45}" y2="${Oy + (Oy-B.y)*0.45}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<line x1="${C.x}" y1="${C.y}" x2="${Ox + (Ox-C.x)*0.45}" y2="${Oy + (Oy-C.y)*0.45}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<circle cx="${Ox}" cy="${Oy}" r="5" fill="#dc2626"/><text x="${Ox+8}" y="${Oy-8}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">O</text>`;
+  }
+  if (bs >= 2) {
+    g += `<line x1="${Ox}" y1="${Oy}" x2="${Ox}" y2="${B.y}" stroke="#dc2626" stroke-width="2.6"/>`;
+    g += `<rect x="${Ox}" y="${B.y-13}" width="13" height="13" fill="none" stroke="#dc2626" stroke-width="1.8"/>`;
+    g += `<text x="${Ox-6}" y="${B.y+20}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">D</text>`;
+  }
+  if (bs >= 3) {
+    g += `<circle cx="${Ox}" cy="${Oy}" r="${r.toFixed(1)}" fill="rgba(22,163,74,.14)" stroke="#16a34a" stroke-width="3.2"/>`;
+    g += `<text x="455" y="42" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ অন্তর্বৃত্ত (OD ⊥ BC)</text>`;
+  }
+  return g;
+}
+
+function drawC11() {
+  /* Triangle A(115,245), B(265,245), C(210,145). Extend AB to D(520,245), AC to F */
+  const A = { x: 115, y: 245 }, B = { x: 265, y: 245 }, C = { x: 205, y: 155 };
+  const D = { x: 525, y: 245 };
+  const uAC = { x: C.x - A.x, y: C.y - A.y };
+  const lenAC = Math.hypot(uAC.x, uAC.y);
+  const F = { x: A.x + uAC.x * 2.55, y: A.y + uAC.y * 2.55 };
+  /* Excenter opposite A: (-a*A + b*B + c*C)/(-a + b + c) */
+  const a = Math.hypot(B.x-C.x, B.y-C.y), b = lenAC, c = Math.hypot(A.x-B.x, A.y-B.y);
+  const den = -a + b + c;
+  const Ex = (-a*A.x + b*B.x + c*C.x) / den;
+  const Ey = (-a*A.y + b*B.y + c*C.y) / den;
+  const r = Math.abs(A.y - Ey);
+  /* Foot H of E on line BC */
+  const bcx = C.x - B.x, bcy = C.y - B.y;
+  const t = ((Ex-B.x)*bcx + (Ey-B.y)*bcy) / (bcx*bcx + bcy*bcy);
+  const H = { x: B.x + t*bcx, y: B.y + t*bcy };
+
+  let g = `<rect x="0" y="0" width="620" height="315" fill="#f8fafc" rx="14"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${F.x}" y2="${F.y}" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(220,38,38,.10)" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`;
+  g += `<text x="${A.x-16}" y="${A.y+18}" font-family="Fredoka" font-size="15" font-weight="700">A</text>`;
+  g += `<text x="${B.x-6}" y="${B.y+20}" font-family="Fredoka" font-size="15" font-weight="700">B</text>`;
+  g += `<text x="${C.x-18}" y="${C.y-4}" font-family="Fredoka" font-size="15" font-weight="700">C</text>`;
+  g += `<text x="${D.x+6}" y="${D.y+5}" font-family="Fredoka" font-size="14" fill="#64748b">D</text>`;
+  g += `<text x="${F.x+6}" y="${F.y}" font-family="Fredoka" font-size="14" fill="#64748b">F</text>`;
+
+  if (bs >= 1) {
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${Ex + (Ex-B.x)*0.3}" y2="${Ey + (Ey-B.y)*0.3}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<line x1="${C.x}" y1="${C.y}" x2="${Ex + (Ex-C.x)*0.3}" y2="${Ey + (Ey-C.y)*0.3}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<circle cx="${Ex}" cy="${Ey}" r="5" fill="#dc2626"/><text x="${Ex+8}" y="${Ey-8}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">E</text>`;
+  }
+  if (bs >= 2) {
+    g += `<line x1="${Ex}" y1="${Ey}" x2="${H.x}" y2="${H.y}" stroke="#dc2626" stroke-width="2.6"/>`;
+    g += `<circle cx="${H.x}" cy="${H.y}" r="4" fill="#dc2626"/><text x="${H.x-18}" y="${H.y+12}" font-family="Fredoka" font-size="14" font-weight="700" fill="#dc2626">H</text>`;
+  }
+  if (bs >= 3) {
+    g += `<circle cx="${Ex}" cy="${Ey}" r="${r.toFixed(1)}" fill="rgba(22,163,74,.14)" stroke="#16a34a" stroke-width="3.2"/>`;
+    g += `<text x="445" y="42" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ বহির্বৃত্ত (EH ⊥ BC)</text>`;
+  }
+  return g;
+}
+
+function renderB() {
+  bSvg.innerHTML = bm === 'c9' ? drawC9() : (bm === 'c10' ? drawC10() : drawC11());
+  L.$('#noteB').textContent = BDATA[bm][bs];
+}
+
+document.querySelectorAll('#bTabs .m-tab').forEach(btn => {
+  btn.onclick = () => {
+    chB.clear();
+    document.querySelectorAll('#bTabs .m-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    bm = btn.dataset.m;
+    bs = 0;
+    renderB();
+  };
+});
+L.$('#prevB').onclick = () => { chB.clear(); bs = Math.max(0, bs - 1); renderB(); };
+L.$('#nextB').onclick = () => { chB.clear(); bs = Math.min(3, bs + 1); renderB(); };
+L.$('#slowB').onclick = () => { bSlow = !bSlow; L.$('#slowB').textContent = bSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; };
+L.$('#playB').onclick = () => {
+  chB.clear(); bs = 0; renderB();
+  [1, 2, 3].forEach((k, i) => chB.at((i+1)*800, () => {
+    bs = k; renderB();
+    if (k < 3) L.pop();
+    else { L.good(); seenB.add(bm); if (seenB.size >= 2) L.star('bStudio', 'পরিবৃত্ত-অন্তর্বৃত্ত-বহির্বৃত্ত স্টুডিও'); }
+  }));
+};
+renderB();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি সমকোণী ত্রিভুজের অতিভুজ 10 সে.মি. হলে এর পরিবৃত্তের ব্যাসার্ধ কত সে.মি.?', ans: 5, unit: 'সে.মি.', hint: 'সমকোণী ত্রিভুজের পরিকেন্দ্র অতিভুজের মধ্যবিন্দুতে থাকে, তাই পরিব্যাসার্ধ = ½ × অতিভুজ = 5!' },
+  { q: 'একটি 6 সে.মি., 8 সে.মি. ও 10 সে.মি. বাহুবিশিষ্ট সমকোণী ত্রিভুজের অন্তর্বৃত্তের ব্যাসার্ধ (r = Δ/s) কত সে.মি.?', ans: 2, unit: 'সে.মি.', hint: 'ক্ষেত্রফল Δ = ½ × 6 × 8 = 24 এবং অর্ধ-পরিসীমা s = (6+8+10)/2 = 12 ⇒ r = 24/12 = 2!' }
+], 'solve', 'পরিব্যাসার্ধ ও অন্তঃব্যাসার্ধ');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'কোনো ত্রিভুজের পরিবৃত্ত আঁকতে (সম্পাদ্য ৯) কোন দুটি রেখার ছেদবিন্দুকে কেন্দ্র ধরা হয়?',
+    ['যেকোনো দুই বাহুর লম্ব সমদ্বিখণ্ডকের ছেদবিন্দু', 'দুইটি অন্তঃকোণের সমদ্বিখণ্ডকের ছেদবিন্দু', 'দুইটি বহিঃকোণের সমদ্বিখণ্ডকের ছেদবিন্দু', 'দুইটি মধ্যমার ছেদবিন্দু'],
+    'লম্ব সমদ্বিখণ্ডকের ওপর যেকোনো বিন্দু বাহুর দুই প্রান্তবিন্দু থেকে সমদূরবর্তী, তাই দুটি বাহুর লম্ব সমদ্বিখণ্ডকের ছেদবিন্দু O থেকে তিন শীর্ষ সমদূরবর্তী (OA = OB = OC)!',
+    'পরিবৃত্ত তিনটি শীর্ষবিন্দু দিয়ে যায়—কোন রেখা দুই প্রান্তবিন্দু থেকে সমদূরবর্তী?'
+  ],
+  [
+    'স্থূলকোণী ত্রিভুজের পরিকেন্দ্র কোথায় অবস্থিত থাকে? (পৃ. ১৬৯)',
+    ['ত্রিভুজের বহির্ভাগে (বাইরে)', 'ত্রিভুজের অভ্যন্তরে (ভেতরে)', 'অতিভুজের মধ্যবিন্দুতে', 'স্থূলকোণিক শীর্ষবিন্দুতে'],
+    'সূক্ষ্মকোণী ত্রিভুজে ভেতরে, সমকোণী ত্রিভুজে অতিভুজের মধ্যবিন্দুতে এবং স্থূলকোণী ত্রিভুজে পরিকেন্দ্র থাকে ত্রিভুজের বাইরে!',
+    'পাঠ্যবইয়ের পৃষ্ঠা ১৬৯-এর তিনটি ক্ষেত্র মনে করো।'
+  ],
+  [
+    'একটি ত্রিভুজের অন্তর্বৃত্ত আঁকতে (সম্পাদ্য ১০) কেন্দ্র O থেকে বাহু BC-এর ওপর অঙ্কিত লম্ব OD-কে ব্যাসার্ধ নেওয়া হয় কেন?',
+    ['অন্তর্বৃত্তের ব্যাসার্ধ স্পর্শকৃত বাহুর ওপর লম্ব (OD = OE = OF)', 'OD হলো BC-এর মধ্যমা', 'O হলো BC-এর মধ্যবিন্দু', 'OD = OA হয় বলে'],
+    'কোণের সমদ্বিখণ্ডকের ছেদবিন্দু O তিন বাহু থেকে সমদূরবর্তী (লম্ব দূরত্ব OD = OE = OF), এবং স্পর্শক ব্যাসার্ধের ওপর লম্ব!',
+    'অন্তর্বৃত্ত ত্রিভুজের তিনটি বাহুকেই স্পর্শ করে।'
+  ]
+], 'quiz', 'পাঠ ৭ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>চিরস্থায়ী মনে রাখার যুক্তি:</b> <b>পরিবৃত্ত</b> স্পর্শ করে ৩টি <b>শীর্ষবিন্দু</b>—বিন্দু থেকে সমদূরবর্তী হতে লাগে <b>বাহুর লম্ব সমদ্বিখণ্ডক</b>। আর <b>অন্তর্বৃত্ত ও বহির্বৃত্ত</b> স্পর্শ করে ৩টি <b>রেখা (বাহু)</b>—দুটি রেখা থেকে সমদূরবর্তী হতে লাগে তাদের মধ্যবর্তী <b>কোণের সমদ্বিখণ্ডক</b> (ভেতরে অন্তঃকোণ, বাইরে বহিঃকোণ)!';
+  L.good();
+};
+</script>
+</body>
+</html>
