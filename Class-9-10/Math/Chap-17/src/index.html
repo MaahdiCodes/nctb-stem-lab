@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পরিসংখ্যান — নবম-দশম গণিত অধ্যায় ১৭</title>
+<!--#common-->
+<style>
+  .hero {
+    background: linear-gradient(135deg, #475569 0%, #334155 55%, #1e293b 100%);
+    color: #fff; border-radius: 26px; padding: 34px 28px 28px; position: relative; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(30,41,59,.28);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -44px; top: -44px; width: 230px; height: 230px;
+    border-radius: 50%; background: rgba(255,255,255,.08); pointer-events: none;
+  }
+  .hero .kicker {
+    display: inline-flex; align-items: center; gap: 7px; font: 700 13px 'Hind Siliguri', sans-serif;
+    background: rgba(255,255,255,.16); padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { font: 700 clamp(26px, 4.4vw, 38px)/1.18 'Hind Siliguri', sans-serif; color: #fff; margin: 0 0 10px; }
+  .hero p { margin: 0 0 18px; color: rgba(255,255,255,.92); max-width: 660px; font-size: 16.5px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hero-actions .btn-white { background: #fff; color: #1e293b; }
+  .hero-actions .btn-white:hover { background: #f1f5f9; }
+  .hero-actions .btn-ghost { background: rgba(255,255,255,.16); color: #fff; border: 1.5px solid rgba(255,255,255,.42); }
+  .hero-actions .btn-ghost:hover { background: rgba(255,255,255,.26); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 18px 0 22px; }
+  .stat {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 14px 16px; box-shadow: 0 4px 14px rgba(15,23,42,.04);
+  }
+  .stat b { display: block; font: 700 22px 'Hind Siliguri', sans-serif; color: #334155; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  .path { display: grid; gap: 12px; margin-top: 12px; }
+  .lesson-card {
+    display: grid; grid-template-columns: 54px 1fr auto; gap: 14px; align-items: center;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+    padding: 15px 18px; text-decoration: none; color: inherit;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .lesson-card:hover { transform: translateY(-2px); border-color: #475569; box-shadow: 0 10px 24px rgba(71,85,105,.14); }
+  .lesson-num {
+    width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center;
+    font: 700 22px 'Fredoka', 'Hind Siliguri', sans-serif; color: #fff;
+    background: linear-gradient(135deg, #475569, #1e293b);
+  }
+  .lesson-meta h3 { margin: 0 0 3px; font: 700 18px/1.28 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .lesson-meta p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .lesson-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .tag-pill {
+    font: 700 12px 'Hind Siliguri', sans-serif; padding: 3px 10px; border-radius: 999px;
+    background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; white-space: nowrap;
+  }
+  .star-pill { font: 700 13px 'Hind Siliguri', sans-serif; color: #d97706; }
+
+  .hub-wrap { max-width: 920px; margin: 0 auto; padding: 18px 18px 80px; }
+  .crumb { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; font: 700 14px 'Hind Siliguri', sans-serif; color: #334155; text-decoration: none; }
+  .crumb:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: 1fr; }
+    .lesson-card { grid-template-columns: 44px 1fr; }
+    .lesson-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; }
+  }
+</style>
+</head>
+<body>
+<div class="hub-wrap">
+  <a class="crumb" href="../index.html">← সাধারণ গণিত অধ্যায় তালিকা</a>
+
+  <section class="hero">
+    <div class="kicker">📊 নবম–দশম শ্রেণি · সাধারণ গণিত · অধ্যায় ১৭ (পৃ. ৩২৬–৩৪৪)</div>
+    <h1>পরিসংখ্যান (Statistics)</h1>
+    <p>বোর্ড পরীক্ষার নিশ্চিত ১০ নম্বর! গণসংখ্যা সারণি, লাইভ আয়তলেখ–বহুভুজ–অজিভ রেখা, সংক্ষিপ্ত পদ্ধতিতে গড়, মধ্যক ও প্রচুরক—সবকিছু ডেটা ল্যাবে হাতে-কলমে শেখো!</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="lesson-01-frequency-table.html">🚀 পাঠ ১ শুরু করো</a>
+      <a class="btn btn-ghost" href="lesson-07-practice.html#rapid">⚡ ৩-মিনিট বেসিক চেক</a>
+      <button class="btn btn-ghost" id="openDrawerBtn" type="button">📊 পরিসংখ্যান সূত্র কার্ড</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="stDone">০ / ৭</b><span>সম্পন্ন পাঠ</span></div>
+    <div class="stat"><b id="stStars">০ / ২৭ ★</b><span>অর্জিত তারা</span></div>
+    <div class="stat"><b id="stPct">০%</b><span>অধ্যায়ের অগ্রগতি</span></div>
+  </div>
+
+  <div class="path" id="lessonPath"></div>
+</div>
+
+<script>
+const LESSONS = [
+  { id:'l1', n:'১', href:'lesson-01-frequency-table.html', title:'উপাত্ত, পরিসর ও ক্রমযোজিত গণসংখ্যা সারণি', desc:'শ্রেণিব্যাপ্তি বদলে লাইভ ট্যালি ও ক্রমযোজিত সারণি তৈরি এবং বিচ্ছিন্ন বনাম অবিচ্ছিন্ন চলক।', tag:'উদা. ১–২ · পৃ. ৩২৬–৩২৮', max:4 },
+  { id:'l2', n:'২', href:'lesson-02-histogram-polygon.html', title:'আয়তলেখ ও গণসংখ্যা বহুভুজ', desc:'লাইভ SVG আয়তলেখ ও বহুভুজ গ্রাফার—ছেদচিহ্ন (—//—), অবিচ্ছিন্ন শ্রেণিসীমা ও মধ্যবিন্দু।', tag:'উদা. ৩–৫ · পৃ. ৩২৯–৩৩২', max:4 },
+  { id:'l3', n:'৩', href:'lesson-03-ogive-curve.html', title:'ক্রমযোজিত গণসংখ্যা লেখচিত্র (অজিভ রেখা)', desc:'উচ্চসীমা বনাম ক্রমযোজিত গণসংখ্যার লাইভ অজিভ রেখা এবং গ্রাফ থেকে n/2 মধ্যক পাঠ।', tag:'উদা. ৬, ১৩(গ)', max:4 },
+  { id:'l4', n:'৪', href:'lesson-04-shortcut-mean.html', title:'গাণিতিক গড়: সংক্ষিপ্ত পদ্ধতি ও ভারযুক্ত গড়', desc:'যেকোনো শ্রেণিকে আনুমানিক গড় (a) ক্লিক করে দেখো গড় সর্বদা একই থাকে! (উদা. ৭–৯)।', tag:'পৃ. ৩৩৩–৩৩৬', max:4 },
+  { id:'l5', n:'৫', href:'lesson-05-median.html', title:'মধ্যক নির্ণয়: অবিন্যস্ত ও শ্রেণিবিন্যস্ত উপাত্ত', desc:'L + (n/2 − F_c)×(h/f_m) লাইভ ভিজুয়ালাইজার ও উদাহরণ ১০–১২, অনুশীলনী ৬।', tag:'পৃ. ৩৩৬–৩৩৯', max:4 },
+  { id:'l6', n:'৬', href:'lesson-06-mode.html', title:'প্রচুরক নির্ণয় ও প্রান্তীয় শ্রেণির নিয়ম', desc:'আয়তলেখের ক্রস-লাইনে প্রচুরক নির্ণয় এবং প্রথম/শেষ শ্রেণি প্রচুরক হলে 0-নিয়ম (উদা. ১৩–১৫)।', tag:'পৃ. ৩৩৯–৩৪২', max:4 },
+  { id:'l7', n:'৭', href:'lesson-07-practice.html', title:'অনুশীলনী ১৭ ও বোর্ড সৃজনশীল', desc:'⚡ ৩-মিনিট বেসিক চেক, লেখচিত্র-অক্ষ গোয়েন্দা, বোর্ড MCQ, সৃজনশীল ও ১২ ফ্ল্যাশকার্ড।', tag:'বোর্ড প্রস্তুতি', max:3 }
+];
+
+const pre = (window.NCTB_CHAPTER && window.NCTB_CHAPTER.storagePrefix) || 'nctb:c9-10:math:ch17:';
+function bn(n){ return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+
+let doneCount = 0, starCount = 0, maxTotal = 0;
+const pathEl = document.getElementById('lessonPath');
+LESSONS.forEach(ls => {
+  maxTotal += ls.max;
+  let earned = 0;
+  try {
+    const raw = localStorage.getItem(pre + ls.id);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      earned = Array.isArray(obj.stars) ? obj.stars.length : (obj.stars ? Object.keys(obj.stars).length : 0);
+    }
+  } catch (e) {}
+  if (earned > ls.max) earned = ls.max;
+  starCount += earned;
+  if (earned >= ls.max) doneCount++;
+  const a = document.createElement('a');
+  a.className = 'lesson-card';
+  a.href = ls.href;
+  a.innerHTML = `
+    <div class="lesson-num">${ls.n}</div>
+    <div class="lesson-meta">
+      <h3>${ls.title}</h3>
+      <p>${ls.desc}</p>
+    </div>
+    <div class="lesson-right">
+      <span class="tag-pill">${ls.tag}</span>
+      <span class="star-pill">${earned ? '★ ' + bn(earned) + ' / ' + bn(ls.max) : '☆ শুরু করো'}</span>
+    </div>`;
+  pathEl.appendChild(a);
+});
+
+document.getElementById('stDone').textContent = `${bn(doneCount)} / ${bn(LESSONS.length)}`;
+document.getElementById('stStars').textContent = `${bn(starCount)} / ${bn(maxTotal)} ★`;
+document.getElementById('stPct').textContent = `${bn(Math.round((starCount / maxTotal) * 100))}%`;
+
+const drBtn = document.getElementById('openDrawerBtn');
+if (drBtn) {
+  drBtn.addEventListener('click', () => {
+    const fab = document.querySelector('.pt-btn, .drawer-fab, #drawerFab');
+    if (fab) fab.click();
+  });
+}
+</script>
+</body>
+</html>

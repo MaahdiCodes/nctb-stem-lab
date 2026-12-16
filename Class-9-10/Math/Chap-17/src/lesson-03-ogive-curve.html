@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: ক্রমযোজিত গণসংখ্যা লেখচিত্র (অজিভ রেখা) — অধ্যায় ১৭</title>
+<!--#common-->
+<style>
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #475569; }
+  .og-banner {
+    background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #1e293b; margin-top: 10px;
+  }
+  .og-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .obtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .obtn.on, .obtn.on:hover:not(:disabled) {
+    background: #e2e8f0; border-color: #334155; color: #0f172a;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. অজিভ রেখা (Ogive Curve): কেন এটি কখনো নিচে নামে না? (পৃ. ৩৩২–৩৩৩)</h2>
+    <p>আয়তলেখ আর গণসংখ্যা বহুভুজ পাহাড়ের মতো আগে ওপরে উঠে আবার নিচে নামে। কিন্তু <b>অজিভ রেখা (Ogive Curve)</b> সবসময় <b>ওপরের দিকে উঠতে থাকে!</b> কারণ Y-অক্ষে বসানো হয় <b>ক্রমযোজিত গণসংখ্যা</b>—প্রতিটি শ্রেণির গণসংখ্যা আগের যোগফলের সাথে জুড়তে জুড়তে শেষ শ্রেণিতে গিয়ে মোট <span class="m">n</span>-এ পৌঁছায়!</p>
+    <div class="callout">
+      <b>📈 অজিভ রেখা আঁকার ৩টি কঠোর নিয়ম (পৃ. ৩৩২, ৩৪০–৩৪১):</b><br>
+      ১. X-অক্ষ বরাবর বসবে প্রতিটি শ্রেণির <b>উচ্চসীমা (Upper Limit)</b>।<br>
+      ২. Y-অক্ষ বরাবর বসবে <b>ক্রমযোজিত গণসংখ্যা (Cumulative Frequency)</b>।<br>
+      ৩. রেখাটি শুরু হবে প্রথম শ্রেণির <b>নিম্নসীমায় (<span class="m">y = 0</span>)</b> (যেমন <span class="m">0</span> বা অবিচ্ছিন্ন <span class="m">30</span>) থেকে এবং বিন্দুগুলো মসৃণভাবে যোগ করতে হবে!<br>
+      <b>⚡ বোনাস জাদু:</b> Y-অক্ষে ঠিক <b><span class="m">n / 2</span></b> থেকে অনুভূমিক রেখা টেনে অজিভ রেখায় ছুঁইয়ে নিচে X-অক্ষে নামালেই সরাসরি পাওয়া যায় <b>মধ্যক (Median)</b>!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: অজিভ রেখা ও <span class="m">n/2</span> মধ্যক রিডার (উদা. ৬ ও উদা. ১৩-গ)</h2>
+    <p>ডেটাসেট বেছে নাও এবং <b>ক্রমযোজিত স্তর স্লাইডার</b> টেনে দেখো অজিভ রেখা থেকে যেকোনো শতাংশ (যেমন ৫০% = <b>মধ্যক</b>!) কীভাবে তাৎক্ষণিক পড়া যায়!</p>
+
+    <div class="og-tabs" id="ogTabs">
+      <button class="obtn on" data-k="ex6" type="button">📗 উদাহরণ ৬ (n = 60, নম্বর ১–৫০)</button>
+      <button class="obtn" data-k="ex13" type="button">📘 উদাহরণ ১৩-গ (n = 50, শ্রেণি ৩১–১০০)</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#1e293b">Y-অক্ষে ক্রমযোজিত মান: <b id="vY">30 (n/2 = মধ্যক!)</b></label>
+      <input id="slY" type="range" min="5" max="60" step="1" value="30">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="ogSvg" viewBox="0 0 680 275" width="100%" aria-label="লাইভ অজিভ রেখা ও মধ্যক রিডার"></svg>
+    </div>
+
+    <div class="og-banner" id="ogBanner">ক্রমযোজিত 30 (= n/2) ⇒ অজিভ রেখা অনুযায়ী মধ্যক ≈ 26.67 নম্বর!</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">দুটি উদাহরণই দেখো এবং স্লাইডার সরিয়ে মধ্যক (<span class="m">n/2</span>) যাচাই করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (ক্রমযোজিত সারণি ও অজিভ রেখা)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: অজিভ রেখা</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: CDF (Cumulative Distribution Function) ও পার্সেন্টাইল</summary>
+      <p>বিশ্ববিদ্যালয়ের সম্ভাবনা তত্ত্বে অজিভ রেখাকে <span class="m">n</span> দিয়ে ভাগ করে <span class="m">0</span> থেকে <span class="m">1</span>-এর মধ্যে নিয়ে এলে তাকে বলে <b>CDF (ক্রমযোজিত বণ্টন ফাংশন)</b>! মেডিকেল গ্রোথ চার্ট বা ভর্তি পরীক্ষার পার্সেন্টাইল (৯০তম পার্সেন্টাইল = তুমি ৯০% পরীক্ষার্থীর ওপরে!) ঠিক এই অজিভ রেখা থেকেই বের করা হয়!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: অজিভ রেখা কখনো নিচে নামে না কেন?</h3>
+      <p>তোমার ছোট বোন জিজ্ঞেস করল: “গণসংখ্যা বহুভুজ তো নিচে নামে, কিন্তু অজিভ রেখা সবসময় ওপরের দিকে ওঠে কেন?” এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: গণসংখ্যা কখনো ঋণাত্মক হয় না, তাই প্রতিটি শ্রেণির গণসংখ্যা যোগ করতে থাকলে ক্রমযোজিত যোগফল সবসময় বাড়ে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'ক্রমযোজিত গণসংখ্যা লেখচিত্র (অজিভ রেখা)',
+  tag: 'অধ্যায় ১৭ · পাঠ ৩',
+  color: '#475569',
+  maxStars: 4,
+  prev: { href: 'lesson-02-histogram-polygon.html', label: 'পাঠ ২: আয়তলেখ ও বহুভুজ' },
+  next: { href: 'lesson-04-shortcut-mean.html', label: 'পাঠ ৪: সংক্ষিপ্ত পদ্ধতিতে গড়' }
+});
+
+const svg = L.$('#ogSvg'), slY = L.$('#slY'), vY = L.$('#vY'), banner = L.$('#ogBanner'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const SETS = {
+  ex6: {
+    n: 60, kink: false,
+    pts: [[0,0], [10,8], [20,20], [30,35], [40,53], [50,60]]
+  },
+  ex13: {
+    n: 50, kink: true,
+    pts: [[30,0], [40,4], [50,10], [60,18], [70,30], [80,39], [90,46], [100,50]]
+  }
+};
+
+let cur = 'ex6', seen = new Set(['ex6']), moved = false;
+function checkStar(){
+  if (seen.size >= 2 && moved) {
+    L.star('lab', 'অজিভ রেখা ও মধ্যক রিডার আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি দুটি উদাহরণের অজিভ রেখাই হাতে-কলমে বিশ্লেষণ করেছ!';
+  }
+}
+
+function drawOgive(){
+  const s = SETS[cur];
+  const targetY = +slY.value;
+  vY.textContent = targetY + (targetY === s.n / 2 ? ' (n/2 = মধ্যক!)' : '');
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 275, rx: 14, fill: '#f8fafc' }, svg);
+
+  const ox = 76, baseY = 230, topY = 30, rightX = 626;
+  const startX = s.kink ? ox + 64 : ox;
+  const xMin = s.pts[0][0], xMax = s.pts[s.pts.length - 1][0];
+  const xOf = x => startX + ((x - xMin) / (xMax - xMin)) * (rightX - startX);
+  const yOf = y => baseY - (y / s.n) * (baseY - topY);
+
+  // Horizontal grid
+  for (let yv = 0; yv <= s.n; yv += 10) {
+    const yy = yOf(yv);
+    el('line', { x1: ox, y1: yy, x2: rightX, y2: yy, stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+    const yt = el('text', { x: ox - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: '#475569' }, svg);
+    yt.textContent = yv;
+  }
+
+  // Axes
+  el('line', { x1: ox, y1: topY - 12, x2: ox, y2: baseY, stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+  el('line', { x1: ox, y1: baseY, x2: rightX + 14, y2: baseY, stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+  if (s.kink) {
+    el('line', { x1: ox + 22, y1: baseY + 7, x2: ox + 30, y2: baseY - 7, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+    el('line', { x1: ox + 32, y1: baseY + 7, x2: ox + 40, y2: baseY - 7, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+  }
+
+  // Ogive path
+  const d = s.pts.map((p, i) => (i === 0 ? `M ${xOf(p[0])} ${yOf(p[1])}` : `L ${xOf(p[0])} ${yOf(p[1])}`)).join(' ');
+  el('path', { d, fill: 'none', stroke: '#0284c7', 'stroke-width': 3.2 }, svg);
+
+  s.pts.forEach(p => {
+    const px = xOf(p[0]), py = yOf(p[1]);
+    el('circle', { cx: px, cy: py, r: 5, fill: '#0284c7', stroke: '#fff', 'stroke-width': 2 }, svg);
+    const xt = el('text', { x: px, y: baseY + 18, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#334155' }, svg);
+    xt.textContent = p[0];
+    if (p[1] > 0) {
+      const vt = el('text', { x: px - 6, y: py - 10, 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 700, fill: '#0369a1' }, svg);
+      vt.textContent = p[1];
+    }
+  });
+
+  // Interpolate X for targetY
+  let hitX = xMin;
+  for (let i = 0; i < s.pts.length - 1; i++) {
+    const [x1, y1] = s.pts[i], [x2, y2] = s.pts[i + 1];
+    if (targetY >= y1 && targetY <= y2) {
+      hitX = x1 + ((targetY - y1) / (y2 - y1)) * (x2 - x1);
+      break;
+    }
+  }
+  const hx = xOf(hitX), hy = yOf(targetY);
+  el('line', { x1: ox, y1: hy, x2: hx, y2: hy, stroke: '#e11d48', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+  el('line', { x1: hx, y1: hy, x2: hx, y2: baseY, stroke: '#e11d48', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+  el('circle', { cx: hx, cy: hy, r: 6.5, fill: '#e11d48', stroke: '#fff', 'stroke-width': 2 }, svg);
+
+  const xl = el('text', { x: 360, y: 264, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  xl.textContent = 'X-অক্ষ: শ্রেণির উচ্চসীমা  |  Y-অক্ষ: ক্রমযোজিত গণসংখ্যা';
+
+  const pct = ((targetY / s.n) * 100).toFixed(0);
+  banner.innerHTML = `ক্রমযোজিত <b>${targetY}</b> (${pct}% শিক্ষার্থী) ⇒ X-অক্ষে পাঠ = <b>${hitX.toFixed(2)}</b>` + (targetY === s.n / 2 ? ' (এটিই ৫০% বা মধ্যক!)' : '');
+}
+
+L.$('#ogTabs').addEventListener('click', e => {
+  const b = e.target.closest('.obtn');
+  if (!b) return;
+  L.$('#ogTabs').querySelectorAll('.obtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  cur = b.dataset.k; seen.add(cur);
+  const s = SETS[cur];
+  slY.max = s.n; slY.value = s.n / 2;
+  L.pop(); drawOgive(); checkStar();
+});
+slY.addEventListener('input', () => { moved = true; drawOgive(); checkStar(); });
+drawOgive();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> উদাহরণ ৬: পাঁচটি শ্রেণির গণসংখ্যা যথাক্রমে <span class="m">8, 12, 15, 18, 7</span>। ৪র্থ শ্রেণির ক্রমযোজিত গণসংখ্যা কত?',
+    ans: 53,
+    hint: '8 + 12 + 15 + 18 যোগ করো!',
+    exp: '8 + 12 + 15 + 18 = 53 (এবং শেষ শ্রেণিতে 53 + 7 = 60)।'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ১৭ প্রশ্ন ৫: গণসংখ্যা <span class="m">6, 8, 10, 12, 5, 7, 2</span>। ৩য় শ্রেণি (<span class="m">51–60</span>)-এর ক্রমযোজিত গণসংখ্যা কত?',
+    ans: 24,
+    hint: '6 + 8 + 10 যোগ করো!',
+    exp: '6 + 8 + 10 = 24।'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">n = 80</span> জন শিক্ষার্থীর অজিভ রেখা থেকে মধ্যক পড়তে Y-অক্ষের কোন মান থেকে আনুভূমিক রেখা টানবে?',
+    ans: 40,
+    hint: 'মধ্যক হলো ঠিক মাঝের (৫০%) মান ⇒ n / 2!',
+    exp: '80 / 2 = 40!'
+  }
+], 'solve', 'অজিভ রেখা গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অজিভ রেখা অঙ্কনের জন্য X-অক্ষ ও Y-অক্ষ বরাবর যথাক্রমে কী বসানো হয়? (পৃ. ৩৩২)',
+    ['X: শ্রেণির উচ্চসীমা, Y: ক্রমযোজিত গণসংখ্যা', 'X: শ্রেণির মধ্যমান, Y: গণসংখ্যা', 'X: শ্রেণির নিম্নসীমা, Y: গণসংখ্যা', 'X: গণসংখ্যা, Y: শ্রেণির উচ্চসীমা'],
+    'সঠিক! অজিভ রেখায় X-অক্ষে শ্রেণির উচ্চসীমা এবং Y-অক্ষে ক্রমযোজিত গণসংখ্যা বসানো হয়!',
+    'অজিভ রেখাকে বলা হয় “ক্রমযোজিত গণসংখ্যা লেখচিত্র”—তাই Y-অক্ষে কী থাকবে?'
+  ],
+  [
+    'কোন লেখচিত্রটির রেখা সর্বদা ঊর্ধ্বগামী (বাম থেকে ডানে ওপরে ওঠে)?',
+    ['অজিভ রেখা (Ogive)', 'গণসংখ্যা বহুভুজ', 'আয়তলেখ', 'পাই-চার্ট'],
+    'সঠিক! ক্রমযোজিত গণসংখ্যা কখনো কমে না বলে অজিভ রেখা সর্বদা ঊর্ধ্বগামী!',
+    'ক্রমযোজিত যোগফল প্রতিটি ধাপে বাড়ে নাকি কমে?'
+  ],
+  [
+    'অজিভ রেখার সর্বশেষ বিন্দুর Y-স্থানাঙ্ক সর্বদা কিসের সমান?',
+    ['মোট গণসংখ্যা (n)', 'সর্বোচ্চ শ্রেণির গণসংখ্যা', 'গড় (x̄)', 'শ্রেণিব্যাপ্তি (h)'],
+    'সঠিক! সব শ্রেণির গণসংখ্যা যোগ হতে হতে শেষ শ্রেণিতে গিয়ে মোট গণসংখ্যা n-এ পৌঁছায়!',
+    'শেষ শ্রেণির ক্রমযোজিত গণসংখ্যা কী হয়?'
+  ]
+], 'quiz', 'অজিভ রেখা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'গণসংখ্যা অঋণাত্মক এবং পরপর যোগ হওয়ার বিষয়টি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! প্রতিটি শ্রেণির গণসংখ্যা শূন্য বা ধনাত্মক হয়; তাই ক্রমযোজিত যোগফল কখনো কমে না—ফলে অজিভ রেখা সর্বদা ঊর্ধ্বগামী!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

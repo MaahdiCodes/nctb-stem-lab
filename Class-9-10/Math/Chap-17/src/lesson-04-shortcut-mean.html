@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: গাণিতিক গড় — সংক্ষিপ্ত পদ্ধতি ও ভারযুক্ত গড় — অধ্যায় ১৭</title>
+<!--#common-->
+<style>
+  .mean-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  .mean-tbl th, .mean-tbl td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: center; }
+  .mean-tbl th { background: #f1f5f9; color: #1e293b; font-family: 'Hind Siliguri', sans-serif; }
+  .mean-tbl tr.pickable { cursor: pointer; transition: background .14s; }
+  .mean-tbl tr.pickable:hover { background: #f1f5f9; }
+  .mean-tbl tr.chosen { background: #fef9c3 !important; font-weight: 700; }
+  .mean-out {
+    background: #f1f5f9; border: 1.5px solid #94a3b8; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15.5px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f172a; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. বড় বড় গুণ ছাড়াই গড়: সংক্ষিপ্ত পদ্ধতির ধাপ বিচ্যুতি জাদু! (পৃ. ৩৩৩–৩৩৬)</h2>
+    <p>ধরো শ্রেণির মধ্যমানগুলো হলো <span class="m">29.5, 39.5, 49.5, ...</span> আর গণসংখ্যাগুলো <span class="m">20, 30, 52...</span>! সরাসরি <span class="m">fᵢxᵢ</span> গুণ করা বেশ ঝামেলার। তাই আমরা যেকোনো একটি মধ্যমানকে <b>আনুমানিক গড় (<span class="m">a</span>)</b> ধরে প্রতিটি শ্রেণি কত ধাপ ওপরে বা নিচে আছে তা হিসাব করি: <b><span class="m">uᵢ = (xᵢ − a) / h</span></b> (<span class="m">..., −2, −1, 0, +1, +2, ...</span>)!</p>
+    <div class="callout">
+      <b>১. সংক্ষিপ্ত পদ্ধতিতে গড় (Shortcut Method — পৃ. ৩৩৪):</b><br>
+      <b><span class="m">x̄ = a + (Σ fᵢuᵢ / n) × h</span></b> (এখানে <span class="m">a</span> = আনুমানিক গড়, <span class="m">h</span> = শ্রেণিব্যাপ্তি, <span class="m">n = Σ fᵢ</span>)<br><br>
+      <b>২. গুরুত্ব যুক্ত গড় (Weighted Average — উদাহরণ ৯, পৃ. ৩৩৫–৩৩৬):</b><br>
+      <b><span class="m">x̄_w = Σ(xᵢ wᵢ) / Σ wᵢ</span></b> (যেমন ৬টি বিভাগের পাশের হার <span class="m">xᵢ</span> ও শিক্ষার্থী সংখ্যা <span class="m">wᵢ</span> হলে <span class="m">74050 / 960 = <b>77.14%</b></span>!)
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: যেকোনো শ্রেণিকে <span class="m">a</span> বেছে দেখো—গড় এক চুলও বদলায় না! (উদা. ৮, পৃ. ৩৩৫)</h2>
+    <p>নিচের উদাহরণ ৮-এর সারণির <b>যেকোনো একটি সারিতে ক্লিক করে</b> তাকে আনুমানিক গড় <span class="m">a</span> বানাও! দেখো <span class="m">uᵢ</span> আর <span class="m">Σ fᵢuᵢ</span> পুরোপুরি বদলে যায়—তবু চূড়ান্ত গড় সবসময় ঠিক <b><span class="m">19.21</span></b>-ই থাকে!</p>
+
+    <div class="lab-stage" style="padding:12px">
+      <div style="overflow-x:auto" id="meanTableWrap"></div>
+      <div class="mean-out" id="meanOut">a = 20, Σfᵢuᵢ = −37 ⇒ গড় x̄ = 20 + (−37 / 188) × 4 = 19.21 ✓</div>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৩টি ভিন্ন সারিতে ক্লিক করে যাচাই করো যে <span class="m">a</span> বদলালেও গড় হুবহু 19.21 থাকে ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (সংক্ষিপ্ত ও ভারযুক্ত গড়)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: গাণিতিক গড়</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গড় = ভরকেন্দ্র (Center of Mass) এবং GPA!</summary>
+      <p>তুমি যে SSC বা HSC-তে <b>GPA (Grade Point Average)</b> হিসাব করো বা ভার্সিটিতে <b>CGPA</b> হিসাব করো (যেখানে ৩-ক্রেডিট কোর্সের ওজন <span class="m">w = 3</span> এবং ১-ক্রেডিট ল্যাবের ওজন <span class="m">w = 1</span>)—ওটা হুবহু আমাদের উদাহরণ ৯-এর <b>গুরুত্ব যুক্ত গড় <span class="m">Σ(xᵢwᵢ) / Σwᵢ</span></b>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: আনুমানিক গড় <span class="m">a</span> ভুল ধরলেও উত্তর ঠিক আসে কেন?</h3>
+      <p>সংক্ষিপ্ত পদ্ধতিতে <span class="m">a</span> যদি আসল গড়ের চেয়ে বড় ধরি (যেমন <span class="m">28</span>), তবুও সঠিক গড় <span class="m">19.21</span>-ই আসে কীভাবে? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: a বেশি ধরলে ধাপ বিচ্যুতি uᵢ ও Σfᵢuᵢ ঋণাত্মক হয়ে বাড়তি অংশটা ঠিক ততটাই বিয়োগ করে দেয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'গাণিতিক গড়: সংক্ষিপ্ত পদ্ধতি ও ভারযুক্ত গড়',
+  tag: 'অধ্যায় ১৭ · পাঠ ৪',
+  color: '#475569',
+  maxStars: 4,
+  prev: { href: 'lesson-03-ogive-curve.html', label: 'পাঠ ৩: অজিভ রেখা' },
+  next: { href: 'lesson-05-median.html', label: 'পাঠ ৫: মধ্যক নির্ণয়' }
+});
+
+// Exact Example 8 table (p.335): h = 4, n = 188
+const ROWS = [
+  { cls: '2 – 6', x: 4, f: 1 },
+  { cls: '6 – 10', x: 8, f: 9 },
+  { cls: '10 – 14', x: 12, f: 21 },
+  { cls: '14 – 18', x: 16, f: 47 },
+  { cls: '18 – 22', x: 20, f: 52 },
+  { cls: '22 – 26', x: 24, f: 36 },
+  { cls: '26 – 30', x: 28, f: 19 },
+  { cls: '30 – 34', x: 32, f: 3 }
+];
+const H = 4, N = 188;
+const wrap = L.$('#meanTableWrap'), out = L.$('#meanOut'), hintEl = L.$('#labHint');
+let aIdx = 4;
+const picked = new Set([4]);
+
+function renderMean(){
+  const a = ROWS[aIdx].x;
+  let sumFU = 0;
+  let html = `<table class="mean-tbl"><thead><tr><th>শ্রেণিব্যাপ্তি</th><th>মধ্যমান (xᵢ)</th><th>গণসংখ্যা (fᵢ)</th><th>ধাপ বিচ্যুতি uᵢ = (xᵢ−a)/4</th><th>fᵢuᵢ</th></tr></thead><tbody>`;
+  ROWS.forEach((r, i) => {
+    const u = (r.x - a) / H;
+    const fu = r.f * u;
+    sumFU += fu;
+    const isA = i === aIdx;
+    html += `<tr class="pickable ${isA ? 'chosen' : ''}" data-i="${i}"><td>${r.cls}</td><td>${r.x}${isA ? ' ← a' : ''}</td><td>${r.f}</td><td>${u}</td><td>${fu}</td></tr>`;
+  });
+  html += `<tr style="background:#e2e8f0;font-weight:700"><td colspan="2">মোট (ক্লিক করে a বদলাও!)</td><td>n = ${N}</td><td>—</td><td>Σfᵢuᵢ = ${sumFU}</td></tr></tbody></table>`;
+  wrap.innerHTML = html;
+
+  const shift = (sumFU / N) * H;
+  const mean = a + shift;
+  const sign = shift >= 0 ? '+' : '−';
+  out.innerHTML = `আনুমানিক গড় a = <b>${a}</b>, Σfᵢuᵢ = <b>${sumFU}</b> ⇒ x̄ = ${a} + (${sumFU} / ${N}) × ${H} = ${a} ${sign} ${Math.abs(shift).toFixed(2)} = <b style="color:#047857">${mean.toFixed(2)} ✓</b>`;
+
+  wrap.querySelectorAll('tr.pickable').forEach(tr => {
+    tr.addEventListener('click', () => {
+      aIdx = +tr.dataset.i;
+      picked.add(aIdx);
+      L.pop();
+      renderMean();
+      if (picked.size >= 3) {
+        L.star('lab', 'সংক্ষিপ্ত গড়ের আনুমানিক-নিরপেক্ষতা আয়ত্ত!');
+        hintEl.textContent = '★ অসাধারণ! যেকোনো শ্রেণিকে a ধরলেই গড় ঠিক 19.21 আসে—হাতে-কলমে প্রমাণিত!';
+      }
+    });
+  });
+}
+renderMean();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> নমুনা প্রশ্ন ৩ (পৃ. ৩৪৪): ১০ দিনের তাপমাত্রা <span class="m">10, 9, 8, 6, 11, 12, 7, 13, 14, 5</span>-এর গড় তাপমাত্রা কত ডিগ্রি? (দশমিকে লেখো)',
+    ans: 9.5,
+    hint: 'সবগুলোর যোগফল = 95; পদসংখ্যা = 10 ⇒ 95 / 10।',
+    exp: '95 / 10 = 9.5°!'
+  },
+  {
+    q: '<b>২.</b> সংক্ষিপ্ত পদ্ধতিতে <span class="m">a = 50, h = 10, n = 50</span> এবং <span class="m">Σ fᵢuᵢ = −15</span> হলে গাণিতিক গড় <span class="m">x̄</span> কত?',
+    ans: 47,
+    hint: '50 + (−15 / 50) × 10 = 50 − 3।',
+    exp: 'x̄ = 50 − 3 = 47।'
+  },
+  {
+    q: '<b>৩.</b> উদাহরণ ৭ (পৃ. ৩৩৪): <span class="m">Σ fᵢxᵢ = 6190</span> এবং <span class="m">n = 100</span> হলে গাণিতিক গড় কত?',
+    ans: 61.9,
+    hint: '6190 / 100 হিসাব করো!',
+    exp: '6190 / 100 = 61.9।'
+  }
+], 'solve', 'গাণিতিক গড় গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'সংক্ষিপ্ত পদ্ধতিতে গড় নির্ণয়ের সঠিক সূত্র কোনটি? (পৃ. ৩৩৪)',
+    ['x̄ = a + (Σfᵢuᵢ / n) × h', 'x̄ = a + (Σfᵢxᵢ / n) × h', 'x̄ = a − (Σfᵢuᵢ / h) × n', 'x̄ = (Σfᵢuᵢ / n) × h'],
+    'সঠিক! x̄ = a + (Σfᵢuᵢ / n) × h, যেখানে uᵢ = (xᵢ − a) / h।',
+    'আনুমানিক গড় a-এর সাথে ধাপ বিচ্যুতির গড় × শ্রেণিব্যাপ্তি যোগ করতে হয়!'
+  ],
+  [
+    'নমুনা প্রশ্ন ১ (পৃ. ৩৪৪): উপাত্তসমূহ মাঝামাঝি কোনো মানের কাছাকাছি পুঞ্জীভূত হওয়ার প্রবণতাকে কী বলে?',
+    ['কেন্দ্রীয় প্রবণতা', 'প্রচুরক', 'গড়', 'মধ্যক'],
+    'সঠিক! উপাত্তসমূহের কেন্দ্রীয় মানের দিকে পুঞ্জীভূত হওয়ার প্রবণতাকে কেন্দ্রীয় প্রবণতা (Central Tendency) বলে।',
+    'গড়, মধ্যক ও প্রচুরক হলো এই প্রবণতাটির তিনটি পরিমাপ—মূল প্রবণতাটির নাম কী?'
+  ],
+  [
+    'দুই সেকশনে যথাক্রমে ২০ জনের গড় নম্বর ৮০ এবং ৩০ জনের গড় নম্বর ৭০ হলে মোট ৫০ জনের ভারযুক্ত গড় কত?',
+    ['74', '75', '76', '72'],
+    'সঠিক! মোট নম্বর = (20×80 + 30×70) = 1600 + 2100 = 3700; ভারযুক্ত গড় = 3700 / 50 = 74!',
+    'সরাসরি (80+70)/2 = 75 কোরো না! শিক্ষার্থী সংখ্যাকে ওজন ধরে (20×80 + 30×70) / 50 বের করো!'
+  ]
+], 'quiz', 'গাণিতিক গড় কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'ধাপ বিচ্যুতি uᵢ ঋণাত্মক বা ধনাত্মক হয়ে সমন্বয় করার কথাটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">a</span> বেশি ধরলে <span class="m">uᵢ = (xᵢ−a)/h</span> ঋণাত্মক হয়ে ঠিক ততটাই বিয়োগ করে দেয়, আর কম ধরলে ধনাত্মক হয়ে যোগ করে দেয়—তাই চূড়ান্ত গড় সর্বদা অটল থাকে!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

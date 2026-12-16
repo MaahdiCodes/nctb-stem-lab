@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: আয়তলেখ ও গণসংখ্যা বহুভুজ — অধ্যায় ১৭</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #e2e8f0; border-color: #334155; color: #0f172a;
+  }
+  .sl-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+  .sbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 8px; text-align: center; }
+  .sbox label { display: block; font: 700 12px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 3px; }
+  .sbox input[type=range] { width: 100%; accent-color: #475569; }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. আয়তলেখ বনাম গণসংখ্যা বহুভুজ: X-অক্ষে কী বসবে? (পৃ. ৩২৯–৩৩২)</h2>
+    <p>বোর্ড পরীক্ষার সৃজনশীল (গ) ও MCQ-তে সবচেয়ে বেশি আসে এই দুটি লেখচিত্রের পার্থক্য:</p>
+    <div class="callout">
+      • <b>📊 আয়তলেখ (Histogram):</b> X-অক্ষ বরাবর <b>অবিচ্ছিন্ন শ্রেণিসীমা</b> (<span class="m">45.5, 50.5, 55.5, ...</span>), আর Y-অক্ষ বরাবর <b>গণসংখ্যা</b>। পরপর আয়তগুলোর মাঝে কোনো ফাঁক থাকে না!<br>
+      • <b>📈 গণসংখ্যা বহুভুজ (Frequency Polygon):</b> X-অক্ষ বরাবর <b>শ্রেণির মধ্যবিন্দু</b> (<span class="m">48, 53, 58, ...</span>), আর Y-অক্ষ বরাবর <b>গণসংখ্যা</b>। শুরু ও শেষ বিন্দু দুটিকে বদ্ধ বহুভুজ বানানোর জন্য আগের ও পরের শ্রেণির মধ্যবিন্দুতে X-অক্ষের সাথে নামিয়ে যুক্ত করা হয়!<br>
+      • <b>⚡ ছেদচিহ্ন (<span class="m">—//—</span>):</b> মূলবিন্দু <span class="m">0</span> থেকে প্রথম শ্রেণিসীমা (যেমন <span class="m">45.5</span>) পর্যন্ত ফাঁকা ঘর বোঝাতে X-অক্ষের শুরুতে <b>ভাঙা/ছেদচিহ্ন (<span class="m">—//—</span>)</b> দেওয়া বাধ্যতামূলক!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: আয়তলেখ ও গণসংখ্যা বহুভুজ গ্রাফার (উদাহরণ ৩, পৃ. ৩২৯–৩৩০)</h2>
+    <p>বইয়ের উদাহরণ ৩ (৬০ জন শিক্ষার্থীর ওজন: <span class="m">46–50</span> থেকে <span class="m">66–70</span>) এখানে লাইভ গ্রাফে দেওয়া আছে! ওপরের ট্যাব বদলে <b>আয়তলেখ</b>, <b>বহুভুজ</b> ও <b>একত্রে</b> দেখো এবং স্লাইডার দিয়ে যেকোনো শ্রেণির গণসংখ্যা বদলে দেখো!</p>
+
+    <div class="mode-bar" id="gTabs">
+      <button class="mbtn on" data-m="both" type="button">✨ আয়তলেখ + বহুভুজ একত্রে</button>
+      <button class="mbtn" data-m="hist" type="button">📊 শুধু আয়তলেখ (অবিচ্ছিন্ন সীমা)</button>
+      <button class="mbtn" data-m="poly" type="button">📈 শুধু গণসংখ্যা বহুভুজ (মধ্যবিন্দু)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="gSvg" viewBox="0 0 680 280" width="100%" aria-label="লাইভ আয়তলেখ ও গণসংখ্যা বহুভুজ গ্রাফার"></svg>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sbox"><label>46–50: <b id="f0">5</b></label><input id="r0" type="range" min="1" max="25" value="5"></div>
+      <div class="sbox"><label>51–55: <b id="f1">10</b></label><input id="r1" type="range" min="1" max="25" value="10"></div>
+      <div class="sbox"><label>56–60: <b id="f2">20</b></label><input id="r2" type="range" min="1" max="25" value="20"></div>
+      <div class="sbox"><label>61–65: <b id="f3">15</b></label><input id="r3" type="range" min="1" max="25" value="15"></div>
+      <div class="sbox"><label>66–70: <b id="f4">10</b></label><input id="r4" type="range" min="1" max="25" value="10"></div>
+    </div>
+    <p class="muted" style="text-align:center;margin:6px 0 0;font-size:14px" id="labHint">তিনটি ভিউ মোডই দেখো এবং অন্তত একটি গণসংখ্যা বদলাও ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (অবিচ্ছিন্ন শ্রেণিসীমা ও মধ্যবিন্দু)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: আয়তলেখ ও গণসংখ্যা বহুভুজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বেল কার্ভ (Normal Distribution Curve)</summary>
+      <p>যখন উপাত্তের সংখ্যা হাজার হাজার হয় এবং শ্রেণিব্যাপ্তি খুব ছোট করা হয়, তখন এই কোণাকুণি <b>গণসংখ্যা বহুভুজ</b> মসৃণ হয়ে তৈরি করে পরিসংখ্যানের সবচেয়ে বিখ্যাত বক্ররেখা—<b>ঘণ্টাকৃতি বা নরমাল ডিস্ট্রিবিউশন কার্ভ (Bell Curve)</b>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: X-অক্ষে ভাঙা চিহ্ন (<span class="m">—//—</span>) দিই কেন?</h3>
+      <p>উদাহরণ ৩-এ X-অক্ষে <span class="m">0</span>-এর পরপরই <span class="m">45.5</span> লেখার আগে ভাঙা চিহ্ন (<span class="m">—//—</span>) দেওয়া হয় কেন? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: মূলবিন্দু ০ থেকে ৪৫.৫ পর্যন্ত পূর্ববর্তী ঘরগুলো বিদ্যমান আছে কিন্তু সংক্ষেপে বাদ দেওয়া হয়েছে তা বোঝাতে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'আয়তলেখ ও গণসংখ্যা বহুভুজ',
+  tag: 'অধ্যায় ১৭ · পাঠ ২',
+  color: '#475569',
+  maxStars: 4,
+  prev: { href: 'lesson-01-frequency-table.html', label: 'পাঠ ১: গণসংখ্যা সারণি' },
+  next: { href: 'lesson-03-ogive-curve.html', label: 'পাঠ ৩: অজিভ রেখা' }
+});
+
+const svg = L.$('#gSvg'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const BOUNDS = [45.5, 50.5, 55.5, 60.5, 65.5, 70.5];
+const MIDS = [48, 53, 58, 63, 68];
+const sliders = [0,1,2,3,4].map(i => L.$('#r' + i));
+const labels = [0,1,2,3,4].map(i => L.$('#f' + i));
+
+let mode = 'both', seenM = new Set(['both']), movedSl = false;
+function checkStar(){
+  if (seenM.size >= 3 && movedSl) {
+    L.star('lab', 'আয়তলেখ ও গণসংখ্যা বহুভুজ গ্রাফার আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি আয়তলেখ ও বহুভুজের প্রতিটি অংশ চাক্ষুষ দেখেছ!';
+  }
+}
+
+function drawGraph(){
+  const freqs = sliders.map((s, i) => { labels[i].textContent = s.value; return +s.value; });
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 280, rx: 14, fill: '#f8fafc' }, svg);
+
+  const ox = 74, baseY = 232, topY = 34, stepX = 76;
+  const maxY = 25, hPx = baseY - topY;
+  const yOf = f => baseY - (f / maxY) * hPx;
+
+  // Grid lines
+  for (let yv = 0; yv <= 25; yv += 5) {
+    const yy = yOf(yv);
+    el('line', { x1: ox, y1: yy, x2: 635, y2: yy, stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+    const yt = el('text', { x: ox - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: '#475569' }, svg);
+    yt.textContent = yv;
+  }
+
+  // Axes
+  el('line', { x1: ox, y1: topY - 12, x2: ox, y2: baseY, stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+  el('line', { x1: ox, y1: baseY, x2: 642, y2: baseY, stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+
+  // Kink mark —//— between 0 and 45.5
+  const startX = ox + 82;
+  el('line', { x1: ox + 28, y1: baseY + 7, x2: ox + 36, y2: baseY - 7, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+  el('line', { x1: ox + 38, y1: baseY + 7, x2: ox + 46, y2: baseY - 7, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+
+  // Histogram bars (touching seamlessly!)
+  if (mode === 'hist' || mode === 'both') {
+    freqs.forEach((f, i) => {
+      const x = startX + i * stepX;
+      const y = yOf(f);
+      el('rect', { x, y, width: stepX, height: baseY - y, fill: i % 2 === 0 ? '#cbd5e1' : '#94a3b8', opacity: 0.72, stroke: '#334155', 'stroke-width': 1.8 }, svg);
+    });
+  }
+
+  // Frequency Polygon (anchored at prev midpoint and next midpoint on X-axis!)
+  if (mode === 'poly' || mode === 'both') {
+    const pts = [{ x: startX - stepX / 2, y: baseY }];
+    freqs.forEach((f, i) => pts.push({ x: startX + i * stepX + stepX / 2, y: yOf(f) }));
+    pts.push({ x: startX + 5 * stepX + stepX / 2, y: baseY });
+
+    const d = pts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
+    el('path', { d: d + ' Z', fill: mode === 'poly' ? '#cbd5e1' : 'none', opacity: 0.4 }, svg);
+    el('path', { d, fill: 'none', stroke: '#e11d48', 'stroke-width': 3 }, svg);
+    pts.slice(1, -1).forEach((p, i) => {
+      el('circle', { cx: p.x, cy: p.y, r: 5.5, fill: '#e11d48', stroke: '#fff', 'stroke-width': 2 }, svg);
+      const t = el('text', { x: p.x, y: p.y - 10, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#be123c' }, svg);
+      t.textContent = `(${MIDS[i]}, ${freqs[i]})`;
+    });
+  }
+
+  // X-axis tick labels
+  if (mode === 'poly') {
+    [43, ...MIDS, 73].forEach((m, i) => {
+      const cx = startX + (i - 1) * stepX + stepX / 2;
+      const t = el('text', { x: cx, y: baseY + 18, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#be123c' }, svg);
+      t.textContent = m;
+    });
+  } else {
+    BOUNDS.forEach((b, i) => {
+      const bx = startX + i * stepX;
+      const t = el('text', { x: bx, y: baseY + 18, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#334155' }, svg);
+      t.textContent = b;
+    });
+  }
+
+  const xl = el('text', { x: 360, y: 270, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1e293b' }, svg);
+  xl.textContent = mode === 'poly' ? 'X-অক্ষ: শ্রেণির মধ্যবিন্দু (43 ও 73-এ X-অক্ষে বদ্ধ)' : 'X-অক্ষ: অবিচ্ছিন্ন শ্রেণিসীমা (লাল চিহ্ন —//— = 0 থেকে 45.5)';
+}
+
+L.$('#gTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#gTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.m; seenM.add(mode);
+  L.pop(); drawGraph(); checkStar();
+});
+sliders.forEach(s => s.addEventListener('input', () => { movedSl = true; drawGraph(); checkStar(); }));
+drawGraph();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> উদাহরণ ৩: শ্রেণিব্যাপ্তি <span class="m">56 – 60</span>-এর শ্রেণি মধ্যবিন্দু কত?',
+    ans: 58,
+    hint: '(56 + 60) / 2 হিসাব করো!',
+    exp: '(56 + 60) / 2 = 58।'
+  },
+  {
+    q: '<b>২.</b> উদাহরণ ৫: বিচ্ছিন্ন শ্রেণি <span class="m">31 – 40</span>-এর শ্রেণি মধ্যবিন্দু কত? (দশমিকে লেখো)',
+    ans: 35.5,
+    hint: '(31 + 40) / 2 = 71 / 2।',
+    exp: '71 / 2 = 35.5।'
+  },
+  {
+    q: '<b>৩.</b> অনুশীলনী ১৭ প্রশ্ন ৮(ক): প্রথম শ্রেণি <span class="m">30 – 40</span> হলে এর শ্রেণি মধ্যমান কত?',
+    ans: 35,
+    hint: '(30 + 40) / 2।',
+    exp: '35!'
+  }
+], 'solve', 'শ্রেণি মধ্যবিন্দু দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ২ (পৃ. ৩৪৪): আয়তলেখ অঙ্কন করতে দরকার— (i) x-অক্ষ বরাবর অবিচ্ছিন্ন শ্রেণিব্যাপ্তি, (ii) y-অক্ষ বরাবর গণসংখ্যা, (iii) শ্রেণির মধ্যমান। কোনটি সঠিক?',
+    ['i ও ii', 'i ও iii', 'ii ও iii', 'i, ii ও iii'],
+    'সঠিক! আয়তলেখে X-অক্ষে অবিচ্ছিন্ন শ্রেণিসীমা এবং Y-অক্ষে গণসংখ্যা লাগে; শ্রেণির মধ্যমান লাগে গণসংখ্যা বহুভুজে!',
+    'শ্রেণির মধ্যমান কি আয়তলেখে লাগে, নাকি গণসংখ্যা বহুভুজে?'
+  ],
+  [
+    'বিচ্ছিন্ন শ্রেণি <span class="m">46 – 50</span>-কে অবিচ্ছিন্ন শ্রেণিসীমায় রূপান্তর করলে কী হয়?',
+    ['45.5 – 50.5', '46.5 – 50.5', '45 – 51', '45.5 – 49.5'],
+    'সঠিক! নিম্নসীমা থেকে 0.5 বিয়োগ এবং উচ্চসীমার সাথে 0.5 যোগ করতে হয় ⇒ 45.5 – 50.5!',
+    'নিম্নসীমা থেকে 0.5 কমাও এবং উচ্চসীমায় 0.5 বাড়াও!'
+  ],
+  [
+    'গণসংখ্যা বহুভুজ আঁকার সময় প্রথম শ্রেণির আগের ও শেষ শ্রেণির পরের মধ্যবিন্দুকে X-অক্ষে যুক্ত করা হয় কেন?',
+    ['লেখচিত্রটিকে একটি বদ্ধ বহুভুজে পরিণত করতে', 'গড় বাড়ানোর জন্য', 'পরিসর বের করতে', 'অজিভ রেখা বানাতে'],
+    'সঠিক! শুরু ও শেষে গণসংখ্যা 0 ধরে X-অক্ষে নামিয়ে দিলেই রেখাটি একটি সম্পূর্ণ বদ্ধ বহুভুজ তৈরি করে!',
+    'বহুভুজ (Polygon) হলো একটি আবদ্ধ জ্যামিতিক ক্ষেত্র!'
+  ]
+], 'quiz', 'আয়তলেখ ও বহুভুজ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'মূলবিন্দু 0 থেকে প্রথম শ্রেণিসীমা পর্যন্ত পূর্ববর্তী ঘরগুলো বিদ্যমান থাকার কথা লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! মূলবিন্দু <span class="m">0</span> থেকে প্রথম শ্রেণিসীমা পর্যন্ত পূর্ববর্তী ঘরগুলো আছে তা বোঝাতে X-অক্ষে ভাঙা চিহ্ন (<span class="m">—//—</span>) ব্যবহার করা হয়!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

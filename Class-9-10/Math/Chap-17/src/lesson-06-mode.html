@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: প্রচুরক নির্ণয় ও প্রান্তীয় শ্রেণির নিয়ম — অধ্যায় ১৭</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #e2e8f0; border-color: #334155; color: #0f172a;
+  }
+  .mode-out {
+    background: #f1f5f9; border: 1.5px solid #94a3b8; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15.5px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f172a; margin-top: 10px;
+  }
+  .edge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .ecard { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 13px; font-size: 14.5px; }
+  .ecard h4 { margin: 0 0 6px; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #334155; }
+  @media (max-width: 640px) { .edge-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. প্রচুরক (Mode): সবচেয়ে উঁচু স্তম্ভের ভেতর “ক্রস-লাইন” জাদু! (পৃ. ৩৩৯–৩৪২)</h2>
+    <p>কোনো উপাত্তে যে মানটি <b>সবচেয়ে বেশি বার</b> আসে তাই <b>প্রচুরক (Mode)</b>! (জুতার দোকানদার কোন সাইজ সবচেয়ে বেশি তুলবে? গড় নয়—প্রচুরক!) কোনো উপাত্তের একাধিক প্রচুরক থাকতে পারে, আবার কোনো সংখ্যাই একাধিকবার না থাকলে <b>কোনো প্রচুরক নেই</b>!</p>
+    <div class="callout">
+      <b>🏆 শ্রেণিবিন্যস্ত উপাত্তের প্রচুরক সূত্র (পৃ. ৩৩৯):</b><br>
+      সবচেয়ে বেশি গণসংখ্যার শ্রেণিটি হলো <b>প্রচুরক শ্রেণি</b> (নিম্নসীমা <span class="m">L</span>, ব্যাপ্তি <span class="m">h</span>):<br>
+      <b><span class="m">প্রচুরক = L + { f₁ / (f₁ + f₂) } × h</span></b><br>
+      • <span class="m">f₁ =</span> প্রচুরক শ্রেণির গণসংখ্যা − <b>পূর্ববর্তী</b> শ্রেণির গণসংখ্যা<br>
+      • <span class="m">f₂ =</span> প্রচুরক শ্রেণির গণসংখ্যা − <b>পরবর্তী</b> শ্রেণির গণসংখ্যা
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: আয়তলেখের ক্রস-লাইনে প্রচুরক ও প্রান্তীয় ফাঁদ (উদা. ১৩, ১৪, ১৫)</h2>
+    <p>আয়তলেখের সবচেয়ে উঁচু স্তম্ভের দুই ওপরের কোণা থেকে বাম ও ডান প্রতিবেশী স্তম্ভের কোণায় দুটো লাল রেখা ক্রস করো! জ্যামিতিক সদৃশ ত্রিভুজে তাদের ছেদবিন্দুর ঠিক নিচেই থাকে হুবহু <b><span class="m">L + {f₁/(f₁+f₂)}×h</span></b>! তিনটি উদাহরণই পরীক্ষা করো:</p>
+
+    <div class="mode-tabs" id="moTabs">
+      <button class="mbtn on" data-k="ex13" type="button">📗 উদাহরণ ১৩ (মাঝের শ্রেণি: 66.7)</button>
+      <button class="mbtn" data-k="ex14" type="button">⚠️ উদাহরণ ১৪ (১ম শ্রেণি প্রচুরক: 49.33)</button>
+      <button class="mbtn" data-k="ex15" type="button">⚠️ উদাহরণ ১৫ (শেষ শ্রেণি প্রচুরক: 42.67)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="moSvg" viewBox="0 0 680 265" width="100%" aria-label="আয়তলেখ ক্রস-লাইন প্রচুরক ভিজুয়ালাইজার"></svg>
+    </div>
+
+    <div class="mode-out" id="moOut">L = 61, f₁ = 12 − 8 = 4, f₂ = 12 − 9 = 3 ⇒ প্রচুরক = 61 + (4/7)×10 = 66.7 ✓</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">তিনটি উদাহরণই (মাঝের, ১ম ও শেষ শ্রেণি) পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. বোর্ড পরীক্ষার প্রান্তীয় শ্রেণির বিশেষ নিয়ম (পৃ. ৩৪১–৩৪২ বক্স)</h2>
+    <div class="edge-grid">
+      <div class="ecard">
+        <h4>⬅️ ১ম শ্রেণি প্রচুরক হলে (উদাহরণ ১৪)</h4>
+        <p style="margin:0">১ম শ্রেণির আগে কোনো শ্রেণি নেই—তাই পূর্ববর্তী শ্রেণির গণসংখ্যা <b><span class="m">0</span></b> ধরতে হয়!<br>যেমন <span class="m">41–50 (25), 51–60 (20)...</span> হলে:<br><span class="m">f₁ = 25 − 0 = 25, f₂ = 25 − 20 = 5</span> ⇒ <span class="m">41 + (25/30)×10 = <b>49.33</b></span>!</p>
+      </div>
+      <div class="ecard">
+        <h4>➡️ শেষ শ্রেণি প্রচুরক হলে (উদাহরণ ১৫)</h4>
+        <p style="margin:0">শেষ শ্রেণির পরে কোনো শ্রেণি নেই—তাই পরবর্তী শ্রেণির গণসংখ্যা <b><span class="m">0</span></b> ধরতে হয়!<br>যেমন <span class="m">... 31–40 (20), 41–50 (25)</span> হলে:<br><span class="m">f₁ = 25 − 20 = 5, f₂ = 25 − 0 = 25</span> ⇒ <span class="m">41 + (5/30)×10 = <b>42.67</b></span>!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (প্রচুরক নির্ণয়)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: প্রচুরক ও প্রান্তীয় নিয়ম</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অভিজ্ঞতাভিত্তিক সম্পর্ক <span class="m">Mode ≈ 3·Median − 2·Mean</span></summary>
+      <p>মৃদু অপ্রতিসম বিন্যাসে কার্ল পিয়ারসন কেন্দ্রীয় প্রবণতার তিন পরিমাপের মধ্যে চমৎকার একটি সম্পর্ক দেখিয়েছেন: <b><span class="m">প্রচুরক ≈ 3 × মধ্যক − 2 × গড়</span></b>! আর সদৃশ ত্রিভুজের (অধ্যায় ১৪!) মাধ্যমেই আয়তলেখের ক্রস-লাইন থেকে <span class="m">L + {f₁/(f₁+f₂)}h</span> সূত্রটি প্রমাণিত হয়!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: বাম পাশের স্তম্ভ ডান পাশের চেয়ে ছোট হলে প্রচুরক কোন দিকে ঝুঁকবে?</h3>
+      <p>প্রচুরক শ্রেণির বামের প্রতিবেশী স্তম্ভ যদি ছোট হয় (মানে <span class="m">f₁</span> বড়) আর ডানের প্রতিবেশী স্তম্ভ যদি অনেক উঁচু হয় (মানে <span class="m">f₂</span> ছোট), তাহলে প্রচুরক মানটি শ্রেণির মাঝখান থেকে কোন দিকে সরে যাবে—বামে নাকি ডানে? কেন?</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ডানের স্তম্ভ উঁচু হওয়ায় প্রচুরক ডানের দিকে ঝুঁকবে; কারণ f₁/(f₁+f₂) ভগ্নাংশটি 0.5-এর চেয়ে বড় হয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l6',
+  title: 'প্রচুরক নির্ণয় ও প্রান্তীয় শ্রেণির নিয়ম',
+  tag: 'অধ্যায় ১৭ · পাঠ ৬',
+  color: '#475569',
+  maxStars: 4,
+  prev: { href: 'lesson-05-median.html', label: 'পাঠ ৫: মধ্যক নির্ণয়' },
+  next: { href: 'lesson-07-practice.html', label: 'পাঠ ৭: অনুশীলনী ১৭ ও বোর্ড সৃজনশীল' }
+});
+
+const svg = L.$('#moSvg'), moOut = L.$('#moOut'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const CASES = {
+  ex13: { h: 10, rows: [{c:'51-60',L:51,f:8},{c:'61-70',L:61,f:12},{c:'71-80',L:71,f:9}], mi: 1 },
+  ex14: { h: 10, rows: [{c:'(পূর্ব=0)',L:31,f:0},{c:'41-50',L:41,f:25},{c:'51-60',L:51,f:20}], mi: 1 },
+  ex15: { h: 10, rows: [{c:'31-40',L:31,f:20},{c:'41-50',L:41,f:25},{c:'(পর=0)',L:51,f:0}], mi: 1 }
+};
+
+const seen = new Set(['ex13']);
+function drawMode(k){
+  const cs = CASES[k];
+  seen.add(k);
+  if (seen.size >= 3) {
+    L.star('lab', 'প্রচুরকের ক্রস-লাইন ও প্রান্তীয় নিয়ম আয়ত্ত!');
+    hintEl.textContent = '★ অসাধারণ! তুমি মাঝের, ১ম ও শেষ শ্রেণির প্রচুরক নিয়ম তিনটিই দেখেছ!';
+  }
+
+  const prevF = cs.rows[0].f, modF = cs.rows[1].f, nextF = cs.rows[2].f;
+  const f1 = modF - prevF, f2 = modF - nextF;
+  const Lval = cs.rows[1].L, h = cs.h;
+  const frac = f1 / (f1 + f2);
+  const modeVal = Lval + frac * h;
+
+  moOut.innerHTML = `L = ${Lval}, f₁ = ${modF} − ${prevF} = ${f1}, f₂ = ${modF} − ${nextF} = ${f2} ⇒ প্রচুরক = ${Lval} + (${f1}/${f1+f2})×${h} = <b style="color:#047857">${modeVal.toFixed(2)} ✓</b>`;
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+
+  const baseY = 216, topY = 42, barW = 130, startX = 145;
+  const yOf = f => baseY - (f / modF) * (baseY - topY);
+
+  el('line', { x1: 90, y1: baseY, x2: 590, y2: baseY, stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+
+  cs.rows.forEach((r, i) => {
+    const x = startX + i * barW;
+    const y = yOf(r.f);
+    const isM = i === 1;
+    el('rect', {
+      x, y, width: barW, height: Math.max(2, baseY - y),
+      fill: isM ? '#bae6fd' : '#e2e8f0', stroke: isM ? '#0284c7' : '#64748b',
+      'stroke-width': isM ? 2.6 : 1.8, 'stroke-dasharray': r.f === 0 ? '4 4' : ''
+    }, svg);
+    const vt = el('text', { x: x + barW/2, y: y - 8, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: isM ? '#0369a1' : '#475569' }, svg);
+    vt.textContent = `f = ${r.f}`;
+    const xl = el('text', { x: x + barW/2, y: baseY + 20, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: isM ? '#0369a1' : '#475569' }, svg);
+    xl.textContent = r.c;
+  });
+
+  // Diagonal cross-lines inside modal bar!
+  const mx1 = startX + barW, mx2 = startX + 2 * barW;
+  const yTop = yOf(modF), yPrev = yOf(prevF), yNext = yOf(nextF);
+  // Line 1: top-left of modal (mx1, yTop) to top-left of right neighbor (mx2, yNext)
+  el('line', { x1: mx1, y1: yTop, x2: mx2, y2: yNext, stroke: '#e11d48', 'stroke-width': 2.4 }, svg);
+  // Line 2: top-right of modal (mx2, yTop) to top-right of left neighbor (mx1, yPrev)
+  el('line', { x1: mx2, y1: yTop, x2: mx1, y2: yPrev, stroke: '#e11d48', 'stroke-width': 2.4 }, svg);
+
+  // Exact intersection X = mx1 + frac * barW
+  const ix = mx1 + frac * barW;
+  const iy = yTop + frac * (yNext - yTop);
+  el('line', { x1: ix, y1: iy, x2: ix, y2: baseY, stroke: '#059669', 'stroke-width': 2.6, 'stroke-dasharray': '5 3' }, svg);
+  el('circle', { cx: ix, cy: iy, r: 6, fill: '#e11d48', stroke: '#fff', 'stroke-width': 2 }, svg);
+  el('circle', { cx: ix, cy: baseY, r: 5.5, fill: '#059669' }, svg);
+
+  const ml = el('text', { x: ix, y: baseY + 38, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#047857' }, svg);
+  ml.textContent = `প্রচুরক = ${modeVal.toFixed(2)}`;
+
+  // f1 & f2 braces
+  const l1 = el('text', { x: mx1 - 8, y: (yTop + yPrev)/2 + 4, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: '#dc2626' }, svg);
+  l1.textContent = `f₁=${f1}`;
+  const l2 = el('text', { x: mx2 + 8, y: (yTop + yNext)/2 + 4, 'text-anchor': 'start', 'font-size': 12.5, 'font-weight': 700, fill: '#dc2626' }, svg);
+  l2.textContent = `f₂=${f2}`;
+}
+
+L.$('#moTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#moTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop(); drawMode(b.dataset.k);
+});
+drawMode('ex13');
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> নমুনা প্রশ্ন ৬-গ (পৃ. ৩৪৪): প্রচুরক নির্ণয়ের ক্ষেত্রে <span class="m">L = 40, f₁ = 3, f₂ = 5</span> এবং <span class="m">h = 8</span> হলে প্রচুরক কত?',
+    ans: 43,
+    hint: '40 + (3 / (3 + 5)) × 8 = 40 + (3/8) × 8।',
+    exp: '40 + 3 = 43!'
+  },
+  {
+    q: '<b>২.</b> নমুনা সৃজনশীল ৫(খ): প্রচুরক শ্রেণি <span class="m">60–64</span> (গণসংখ্যা <span class="m">20</span>), আগের শ্রেণির গণসংখ্যা <span class="m">10</span> এবং পরের শ্রেণির গণসংখ্যা <span class="m">12</span> (<span class="m">h = 5</span>)। প্রচুরক কত? (দশমিকের পর ২ ঘর)',
+    ans: 62.78,
+    tol: 0.04,
+    hint: 'f₁ = 20 − 10 = 10, f₂ = 20 − 12 = 8। 60 + (10 / 18) × 5 = 60 + 2.78।',
+    exp: 'প্রচুরক = 60 + 50/18 ≈ 62.78!'
+  },
+  {
+    q: '<b>৩.</b> উদাহরণ ১৪: প্রথম শ্রেণি <span class="m">41–50</span>-এর গণসংখ্যা <span class="m">25</span> এবং পরের শ্রেণির <span class="m">20</span> (<span class="m">h = 10</span>)। প্রচুরক কত? (দশমিকের পর ২ ঘর)',
+    ans: 49.33,
+    tol: 0.05,
+    hint: '১ম শ্রেণি প্রচুরক ⇒ f₁ = 25 − 0 = 25, f₂ = 25 − 20 = 5। 41 + (25/30)×10।',
+    exp: '41 + 8.33 = 49.33!'
+  }
+], 'solve', 'প্রচুরক গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনুশীলনী ১৭ প্রশ্ন ৩: উপাত্তের ক্ষেত্রে প্রচুরক— (i) কেন্দ্রীয় প্রবণতার পরিমাপ, (ii) সবচেয়ে বেশি বার উপস্থাপিত মান, (iii) সবক্ষেত্রে অনন্য নাও হতে পারে। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'সঠিক! একটি উপাত্তে একাধিক প্রচুরক থাকতে পারে (অর্থাৎ অনন্য নাও হতে পারে) — তাই তিনটি বিবৃতিই সত্য!',
+    'উপাত্ত 2, 2, 5, 5, 7-এ কয়টি প্রচুরক আছে? ২টি (2 ও 5) — অর্থাৎ সবক্ষেত্রে অনন্য নয়!'
+  ],
+  [
+    'যদি কোনো গণসংখ্যা সারণির <b>শেষ শ্রেণিটি</b> প্রচুরক শ্রেণি হয়, তবে <span class="m">f₂</span> বের করতে পরবর্তী শ্রেণির গণসংখ্যা কত ধরতে হয়? (পৃ. ৩৪২)',
+    ['0 (শূন্য)', '1', 'প্রচুরক শ্রেণির সমান', 'পূর্ববর্তী শ্রেণির সমান'],
+    'সঠিক! শেষ শ্রেণির পরে কোনো শ্রেণি নেই বলে পরবর্তী শ্রেণির গণসংখ্যা 0 ধরতে হয় (ফলে f₂ = সর্বোচ্চ গণসংখ্যা)!',
+    'পৃষ্ঠা ৩৪২-এর বক্স নিয়মটি মনে করো!'
+  ],
+  [
+    '<span class="m">12, 15, 18, 20, 25</span> উপাত্তগুলোর প্রচুরক কত?',
+    ['কোনো প্রচুরক নেই', '18', '25', '12'],
+    'সঠিক! এখানে কোনো সংখ্যাই একাধিকবার (একের বেশি বার) আসেনি, তাই উপাত্তগুলোর কোনো প্রচুরক নেই!',
+    'কোনো সংখ্যা কি একের বেশি বার উপস্থিত আছে?'
+  ]
+], 'quiz', 'প্রচুরক কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'ডানের দিকে ঝুঁকে পড়ার কারণ (f₁ > f₂) উল্লেখ করে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! ডানের প্রতিবেশী বেশি উঁচু মানে <span class="m">f₂</span> ছোট আর <span class="m">f₁</span> বড় ⇒ <span class="m">f₁/(f₁+f₂) &gt; 0.5</span>, ফলে প্রচুরক শ্রেণির ডানদিকে (ভারী প্রতিবেশীর দিকে!) ঝুঁকে পড়ে!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>
