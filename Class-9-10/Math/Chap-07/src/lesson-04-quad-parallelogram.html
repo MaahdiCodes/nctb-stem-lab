@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: চতুর্ভুজ ও সামান্তরিক অঙ্কন (সম্পাদ্য ৪ ও ৫) — অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .quad-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+  .quad-table th, .quad-table td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; }
+  .quad-table th { background: #f0fdf4; color: #14532d; font-family: 'Hind Siliguri', sans-serif; }
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .m-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-tab.on, .m-tab.on:hover:not(:disabled) {
+    background: #dcfce7; color: #14532d; border-color: #16a34a;
+  }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .step-note {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #14532d;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৪ · পৃ. ১৪৪–১৪৭ · সম্পাদ্য ৪ ও ৫</span>
+  <h1>চতুর্ভুজ ও সামান্তরিক অঙ্কন (সম্পাদ্য ৪ ও ৫)</h1>
+  <p>ত্রিভুজ আঁকতে লাগত <b>৩টি</b> স্বাধীন উপাত্ত—কারণ একটি ত্রিভুজকে ঠেললেও তার আকৃতি ভাঙে না (Rigid)। কিন্তু <b>৪টি কাঠি</b> জোড়া লাগিয়ে চতুর্ভুজ বানালে সেটা ডানে-বামে হেলে পড়ে! তাই একটি <b>নির্দিষ্ট চতুর্ভুজ</b> আঁকতে দরকার <b>৫টি স্বাধীন উপাত্ত</b>।</p>
+
+  <div class="predict">
+    <b>🤔 মজার ধাঁধা:</b> সাধারণ চতুর্ভুজ আঁকতে ৫টি উপাত্ত লাগে। কিন্তু একটি <b>বর্গক্ষেত্র (Square)</b> আঁকতে ন্যূনতম কয়টি উপাত্ত দেওয়া থাকলেই যথেষ্ট?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="sq1">মাত্র ১টি (যেকোনো একটি বাহু বা কর্ণ!)</button>
+      <button class="btn ghost" id="sq3">অন্তত ৩টি</button>
+    </div>
+    <p id="sqOut" style="margin:8px 0 0;font-weight:600;color:#15803d"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. চতুর্ভুজের ৫ উপাত্ত বনাম বিশেষ চতুর্ভুজের ন্যূনতম উপাত্ত</h2>
+  <p>একটি সাধারণ নির্দিষ্ট চতুর্ভুজ আঁকা যায় এই <b>৫টি ক্ষেত্রে</b> (পৃ. ১৪৪–১৪৫): (১) ৪ বাহু ও ১ কোণ · (২) ৪ বাহু ও ১ কর্ণ · (৩) ৩ বাহু ও ২ কর্ণ · (৪) ৩ বাহু ও অন্তর্ভুক্ত ২ কোণ · (৫) ২ বাহু ও ৩ কোণ।</p>
+  <table class="quad-table">
+    <thead>
+      <tr><th>চতুর্ভুজের ধরন</th><th>ন্যূনতম উপাত্ত</th><th>কেন কম উপাত্তেই আঁকা যায়?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>সাধারণ চতুর্ভুজ</b></td><td><b>৫টি</b></td><td>কোনো বাহু বা কোণ আগে থেকে সমান ধরা থাকে না।</td></tr>
+      <tr><td><b>ট্রাপিজিয়াম</b></td><td><b>৪টি</b></td><td>এক জোড়া বিপরীত বাহু সমান্তরাল (১টি শর্ত আগে থেকেই জানা)।</td></tr>
+      <tr><td><b>সামান্তরিক</b></td><td><b>৩টি</b></td><td>বিপরীত বাহু সমান ও সমান্তরাল (যেমন ২ সন্নিহিত বাহু + ১ কোণ, বা ২ কর্ণ + ১ কোণ, বা ২ কর্ণ + ১ বাহু)।</td></tr>
+      <tr><td><b>আয়তক্ষেত্র / রম্বস</b></td><td><b>২টি</b></td><td>আয়তের কোণ <span class="m">90°</span>; রম্বসের ৪ বাহু সমান (যেমন ১ বাহু + ১ কোণ, অথবা ২ কর্ণ)।</td></tr>
+      <tr><td><b>বর্গক্ষেত্র</b></td><td><b>১টি</b></td><td>৪ বাহু সমান ও সব কোণ <span class="m">90°</span>—তাই শুধু ১টি বাহু (বা কর্ণ বা পরিসীমা) দিলেই ৫টি উপাত্ত মিলে যায়!</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>২. অ্যানিমেটেড স্টুডিও: সামান্তরিকের সম্পাদ্য ৪ ও ৫</h2>
+  <p>সামান্তরিকের সবচেয়ে শক্তিশালী ধর্ম হলো: <b>“সামান্তরিকের কর্ণদ্বয় পরস্পরকে সমদ্বিখণ্ডিত করে!”</b> এই একটাই ধর্ম দিয়ে সম্পাদ্য ৪ ও সম্পাদ্য ৫ চোখের পলকে আঁকা যায়। নিচে চালিয়ে দেখো!</p>
+
+  <div class="mode-tabs" id="parTabs">
+    <button class="m-tab on" data-m="c4">সম্পাদ্য ৪: দুই কর্ণ (a, b) ও অন্তর্ভুক্ত কোণ ∠x</button>
+    <button class="m-tab" data-m="c5">সম্পাদ্য ৫: দুই কর্ণ (a, b) ও একটি বাহু c</button>
+  </div>
+
+  <div class="lab-stage">
+    <svg id="parSvg" viewBox="0 0 620 310" width="100%" aria-label="সম্পাদ্য ৪ ও ৫ সামান্তরিক অঙ্কন"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="playP">▶ সম্পূর্ণ অঙ্কন চালাও</button>
+    <button class="btn ghost" id="prevP">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextP">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowP">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="step-note" id="noteP"></div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সম্পাদ্য ৫-এ কর্ণ ও বাহুর অসমতা শর্ত</summary>
+    <p>সম্পাদ্য ৫-এ <span class="m">△AOB</span> তৈরি হতে হলে তিন বাহু <span class="m">c, ½a, ½b</span>-কে অবশ্যই ত্রিভুজ অসমতা মানতে হবে: <span class="m">½a + ½b &gt; c</span> অর্থাৎ <b><span class="m">a + b &gt; 2c</span></b>! যদি দুই কর্ণের সমষ্টি বাহুর দ্বিগুণের চেয়ে ছোট বা সমান হয়, তবে সামান্তরিকটি আঁকা অসম্ভব!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে বুঝিয়ে দাও—সম্পাদ্য ৪-এ <span class="m">OA = OC = ½a</span> এবং <span class="m">OB = OD = ½b</span> নেওয়ার পর কীভাবে নিশ্চিত হই যে <span class="m">ABCD</span> একটি সামান্তরিকই হলো?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">প্রমাণটা মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l4',
+  title: 'চতুর্ভুজ ও সামান্তরিক অঙ্কন (সম্পাদ্য ৪ ও ৫)',
+  tag: 'অধ্যায় ৭ · পাঠ ৪',
+  color: '#16a34a',
+  maxStars: 4,
+  next: 'lesson-05-trapezium-rhombus.html'
+});
+
+L.$('#sq1').onclick = () => {
+  L.$('#sqOut').textContent = 'একদম ঠিক! একটি বাহু দেওয়া থাকলেই বর্গের চার সমান বাহু আর এক সমকোণ (90°)—মোট ৫টি উপাত্তই নির্দিষ্ট হয়ে যায়!';
+  L.good();
+  L.star('pred', 'বর্গের ন্যূনতম উপাত্ত');
+};
+L.$('#sq3').onclick = () => {
+  L.$('#sqOut').textContent = 'আবার ভাবো: বর্গের সব বাহু সমান এবং প্রতিটি কোণ 90°! তাই মাত্র ১টি বাহু বললেই বাকি ৪টি তথ্য এমনিতেই জানা হয়ে যায়!';
+};
+
+const parSvg = L.$('#parSvg');
+let pMode = 'c4', pStep = 0, pSlow = false;
+const chP = M.choreo(() => pSlow);
+const seenP = new Set();
+
+const PDATA = {
+  c4: [
+    'ধাপ ১: যেকোনো রশ্মি AE থেকে প্রথম কর্ণ a-এর সমান করে AC রেখাংশ কাটি এবং লম্ব সমদ্বিখণ্ডক দিয়ে AC-এর মধ্যবিন্দু O নির্ণয় করি।',
+    'ধাপ ২: O বিন্দুতে প্রদত্ত ∠x-এর সমান ∠AOP আঁকি এবং OP-কে বিপরীত দিকে OQ পর্যন্ত বর্ধিত করি।',
+    'ধাপ ৩: OP ও OQ রশ্মিদ্বয় থেকে দ্বিতীয় কর্ণের অর্ধেক (½b)-এর সমান করে যথাক্রমে OB ও OD কেটে নিই।',
+    'ধাপ ৪: A, B; B, C; C, D এবং D, A যোগ করি। তাহলে ABCD-ই উদ্দিষ্ট সামান্তরিক!'
+  ],
+  c5: [
+    'ধাপ ১: প্রদত্ত দুই কর্ণ a ও b-কে সমদ্বিখণ্ডিত করে ½a ও ½b বের করি। যেকোনো রশ্মি AX থেকে বাহু c-এর সমান AB কাটি।',
+    'ধাপ ২: A ও B-কে কেন্দ্র করে যথাক্রমে ½a ও ½b ব্যাসার্ধ নিয়ে AB-এর একই পাশে দুটি বৃত্তচাপ আঁকি; চাপদ্বয় O বিন্দুতে ছেদ করে।',
+    'ধাপ ৩: A, O যোগ করে AE বরাবর এবং B, O যোগ করে BF বরাবর বর্ধিত করি। OE থেকে OC = ½a এবং OF থেকে OD = ½b কেটে নিই।',
+    'ধাপ ৪: A, D; D, C ও B, C যোগ করি। তাহলে ABCD-ই উদ্দিষ্ট সামান্তরিক!'
+  ]
+};
+
+function drawC4() {
+  const O = { x: 325, y: 158 };
+  const ha = 130, hb = 96, ang = 64 * Math.PI / 180;
+  const A = { x: O.x - ha, y: O.y }, C = { x: O.x + ha, y: O.y };
+  const B = { x: O.x - hb * Math.cos(ang), y: O.y - hb * Math.sin(ang) };
+  const D = { x: O.x + hb * Math.cos(ang), y: O.y + hb * Math.sin(ang) };
+  const P = { x: O.x - 135 * Math.cos(ang), y: O.y - 135 * Math.sin(ang) };
+  const Q = { x: O.x + 135 * Math.cos(ang), y: O.y + 135 * Math.sin(ang) };
+
+  let g = `<rect x="0" y="0" width="620" height="310" fill="#f8fafc" rx="14"/>`;
+  g += `<text x="18" y="32" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#475569">সম্পাদ্য ৪ (কর্ণ a, b ও ∠x)</text>`;
+  /* AC */
+  g += `<line x1="${A.x}" y1="${A.y}" x2="540" y2="${O.y}" stroke="#94a3b8" stroke-width="2"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#2563eb" stroke-width="3.2"/>`;
+  g += `<circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#0f172a"/><text x="${A.x-16}" y="${A.y+18}" font-family="Fredoka" font-size="16" font-weight="700">A</text>`;
+  g += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x+6}" y="${C.y+18}" font-family="Fredoka" font-size="16" font-weight="700">C</text>`;
+  g += `<circle cx="${O.x}" cy="${O.y}" r="5" fill="#dc2626"/><text x="${O.x+10}" y="${O.y-8}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">O</text>`;
+  g += `<text x="${(A.x+O.x)/2}" y="${O.y+18}" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#2563eb">½a</text>`;
+  g += `<text x="${(C.x+O.x)/2}" y="${O.y+18}" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#2563eb">½a</text>`;
+
+  if (pStep >= 1) {
+    g += `<line x1="${P.x}" y1="${P.y}" x2="${Q.x}" y2="${Q.y}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<text x="${P.x-14}" y="${P.y-4}" font-family="Fredoka" font-size="14" fill="#ea580c">P</text>`;
+    g += `<text x="${Q.x+6}" y="${Q.y+10}" font-family="Fredoka" font-size="14" fill="#ea580c">Q</text>`;
+    g += `<text x="${O.x-34}" y="${O.y-12}" font-family="Fredoka" font-size="14" font-weight="700" fill="#ea580c">∠x</text>`;
+  }
+  if (pStep >= 2) {
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#ea580c" stroke-width="3.2"/>`;
+    g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x-18}" y="${B.y-6}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+    g += `<circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#0f172a"/><text x="${D.x+8}" y="${D.y+14}" font-family="Fredoka" font-size="16" font-weight="700">D</text>`;
+    g += `<text x="${(O.x+B.x)/2 - 22}" y="${(O.y+B.y)/2}" font-family="Fredoka" font-size="13" fill="#ea580c">½b</text>`;
+    g += `<text x="${(O.x+D.x)/2 + 8}" y="${(O.y+D.y)/2}" font-family="Fredoka" font-size="13" fill="#ea580c">½b</text>`;
+  }
+  if (pStep >= 3) {
+    g += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="rgba(22,163,74,.16)" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round"/>`;
+    g += `<text x="455" y="42" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ ABCD সামান্তরিক!</text>`;
+  }
+  return g;
+}
+
+function drawC5() {
+  /* AB = c = 180 on bottom: A=(170,255), B=(350,255). O=(295,165). Then C=2O-A=(420,75), D=2O-B=(240,75) */
+  const A = { x: 170, y: 255 }, B = { x: 350, y: 255 };
+  const O = { x: 295, y: 165 };
+  const C = { x: 2*O.x - A.x, y: 2*O.y - A.y };
+  const D = { x: 2*O.x - B.x, y: 2*O.y - B.y };
+  const rA = Math.hypot(O.x - A.x, O.y - A.y);
+  const rB = Math.hypot(O.x - B.x, O.y - B.y);
+
+  let g = `<rect x="0" y="0" width="620" height="310" fill="#f8fafc" rx="14"/>`;
+  g += `<text x="18" y="32" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#475569">সম্পাদ্য ৫ (কর্ণ a, b ও বাহু c)</text>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="500" y2="${A.y}" stroke="#94a3b8" stroke-width="2"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#15803d" stroke-width="4"/>`;
+  g += `<circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#0f172a"/><text x="${A.x-16}" y="${A.y+20}" font-family="Fredoka" font-size="16" font-weight="700">A</text>`;
+  g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x+4}" y="${B.y+20}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+  g += `<text x="${(A.x+B.x)/2}" y="${A.y+22}" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#15803d">c</text>`;
+
+  if (pStep >= 1) {
+    g += `<circle cx="${A.x}" cy="${A.y}" r="${rA.toFixed(1)}" fill="none" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+    g += `<circle cx="${B.x}" cy="${B.y}" r="${rB.toFixed(1)}" fill="none" stroke="#fdba74" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+    g += `<line x1="${A.x}" y1="${A.y}" x2="${O.x}" y2="${O.y}" stroke="#2563eb" stroke-width="2.6"/>`;
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${O.x}" y2="${O.y}" stroke="#ea580c" stroke-width="2.6"/>`;
+    g += `<circle cx="${O.x}" cy="${O.y}" r="5" fill="#dc2626"/><text x="${O.x+10}" y="${O.y+4}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">O</text>`;
+    g += `<text x="${(A.x+O.x)/2 - 14}" y="${(A.y+O.y)/2}" font-family="Fredoka" font-size="13" fill="#2563eb">½a</text>`;
+    g += `<text x="${(B.x+O.x)/2 + 8}" y="${(B.y+O.y)/2}" font-family="Fredoka" font-size="13" fill="#ea580c">½b</text>`;
+  }
+  if (pStep >= 2) {
+    g += `<line x1="${O.x}" y1="${O.y}" x2="${C.x}" y2="${C.y}" stroke="#2563eb" stroke-width="2.8"/>`;
+    g += `<line x1="${O.x}" y1="${O.y}" x2="${D.x}" y2="${D.y}" stroke="#ea580c" stroke-width="2.8"/>`;
+    g += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x+8}" y="${C.y-4}" font-family="Fredoka" font-size="16" font-weight="700">C</text>`;
+    g += `<circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#0f172a"/><text x="${D.x-18}" y="${D.y-4}" font-family="Fredoka" font-size="16" font-weight="700">D</text>`;
+    g += `<text x="${(O.x+C.x)/2 + 8}" y="${(O.y+C.y)/2 + 12}" font-family="Fredoka" font-size="13" fill="#2563eb">½a</text>`;
+    g += `<text x="${(O.x+D.x)/2 - 22}" y="${(O.y+D.y)/2 + 10}" font-family="Fredoka" font-size="13" fill="#ea580c">½b</text>`;
+  }
+  if (pStep >= 3) {
+    g += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="rgba(22,163,74,.16)" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round"/>`;
+    g += `<text x="455" y="42" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ ABCD সামান্তরিক!</text>`;
+  }
+  return g;
+}
+
+function renderP() {
+  parSvg.innerHTML = pMode === 'c4' ? drawC4() : drawC5();
+  L.$('#noteP').textContent = PDATA[pMode][pStep];
+}
+
+document.querySelectorAll('#parTabs .m-tab').forEach(btn => {
+  btn.onclick = () => {
+    chP.clear();
+    document.querySelectorAll('#parTabs .m-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    pMode = btn.dataset.m;
+    pStep = 0;
+    renderP();
+  };
+});
+L.$('#prevP').onclick = () => { chP.clear(); pStep = Math.max(0, pStep - 1); renderP(); };
+L.$('#nextP').onclick = () => { chP.clear(); pStep = Math.min(3, pStep + 1); renderP(); };
+L.$('#slowP').onclick = () => {
+  pSlow = !pSlow;
+  L.$('#slowP').textContent = pSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+};
+L.$('#playP').onclick = () => {
+  chP.clear();
+  pStep = 0;
+  renderP();
+  [1, 2, 3].forEach((k, i) => {
+    chP.at((i + 1) * 850, () => {
+      pStep = k;
+      renderP();
+      if (k < 3) L.pop();
+      else {
+        L.good();
+        seenP.add(pMode);
+        if (seenP.size >= 2) L.star('parStudio', 'সম্পাদ্য ৪ ও ৫ স্টুডিও');
+      }
+    });
+  });
+};
+renderP();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি সামান্তরিকের দুইটি কর্ণ 6 সে.মি. ও 8 সে.মি.। সম্পাদ্য ৫ আঁকতে A ও B থেকে যে দুটি বৃত্তচাপ আঁকা হবে তাদের ব্যাসার্ধের যোগফল কত সে.মি.?', ans: 7, unit: 'সে.মি.', hint: 'ব্যাসার্ধ দুটি হলো ½a = 3 সে.মি. এবং ½b = 4 সে.মি.।' },
+  { q: 'একটি চতুর্ভুজের তিনটি কোণ 85°, 80° এবং 95° হলে চতুর্থ কোণ ∠D-এর মান কত ডিগ্রি? (অনু. ৭.২, প্রশ্ন ১৩ক)', ans: 100, unit: '°', hint: 'চতুর্ভুজের চার কোণের সমষ্টি 360°।' }
+], 'solve', 'চতুর্ভুজ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নির্দিষ্ট একটি চতুর্ভুজ আঁকা সম্ভব যদি দেওয়া থাকে— (i) চারটি বাহু ও একটি কোণ (ii) তিনটি বাহু ও এদের অন্তর্ভুক্ত দুইটি কোণ (iii) দুইটি বাহু ও তিনটি কোণ। নিচের কোনটি সঠিক? (অনু. ৭.২, প্রশ্ন ৩)',
+    ['i, ii ও iii', 'i ও ii', 'i', 'ii'],
+    'তিনটি ক্ষেত্রেই ৫টি করে স্বাধীন উপাত্ত দেওয়া আছে—তাই তিনটি ক্ষেত্রেই নির্দিষ্ট চতুর্ভুজ আঁকা সম্ভব!',
+    'পাঠ্যবইয়ের পৃষ্ঠা ১৪৪-এর ৫টি শর্তের তালিকা মিলিয়ে দেখো।'
+  ],
+  [
+    'একটি নির্দিষ্ট সামান্তরিক আঁকতে ন্যূনতম কয়টি স্বাধীন উপাত্তের প্রয়োজন হয়?',
+    ['৩টি', '৫টি', '৪টি', '২টি'],
+    'সামান্তরিকের বিপরীত বাহু সমান ও সমান্তরাল হওয়ায় ৩টি উপাত্তেই (যেমন ২ সন্নিহিত বাহু ও অন্তর্ভুক্ত কোণ, অথবা ২ কর্ণ ও অন্তর্ভুক্ত কোণ) আঁকা যায়।',
+    'সম্পাদ্য ৪ ও ৫-এ মোট কয়টি করে উপাত্ত দেওয়া ছিল?'
+  ],
+  [
+    'সম্পাদ্য ৪ ও ৫-এর মূল জ্যামিতিক ভিত্তি সামান্তরিকের কোন ধর্মটি?',
+    ['কর্ণদ্বয় পরস্পরকে সমদ্বিখণ্ডিত করে', 'কর্ণদ্বয় পরস্পর সমান', 'কর্ণদ্বয় পরস্পর লম্ব', 'চারটি বাহু সমান'],
+    'সব সামান্তরিকের কর্ণ সমান বা লম্ব হয় না, কিন্তু প্রতিটি সামান্তরিকের কর্ণদ্বয় অবশ্যই পরস্পরকে সমদ্বিখণ্ডিত করে!',
+    'সম্পাদ্য ৪ ও ৫-এ আমরা কেন বারবার ½a ও ½b নিই?'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক প্রমাণ:</b> <span class="m">△AOB</span> ও <span class="m">△COD</span>-এ <span class="m">OA = OC = ½a</span>, <span class="m">OB = OD = ½b</span> এবং অন্তর্ভুক্ত বিপ্রতীপ <span class="m">∠AOB = ∠COD</span>। তাই <b>SAS</b> শর্তে <span class="m">△AOB ≅ △COD</span> ⇒ <span class="m">AB = CD</span> এবং একান্তর <span class="m">∠ABO = ∠CDO</span> ⇒ <span class="m">AB ∥ CD</span>! একইভাবে <span class="m">AD ∥ BC</span>, তাই <span class="m">ABCD</span> একটি সামান্তরিক।';
+  L.good();
+};
+</script>
+</body>
+</html>

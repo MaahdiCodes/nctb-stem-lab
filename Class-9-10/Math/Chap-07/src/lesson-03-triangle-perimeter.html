@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সম্পাদ্য ৩ (পরিসীমা ও উচ্চতা দিয়ে ত্রিভুজ) — অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .sl-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .sl-card label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-card input[type=range] { width: 100%; accent-color: #16a34a; }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .step-note {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #14532d;
+  }
+  .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 12px; margin-top: 12px; }
+  .ex-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; }
+  .ex-card b { display: block; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #15803d; margin-bottom: 6px; }
+  .ex-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৩ · পৃ. ১৪১–১৪৪ · সম্পাদ্য ৩ ও অনু. ৭.১</span>
+  <h1>সম্পাদ্য ৩: পরিসীমা ও উচ্চতা দিয়ে ত্রিভুজ</h1>
+  <p>বোর্ড পরীক্ষায় সবচেয়ে বেশি আসা সম্পাদ্যগুলোর একটি হলো <b>সম্পাদ্য ৩</b>: ত্রিভুজের <b>পরিসীমা <span class="m">p</span></b> এবং <b>ভূমি সংলগ্ন দুইটি কোণ <span class="m">∠x</span> ও <span class="m">∠y</span></b> দেওয়া আছে—ত্রিভুজটি আঁকতে হবে! এর রহস্য হলো: <b>“একটি লম্বা ফিতা <span class="m">DF = p</span>-কে দুই প্রান্ত থেকে ভাঁজ করে <span class="m">△ABC</span> বানানো!”</b></p>
+
+  <div class="predict">
+    <b>🤔 চটপট অনুমান:</b> <span class="m">△ABC</span>-এর বাম দিকের বাহু <span class="m">AB</span>-কে ভাঁজ করে ভূমির বর্ধিতাংশে নামালে <span class="m">BD = AB</span> হয় (অর্থাৎ <span class="m">△ABD</span> সমদ্বিবাহু)। তাহলে বহিঃস্থ কোণ <span class="m">∠ABC = ∠x</span> হলে, বাইরের কোণ <span class="m">∠ADB</span> কত হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prHalf">½∠x (ঠিক অর্ধেক!)</button>
+      <button class="btn ghost" id="prFull">∠x (সমান)</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#15803d"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. অ্যানিমেটেড স্টুডিও: সম্পাদ্য ৩ (পরিসীমা p ও দুই কোণ ∠x, ∠y)</h2>
+  <p>কোণ <span class="m">∠x</span>, <span class="m">∠y</span> ও পরিসীমা <span class="m">p</span> পরিবর্তন করো এবং <b>ধাপে ধাপে অঙ্কন</b> চালিয়ে দেখো—কীভাবে <span class="m">DF = p</span> থেকে নিখুঁতভাবে <span class="m">AB + BC + AC = p</span> তৈরি হয়!</p>
+
+  <div class="sl-grid">
+    <div class="sl-card"><label><span>পরিসীমা p</span><b id="vp">১২ সে.মি.</b></label><input id="slP" type="range" min="9" max="15" step="1" value="12"></div>
+    <div class="sl-card"><label><span>কোণ ∠x</span><b id="vx">60°</b></label><input id="slX" type="range" min="40" max="80" step="5" value="60"></div>
+    <div class="sl-card"><label><span>কোণ ∠y</span><b id="vy">50°</b></label><input id="slY" type="range" min="40" max="80" step="5" value="50"></div>
+  </div>
+
+  <div class="lab-stage">
+    <svg id="perSvg" viewBox="0 0 620 300" width="100%" aria-label="সম্পাদ্য ৩ পরিসীমা দিয়ে ত্রিভুজ অঙ্কন"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="play3">▶ ধাপে ধাপে আঁকো</button>
+    <button class="btn ghost" id="prev3">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="next3">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slow3">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="step-note" id="note3"></div>
+</section>
+
+<section>
+  <h2>২. অনুশীলনী ৭.১-এর ৩টি গুরুত্বপূর্ণ সৃজনশীল কৌশল</h2>
+  <div class="ex-grid">
+    <div class="ex-card">
+      <b>১. দুই কোণ (∠x, ∠y) ও উচ্চতা h (প্রশ্ন ৩)</b>
+      <p>যেকোনো রেখা <span class="m">PQ</span>-এর ওপর লম্ব <span class="m">AD = h</span> আঁকো। <span class="m">A</span> বিন্দুতে <span class="m">PQ</span>-এর সমান্তরাল <span class="m">EF</span> আঁকো। <span class="m">A</span>-তে একান্তর কোণ <span class="m">∠EAB = ∠x</span> ও <span class="m">∠FAC = ∠y</span> আঁকলেই <span class="m">△ABC</span> পেয়ে যাবে!</p>
+    </div>
+    <div class="ex-card">
+      <b>২. সমকোণী ত্রিভুজ: অতিভুজ a ও অপর দুই বাহুর সমষ্টি s (প্রশ্ন ৪)</b>
+      <p>এটি আসলে <b>সম্পাদ্য ১</b>-এর বিশেষ রূপ! ভূমি = অতিভুজ <span class="m">a</span>, সমষ্টি = <span class="m">s</span>। এখানে <span class="m">∠D = 45°</span> ধরে <span class="m">BD = s</span> ও <span class="m">B</span>-কে কেন্দ্র করে <span class="m">a</span> ব্যাসার্ধে চাপ এঁকে অতিভুজ নির্ণয় করা যায় (অথবা <span class="m">45°</span> কোণ ব্যবহার করে)।</p>
+    </div>
+    <div class="ex-card">
+      <b>৩. সমবাহু ত্রিভুজের পরিসীমা p দেওয়া আছে (প্রশ্ন ৬)</b>
+      <p>সমবাহু ত্রিভুজের তিন বাহু সমান, তাই প্রতিটি বাহু = <span class="m">p/3</span>। যেকোনো রেখাংশ <span class="m">p</span>-কে <b>সমত্রিখণ্ডিত</b> করতে একটি সূক্ষ্মকোণে রশ্মি এঁকে সমান ৩টি চাপ কেটে সমান্তরাল রেখা টানতে হয়—তারপর <span class="m">p/3</span> দিয়ে সমবাহু ত্রিভুজ!</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: পরিসীমা ও দুই কোণে ত্রিভুজের সাইন সূত্র</summary>
+    <p>উচ্চতর ত্রিকোণমিতিতে সাইন সূত্র <span class="m">a/sin A = b/sin B = c/sin C = 2R</span> ব্যবহার করে দেখা যায়, পরিসীমা <span class="m">p</span> ও কোণ <span class="m">B, C</span> দেওয়া থাকলে ভূমি <span class="m">a = p · sin A / (sin A + sin B + sin C)</span> সম্পূর্ণ অনন্য—অর্থাৎ সম্পাদ্য ৩ সর্বদা একটিই ত্রিভুজ দেয় (যখন <span class="m">∠x + ∠y &lt; 180°</span>)।</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ৩ ধাপে বলে দাও—সম্পাদ্য ৩-এ <span class="m">DF = p</span> কাটার পর কীভাবে আমরা নিশ্চিত হই যে <span class="m">△ABC</span>-এর পরিসীমা ঠিক <span class="m">p</span>-ই হয়েছে?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'সম্পাদ্য ৩: পরিসীমা ও উচ্চতা দিয়ে ত্রিভুজ',
+  tag: 'অধ্যায় ৭ · পাঠ ৩',
+  color: '#16a34a',
+  maxStars: 4,
+  next: 'lesson-04-quad-parallelogram.html'
+});
+
+L.$('#prHalf').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! △ABD-এ AB = BD ⇒ ∠BAD = ∠BDA। এদের যোগফল = বহিঃস্থ ∠ABC = ∠x, তাই প্রতিটি কোণ ঠিক ½∠x!';
+  L.good();
+  L.star('pred', 'অর্ধকোণ অনুমান');
+};
+L.$('#prFull').onclick = () => {
+  L.$('#prOut').textContent = 'খেয়াল করো: ত্রিভুজের বহিঃস্থ কোণ বিপরীত অন্তঃস্থ কোণদ্বয়ের যোগফলের সমান। দুটি সমান কোণের যোগফল ∠x হলে প্রতিটি হবে ½∠x!';
+};
+
+const perSvg = L.$('#perSvg');
+const slP = L.$('#slP'), slX = L.$('#slX'), slY = L.$('#slY');
+let st3 = 0, slow3 = false;
+const ch3 = M.choreo(() => slow3);
+
+const STEPS3 = [
+  'ধাপ ১: যেকোনো রশ্মি থেকে পরিসীমা p-এর সমান রেখাংশ DF কেটে নিই।',
+  'ধাপ ২: D বিন্দুতে ½∠x-এর সমান ∠FDL এবং F বিন্দুতে ½∠y-এর সমান ∠DFM আঁকি; রশ্মিদ্বয় পরস্পরকে A বিন্দুতে ছেদ করে।',
+  'ধাপ ৩: A বিন্দুতে ∠DAB = ∠ADF (= ½∠x) আঁকি যা DF-কে B বিন্দুতে, এবং ∠FAC = ∠AFD (= ½∠y) আঁকি যা DF-কে C বিন্দুতে ছেদ করে।',
+  'ধাপ ৪: তাহলে △ABC-ই উদ্দিষ্ট ত্রিভুজ! কারণ AB = DB ও AC = FC ⇒ AB + BC + AC = DB + BC + CF = DF = p!'
+];
+
+function drawPer() {
+  const pVal = +slP.value, xDeg = +slX.value, yDeg = +slY.value;
+  L.$('#vp').textContent = L.BN(pVal) + ' সে.মি.';
+  L.$('#vx').textContent = L.BN(xDeg) + '°';
+  L.$('#vy').textContent = L.BN(yDeg) + '°';
+
+  const pxLen = pVal * 34;
+  const Dx = 310 - pxLen / 2, Dy = 248;
+  const Fx = 310 + pxLen / 2, Fy = 248;
+  const hx = (xDeg / 2) * Math.PI / 180;
+  const hy = (yDeg / 2) * Math.PI / 180;
+  /* A is intersection of ray from D at angle hx and ray from F at angle 180-hy */
+  const tanX = Math.tan(hx), tanY = Math.tan(hy);
+  const dxA = (pxLen * tanY) / (tanX + tanY);
+  const hA = dxA * tanX;
+  const Ax = Dx + dxA, Ay = Dy - hA;
+
+  /* B on DF such that angle DAB = hx => triangle DAB is isosceles with DB = AB =>
+     angle ABC = xDeg => Bx = Ax - hA / tan(xDeg) */
+  const Bx = Ax - hA / Math.tan(xDeg * Math.PI / 180);
+  const Cx = Ax + hA / Math.tan(yDeg * Math.PI / 180);
+
+  let s = `<rect x="0" y="0" width="620" height="300" fill="#f8fafc" rx="14"/>`;
+  /* Base DF = p */
+  s += `<line x1="${Dx}" y1="${Dy}" x2="${Fx}" y2="${Fy}" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>`;
+  s += `<circle cx="${Dx}" cy="${Dy}" r="4.5" fill="#0f172a"/><text x="${Dx-14}" y="${Dy+22}" font-family="Fredoka" font-size="16" font-weight="700">D</text>`;
+  s += `<circle cx="${Fx}" cy="${Fy}" r="4.5" fill="#0f172a"/><text x="${Fx+6}" y="${Fy+22}" font-family="Fredoka" font-size="16" font-weight="700">F</text>`;
+  s += `<text x="310" y="${Dy+36}" text-anchor="middle" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#475569">মোট দৈর্ঘ্য DF = p = ${L.BN(pVal)} সে.মি.</text>`;
+
+  if (st3 >= 1) {
+    s += `<line x1="${Dx}" y1="${Dy}" x2="${Ax}" y2="${Ay}" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    s += `<line x1="${Fx}" y1="${Fy}" x2="${Ax}" y2="${Ay}" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    s += `<circle cx="${Ax}" cy="${Ay}" r="5" fill="#dc2626"/><text x="${Ax}" y="${Math.max(20, Ay-12)}" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#dc2626">A</text>`;
+    s += `<text x="${Dx+36}" y="${Dy-8}" font-family="Fredoka" font-size="13" font-weight="700" fill="#2563eb">½x=${L.BN(xDeg/2)}°</text>`;
+    s += `<text x="${Fx-76}" y="${Fy-8}" font-family="Fredoka" font-size="13" font-weight="700" fill="#ea580c">½y=${L.BN(yDeg/2)}°</text>`;
+  }
+  if (st3 >= 2) {
+    s += `<line x1="${Ax}" y1="${Ay}" x2="${Bx}" y2="${Dy}" stroke="#16a34a" stroke-width="3.2"/>`;
+    s += `<line x1="${Ax}" y1="${Ay}" x2="${Cx}" y2="${Fy}" stroke="#16a34a" stroke-width="3.2"/>`;
+    s += `<circle cx="${Bx}" cy="${Dy}" r="4.5" fill="#16a34a"/><text x="${Bx-4}" y="${Dy+22}" font-family="Fredoka" font-size="16" font-weight="700" fill="#15803d">B</text>`;
+    s += `<circle cx="${Cx}" cy="${Fy}" r="4.5" fill="#16a34a"/><text x="${Cx-4}" y="${Fy+22}" font-family="Fredoka" font-size="16" font-weight="700" fill="#15803d">C</text>`;
+    s += `<text x="${(Dx+Bx)/2}" y="${Dy-8}" text-anchor="middle" font-family="Fredoka" font-size="12.5" font-weight="700" fill="#2563eb">DB=AB</text>`;
+    s += `<text x="${(Cx+Fx)/2}" y="${Dy-8}" text-anchor="middle" font-family="Fredoka" font-size="12.5" font-weight="700" fill="#ea580c">CF=AC</text>`;
+  }
+  if (st3 >= 3) {
+    s += `<polygon points="${Bx},${Dy} ${Cx},${Fy} ${Ax},${Ay}" fill="rgba(22,163,74,.20)" stroke="#16a34a" stroke-width="3.6" stroke-linejoin="round"/>`;
+    s += `<text x="${Bx+16}" y="${Dy-12}" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#15803d">${L.BN(xDeg)}°</text>`;
+    s += `<text x="${Cx-38}" y="${Fy-12}" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#15803d">${L.BN(yDeg)}°</text>`;
+    s += `<text x="310" y="28" text-anchor="middle" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ △ABC-এর পরিসীমা = AB + BC + AC = DF = ${L.BN(pVal)} সে.মি.</text>`;
+  }
+  perSvg.innerHTML = s;
+  L.$('#note3').textContent = STEPS3[st3];
+}
+
+[slP, slX, slY].forEach(el => el.addEventListener('input', drawPer));
+L.$('#prev3').onclick = () => { ch3.clear(); st3 = Math.max(0, st3 - 1); drawPer(); };
+L.$('#next3').onclick = () => { ch3.clear(); st3 = Math.min(3, st3 + 1); drawPer(); };
+L.$('#slow3').onclick = () => {
+  slow3 = !slow3;
+  L.$('#slow3').textContent = slow3 ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+};
+L.$('#play3').onclick = () => {
+  ch3.clear();
+  st3 = 0;
+  drawPer();
+  ch3.at(750, () => { st3 = 1; drawPer(); L.pop(); });
+  ch3.at(1650, () => { st3 = 2; drawPer(); L.pop(); });
+  ch3.at(2550, () => { st3 = 3; drawPer(); L.good(); L.star('perLab', 'সম্পাদ্য ৩ অ্যানিমেশন'); });
+};
+drawPer();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'উদাহরণ ৪ অনুযায়ী, △ABC-এর ∠B = 60° ও ∠C = 45° হলে সম্পাদ্য ৩-এ পরিসীমা p-এর প্রান্তবিন্দু R-এ কত ডিগ্রি কোণ আঁকতে হয়?', ans: 30, unit: '°', hint: 'প্রান্তবিন্দুতে প্রদত্ত কোণের ঠিক অর্ধেক (½∠B) আঁকতে হয়!' },
+  { q: 'একটি সমবাহু ত্রিভুজের পরিসীমা 18 সে.মি. হলে এর প্রতিটি বাহুর দৈর্ঘ্য কত সে.মি.?', ans: 6, unit: 'সে.মি.', hint: 'সমবাহু ত্রিভুজের তিন বাহু সমান, তাই প্রতিটি বাহু = p ÷ 3।' }
+], 'solve', 'পরিসীমা গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'সম্পাদ্য ৩-এ ভূমি সংলগ্ন দুই কোণ ∠x = 60° ও ∠y = 50° হলে পরিসীমা DF-এর দুই প্রান্তে কত ডিগ্রি কোণ আঁকতে হবে?',
+    ['30° ও 25°', '60° ও 50°', '120° ও 100°', '45° ও 45°'],
+    'D ও F প্রান্তে যথাক্রমে ½∠x = 30° এবং ½∠y = 25° কোণ আঁকতে হয়!',
+    'সম্পাদ্য ৩-এ প্রান্তবিন্দুতে কোণের কত অংশ আঁকা হয়?'
+  ],
+  [
+    'সম্পাদ্য ৩-এ △ABC আঁকার পর কীভাবে প্রমাণ করা হয় যে ∠ABC = ∠x?',
+    ['∠ABC হলো △ABD-এর বহিঃস্থ কোণ = ½∠x + ½∠x = ∠x', '∠ABC এবং ∠D অনুরূপ কোণ', 'AD ∥ BC হওয়ার কারণে', 'AB = BC হওয়ার কারণে'],
+    '△ABD-এ ∠D = ∠DAB = ½∠x হওয়ায় বহিঃস্থ কোণ ∠ABC = ∠D + ∠DAB = ½∠x + ½∠x = ∠x!',
+    'বহিঃস্থ কোণের উপপাদ্য মনে করো।'
+  ],
+  [
+    'অনুশীলনী ৭.১ (প্রশ্ন ৩)-এ ত্রিভুজের ভূমি সংলগ্ন দুই কোণ ∠x, ∠y ও উচ্চতা h দেওয়া থাকলে প্রথমে কী আঁকা হয়?',
+    ['একটি রেখার ওপর লম্ব AD = h এবং A বিন্দু দিয়ে ভূমির সমান্তরাল রেখা', 'ভূমি বরাবর h দৈর্ঘ্যের রেখাংশ', 'h ব্যাসার্ধের একটি বৃত্ত', 'পরিসীমা = 3h'],
+    'লম্ব AD = h এঁকে শীর্ষ A-তে ভূমির সমান্তরাল রেখা টানলে একান্তর কোণ দিয়ে ∠x ও ∠y বসালেই ভূমি ও ত্রিভুজ মিলে যায়!',
+    'উচ্চতা h হলো শীর্ষ A থেকে ভূমির লম্ব দূরত্ব।'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>চমৎকার সারসংক্ষেপ:</b> <span class="m">△ABD</span>-এ দুটি কোণ <span class="m">½∠x</span> হওয়ায় <span class="m">AB = DB</span>, আর <span class="m">△ACF</span>-এ দুটি কোণ <span class="m">½∠y</span> হওয়ায় <span class="m">AC = CF</span>। তাই <span class="m">AB + BC + AC = DB + BC + CF = DF = p</span>!';
+  L.good();
+};
+</script>
+</body>
+</html>

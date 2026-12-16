@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: ত্রিভুজ অঙ্কনের শর্ত ও কম্পাসে কোণ — অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .ang-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .ang-btn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 7px 14px; border-radius: 12px; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .ang-btn.on, .ang-btn.on:hover:not(:disabled) {
+    background: #dcfce7; color: #14532d; border-color: #16a34a;
+  }
+  .cond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+  .cond-card {
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px 14px;
+  }
+  .cond-card.ok { border-color: #86efac; background: #f0fdf4; }
+  .cond-card.no { border-color: #fecaca; background: #fef2f2; }
+  .cond-card b { display: block; font: 700 15.5px 'Hind Siliguri', sans-serif; margin-bottom: 4px; color: var(--ink); }
+  .cond-card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .slider-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #16a34a; }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .step-note {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px;
+    padding: 10px 14px; margin-top: 10px; font-size: 15px; color: #14532d;
+  }
+  @media (max-width: 640px) { .slider-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ১ · পৃ. ১৩৬–১৩৮</span>
+  <h1>ত্রিভুজ অঙ্কনের শর্ত ও কম্পাসে কোণ</h1>
+  <p>একটি ত্রিভুজের মোট <b>৬টি অংশ</b> থাকে — ৩টি বাহু আর ৩টি কোণ। কিন্তু মজার ব্যাপার হলো, একটি <b>নির্দিষ্ট (Unique) ত্রিভুজ</b> আঁকতে ৬টি তথ্যই লাগে না—সঠিক বাছাই করা মাত্র <b>৩টি স্বাধীন উপাত্ত</b> হলেই যথেষ্ট!</p>
+
+  <div class="predict">
+    <b>🤔 আগে অনুমান করো:</b> তোমাকে যদি একটি ত্রিভুজের শুধু তিনটি কোণ — <span class="m">50°, 60°, 70°</span> — বলে দেওয়া হয় (কোনো বাহুর দৈর্ঘ্য নয়), তবে কি তুমি মাত্র <b>একটি নির্দিষ্ট</b> ত্রিভুজ আঁকতে পারবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="predYes">হ্যাঁ, একটাই ত্রিভুজ হবে</button>
+      <button class="btn ghost" id="predNo">না, অসংখ্য ছোট-বড় ত্রিভুজ হবে!</button>
+    </div>
+    <p id="predOut" style="margin:8px 0 0;font-weight:600;color:#15803d"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. কোন ৩টি উপাত্তে নির্দিষ্ট ত্রিভুজ আঁকা যায়?</h2>
+  <p>অষ্টম ও নবম শ্রেণির পাঠ্যবই অনুযায়ী, নিচের <b>৬টি ক্ষেত্রে</b> নির্দিষ্ট ত্রিভুজ আঁকা যায়—কিন্তু <b>AAA (তিনটি কোণ)</b> কখনো নির্দিষ্ট ত্রিভুজ দেয় না (কারণ একই কোণের ছোট-বড় অসংখ্য সদৃশ ত্রিভুজ হয়!):</p>
+  <div class="cond-grid">
+    <div class="cond-card ok"><b>১. তিনটি বাহু (SSS)</b><p>শর্ত: যেকোনো দুই বাহুর যোগফল তৃতীয় বাহু অপেক্ষা বড় (<span class="m">a + b &gt; c</span>)।</p></div>
+    <div class="cond-card ok"><b>২. দুই বাহু ও অন্তর্ভুক্ত কোণ (SAS)</b><p>কোণটি অবশ্যই প্রদত্ত দুই বাহুর মাঝখানে থাকতে হবে।</p></div>
+    <div class="cond-card ok"><b>৩. দুই কোণ ও সংলগ্ন বাহু (ASA)</b><p>কোণদ্বয়ের সমষ্টি <span class="m">180°</span>-এর কম হতে হবে।</p></div>
+    <div class="cond-card ok"><b>৪. দুই কোণ ও বিপরীত বাহু (AAS)</b><p>তৃতীয় কোণটি <span class="m">180° − (∠x + ∠y)</span> থেকে বের হয়।</p></div>
+    <div class="cond-card ok"><b>৫. দুই বাহু ও একটির বিপরীত কোণ (SSA)</b><p>শর্তসাপেক্ষে ১টি বা ২টি ত্রিভুজ হতে পারে।</p></div>
+    <div class="cond-card ok"><b>৬. সমকোণী: অতিভুজ ও এক বাহু (RHS)</b><p>অতিভুজ অবশ্যই প্রদত্ত বাহু অপেক্ষা বড় হতে হবে।</p></div>
+    <div class="cond-card no"><b>✕ তিনটি কোণ (AAA) — নির্দিষ্ট নয়!</b><p>আকৃতি একই (সদৃশ), কিন্তু আকার অসংখ্য হতে পারে।</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>২. হাতে-কলমে ল্যাব: ত্রিভুজ অসমতা যাচাইকারী</h2>
+  <p>স্লাইডার ঘুরিয়ে তিনটি বাহু <span class="m">a, b, c</span> পরিবর্তন করে দেখো—কখন কম্পাসের দুটি বৃত্তচাপ ছেদ করে ত্রিভুজ তৈরি হয়, আর কখন ফাঁকা পড়ে থাকে!</p>
+  <div class="slider-row">
+    <div class="sl-box"><label><span>ভূমি a</span><b id="vA">7 সে.মি.</b></label><input id="slA" type="range" min="2" max="12" step="1" value="7"></div>
+    <div class="sl-box"><label><span>বাহু b</span><b id="vB">5 সে.মি.</b></label><input id="slB" type="range" min="2" max="12" step="1" value="5"></div>
+    <div class="sl-box"><label><span>বাহু c</span><b id="vC">6 সে.মি.</b></label><input id="slC" type="range" min="2" max="12" step="1" value="6"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="triSvg" viewBox="0 0 600 250" width="100%" aria-label="ত্রিভুজ অসমতা ও কম্পাস চাপ ল্যাব"></svg>
+  </div>
+  <div class="step-note" id="triStatus"></div>
+</section>
+
+<section>
+  <h2>৩. কম্পাস ও স্কেল স্টুডিও: চাঁদা ছাড়াই আদর্শ কোণ অঙ্কন</h2>
+  <p>বোর্ড পরীক্ষার সৃজনশীল (ক) প্রশ্নে প্রায়ই আসে—<b>“চাঁদা ব্যবহার না করে স্কেল ও কম্পাসের সাহায্যে 60°, 30°, 90°, 45° বা 120° কোণ আঁকো।”</b> নিচে কোণ বেছে নিয়ে <b>অ্যানিমেশন চালাও</b>!</p>
+  <div class="ang-btns" id="angBtns">
+    <button class="ang-btn on" data-ang="60">60°</button>
+    <button class="ang-btn" data-ang="120">120°</button>
+    <button class="ang-btn" data-ang="30">30° (60°-এর অর্ধেক)</button>
+    <button class="ang-btn" data-ang="90">90° (লম্ব)</button>
+    <button class="ang-btn" data-ang="45">45° (90°-এর অর্ধেক)</button>
+  </div>
+  <div class="lab-stage">
+    <svg id="angSvg" viewBox="0 0 600 290" width="100%" aria-label="কম্পাসে আদর্শ কোণ অঙ্কন"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="playAng">▶ ধাপে ধাপে আঁকো</button>
+    <button class="btn ghost" id="prevAng">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextAng">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowAng">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="step-note" id="angNote"></div>
+</section>
+
+<section>
+  <h2>৪. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কম্পাসে কোন কোন কোণ আঁকা যায়?</summary>
+    <p>প্রাচীন গ্রিকরা জানতেন <span class="m">60°</span> ও <span class="m">90°</span> আঁকে তার অর্ধেক করতে করতে <span class="m">45°, 30°, 22.5°, 15°, 7.5°</span> আঁকা যায়। কিন্তু গাউস ও ওয়ান্টজেল প্রমাণ করেন—শুধু স্কেল ও কম্পাস দিয়ে সাধারণ কোনো কোণকে <b>সমত্রিখণ্ডিত</b> করা যায় না (যেমন <span class="m">60°</span> থেকে <span class="m">20°</span> আঁকা অসম্ভব!)।</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> তোমার বন্ধুকে ২ লাইনে বুঝিয়ে বলো—কেন একটি সমকোণী ত্রিভুজে <span class="m">40°</span> ও <span class="m">50°</span> সূক্ষ্মকোণ দিয়ে ত্রিভুজ আঁকা সম্ভব, কিন্তু <span class="m">60°</span> ও <span class="m">36°</span> দিয়ে সম্ভব নয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">আমার ব্যাখ্যা যাচাই করো</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'ত্রিভুজ অঙ্কনের শর্ত ও কম্পাসে কোণ',
+  tag: 'অধ্যায় ৭ · পাঠ ১',
+  color: '#16a34a',
+  maxStars: 4,
+  next: 'lesson-02-triangle-constructions-1-2.html'
+});
+
+/* Prediction */
+L.$('#predYes').onclick = () => {
+  L.$('#predOut').textContent = 'আবার ভাবো! 50°-60°-70° কোণ ঠিক রেখে ত্রিভুজটাকে ২ গুণ বা ৩ গুণ বড় করলেও কোণ একই থাকে—তাই নির্দিষ্ট একটি ত্রিভুজ নয়, অসংখ্য সদৃশ ত্রিভুজ হবে!';
+};
+L.$('#predNo').onclick = () => {
+  L.$('#predOut').textContent = 'একদম ঠিক! অন্তত ১টি বাহু না থাকলে একই কোণের ছোট-বড় অসংখ্য সদৃশ ত্রিভুজ আঁকা যায়।';
+  L.good();
+  L.star('pred', 'অবস্থান অনুমান');
+};
+
+/* Lab 1: Triangle inequality interactive compass arcs */
+const triSvg = L.$('#triSvg');
+const slA = L.$('#slA'), slB = L.$('#slB'), slC = L.$('#slC');
+let triedFail = false, triedOk = false;
+
+function drawTriLab() {
+  const a = +slA.value, b = +slB.value, c = +slC.value;
+  L.$('#vA').textContent = L.BN(a) + ' সে.মি.';
+  L.$('#vB').textContent = L.BN(b) + ' সে.মি.';
+  L.$('#vC').textContent = L.BN(c) + ' সে.মি.';
+
+  const scale = 28;
+  const Bx = 300 - (a * scale) / 2, By = 205;
+  const Cx = 300 + (a * scale) / 2, Cy = 205;
+  const rB = c * scale, rC = b * scale;
+
+  const valid = (a + b > c) && (b + c > a) && (c + a > b);
+  let html = `<rect x="0" y="0" width="600" height="250" fill="#f8fafc" rx="14"/>`;
+  /* Compass arcs from B and C */
+  html += `<circle cx="${Bx}" cy="${By}" r="${rB}" fill="none" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+  html += `<circle cx="${Cx}" cy="${Cy}" r="${rC}" fill="none" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+  /* Base BC */
+  html += `<line x1="${Bx}" y1="${By}" x2="${Cx}" y2="${Cy}" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>`;
+  html += `<circle cx="${Bx}" cy="${By}" r="5" fill="#15803d"/><text x="${Bx-14}" y="${By+20}" font-family="Fredoka" font-size="16" font-weight="700" fill="#0f172a">B</text>`;
+  html += `<circle cx="${Cx}" cy="${Cy}" r="5" fill="#15803d"/><text x="${Cx+6}" y="${Cy+20}" font-family="Fredoka" font-size="16" font-weight="700" fill="#0f172a">C</text>`;
+  html += `<text x="300" y="${By+24}" text-anchor="middle" font-family="Noto Sans Bengali" font-size="14" font-weight="700" fill="#15803d">a = ${L.BN(a)}</text>`;
+
+  if (valid) {
+    const dx = (c*c + a*a - b*b) / (2*a);
+    const h = Math.sqrt(Math.max(0, c*c - dx*dx));
+    const Ax = Bx + dx * scale;
+    const Ay = By - h * scale;
+    html += `<polygon points="${Bx},${By} ${Cx},${Cy} ${Ax},${Ay}" fill="rgba(22,163,74,.14)" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>`;
+    html += `<circle cx="${Ax}" cy="${Ay}" r="5.5" fill="#dc2626"/>`;
+    html += `<text x="${Ax}" y="${Math.max(18, Ay-10)}" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#dc2626">A (ছেদবিন্দু)</text>`;
+    html += `<text x="${(Bx+Ax)/2 - 16}" y="${(By+Ay)/2}" font-family="Noto Sans Bengali" font-size="13.5" font-weight="700" fill="#2563eb">c=${L.BN(c)}</text>`;
+    html += `<text x="${(Cx+Ax)/2 + 8}" y="${(Cy+Ay)/2}" font-family="Noto Sans Bengali" font-size="13.5" font-weight="700" fill="#dc2626">b=${L.BN(b)}</text>`;
+    L.$('#triStatus').innerHTML = `✅ <b>ত্রিভুজ আঁকা সম্ভব!</b> কারণ b + c = ${L.BN(b+c)} &gt; ${L.BN(a)}, a + b = ${L.BN(a+b)} &gt; ${L.BN(c)}, a + c = ${L.BN(a+c)} &gt; ${L.BN(b)} — দুটি বৃত্তচাপ A বিন্দুতে ছেদ করেছে।`;
+    triedOk = true;
+  } else {
+    html += `<text x="300" y="42" text-anchor="middle" font-family="Hind Siliguri" font-size="17" font-weight="700" fill="#dc2626">✕ বৃত্তচাপ দুটি ছেদ করেনি — ত্রিভুজ অসম্ভব!</text>`;
+    L.$('#triStatus').innerHTML = `❌ <b>ত্রিভুজ আঁকা অসম্ভব!</b> দুটি বাহুর যোগফল তৃতীয় বাহু অপেক্ষা বড় হয়নি (|b − c| &lt; a &lt; b + c শর্ত ভঙ্গ হয়েছে)।`;
+    triedFail = true;
+  }
+  triSvg.innerHTML = html;
+  if (triedOk && triedFail) L.star('ineq', 'ত্রিভুজ অসমতা পরীক্ষা');
+}
+[slA, slB, slC].forEach(s => s.addEventListener('input', drawTriLab));
+drawTriLab();
+
+/* Lab 2: Animated Compass Angle Construction */
+const angSvg = L.$('#angSvg');
+let curAng = 60, angStep = 0, angSlow = false;
+const ch = M.choreo(() => angSlow);
+
+const ANG_STEPS = {
+  60: [
+    'ধাপ ১: যেকোনো রশ্মি OX আঁকো।',
+    'ধাপ ২: O-কে কেন্দ্র করে সুবিধামতো ব্যাসার্ধ নিয়ে একটি বৃত্তচাপ আঁকো যা OX-কে A বিন্দুতে ছেদ করে।',
+    'ধাপ ৩: একই ব্যাসার্ধ নিয়ে A-কে কেন্দ্র করে আগের চাপে B বিন্দুতে ছেদ করাও (সমবাহু ত্রিভুজের ধর্ম → 60°)।',
+    'ধাপ ৪: O, B যোগ করে বর্ধিত করো। তাহলে ∠BOX = 60°!'
+  ],
+  120: [
+    'ধাপ ১: যেকোনো রশ্মি OX আঁকো।',
+    'ধাপ ২: O-কে কেন্দ্র করে একটি বড় বৃত্তচাপ আঁকো যা OX-কে A বিন্দুতে ছেদ করে।',
+    'ধাপ ৩: একই ব্যাসার্ধ নিয়ে A থেকে প্রথম চাপ B (60°), এবং B থেকে দ্বিতীয় চাপ C (120°) আঁকো।',
+    'ধাপ ৪: O, C যোগ করে বর্ধিত করো। তাহলে ∠COX = 120°!'
+  ],
+  30: [
+    'ধাপ ১: প্রথমে O থেকে বৃত্তচাপ ও A থেকে সমান চাপে B (60°) চিহ্নিত করো।',
+    'ধাপ ২: এবার ∠AOB = 60°-কে সমদ্বিখণ্ডিত করতে A-কে কেন্দ্র করে অর্ধেকের বেশি ব্যাসার্ধে একটি চাপ আঁকো।',
+    'ধাপ ৩: একই ব্যাসার্ধে B-কে কেন্দ্র করে আরেকটি চাপ আঁকো যা আগের চাপকে P বিন্দুতে ছেদ করে।',
+    'ধাপ ৪: O, P যোগ করো। তাহলে ∠POX = ½ × 60° = 30°!'
+  ],
+  90: [
+    'ধাপ ১: রশ্মি OX-এর O বিন্দুতে বৃত্তচাপ এঁকে A, B (60°) ও C (120°) চিহ্নিত করো।',
+    'ধাপ ২: B (60°)-কে কেন্দ্র করে ওপরে একটি বৃত্তচাপ আঁকো।',
+    'ধাপ ৩: একই ব্যাসার্ধে C (120°)-কে কেন্দ্র করে আগের চাপে P বিন্দুতে ছেদ করাও।',
+    'ধাপ ৪: O, P যোগ করো। 60° ও 120°-এর ঠিক মাঝখানে ∠POX = 90° (লম্ব)!'
+  ],
+  45: [
+    'ধাপ ১: আগে 60° (B) ও 120° (C)-এর সমদ্বিখণ্ডক দিয়ে 90° রশ্মি OY আঁকো যা মূল চাপকে D বিন্দুতে কাটে।',
+    'ধাপ ২: এবার ∠AOY = 90°-কে সমদ্বিখণ্ডিত করতে A (0°) থেকে একটি বৃত্তচাপ আঁকো।',
+    'ধাপ ৩: একই ব্যাসার্ধে D (90°) থেকে আরেকটি চাপ আঁকো যা আগের চাপকে P বিন্দুতে ছেদ করে।',
+    'ধাপ ৪: O, P যোগ করো। তাহলে ∠POX = ½ × 90° = 45°!'
+  ]
+};
+
+function pt(ox, oy, r, deg) {
+  const rad = deg * Math.PI / 180;
+  return { x: ox + r * Math.cos(rad), y: oy - r * Math.sin(rad) };
+}
+function arcPath(ox, oy, r, a1, a2) {
+  const p1 = pt(ox, oy, r, a1), p2 = pt(ox, oy, r, a2);
+  const large = Math.abs(a2 - a1) > 180 ? 1 : 0;
+  return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${r} ${r} 0 ${large} 0 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+}
+
+function drawAngleStep() {
+  const ox = 270, oy = 240, R = 115;
+  const A = pt(ox, oy, R, 0), B = pt(ox, oy, R, 60), C = pt(ox, oy, R, 120), D = pt(ox, oy, R, 90);
+  let s = `<rect x="0" y="0" width="600" height="290" fill="#f8fafc" rx="14"/>`;
+  s += `<line x1="${ox}" y1="${oy}" x2="${ox+220}" y2="${oy}" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>`;
+  s += `<circle cx="${ox}" cy="${oy}" r="4.5" fill="#0f172a"/><text x="${ox-16}" y="${oy+22}" font-family="Fredoka" font-size="16" font-weight="700" fill="#0f172a">O</text>`;
+  s += `<text x="${ox+226}" y="${oy+5}" font-family="Fredoka" font-size="16" font-weight="700" fill="#0f172a">X</text>`;
+
+  if (curAng === 60) {
+    if (angStep >= 1) {
+      s += `<path d="${arcPath(ox, oy, R, -6, 85)}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>`;
+      s += `<circle cx="${A.x}" cy="${A.y}" r="4" fill="#2563eb"/><text x="${A.x+6}" y="${A.y+18}" font-family="Fredoka" font-size="15" font-weight="700" fill="#2563eb">A</text>`;
+    }
+    if (angStep >= 2) {
+      s += `<path d="${arcPath(A.x, A.y, R, 105, 138)}" fill="none" stroke="#ea580c" stroke-width="2.4"/>`;
+      s += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#ea580c"/><text x="${B.x+8}" y="${B.y-6}" font-family="Fredoka" font-size="15" font-weight="700" fill="#ea580c">B</text>`;
+    }
+    if (angStep >= 3) {
+      const end = pt(ox, oy, 200, 60);
+      s += `<line x1="${ox}" y1="${oy}" x2="${end.x}" y2="${end.y}" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>`;
+      s += `<path d="${arcPath(ox, oy, 42, 0, 60)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>`;
+      s += `<text x="${ox+48}" y="${oy-16}" font-family="Fredoka" font-size="17" font-weight="700" fill="#15803d">60°</text>`;
+    }
+  } else if (curAng === 120) {
+    if (angStep >= 1) {
+      s += `<path d="${arcPath(ox, oy, R, -6, 145)}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>`;
+      s += `<circle cx="${A.x}" cy="${A.y}" r="4" fill="#2563eb"/><text x="${A.x+6}" y="${A.y+18}" font-family="Fredoka" font-size="15" font-weight="700" fill="#2563eb">A</text>`;
+    }
+    if (angStep >= 2) {
+      s += `<path d="${arcPath(A.x, A.y, R, 105, 138)}" fill="none" stroke="#ea580c" stroke-width="2.2"/>`;
+      s += `<circle cx="${B.x}" cy="${B.y}" r="4" fill="#ea580c"/><text x="${B.x+8}" y="${B.y-6}" font-family="Fredoka" font-size="14" font-weight="700" fill="#ea580c">B (60°)</text>`;
+      s += `<path d="${arcPath(B.x, B.y, R, 165, 198)}" fill="none" stroke="#dc2626" stroke-width="2.4"/>`;
+      s += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#dc2626"/><text x="${C.x-22}" y="${C.y-8}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">C</text>`;
+    }
+    if (angStep >= 3) {
+      const end = pt(ox, oy, 200, 120);
+      s += `<line x1="${ox}" y1="${oy}" x2="${end.x}" y2="${end.y}" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>`;
+      s += `<path d="${arcPath(ox, oy, 42, 0, 120)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>`;
+      s += `<text x="${ox+18}" y="${oy-48}" font-family="Fredoka" font-size="17" font-weight="700" fill="#15803d">120°</text>`;
+    }
+  } else if (curAng === 30) {
+    s += `<path d="${arcPath(ox, oy, R, -6, 80)}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s += `<path d="${arcPath(A.x, A.y, R, 108, 134)}" fill="none" stroke="#94a3b8" stroke-width="2"/>`;
+    s += `<circle cx="${A.x}" cy="${A.y}" r="4" fill="#2563eb"/><text x="${A.x+6}" y="${A.y+18}" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">A</text>`;
+    s += `<circle cx="${B.x}" cy="${B.y}" r="4" fill="#64748b"/><text x="${B.x+6}" y="${B.y-8}" font-family="Fredoka" font-size="14" font-weight="700" fill="#64748b">B (60°)</text>`;
+    const P = pt(ox, oy, 178, 30);
+    if (angStep >= 1) s += `<path d="${arcPath(A.x, A.y, 96, 48, 86)}" fill="none" stroke="#ea580c" stroke-width="2.2"/>`;
+    if (angStep >= 2) {
+      s += `<path d="${arcPath(B.x, B.y, 96, -24, 14)}" fill="none" stroke="#dc2626" stroke-width="2.2"/>`;
+      s += `<circle cx="${P.x}" cy="${P.y}" r="4.5" fill="#dc2626"/><text x="${P.x+8}" y="${P.y-4}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">P</text>`;
+    }
+    if (angStep >= 3) {
+      const end = pt(ox, oy, 220, 30);
+      s += `<line x1="${ox}" y1="${oy}" x2="${end.x}" y2="${end.y}" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>`;
+      s += `<path d="${arcPath(ox, oy, 50, 0, 30)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>`;
+      s += `<text x="${ox+58}" y="${oy-10}" font-family="Fredoka" font-size="17" font-weight="700" fill="#15803d">30°</text>`;
+    }
+  } else if (curAng === 90) {
+    s += `<path d="${arcPath(ox, oy, R, -6, 140)}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s += `<path d="${arcPath(A.x, A.y, R, 108, 134)}" fill="none" stroke="#94a3b8" stroke-width="2"/>`;
+    s += `<path d="${arcPath(B.x, B.y, R, 168, 194)}" fill="none" stroke="#94a3b8" stroke-width="2"/>`;
+    s += `<circle cx="${B.x}" cy="${B.y}" r="4" fill="#64748b"/><text x="${B.x+8}" y="${B.y-4}" font-family="Fredoka" font-size="14" font-weight="700" fill="#64748b">B</text>`;
+    s += `<circle cx="${C.x}" cy="${C.y}" r="4" fill="#64748b"/><text x="${C.x-18}" y="${C.y-4}" font-family="Fredoka" font-size="14" font-weight="700" fill="#64748b">C</text>`;
+    const P = pt(ox, oy, 180, 90);
+    if (angStep >= 1) s += `<path d="${arcPath(B.x, B.y, 100, 108, 146)}" fill="none" stroke="#ea580c" stroke-width="2.2"/>`;
+    if (angStep >= 2) {
+      s += `<path d="${arcPath(C.x, C.y, 100, 34, 72)}" fill="none" stroke="#dc2626" stroke-width="2.2"/>`;
+      s += `<circle cx="${P.x}" cy="${P.y}" r="4.5" fill="#dc2626"/><text x="${P.x+8}" y="${P.y}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">P</text>`;
+    }
+    if (angStep >= 3) {
+      s += `<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-210}" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>`;
+      s += `<rect x="${ox}" y="${oy-18}" width="18" height="18" fill="none" stroke="#16a34a" stroke-width="2.2"/>`;
+      s += `<text x="${ox+24}" y="${oy-24}" font-family="Fredoka" font-size="17" font-weight="700" fill="#15803d">90°</text>`;
+    }
+  } else if (curAng === 45) {
+    s += `<path d="${arcPath(ox, oy, R, -6, 130)}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s += `<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-195}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s += `<circle cx="${A.x}" cy="${A.y}" r="4" fill="#2563eb"/><text x="${A.x+6}" y="${A.y+18}" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">A</text>`;
+    s += `<circle cx="${D.x}" cy="${D.y}" r="4" fill="#64748b"/><text x="${D.x-20}" y="${D.y-6}" font-family="Fredoka" font-size="14" font-weight="700" fill="#64748b">D (90°)</text>`;
+    const P = pt(ox, oy, 178, 45);
+    if (angStep >= 1) s += `<path d="${arcPath(A.x, A.y, 126, 70, 108)}" fill="none" stroke="#ea580c" stroke-width="2.2"/>`;
+    if (angStep >= 2) {
+      s += `<path d="${arcPath(D.x, D.y, 126, -18, 18)}" fill="none" stroke="#dc2626" stroke-width="2.2"/>`;
+      s += `<circle cx="${P.x}" cy="${P.y}" r="4.5" fill="#dc2626"/><text x="${P.x+8}" y="${P.y-4}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">P</text>`;
+    }
+    if (angStep >= 3) {
+      const end = pt(ox, oy, 215, 45);
+      s += `<line x1="${ox}" y1="${oy}" x2="${end.x}" y2="${end.y}" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>`;
+      s += `<path d="${arcPath(ox, oy, 46, 0, 45)}" fill="none" stroke="#16a34a" stroke-width="2.5"/>`;
+      s += `<text x="${ox+52}" y="${oy-14}" font-family="Fredoka" font-size="17" font-weight="700" fill="#15803d">45°</text>`;
+    }
+  }
+  angSvg.innerHTML = s;
+  L.$('#angNote').textContent = ANG_STEPS[curAng][angStep];
+}
+
+document.querySelectorAll('#angBtns .ang-btn').forEach(btn => {
+  btn.onclick = () => {
+    ch.clear();
+    document.querySelectorAll('#angBtns .ang-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curAng = +btn.dataset.ang;
+    angStep = 0;
+    drawAngleStep();
+  };
+});
+L.$('#prevAng').onclick = () => { ch.clear(); angStep = Math.max(0, angStep - 1); drawAngleStep(); };
+L.$('#nextAng').onclick = () => { ch.clear(); angStep = Math.min(3, angStep + 1); drawAngleStep(); };
+L.$('#slowAng').onclick = () => {
+  angSlow = !angSlow;
+  L.$('#slowAng').textContent = angSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+};
+L.$('#playAng').onclick = () => {
+  ch.clear();
+  angStep = 0;
+  drawAngleStep();
+  ch.at(650, () => { angStep = 1; drawAngleStep(); L.pop(); });
+  ch.at(1450, () => { angStep = 2; drawAngleStep(); L.pop(); });
+  ch.at(2250, () => { angStep = 3; drawAngleStep(); L.good(); L.star('compass', 'কম্পাসে কোণ অঙ্কন'); });
+};
+drawAngleStep();
+
+/* Solve + Quiz */
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি ত্রিভুজের দুইটি বাহু 4 সে.মি. ও 9 সে.মি. হলে তৃতীয় বাহুটির ন্যূনতম পূর্ণসংখ্যা দৈর্ঘ্য কত সে.মি. হতে পারে?', ans: 6, unit: 'সে.মি.', hint: 'দুই বাহুর অন্তর 9 − 4 = 5 অপেক্ষা তৃতীয় বাহু বড় হতে হবে, তাই ন্যূনতম পূর্ণসংখ্যা 6!' },
+  { q: 'একটি সমকোণী ত্রিভুজের একটি সূক্ষ্মকোণ 35° হলে অপর সূক্ষ্মকোণটি কত ডিগ্রি?', ans: 55, unit: '°', hint: 'সমকোণী ত্রিভুজের দুই সূক্ষ্মকোণের যোগফল 90°।' }
+], 'solve', 'হিসাব অনুশীলন');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নিচের কোন উপাত্তগুলো দেওয়া থাকলে একটি নির্দিষ্ট (অনন্য) ত্রিভুজ আঁকা সম্ভব নয়?',
+    ['তিনটি কোণ (50°, 60°, 70°)', 'তিনটি বাহু (5, 6, 7 সে.মি.)', 'দুইটি বাহু ও অন্তর্ভুক্ত কোণ', 'সমকোণী ত্রিভুজের অতিভুজ ও এক বাহু'],
+    'শুধু তিনটি কোণ দেওয়া থাকলে একই আকৃতির অসংখ্য ছোট-বড় সদৃশ ত্রিভুজ আঁকা যায়—নির্দিষ্ট একটি নয়।',
+    'ভাবো, কোন ক্ষেত্রে ত্রিভুজের আকার (Scale) নির্দিষ্ট থাকে না?'
+  ],
+  [
+    'সমকোণী ত্রিভুজের সূক্ষ্মকোণ দুইটির পরিমাপ দেওয়া থাকলে নিচের কোন ক্ষেত্রে ত্রিভুজ অঙ্কন করা সম্ভব? (অনু. ৭.২, প্রশ্ন ১)',
+    ['40° ও 50°', '60° ও 36°', '30° ও 70°', '80° ও 20°'],
+    'সমকোণী ত্রিভুজের একটি কোণ 90°, তাই বাকি দুই সূক্ষ্মকোণের যোগফল অবশ্যই 90° হতে হবে। 40° + 50° = 90°!',
+    'সমকোণী ত্রিভুজের তিন কোণের সমষ্টি 180°, আর সমকোণ 90°—তাহলে বাকি দুটির যোগফল কত হওয়া উচিত?'
+  ],
+  [
+    'শুধু কম্পাস ও স্কেল দিয়ে 90° কোণ আঁকার সহজ কৌশল কোনটি?',
+    ['60° ও 120° কোণের বিন্দুদ্বয়ের সমদ্বিখণ্ডক আঁকা', '45° এঁকে তাকে দ্বিগুণ করা', '30° কোণ তিনবার যোগ করা', 'সরলরেখাকে ৩ ভাগ করা'],
+    'একই চাপে প্রথম কাটা 60° আর দ্বিতীয় কাটা 120°; এদের ঠিক মাঝখান (সমদ্বিখণ্ডক) হলো (60° + 120°)/2 = 90°!',
+    'কম্পাসে সমান ব্যাসার্ধের প্রথম দুটি চাপ কত কত ডিগ্রি দেয়?'
+  ]
+], 'quiz', 'পাঠ ১ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>চমৎকার ব্যাখ্যা:</b> সমকোণী ত্রিভুজে একটি কোণ <span class="m">90°</span> হওয়ায় অপর দুই সূক্ষ্মকোণের সমষ্টি অবশ্যই <span class="m">90°</span> হতে হবে। <span class="m">40° + 50° = 90°</span> বলে ত্রিভুজ সম্ভব, কিন্তু <span class="m">60° + 36° = 96° ≠ 90°</span> বলে সম্ভব নয়!';
+  L.good();
+};
+</script>
+</body>
+</html>

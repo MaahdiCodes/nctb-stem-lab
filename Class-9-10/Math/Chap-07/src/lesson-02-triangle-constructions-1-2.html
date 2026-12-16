@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: সম্পাদ্য ১ ও ২ (বাহুর সমষ্টি ও অন্তর) — অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .m-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-tab.on, .m-tab.on:hover:not(:disabled) {
+    background: #dcfce7; color: #14532d; border-color: #16a34a;
+  }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .step-card {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 16px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15.5px; color: #14532d;
+  }
+  .proof-box {
+    background: #f8fafc; border-left: 4px solid #16a34a; border-radius: 12px;
+    padding: 12px 16px; margin: 12px 0; font-size: 15px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ২ · পৃ. ১৩৮–১৪১ · সম্পাদ্য ১ ও ২</span>
+  <h1>সম্পাদ্য ১ ও ২: বাহুর সমষ্টি ও অন্তর দিয়ে ত্রিভুজ</h1>
+  <p>ত্রিভুজের তিনটি বাহু সরাসরি না দিয়ে যদি <b>ভূমি <span class="m">a</span></b>, <b>ভূমি সংলগ্ন কোণ <span class="m">∠x</span></b> এবং <b>অপর দুই বাহুর সমষ্টি <span class="m">s</span></b> (অথবা <b>অন্তর <span class="m">d</span></b>) দেওয়া থাকে—তাহলে অঙ্কনের মূল জাদু একটাই: <b>একটি সমদ্বিবাহু ত্রিভুজ <span class="m">△ACD</span> বানানো!</b></p>
+
+  <div class="predict">
+    <b>🤔 মূল জাদুটা আগে অনুমান করো:</b> সম্পাদ্য ১-এ আমরা <span class="m">∠x</span>-এর বাহু বরাবর পুরো সমষ্টি <span class="m">BD = s</span> কেটে নিয়ে <span class="m">C, D</span> যোগ করি। তারপর <span class="m">C</span> বিন্দুতে ঠিক কোন কোণের সমান করে কোণ আঁকলে <span class="m">AD = AC</span> হয়ে যায়?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="p1">∠BDC-এর সমান কোণ ∠DCA আঁকলে</button>
+      <button class="btn ghost" id="p2">∠CBD-এর সমান কোণ আঁকলে</button>
+    </div>
+    <p id="pOut" style="margin:8px 0 0;font-weight:600;color:#15803d"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. অ্যানিমেটেড স্কেল-কম্পাস থিয়েটার: সম্পাদ্য ১ ও ২</h2>
+  <p>নিচের ট্যাব থেকে <b>সম্পাদ্য ১ (সমষ্টি <span class="m">s</span>)</b>, <b>সম্পাদ্য ২ কেস-১ (<span class="m">AB &gt; AC</span>)</b>, অথবা <b>সম্পাদ্য ২ কেস-২ (<span class="m">AC &gt; AB</span>)</b> বেছে নিয়ে ধাপে ধাপে কম্পাসের জাদু দেখো!</p>
+
+  <div class="mode-tabs" id="modeTabs">
+    <button class="m-tab on" data-mode="c1">সম্পাদ্য ১: সমষ্টি s (AB + AC = s)</button>
+    <button class="m-tab" data-mode="c2a">সম্পাদ্য ২ (ক): অন্তর d (AB − AC = d)</button>
+    <button class="m-tab" data-mode="c2b">সম্পাদ্য ২ (খ): অন্তর d (AC − AB = d)</button>
+  </div>
+
+  <div class="lab-stage">
+    <svg id="conSvg" viewBox="0 0 620 330" width="100%" aria-label="সম্পাদ্য ১ ও ২ অ্যানিমেটেড অঙ্কন"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="btnPlay">▶ সম্পূর্ণ অঙ্কন চালাও</button>
+    <button class="btn ghost" id="btnPrev">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="btnNext">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="btnSlow">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="step-card" id="stepDesc"></div>
+
+  <div class="proof-box" id="proofBox"></div>
+</section>
+
+<section>
+  <h2>২. স্থূলকোণ ও অঙ্কনের শর্ত (অনুশীলনী ৭.১, প্রশ্ন ৭)</h2>
+  <p>সম্পাদ্য ১-এ সর্বদা <span class="m">s &gt; a</span> হতে হবে (ত্রিভুজের দুই বাহুর সমষ্টি তৃতীয় বাহু অপেক্ষা বড়)। আর সম্পাদ্য ২-এ সর্বদা <span class="m">d &lt; a</span> হতে হবে (দুই বাহুর অন্তর তৃতীয় বাহু অপেক্ষা ছোট)।</p>
+  <p><b>বোর্ড টিপস (স্থূলকোণ হলে কী হবে?):</b> ভূমি সংলগ্ন কোণ <span class="m">∠x</span> যদি <b>স্থূলকোণ</b> হয় (<span class="m">∠x &gt; 90°</span>), তবে <span class="m">∠x</span>-এর বিপরীত বাহু <span class="m">AC</span>-ই সর্বদা বৃহত্তম বাহু হবে (<span class="m">AC &gt; AB</span>)। তাই স্থূলকোণের ক্ষেত্রে অন্তর <span class="m">d</span> কাটতে হবে রশ্মির <b>বিপরীত দিকে (কেস-খ)</b>!</p>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: এই সমদ্বিবাহু কৌশল আসলে লম্ব সমদ্বিখণ্ডক!</summary>
+    <p>সম্পাদ্য ১ ও ২-এ <span class="m">∠DCA = ∠BDC</span> আঁকার বদলে তুমি যদি <span class="m">CD</span> রেখাংশের <b>লম্ব সমদ্বিখণ্ডক</b> আঁকো, সেটিও ঠিক একই <span class="m">A</span> বিন্দুতে <span class="m">BD</span>-কে ছেদ করবে! কারণ লম্ব সমদ্বিখণ্ডকের ওপর যেকোনো বিন্দু <span class="m">C</span> ও <span class="m">D</span> থেকে সমদূরবর্তী (<span class="m">AC = AD</span>)।</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে বুঝিয়ে দাও—সম্পাদ্য ২-এ কেন <span class="m">AB &gt; AC</span> হলে <span class="m">BD = d</span> ওপরের দিকে (<span class="m">BE</span>-তে), আর <span class="m">AC &gt; AB</span> হলে নিচের দিকে (<span class="m">BE</span>-এর বিপরীত রশ্মি <span class="m">BF</span>-এ) কাটতে হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সঠিক ব্যাখ্যা দেখো</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l2',
+  title: 'সম্পাদ্য ১ ও ২: বাহুর সমষ্টি ও অন্তর দিয়ে ত্রিভুজ',
+  tag: 'অধ্যায় ৭ · পাঠ ২',
+  color: '#16a34a',
+  maxStars: 4,
+  next: 'lesson-03-triangle-perimeter.html'
+});
+
+L.$('#p1').onclick = () => {
+  L.$('#pOut').textContent = 'একদম সঠিক! △ACD-তে ∠DCA = ∠ADC হলে বিপরীত বাহু AD = AC হয়। ফলে AB + AC = AB + AD = BD = s!';
+  L.good();
+  L.star('pred', 'সমদ্বিবাহু কৌশল অনুমান');
+};
+L.$('#p2').onclick = () => {
+  L.$('#pOut').textContent = '∠CBD হলো ∠x—সেটি কপি করলে সমান্তরাল রেখা হয়ে যাবে। আমাদের দরকার △ACD-কে সমদ্বিবাহু বানানো, তাই ∠BDC-এর সমান কোণ আঁকতে হয়!';
+};
+
+const svg = L.$('#conSvg');
+let mode = 'c1', step = 0, slow = false;
+const ch = M.choreo(() => slow);
+const seenModes = new Set();
+
+const DATA = {
+  c1: {
+    steps: [
+      'ধাপ ১: যেকোনো রশ্মি BE থেকে ভূমি a-এর সমান করে BC অংশ কেটে নিই।',
+      'ধাপ ২: BC রেখাংশের B বিন্দুতে প্রদত্ত ∠x-এর সমান করে ∠CBF আঁকি।',
+      'ধাপ ৩: BF রশ্মি থেকে অপর দুই বাহুর সমষ্টি s-এর সমান করে BD অংশ কেটে নিই এবং C, D যোগ করি।',
+      'ধাপ ৪: DC রেখাংশের C বিন্দুতে ∠BDC-এর সমান করে ∠DCA আঁকি; CA রশ্মি BD-কে A বিন্দুতে ছেদ করে।',
+      'ধাপ ৫: তাহলে △ABC-ই উদ্দিষ্ট ত্রিভুজ! কারণ AD = AC ⇒ AB + AC = AB + AD = BD = s।'
+    ],
+    proof: '<b>প্রমাণ (সম্পাদ্য ১):</b> △ACD-এ ∠ADC = ∠ACD (অঙ্কনানুসারে) ⇒ <b>AC = AD</b>। অতএব <b>AB + AC = AB + AD = BD = s</b>, ভূমি BC = a এবং ∠ABC = ∠x।'
+  },
+  c2a: {
+    steps: [
+      'ধাপ ১: যেকোনো রশ্মি BX থেকে ভূমি a-এর সমান BC কাটি এবং B বিন্দুতে সূক্ষ্মকোণ ∠x-এর সমান ∠CBE আঁকি।',
+      'ধাপ ২: যেহেতু AB > AC, তাই BE রশ্মি থেকে অন্তর d-এর সমান BD কাটি।',
+      'ধাপ ৩: C, D যোগ করি (ফলে বহিঃস্থ কোণ ∠EDC গঠিত হলো)।',
+      'ধাপ ৪: C বিন্দুতে ∠EDC-এর সমান করে ∠DCA আঁকি যা BE-কে A বিন্দুতে ছেদ করে।',
+      'ধাপ ৫: △ABC-ই উদ্দিষ্ট ত্রিভুজ! কারণ ∠ADC = ∠ACD ⇒ AD = AC, সুতরাং AB − AC = AB − AD = BD = d!'
+    ],
+    proof: '<b>প্রমাণ (সম্পাদ্য ২, AB &gt; AC):</b> △ACD-এ ∠ADC = ∠ACD ⇒ <b>AD = AC</b>। তাই <b>AB − AC = AB − AD = BD = d</b>!'
+  },
+  c2b: {
+    steps: [
+      'ধাপ ১: রশ্মি BX থেকে BC = a কাটি এবং B বিন্দুতে ∠x-এর সমান ∠CBE আঁকি।',
+      'ধাপ ২: যেহেতু AC > AB, তাই EB-কে বিপরীত দিকে BF পর্যন্ত বর্ধিত করে BF থেকে BD = d কাটি।',
+      'ধাপ ৩: C, D যোগ করি।',
+      'ধাপ ৪: C বিন্দুতে ∠BDC-এর সমান করে ∠DCA আঁকি যা BE রশ্মিকে A বিন্দুতে ছেদ করে।',
+      'ধাপ ৫: △ABC-ই উদ্দিষ্ট ত্রিভুজ! কারণ AC = AD = AB + BD = AB + d ⇒ AC − AB = d!'
+    ],
+    proof: '<b>প্রমাণ (সম্পাদ্য ২, AC &gt; AB):</b> △ACD-এ ∠ADC = ∠ACD ⇒ <b>AC = AD = AB + BD</b>। তাই <b>AC − AB = BD = d</b>!'
+  }
+};
+
+function drawC1() {
+  /* B=(190,265), C=(410,265) [a=220], angle B = 58 deg, BD = s = 270 */
+  const B = { x: 190, y: 265 }, C = { x: 410, y: 265 };
+  const rad = 58 * Math.PI / 180;
+  const sLen = 270;
+  const D = { x: B.x + sLen * Math.cos(rad), y: B.y - sLen * Math.sin(rad) };
+  /* Find A on BD such that AD = AC:
+     Vector u = (cos, -sin). A = B + t*u. |A-D| = sLen - t = |A-C|.
+     (sLen - t)^2 = |B-C + t*u|^2 = a^2 + 2t*(B-C).u + t^2
+     sLen^2 - 2*sLen*t = a^2 - 2*t*a*cos(58) => t = (sLen^2 - a^2) / (2*(sLen - a*cos)) */
+  const a = 220;
+  const t = (sLen*sLen - a*a) / (2 * (sLen - a * Math.cos(rad)));
+  const A = { x: B.x + t * Math.cos(rad), y: B.y - t * Math.sin(rad) };
+  const F = { x: B.x + 295 * Math.cos(rad), y: B.y - 295 * Math.sin(rad) };
+
+  let g = `<rect x="0" y="0" width="620" height="330" fill="#f8fafc" rx="14"/>`;
+  /* Given legend on left */
+  g += `<text x="20" y="34" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#475569">প্রদত্ত উপাত্ত:</text>`;
+  g += `<line x1="20" y1="54" x2="105" y2="54" stroke="#15803d" stroke-width="3"/><text x="112" y="58" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">a</text>`;
+  g += `<line x1="20" y1="78" x2="132" y2="78" stroke="#2563eb" stroke-width="3"/><text x="139" y="82" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">s</text>`;
+  g += `<path d="M 20 125 L 78 125 M 20 125 L 55 82" stroke="#ea580c" stroke-width="2.5" fill="none"/><text x="40" y="119" font-family="Fredoka" font-size="13" font-weight="700" fill="#ea580c">∠x</text>`;
+
+  /* Step 0: Ray BE & BC */
+  g += `<line x1="${B.x}" y1="${B.y}" x2="545" y2="${B.y}" stroke="#94a3b8" stroke-width="2"/>`;
+  g += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#15803d" stroke-width="4"/>`;
+  g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x-14}" y="${B.y+22}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+  g += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x-4}" y="${C.y+22}" font-family="Fredoka" font-size="16" font-weight="700">C</text>`;
+  g += `<text x="550" y="${B.y+5}" font-family="Fredoka" font-size="15" fill="#64748b">E</text>`;
+  g += `<text x="${(B.x+C.x)/2}" y="${B.y+22}" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#15803d">a</text>`;
+
+  if (step >= 1) {
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${F.x}" y2="${F.y}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<path d="M ${B.x+34} ${B.y} A 34 34 0 0 0 ${B.x+34*Math.cos(rad)} ${B.y-34*Math.sin(rad)}" fill="none" stroke="#ea580c" stroke-width="2.5"/>`;
+    g += `<text x="${B.x+38}" y="${B.y-14}" font-family="Fredoka" font-size="14" font-weight="700" fill="#ea580c">x</text>`;
+    g += `<text x="${F.x+6}" y="${F.y+4}" font-family="Fredoka" font-size="15" fill="#2563eb">F</text>`;
+  }
+  if (step >= 2) {
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#2563eb" stroke-width="3"/>`;
+    g += `<line x1="${C.x}" y1="${C.y}" x2="${D.x}" y2="${D.y}" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>`;
+    g += `<circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#2563eb"/><text x="${D.x-18}" y="${D.y-6}" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">D</text>`;
+    g += `<text x="${(B.x+D.x)/2 - 22}" y="${(B.y+D.y)/2}" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">s</text>`;
+  }
+  if (step >= 3) {
+    g += `<line x1="${C.x}" y1="${C.y}" x2="${A.x}" y2="${A.y}" stroke="#dc2626" stroke-width="3.2"/>`;
+    g += `<circle cx="${A.x}" cy="${A.y}" r="5" fill="#dc2626"/><text x="${A.x-20}" y="${A.y-4}" font-family="Fredoka" font-size="16" font-weight="700" fill="#dc2626">A</text>`;
+    /* Equal marks on AD and AC */
+    const mAD = { x: (A.x+D.x)/2, y: (A.y+D.y)/2 };
+    const mAC = { x: (A.x+C.x)/2, y: (A.y+C.y)/2 };
+    g += `<circle cx="${mAD.x}" cy="${mAD.y}" r="3.5" fill="#dc2626"/>`;
+    g += `<circle cx="${mAC.x}" cy="${mAC.y}" r="3.5" fill="#dc2626"/>`;
+    g += `<text x="${mAD.x-42}" y="${mAD.y-4}" font-family="Hind Siliguri" font-size="13" font-weight="700" fill="#dc2626">AD = AC</text>`;
+  }
+  if (step >= 4) {
+    g += `<polygon points="${B.x},${B.y} ${C.x},${C.y} ${A.x},${A.y}" fill="rgba(22,163,74,.18)" stroke="#16a34a" stroke-width="3.6" stroke-linejoin="round"/>`;
+    g += `<text x="455" y="65" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ AB + AC = BD = s</text>`;
+  }
+  return g;
+}
+
+function drawC2A() {
+  /* AB > AC: B=(180,270), C=(400,270) [a=220], angle B = 52 deg, d = 75 on BE */
+  const B = { x: 180, y: 270 }, C = { x: 400, y: 270 };
+  const rad = 52 * Math.PI / 180, a = 220, d = 75;
+  const D = { x: B.x + d * Math.cos(rad), y: B.y - d * Math.sin(rad) };
+  /* A = B + t*u with t > d and t - d = |A - C| => (t-d)^2 = a^2 - 2*t*a*cos + t^2
+     d^2 - 2*d*t = a^2 - 2*t*a*cos => t = (a^2 - d^2) / (2*(a*cos - d)) */
+  const t = (a*a - d*d) / (2 * (a * Math.cos(rad) - d));
+  const A = { x: B.x + t * Math.cos(rad), y: B.y - t * Math.sin(rad) };
+  const E = { x: B.x + 315 * Math.cos(rad), y: B.y - 315 * Math.sin(rad) };
+
+  let g = `<rect x="0" y="0" width="620" height="330" fill="#f8fafc" rx="14"/>`;
+  g += `<text x="20" y="34" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#475569">কেস-ক (AB &gt; AC):</text>`;
+  g += `<line x1="20" y1="54" x2="105" y2="54" stroke="#15803d" stroke-width="3"/><text x="112" y="58" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">a</text>`;
+  g += `<line x1="20" y1="78" x2="72" y2="78" stroke="#2563eb" stroke-width="3"/><text x="80" y="82" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">d</text>`;
+
+  g += `<line x1="${B.x}" y1="${B.y}" x2="545" y2="${B.y}" stroke="#94a3b8" stroke-width="2"/>`;
+  g += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#15803d" stroke-width="4"/>`;
+  g += `<line x1="${B.x}" y1="${B.y}" x2="${E.x}" y2="${E.y}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  g += `<path d="M ${B.x+32} ${B.y} A 32 32 0 0 0 ${B.x+32*Math.cos(rad)} ${B.y-32*Math.sin(rad)}" fill="none" stroke="#ea580c" stroke-width="2.5"/>`;
+  g += `<text x="${B.x+36}" y="${B.y-12}" font-family="Fredoka" font-size="14" font-weight="700" fill="#ea580c">x</text>`;
+  g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x-16}" y="${B.y+22}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+  g += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x-4}" y="${C.y+22}" font-family="Fredoka" font-size="16" font-weight="700">C</text>`;
+  g += `<text x="${E.x+6}" y="${E.y+6}" font-family="Fredoka" font-size="15" fill="#2563eb">E</text>`;
+
+  if (step >= 1) {
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#2563eb" stroke-width="4"/>`;
+    g += `<circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#2563eb"/><text x="${D.x-20}" y="${D.y-4}" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">D</text>`;
+    g += `<text x="${(B.x+D.x)/2 - 16}" y="${(B.y+D.y)/2}" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">d</text>`;
+  }
+  if (step >= 2) {
+    g += `<line x1="${C.x}" y1="${C.y}" x2="${D.x}" y2="${D.y}" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>`;
+  }
+  if (step >= 3) {
+    g += `<line x1="${C.x}" y1="${C.y}" x2="${A.x}" y2="${A.y}" stroke="#dc2626" stroke-width="3.2"/>`;
+    g += `<circle cx="${A.x}" cy="${A.y}" r="5" fill="#dc2626"/><text x="${A.x-18}" y="${A.y-8}" font-family="Fredoka" font-size="16" font-weight="700" fill="#dc2626">A</text>`;
+    g += `<text x="${(A.x+D.x)/2 - 42}" y="${(A.y+D.y)/2}" font-family="Hind Siliguri" font-size="13" font-weight="700" fill="#dc2626">AD = AC</text>`;
+  }
+  if (step >= 4) {
+    g += `<polygon points="${B.x},${B.y} ${C.x},${C.y} ${A.x},${A.y}" fill="rgba(22,163,74,.18)" stroke="#16a34a" stroke-width="3.6" stroke-linejoin="round"/>`;
+    g += `<text x="420" y="60" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ AB − AC = BD = d</text>`;
+  }
+  return g;
+}
+
+function drawC2B() {
+  /* AC > AB: B=(220,210), C=(430,210) [a=210], angle B = 58 deg, BD = d = 72 downward along opposite ray BF */
+  const B = { x: 220, y: 210 }, C = { x: 430, y: 210 };
+  const rad = 58 * Math.PI / 180, a = 210, d = 72;
+  const D = { x: B.x - d * Math.cos(rad), y: B.y + d * Math.sin(rad) };
+  /* A = B + t*u (t>0) with AC = AD = t + d => (t+d)^2 = a^2 - 2*t*a*cos + t^2
+     2*t*(d + a*cos) = a^2 - d^2 => t = (a^2 - d^2) / (2*(d + a*cos)) */
+  const t = (a*a - d*d) / (2 * (d + a * Math.cos(rad)));
+  const A = { x: B.x + t * Math.cos(rad), y: B.y - t * Math.sin(rad) };
+  const E = { x: B.x + 210 * Math.cos(rad), y: B.y - 210 * Math.sin(rad) };
+  const F = { x: B.x - 105 * Math.cos(rad), y: B.y + 105 * Math.sin(rad) };
+
+  let g = `<rect x="0" y="0" width="620" height="330" fill="#f8fafc" rx="14"/>`;
+  g += `<text x="20" y="34" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#475569">কেস-খ (AC &gt; AB):</text>`;
+  g += `<line x1="20" y1="54" x2="105" y2="54" stroke="#15803d" stroke-width="3"/><text x="112" y="58" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">a</text>`;
+  g += `<line x1="20" y1="78" x2="72" y2="78" stroke="#2563eb" stroke-width="3"/><text x="80" y="82" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">d</text>`;
+
+  g += `<line x1="${B.x}" y1="${B.y}" x2="545" y2="${B.y}" stroke="#94a3b8" stroke-width="2"/>`;
+  g += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#15803d" stroke-width="4"/>`;
+  g += `<line x1="${B.x}" y1="${B.y}" x2="${E.x}" y2="${E.y}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  g += `<path d="M ${B.x+30} ${B.y} A 30 30 0 0 0 ${B.x+30*Math.cos(rad)} ${B.y-30*Math.sin(rad)}" fill="none" stroke="#ea580c" stroke-width="2.5"/>`;
+  g += `<text x="${B.x+34}" y="${B.y-10}" font-family="Fredoka" font-size="14" font-weight="700" fill="#ea580c">x</text>`;
+  g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x-20}" y="${B.y-4}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+  g += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x+6}" y="${C.y+18}" font-family="Fredoka" font-size="16" font-weight="700">C</text>`;
+  g += `<text x="${E.x+6}" y="${E.y+6}" font-family="Fredoka" font-size="15" fill="#2563eb">E</text>`;
+
+  if (step >= 1) {
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${F.x}" y2="${F.y}" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>`;
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#2563eb" stroke-width="4"/>`;
+    g += `<circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#2563eb"/><text x="${D.x-22}" y="${D.y+12}" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">D</text>`;
+    g += `<text x="${(B.x+D.x)/2 - 18}" y="${(B.y+D.y)/2}" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">d</text>`;
+    g += `<text x="${F.x-16}" y="${F.y+12}" font-family="Fredoka" font-size="14" fill="#2563eb">F</text>`;
+  }
+  if (step >= 2) {
+    g += `<line x1="${C.x}" y1="${C.y}" x2="${D.x}" y2="${D.y}" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>`;
+  }
+  if (step >= 3) {
+    g += `<line x1="${C.x}" y1="${C.y}" x2="${A.x}" y2="${A.y}" stroke="#dc2626" stroke-width="3.2"/>`;
+    g += `<circle cx="${A.x}" cy="${A.y}" r="5" fill="#dc2626"/><text x="${A.x-4}" y="${A.y-10}" font-family="Fredoka" font-size="16" font-weight="700" fill="#dc2626">A</text>`;
+  }
+  if (step >= 4) {
+    g += `<polygon points="${B.x},${B.y} ${C.x},${C.y} ${A.x},${A.y}" fill="rgba(22,163,74,.18)" stroke="#16a34a" stroke-width="3.6" stroke-linejoin="round"/>`;
+    g += `<text x="415" y="55" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ AC − AB = BD = d</text>`;
+  }
+  return g;
+}
+
+function render() {
+  svg.innerHTML = mode === 'c1' ? drawC1() : (mode === 'c2a' ? drawC2A() : drawC2B());
+  L.$('#stepDesc').textContent = DATA[mode].steps[step];
+  L.$('#proofBox').innerHTML = DATA[mode].proof;
+}
+
+document.querySelectorAll('#modeTabs .m-tab').forEach(btn => {
+  btn.onclick = () => {
+    ch.clear();
+    document.querySelectorAll('#modeTabs .m-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    mode = btn.dataset.mode;
+    step = 0;
+    render();
+  };
+});
+L.$('#btnPrev').onclick = () => { ch.clear(); step = Math.max(0, step - 1); render(); };
+L.$('#btnNext').onclick = () => { ch.clear(); step = Math.min(4, step + 1); render(); };
+L.$('#btnSlow').onclick = () => {
+  slow = !slow;
+  L.$('#btnSlow').textContent = slow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+};
+L.$('#btnPlay').onclick = () => {
+  ch.clear();
+  step = 0;
+  render();
+  [1, 2, 3, 4].forEach((sIdx, i) => {
+    ch.at((i + 1) * 850, () => {
+      step = sIdx;
+      render();
+      if (sIdx < 4) L.pop();
+      else {
+        L.good();
+        seenModes.add(mode);
+        if (seenModes.size >= 2) L.star('theater', 'সম্পাদ্য ১ ও ২ অ্যানিমেশন');
+      }
+    });
+  });
+};
+render();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'সম্পাদ্য ১ অনুযায়ী, একটি ত্রিভুজের ভূমি a = 6 সে.মি. এবং অপর দুই বাহুর সমষ্টি s = 10 সে.মি. হলে BD রেখাংশের দৈর্ঘ্য কত সে.মি. কাটতে হবে?', ans: 10, unit: 'সে.মি.', hint: '∠x-এর বাহু BF থেকে ঠিক সমষ্টি s-এর সমান BD কাটা হয়!' },
+  { q: 'একটি ত্রিভুজের ভূমি a = 7 সে.মি., AB + AC = 11 সে.মি. এবং AB − AC = 3 সে.মি. হলে বড় বাহু AB-এর দৈর্ঘ্য কত সে.মি.?', ans: 7, unit: 'সে.মি.', hint: 'দুইটি সমীকরণ যোগ করো: 2·AB = 11 + 3 = 14 ⇒ AB = 7।' }
+], 'solve', 'সম্পাদ্য ১–২ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'সম্পাদ্য ১ (ভূমি a, কোণ ∠x, সমষ্টি s) আঁকতে কোন শর্তটি অবশ্যই সত্য হতে হবে?',
+    ['s > a', 's < a', 's = a', '∠x = 90°'],
+    'ত্রিভুজের যেকোনো দুই বাহুর সমষ্টি (s) অবশ্যই তৃতীয় বাহু (ভূমি a) অপেক্ষা বড় হতে হবে, তাই s > a!',
+    'ত্রিভুজ অসমতা মনে করো: দুই বাহুর যোগফল তৃতীয় বাহুর চেয়ে কেমন হয়?'
+  ],
+  [
+    'সম্পাদ্য ২-এ ভূমি সংলগ্ন কোণ ∠x যদি স্থূলকোণ হয়, তবে অপর দুই বাহুর অন্তর d কোন রশ্মি থেকে কাটতে হবে?',
+    ['∠x-এর বাহু BE-এর বিপরীত রশ্মি BF থেকে (কারণ AC > AB)', 'BE রশ্মি থেকেই (কারণ AB > AC)', 'ভূমি BC-এর ওপর থেকে', 'কোণের সমদ্বিখণ্ডক থেকে'],
+    'স্থূলকোণ ∠B-এর বিপরীত বাহু AC-ই ত্রিভুজের বৃহত্তম বাহু, তাই AC > AB হয় এবং d কাটতে হয় বিপরীত রশ্মি BF থেকে!',
+    'স্থূলকোণী ত্রিভুজে কোন বাহুটি সবচেয়ে বড় হয়?'
+  ],
+  [
+    'সম্পাদ্য ১-এ BD = s নিয়ে ∠DCA = ∠BDC আঁকার মূল কারণ কী?',
+    ['△ACD-কে সমদ্বিবাহু বানিয়ে AC = AD প্রমাণ করা', 'AB ও CD-কে সমান্তরাল করা', '∠A-কে 90° বানানো', 'BD-কে সমদ্বিখণ্ডিত করা'],
+    '∠DCA = ∠ADC হলে △ACD সমদ্বিবাহু হয় এবং AC = AD হয়; ফলে AB + AC = AB + AD = BD = s!',
+    'দুটি কোণ সমান করলে ত্রিভুজটি কী ধরনের হয়?'
+  ]
+], 'quiz', 'পাঠ ২ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক ব্যাখ্যা:</b> আমরা সবসময় <span class="m">AD = AC</span> বানাই। যখন <span class="m">AB &gt; AC</span>, তখন <span class="m">D</span> থাকে <span class="m">A</span> ও <span class="m">B</span>-এর মাঝে (ফলে <span class="m">AB = AD + BD = AC + d</span>)। আর যখন <span class="m">AC &gt; AB</span>, তখন <span class="m">B</span> থাকে <span class="m">A</span> ও <span class="m">D</span>-এর মাঝে (ফলে <span class="m">AC = AD = AB + d</span>)!';
+  L.good();
+};
+</script>
+</body>
+</html>

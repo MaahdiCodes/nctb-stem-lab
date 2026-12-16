@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: ট্রাপিজিয়াম, রম্বস ও বর্গ অঙ্কন — অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .m-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-tab.on, .m-tab.on:hover:not(:disabled) {
+    background: #dcfce7; color: #14532d; border-color: #16a34a;
+  }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .step-note {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #14532d;
+  }
+  .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 12px; margin: 12px 0; }
+  .tip-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 13px 15px; }
+  .tip-card b { display: block; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #15803d; margin-bottom: 5px; }
+  .tip-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৫ · পৃ. ১৪৭–১৫০ · উদাহরণ ৩–৪ ও অনু. ৭.২</span>
+  <h1>ট্রাপিজিয়াম, রম্বস ও বর্গ অঙ্কন</h1>
+  <p>ট্রাপিজিয়াম আঁকার সময় শিক্ষার্থীরা সবচেয়ে বেশি যে প্রশ্ন করে তা হলো—<b>“ওপরের ছোট সমান্তরাল বাহু <span class="m">b</span> ঠিক কোন উচ্চতায় বসাতে হবে?”</b> এর উত্তর লুকিয়ে আছে <b>একটি গোপন সামান্তরিক <span class="m">AECD</span></b>-এর ভেতর!</p>
+
+  <div class="predict">
+    <b>🤔 গোপন কৌশল অনুমান করো:</b> ট্রাপিজিয়ামের নিচের বড় বাহু <span class="m">AB = a</span> থেকে যদি আমরা <span class="m">AE = b</span> কেটে নিই এবং <span class="m">E</span> বিন্দু দিয়ে <span class="m">AD</span>-এর সমান্তরাল রেখা টানি, তাহলে বাকি অংশ <span class="m">EB</span>-এর দৈর্ঘ্য কত হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prDiff">a − b (দুই সমান্তরাল বাহুর অন্তর!)</button>
+      <button class="btn ghost" id="prSum">a + b</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#15803d"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. অ্যানিমেটেড স্টুডিও: ট্রাপিজিয়াম (উদা. ৩) ও দুই কর্ণে রম্বস (অনু. ৭.২)</h2>
+  <div class="mode-tabs" id="trTabs">
+    <button class="m-tab on" data-m="trap">ট্রাপিজিয়াম (উদা. ৩: a &gt; b, ∠x, ∠y)</button>
+    <button class="m-tab" data-m="rhom">রম্বস (দুই কর্ণ d₁, d₂)</button>
+    <button class="m-tab" data-m="tri3">রেখাংশ সমত্রিখণ্ডন (উদা. ৪গ: p/3)</button>
+  </div>
+
+  <div class="lab-stage">
+    <svg id="trSvg" viewBox="0 0 620 310" width="100%" aria-label="ট্রাপিজিয়াম, রম্বস ও সমত্রিখণ্ডন অঙ্কন"></svg>
+  </div>
+  <div class="step-bar">
+    <button class="btn" id="playT">▶ ধাপে ধাপে আঁকো</button>
+    <button class="btn ghost" id="prevT">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextT">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowT">🐢 ধীরগতিতে</button>
+  </div>
+  <div class="step-note" id="noteT"></div>
+</section>
+
+<section>
+  <h2>২. রম্বস ও বর্গ অঙ্কনের ৪টি বোর্ড শর্টকাট (অনুশীলনী ৭.২)</h2>
+  <div class="tip-grid">
+    <div class="tip-card">
+      <b>১. রম্বসের ১ বাহু ও ১ কোণ (প্রশ্ন ৮ / উদা. ৪গ)</b>
+      <p>রশ্মি থেকে <span class="m">AB = a</span> কেটে <span class="m">B</span>-তে প্রদত্ত কোণ এঁকে <span class="m">BC = a</span> কাটো। তারপর <span class="m">A</span> ও <span class="m">C</span> থেকে <span class="m">a</span> ব্যাসার্ধে দুই চাপের ছেদবিন্দু <span class="m">D</span>!</p>
+    </div>
+    <div class="tip-card">
+      <b>২. রম্বসের ১ বাহু ও ১ কর্ণ (প্রশ্ন ৯)</b>
+      <p>আগে কর্ণ <span class="m">AC = d</span> আঁকো। তারপর <span class="m">A</span> ও <span class="m">C</span>-কে কেন্দ্র করে বাহু <span class="m">a</span> ব্যাসার্ধে কর্ণের ওপরে (<span class="m">B</span>) ও নিচে (<span class="m">D</span>) বৃত্তচাপ আঁকলেই রম্বস তৈরি!</p>
+    </div>
+    <div class="tip-card">
+      <b>৩. রম্বসের পরিসীমা p ও ১ কোণ (পৃ. ১৪৮ কাজ)</b>
+      <p>পরিসীমা <span class="m">p</span>-কে পরপর দুবার সমদ্বিখণ্ডিত করে <span class="m">¼p</span> (এক বাহু) বের করো, তারপর ১ বাহু ও ১ কোণ পদ্ধতিতে রম্বস আঁকো!</p>
+    </div>
+    <div class="tip-card">
+      <b>৪. বর্গের পরিসীমা p দেওয়া আছে (প্রশ্ন ১১ ও ১২গ)</b>
+      <p><span class="m">p</span>-কে দুবার অর্ধেক করে বাহু <span class="m">a = p/4</span> বের করো। <span class="m">AB = a</span> এঁকে <span class="m">A</span>-তে <span class="m">90°</span> লম্ব এঁকে <span class="m">AD = a</span> কাটো, তারপর <span class="m">B</span> ও <span class="m">D</span> থেকে <span class="m">a</span> ব্যাসার্ধে চাপ কেটে <span class="m">C</span> নির্ণয় করো!</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: থ্যালেসের উপপাদ্য দিয়ে যেকোনো রেখাংশকে n-ভাগে ভাগ</summary>
+    <p>কোনো রেখাংশকে কম্পাসে ২, ৪ বা ৮ ভাগে ভাগ করা সহজ (লম্ব সমদ্বিখণ্ডক দিয়ে), কিন্তু ৩, ৫ বা ৭ ভাগে ভাগ করতে <b>থ্যালেসের সমান্তরাল রেখার উপপাদ্য</b> লাগে: প্রান্তবিন্দুতে সূক্ষ্মকোণে রশ্মি এঁকে সমান <span class="m">n</span>টি চাপ কেটে শেষ বিন্দু যোগ করে সমান্তরাল রেখা টানলেই রেখাংশটি নিখুঁত <span class="m">n</span> সমান ভাগে ভাগ হয়ে যায়!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে বলো—ট্রাপিজিয়ামের উদাহরণ ৩-এ <span class="m">AE = b</span> কাটার পর <span class="m">E</span> বিন্দুতে কেন <span class="m">EC ∥ AY</span> আঁকা হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর দেখে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l5',
+  title: 'ট্রাপিজিয়াম, রম্বস ও বর্গ অঙ্কন',
+  tag: 'অধ্যায় ৭ · পাঠ ৫',
+  color: '#16a34a',
+  maxStars: 4,
+  next: 'lesson-06-practice.html'
+});
+
+L.$('#prDiff').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! AECD সামান্তরিক বানালে ত্রিভুজ △EBC-এর ভূমি হয় EB = a − b এবং দুই কোণ ∠x ও ∠y—যা সহজেই শীর্ষ C খুঁজে দেয়!';
+  L.good();
+  L.star('pred', 'ট্রাপিজিয়াম কৌশল অনুমান');
+};
+L.$('#prSum').onclick = () => {
+  L.$('#prOut').textContent = 'AB = a-এর ভেতর থেকে AE = b কেটে নিলে বাকি অংশ EB হবে a − b!';
+};
+
+const trSvg = L.$('#trSvg');
+let tMode = 'trap', tStep = 0, tSlow = false;
+const chT = M.choreo(() => tSlow);
+const seenT = new Set();
+
+const TDATA = {
+  trap: [
+    'ধাপ ১: যেকোনো রশ্মি AX থেকে বৃহত্তর সমান্তরাল বাহু a-এর সমান AB কাটি। A বিন্দুতে ∠x-এর সমান ∠BAY এবং B বিন্দুতে ∠y-এর সমান ∠ABZ আঁকি।',
+    'ধাপ ২: AB রেখাংশ থেকে ক্ষুদ্রতর সমান্তরাল বাহু b-এর সমান করে AE অংশ কেটে নিই।',
+    'ধাপ ৩: E বিন্দুতে ∠x-এর সমান অনুরূপ কোণ এঁকে EC ∥ AY আঁকি, যা BZ রশ্মিকে C বিন্দুতে ছেদ করে।',
+    'ধাপ ৪: C বিন্দুতে CD ∥ BA (∠BCD = ∠y-এর অনুরূপ/একান্তর কোণ) আঁকি, যা AY রশ্মিকে D বিন্দুতে ছেদ করে। তাহলে ABCD-ই উদ্দিষ্ট ট্রাপিজিয়াম!'
+  ],
+  rhom: [
+    'ধাপ ১: প্রথম কর্ণ d₁-এর সমান করে AC রেখাংশ আঁকি।',
+    'ধাপ ২: স্কেল ও কম্পাসে AC-এর লম্ব সমদ্বিখণ্ডক PQ আঁকি যা AC-কে O বিন্দুতে সমকোণে সমদ্বিখণ্ডিত করে।',
+    'ধাপ ৩: O বিন্দু থেকে OP ও OQ বরাবর দ্বিতীয় কর্ণের অর্ধেক (½d₂)-এর সমান করে যথাক্রমে OB ও OD কেটে নিই।',
+    'ধাপ ৪: A, B; B, C; C, D এবং D, A যোগ করি। রম্বসের কর্ণদ্বয় পরস্পরকে সমকোণে সমদ্বিখণ্ডিত করে বলে ABCD-ই উদ্দিষ্ট রম্বস!'
+  ],
+  tri3: [
+    'ধাপ ১: প্রদত্ত রেখাংশ AB = p আঁকি এবং A বিন্দুতে নিচের দিকে যেকোনো সূক্ষ্মকোণে একটি রশ্মি AX আঁকি।',
+    'ধাপ ২: কম্পাসে সুবিধামতো সমান ব্যাসার্ধ নিয়ে AX রশ্মিতে পরপর তিনটি সমান অংশ AP₁ = P₁P₂ = P₂P₃ কাটি।',
+    'ধাপ ৩: শেষ বিন্দু P₃ ও B যোগ করি।',
+    'ধাপ ৪: P₂ ও P₁ বিন্দুতে P₃B-এর সমান্তরাল (অনুরূপ কোণ সমান করে) রেখা আঁকি যা AB-কে Q₂ ও Q₁ বিন্দুতে কাটে। তাহলে AQ₁ = Q₁Q₂ = Q₂B = ⅓p!'
+  ]
+};
+
+function drawTrap() {
+  /* AB = a = 280 from A=(150,248) to B=(430,248). b = 155 => E=(305,248).
+     angle x = 62 deg, angle y = 68 deg.
+     Line EC from E at angle 62 deg, line BC from B at angle 180-68=112 deg */
+  const A = { x: 150, y: 248 }, B = { x: 430, y: 248 }, E = { x: 305, y: 248 };
+  const rx = 62 * Math.PI / 180, ry = 68 * Math.PI / 180;
+  const eb = B.x - E.x;
+  const h = (eb * Math.tan(rx) * Math.tan(ry)) / (Math.tan(rx) + Math.tan(ry));
+  const C = { x: B.x - h / Math.tan(ry), y: B.y - h };
+  const D = { x: A.x + h / Math.tan(rx), y: A.y - h };
+  const Y = { x: A.x + 190 * Math.cos(rx), y: A.y - 190 * Math.sin(rx) };
+  const Z = { x: B.x - 190 * Math.cos(ry), y: B.y - 190 * Math.sin(ry) };
+
+  let g = `<rect x="0" y="0" width="620" height="310" fill="#f8fafc" rx="14"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="545" y2="${A.y}" stroke="#94a3b8" stroke-width="2"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#15803d" stroke-width="4"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${Y.x}" y2="${Y.y}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  g += `<line x1="${B.x}" y1="${B.y}" x2="${Z.x}" y2="${Z.y}" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  g += `<circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#0f172a"/><text x="${A.x-16}" y="${A.y+20}" font-family="Fredoka" font-size="16" font-weight="700">A</text>`;
+  g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x+6}" y="${B.y+20}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+  g += `<text x="${Y.x-4}" y="${Y.y-8}" font-family="Fredoka" font-size="14" fill="#2563eb">Y</text>`;
+  g += `<text x="${Z.x-6}" y="${Z.y-8}" font-family="Fredoka" font-size="14" fill="#ea580c">Z</text>`;
+  g += `<text x="${A.x+24}" y="${A.y-10}" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#2563eb">x</text>`;
+  g += `<text x="${B.x-32}" y="${B.y-10}" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#ea580c">y</text>`;
+
+  if (tStep >= 1) {
+    g += `<line x1="${A.x}" y1="${A.y}" x2="${E.x}" y2="${E.y}" stroke="#2563eb" stroke-width="4.5"/>`;
+    g += `<circle cx="${E.x}" cy="${E.y}" r="4.5" fill="#2563eb"/><text x="${E.x-4}" y="${E.y+22}" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">E</text>`;
+    g += `<text x="${(A.x+E.x)/2}" y="${A.y+22}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">b</text>`;
+    g += `<text x="${(E.x+B.x)/2}" y="${A.y+22}" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#64748b">a − b</text>`;
+  }
+  if (tStep >= 2) {
+    g += `<line x1="${E.x}" y1="${E.y}" x2="${C.x}" y2="${C.y}" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="6 4"/>`;
+    g += `<circle cx="${C.x}" cy="${C.y}" r="5" fill="#dc2626"/><text x="${C.x+10}" y="${C.y}" font-family="Fredoka" font-size="16" font-weight="700" fill="#dc2626">C</text>`;
+    g += `<text x="${E.x+22}" y="${E.y-10}" font-family="Fredoka" font-size="13" font-weight="700" fill="#2563eb">x</text>`;
+  }
+  if (tStep >= 3) {
+    g += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="rgba(22,163,74,.18)" stroke="#16a34a" stroke-width="3.6" stroke-linejoin="round"/>`;
+    g += `<circle cx="${D.x}" cy="${D.y}" r="5" fill="#15803d"/><text x="${D.x-20}" y="${D.y}" font-family="Fredoka" font-size="16" font-weight="700" fill="#15803d">D</text>`;
+    g += `<text x="${(C.x+D.x)/2}" y="${D.y-10}" text-anchor="middle" font-family="Fredoka" font-size="15" font-weight="700" fill="#15803d">CD = b</text>`;
+    g += `<text x="470" y="42" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ ABCD ট্রাপিজিয়াম</text>`;
+  }
+  return g;
+}
+
+function drawRhom() {
+  const O = { x: 310, y: 155 }, hx = 140, hy = 95;
+  const A = { x: O.x - hx, y: O.y }, C = { x: O.x + hx, y: O.y };
+  const B = { x: O.x, y: O.y - hy }, D = { x: O.x, y: O.y + hy };
+
+  let g = `<rect x="0" y="0" width="620" height="310" fill="#f8fafc" rx="14"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#2563eb" stroke-width="3.4"/>`;
+  g += `<circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#0f172a"/><text x="${A.x-20}" y="${A.y+5}" font-family="Fredoka" font-size="16" font-weight="700">A</text>`;
+  g += `<circle cx="${C.x}" cy="${C.y}" r="4.5" fill="#0f172a"/><text x="${C.x+10}" y="${C.y+5}" font-family="Fredoka" font-size="16" font-weight="700">C</text>`;
+  g += `<text x="${O.x-75}" y="${O.y+20}" font-family="Fredoka" font-size="13.5" fill="#2563eb">½d₁</text>`;
+  g += `<text x="${O.x+55}" y="${O.y+20}" font-family="Fredoka" font-size="13.5" fill="#2563eb">½d₁</text>`;
+
+  if (tStep >= 1) {
+    g += `<line x1="${O.x}" y1="25" x2="${O.x}" y2="285" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    g += `<rect x="${O.x}" y="${O.y-16}" width="16" height="16" fill="none" stroke="#dc2626" stroke-width="2"/>`;
+    g += `<circle cx="${O.x}" cy="${O.y}" r="4.5" fill="#dc2626"/><text x="${O.x+20}" y="${O.y-12}" font-family="Fredoka" font-size="14" font-weight="700" fill="#dc2626">O (90°)</text>`;
+  }
+  if (tStep >= 2) {
+    g += `<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="#ea580c" stroke-width="3.4"/>`;
+    g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x+10}" y="${B.y-4}" font-family="Fredoka" font-size="16" font-weight="700">B</text>`;
+    g += `<circle cx="${D.x}" cy="${D.y}" r="4.5" fill="#0f172a"/><text x="${D.x+10}" y="${D.y+12}" font-family="Fredoka" font-size="16" font-weight="700">D</text>`;
+    g += `<text x="${O.x-36}" y="${(O.y+B.y)/2}" font-family="Fredoka" font-size="13.5" fill="#ea580c">½d₂</text>`;
+    g += `<text x="${O.x-36}" y="${(O.y+D.y)/2}" font-family="Fredoka" font-size="13.5" fill="#ea580c">½d₂</text>`;
+  }
+  if (tStep >= 3) {
+    g += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="rgba(22,163,74,.18)" stroke="#16a34a" stroke-width="3.6" stroke-linejoin="round"/>`;
+    g += `<text x="455" y="42" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#15803d">✓ ABCD রম্বস!</text>`;
+  }
+  return g;
+}
+
+function drawTri3() {
+  const A = { x: 105, y: 95 }, B = { x: 525, y: 95 };
+  const ang = 28 * Math.PI / 180, stepR = 110;
+  const P = [1, 2, 3].map(k => ({ x: A.x + k * stepR * Math.cos(ang), y: A.y + k * stepR * Math.sin(ang) }));
+  const Q = [1, 2, 3].map(k => ({ x: A.x + (k / 3) * (B.x - A.x), y: A.y }));
+
+  let g = `<rect x="0" y="0" width="620" height="310" fill="#f8fafc" rx="14"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#15803d" stroke-width="4"/>`;
+  g += `<line x1="${A.x}" y1="${A.y}" x2="${A.x + 380*Math.cos(ang)}" y2="${A.y + 380*Math.sin(ang)}" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  g += `<circle cx="${A.x}" cy="${A.y}" r="4.5" fill="#0f172a"/><text x="${A.x-16}" y="${A.y-8}" font-family="Fredoka" font-size="16" font-weight="700">A</text>`;
+  g += `<circle cx="${B.x}" cy="${B.y}" r="4.5" fill="#0f172a"/><text x="${B.x+6}" y="${B.y-8}" font-family="Fredoka" font-size="16" font-weight="700">B (AB = p)</text>`;
+
+  if (tStep >= 1) {
+    P.forEach((pt, idx) => {
+      g += `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="#2563eb"/>`;
+      g += `<text x="${pt.x-10}" y="${pt.y+22}" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">P${L.BN(idx+1)}</text>`;
+    });
+  }
+  if (tStep >= 2) {
+    g += `<line x1="${P[2].x}" y1="${P[2].y}" x2="${B.x}" y2="${B.y}" stroke="#ea580c" stroke-width="2.8"/>`;
+  }
+  if (tStep >= 3) {
+    [0, 1].forEach(idx => {
+      g += `<line x1="${P[idx].x}" y1="${P[idx].y}" x2="${Q[idx].x}" y2="${Q[idx].y}" stroke="#dc2626" stroke-width="2.8"/>`;
+      g += `<circle cx="${Q[idx].x}" cy="${Q[idx].y}" r="5" fill="#dc2626"/>`;
+      g += `<text x="${Q[idx].x-6}" y="${Q[idx].y-14}" font-family="Fredoka" font-size="14" font-weight="700" fill="#dc2626">Q${L.BN(idx+1)}</text>`;
+    });
+    g += `<text x="${(A.x+Q[0].x)/2}" y="${A.y-16}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">⅓p</text>`;
+    g += `<text x="${(Q[0].x+Q[1].x)/2}" y="${A.y-16}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">⅓p</text>`;
+    g += `<text x="${(Q[1].x+B.x)/2}" y="${A.y-16}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">⅓p</text>`;
+  }
+  return g;
+}
+
+function renderT() {
+  trSvg.innerHTML = tMode === 'trap' ? drawTrap() : (tMode === 'rhom' ? drawRhom() : drawTri3());
+  L.$('#noteT').textContent = TDATA[tMode][tStep];
+}
+
+document.querySelectorAll('#trTabs .m-tab').forEach(btn => {
+  btn.onclick = () => {
+    chT.clear();
+    document.querySelectorAll('#trTabs .m-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    tMode = btn.dataset.m;
+    tStep = 0;
+    renderT();
+  };
+});
+L.$('#prevT').onclick = () => { chT.clear(); tStep = Math.max(0, tStep - 1); renderT(); };
+L.$('#nextT').onclick = () => { chT.clear(); tStep = Math.min(3, tStep + 1); renderT(); };
+L.$('#slowT').onclick = () => {
+  tSlow = !tSlow;
+  L.$('#slowT').textContent = tSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+};
+L.$('#playT').onclick = () => {
+  chT.clear();
+  tStep = 0;
+  renderT();
+  [1, 2, 3].forEach((k, i) => {
+    chT.at((i + 1) * 850, () => {
+      tStep = k;
+      renderT();
+      if (k < 3) L.pop();
+      else {
+        L.good();
+        seenT.add(tMode);
+        if (seenT.size >= 2) L.star('trStudio', 'ট্রাপিজিয়াম ও রম্বস স্টুডিও');
+      }
+    });
+  });
+};
+renderT();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি রম্বসের দুইটি কর্ণ 6 সে.মি. ও 8 সে.মি. হলে এর একটি বাহুর দৈর্ঘ্য কত সে.মি.?', ans: 5, unit: 'সে.মি.', hint: 'রম্বসের কর্ণদ্বয় সমকোণে সমদ্বিখণ্ডিত করে! অর্ধকর্ণ 3 ও 4 সে.মি. হলে পিথাগোরাস দিয়ে বাহু = √(3² + 4²) = 5!' },
+  { q: 'একটি বর্গক্ষেত্রের পরিসীমা 24 সে.মি. হলে এর একটি বাহুর দৈর্ঘ্য কত সে.মি.?', ans: 6, unit: 'সে.মি.', hint: 'বর্গের চার বাহু সমান, তাই বাহু = পরিসীমা ÷ 4।' }
+], 'solve', 'রম্বস ও বর্গ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'রম্বসের ক্ষেত্রে— (i) চারটি বাহু পরস্পর সমান (ii) বিপরীত কোণ সমান (iii) কর্ণদ্বয় পরস্পরকে সমকোণে সমদ্বিখণ্ডিত করে। নিচের কোনটি সঠিক? (নমুনা প্রশ্ন ২)',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'তিনটি বৈশিষ্ট্যই রম্বসের জন্য সর্বদা সত্য!',
+    'রম্বস হলো চার বাহু সমান এমন একটি সামান্তরিক।'
+  ],
+  [
+    'উদাহরণ ৩-এ ট্রাপিজিয়াম ABCD-এর সমান্তরাল বাহু a > b দেওয়া থাকলে AB থেকে AE = b কেটে EC ∥ AY আঁকলে AECD কোন চতুর্ভুজ হয়?',
+    ['সামান্তরিক', 'বর্গক্ষেত্র', 'আয়তক্ষেত্র', 'সমদ্বিবাহু ত্রিভুজ'],
+    'AE ∥ CD এবং AD ∥ EC হওয়ায় AECD একটি সামান্তরিক হয় এবং বিপরীত বাহু CD = AE = b প্রমাণিত হয়!',
+    'যে চতুর্ভুজের বিপরীত বাহুগুলো সমান্তরাল তাকে কী বলে?'
+  ],
+  [
+    'উদাহরণ ৪(গ)-এ একটি রেখাংশ p-কে সমত্রিখণ্ডিত (p/3) করতে A বিন্দুতে সূক্ষ্মকোণে আঁকা রশ্মিতে সমান কয়টি বৃত্তচাপ কাটতে হয়?',
+    ['৩টি', '২টি', '৪টি', '৬টি'],
+    'যত সমান ভাগে ভাগ করতে হবে (এখানে ৩ ভাগ), রশ্মিতে ঠিক ততটি (৩টি) সমান চাপ কাটতে হয়!',
+    'সমত্রিখণ্ডিত = ৩ সমান ভাগ।'
+  ]
+], 'quiz', 'পাঠ ৫ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক ব্যাখ্যা:</b> <span class="m">EC ∥ AY</span> আঁকার ফলে <span class="m">C</span> বিন্দুটি ঠিক <span class="m">BZ</span> রশ্মির ওপর নির্দিষ্ট উচ্চতায় পাওয়া যায়, আর <span class="m">CD ∥ BA</span> আঁকলে <span class="m">AECD</span> একটি সামান্তরিক হয়ে যায়—ফলে ওপরের বাহু <span class="m">CD</span> একদম নিখুঁতভাবে <span class="m">AE = b</span>-এর সমান হয়!';
+  L.good();
+};
+</script>
+</body>
+</html>
