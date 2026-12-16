@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: ধারাবাহিক অনুপাত ও সমানুপাতিক ভাগ — অধ্যায় ১১</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #4f46e5; }
+  .out-card {
+    background: #eef2ff; border: 1.5px solid #c7d2fe; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #312e81;
+  }
+  .stitch-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+  .st-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .s-btn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 7px 13px; border-radius: 11px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .s-btn.on, .s-btn.on:hover:not(:disabled) { background: #e0e7ff; color: #312e81; border-color: #4f46e5; }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৫ · পৃ. ২১৭–২২২ · অনুশীলনী ১১.২ (৭–১১)</span>
+  <h1>ধারাবাহিক অনুপাত ও সমানুপাতিক ভাগ</h1>
+  <p>দুটি আলাদা অনুপাত—যেমন <span class="m">ক : খ = 3 : 4</span> এবং <span class="m">খ : গ = 6 : 7</span>—একসাথে জুড়ে <span class="m">ক : খ : গ</span> বানাতে হলে মাঝের সাধারণ রাশি <b>খ</b>-কে দুটি অনুপাতেই সমান (ল.সা.গু.) করতে হয়! এরপর মোট পরিমাণ <span class="m">S</span>-কে ওই অনুপাতে ভাগ করাই হলো <b>সমানুপাতিক ভাগ</b>।</p>
+
+  <div class="predict">
+    <b>🤔 চটপট অনুমান (অনু. ১১.২, প্রশ্ন ৩):</b> <span class="m">x : y = 7 : 5</span> এবং <span class="m">y : z = 5 : 7</span> হলে <span class="m">x : z</span> কত হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr1">1 : 1 (বা 35 : 35 — কারণ x:y:z = 7:5:7!)</button>
+      <button class="btn ghost" id="pr49">49 : 25</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#4338ca"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. ধারাবাহিক অনুপাত জোড়া লাগানোর মেশিন (উদা. ১২ ও অনু. ১১.২)</h2>
+  <div class="stitch-box">
+    <div class="st-btns" id="stBtns">
+      <button class="s-btn on" data-k="ex12">উদা. ১২: 3:4 ও 6:7</button>
+      <button class="s-btn" data-k="q10">অনু. ১০ (ক্রিকেট): 3:2 ও 3:2</button>
+      <button class="s-btn" data-k="q7">অনু. ৭ (৪ রাশি): 2:3, 1:2, 3:2</button>
+      <button class="s-btn" data-k="q8">অনু. ৮ (ভগ্নাংশ): 2/3 : 4/5 : 5/6</button>
+    </div>
+    <div id="stOut" style="font-size:15.5px;color:#312e81;margin-top:10px"></div>
+  </div>
+</section>
+
+<section>
+  <h2>২. লাইভ সমানুপাতিক বার-বিভাজক ল্যাব</h2>
+  <p>মোট পরিমাণ <span class="m">S</span> এবং অনুপাত <span class="m">a : b : c</span> পরিবর্তন করে দেখো—কীভাবে প্রতিটি অংশ <span class="m">S × a/(a+b+c)</span> বের হয়! (অনুশীলনী ১১.২ প্রশ্ন ৯: <span class="m">S = 45, 3:5:7 ⇒ 9, 15, 21</span> মিলিয়ে দেখো!)</p>
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>মোট পরিমাণ S</span><b id="vS">180</b></label><input id="slS" type="range" min="45" max="360" step="15" value="180"></div>
+    <div class="sl-box"><label><span>অনুপাত a : b</span><b id="vAB">3 : 4</b></label><input id="slA" type="range" min="1" max="7" step="1" value="3"></div>
+    <div class="sl-box"><label><span>তৃতীয় ভাগ c</span><b id="vC">5</b></label><input id="slC" type="range" min="1" max="8" step="1" value="5"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="barSvg" viewBox="0 0 600 135" width="100%" aria-label="সমানুপাতিক বার বিভাজক"></svg>
+  </div>
+  <div class="out-card" id="barOut"></div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ (পৃ. ৩৫১–৩৫২ উত্তর যাচাইকৃত)</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভগ্নাংশের অনুপাতকে পূর্ণসংখ্যায় নেওয়ার শর্টকাট</summary>
+    <p>অনুশীলনী ১১.২ প্রশ্ন ৮-এ অনুপাত <span class="m">2/3 : 4/5 : 5/6</span> দেওয়া আছে। হর <span class="m">3, 5, 6</span>-এর লসাগু <span class="m">30</span> দিয়ে তিনটি ভগ্নাংশকে গুণ করলেই সাথে সাথে পূর্ণসংখ্যার অনুপাত <span class="m">20 : 24 : 25</span> পাওয়া যায়! যোগফল = <span class="m">69</span>, আর মোট মাছ <span class="m">690</span> ⇒ প্রতিটি <span class="m">10</span> গুণ = <b><span class="m">200, 240, 250</span></b>টি মাছ!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> অনুশীলনী ১১.২, প্রশ্ন ১১ বন্ধুকে বুঝিয়ে দাও: ২ জন কর্মকর্তা (৪ টাকা), ৭ জন সহকারী (২ টাকা) ও ৩ জন সহায়ক (১ টাকা)—মোট বেতন <span class="m">1,50,000</span> টাকা হলে মোট ভাগ সংখ্যা কেন <span class="m">2×4 + 7×2 + 3×1 = 25</span> হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">হিসাবটা মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l5',
+  title: 'ধারাবাহিক অনুপাত ও সমানুপাতিক ভাগ',
+  tag: 'অধ্যায় ১১ · পাঠ ৫',
+  color: '#4f46e5',
+  maxStars: 4,
+  next: 'lesson-06-word-problems.html'
+});
+
+L.$('#pr1').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! দুটি অনুপাতেই y = 5 সমান আছে, তাই x : y : z = 7 : 5 : 7 ⇒ x : z = 7 : 7 = 35 : 35 = 1 : 1!';
+  L.good();
+  L.star('pred', 'ধারাবাহিক অনুপাত অনুমান');
+};
+L.$('#pr49').onclick = () => {
+  L.$('#prOut').textContent = 'ভগ্নাংশ গুণ করে দেখো: (x/y) × (y/z) = (7/5) × (5/7) = 35/35 = 1 : 1!';
+};
+
+const ST = {
+  ex12: '<b>ক : খ = 3 : 4</b> এবং <b>খ : গ = 6 : 7</b>। মাঝের 4 ও 6-এর ল.সা.গু. = <b>12</b>।<br>ক : খ = 9 : 12 এবং খ : গ = 12 : 14 ⇒ <b>ক : খ : গ = 9 : 12 : 14</b>!',
+  q10: '<b>সাকিব : মুশফিক = 3 : 2</b> এবং <b>মুশফিক : মাশরাফী = 3 : 2</b>। (2 ও 3-এর লসাগু 6)<br>সাকিব : মুশফিক : মাশরাফী = <b>9 : 6 : 4</b> (যোগফল 19)। মোট 171 রান ⇒ 171/19 = 9 গুণ ⇒ <b>81, 54 ও 36 রান</b> (পৃ. ৩৫২ ✓)!',
+  q7: '<b>ক:খ = 2:3</b>, <b>খ:গ = 1:2 = 3:6</b>, <b>গ:ঘ = 3:2 = 6:4</b> ⇒ <b>ক:খ:গ:ঘ = 2 : 3 : 6 : 4</b> (যোগফল 15)।<br>300 টাকা ভাগ করলে (প্রতি ভাগ 20 টাকা): <b>ক 40, খ 60, গ 120, ঘ 80 টাকা</b> (পৃ. ৩৫১ ✓)!',
+  q8: '<b>2/3 : 4/5 : 5/6</b>-কে হর 3, 5, 6-এর লসাগু <b>30</b> দিয়ে গুণ করে: <b>20 : 24 : 25</b> (যোগফল 69)।<br>690টি মাছ (প্রতি ভাগ 10টি): <b>200, 240 ও 250টি মাছ</b>!'
+};
+L.$('#stOut').innerHTML = ST.ex12;
+document.querySelectorAll('#stBtns .s-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#stBtns .s-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.$('#stOut').innerHTML = ST[btn.dataset.k];
+    L.pop();
+  };
+});
+
+/* Bar splitter */
+const slS = L.$('#slS'), slA = L.$('#slA'), slC = L.$('#slC');
+let mv = 0;
+function drawBar() {
+  const S = +slS.value, a = +slA.value, b = 4, c = +slC.value;
+  const tot = a + b + c;
+  const v1 = (S * a) / tot, v2 = (S * b) / tot, v3 = (S * c) / tot;
+  L.$('#vS').textContent = L.BN(S);
+  L.$('#vAB').textContent = `${L.BN(a)} : ${L.BN(b)}`;
+  L.$('#vC').textContent = L.BN(c);
+
+  const W = 540, x0 = 30;
+  const w1 = (a / tot) * W, w2 = (b / tot) * W, w3 = (c / tot) * W;
+  let g = `<rect x="0" y="0" width="600" height="135" fill="#f8fafc" rx="14"/>`;
+  g += `<rect x="${x0}" y="28" width="${w1.toFixed(1)}" height="52" fill="#4f46e5" rx="6"/>`;
+  g += `<rect x="${(x0+w1).toFixed(1)}" y="28" width="${w2.toFixed(1)}" height="52" fill="#0891b2" rx="4"/>`;
+  g += `<rect x="${(x0+w1+w2).toFixed(1)}" y="28" width="${w3.toFixed(1)}" height="52" fill="#16a34a" rx="6"/>`;
+  g += `<text x="${(x0+w1/2).toFixed(1)}" y="59" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#fff">${L.BN(v1.toFixed(1))}</text>`;
+  g += `<text x="${(x0+w1+w2/2).toFixed(1)}" y="59" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#fff">${L.BN(v2.toFixed(1))}</text>`;
+  g += `<text x="${(x0+w1+w2+w3/2).toFixed(1)}" y="59" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#fff">${L.BN(v3.toFixed(1))}</text>`;
+  g += `<text x="300" y="110" text-anchor="middle" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#312e81">মোট ভাগ = ${L.BN(a)} + ${L.BN(b)} + ${L.BN(c)} = ${L.BN(tot)} · প্রতিটি ভাগ = ${L.BN((S/tot).toFixed(2))}</text>`;
+  L.$('#barSvg').innerHTML = g;
+  L.$('#barOut').innerHTML = `<b>ভাগগুলো:</b> ১ম অংশ = <b>${L.BN(v1.toFixed(2))}</b> · ২য় অংশ = <b>${L.BN(v2.toFixed(2))}</b> · ৩য় অংশ = <b>${L.BN(v3.toFixed(2))}</b> (যোগফল = ${L.BN(S)})।`;
+}
+[slS, slA, slC].forEach(el => el.addEventListener('input', () => { drawBar(); mv++; if (mv >= 3) L.star('barLab', 'সমানুপাতিক বার ল্যাব'); }));
+drawBar();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি ত্রিভুজের পরিসীমা 45 সে.মি. এবং বাহুগুলোর অনুপাত 3 : 5 : 7 হলে ক্ষুদ্রতম বাহুটির দৈর্ঘ্য কত সে.মি.? (অনু. ১১.২, প্রশ্ন ৯)', ans: 9, unit: 'সে.মি.', hint: 'মোট ভাগ = 3 + 5 + 7 = 15; ক্ষুদ্রতম বাহু = 45 × (3/15) = 9 সে.মি.!' },
+  { q: 'একটি ত্রিভুজের তিনটি বাহুর অনুপাত 3 : 4 : 5 এবং পরিসীমা 36 সে.মি. হলে বৃহত্তম ও ক্ষুদ্রতম বাহুর বিয়োগফল কত সে.মি.? (নমুনা MCQ ৩)', ans: 6, unit: 'সে.মি.', hint: 'মোট ভাগ = 12 ⇒ প্রতি ভাগ = 3 ⇒ বাহুগুলো 9, 12, 15 ⇒ পার্থক্য = 15 − 9 = 6!' }
+], 'solve', 'সমানুপাতিক ভাগ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনু. ১১.২, প্রশ্ন ৪: x : y = 2 : 1 এবং y : z = 2 : 1 হলে— (i) x, y, z ক্রমিক সমানুপাতী (ii) z : x = 1 : 4 (iii) y² + zx = 4yz। নিচের কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'x:y:z = 4:2:1 ⇒ x/y = y/z = 2 (i সত্য), z:x = 1:4 (ii সত্য), এবং y² + zx = 4 + 4 = 8 = 4×2×1 = 4yz (iii সত্য)!',
+    'x = 4, y = 2, z = 1 বসিয়ে তিনটি উক্তিই যাচাই করো!'
+  ],
+  [
+    'নমুনা MCQ ৪: একটি ত্রিভুজের বাহুগুলোর অনুপাত 3 : 4 : 5 এবং পরিসীমা 36 সে.মি. হলে ত্রিভুজটির ক্ষেত্রফল কত বর্গসে.মি.?',
+    ['54', '6', '67', '90'],
+    'বাহুগুলো 9, 12, 15 সে.মি. (সমকোণী ত্রিভুজ, কারণ 9² + 12² = 15²!) ⇒ ক্ষেত্রফল = ½ × 9 × 12 = 54 বর্গসে.মি.!',
+    '3:4:5 হলো সমকোণী ত্রিভুজ! ক্ষেত্রফল = ½ × ভূমি × উচ্চতা।'
+  ],
+  [
+    'ক্রিকেটে সাকিব, মুশফিক ও মাশরাফীর মোট রান 171; সাকিব:মুশফিক = 3:2 ও মুশফিক:মাশরাফী = 3:2 হলে সাকিব কত রান করেছে? (অনু. ১১.২, প্রশ্ন ১০)',
+    ['81 রান', '54 রান', '36 রান', '90 রান'],
+    'অনুপাত 9 : 6 : 4 (যোগফল 19); সাকিব = 171 × (9/19) = 81 রান!',
+    'আগে ধারাবাহিক অনুপাত 9:6:4 বের করো।'
+  ]
+], 'quiz', 'পাঠ ৫ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সমাধান (অনু. ১১.২, প্রশ্ন ১১):</b> ধরি ১ জন সহায়কের বেতন <span class="m">x</span> টাকা, ১ জন সহকারীর <span class="m">2x</span> টাকা, এবং ১ জন কর্মকর্তার <span class="m">4x</span> টাকা। মোট বেতন = <span class="m">2(4x) + 7(2x) + 3(x) = 8x + 14x + 3x = 25x = 150000 ⇒ x = <b>6000</b></span> টাকা! অতএব কর্মকর্তা <b>24000</b> টাকা, সহকারী <b>12000</b> টাকা ও সহায়ক <b>6000</b> টাকা (পৃ. ৩৫২ ✓)!';
+  L.good();
+};
+</script>
+</body>
+</html>

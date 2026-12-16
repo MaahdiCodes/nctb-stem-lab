@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: বয়স, শতকরা ক্ষেত্রফল ও বাস্তব সমস্যা — অধ্যায় ১১</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #4f46e5; }
+  .out-card {
+    background: #eef2ff; border: 1.5px solid #c7d2fe; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #312e81;
+  }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৬ · পৃ. ২০৯, ২১৮–২২২ · অনুশীলনী ১১.২ (১২–১৭)</span>
+  <h1>বয়স, শতকরা ক্ষেত্রফল ও বাস্তব সমস্যা</h1>
+  <p>বোর্ড পরীক্ষার MCQ ও সৃজনশীল (গ)-তে সবচেয়ে বেশি আসা বাস্তব সমস্যাগুলো হলো: <b>বর্গের বা আয়তের বাহু শতকরা বাড়ালে/কমালে ক্ষেত্রফল কত % বদলায়</b>, <b>পিতা-পুত্রের বয়স</b>, এবং <b>জমির ক্ষেত্রফল ও সরল মুনাফার অনুপাত</b>!</p>
+
+  <div class="predict">
+    <b>🤔 মজার ফাঁদ (অনু. ১১.২, প্রশ্ন ১৩):</b> একটি আয়তক্ষেত্রের দৈর্ঘ্য <b>10% বৃদ্ধি</b> এবং প্রস্থ <b>10% হ্রাস</b> পেলে এর ক্ষেত্রফল কি একই থাকবে, নাকি বদলাবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prDrop">1% হ্রাস পাবে! (কারণ 1.1 × 0.9 = 0.99!)</button>
+      <button class="btn ghost" id="prSame">একই থাকবে (0% পরিবর্তন)</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#4338ca"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ শতকরা ক্ষেত্রফল পরিবর্তন সিমুলেটর</h2>
+  <p>দৈর্ঘ্য (<span class="m">x%</span>) এবং প্রস্থ (<span class="m">y%</span>) বাড়িয়ে-কমিয়ে দেখো—কীভাবে নতুন ক্ষেত্রফল হয় <span class="m">(1 + x/100)(1 + y/100)</span> গুণ, অর্থাৎ শতকরা পরিবর্তন = <b><span class="m">(x + y + xy/100)%</span></b>!</p>
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>দৈর্ঘ্য পরিবর্তন (x%)</span><b id="vX">+20%</b></label><input id="slX" type="range" min="-30" max="40" step="5" value="20"></div>
+    <div class="sl-box"><label><span>প্রস্থ পরিবর্তন (y%)</span><b id="vY">+20%</b></label><input id="slY" type="range" min="-30" max="40" step="5" value="20"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="arSvg" viewBox="0 0 600 225" width="100%" aria-label="শতকরা ক্ষেত্রফল পরিবর্তন সিমুলেটর"></svg>
+  </div>
+  <div class="out-card" id="arOut"></div>
+</section>
+
+<section>
+  <h2>২. অনুশীলনী ১১.২-এর আরও ৩টি গুরুত্বপূর্ণ বাস্তব সমস্যা (১৪–১৭)</h2>
+  <ul>
+    <li><b>প্রশ্ন ১৪ (ফলন অনুপাত):</b> আগের ও পরের ফলনের অনুপাত <span class="m">4 : 7</span>। আগে <span class="m">304</span> কুইন্টাল হলে পরে = <span class="m">304 × (7/4) = <b>532</b></span> কুইন্টাল!</li>
+    <li><b>প্রশ্ন ১৬ (দুই জমির ক্ষেত্রফল):</b> দৈর্ঘ্য অনুপাত <span class="m">3 : 4</span> ও প্রস্থ অনুপাত <span class="m">2 : 5</span> ⇒ ক্ষেত্রফলের অনুপাত = <span class="m">(3×2) : (4×5) = 6 : 20 = 3 : 10</span>। প্রথম জমি <span class="m">432</span> বর্গমিটার হলে অপর জমি = <span class="m">432 × (10/3) = <b>1440</b></span> বর্গমিটার!</li>
+    <li><b>প্রশ্ন ১৭ (সরল মুনাফা-আসল):</b> <span class="m">10%</span> হারে জেমি ২ বছরে শোধ করে <span class="m">P₁(1 + 2×0.1) = 1.2 P₁</span> এবং সিমি ৩ বছরে <span class="m">1.3 P₂</span>। সমান হলে <span class="m">P₁ : P₂ = 1.3 : 1.2 = <b>13 : 12</b></span>!</li>
+  </ul>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ (পৃ. ৩৫২ উত্তর যাচাইকৃত)</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আয়তনের শতকরা পরিবর্তন (অনু. ১১.২, প্রশ্ন ১৮গ)</summary>
+    <p>আয়তাকার ঘনবস্তুর দৈর্ঘ্য <span class="m">x</span> ও প্রস্থ <span class="m">y</span> স্থির রেখে উচ্চতা <span class="m">z</span> যদি <span class="m">10%</span> হ্রাস করা হয়, তবে নতুন আয়তন = <span class="m">xy(0.9z) = 0.9 xyz</span> — অর্থাৎ আয়তনও ঠিক <b><span class="m">10%</span> হ্রাস</b> পাবে! (আর ঘনকের প্রতিটি বাহু <span class="m">10%</span> বাড়লে আয়তন বাড়ে <span class="m">1.1³ − 1 = 33.1%</span>!)</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> অনুশীলনী ১১.২, প্রশ্ন ১৫ বন্ধুকে বুঝিয়ে দাও: ধান ও চালের অনুপাত <span class="m">3 : 2</span> এবং গম ও সুজির অনুপাত <span class="m">4 : 3</span> হলে সমান পরিমাণ ধান ও গম থেকে উৎপন্ন চাল ও সুজির অনুপাত কীভাবে <span class="m">8 : 9</span> হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l6',
+  title: 'বয়স, শতকরা ক্ষেত্রফল ও বাস্তব সমস্যা',
+  tag: 'অধ্যায় ১১ · পাঠ ৬',
+  color: '#4f46e5',
+  maxStars: 4,
+  next: 'lesson-07-practice.html'
+});
+
+L.$('#prDrop').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! 1.10 × 0.90 = 0.99 ⇒ ক্ষেত্রফল 1 − 0.99 = 0.01 অর্থাৎ 1% হ্রাস পাবে! (সূত্র: 10 − 10 − 100/100 = −1%)';
+  L.good();
+  L.star('pred', 'ক্ষেত্রফল পরিবর্তন অনুমান');
+};
+L.$('#prSame').onclick = () => {
+  L.$('#prOut').textContent = 'আবার হিসাব করো! দৈর্ঘ্য 1.1 গুণ ও প্রস্থ 0.9 গুণ হলে নতুন ক্ষেত্রফল = 1.1 × 0.9 = 0.99 গুণ — অর্থাৎ 1% কমে যায়!';
+};
+
+const slX = L.$('#slX'), slY = L.$('#slY');
+let mv = 0;
+
+function drawAr() {
+  const x = +slX.value, y = +slY.value;
+  L.$('#vX').textContent = (x >= 0 ? '+' : '') + L.BN(x) + '%';
+  L.$('#vY').textContent = (y >= 0 ? '+' : '') + L.BN(y) + '%';
+  const fx = 1 + x / 100, fy = 1 + y / 100;
+  const pct = (fx * fy - 1) * 100;
+
+  const baseW = 140, baseH = 110;
+  const newW = baseW * fx, newH = baseH * fy;
+  const x0 = 180, y0 = 195;
+
+  let s = `<rect x="0" y="0" width="600" height="225" fill="#f8fafc" rx="14"/>`;
+  /* New rectangle */
+  s += `<rect x="${x0}" y="${y0 - newH}" width="${newW}" height="${newH}" fill="${pct >= 0 ? 'rgba(22,163,74,.18)' : 'rgba(220,38,38,.16)'}" stroke="${pct >= 0 ? '#16a34a' : '#dc2626'}" stroke-width="3" rx="4"/>`;
+  /* Original rectangle dashed */
+  s += `<rect x="${x0}" y="${y0 - baseH}" width="${baseW}" height="${baseH}" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="6 4" rx="4"/>`;
+
+  s += `<text x="415" y="75" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#4f46e5">মূল ক্ষেত্রফল = ১০০%</text>`;
+  s += `<text x="415" y="108" font-family="Hind Siliguri" font-size="15.5" font-weight="700" fill="${pct >= 0 ? '#15803d' : '#dc2626'}">নতুন = ${L.BN((100+pct).toFixed(2))}%</text>`;
+  s += `<text x="415" y="142" font-family="Hind Siliguri" font-size="17" font-weight="700" fill="${pct >= 0 ? '#15803d' : '#dc2626'}">${pct >= 0 ? 'বৃদ্ধি +' : 'হ্রাস '}${L.BN(Math.abs(pct).toFixed(2))}%</text>`;
+  L.$('#arSvg').innerHTML = s;
+  L.$('#arOut').innerHTML = `<b>সূত্র:</b> <span class="m">x + y + xy/100 = (${L.BN(x)}) + (${L.BN(y)}) + (${L.BN(x*y/100)}) = <b>${pct >= 0 ? '+' : ''}${L.BN(pct.toFixed(2))}%</b></span>।`;
+}
+[slX, slY].forEach(el => el.addEventListener('input', () => { drawAr(); mv++; if (mv >= 3) L.star('arLab', 'ক্ষেত্রফল সিমুলেটর'); }));
+drawAr();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'যদি কোনো বর্গক্ষেত্রের বাহুর পরিমাণ 20% বৃদ্ধি পায়, তবে তার ক্ষেত্রফল শতকরা কত বৃদ্ধি পাবে? (অনু. ১১.২, প্রশ্ন ১২)', ans: 44, unit: '%', hint: '20 + 20 + (20×20)/100 = 40 + 4 = 44%!' },
+  { q: 'আরিফ ও আকিবের বয়সের অনুপাত 5 : 3; আরিফের বয়স 20 বছর হলে কত বছর পরে তাদের বয়সের অনুপাত 7 : 5 হবে? (অনু. ১১.২, প্রশ্ন ২)', ans: 8, unit: 'বছর', hint: 'আরিফ 20 ⇒ আকিব 12। (20+x)/(12+x) = 7/5 ⇒ 100+5x = 84+7x ⇒ 2x = 16 ⇒ x = 8 বছর!' }
+], 'solve', 'বাস্তব সমস্যা গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'পিতা ও পুত্রের বর্তমান বয়সের অনুপাত 7 : 2 এবং 5 বছর পরে অনুপাত 8 : 3 হলে পিতার বর্তমান বয়স কত? (উদাহরণ ২)',
+    ['35 বছর', '28 বছর', '42 বছর', '30 বছর'],
+    '7x+5 : 2x+5 = 8:3 ⇒ 21x+15 = 16x+40 ⇒ 5x = 25 ⇒ x = 5 ⇒ পিতার বয়স 7×5 = 35 বছর!',
+    '7x ও 2x ধরে 5 যোগ করে সমানুপাত বসাও।'
+  ],
+  [
+    '1 ঘন সে.মি. কাঠের ওজন 7 ডেসিগ্রাম। কাঠের ওজন সমআয়তন পানির ওজনের শতকরা কত ভাগ? (অনু. ১১.২, প্রশ্ন ৬)',
+    ['70%', '7%', '700%', '30%'],
+    '1 ঘন সে.মি. পানির ওজন = 1 গ্রাম = 10 ডেসিগ্রাম। অতএব (7/10) × 100% = 70%!',
+    '1 গ্রাম = 10 ডেসিগ্রাম — মনে রেখো!'
+  ],
+  [
+    'পিতা ও পুত্রের বর্তমান বয়সের সমষ্টি 70 বছর; 7 বছর পূর্বে বয়সের অনুপাত 5 : 2 ছিল। 5 বছর পরে তাদের বয়সের অনুপাত কত হবে? (অনু. ১১.১, প্রশ্ন ৬)',
+    ['13 : 7', '5 : 2', '9 : 5', '11 : 6'],
+    '7 বছর আগে সমষ্টি = 70 − 14 = 56; 5:2 ভাগে বয়স ছিল 40 ও 16 ⇒ বর্তমানে 47 ও 23 ⇒ 5 বছর পরে 52 : 28 = 13 : 7! (পৃ. ৩৫১ উত্তর ✓)',
+    '7 বছর আগে দুজনের বয়স থেকে মোট 14 বছর কমবে!'
+  ]
+], 'quiz', 'পাঠ ৬ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সমাধান (অনু. ১১.২, প্রশ্ন ১৫):</b> ৩ একক ধান থেকে চাল = ২ একক ⇒ ১ একক ধান থেকে চাল = <span class="m">2/3</span> একক। ৪ একক গম থেকে সুজি = ৩ একক ⇒ ১ একক গম থেকে সুজি = <span class="m">3/4</span> একক। সমান পরিমাণ থেকে চাল : সুজি = <span class="m">(2/3) : (3/4) = <b>8 : 9</b></span> (পৃ. ৩৫২ ✓)!';
+  L.good();
+};
+</script>
+</body>
+</html>
