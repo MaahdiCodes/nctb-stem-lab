@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: ত্রিভুজক্ষেত্রের ৫টি ক্ষেত্রফল সূত্র — অধ্যায় ১৬</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0d9488; color: #115e59;
+  }
+  .ctrl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .cbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 12px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 13px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0d9488; }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15.5px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. উচ্চতা না জানলেও ত্রিভুজের ক্ষেত্রফল বের করা যায়! (পৃ. ২৯৪–২৯৭)</h2>
+    <p>ছোটবেলা থেকে আমরা জানি: <b>ত্রিভুজের ক্ষেত্রফল = <span class="m">½ × ভূমি × উচ্চতা</span></b>। কিন্তু মাঠের মাঝখানে তিন বাহু মেপে এলে বা দুটি বাহু ও মাঝের কোণ জানলে—উচ্চতা মাপবে কীভাবে? এই একটা মূল সূত্র থেকেই জন্ম নিয়েছে <b>৫টি সুপার-সূত্র</b>:</p>
+    <div class="callout">
+      ১. <b>সমকোণী ত্রিভুজ:</b> <span class="m">Area = ½ ab</span><br>
+      ২. <b>দুই বাহু ও অন্তর্ভুক্ত কোণ:</b> <span class="m">Area = ½ ab sin θ</span> (যেহেতু <span class="m">h = b sin θ</span>)<br>
+      ৩. <b>তিন বাহু <span class="m">a, b, c</span> (হেরনের সূত্র):</b> <span class="m">Area = √{s(s−a)(s−b)(s−c)}</span>, যেখানে অর্ধপরিসীমা <span class="m">s = (a+b+c)/2</span><br>
+      ৪. <b>সমবাহু ত্রিভুজ (বাহু <span class="m">a</span>):</b> <span class="m">Area = (√3 / 4) a²</span> (উচ্চতা <span class="m">h = (√3 / 2) a</span>)<br>
+      ৫. <b>সমদ্বিবাহু ত্রিভুজ (সমান বাহু <span class="m">a</span>, ভূমি <span class="m">b</span>):</b> <span class="m">Area = (b / 4) √(4a² − b²)</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ৫-ইন-১ ত্রিভুজ ক্ষেত্রফল মেশিন (উদাহরণ ১–৫, পৃ. ২৯৭–২৯৮)</h2>
+    <p>নিচের ৫টি সূত্রের ট্যাব বদলে এবং স্লাইডার ঘুরিয়ে দেখো প্রতিটি ত্রিভুজের উচ্চতা ও ক্ষেত্রফল কীভাবে তাৎক্ষণিক হিসাব হয়!</p>
+
+    <div class="mode-tabs" id="triTabs">
+      <button class="mbtn on" data-m="right" type="button">📐 সমকোণী (½ab)</button>
+      <button class="mbtn" data-m="sas" type="button">🧭 দুই বাহু ও কোণ (½ab sinθ)</button>
+      <button class="mbtn" data-m="heron" type="button">📏 তিন বাহু (হেরন)</button>
+      <button class="mbtn" data-m="eq" type="button">🔺 সমবাহু (√3/4 a²)</button>
+      <button class="mbtn" data-m="iso" type="button">⛺ সমদ্বিবাহু (b/4 √(4a²−b²))</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="cbox" id="bx1"><label><span id="l1">ভূমি (a)</span><b id="v1">8</b></label><input id="s1" type="range" min="4" max="20" step="1" value="8"></div>
+      <div class="cbox" id="bx2"><label><span id="l2">লম্ব (b)</span><b id="v2">6</b></label><input id="s2" type="range" min="4" max="20" step="1" value="6"></div>
+      <div class="cbox" id="bx3"><label><span id="l3">৩য় রাশি</span><b id="v3">9</b></label><input id="s3" type="range" min="4" max="20" step="1" value="9"></div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="triSvg" viewBox="0 0 680 250" width="100%" aria-label="ত্রিভুজের ৫টি ক্ষেত্রফল সূত্রের লাইভ ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="triOut">Area = ½ × 8 × 6 = 24 বর্গ একক</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৪টি ভিন্ন ত্রিভুজ-সূত্র পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. বইয়ের উদাহরণ ৪ ও ৫-এর স্মার্ট কৌশল (পৃ. ২৯৮–২৯৯)</h2>
+    <ul>
+      <li><b>উদাহরণ ৪:</b> সমবাহু ত্রিভুজের বাহু <span class="m">1</span> মি. বাড়ালে ক্ষেত্রফল <span class="m">3√3</span> বর্গমি. বাড়ে ⇒ <span class="m">(√3/4){(a+1)² − a²} = 3√3 ⇒ 2a + 1 = 12 ⇒ <b>a = 5.5</b></span> মি.!</li>
+      <li><b>অনু. ১৬.১ প্রশ্ন ৫:</b> বাহু <span class="m">2</span> মি. বাড়ালে ক্ষেত্রফল <span class="m">6√3</span> বর্গমি. বাড়ে ⇒ <span class="m">(√3/4){(a+2)² − a²} = 6√3 ⇒ 4a + 4 = 24 ⇒ <b>a = 5</b></span> মি.!</li>
+      <li><b>উদাহরণ ৫:</b> সমদ্বিবাহু ত্রিভুজের ভূমি <span class="m">b = 60</span> সে.মি., ক্ষেত্রফল <span class="m">1200</span> বর্গসে.মি. ⇒ <span class="m">(60/4)√(4a² − 3600) = 1200 ⇒ √(4a² − 3600) = 80 ⇒ 4a² = 10000 ⇒ <b>a = 50</b></span> সে.মি.!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (উদাহরণ ১–৫ ও অনুশীলনী ১৬.১)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: ত্রিভুজের ক্ষেত্রফল</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ব্রহ্মগুপ্তের সূত্র (চতুর্ভুজের হেরন!)</summary>
+      <p>বৃত্তস্থ চতুর্ভুজের চার বাহু <span class="m">a, b, c, d</span> হলে তার ক্ষেত্রফল হলো <b>ব্রহ্মগুপ্তের সূত্র: <span class="m">√{(s−a)(s−b)(s−c)(s−d)}</span></b>! যখন <span class="m">d = 0</span> হয়, তখন চতুর্ভুজটি ত্রিভুজে পরিণত হয় এবং এটাই আমাদের পরিচিত <b>হেরনের সূত্র <span class="m">√{s(s−a)(s−b)(s−c)}</span></b>-এ রূপ নেয়!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: সমবাহু সূত্রে <span class="m">√3 / 4</span> কোত্থেকে এলো?</h3>
+      <p>সমবাহু ত্রিভুজের ক্ষেত্রফল <span class="m">(√3 / 4) a²</span>-এর ভেতরের <span class="m">√3 / 4</span> অংশটি কীভাবে আসে? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: উচ্চতা h = (√3/2)a, তাই ½ × ভূমি(a) × উচ্চতা((√3/2)a) = (√3/4)a²..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'ত্রিভুজক্ষেত্রের ৫টি ক্ষেত্রফল সূত্র',
+  tag: 'অধ্যায় ১৬ · পাঠ ১',
+  color: '#0d9488',
+  maxStars: 4,
+  next: { href: 'lesson-02-triangle-apps.html', label: 'পাঠ ২: বাস্তব সমস্যা ও অনু. ১৬.১' }
+});
+
+const svg = L.$('#triSvg'), out = L.$('#triOut'), hintEl = L.$('#labHint');
+const s1 = L.$('#s1'), s2 = L.$('#s2'), s3 = L.$('#s3');
+const l1 = L.$('#l1'), l2 = L.$('#l2'), l3 = L.$('#l3');
+const v1 = L.$('#v1'), v2 = L.$('#v2'), v3 = L.$('#v3');
+const bx2 = L.$('#bx2'), bx3 = L.$('#bx3');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let mode = 'right';
+const seen = new Set(['right']);
+
+function setupMode(m){
+  mode = m;
+  seen.add(m);
+  if (seen.size >= 4) {
+    L.star('lab', 'ত্রিভুজের ৫টি ক্ষেত্রফল সূত্র আয়ত্ত!');
+    hintEl.textContent = '★ চমৎকার! তুমি ত্রিভুজের ক্ষেত্রফল মেশিনের সূত্রগুলো যাচাই করেছ!';
+  }
+  bx2.style.display = m === 'eq' ? 'none' : 'block';
+  bx3.style.display = (m === 'sas' || m === 'heron') ? 'block' : 'none';
+  if (m === 'right') {
+    l1.textContent = 'ভূমি (a)'; s1.min = 4; s1.max = 16; s1.value = 8;
+    l2.textContent = 'লম্ব (b)'; s2.min = 4; s2.max = 16; s2.value = 6;
+  } else if (m === 'sas') {
+    l1.textContent = 'বাহু a'; s1.min = 5; s1.max = 16; s1.value = 10;
+    l2.textContent = 'বাহু b'; s2.min = 5; s2.max = 16; s2.value = 9;
+    l3.textContent = 'অন্তর্ভুক্ত কোণ θ'; s3.min = 30; s3.max = 150; s3.step = 15; s3.value = 60;
+  } else if (m === 'heron') {
+    l1.textContent = 'বাহু a'; s1.min = 6; s1.max = 14; s1.value = 7;
+    l2.textContent = 'বাহু b'; s2.min = 6; s2.max = 14; s2.value = 8;
+    l3.textContent = 'বাহু c'; s3.min = 6; s3.max = 14; s3.step = 1; s3.value = 9;
+  } else if (m === 'eq') {
+    l1.textContent = 'প্রতি বাহু (a)'; s1.min = 2; s1.max = 16; s1.value = 6;
+  } else {
+    l1.textContent = 'সমান বাহু (a)'; s1.min = 6; s1.max = 16; s1.value = 10;
+    l2.textContent = 'ভূমি (b)'; s2.min = 4; s2.max = 16; s2.value = 12;
+  }
+  drawTri();
+}
+
+function drawTri(){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 250, rx: 14, fill: '#f8fafc' }, svg);
+  const x1 = +s1.value, x2 = +s2.value, x3 = +s3.value;
+  v1.textContent = x1; v2.textContent = x2; v3.textContent = mode === 'sas' ? x3 + '°' : x3;
+
+  const baseY = 208;
+  if (mode === 'right') {
+    const sc = 11;
+    const B = { x: 240, y: baseY }, C = { x: 240 + x1 * sc, y: baseY }, A = { x: 240, y: baseY - x2 * sc };
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+    el('rect', { x: B.x, y: B.y - 14, width: 14, height: 14, fill: 'none', stroke: '#0f766e', 'stroke-width': 1.8 }, svg);
+    const lb1 = el('text', { x: (B.x + C.x)/2, y: baseY + 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    lb1.textContent = `a = ${x1}`;
+    const lb2 = el('text', { x: B.x - 24, y: (A.y + B.y)/2, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    lb2.textContent = `b = ${x2}`;
+    const area = 0.5 * x1 * x2;
+    out.innerHTML = `Area = ½ × ${x1} × ${x2} = <b>${area.toFixed(1)} বর্গ একক</b>`;
+  } else if (mode === 'sas') {
+    const sc = 11, rad = x3 * Math.PI / 180;
+    const B = { x: 240, y: baseY }, C = { x: 240 + x1 * sc, y: baseY };
+    const A = { x: B.x + x2 * sc * Math.cos(rad), y: baseY - x2 * sc * Math.sin(rad) };
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: A.x, y2: baseY, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+    const area = 0.5 * x1 * x2 * Math.sin(rad);
+    const tx = el('text', { x: 340, y: 236, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#dc2626' }, svg);
+    tx.textContent = `উচ্চতা h = b·sin(${x3}°) = ${(x2 * Math.sin(rad)).toFixed(2)}`;
+    out.innerHTML = `Area = ½ × ${x1} × ${x2} × sin(${x3}°) = <b>${area.toFixed(2)} বর্গ একক</b>`;
+  } else if (mode === 'heron') {
+    const a = x1, b = x2, c = x3;
+    if (a + b <= c || b + c <= a || a + c <= b) {
+      const warn = el('text', { x: 340, y: 125, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#dc2626' }, svg);
+      warn.textContent = '⚠️ ত্রিভুজ অসমতা ভাঙছে (দুই বাহুর যোগফল তৃতীয়টির চেয়ে বড় হতে হবে)!';
+      out.textContent = 'বাহুগুলো বদলে বৈধ ত্রিভুজ বানাও!';
+      return;
+    }
+    const s = (a + b + c) / 2;
+    const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+    const h = (2 * area) / a;
+    const cosB = (a*a + c*c - b*b) / (2 * a * c);
+    const sc = 13;
+    const B = { x: 250, y: baseY }, C = { x: 250 + a * sc, y: baseY };
+    const A = { x: B.x + c * cosB * sc, y: baseY - h * sc };
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+    const lb = el('text', { x: 340, y: 236, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    lb.textContent = `বাহু: a=${a}, b=${b}, c=${c} | অর্ধপরিসীমা s = ${s.toFixed(1)}`;
+    out.innerHTML = `s = ${s.toFixed(1)} ⇒ Area = √{${s.toFixed(1)}(${(s-a).toFixed(1)})(${(s-b).toFixed(1)})(${(s-c).toFixed(1)})} = <b>${area.toFixed(2)} বর্গ একক</b>`;
+  } else if (mode === 'eq') {
+    const a = x1, sc = 11, h = (Math.sqrt(3) / 2) * a;
+    const B = { x: 340 - a*sc/2, y: baseY }, C = { x: 340 + a*sc/2, y: baseY }, A = { x: 340, y: baseY - h*sc };
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: 340, y2: baseY, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+    const area = (Math.sqrt(3) / 4) * a * a;
+    const lb = el('text', { x: 340, y: 234, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    lb.textContent = `প্রতিটি বাহু a = ${a}, উচ্চতা h = (√3/2)×${a} = ${h.toFixed(2)}`;
+    out.innerHTML = `Area = (√3 / 4) × ${a}² = ${(a*a/4).toFixed(2)}√3 ≈ <b>${area.toFixed(2)} বর্গ একক</b>`;
+  } else {
+    const a = x1, b = Math.min(x2, 2 * a - 1);
+    const h = Math.sqrt(a*a - (b/2)*(b/2));
+    const sc = 10;
+    const B = { x: 340 - b*sc/2, y: baseY }, C = { x: 340 + b*sc/2, y: baseY }, A = { x: 340, y: baseY - h*sc };
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: 340, y2: baseY, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+    const area = (b / 4) * Math.sqrt(4 * a * a - b * b);
+    const lb = el('text', { x: 340, y: 234, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    lb.textContent = `সমান বাহু a = ${a}, ভূমি b = ${b}, উচ্চতা h = ${h.toFixed(2)}`;
+    out.innerHTML = `Area = (${b}/4)√(4×${a}² − ${b}²) = <b>${area.toFixed(2)} বর্গ একক</b>`;
+  }
+}
+
+L.$('#triTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#triTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  setupMode(b.dataset.m);
+});
+[s1, s2, s3].forEach(s => s.addEventListener('input', drawTri));
+setupMode('right');
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনু. ১৬.১ প্রশ্ন ৩: একটি সমদ্বিবাহু ত্রিভুজের পরিসীমা <span class="m">16</span> মি. এবং সমান বাহু ভূমির <span class="m">5/6</span> অংশ। ত্রিভুজটির ক্ষেত্রফল কত বর্গমি.?',
+    ans: 12,
+    hint: 'ভূমি = 6x, সমান বাহু = 5x ⇒ 6x + 5x + 5x = 16 ⇒ x = 1। তাই ভূমি b = 6, সমান বাহু a = 5 ⇒ (6/4)√(100−36) = 1.5 × 8।',
+    exp: 'ভূমি b = 6 মি., সমান বাহু a = 5 মি. ⇒ ক্ষেত্রফল = (6/4)√(100 − 36) = 1.5 × 8 = 12 বর্গমি.।'
+  },
+  {
+    q: '<b>২.</b> অনু. ১৬.১ প্রশ্ন ৫: একটি সমবাহু ত্রিভুজের প্রতি বাহু <span class="m">2</span> মি. বাড়ালে ক্ষেত্রফল <span class="m">6√3</span> বর্গমি. বেড়ে যায়। ত্রিভুজটির বাহুর দৈর্ঘ্য কত মি.?',
+    ans: 5,
+    hint: '(√3/4){(a+2)² − a²} = 6√3 ⇒ (a+2)² − a² = 24 ⇒ 4a + 4 = 24।',
+    exp: '4a = 20 ⇒ a = 5 মিটার।'
+  },
+  {
+    q: '<b>৩.</b> অনু. ১৬.১ প্রশ্ন ৬: একটি ত্রিভুজের দুই বাহু <span class="m">26</span> মি., <span class="m">28</span> মি. এবং ক্ষেত্রফল <span class="m">182</span> বর্গমি. হলে অন্তর্ভুক্ত কোণ কত ডিগ্রি?',
+    ans: 30,
+    hint: '½ × 26 × 28 × sin θ = 182 ⇒ 364 sin θ = 182 ⇒ sin θ = 1/2।',
+    exp: 'sin θ = 1/2 ⇒ θ = 30°!'
+  }
+], 'solve', 'ত্রিভুজ ক্ষেত্রফল দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ১ (পৃ. ৩২৪): একটি সমবাহু ত্রিভুজের বাহুর দৈর্ঘ্য <span class="m">6</span> সে.মি. হলে এর ক্ষেত্রফল কত বর্গসে.মি.?',
+    ['9√3', '3√3', '4√3', '6√3'],
+    'সঠিক! (√3 / 4) × 6² = (√3 / 4) × 36 = 9√3 বর্গসে.মি.!',
+    'সমবাহু ত্রিভুজের ক্ষেত্রফল = (√3 / 4) a²-এ a = 6 বসাও!'
+  ],
+  [
+    'অনু. ১৬.১ প্রশ্ন ৭: একটি সমদ্বিবাহু ত্রিভুজের সমান বাহু <span class="m">10</span> মি. এবং ক্ষেত্রফল <span class="m">48</span> বর্গমি. হলে ভূমির দৈর্ঘ্য কত মি.?',
+    ['12 মি. অথবা 16 মি.', 'শুধু 12 মি.', 'শুধু 16 মি.', '10 মি.'],
+    'সঠিক! (b/4)√(400 − b²) = 48 ⇒ b²(400 − b²) = 36864 ⇒ (b² − 144)(b² − 256) = 0 ⇒ b = 12 অথবা 16 মি.!',
+    'b = 12 এবং b = 16 দুটো বসিয়েই দেখো: (12/4)√(400−144) = 3×16 = 48 এবং (16/4)√(400−256) = 4×12 = 48!'
+  ],
+  [
+    '<span class="m">7, 8, 9</span> সে.মি. বাহুবিশিষ্ট ত্রিভুজের অর্ধপরিসীমা <span class="m">s</span> কত সে.মি.? (উদাহরণ ৩)',
+    ['12 সে.মি.', '24 সে.মি.', '8 সে.মি.', '15 সে.মি.'],
+    'সঠিক! s = (7 + 8 + 9) / 2 = 24 / 2 = 12 সে.মি. (এবং ক্ষেত্রফল √(12×5×4×3) = √720 ≈ 26.83 বর্গসে.মি.)।',
+    'অর্ধপরিসীমা s = (a + b + c) / 2।'
+  ]
+], 'quiz', 'ত্রিভুজ ক্ষেত্রফল কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'উচ্চতা (√3/2)a এবং ½ × ভূমি × উচ্চতার সম্পর্কটি লিখে বোঝাও!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! পিথাগোরাস থেকে সমবাহু ত্রিভুজের উচ্চতা <span class="m">h = √(a² − a²/4) = (√3/2)a</span>, তাই ক্ষেত্রফল <span class="m">= ½ · a · (√3/2)a = (√3/4)a²</span>!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

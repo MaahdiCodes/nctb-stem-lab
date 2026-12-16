@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ত্রিভুজের বাস্তব সমস্যা ও অনুশীলনী ১৬.১ — অধ্যায় ১৬</title>
+<!--#common-->
+<style>
+  .prob-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .pbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0d9488; color: #115e59;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 150px; accent-color: #0d9488; }
+  .info-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. অনুশীলনী ১৬.১-এর ৩টি বিখ্যাত বোর্ড সিনারিও (পৃ. ২৯৯–৩০১)</h2>
+    <p>বোর্ড পরীক্ষায় অনুশীলনী ১৬.১ থেকে সবচেয়ে বেশি আসে তিনটি চমৎকার জ্যামিতিক সমস্যা:</p>
+    <ul>
+      <li><b>🛣️ দুই রাস্তার দূরত্ব (উদাহরণ ৬ ও অনু. ১৬.১ প্রশ্ন ৮):</b> একটি বিন্দু থেকে দুটি রাস্তা <span class="m">120°</span> বা <span class="m">135°</span> কোণে চলে গেছে! বর্ধিত রাস্তার ওপর লম্ব টেনে সমকোণী ত্রিভুজ বানালেই সরাসরি দূরত্ব <span class="m">BC</span> বের হয়ে আসে!</li>
+      <li><b>🪜 মই সরে যাওয়া (অনু. ১৬.১ প্রশ্ন ২):</b> <span class="m">20</span> মি. মই দেয়াল থেকে <span class="m">x</span> মি. সরালে ওপরের প্রান্ত <span class="m">4</span> মি. নামে ⇒ উচ্চতা <span class="m">16</span> মি. ⇒ <span class="m">x = √(20² − 16²) = <b>12</b></span> মি.!</li>
+      <li><b>📍 সমবাহু ত্রিভুজের অভ্যন্তরে বিন্দু (অনু. ১৬.১ প্রশ্ন ৯ — ভিভিয়ানির উপপাদ্য!):</b> ভেতরের যেকোনো বিন্দু থেকে তিন বাহুর ওপর লম্ব <span class="m">6, 7, 8</span> সে.মি. হলে, তিনটি ছোট ত্রিভুজের ক্ষেত্রফলের সমষ্টি = পুরো ত্রিভুজ! ফলে <b>উচ্চতা <span class="m">h = 6 + 7 + 8 = 21</span> সে.মি.</b> ⇒ বাহু <span class="m">a = 2h/√3 = 42/√3 = <b>14√3 ≈ 24.249</b></span> সে.মি.!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ১৬.১-এর ৩টি বাস্তব সিমুলেটর</h2>
+    <p>নিচের ৩টি সিমুলেটর চালিয়ে স্লাইডার বদলে অঙ্কগুলোর জ্যামিতি চোখের সামনে দেখো!</p>
+
+    <div class="prob-tabs" id="simTabs">
+      <button class="pbtn on" data-m="roads" type="button">🛣️ দুই রাস্তার দূরত্ব (উদা. ৬ / প্র. ৮)</button>
+      <button class="pbtn" data-m="ladder" type="button">🪜 দেয়াল ও মই (প্র. ২)</button>
+      <button class="pbtn" data-m="viviani" type="button">📍 অন্তঃস্থ বিন্দু ও ৩ লম্ব (প্র. ৯)</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#115e59" id="slLbl">দুই রাস্তার মধ্যবর্তী কোণ: <b id="slVal">120°</b></label>
+      <input id="slMain" type="range" min="90" max="150" step="15" value="120">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="appSvg" viewBox="0 0 680 265" width="100%" aria-label="অনুশীলনী ১৬.১ বাস্তব সমস্যা সিমুলেটর"></svg>
+    </div>
+
+    <div class="info-bar" id="infoBar">AB = 50 কি.মি., AC = 40 কি.মি., ∠BAC = 120° ⇒ সরাসরি দূরত্ব BC = 78.1 কি.মি.</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">তিনটি সিমুলেটরই স্লাইডার বদলে পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. উদাহরণ ৭-এর স্মার্ট ক্ষেত্রফল ট্রিক (পৃ. ২৯৯–৩০০)</h2>
+    <div class="callout">
+      <b>সমকোণী <span class="m">ΔABC</span> (<span class="m">∠B = 90°</span>), <span class="m">AB = 15, AC = 25</span> এবং অতিভুজের ওপর লম্ব <span class="m">BD</span>:</b><br>
+      • <span class="m">BC = √(25² − 15²) = <b>20</b></span> সে.মি.।<br>
+      • একই ত্রিভুজের ক্ষেত্রফল দু’ভাবে: <span class="m">½ · AB · BC = ½ · AC · BD ⇒ <b>BD = (15 × 20) / 25 = 12</b></span> সে.মি.!<br>
+      • <span class="m">AD = √(15² − 12²) = 9, CD = 25 − 9 = 16 ⇒ ΔABD : ΔBCD = <b>9 : 16</b></span>!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৬.১)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: অনুশীলনী ১৬.১</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভিভিয়ানির উপপাদ্য (Viviani's Theorem)</summary>
+      <p>অনুশীলনী ১৬.১ প্রশ্ন ৯ হলো ইতালীয় গণিতবিদ ভিনচেঞ্জো ভিভিয়ানির বিখ্যাত উপপাদ্য (১৬৫৯): সমবাহু ত্রিভুজের ভেতরের <b>যেকোনো বিন্দু</b> থেকে তিন বাহুর লম্ব দূরত্বের যোগফল <span class="m">p₁ + p₂ + p₃</span> সর্বদা ধ্রুবক—এবং তা ত্রিভুজটির উচ্চতা <span class="m">h</span>-এর সমান! কারণ <span class="m">½a·p₁ + ½a·p₂ + ½a·p₃ = ½a·h ⇒ p₁ + p₂ + p₃ = h</span>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: ৩টি লম্ব যোগ করলেই উচ্চতা হয় কেন?</h3>
+      <p>সমবাহু ত্রিভুজের ভেতরের একটি বিন্দু থেকে তিন বাহুর ওপর লম্ব <span class="m">6, 7, 8</span> সে.মি. হলে কেন পুরো ত্রিভুজের উচ্চতা ঠিক <span class="m">6 + 7 + 8 = 21</span> সে.মি. হয়? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ভেতরের বিন্দু থেকে শীর্ষগুলো যোগ করলে ৩টি ছোট ত্রিভুজ হয় যাদের সবার ভূমি a, তাই ½a(6+7+8) = ½a·h..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'ত্রিভুজের বাস্তব সমস্যা ও অনুশীলনী ১৬.১',
+  tag: 'অধ্যায় ১৬ · পাঠ ২',
+  color: '#0d9488',
+  maxStars: 4,
+  prev: { href: 'lesson-01-triangle-areas.html', label: 'পাঠ ১: ত্রিভুজের ৫টি ক্ষেত্রফল সূত্র' },
+  next: { href: 'lesson-03-quadrilateral-areas.html', label: 'পাঠ ৩: চতুর্ভুজ ও রাস্তার সমস্যা' }
+});
+
+const svg = L.$('#appSvg'), sl = L.$('#slMain'), slLbl = L.$('#slLbl'), slVal = L.$('#slVal');
+const infoBar = L.$('#infoBar'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let mode = 'roads';
+const seen = new Set(['roads']);
+
+function setMode(m){
+  mode = m;
+  seen.add(m);
+  if (seen.size >= 3) {
+    L.star('lab', 'অনুশীলনী ১৬.১-এর ৩টি সিমুলেটর আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি দুই রাস্তা, মই এবং ভিভিয়ানি উপপাদ্য তিনটিই পরীক্ষা করেছ!';
+  }
+  if (m === 'roads') {
+    slLbl.innerHTML = 'দুই রাস্তার মধ্যবর্তী কোণ: <b id="slVal">120°</b>';
+    sl.min = 90; sl.max = 150; sl.step = 15; sl.value = 120;
+  } else if (m === 'ladder') {
+    slLbl.innerHTML = 'ওপরের প্রান্ত নিচে নামল: <b id="slVal">4 মি.</b>';
+    sl.min = 1; sl.max = 10; sl.step = 1; sl.value = 4;
+  } else {
+    slLbl.innerHTML = 'ভেতরের বিন্দু P-কে ডানে-বামে সরাও: <b id="slVal">কেন্দ্রে</b>';
+    sl.min = -55; sl.max = 55; sl.step = 5; sl.value = 10;
+  }
+  drawApp();
+}
+
+function drawApp(){
+  const val = +sl.value;
+  const vEl = L.$('#slVal');
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'roads') {
+    if (vEl) vEl.textContent = val + '°';
+    // Example 6 style (120°, 50 & 40 km) or Ex 16.1 Q8 (135°, 28 & 20 km)
+    const ab = val === 135 ? 28 : 50, ac = val === 135 ? 20 : 40;
+    const sc = val === 135 ? 5.2 : 3.2;
+    const A = { x: 300, y: 205 }, B = { x: 300 - ab * sc, y: 205 };
+    const extAng = (180 - val) * Math.PI / 180;
+    const C = { x: A.x + ac * sc * Math.cos(extAng), y: A.y - ac * sc * Math.sin(extAng) };
+    const D = { x: C.x, y: A.y };
+    const ad = ac * Math.cos(extAng), cd = ac * Math.sin(extAng);
+    const bc = Math.hypot(ab + ad, cd);
+
+    el('line', { x1: A.x, y1: A.y, x2: D.x + 20, y2: D.y, stroke: '#94a3b8', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.5 }, svg);
+    el('line', { x1: C.x, y1: C.y, x2: D.x, y2: D.y, stroke: '#dc2626', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }, svg);
+    el('line', { x1: B.x, y1: B.y, x2: C.x, y2: C.y, stroke: '#0d9488', 'stroke-width': 3.2 }, svg);
+
+    [{ p: A, l: 'A', dx: 0, dy: 20 }, { p: B, l: 'B', dx: -14, dy: 6 }, { p: C, l: 'C', dx: 12, dy: -8 }, { p: D, l: 'D', dx: 0, dy: 20 }].forEach(o => {
+      el('circle', { cx: o.p.x, cy: o.p.y, r: 4.5, fill: '#0f172a' }, svg);
+      const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+    const cap = el('text', { x: 340, y: 28, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#115e59' }, svg);
+    cap.textContent = `∠BAC = ${val}° ⇒ বহিঃস্থ ∠DAC = ${180 - val}° | AD = ${ad.toFixed(1)}, CD = ${cd.toFixed(1)}`;
+    infoBar.innerHTML = `AB = ${ab}, AC = ${ac} ⇒ সরাসরি দূরত্ব BC = √{(${ab} + ${ad.toFixed(1)})² + (${cd.toFixed(1)})²} = <b>${bc.toFixed(2)} কি.মি.</b>` + (val === 135 ? ' (অনু. ১৬.১ প্রশ্ন ৮!)' : (val === 120 ? ' (উদাহরণ ৬!)' : ''));
+  } else if (mode === 'ladder') {
+    if (vEl) vEl.textContent = val + ' মি.';
+    const Llen = 20, h = Llen - val, x = Math.sqrt(Llen * Llen - h * h);
+    const sc = 9.5, ox = 220, gy = 228;
+    // Wall & floor
+    el('rect', { x: ox - 18, y: 26, width: 18, height: gy - 26, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 1.6 }, svg);
+    el('line', { x1: ox - 30, y1: gy, x2: 520, y2: gy, stroke: '#0f172a', 'stroke-width': 3 }, svg);
+    // Original ladder vertical
+    el('line', { x1: ox + 3, y1: gy - Llen * sc, x2: ox + 3, y2: gy, stroke: '#94a3b8', 'stroke-width': 3, 'stroke-dasharray': '5 4' }, svg);
+    // Slid ladder
+    el('line', { x1: ox, y1: gy - h * sc, x2: ox + x * sc, y2: gy, stroke: '#0d9488', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    // Drop arrow
+    el('line', { x1: ox - 32, y1: gy - Llen * sc, x2: ox - 32, y2: gy - h * sc, stroke: '#dc2626', 'stroke-width': 2.5 }, svg);
+    const dt = el('text', { x: ox - 44, y: gy - (Llen - val/2) * sc + 4, 'text-anchor': 'end', 'font-size': 13.5, 'font-weight': 700, fill: '#dc2626' }, svg);
+    dt.textContent = `−${val} মি.`;
+    const ht = el('text', { x: ox + 12, y: gy - (h/2) * sc, 'font-size': 13.5, 'font-weight': 700, fill: '#0f766e' }, svg);
+    ht.textContent = `h=${h} মি.`;
+    const xt = el('text', { x: ox + (x * sc)/2, y: gy + 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    xt.textContent = `x = ${x.toFixed(2)} মি.`;
+    infoBar.innerHTML = `মই = 20 মি., দেয়ালের উচ্চতা = 20 − ${val} = ${h} মি. ⇒ গোড়া সরাতে হবে x = √(20² − ${h}²) = <b>${x.toFixed(2)} মি.</b>`;
+  } else {
+    if (vEl) vEl.textContent = val === 0 ? 'কেন্দ্রে' : (val > 0 ? `+${val}` : `${val}`);
+    // Equilateral triangle height = 180px (represents 21 cm)
+    const H = 180, side = H * 2 / Math.sqrt(3);
+    const A = { x: 340, y: 34 }, B = { x: 340 - side/2, y: 214 }, C = { x: 340 + side/2, y: 214 };
+    const P = { x: 340 + val * 0.7, y: 145 };
+    // Perpendicular distances to 3 sides
+    const dBot = 214 - P.y;
+    // Line AB: (A.y - B.y)x + (B.x - A.x)y + ...
+    const distLine = (p, q, r) => Math.abs((q.y - p.y)*r.x - (q.x - p.x)*r.y + q.x*p.y - q.y*p.x) / Math.hypot(q.y - p.y, q.x - p.x);
+    const dLeft = distLine(A, B, P), dRight = distLine(A, C, P);
+    const toCm = 21 / H;
+    const c1 = dBot * toCm, c2 = dLeft * toCm, c3 = dRight * toCm;
+
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+    // Connect P to A, B, C lightly
+    [A, B, C].forEach(v => el('line', { x1: P.x, y1: P.y, x2: v.x, y2: v.y, stroke: '#94a3b8', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, svg));
+    // Perpendicular to bottom
+    el('line', { x1: P.x, y1: P.y, x2: P.x, y2: 214, stroke: '#dc2626', 'stroke-width': 2.6 }, svg);
+    // Project onto AB and AC
+    const proj = (p, q, r) => {
+      const dx = q.x - p.x, dy = q.y - p.y;
+      const t = ((r.x - p.x)*dx + (r.y - p.y)*dy) / (dx*dx + dy*dy);
+      return { x: p.x + t*dx, y: p.y + t*dy };
+    };
+    const fL = proj(A, B, P), fR = proj(A, C, P);
+    el('line', { x1: P.x, y1: P.y, x2: fL.x, y2: fL.y, stroke: '#0284c7', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: P.x, y1: P.y, x2: fR.x, y2: fR.y, stroke: '#7c3aed', 'stroke-width': 2.6 }, svg);
+    el('circle', { cx: P.x, cy: P.y, r: 6, fill: '#0f172a' }, svg);
+    const tp = el('text', { x: P.x + 12, y: P.y - 6, 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+    tp.textContent = 'P';
+    const sum = c1 + c2 + c3;
+    infoBar.innerHTML = `তিন লম্ব: ${c1.toFixed(1)} + ${c2.toFixed(1)} + ${c3.toFixed(1)} = <b>${sum.toFixed(1)} সে.মি. (স্থির উচ্চতা h!)</b> ⇒ বাহু a = 2h/√3 = <b>24.25 সে.মি.</b>`;
+  }
+}
+
+L.$('#simTabs').addEventListener('click', e => {
+  const b = e.target.closest('.pbtn');
+  if (!b) return;
+  L.$('#simTabs').querySelectorAll('.pbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  setMode(b.dataset.m);
+});
+sl.addEventListener('input', drawApp);
+setMode('roads');
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনু. ১৬.১ প্রশ্ন ১: একটি সমকোণী ত্রিভুজের অতিভুজ <span class="m">25</span> মি. এবং অপর দুই বাহুর একটি অপরটির <span class="m">3/4</span> অংশ। বড় বাহুটি কত মি.?',
+    ans: 20,
+    hint: 'বাহু দুটি 4x ও 3x হলে (4x)² + (3x)² = 25² ⇒ 25x² = 625 ⇒ x = 5। বড় বাহু = 4x।',
+    exp: 'বাহু দুটি 20 মি. ও 15 মি. (বড়টি 20 মি.)।'
+  },
+  {
+    q: '<b>২.</b> অনু. ১৬.১ প্রশ্ন ২: <span class="m">20</span> মি. লম্বা একটি মই দেয়ালের সাথে খাড়া আছে। গোড়া দেয়াল থেকে কত মি. সরালে ওপরের প্রান্ত <span class="m">4</span> মি. নিচে নামবে?',
+    ans: 12,
+    hint: 'দেয়ালে মইয়ের উচ্চতা হবে 20 − 4 = 16 মি.। এবার √(20² − 16²) বের করো!',
+    exp: '√(400 − 256) = √144 = 12 মিটার।'
+  },
+  {
+    q: '<b>৩.</b> উদাহরণ ৭: সমকোণী <span class="m">ΔABC</span>-এ <span class="m">AB = 15, BC = 20, AC = 25</span>। অতিভুজ <span class="m">AC</span>-এর ওপর অঙ্কিত লম্ব <span class="m">BD</span> কত সে.মি.?',
+    ans: 12,
+    hint: '½ × AC × BD = ½ × AB × BC ⇒ 25 × BD = 15 × 20।',
+    exp: 'BD = 300 / 25 = 12 সে.মি.।'
+  }
+], 'solve', 'অনুশীলনী ১৬.১ দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনু. ১৬.১ প্রশ্ন ৯: একটি সমবাহু ত্রিভুজের অভ্যন্তরস্থ বিন্দু থেকে তিন বাহুর ওপর লম্ব <span class="m">6, 7, 8</span> সে.মি. হলে ত্রিভুজটির উচ্চতা কত সে.মি.?',
+    ['21 সে.মি.', '14 সে.মি.', '42 সে.মি.', '10.5 সে.মি.'],
+    'সঠিক! ভিভিয়ানির উপপাদ্য অনুযায়ী উচ্চতা h = 6 + 7 + 8 = 21 সে.মি. (বাহু ≈ 24.249 সে.মি., ক্ষেত্রফল ≈ 254.611 বর্গসে.মি.)!',
+    'তিনটি লম্বের সরাসরি যোগফলই সমবাহু ত্রিভুজের উচ্চতা!'
+  ],
+  [
+    'অনু. ১৬.১ প্রশ্ন ৪: ত্রিভুজের দুই বাহু <span class="m">25</span> ও <span class="m">27</span> সে.মি. এবং পরিসীমা <span class="m">84</span> সে.মি.। তৃতীয় বাহু কত সে.মি.?',
+    ['32 সে.মি.', '30 সে.মি.', '34 সে.মি.', '28 সে.মি.'],
+    'সঠিক! তৃতীয় বাহু = 84 − (25 + 27) = 84 − 52 = 32 সে.মি. (এবং হেরনের সূত্রে ক্ষেত্রফল ≈ 327.26 বর্গসে.মি.)।',
+    'পরিসীমা 84 থেকে (25 + 27) বিয়োগ করো!'
+  ],
+  [
+    'অনু. ১৬.১ প্রশ্ন ৮: দুটি রাস্তা <span class="m">135°</span> কোণে চলে গেছে। <span class="m">7</span> ও <span class="m">5</span> কি.মি./ঘণ্টা বেগে <span class="m">4</span> ঘণ্টা পর তাদের মধ্যবর্তী সরাসরি দূরত্ব কত কি.মি.?',
+    ['44.44 কি.মি.', '48.00 কি.মি.', '34.41 কি.মি.', '28.28 কি.মি.'],
+    'সঠিক! ৪ ঘণ্টায় পথ 28 ও 20 কি.মি.; বহিঃস্থ কোণ 45° ⇒ √{(28 + 10√2)² + (10√2)²} ≈ 44.44 কি.মি.!',
+    'সিমুলেটরে কোণ 135° সেট করে উত্তরটি মিলিয়ে নাও!'
+  ]
+], 'quiz', 'অনুশীলনী ১৬.১ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'তিনটি ছোট ত্রিভুজের ক্ষেত্রফলের যোগফল = পুরো ত্রিভুজের ক্ষেত্রফল—এভাবে বোঝাও!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 অসাধারণ! <span class="m">½a(6) + ½a(7) + ½a(8) = ½a·h</span>—উভয় পাশ থেকে <span class="m">½a</span> কাটলেই সরাসরি <b><span class="m">h = 6 + 7 + 8 = 21</span></b> সে.মি.!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

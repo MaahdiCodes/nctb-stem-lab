@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: চতুর্ভুজের ক্ষেত্রফল ও রাস্তার সমস্যা — অধ্যায় ১৬</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0d9488; color: #115e59;
+  }
+  .ctrl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .cbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 12px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 13px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0d9488; }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15.5px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. পাঁচটি চতুর্ভুজের সূত্র ও বাগান-রাস্তার <span class="m">±2w</span> কৌশল! (পৃ. ৩০১–৩০৬)</h2>
+    <div class="callout">
+      • <b>আয়তক্ষেত্র:</b> ক্ষেত্রফল <span class="m">= ab</span>, পরিসীমা <span class="m">= 2(a+b)</span>, কর্ণ <span class="m">= √(a² + b²)</span><br>
+      • <b>বর্গক্ষেত্র:</b> ক্ষেত্রফল <span class="m">= a²</span>, পরিসীমা <span class="m">= 4a</span>, কর্ণ <span class="m">= √2 a</span><br>
+      • <b>সামান্তরিক:</b> ক্ষেত্রফল <span class="m">= bh</span> (ভূমি × উচ্চতা) অথবা <b><span class="m">= dh</span></b> (কর্ণ × বিপরীত শীর্ষ থেকে কর্ণের ওপর লম্ব!)<br>
+      • <b>রম্বস:</b> ক্ষেত্রফল <span class="m">= ½ d₁ d₂</span> (এবং কর্ণদ্বয় সমকোণে সমদ্বিখণ্ডিত হওয়ায় বাহু <span class="m">a = √{(d₁/2)² + (d₂/2)²}</span>!)<br>
+      • <b>ট্রাপিজিয়াম:</b> ক্ষেত্রফল <span class="m">= ½ (a + b) h</span> (উদাহরণ ১৪: সমান্তরাল বাহু ৯১, ৫১ ও তির্যক বাহু ৩৭, ১৩ হলে <span class="m">x²+h²=13², (40−x)²+h²=37² ⇒ x=5, h=12 ⇒ Area = 852</span>!)
+    </div>
+    <p><b>🛣️ বাগানের ভেতরে বনাম বাইরে রাস্তা (চওড়া <span class="m">w</span>):</b> চারদিকে রাস্তা থাকলে দৈর্ঘ্য ও প্রস্থ দুই দিকেই কমে বা বাড়ে—তাই <b>ভেতরে রাস্তা ⇒ <span class="m">(L − 2w)(W − 2w)</span></b>, আর <b>বাইরে রাস্তা ⇒ <span class="m">(L + 2w)(W + 2w)</span></b>! আর <b>১ হেক্টর = <span class="m">10,000</span> বর্গমিটার</b> (উদাহরণ ১০)!</p>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: বাগান-পুকুর রাস্তা ও রম্বস-ট্রাপিজিয়াম ক্যালকুলেটর (অনু. ১৬.২)</h2>
+    <p>মোড বেছে নিয়ে স্লাইডার ঘুরিয়ে দেখো বাগানের ভেতরে/বাইরে রাস্তা, রম্বসের কর্ণ-বাহু সম্পর্ক এবং ট্রাপিজিয়ামের ক্ষেত্রফল!</p>
+
+    <div class="mode-tabs" id="quadTabs">
+      <button class="mbtn on" data-m="in" type="button">🏊 ভেতরে পাড়/রাস্তা (অনু. ২–৩)</button>
+      <button class="mbtn" data-m="out" type="button">🛣️ বাইরে রাস্তা (অনু. ৪)</button>
+      <button class="mbtn" data-m="rhomb" type="button">🔷 রম্বস (½ d₁ d₂, উদা. ১৩)</button>
+      <button class="mbtn" data-m="trap" type="button">⏢ ট্রাপিজিয়াম (½(a+b)h)</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="cbox"><label><span id="l1">দৈর্ঘ্য (L)</span><b id="v1">80</b></label><input id="s1" type="range" min="20" max="100" step="2" value="80"></div>
+      <div class="cbox"><label><span id="l2">প্রস্থ (W)</span><b id="v2">60</b></label><input id="s2" type="range" min="20" max="80" step="2" value="60"></div>
+      <div class="cbox" id="bx3"><label><span id="l3">পাড়/রাস্তা (w)</span><b id="v3">4</b></label><input id="s3" type="range" min="1" max="12" step="1" value="4"></div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="quadSvg" viewBox="0 0 680 255" width="100%" aria-label="চতুর্ভুজ ও বাগান-রাস্তা সিমুলেটর"></svg>
+    </div>
+
+    <div class="out-bar" id="quadOut">মোট জমি = 4800, পুকুর = 72×52 = 3744 ⇒ পাড়ের ক্ষেত্রফল = 1056 বর্গমি.!</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৩টি ভিন্ন মোড পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. অনুশীলনী ১৬.২-এর গুরুত্বপূর্ণ সমাধান নোট (পৃ. ৩১০–৩১১)</h2>
+    <ul>
+      <li><b>অনু. ১৬.২ প্রশ্ন ২:</b> <span class="m">80 × 60</span> মি. জমির ভেতরে <span class="m">4</span> মি. পাড় ⇒ পুকুর <span class="m">72 × 52 = 3744</span> ⇒ পাড় <span class="m">= 4800 − 3744 = <b>1056</b></span> বর্গমি.।</li>
+      <li><b>অনু. ১৬.২ প্রশ্ন ৪:</b> বর্গের বাইরে <span class="m">5</span> মি. রাস্তা, রাস্তার ক্ষেত্রফল <span class="m">500 ⇒ (a + 10)² − a² = 500 ⇒ 20a + 100 = 500 ⇒ a = 20</span> ⇒ মাঠ <span class="m">= <b>400</b></span> বর্গমি.!</li>
+      <li><b>অনু. ১৬.২ প্রশ্ন ৫:</b> আয়ত <span class="m">3x · x = 768 ⇒ x = 16</span>, দৈর্ঘ্য <span class="m">48</span>, পরিসীমা <span class="m">128</span> ⇒ বর্গের বাহু <span class="m">32</span> মি. = <span class="m">3200</span> সে.মি. ⇒ <span class="m">40</span> সে.মি. পাথর লাগবে <span class="m">= (3200/40)² = 80² = <b>6400</b></span>টি!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৬.২)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: চতুর্ভুজ ও রাস্তা</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: স্থানাঙ্ক জ্যামিতিতে শুলেস (Shoelace) সূত্র</summary>
+      <p>কোনো চতুর্ভুজ বা বহুভুজের শীর্ষবিন্দুগুলোর স্থানাঙ্ক <span class="m">(x₁, y₁), (x₂, y₂), ...</span> জানা থাকলে উচ্চতা বা কর্ণ না মেপেই সরাসরি ক্ষেত্রফল বের করা যায় <b>শুলেস (Shoelace) নির্ণায়ক সূত্র</b> দিয়ে—যা তুমি উচ্চতর গণিত অধ্যায় ১১-এ শিখবে!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: রাস্তার চওড়া <span class="m">w</span> হলে <span class="m">2w</span> বিয়োগ কেন?</h3>
+      <p>একটি বাগানের ভেতরে চারদিকে <span class="m">4</span> মি. চওড়া রাস্তা থাকলে ভেতরের দৈর্ঘ্য থেকে <span class="m">4</span> না বিয়োগ করে <span class="m">8</span> বিয়োগ করি কেন? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: দৈর্ঘ্যের বাম প্রান্তে ৪ মিটার এবং ডান প্রান্তেও ৪ মিটার রাস্তা থাকায় মোট ২ × ৪ = ৮ মিটার কমে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'চতুর্ভুজের ক্ষেত্রফল ও রাস্তার সমস্যা',
+  tag: 'অধ্যায় ১৬ · পাঠ ৩',
+  color: '#0d9488',
+  maxStars: 4,
+  prev: { href: 'lesson-02-triangle-apps.html', label: 'পাঠ ২: ত্রিভুজের বাস্তব সমস্যা' },
+  next: { href: 'lesson-04-regular-polygons.html', label: 'পাঠ ৪: সুষম বহুভুজ ও যৌগিক ক্ষেত্র' }
+});
+
+const svg = L.$('#quadSvg'), out = L.$('#quadOut'), hintEl = L.$('#labHint');
+const s1 = L.$('#s1'), s2 = L.$('#s2'), s3 = L.$('#s3'), bx3 = L.$('#bx3');
+const l1 = L.$('#l1'), l2 = L.$('#l2'), l3 = L.$('#l3');
+const v1 = L.$('#v1'), v2 = L.$('#v2'), v3 = L.$('#v3');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let mode = 'in';
+const seen = new Set(['in']);
+
+function setMode(m){
+  mode = m; seen.add(m);
+  if (seen.size >= 3) {
+    L.star('lab', 'চতুর্ভুজ ও রাস্তা সিমুলেটর আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি রাস্তা, রম্বস ও ট্রাপিজিয়াম সিমুলেটরগুলো যাচাই করেছ!';
+  }
+  bx3.style.display = m === 'rhomb' ? 'none' : 'block';
+  if (m === 'in') {
+    l1.textContent = 'জমির দৈর্ঘ্য (L)'; s1.min = 30; s1.max = 100; s1.value = 80;
+    l2.textContent = 'জমির প্রস্থ (W)'; s2.min = 20; s2.max = 80; s2.value = 60;
+    l3.textContent = 'ভেতরের পাড় (w)'; s3.min = 1; s3.max = 8; s3.value = 4;
+  } else if (m === 'out') {
+    l1.textContent = 'মাঠের দৈর্ঘ্য (L)'; s1.min = 10; s1.max = 60; s1.value = 20;
+    l2.textContent = 'মাঠের প্রস্থ (W)'; s2.min = 10; s2.max = 60; s2.value = 20;
+    l3.textContent = 'বাইরের রাস্তা (w)'; s3.min = 1; s3.max = 8; s3.value = 5;
+  } else if (m === 'rhomb') {
+    l1.textContent = 'কর্ণ d₁'; s1.min = 6; s1.max = 30; s1.step = 2; s1.value = 10;
+    l2.textContent = 'কর্ণ d₂'; s2.min = 6; s2.max = 30; s2.step = 2; s2.value = 24;
+  } else {
+    l1.textContent = 'নিচের বাহু (a)'; s1.min = 10; s1.max = 40; s1.step = 2; s1.value = 24;
+    l2.textContent = 'ওপরের বাহু (b)'; s2.min = 6; s2.max = 30; s2.step = 2; s2.value = 14;
+    l3.textContent = 'উচ্চতা (h)'; s3.min = 4; s3.max = 20; s3.value = 10;
+  }
+  drawQuad();
+}
+
+function drawQuad(){
+  const a = +s1.value, b = +s2.value, c = +s3.value;
+  v1.textContent = a; v2.textContent = b; v3.textContent = c;
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 255, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'in' || mode === 'out') {
+    const outerL = mode === 'in' ? a : a + 2 * c;
+    const outerW = mode === 'in' ? b : b + 2 * c;
+    const innerL = mode === 'in' ? Math.max(2, a - 2 * c) : a;
+    const innerW = mode === 'in' ? Math.max(2, b - 2 * c) : b;
+    const sc = Math.min(340 / outerL, 175 / outerW);
+    const ow = outerL * sc, oh = outerW * sc;
+    const iw = innerL * sc, ih = innerW * sc;
+    const ox = 340 - ow/2, oy = 128 - oh/2;
+
+    el('rect', { x: ox, y: oy, width: ow, height: oh, fill: '#fde68a', stroke: '#b45309', 'stroke-width': 2.2 }, svg);
+    el('rect', { x: 340 - iw/2, y: 128 - ih/2, width: iw, height: ih, fill: mode === 'in' ? '#bae6fd' : '#bbf7d0', stroke: '#0f766e', 'stroke-width': 2.2 }, svg);
+    const tIn = el('text', { x: 340, y: 132, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+    tIn.textContent = `${innerL} × ${innerW} = ${innerL * innerW}`;
+    const tTop = el('text', { x: 340, y: oy - 8, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#b45309' }, svg);
+    tTop.textContent = `বাইরের মাপ: ${outerL} × ${outerW} = ${outerL * outerW}`;
+    const road = outerL * outerW - innerL * innerW;
+    out.innerHTML = `রাস্তা/পাড়ের ক্ষেত্রফল = (${outerL} × ${outerW}) − (${innerL} × ${innerW}) = <b>${road} বর্গমি.</b>`;
+  } else if (mode === 'rhomb') {
+    const sc = 6.2;
+    const rx = (b * sc) / 2, ry = (a * sc) / 2;
+    const cx = 340, cy = 128;
+    el('polygon', { points: `${cx},${cy-ry} ${cx+rx},${cy} ${cx},${cy+ry} ${cx-rx},${cy}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: cx - rx, y1: cy, x2: cx + rx, y2: cy, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+    el('line', { x1: cx, y1: cy - ry, x2: cx, y2: cy + ry, stroke: '#0284c7', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+    const side = Math.hypot(a/2, b/2);
+    const area = 0.5 * a * b;
+    const tx = el('text', { x: cx, y: 242, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    tx.textContent = `প্রতি বাহু = √(${a/2}² + ${b/2}²) = ${side.toFixed(2)} | পরিসীমা = ${(4*side).toFixed(2)}`;
+    out.innerHTML = `রম্বসের ক্ষেত্রফল = ½ × ${a} × ${b} = <b>${area} বর্গ একক</b>`;
+  } else {
+    const sc = 8;
+    const w1 = a * sc, w2 = b * sc, h = c * sc;
+    const cx = 340, by = 205, ty = by - h;
+    el('polygon', { points: `${cx - w1/2},${by} ${cx + w1/2},${by} ${cx + w2/2},${ty} ${cx - w2/2},${ty}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: cx - w2/2, y1: ty, x2: cx - w2/2, y2: by, stroke: '#dc2626', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+    const area = 0.5 * (a + b) * c;
+    const tx = el('text', { x: cx, y: 235, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    tx.textContent = `a = ${a}, b = ${b}, উচ্চতা h = ${c}`;
+    out.innerHTML = `ট্রাপিজিয়ামের ক্ষেত্রফল = ½ × (${a} + ${b}) × ${c} = <b>${area} বর্গ একক</b>`;
+  }
+}
+
+L.$('#quadTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#quadTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  setMode(b.dataset.m);
+});
+[s1, s2, s3].forEach(s => s.addEventListener('input', drawQuad));
+setMode('in');
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনু. ১৬.২ প্রশ্ন ১: একটি আয়তক্ষেত্রের দৈর্ঘ্য প্রস্থের দ্বিগুণ এবং ক্ষেত্রফল <span class="m">512</span> বর্গমি. হলে এর পরিসীমা কত মি.?',
+    ans: 96,
+    hint: '2x · x = 512 ⇒ x² = 256 ⇒ প্রস্থ x = 16, দৈর্ঘ্য = 32। পরিসীমা = 2(32 + 16)।',
+    exp: 'পরিসীমা = 2 × 48 = 96 মিটার।'
+  },
+  {
+    q: '<b>২.</b> অনু. ১৬.২ প্রশ্ন ৪: একটি বর্গাকার মাঠের বাইরে চারদিকে <span class="m">5</span> মি. চওড়া রাস্তার ক্ষেত্রফল <span class="m">500</span> বর্গমি. হলে মাঠের ক্ষেত্রফল কত বর্গমি.?',
+    ans: 400,
+    hint: '(a + 10)² − a² = 500 ⇒ 20a + 100 = 500 ⇒ a = 20 মি.। মাঠের ক্ষেত্রফল = a²।',
+    exp: 'a = 20 ⇒ মাঠের ক্ষেত্রফল = 20² = 400 বর্গমি.।'
+  },
+  {
+    q: '<b>৩.</b> অনু. ১৬.২ প্রশ্ন ১০: একটি রম্বসের পরিসীমা <span class="m">180</span> সে.মি. এবং ক্ষুদ্রতম কর্ণ <span class="m">54</span> সে.মি. হলে অপর কর্ণ কত সে.মি.?',
+    ans: 72,
+    hint: 'প্রতি বাহু = 180/4 = 45, অর্ধেক কর্ণ = 54/2 = 27 ⇒ অপর অর্ধেক কর্ণ = √(45² − 27²) = 36 ⇒ পুরো কর্ণ = 2 × 36।',
+    exp: 'অপর কর্ণ = 72 সে.মি. (এবং ক্ষেত্রফল = ½ × 54 × 72 = 1944 বর্গসে.মি.)!'
+  }
+], 'solve', 'অনুশীলনী ১৬.২ দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'উদাহরণ ১১: একটি সামান্তরিকের ক্ষেত্রফল <span class="m">120</span> বর্গসে.মি. এবং একটি কর্ণ <span class="m">24</span> সে.মি. হলে ওই কর্ণের বিপরীত শীর্ষ থেকে অঙ্কিত লম্ব কত সে.মি.?',
+    ['5 সে.মি.', '10 সে.মি.', '6 সে.মি.', '2.5 সে.মি.'],
+    'সঠিক! সামান্তরিকের ক্ষেত্রফল = d × h ⇒ 24 × h = 120 ⇒ h = 5 সে.মি.!',
+    'সামান্তরিকের ক্ষেত্রফল = কর্ণ (d) × বিপরীত শীর্ষ থেকে লম্ব (h)!'
+  ],
+  [
+    'অনু. ১৬.২ প্রশ্ন ১১: একটি ট্রাপিজিয়ামের সমান্তরাল বাহুদ্বয়ের অন্তর <span class="m">8</span> সে.মি., লম্ব দূরত্ব <span class="m">24</span> সে.মি. এবং ক্ষেত্রফল <span class="m">312</span> বর্গসে.মি. হলে বাহু দুটি কত?',
+    ['17 সে.মি. ও 9 সে.মি.', '20 সে.মি. ও 12 সে.মি.', '18 সে.মি. ও 10 সে.মি.', '16 সে.মি. ও 8 সে.মি.'],
+    'সঠিক! ½(a + b)×24 = 312 ⇒ a + b = 26 এবং a − b = 8 ⇒ a = 17, b = 9 সে.মি.!',
+    '½(a + b) × 24 = 312 থেকে আগে (a + b) বের করো, তারপর a − b = 8-এর সাথে সমাধান করো!'
+  ],
+  [
+    '১ হেক্টর = কত বর্গমিটার? (উদাহরণ ১০, পৃ. ৩০৪)',
+    ['10,000 বর্গমিটার', '1,000 বর্গমিটার', '1,00,000 বর্গমিটার', '100 বর্গমিটার'],
+    'সঠিক! 1 হেক্টর = 100 মি. × 100 মি. = 10,000 বর্গমিটার।',
+    '১০০ মিটার × ১০০ মিটার = ১ হেক্টর!'
+  ]
+], 'quiz', 'চতুর্ভুজ ও রাস্তা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'উভয় প্রান্তে (বামে ও ডানে) ৪ মি. করে মোট ৮ মি. কমার কথা লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! চারদিকে <span class="m">w</span> চওড়া রাস্তা থাকলে দৈর্ঘ্যের বাম ও ডান উভয় পাশে <span class="m">w</span> করে মোট <span class="m">2w</span> কমে বা বাড়ে!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

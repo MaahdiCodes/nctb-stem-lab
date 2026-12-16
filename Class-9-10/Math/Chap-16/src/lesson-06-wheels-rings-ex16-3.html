@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: চাকার ঘূর্ণন, বৃত্তাকার রাস্তা ও অনুশীলনী ১৬.৩ — অধ্যায় ১৬</title>
+<!--#common-->
+<style>
+  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .tbtn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .tbtn.on, .tbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0d9488; color: #115e59;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #0d9488; }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. চাকা একবার ঘুরলে কত দূর এগোয়? — ঠিক তার পরিধি <span class="m">2πr</span>! (পৃ. ৩১৪–৩১৭)</h2>
+    <p>অনুশীলনী ১৬.৩-এর সবচেয়ে প্রিয় ৩টি বাস্তব সমস্যা একনজরে দেখে নাও:</p>
+    <div class="callout">
+      <b>১. ঘূর্ণায়মান চাকা (উদা. ২৩–২৪, অনু. ১৬.৩ প্রশ্ন ৭):</b><br>
+      চাকা <span class="m">n</span> বার ঘুরলে অতিক্রান্ত দূরত্ব <b><span class="m">D = n × 2πr</span></b> ⇒ ঘূর্ণন সংখ্যা <b><span class="m">n = D / (2πr)</span></b>!<br>
+      <b>২. বৃত্তাকার রাস্তা / রিং (উদা. ২১, অনু. ১৬.৩ প্রশ্ন ৫–৬):</b><br>
+      • রাস্তার ক্ষেত্রফল <b><span class="m">= π(R² − r²)</span></b> (যেখানে <span class="m">R = r + w</span>)।<br>
+      • বাইরের ও ভেতরের পরিধির পার্থক্য <span class="m">2πR − 2πr = <b>2π(R − r) = 2πw</b></span>! (ব্যাসার্ধ না জেনেই চওড়া <span class="m">w = ΔC / (2π)</span> বের হয়ে যায় — প্রশ্ন ৫!)<br>
+      <b>৩. বৃত্তে অন্তর্লিখিত বর্গ (অনু. ১৬.৩ প্রশ্ন ৮, নমুনা ৫-গ):</b><br>
+      বর্গের কর্ণ = বৃত্তের ব্যাস ⇒ <b><span class="m">√2 a = 2r ⇒ a = √2 r</span></b>!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: চাকার ঘূর্ণন, রিং-রোড ও অন্তর্লিখিত বর্গ (অনু. ১৬.৩)</h2>
+    <p>নিচের ৩টি সিমুলেটর চালিয়ে দেখো—চাকা গড়ালে কীভাবে পরিধি মেপে দূরত্ব এগোয়, রিং রাস্তার ক্ষেত্রফল <span class="m">π(R² − r²)</span> এবং বৃত্তের ভেতরের বর্গের কর্ণ = ব্যাস!</p>
+
+    <div class="tab-bar" id="cTabs">
+      <button class="tbtn on" data-m="wheel" type="button">🚲 চাকার ঘূর্ণন (প্র. ৭)</button>
+      <button class="tbtn" data-m="ring" type="button">⭕ বৃত্তাকার রাস্তা (প্র. ৫–৬)</button>
+      <button class="tbtn" data-m="insq" type="button">⬜ বৃত্তে অন্তর্লিখিত বর্গ (প্র. ৮)</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#115e59" id="slLbl">চাকা ঘুরল: <b id="slVal">0 বার</b></label>
+      <input id="slMain" type="range" min="0" max="4" step="0.1" value="1.5">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="wSvg" viewBox="0 0 680 250" width="100%" aria-label="চাকার ঘূর্ণন, রিং রাস্তা ও অন্তর্লিখিত বর্গ ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="wOut">চাকার ব্যাস = 28 সে.মি. (পরিধি = 87.96 সে.মি.) × 1.5 বার = 131.95 সে.মি.</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">তিনটি সিমুলেটরই স্লাইডার বদলে পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. অনুশীলনী ১৬.৩ প্রশ্ন ৯-এর সুন্দর অনুপাত প্রমাণ (পৃ. ৩১৭)</h2>
+    <p><b>প্রশ্ন ৯:</b> একটি বৃত্তের পরিধি একটি সমবাহু ত্রিভুজের পরিসীমার সমান (<span class="m">2πr = 3a ⇒ a = 2πr / 3</span>)। এদের ক্ষেত্রফলের অনুপাত কত?</p>
+    <ul>
+      <li>বৃত্তের ক্ষেত্রফল : সমবাহু ত্রিভুজের ক্ষেত্রফল <span class="m">= πr² : (√3 / 4)(2πr / 3)² = πr² : (√3 · π² r² / 9) = 9 : (√3 π) = <b>3√3 : π</b></span>! (কিংবা ত্রিভুজ : বৃত্ত = <span class="m">π : 3√3</span>!)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৬.৩)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: চাকা, রিং ও অন্তর্লিখিত বর্গ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: পৃথিবীর চারদিকে দড়ি ও <span class="m">2πw</span> প্যারাডক্স!</summary>
+      <p>অনুশীলনী ১৬.৩ প্রশ্ন ৫-এ দেখলে <span class="m">ΔC = 2πw</span>—এটা ব্যাসার্ধ <span class="m">r</span>-এর ওপর একদমই নির্ভর করে না! মানে তুমি একটা মার্বেলের চারদিকে দড়ি ১ মিটার উঁচু করে বাড়ালেও অতিরিক্ত দড়ি লাগবে <span class="m">2π ≈ 6.28</span> মিটার, আর বিশাল পৃথিবীর বিষুবরেখার চারদিকে ১ মিটার উঁচু করে বাড়ালেও অতিরিক্ত দড়ি লাগবে ঠিক সেই একই <b>৬.২৮ মিটার</b>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: ব্যাসার্ধ না জেনেই রাস্তার চওড়া!</h3>
+      <p>অনুশীলনী ১৬.৩ প্রশ্ন ৫-এ বৃত্তাকার মাঠের ব্যাসার্ধ না দিয়ে শুধু বলা হয়েছে বাইরের পরিধি ভেতরের পরিধির চেয়ে <span class="m">44</span> মিটার বড়। তাতেই রাস্তার চওড়া <span class="m">7</span> মিটার বের হয় কীভাবে?</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: 2πR − 2πr = 2π(R − r) = 44, এখানে (R − r)-ই হলো রাস্তার প্রস্থ w..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l6',
+  title: 'চাকার ঘূর্ণন, বৃত্তাকার রাস্তা ও অনুশীলনী ১৬.৩',
+  tag: 'অধ্যায় ১৬ · পাঠ ৬',
+  color: '#0d9488',
+  maxStars: 4,
+  prev: { href: 'lesson-05-circle-arc-sector.html', label: 'পাঠ ৫: বৃত্ত, চাপ ও বৃত্তকলা' },
+  next: { href: 'lesson-07-box-cube.html', label: 'পাঠ ৭: আয়তাকার ঘনবস্তু ও ঘনক' }
+});
+
+const svg = L.$('#wSvg'), sl = L.$('#slMain'), slLbl = L.$('#slLbl');
+const out = L.$('#wOut'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const PI = 3.1416;
+let mode = 'wheel';
+const seen = new Set(['wheel']);
+
+function setMode(m){
+  mode = m; seen.add(m);
+  if (seen.size >= 3) {
+    L.star('lab', 'চাকা, রিং-রোড ও অন্তর্লিখিত বর্গ ল্যাব আয়ত্ত!');
+    hintEl.textContent = '★ অসাধারণ! তুমি অনুশীলনী ১৬.৩-এর তিনটি গুরুত্বপূর্ণ মডেলই দেখেছ!';
+  }
+  if (m === 'wheel') {
+    slLbl.innerHTML = 'চাকার ঘূর্ণন (n): <b id="slVal">1.5 বার</b>';
+    sl.min = 0; sl.max = 3; sl.step = 0.1; sl.value = 1.5;
+  } else if (m === 'ring') {
+    slLbl.innerHTML = 'রাস্তার প্রস্থ (w): <b id="slVal">2 মি.</b>';
+    sl.min = 1; sl.max = 8; sl.step = 0.5; sl.value = 2;
+  } else {
+    slLbl.innerHTML = 'বৃত্তের ব্যাসার্ধ (r): <b id="slVal">35 মি.</b>';
+    sl.min = 10; sl.max = 50; sl.step = 1; sl.value = 35;
+  }
+  drawW();
+}
+
+function drawW(){
+  const v = +sl.value;
+  const vEl = L.$('#slVal');
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 250, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'wheel') {
+    if (vEl) vEl.textContent = v.toFixed(1) + ' বার';
+    const d = 28, r = 14, circ = 2 * PI * r;
+    const dist = v * circ;
+    const gy = 192, Rpx = 38;
+    const startX = 95, cx = startX + v * 155;
+
+    el('line', { x1: 40, y1: gy, x2: 640, y2: gy, stroke: '#0f172a', 'stroke-width': 3 }, svg);
+    // Painted distance ribbon
+    el('line', { x1: startX, y1: gy, x2: cx, y2: gy, stroke: '#0d9488', 'stroke-width': 6 }, svg);
+    // Wheel
+    const wg = el('g', { transform: `translate(${cx},${gy - Rpx}) rotate(${v * 360})` }, svg);
+    el('circle', { cx: 0, cy: 0, r: Rpx, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 4 }, wg);
+    for (let i = 0; i < 4; i++) {
+      const a = i * 45 * Math.PI / 180;
+      el('line', { x1: -Rpx*Math.cos(a), y1: -Rpx*Math.sin(a), x2: Rpx*Math.cos(a), y2: Rpx*Math.sin(a), stroke: '#0f766e', 'stroke-width': 1.6 }, wg);
+    }
+    el('circle', { cx: 0, cy: Rpx - 5, r: 5, fill: '#e11d48' }, wg); // red valve marker
+    const lb = el('text', { x: (startX + cx)/2, y: gy + 24, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    lb.textContent = `অতিক্রান্ত পথ = ${dist.toFixed(1)} সে.মি.`;
+    out.innerHTML = `ব্যাস = 28 সে.মি. (পরিধি = ${circ.toFixed(2)} সে.মি.) × ${v.toFixed(1)} বার = <b>${dist.toFixed(2)} সে.মি.</b>`;
+  } else if (mode === 'ring') {
+    if (vEl) vEl.textContent = v + ' মি.';
+    const r = 13, R = r + v; // Ex 16.3 Q6: park diameter 26 -> r=13, w=2 -> R=15
+    const cx = 230, cy = 126, sc = 4.6;
+    el('circle', { cx, cy, r: R * sc, fill: '#fde68a', stroke: '#b45309', 'stroke-width': 2.2 }, svg);
+    el('circle', { cx, cy, r: r * sc, fill: '#bbf7d0', stroke: '#047857', 'stroke-width': 2.2 }, svg);
+    el('circle', { cx, cy, r: 3.5, fill: '#0f172a' }, svg);
+    const area = PI * (R*R - r*r);
+    const dC = 2 * PI * v;
+    const rx = 375;
+    el('rect', { x: rx, y: 34, width: 280, height: 184, rx: 14, fill: '#fff', stroke: '#99f6e4', 'stroke-width': 1.8 }, svg);
+    [
+      { t: `ভেতরের ব্যাসার্ধ r = ${r} মি.`, c: '#047857', y: 66 },
+      { t: `বাইরের ব্যাসার্ধ R = ${R.toFixed(1)} মি.`, c: '#b45309', y: 98 },
+      { t: `পরিধির পার্থক্য 2πw = ${dC.toFixed(2)} মি.`, c: '#334155', y: 132 },
+      { t: `রাস্তা = π(R² − r²) = ${area.toFixed(2)} বর্গমি.`, c: '#0f766e', b: true, y: 174 }
+    ].forEach(o => {
+      const t = el('text', { x: rx + 14, y: o.y, 'font-size': 14, 'font-weight': o.b ? 700 : 600, fill: o.c }, svg);
+      t.textContent = o.t;
+    });
+    out.innerHTML = `বৃত্তাকার রাস্তার ক্ষেত্রফল = 3.1416 × (${R.toFixed(1)}² − ${r}²) = <b>${area.toFixed(2)} বর্গমি.</b>` + (v === 2 ? ' (অনু. ১৬.৩ প্রশ্ন ৬!)' : '');
+  } else {
+    if (vEl) vEl.textContent = v + ' মি.';
+    const cx = 230, cy = 126, Rpx = 86;
+    const halfSide = Rpx / Math.SQRT2;
+    el('circle', { cx, cy, r: Rpx, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.5 }, svg);
+    el('rect', { x: cx - halfSide, y: cy - halfSide, width: 2 * halfSide, height: 2 * halfSide, fill: '#fef9c3', stroke: '#a16207', 'stroke-width': 2.5 }, svg);
+    el('line', { x1: cx - halfSide, y1: cy - halfSide, x2: cx + halfSide, y2: cy + halfSide, stroke: '#dc2626', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+    const a = v * Math.SQRT2;
+    const circ = 2 * PI * v;
+    const rx = 375;
+    el('rect', { x: rx, y: 34, width: 280, height: 184, rx: 14, fill: '#fff', stroke: '#99f6e4', 'stroke-width': 1.8 }, svg);
+    [
+      { t: `বৃত্তের ব্যাসার্ধ r = ${v} মি.`, c: '#0f766e', y: 66 },
+      { t: `পরিধি = 2πr ≈ ${circ.toFixed(1)} মি.`, c: '#334155', y: 98 },
+      { t: `বর্গের কর্ণ = ব্যাস = 2r = ${2*v} মি.`, c: '#dc2626', y: 132 },
+      { t: `বর্গের বাহু a = √2 r = ${a.toFixed(2)} মি.`, c: '#a16207', b: true, y: 172 }
+    ].forEach(o => {
+      const t = el('text', { x: rx + 14, y: o.y, 'font-size': 14, 'font-weight': o.b ? 700 : 600, fill: o.c }, svg);
+      t.textContent = o.t;
+    });
+    out.innerHTML = `বর্গের কর্ণ = 2r ⇒ বাহু a = √2 × ${v} = <b>${a.toFixed(2)} মি.</b>` + (v === 35 ? ' (অনু. ১৬.৩ প্রশ্ন ৮ ≈ 49.5 মি.!)' : '');
+  }
+}
+
+L.$('#cTabs').addEventListener('click', e => {
+  const b = e.target.closest('.tbtn');
+  if (!b) return;
+  L.$('#cTabs').querySelectorAll('.tbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  setMode(b.dataset.m);
+});
+sl.addEventListener('input', drawW);
+setMode('wheel');
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনু. ১৬.৩ প্রশ্ন ৫: একটি বৃত্তাকার রাস্তার বাইরের পরিধি ভেতরের পরিধি অপেক্ষা <span class="m">44</span> মি. বড়। রাস্তাটির প্রস্থ কত মি.? (দশমিকের পর ১ ঘর বা পূর্ণসংখ্যা)',
+    ans: 7,
+    tol: 0.05,
+    hint: '2π(R − r) = 44 ⇒ প্রস্থ w = R − r = 44 / (2 × 3.1416)।',
+    exp: 'w = 44 / 6.2832 ≈ 7.003 মি. (≈ 7 মি.)!'
+  },
+  {
+    q: '<b>২.</b> অনু. ১৬.৩ প্রশ্ন ৬: একটি বৃত্তাকার পার্কের ব্যাস <span class="m">26</span> মি. এবং বাইরে <span class="m">2</span> মি. চওড়া পথ আছে। পথটির ক্ষেত্রফল কত বর্গমি.? (দশমিকের পর ২ ঘর)',
+    ans: 175.93,
+    tol: 0.08,
+    hint: 'r = 13, R = 13 + 2 = 15। ক্ষেত্রফল = 3.1416 × (15² − 13²) = 3.1416 × 56।',
+    exp: '3.1416 × 56 ≈ 175.93 বর্গমি.।'
+  },
+  {
+    q: '<b>৩.</b> অনু. ১৬.৩ প্রশ্ন ৭: গাড়ির সামনের চাকার ব্যাস <span class="m">28</span> সে.মি. এবং পিছনের চাকার ব্যাস <span class="m">35</span> সে.মি.। <span class="m">88</span> মি. (= <span class="m">8800</span> সে.মি.) যেতে সামনের চাকা পিছনের চাকার চেয়ে কত পূর্ণসংখ্যক বার বেশি ঘুরবে?',
+    ans: 20,
+    hint: 'সামনের চাকা: 8800 / (3.1416×28) ≈ 100 বার; পিছনের চাকা: 8800 / (3.1416×35) ≈ 80 বার। পার্থক্য = 100 − 80।',
+    exp: '100 − 80 = 20 বার!'
+  }
+], 'solve', 'অনুশীলনী ১৬.৩ দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনু. ১৬.৩ প্রশ্ন ২: প্রতি মিনিটে <span class="m">66</span> মি. বেগে <span class="m">1½</span> মিনিটে একটি ঘোড়া বৃত্তাকার মাঠ ঘুরে এলো। মাঠটির ব্যাস কত মি.?',
+    ['31.513 মি.', '15.756 মি.', '99 মি.', '63.026 মি.'],
+    'সঠিক! পরিধি 2πr = πd = 66 × 1.5 = 99 মি. ⇒ ব্যাস d = 99 / 3.1416 ≈ 31.513 মি.!',
+    'পরিধি = বেগ × সময় = 66 × 1.5 = 99 মি.। এবার ব্যাস = পরিধি / π বের করো!'
+  ],
+  [
+    'অনু. ১৬.৩ প্রশ্ন ৯: একটি বৃত্তের পরিধি ও একটি সমবাহু ত্রিভুজের পরিসীমা সমান হলে এদের ক্ষেত্রফলের অনুপাত কত?',
+    ['3√3 : π', 'π : 4', '4 : π', '√3 : 2π'],
+    'সঠিক! 2πr = 3a ⇒ a = 2πr/3। অনুপাত πr² : (√3/4)(2πr/3)² = 3√3 : π!',
+    '2πr = 3a থেকে a-এর মান সমবাহু ত্রিভুজের ক্ষেত্রফল (√3/4)a²-এ বসিয়ে πr²-এর সাথে অনুপাত নাও!'
+  ],
+  [
+    'একটি বৃত্তের ব্যাস <span class="m">10</span> সে.মি.। ওই বৃত্তে অন্তর্লিখিত বর্গের ক্ষেত্রফল কত বর্গসে.মি.?',
+    ['50 বর্গসে.মি.', '100 বর্গসে.মি.', '25 বর্গসে.মি.', '78.54 বর্গসে.মি.'],
+    'সঠিক! বর্গের কর্ণ d = ব্যাস = 10 ⇒ বর্গের ক্ষেত্রফল = ½ d² = ½ × 100 = 50 বর্গসে.মি.!',
+    'বর্গের কর্ণ d = 10 হলে ক্ষেত্রফল = ½ d²!'
+  ]
+], 'quiz', 'অনুশীলনী ১৬.৩ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = '2π(R − r) = 44 থেকে R − r (প্রস্থ) বের করার যুক্তিটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! <span class="m">2πR − 2πr = 2π(R − r) = 44</span>; এখানে <span class="m">(R − r)</span>-ই রাস্তার প্রস্থ, তাই আলাদা করে <span class="m">R</span> বা <span class="m">r</span> না জেনেই <span class="m">44/(2π) ≈ 7</span> মি. পাওয়া যায়!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৭: আয়তাকার ঘনবস্তু ও ঘনক — ৩ডি আনফোল্ডার — অধ্যায় ১৬</title>
+<!--#common-->
+<style>
+  .ctrl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .cbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 12px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 13px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0d9488; }
+  .stat-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .st { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 11px; text-align: center; }
+  .st .lb { font: 700 12.5px 'Hind Siliguri', sans-serif; color: #64748b; }
+  .st .vl { font: 700 18.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f766e; margin-top: 3px; }
+  @media (max-width: 640px) { .ctrl-grid, .stat-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. একটা জুতার বাক্স খুলে বিছিয়ে দিলেই ৬টি তল চোখের সামনে! (পৃ. ৩১৮–৩২০)</h2>
+    <p>আয়তাকার ঘনবস্তুর দৈর্ঘ্য <span class="m">a</span>, প্রস্থ <span class="m">b</span>, উচ্চতা <span class="m">c</span>। এর বিপরীত তলগুলো জোড়ায় জোড়ায় সমান (মোট ৩ জোড়া = ৬টি আয়তাকার তল)। আর দুইবার পিথাগোরাস প্রয়োগ করলে মেঝের কর্ণ <span class="m">√(a²+b²)</span> থেকে ৩ডি কর্ণ হয় <b><span class="m">√(a² + b² + c²)</span></b>!</p>
+    <div class="callout">
+      <b>📦 আয়তাকার ঘনবস্তু (<span class="m">a, b, c</span>):</b><br>
+      • সমগ্রতলের ক্ষেত্রফল <span class="m">= <b>2(ab + bc + ca)</b></span> &nbsp;|&nbsp; আয়তন <span class="m">= <b>abc</b></span> &nbsp;|&nbsp; কর্ণ <span class="m">= <b>√(a² + b² + c²)</b></span><br><br>
+      <b>🎲 ঘনক (Cube, <span class="m">a = b = c</span>):</b><br>
+      • সমগ্রতলের ক্ষেত্রফল <span class="m">= <b>6a²</b></span> &nbsp;|&nbsp; আয়তন <span class="m">= <b>a³</b></span> &nbsp;|&nbsp; পৃষ্ঠতলের কর্ণ <span class="m">= <b>√2 a</b></span> &nbsp;|&nbsp; ঘনকের কর্ণ <span class="m">= <b>√3 a</b></span>!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ৩ডি ঘনবস্তু ↔ সমতল জাল (Net Unfolder)</h2>
+    <p>দৈর্ঘ্য <span class="m">a</span>, প্রস্থ <span class="m">b</span> ও উচ্চতা <span class="m">c</span> বদলাও (তিনটি সমান করে ঘনকও বানাও!), আর <b>“📂 ৬টি তল খুলে দেখাও”</b> চেপে ৩ডি বাক্স ও তার ৬-তলের সমতল জাল পাশাপাশি দেখো!</p>
+
+    <div class="ctrl-grid">
+      <div class="cbox"><label><span>দৈর্ঘ্য (<span class="m">a</span>)</span><b id="vA">16</b></label><input id="slA" type="range" min="4" max="24" step="1" value="16"></div>
+      <div class="cbox"><label><span>প্রস্থ (<span class="m">b</span>)</span><b id="vB">12</b></label><input id="slB" type="range" min="4" max="20" step="1" value="12"></div>
+      <div class="cbox"><label><span>উচ্চতা (<span class="m">c</span>)</span><b id="vC">4.5</b></label><input id="slC" type="range" min="3" max="16" step="0.5" value="4.5"></div>
+    </div>
+
+    <div class="row" style="justify-content:center;gap:10px;margin:8px 0">
+      <button class="btn" id="unfoldBtn" type="button">📂 ৬টি তল খুলে দেখাও (Net)</button>
+      <button class="btn ghost" id="cubeBtn" type="button">🎲 ঘনক বানাও (8×8×8)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="boxSvg" viewBox="0 0 680 265" width="100%" aria-label="আয়তাকার ঘনবস্তু ও ঘনক ৩ডি আনফোল্ডার"></svg>
+    </div>
+
+    <div class="stat-3">
+      <div class="st"><div class="lb">সমগ্রতল 2(ab+bc+ca)</div><div class="vl" id="oSA">636</div></div>
+      <div class="st"><div class="lb">আয়তন (abc)</div><div class="vl" id="oVol">864</div></div>
+      <div class="st" style="border-color:#0d9488;background:#f0fdfa"><div class="lb">৩ডি কর্ণ √(a²+b²+c²)</div><div class="vl" id="oDiag">20.50</div></div>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">বাক্সটি খুলে (Net) দেখো এবং ঘনক মোডটিও পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. বোর্ডের ৩টি ফেভারিট অঙ্ক (উদাহরণ ২৯, ৩১, ৩২ ও অনু. ১৬.৪ প্রশ্ন ৪–৭)</h2>
+    <ul>
+      <li><b>🧱 ঢাকনাসহ কাঠের বাক্সের পুরুত্ব (উদা. ৩১ ও অনু. ১৬.৪ প্রশ্ন ৬):</b> বাইরের মাপ <span class="m">8, 6, 4</span> সে.মি. ও কাঠের পুরুত্ব <span class="m">x</span> হলে ভেতরের মাপ হবে <span class="m">(8−2x), (6−2x), (4−2x)</span> (৬ দিকেই কাঠ থাকায় <span class="m">−2x</span>!)। সমীকরণ <span class="m">2(ab+bc+ca) = 88</span> সমাধান করে <b><span class="m">x = 1</span> সে.মি.</b>!</li>
+      <li><b>🎲 ৩টি ঘনক গলিয়ে ১টি বড় ঘনক (পৃ. ৩২০ কাজ):</b> <span class="m">3, 4, 5</span> সে.মি. ধারের ঘনক গলালে মোট আয়তন <span class="m">= 3³ + 4³ + 5³ = 27 + 64 + 125 = <b>216 = 6³</b></span> ⇒ নতুন ঘনকের ধার <b><span class="m">6</span> সে.মি.</b>!</li>
+      <li><b>🧱 দেয়াল বানাতে ইটের সংখ্যা (অনু. ১৬.৪ প্রশ্ন ৭):</b> সব একক সে.মি.-এ নাও (<span class="m">2500 × 600 × 30</span>) ÷ একটি ইটের আয়তন (<span class="m">10 × 5 × 3</span>) = <b><span class="m">3,00,000</span>টি ইট</b>!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৬.৪ প্রশ্ন ৩–৭ ও উদাহরণ ৩২)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: আয়তাকার ঘনবস্তু ও ঘনক</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভেক্টরের মান <span class="m">|v| = √(x² + y² + z²)</span></summary>
+      <p>একাদশ-দ্বাদশ শ্রেণির পদার্থবিজ্ঞান ও গণিতের ৩ডি ভেক্টর <span class="m">v = aî + bĵ + ck̂</span>-এর দৈর্ঘ্য (মান) হলো ঠিক এই আয়তাকার ঘনবস্তুর ৩ডি কর্ণ <b><span class="m">√(a² + b² + c²)</span></b>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: ঘনকের পৃষ্ঠতলের কর্ণ <span class="m">√2 a</span>, কিন্তু ঘনকের কর্ণ <span class="m">√3 a</span> কেন?</h3>
+      <p>তোমার বন্ধুকে এক লাইনে বোঝাও—ঘনকের একটি তলের কর্ণ ও পুরো ঘনকের ভেতরের কর্ণের মধ্যে <span class="m">√2</span> আর <span class="m">√3</span>-এর পার্থক্য কেন?</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: পৃষ্ঠতলের কর্ণ ২টি ধারের বর্গমূল √(a²+a²)=√2 a, আর ঘনকের কর্ণ ৩টি ধারের বর্গমূল √(a²+a²+a²)=√3 a..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l7',
+  title: 'আয়তাকার ঘনবস্তু ও ঘনক (৩ডি আনফোল্ডার)',
+  tag: 'অধ্যায় ১৬ · পাঠ ৭',
+  color: '#0d9488',
+  maxStars: 4,
+  prev: { href: 'lesson-06-wheels-rings-ex16-3.html', label: 'পাঠ ৬: চাকার ঘূর্ণন ও অনু. ১৬.৩' },
+  next: { href: 'lesson-08-cylinder-solids.html', label: 'পাঠ ৮: সিলিন্ডার ও অনু. ১৬.৪' }
+});
+
+const svg = L.$('#boxSvg');
+const slA = L.$('#slA'), slB = L.$('#slB'), slC = L.$('#slC');
+const vA = L.$('#vA'), vB = L.$('#vB'), vC = L.$('#vC');
+const oSA = L.$('#oSA'), oVol = L.$('#oVol'), oDiag = L.$('#oDiag'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let showNet = false, didNet = false, didCube = false;
+function checkStar(){
+  if (didNet && didCube) {
+    L.star('lab', '৩ডি ঘনবস্তু ও ঘনক আনফোল্ডার আয়ত্ত!');
+    hintEl.textContent = '★ অসাধারণ! তুমি ঘনবস্তুর ৬-তলের সমতল জাল ও ঘনক দুটিই দেখেছ!';
+  }
+}
+
+function drawBox(){
+  const a = +slA.value, b = +slB.value, c = +slC.value;
+  vA.textContent = a; vB.textContent = b; vC.textContent = c;
+  const sa = 2 * (a*b + b*c + c*a);
+  const vol = a * b * c;
+  const diag = Math.sqrt(a*a + b*b + c*c);
+  oSA.textContent = sa.toFixed(1).replace(/\.0$/, '');
+  oVol.textContent = vol.toFixed(1).replace(/\.0$/, '');
+  oDiag.textContent = diag.toFixed(2);
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (!showNet) {
+    // Isometric-like 3D projection
+    const sc = Math.min(180 / Math.max(a, 10), 95 / Math.max(c, 8), 115 / Math.max(b, 8));
+    const W = a * sc, H = c * sc, Dx = b * sc * 0.52, Dy = b * sc * 0.34;
+    const x0 = 260 - (W + Dx) / 2, y0 = 150 + H / 2;
+
+    // Back hidden lines
+    const A = { x: x0, y: y0 }, B = { x: x0 + W, y: y0 }, G = { x: x0 + W, y: y0 - H }, Hpt = { x: x0, y: y0 - H };
+    const D = { x: x0 + Dx, y: y0 - Dy }, C = { x: x0 + W + Dx, y: y0 - Dy }, F = { x: x0 + W + Dx, y: y0 - H - Dy }, E = { x: x0 + Dx, y: y0 - H - Dy };
+
+    // Front face (a x c)
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${G.x},${G.y} ${Hpt.x},${Hpt.y}`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.2 }, svg);
+    // Top face (a x b)
+    el('polygon', { points: `${Hpt.x},${Hpt.y} ${G.x},${G.y} ${F.x},${F.y} ${E.x},${E.y}`, fill: '#99f6e4', stroke: '#0f766e', 'stroke-width': 2.2 }, svg);
+    // Right face (b x c)
+    el('polygon', { points: `${B.x},${B.y} ${C.x},${C.y} ${F.x},${F.y} ${G.x},${G.y}`, fill: '#5eead4', stroke: '#0f766e', 'stroke-width': 2.2 }, svg);
+    // Hidden floor diagonal AC and 3D space diagonal AF
+    el('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: '#64748b', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: F.x, y2: F.y, stroke: '#dc2626', 'stroke-width': 2.8, 'stroke-dasharray': '6 3' }, svg);
+
+    const lbls = [
+      { x: (A.x + B.x)/2, y: A.y + 18, t: `a = ${a}`, c: '#0f766e' },
+      { x: (B.x + C.x)/2 + 16, y: (B.y + C.y)/2 + 12, t: `b = ${b}`, c: '#0f766e' },
+      { x: A.x - 24, y: (A.y + Hpt.y)/2, t: `c = ${c}`, c: '#0f766e' }
+    ];
+    lbls.forEach(o => {
+      const tx = el('text', { x: o.x, y: o.y, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: o.c }, svg);
+      tx.textContent = o.t;
+    });
+
+    // Right card
+    const rx = 440;
+    el('rect', { x: rx, y: 34, width: 218, height: 196, rx: 14, fill: '#fff', stroke: '#99f6e4', 'stroke-width': 1.8 }, svg);
+    const isCube = (a === b && b === c);
+    [
+      { t: isCube ? '🎲 এটি একটি নিখুঁত ঘনক!' : '📦 আয়তাকার ঘনবস্তু', c: '#0f766e', b: true, y: 64 },
+      { t: `তলের জোড়া: ab=${a*b}`, c: '#334155', y: 98 },
+      { t: `bc=${(b*c).toFixed(1)}, ca=${(c*a).toFixed(1)}`, c: '#334155', y: 126 },
+      { t: `লাল ৩ডি কর্ণ = ${diag.toFixed(2)}`, c: '#dc2626', b: true, y: 162 },
+      { t: isCube ? `√3 × ${a} = ${(Math.sqrt(3)*a).toFixed(2)} ✓` : `√(${a}²+${b}²+${c}²)`, c: '#047857', y: 194 }
+    ].forEach(o => {
+      const tx = el('text', { x: rx + 14, y: o.y, 'font-size': 13.5, 'font-weight': o.b ? 700 : 600, fill: o.c }, svg);
+      tx.textContent = o.t;
+    });
+  } else {
+    // Flat 6-face net layout!
+    const totalW = 2 * a + 2 * b, totalH = 2 * b + c;
+    const sc = Math.min(580 / totalW, 185 / totalH);
+    const wa = a * sc, wb = b * sc, wc = c * sc;
+    const sx = 340 - (2 * wa + 2 * wb) / 2, sy = 135 - wc / 2;
+
+    const faces = [
+      { x: sx, y: sy, w: wa, h: wc, bg: '#ccfbf1', lb: `ac (${(a*c).toFixed(0)})` },
+      { x: sx + wa, y: sy, w: wb, h: wc, bg: '#fef08a', lb: `bc (${(b*c).toFixed(0)})` },
+      { x: sx + wa + wb, y: sy, w: wa, h: wc, bg: '#ccfbf1', lb: `ac (${(a*c).toFixed(0)})` },
+      { x: sx + 2*wa + wb, y: sy, w: wb, h: wc, bg: '#fef08a', lb: `bc (${(b*c).toFixed(0)})` },
+      { x: sx, y: sy - wb, w: wa, h: wb, bg: '#bae6fd', lb: `ab (${(a*b).toFixed(0)})` },
+      { x: sx, y: sy + wc, w: wa, h: wb, bg: '#bae6fd', lb: `ab (${(a*b).toFixed(0)})` }
+    ];
+    faces.forEach(f => {
+      el('rect', { x: f.x, y: f.y, width: f.w, height: f.h, fill: f.bg, stroke: '#0f766e', 'stroke-width': 2 }, svg);
+      const t = el('text', { x: f.x + f.w/2, y: f.y + f.h/2 + 4, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = f.lb;
+    });
+    const cap = el('text', { x: 340, y: 252, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    cap.textContent = `৬টি তল খুলে দেখা গেল: ২টি নীল (ab) + ২টি সবুজ (ac) + ২টি হলুদ (bc) = ${sa.toFixed(1)}!`;
+  }
+}
+
+[slA, slB, slC].forEach(s => s.addEventListener('input', drawBox));
+L.$('#unfoldBtn').addEventListener('click', () => {
+  showNet = !showNet; didNet = true;
+  L.$('#unfoldBtn').textContent = showNet ? '📦 ৩ডি বাক্সে ভাঁজ করো' : '📂 ৬টি তল খুলে দেখাও (Net)';
+  L.pop();
+  drawBox();
+  checkStar();
+});
+L.$('#cubeBtn').addEventListener('click', () => {
+  slA.value = 8; slB.value = 8; slC.value = 8; didCube = true;
+  L.pop();
+  drawBox();
+  checkStar();
+});
+drawBox();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনু. ১৬.৪ প্রশ্ন ৩: একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য <span class="m">16</span> মি., প্রস্থ <span class="m">12</span> মি. ও উচ্চতা <span class="m">4.5</span> মি.। এর সমগ্রতলের ক্ষেত্রফল কত বর্গমি.?',
+    ans: 636,
+    hint: '2(16×12 + 12×4.5 + 4.5×16) = 2(192 + 54 + 72) = 2 × 318।',
+    exp: 'সমগ্রতল = 636 বর্গমি. (আয়তন = 864 ঘনমি., কর্ণ = 20.5 মি.)!'
+  },
+  {
+    q: '<b>২.</b> উদাহরণ ৩২: কোনো ঘনকের পৃষ্ঠতলের কর্ণের দৈর্ঘ্য <span class="m">8√2</span> সে.মি. হলে এর আয়তন কত ঘনসে.মি.?',
+    ans: 512,
+    hint: 'পৃষ্ঠতলের কর্ণ √2 a = 8√2 ⇒ ধার a = 8 সে.মি.। আয়তন = a³।',
+    exp: 'a = 8 ⇒ আয়তন = 8³ = 512 ঘনসে.মি.!'
+  },
+  {
+    q: '<b>৩.</b> নমুনা সৃজনশীল ৫(ক): একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য <span class="m">5</span> সে.মি., প্রস্থ <span class="m">4</span> সে.মি. এবং কর্ণ <span class="m">5√2</span> সে.মি. হলে এর উচ্চতা কত সে.মি.?',
+    ans: 3,
+    hint: '5² + 4² + c² = (5√2)² = 50 ⇒ 25 + 16 + c² = 50 ⇒ c² = 9।',
+    exp: 'c = √9 = 3 সে.মি.!'
+  }
+], 'solve', 'ঘনবস্তু ও ঘনক গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনু. ১৬.৪ প্রশ্ন ৬: একটি কাঠের বাক্সের বাইরের মাপ <span class="m">8, 6, 4</span> সে.মি. এবং ভেতরের সমগ্রতল <span class="m">88</span> বর্গসে.মি. হলে কাঠের পুরুত্ব কত সে.মি.?',
+    ['1 সে.মি.', '2 সে.মি.', '0.5 সে.মি.', '1.5 সে.মি.'],
+    'সঠিক! x = 1 বসালে ভেতরের মাপ 6, 4, 2 ⇒ 2(24 + 8 + 12) = 2 × 44 = 88 বর্গসে.মি. হুবহু মেলে!',
+    'অপশনগুলো বসিয়ে (8−2x), (6−2x), (4−2x)-এর সমগ্রতল 88 হয় কিনা যাচাই করো!'
+  ],
+  [
+    'নমুনা প্রশ্ন ৬-গ: একটি ঘনকের সমগ্রতলের ক্ষেত্রফল <span class="m">2400</span> বর্গসে.মি. হলে এর কর্ণের দৈর্ঘ্য কত সে.মি.?',
+    ['20√3 (≈ 34.64)', '20√2 (≈ 28.28)', '20', '40√3'],
+    'সঠিক! 6a² = 2400 ⇒ a² = 400 ⇒ a = 20 ⇒ কর্ণ = √3 a = 20√3 ≈ 34.64 সে.মি.!',
+    '6a² = 2400 থেকে আগে a বের করো, তারপর √3 গুণ করো!'
+  ],
+  [
+    '<span class="m">3, 4, 5</span> সে.মি. ধারের ৩টি ধাতব ঘনক গলিয়ে ১টি নতুন ঘনক বানালে নতুন ঘনকের ধার কত সে.মি.? (পৃ. ৩২০ কাজ)',
+    ['6 সে.মি.', '12 সে.মি.', '7 সে.মি.', '9 সে.মি.'],
+    'সঠিক! 3³ + 4³ + 5³ = 27 + 64 + 125 = 216 = 6³ ⇒ নতুন ঘনকের ধার 6 সে.মি.!',
+    'তিনটির আয়তন a³ যোগ করে তার ঘনমূল নাও!'
+  ]
+], 'quiz', 'ঘনবস্তু ও ঘনক কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'দুই ধারের বর্গমূল বনাম তিন ধারের বর্গমূলের পার্থক্যটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! পৃষ্ঠতল দ্বিমাত্রিক (২টি ধার: <span class="m">√(a²+a²) = √2 a</span>), আর ঘনকের কর্ণ ত্রিমাত্রিক (৩টি ধার: <span class="m">√(a²+a²+a²) = √3 a</span>)!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

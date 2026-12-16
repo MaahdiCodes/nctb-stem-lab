@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: বৃত্তের পরিধি, বৃত্তচাপ ও বৃত্তকলা — অধ্যায় ১৬</title>
+<!--#common-->
+<style>
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 12px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0d9488; }
+  .stat-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .st { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 11px; text-align: center; }
+  .st .lb { font: 700 12.5px 'Hind Siliguri', sans-serif; color: #64748b; }
+  .st .vl { font: 700 18.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f766e; margin-top: 3px; }
+  @media (max-width: 640px) { .ctrl-grid, .stat-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. পুরো পিজ্জার <span class="m">θ / 360°</span> অংশই হলো বৃত্তচাপ ও বৃত্তকলা! (পৃ. ৩১২–৩১৪)</h2>
+    <p>একটি পুরো বৃত্তের কেন্দ্রে কোণ <b><span class="m">360°</span></b>, পুরো সীমানা (পরিধি) <b><span class="m">2πr</span></b>, আর পুরো ক্ষেত্রফল <b><span class="m">πr²</span></b> (যেখানে <span class="m">π ≈ 3.1416</span>)। এবার পিজ্জা থেকে <span class="m">θ°</span> কোণের এক স্লাইস কেটে নিলে:</p>
+    <div class="callout">
+      • <b>বৃত্তচাপের দৈর্ঘ্য (Arc Length):</b> <span class="m">s = (θ / 360°) × 2πr = <b>πrθ / 180°</b></span><br>
+      • <b>বৃত্তকলার ক্ষেত্রফল (Sector Area):</b> <b><span class="m">Area = (θ / 360°) × πr²</span></b><br>
+      • <b>মজার শর্টকাট:</b> বৃত্তকলার ক্ষেত্রফল = <b><span class="m">½ r · s</span></b> (ঠিক ত্রিভুজের <span class="m">½ × উচ্চতা × ভূমি</span>-এর মতো!)
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: পিজ্জা বৃত্তকলা স্লাইসার (উদাহরণ ১৯, ২২, অনু. ১৬.৩ প্রশ্ন ১, ৩, ৪)</h2>
+    <p>ব্যাসার্ধ <span class="m">r</span> এবং কেন্দ্রস্থ কোণ <span class="m">θ</span> স্লাইডার টেনে দেখো বৃত্তচাপ <span class="m">s</span> ও বৃত্তকলার ক্ষেত্রফল কীভাবে কোণের সমানুপাতে বাড়ে!</p>
+
+    <div class="ctrl-grid">
+      <div class="cbox"><label><span>ব্যাসার্ধ (<span class="m">r</span>)</span><b id="vR">8 সে.মি.</b></label><input id="slR" type="range" min="4" max="24" step="1" value="8"></div>
+      <div class="cbox"><label><span>কেন্দ্রস্থ কোণ (<span class="m">θ</span>)</span><b id="vT">56°</b></label><input id="slT" type="range" min="15" max="330" step="1" value="56"></div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="secSvg" viewBox="0 0 680 265" width="100%" aria-label="বৃত্তচাপ ও বৃত্তকলা পিজ্জা স্লাইসার"></svg>
+    </div>
+
+    <div class="stat-3">
+      <div class="st"><div class="lb">বৃত্তের পরিধি (2πr)</div><div class="vl" id="oCirc">50.27</div></div>
+      <div class="st"><div class="lb">বৃত্তচাপ (s = πrθ/180)</div><div class="vl" id="oArc">7.82</div></div>
+      <div class="st" style="border-color:#0d9488;background:#f0fdfa"><div class="lb">বৃত্তকলার ক্ষেত্রফল</div><div class="vl" id="oArea">31.28</div></div>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">r এবং θ দুটোই বদলে দেখো (বিশেষ করে ৯০°, ১৮০° ও ৫৬°) ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. বইয়ের উদাহরণ ১৮–২২ (পৃ. ৩১২–৩১৫)</h2>
+    <ul>
+      <li><b>উদাহরণ ২০ (ব্যাস ও পরিধির পার্থক্য):</b> <span class="m">2πr − 2r = 90 ⇒ 2r(π − 1) = 90 ⇒ r = 45 / 2.1416 ≈ <b>21.01</b></span> সে.মি.!</li>
+      <li><b>উদাহরণ ২২ (চাপ থেকে কোণ):</b> <span class="m">r = 12, s = 14 ⇒ θ = (180 × 14) / (3.1416 × 12) ≈ <b>66.84°</b></span>।</li>
+      <li><b>উদাহরণ ২৭ ও অনু. ১৬.৪ প্রশ্ন ১১ (আয়ত/বর্গ + বৃত্তকলা):</b> <span class="m">12 × 10</span> আয়তের সাথে <span class="m">r = 12, θ = 30°</span> বৃত্তকলা জুড়লে মোট ক্ষেত্রফল <span class="m">= 120 + (30/360)π(12²) = 120 + 37.7 = <b>157.7</b></span> বর্গমি.!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৬.৩ প্রশ্ন ১, ৩, ৪)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: পরিধি, চাপ ও বৃত্তকলা</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: রেডিয়ান (Radian) কোণে সূত্র অর্ধেক ছোট!</summary>
+      <p>উচ্চতর গণিত ও পদার্থবিজ্ঞানে কোণকে ডিগ্রির বদলে <b>রেডিয়ান (<span class="m">180° = π</span> রেডিয়ান)</b> এককে মাপলে <span class="m">π / 180°</span> একদম উধাও হয়ে যায়! তখন বৃত্তচাপ হয় শুধু <b><span class="m">s = rθ</span></b>, আর বৃত্তকলার ক্ষেত্রফল হয় শুধু <b><span class="m">½ r²θ</span></b>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: বৃত্তকলার সূত্রে <span class="m">θ / 360°</span> কেন?</h3>
+      <p>বৃত্তকলার ক্ষেত্রফল বের করতে পুরো বৃত্তের ক্ষেত্রফল <span class="m">πr²</span>-কে কেন <span class="m">θ / 360°</span> দিয়ে গুণ করি? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: পুরো বৃত্তের কেন্দ্রে ৩৬০° কোণ থাকে, তাই θ° কোণের অংশটি হলো পুরো বৃত্তের θ/৩৬০ ভগ্নাংশ..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'বৃত্তের পরিধি, বৃত্তচাপ ও বৃত্তকলা',
+  tag: 'অধ্যায় ১৬ · পাঠ ৫',
+  color: '#0d9488',
+  maxStars: 4,
+  prev: { href: 'lesson-04-regular-polygons.html', label: 'পাঠ ৪: সুষম বহুভুজ' },
+  next: { href: 'lesson-06-wheels-rings-ex16-3.html', label: 'পাঠ ৬: চাকার ঘূর্ণন ও অনু. ১৬.৩' }
+});
+
+const svg = L.$('#secSvg'), slR = L.$('#slR'), slT = L.$('#slT');
+const vR = L.$('#vR'), vT = L.$('#vT');
+const oCirc = L.$('#oCirc'), oArc = L.$('#oArc'), oArea = L.$('#oArea'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const PI = 3.1416;
+let chR = false, chT = false;
+function checkStar(){
+  if (chR && chT) {
+    L.star('lab', 'বৃত্তচাপ ও বৃত্তকলা স্লাইসার আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি ব্যাসার্ধ ও কোণ বদলে বৃত্তচাপ ও বৃত্তকলার সম্পর্ক দেখেছ!';
+  }
+}
+
+function drawSec(){
+  const r = +slR.value, th = +slT.value;
+  vR.textContent = L.BN(r) + ' সে.মি.';
+  vT.textContent = L.BN(th) + '°';
+
+  const circ = 2 * PI * r;
+  const arc = (PI * r * th) / 180;
+  const area = (th / 360) * PI * r * r;
+  oCirc.textContent = circ.toFixed(2);
+  oArc.textContent = arc.toFixed(2);
+  oArea.textContent = area.toFixed(2);
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+
+  const cx = 220, cy = 134, R = 48 + (r / 24) * 52;
+  // Full circle background
+  el('circle', { cx, cy, r: R, fill: '#f1f5f9', stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+
+  // Sector wedge from 0° counter-clockwise by th°
+  const rad = th * Math.PI / 180;
+  const x1 = cx + R, y1 = cy;
+  const x2 = cx + R * Math.cos(rad), y2 = cy - R * Math.sin(rad);
+  const large = th > 180 ? 1 : 0;
+  el('path', {
+    d: `M ${cx} ${cy} L ${x1} ${y1} A ${R} ${R} 0 ${large} 0 ${x2} ${y2} Z`,
+    fill: '#99f6e4', stroke: '#0f766e', 'stroke-width': 2.5
+  }, svg);
+
+  // Highlighted arc in crimson
+  el('path', {
+    d: `M ${x1} ${y1} A ${R} ${R} 0 ${large} 0 ${x2} ${y2}`,
+    fill: 'none', stroke: '#e11d48', 'stroke-width': 4.5, 'stroke-linecap': 'round'
+  }, svg);
+
+  el('circle', { cx, cy, r: 4.5, fill: '#0f172a' }, svg);
+  const tR = el('text', { x: cx + R / 2, y: cy + 18, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#0f766e' }, svg);
+  tR.textContent = `r = ${r}`;
+
+  // Formula panel on right
+  const rx = 365;
+  el('rect', { x: rx, y: 28, width: 292, height: 208, rx: 14, fill: '#fff', stroke: '#99f6e4', 'stroke-width': 1.8 }, svg);
+  const lines = [
+    { t: `অংশ = ${th}° / 360° = ${(th/360*100).toFixed(1)}%`, c: '#0f766e', b: true, y: 58 },
+    { t: `লাল বৃত্তচাপ (s) = πrθ / 180°`, c: '#e11d48', b: true, y: 94 },
+    { t: `= (3.1416 × ${r} × ${th}) / 180 = ${arc.toFixed(2)}`, c: '#334155', y: 118 },
+    { t: `বৃত্তকলা ক্ষেত্রফল = (θ/360°) × πr²`, c: '#0d9488', b: true, y: 158 },
+    { t: `= (${th}/360) × 3.1416 × ${r}² = ${area.toFixed(2)}`, c: '#334155', y: 182 },
+    { t: `যাচাই: ½ r·s = ½(${r})(${arc.toFixed(2)}) = ${(0.5*r*arc).toFixed(2)} ✓`, c: '#047857', b: true, y: 216 }
+  ];
+  lines.forEach(ln => {
+    const tx = el('text', { x: rx + 14, y: ln.y, 'font-size': 13.5, 'font-weight': ln.b ? 700 : 600, fill: ln.c }, svg);
+    tx.textContent = ln.t;
+  });
+}
+
+slR.addEventListener('input', () => { chR = true; drawSec(); checkStar(); });
+slT.addEventListener('input', () => { chT = true; drawSec(); checkStar(); });
+drawSec();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনু. ১৬.৩ প্রশ্ন ১: একটি বৃত্তচাপ কেন্দ্রে <span class="m">30°</span> কোণ উৎপন্ন করে। বৃত্তের ব্যাস <span class="m">126</span> সে.মি. হলে চাপের দৈর্ঘ্য কত সে.মি.? (দশমিকের পর ২ ঘর)',
+    ans: 32.99,
+    tol: 0.05,
+    hint: 'ব্যাস 126 ⇒ ব্যাসার্ধ r = 63 সে.মি.। s = (3.1416 × 63 × 30) / 180।',
+    exp: 's = 3.1416 × 63 / 6 ≈ 32.987 সে.মি.।'
+  },
+  {
+    q: '<b>২.</b> অনু. ১৬.৩ প্রশ্ন ৩: একটি বৃত্তাংশের ক্ষেত্রফল <span class="m">77</span> বর্গমি. এবং ব্যাসার্ধ <span class="m">21</span> মি. হলে কেন্দ্রস্থ কোণ কত ডিগ্রি? (দশমিকের পর ১ ঘর বা পূর্ণসংখ্যা)',
+    ans: 20,
+    tol: 0.05,
+    hint: '(θ/360) × 3.1416 × 21² = 77 ⇒ θ = (77 × 360) / (3.1416 × 441)।',
+    exp: 'θ ≈ 20.008° (≈ 20°)।'
+  },
+  {
+    q: '<b>৩.</b> অনু. ১৬.৩ প্রশ্ন ৪: ব্যাসার্ধ <span class="m">14</span> সে.মি. এবং কেন্দ্রস্থ কোণ <span class="m">75°</span> হলে বৃত্তকলার ক্ষেত্রফল কত বর্গসে.মি.? (দশমিকের পর ২ ঘর)',
+    ans: 128.28,
+    tol: 0.08,
+    hint: '(75 / 360) × 3.1416 × 14² = (5 / 24) × 3.1416 × 196।',
+    exp: 'ক্ষেত্রফল ≈ 128.282 বর্গসে.মি.।'
+  }
+], 'solve', 'বৃত্তচাপ ও বৃত্তকলা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ৪ (পৃ. ৩২৫): <span class="m">12</span> সে.মি. ব্যাসবিশিষ্ট একটি অর্ধবৃত্ত <span class="m">AGB</span>-এর বক্রচাপের দৈর্ঘ্য কত সে.মি.?',
+    ['18.85 (প্রায়)', '37.7 (প্রায়)', '18', '96'],
+    'সঠিক! ব্যাস 12 ⇒ r = 6 সে.মি.। অর্ধবৃত্তের চাপ = πr = 3.1416 × 6 ≈ 18.85 সে.মি.!',
+    'ব্যাস 12 হলে ব্যাসার্ধ r = 6; অর্ধবৃত্তের বক্র দৈর্ঘ্য = ½ × 2πr = πr!'
+  ],
+  [
+    'কোনো বৃত্তের ব্যাসার্ধ দ্বিগুণ করলে এর ক্ষেত্রফল কত গুণ হবে?',
+    ['4 গুণ', '2 গুণ', '8 গুণ', 'π গুণ'],
+    'সঠিক! π(2r)² = 4πr² — ব্যাসার্ধ দ্বিগুণ করলে ক্ষেত্রফল 2² = 4 গুণ হয়!',
+    'πr² সূত্রে r-এর বদলে 2r বসাও!'
+  ],
+  [
+    'একটি বৃত্তের ব্যাসার্ধ <span class="m">10</span> সে.মি. এবং বৃত্তচাপের দৈর্ঘ্য <span class="m">12</span> সে.মি. হলে ওই বৃত্তকলার ক্ষেত্রফল কত বর্গসে.মি.?',
+    ['60 বর্গসে.মি.', '120 বর্গসে.মি.', '30 বর্গসে.মি.', '100 বর্গসে.মি.'],
+    'সঠিক! শর্টকাট সূত্র: ক্ষেত্রফল = ½ r · s = ½ × 10 × 12 = 60 বর্গসে.মি.!',
+    'কোনো π ছাড়াই সরাসরি ½ × ব্যাসার্ধ × চাপ ব্যবহার করো!'
+  ]
+], 'quiz', 'বৃত্ত ও বৃত্তকলা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'পুরো বৃত্তের ৩৬০° কোণের সাপেক্ষে θ°-এর ভগ্নাংশটি উল্লেখ করে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! পুরো বৃত্ত কেন্দ্রে <span class="m">360°</span> কোণ ধারণ করে; তাই <span class="m">θ°</span> কোণের বৃত্তকলা হলো পুরো বৃত্তের ঠিক <span class="m">θ / 360°</span> অংশ ⇒ ক্ষেত্রফল <span class="m">(θ/360°)πr²</span>!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

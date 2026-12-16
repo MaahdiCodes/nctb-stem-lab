@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৮: সমবৃত্তভূমিক বেলন (সিলিন্ডার) ও অনুশীলনী ১৬.৪ — অধ্যায় ১৬</title>
+<!--#common-->
+<style>
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 12px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0d9488; }
+  .stat-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .st { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 11px; text-align: center; }
+  .st .lb { font: 700 12.5px 'Hind Siliguri', sans-serif; color: #64748b; }
+  .st .vl { font: 700 18px 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f766e; margin-top: 3px; }
+  @media (max-width: 640px) { .ctrl-grid, .stat-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. সিলিন্ডারের গায়ে মোড়ানো কাগজ খুলে দিলেই <span class="m">2πrh</span> আয়ত! (পৃ. ৩২০–৩২১)</h2>
+    <p>কোনো আয়তক্ষেত্রের যেকোনো এক বাহুকে অক্ষ ধরে চারদিকে পুরো এক পাক ঘোরালে তৈরি হয় <b>সমবৃত্তভূমিক বেলন বা সিলিন্ডার (Right Circular Cylinder)</b>! আর সিলিন্ডারের গায়ের কাগজটা কাঁচি দিয়ে লম্বালম্বি কেটে বিছিয়ে দিলে কী পাওয়া যায়? একটি নিখুঁত আয়তক্ষেত্র—যার দৈর্ঘ্য হলো বৃত্তের পরিধি <b><span class="m">2πr</span></b> এবং প্রস্থ হলো উচ্চতা <b><span class="m">h</span></b>!</p>
+    <div class="callout">
+      <b>🛢️ সিলিন্ডারের ৪টি সোনালি সূত্র (পৃ. ৩২০):</b><br>
+      ১. ভূমির ক্ষেত্রফল = <b><span class="m">πr²</span></b><br>
+      ২. বক্রপৃষ্ঠের ক্ষেত্রফল (Curved Surface Area) = <b><span class="m">2πrh</span></b><br>
+      ৩. সমগ্রতলের ক্ষেত্রফল (Total Surface Area) = <span class="m">2πrh + 2πr² = <b>2πr(r + h)</b></span><br>
+      ৪. আয়তন (Volume) = ভূমির ক্ষেত্রফল × উচ্চতা = <b><span class="m">πr²h</span></b>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: সিলিন্ডার ↔ সমতল আনফোল্ডার (উদা. ৩০, ৩৩ ও অনু. ১৬.৪ প্রশ্ন ৮–৯)</h2>
+    <p>ব্যাসার্ধ <span class="m">r</span> ও উচ্চতা <span class="m">h</span> বদলাও, এবং <b>“✂️ বক্রতল কেটে বিছিয়ে দেখাও”</b> চেপে সিলিন্ডারের বক্রপৃষ্ঠকে <span class="m">2πr × h</span> আয়তে রূপান্তর হতে দেখো!</p>
+
+    <div class="ctrl-grid">
+      <div class="cbox"><label><span>ব্যাসার্ধ (<span class="m">r</span>)</span><b id="vR">5 সে.মি.</b></label><input id="slR" type="range" min="2" max="12" step="1" value="5"></div>
+      <div class="cbox"><label><span>উচ্চতা (<span class="m">h</span>)</span><b id="vH">12 সে.মি.</b></label><input id="slH" type="range" min="4" max="20" step="1" value="12"></div>
+    </div>
+
+    <div class="row" style="justify-content:center;gap:10px;margin:8px 0">
+      <button class="btn" id="cutBtn" type="button">✂️ বক্রতল কেটে বিছিয়ে দেখাও</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="cylSvg" viewBox="0 0 680 265" width="100%" aria-label="সিলিন্ডার ও সমতল আনফোল্ডার ল্যাব"></svg>
+    </div>
+
+    <div class="stat-3">
+      <div class="st"><div class="lb">বক্রপৃষ্ঠ (2πrh)</div><div class="vl" id="oCSA">376.99</div></div>
+      <div class="st"><div class="lb">সমগ্রতল 2πr(r+h)</div><div class="vl" id="oTSA">534.07</div></div>
+      <div class="st" style="border-color:#0d9488;background:#f0fdfa"><div class="lb">আয়তন (πr²h)</div><div class="vl" id="oVol">942.48</div></div>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">বক্রতল কেটে দেখো এবং r, h বদলে উদাহরণ ৩০ (<span class="m">r=7, h=10</span>) ও উদাহরণ ৩৩ (<span class="m">r=5, h=12</span>) যাচাই করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. বোর্ডের ৩টি চ্যাম্পিয়ন সিলিন্ডার অঙ্ক (পৃ. ৩২২–৩২৪)</h2>
+    <ul>
+      <li><b>🔄 আয়ত ঘুরিয়ে সিলিন্ডার (উদা. ৩৩, পৃ. ৩২২):</b> <span class="m">12 × 5</span> সে.মি. আয়তকে <b>বৃহত্তর বাহু (<span class="m">12</span>)</b>-এর চারদিকে ঘোরালে: অক্ষ = উচ্চতা <span class="m">h = 12</span>, আর ঘূর্ণায়মান প্রস্থ = ব্যাসার্ধ <span class="m">r = 5</span>! (সমগ্রতল = <span class="m">534.071</span>, আয়তন = <span class="m">942.48</span>!)</li>
+      <li><b>⚡ ভাগ করলেই <span class="m">r</span> বের! (অনু. ১৬.৪ প্রশ্ন ৯):</b> বক্রতল <span class="m">2πrh = 100</span> এবং আয়তন <span class="m">πr²h = 150</span>। আয়তনকে বক্রতল দিয়ে ভাগ করলেই <span class="m">π</span> আর <span class="m">h</span> কাটাকাটি: <span class="m">(πr²h) / (2πrh) = r / 2 = 150 / 100 = 1.5 ⇒ <b>r = 3</b></span> সে.মি. এবং <span class="m">h ≈ <b>5.305</b></span> সে.মি.!</li>
+      <li><b>🔩 ফাঁপা লোহার পাইপ (অনু. ১৬.৪ প্রশ্ন ১০):</b> ভেতরের ব্যাস <span class="m">12 ⇒ r = 6</span>, বাইরের ব্যাস <span class="m">14 ⇒ R = 7</span>, উচ্চতা <span class="m">h = 5</span> মি. = <span class="m">500</span> সে.মি. ⇒ লোহার আয়তন <span class="m">= π(R² − r²)h = 3.1416 × 13 × 500 = 20420.4</span> ঘনসে.মি. × <span class="m">7.2</span> গ্রাম ≈ <b><span class="m">147.027</span> কেজি</b>!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৬.৪ প্রশ্ন ৮–১০)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: সিলিন্ডার ও ফাঁপা পাইপ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সিলিন্ডার, শঙ্কু ও গোলকের আর্কিমিডিস অনুপাত ১ : ২ : ৩!</summary>
+      <p>একই ব্যাসার্ধ <span class="m">r</span> এবং উচ্চতা <span class="m">h = 2r</span> বিশিষ্ট একটি <b>শঙ্কু (Cone)</b>, একটি <b>গোলক (Sphere)</b> এবং একটি <b>সিলিন্ডার (Cylinder)</b>-এর আয়তনের অনুপাত হুবহু <b><span class="m">1 : 2 : 3</span></b> (<span class="m">⅔πr³ : ⁴⁄₃πr³ : 2πr³</span>)! আর্কিমিডিস এই আবিষ্কারে এতটাই গর্বিত ছিলেন যে এটি তাঁর সমাধিফলকে খোদাই করার অনুরোধ করেছিলেন!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: আয়তকে কোন বাহু ধরে ঘোরালে <span class="m">h</span> আর <span class="m">r</span> কী হয়?</h3>
+      <p><span class="m">12 × 5</span> সে.মি. একটি আয়তক্ষেত্রকে বৃহত্তর বাহু (<span class="m">12</span>) ধরে ঘোরালে বেলনের উচ্চতা ও ব্যাসার্ধ কত হবে, আর ক্ষুদ্রতর বাহু (<span class="m">5</span>) ধরে ঘোরালে কত হবে? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: যে বাহুটি স্থির অক্ষ হিসেবে থাকে সেটিই উচ্চতা h, আর অন্য বাহুটি ঘুরে বৃত্ত বানায় বলে সেটি ব্যাসার্ধ r..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l8',
+  title: 'সমবৃত্তভূমিক বেলন (সিলিন্ডার) ও অনুশীলনী ১৬.৪',
+  tag: 'অধ্যায় ১৬ · পাঠ ৮',
+  color: '#0d9488',
+  maxStars: 4,
+  prev: { href: 'lesson-07-box-cube.html', label: 'পাঠ ৭: আয়তাকার ঘনবস্তু ও ঘনক' },
+  next: { href: 'lesson-09-practice.html', label: 'পাঠ ৯: অনুশীলনী ও বোর্ড সৃজনশীল' }
+});
+
+const svg = L.$('#cylSvg'), slR = L.$('#slR'), slH = L.$('#slH');
+const vR = L.$('#vR'), vH = L.$('#vH');
+const oCSA = L.$('#oCSA'), oTSA = L.$('#oTSA'), oVol = L.$('#oVol'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const PI = 3.1416;
+let unrolled = false, didUnroll = false, movedSl = false;
+function checkStar(){
+  if (didUnroll && movedSl) {
+    L.star('lab', 'সিলিন্ডার আনফোল্ডার আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি সিলিন্ডারের বক্রতল খুলে 2πrh আয়ত ও ২টি বৃত্ততল দেখেছ!';
+  }
+}
+
+function drawCyl(){
+  const r = +slR.value, h = +slH.value;
+  vR.textContent = L.BN(r) + ' সে.মি.';
+  vH.textContent = L.BN(h) + ' সে.মি.';
+  const csa = 2 * PI * r * h;
+  const tsa = 2 * PI * r * (r + h);
+  const vol = PI * r * r * h;
+  oCSA.textContent = csa.toFixed(2);
+  oTSA.textContent = tsa.toFixed(2);
+  oVol.textContent = vol.toFixed(2);
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (!unrolled) {
+    const cx = 220, rx = 32 + r * 5.2, ry = rx * 0.3, H = 50 + h * 6.8;
+    const topY = 132 - H / 2, botY = topY + H;
+
+    // Cylinder body
+    el('path', { d: `M ${cx - rx} ${topY} L ${cx - rx} ${botY} A ${rx} ${ry} 0 0 0 ${cx + rx} ${botY} L ${cx + rx} ${topY} Z`, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.4 }, svg);
+    // Top ellipse
+    el('ellipse', { cx, cy: topY, rx, ry, fill: '#99f6e4', stroke: '#0f766e', 'stroke-width': 2.4 }, svg);
+    // Axis and radius
+    el('line', { x1: cx, y1: topY, x2: cx, y2: botY, stroke: '#64748b', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, svg);
+    el('line', { x1: cx, y1: topY, x2: cx + rx, y2: topY, stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+    const lr = el('text', { x: cx + rx / 2, y: topY - 7, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#dc2626' }, svg);
+    lr.textContent = `r = ${r}`;
+    const lh = el('text', { x: cx + rx + 26, y: (topY + botY) / 2 + 4, 'font-size': 13.5, 'font-weight': 700, fill: '#0f766e' }, svg);
+    lh.textContent = `h = ${h}`;
+
+    // Right info card
+    const px = 385;
+    el('rect', { x: px, y: 34, width: 270, height: 196, rx: 14, fill: '#fff', stroke: '#99f6e4', 'stroke-width': 1.8 }, svg);
+    [
+      { t: '🛢️ সমবৃত্তভূমিক সিলিন্ডার', c: '#0f766e', b: true, y: 64 },
+      { t: `ভূমির ক্ষেত্রফল πr² = ${(PI*r*r).toFixed(2)}`, c: '#334155', y: 98 },
+      { t: `বক্রপৃষ্ঠ 2πrh = ${csa.toFixed(2)}`, c: '#0284c7', y: 128 },
+      { t: `সমগ্রতল 2πr(r+h) = ${tsa.toFixed(2)}`, c: '#0f766e', b: true, y: 160 },
+      { t: `আয়তন πr²h = ${vol.toFixed(2)}`, c: '#047857', b: true, y: 194 }
+    ].forEach(o => {
+      const tx = el('text', { x: px + 14, y: o.y, 'font-size': 13.5, 'font-weight': o.b ? 700 : 600, fill: o.c }, svg);
+      tx.textContent = o.t;
+    });
+  } else {
+    // Unrolled rectangle (2πr x h) + 2 circular caps
+    const rw = Math.min(340, 120 + 2 * PI * r * 3.5), rh = Math.min(115, 42 + h * 3.6);
+    const rx = 340 - rw / 2, ry = 132 - rh / 2;
+    const cr = Math.min(32, 14 + r * 1.4);
+
+    el('rect', { x: rx, y: ry, width: rw, height: rh, fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.5 }, svg);
+    el('circle', { cx: 340, cy: ry - cr - 2, r: cr, fill: '#fef08a', stroke: '#ca8a04', 'stroke-width': 2.2 }, svg);
+    el('circle', { cx: 340, cy: ry + rh + cr + 2, r: cr, fill: '#fef08a', stroke: '#ca8a04', 'stroke-width': 2.2 }, svg);
+
+    const tM = el('text', { x: 340, y: 136, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#0f766e' }, svg);
+    tM.textContent = `বক্রতল = 2πr × h = ${(2*PI*r).toFixed(1)} × ${h} = ${csa.toFixed(1)}`;
+    const tC1 = el('text', { x: 340, y: ry - cr + 2, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#854d0e' }, svg);
+    tC1.textContent = `πr²`;
+    const tC2 = el('text', { x: 340, y: ry + rh + cr + 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#854d0e' }, svg);
+    tC2.textContent = `πr²`;
+    const cap = el('text', { x: 340, y: 256, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#047857' }, svg);
+    cap.textContent = `মোট সমগ্রতল = 2πrh + 2πr² = 2πr(r + h) = ${tsa.toFixed(2)} ✓`;
+  }
+}
+
+[slR, slH].forEach(s => s.addEventListener('input', () => { movedSl = true; drawCyl(); checkStar(); }));
+L.$('#cutBtn').addEventListener('click', () => {
+  unrolled = !unrolled; didUnroll = true;
+  L.$('#cutBtn').textContent = unrolled ? '🛢️ সিলিন্ডারে মুড়িয়ে নাও' : '✂️ বক্রতল কেটে বিছিয়ে দেখাও';
+  L.pop();
+  drawCyl();
+  checkStar();
+});
+drawCyl();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনু. ১৬.৪ প্রশ্ন ৯: একটি বেলনের বক্রতলের ক্ষেত্রফল <span class="m">100</span> বর্গসে.মি. এবং আয়তন <span class="m">150</span> ঘনসে.মি.। বেলনটির ভূমির ব্যাসার্ধ কত সে.মি.?',
+    ans: 3,
+    hint: 'আয়তন ÷ বক্রতল ⇒ (πr²h) / (2πrh) = r / 2 = 150 / 100 = 1.5 ⇒ r = 2 × 1.5।',
+    exp: 'r = 3 সে.মি. (এবং উচ্চতা h = 100 / (6π) ≈ 5.305 সে.মি.)!'
+  },
+  {
+    q: '<b>২.</b> অনু. ১৬.৪ প্রশ্ন ৮: <span class="m">12</span> সে.মি. উচ্চতা ও <span class="m">5</span> সে.মি. ব্যাসার্ধবিশিষ্ট বেলনের আয়তন কত ঘনসে.মি.? (দশমিকের পর ২ ঘর)',
+    ans: 942.48,
+    tol: 0.1,
+    hint: 'πr²h = 3.1416 × 25 × 12 = 3.1416 × 300।',
+    exp: 'আয়তন = 942.48 ঘনসে.মি. (এবং সমগ্রতল = 534.071 বর্গসে.মি.)।'
+  },
+  {
+    q: '<b>৩.</b> অনু. ১৬.৪ প্রশ্ন ১০: একটি লোহার পাইপের ভেতরের ব্যাস <span class="m">12</span> সে.মি., বাইরের ব্যাস <span class="m">14</span> সে.মি., উচ্চতা <span class="m">5</span> মি. এবং প্রতি ঘনসে.মি. লোহার ওজন <span class="m">7.2</span> গ্রাম। পাইপের ওজন কত কেজি? (দশমিকের পর ১ ঘর)',
+    ans: 147,
+    tol: 0.2,
+    hint: 'r = 6, R = 7, h = 500 সে.মি.। আয়তন = 3.1416 × (49 − 36) × 500 = 20420.4 ঘনসে.মি.। ওজন = 20420.4 × 7.2 ÷ 1000 কেজি।',
+    exp: 'ওজন ≈ 147.027 কেজি!'
+  }
+], 'solve', 'সিলিন্ডার গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'উদাহরণ ৩০ (পৃ. ৩২১): <span class="m">10</span> সে.মি. উচ্চতা ও <span class="m">7</span> সে.মি. ব্যাসার্ধবিশিষ্ট সিলিন্ডারের আয়তন কত ঘনসে.মি.?',
+    ['1539.38 ঘনসে.মি.', '747.70 ঘনসে.মি.', '439.82 ঘনসে.মি.', '219.91 ঘনসে.মি.'],
+    'সঠিক! πr²h = 3.1416 × 49 × 10 ≈ 1539.38 ঘনসে.মি.!',
+    'আয়তন = πr²h = 3.1416 × 7² × 10 হিসাব করো!'
+  ],
+  [
+    'কোনো সিলিন্ডারের ব্যাসার্ধ দ্বিগুণ এবং উচ্চতা অর্ধেক করলে এর আয়তন:',
+    ['দ্বিগুণ হবে', 'অপরিবর্তিত থাকবে', '৪ গুণ হবে', 'অর্ধেক হবে'],
+    'সঠিক! নতুন আয়তন = π(2r)²(h/2) = π(4r²)(h/2) = 2πr²h — ঠিক দ্বিগুণ!',
+    'πr²h-এ r → 2r এবং h → h/2 বসিয়ে দেখো কত গুণ হয়!'
+  ],
+  [
+    'নমুনা প্রশ্ন ৬-ঘ (পৃ. ৩২৫): একটি সিলিন্ডারের বক্রপৃষ্ঠ <span class="m">4400</span> বর্গসে.মি. এবং উচ্চতা <span class="m">30</span> সে.মি. হলে এর ব্যাসার্ধ <span class="m">r</span> প্রায় কত সে.মি.?',
+    ['23.34 সে.মি.', '46.68 সে.মি.', '14.00 সে.মি.', '11.67 সে.মি.'],
+    'সঠিক! 2πrh = 4400 ⇒ r = 4400 / (2 × 3.1416 × 30) ≈ 23.34 সে.মি. (এবং সমগ্রতল ≈ 7823.59 বর্গসে.মি.)!',
+    'r = 4400 / (60 × 3.1416) হিসাব করো!'
+  ]
+], 'quiz', 'সিলিন্ডার কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'স্থির অক্ষ = উচ্চতা এবং ঘূর্ণায়মান বাহু = ব্যাসার্ধ—এই নিয়মটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! যে বাহুর চারদিকে ঘোরানো হয় সেটি স্থির অক্ষ হিসেবে <b>উচ্চতা (<span class="m">h</span>)</b> হয়, আর তার লম্ব বাহুটি ঘুরে বৃত্ত তৈরি করে বলে সেটি <b>ব্যাসার্ধ (<span class="m">r</span>)</b> হয়!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: সুষম বহুভুজ ও যৌগিক ক্ষেত্রের ক্ষেত্রফল — অধ্যায় ১৬</title>
+<!--#common-->
+<style>
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 12px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0d9488; }
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0d9488; color: #115e59;
+  }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15.5px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. সুষম বহুভুজকে পিজ্জার মতো <span class="m">n</span> টুকরো ত্রিভুজে কাটলেই সূত্র তৈরি! (পৃ. ৩০৭–৩০৮)</h2>
+    <p><span class="m">n</span> বাহুবিশিষ্ট যেকোনো সুষম বহুভুজের কেন্দ্র <span class="m">O</span> থেকে সব শীর্ষবিন্দু যোগ করলে ঠিক <b><span class="m">n</span>টি সর্বসম সমদ্বিবাহু ত্রিভুজ</b> তৈরি হয়! এর কেন্দ্রে প্রতিটি ত্রিভুজের কোণ <span class="m">= 360° / n</span>। এখান থেকেই দুটি সোনার সূত্র:</p>
+    <div class="callout">
+      <b>১. প্রতি বাহুর দৈর্ঘ্য <span class="m">a</span> দেওয়া থাকলে (পৃ. ৩০৮):</b><br>
+      <b><span class="m">ক্ষেত্রফল = (n a² / 4) · cot(180° / n)</span></b><br>
+      <i>উদাহরণ ১৫:</i> সুষম পঞ্চভুজ (<span class="m">n = 5, a = 4</span>) ⇒ <span class="m">(5 × 16 / 4) cot 36° = 20 × 1.376 = <b>27.528</b></span> বর্গসে.মি.!<br><br>
+      <b>২. কেন্দ্র থেকে শীর্ষবিন্দুর দূরত্ব (পরিব্যাসার্ধ) <span class="m">r</span> দেওয়া থাকলে (উদাহরণ ১৬, পৃ. ৩০৮):</b><br>
+      <b><span class="m">ক্ষেত্রফল = n × (½ r² sin(360° / n))</span></b><br>
+      <i>বিশেষ জাদু:</i> সুষম ষড়ভুজে (<span class="m">n = 6</span>) প্রতিটি কোণ <span class="m">60°</span> ⇒ <b><span class="m">6</span>টি সমবাহু ত্রিভুজ</b> (<span class="m">6 × (√3/4)a² = (3√3/2)a²</span>)!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: সুষম বহুভুজ স্লাইসার (পৃ. ৩০৭–৩০৮, অনু. ১৬.২ প্রশ্ন ১৩)</h2>
+    <p>বাহু সংখ্যা <span class="m">n</span> (<span class="m">3</span> থেকে <span class="m">10</span>) বদলাও এবং <b>“বাহু <span class="m">a</span> জানা”</b> বনাম <b>“কেন্দ্র থেকে শীর্ষ দূরত্ব <span class="m">r</span> জানা”</b> দুটি মোডেই ক্ষেত্রফল দেখো!</p>
+
+    <div class="mode-bar" id="polyMode">
+      <button class="mbtn on" data-m="side" type="button">📏 বাহুর দৈর্ঘ্য (a) দেওয়া আছে</button>
+      <button class="mbtn" data-m="rad" type="button">🎯 কেন্দ্র থেকে শীর্ষ দূরত্ব (r) দেওয়া আছে</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="cbox"><label><span>বাহু সংখ্যা (<span class="m">n</span>)</span><b id="vN">৬ (ষড়ভুজ)</b></label><input id="slN" type="range" min="3" max="10" step="1" value="6"></div>
+      <div class="cbox"><label><span id="lVal">বাহুর দৈর্ঘ্য (a)</span><b id="vVal">4</b></label><input id="slVal" type="range" min="1.5" max="12" step="0.5" value="4"></div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="polySvg" viewBox="0 0 680 265" width="100%" aria-label="সুষম বহুভুজ স্লাইসার ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="polyOut">সুষম ষড়ভুজ (n = 6, a = 4): ক্ষেত্রফল = (6×16/4) cot 30° = 24√3 ≈ 41.57 বর্গ একক</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">দুটি মোডেই n বদলে পঞ্চভুজ, ষড়ভুজ ও অষ্টভুজ পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. যৌগিক ক্ষেত্র ও অনুশীলনী ১৬.২ (উদাহরণ ১৭, প্রশ্ন ১৩–১৬)</h2>
+    <ul>
+      <li><b>অনু. ১৬.২ প্রশ্ন ১৩:</b> সুষম অষ্টভুজ (<span class="m">n = 8</span>)-এর কেন্দ্র থেকে শীর্ষের দূরত্ব <span class="m">r = 1.5</span> মি. ⇒ কেন্দ্রে কোণ <span class="m">360°/8 = 45°</span> ⇒ ক্ষেত্রফল <span class="m">= 8 × ½ × (1.5)² × sin 45° = 9 × 0.7071 = <b>6.363</b></span> বর্গমি.!</li>
+      <li><b>নমুনা প্রশ্ন ৬-ক (পৃ. ৩২৫):</b> সুষম চতুর্ভুজ (বর্গ!, <span class="m">n = 4</span>)-এর কেন্দ্র থেকে শীর্ষের দূরত্ব <span class="m">r = 4</span> সে.মি. ⇒ <span class="m">4 × ½ × 4² × sin 90° = <b>32</b></span> বর্গসে.মি.!</li>
+      <li><b>অনু. ১৬.২ প্রশ্ন ১৫:</b> বর্গের ভেতরে <span class="m">22</span> সে.মি. বাহুর বর্গ এবং চারপাশে <span class="m">4</span>টি সমদ্বিবাহু সমকোণী ত্রিভুজ ⇒ মোট ক্ষেত্রফল প্রতিটি অংশ আলাদা যোগ করে বের করতে হয়!</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (সুষম বহুভুজ ও যৌগিক ক্ষেত্র)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: সুষম বহুভুজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আর্কিমিডিসের <span class="m">π</span> নির্ণয়!</summary>
+      <p>স্লাইডারে <span class="m">n</span>-কে যত বাড়াবে, সুষম বহুভুজটি ততই নিখুঁত <b>বৃত্তের</b> মতো হয়ে যাবে! প্রাচীন গ্রিক গণিতবিদ আর্কিমিডিস <span class="m">n = 96</span> বাহুর সুষম বহুভুজের ক্ষেত্রফল ও পরিসীমা হিসাব করেই ইতিহাসে প্রথমবার <span class="m">π</span>-এর নিখুঁত মান (<span class="m">3.1408 &lt; π &lt; 3.1429</span>) বের করেছিলেন!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: সুষম ষড়ভুজে <span class="m">a = r</span> হয় কেন?</h3>
+      <p>সুষম ষড়ভুজের কেন্দ্র থেকে শীর্ষগুলো যোগ করলে যে ৬টি ত্রিভুজ তৈরি হয়, তারা সবাই সমবাহু (অর্থাৎ ব্যাসার্ধ <span class="m">r</span> = বাহু <span class="m">a</span>) হয় কেন? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: কেন্দ্রে প্রতিটি কোণ 360°/6 = 60° এবং দুই বাহু r সমান হওয়ায় অপর দুটি কোণও 60° হয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'সুষম বহুভুজ ও যৌগিক ক্ষেত্রের ক্ষেত্রফল',
+  tag: 'অধ্যায় ১৬ · পাঠ ৪',
+  color: '#0d9488',
+  maxStars: 4,
+  prev: { href: 'lesson-03-quadrilateral-areas.html', label: 'পাঠ ৩: চতুর্ভুজ ও রাস্তা' },
+  next: { href: 'lesson-05-circle-arc-sector.html', label: 'পাঠ ৫: বৃত্ত, বৃত্তচাপ ও বৃত্তকলা' }
+});
+
+const svg = L.$('#polySvg'), slN = L.$('#slN'), slVal = L.$('#slVal');
+const vN = L.$('#vN'), vVal = L.$('#vVal'), lVal = L.$('#lVal');
+const out = L.$('#polyOut'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const NAMES = { 3:'ত্রিভুজ', 4:'বর্গ', 5:'পঞ্চভুজ', 6:'ষড়ভুজ', 7:'সপ্তভুজ', 8:'অষ্টভুজ', 9:'নবভুজ', 10:'দশভুজ' };
+let mode = 'side', sawModes = new Set(['side']), sawN = new Set([6]);
+
+function checkStar(){
+  if (sawModes.size >= 2 && sawN.size >= 3) {
+    L.star('lab', 'সুষম বহুভুজ স্লাইসার আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি দুটি সূত্র দিয়েই একাধিক সুষম বহুভুজের ক্ষেত্রফল যাচাই করেছ!';
+  }
+}
+
+function drawPoly(){
+  const n = +slN.value, x = +slVal.value;
+  vN.textContent = `${L.BN(n)} (${NAMES[n]})`;
+  vVal.textContent = x;
+  sawN.add(n);
+  checkStar();
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, svg);
+  const cx = 220, cy = 134, R = 94;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const ang = (-90 + (360 / n) * i) * Math.PI / 180;
+    pts.push({ x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
+  }
+
+  // Polygon fill
+  el('polygon', { points: pts.map(p => `${p.x},${p.y}`).join(' '), fill: '#ccfbf1', stroke: '#0f766e', 'stroke-width': 2.6 }, svg);
+
+  // Highlight one slice triangle OAB
+  el('polygon', { points: `${cx},${cy} ${pts[0].x},${pts[0].y} ${pts[1].x},${pts[1].y}`, fill: '#fef08a', stroke: '#ca8a04', 'stroke-width': 2.2 }, svg);
+
+  // Spokes from center
+  pts.forEach(p => {
+    el('line', { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: '#0f766e', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, svg);
+  });
+  el('circle', { cx, cy, r: 4.5, fill: '#0f172a' }, svg);
+
+  // Right info box
+  const cAng = 360 / n;
+  const halfAng = 180 / n;
+  let area, triArea, formulaText;
+  if (mode === 'side') {
+    const cotVal = 1 / Math.tan(halfAng * Math.PI / 180);
+    area = (n * x * x / 4) * cotVal;
+    triArea = area / n;
+    formulaText = `(${n} × ${x}² / 4) · cot(${halfAng.toFixed(1)}°)`;
+  } else {
+    triArea = 0.5 * x * x * Math.sin(cAng * Math.PI / 180);
+    area = n * triArea;
+    formulaText = `${n} × ½ × ${x}² × sin(${cAng.toFixed(1)}°)`;
+  }
+
+  const rx = 365;
+  el('rect', { x: rx, y: 30, width: 290, height: 204, rx: 14, fill: '#fff', stroke: '#99f6e4', 'stroke-width': 1.8 }, svg);
+  const rows = [
+    { t: `সুষম ${NAMES[n]} (n = ${n})`, c: '#0f766e', b: true, y: 60 },
+    { t: `মোট সর্বসম ত্রিভুজ = ${n}টি`, c: '#334155', y: 92 },
+    { t: `কেন্দ্রে প্রতিটি কোণ = 360°/${n} = ${cAng.toFixed(1)}°`, c: '#ca8a04', y: 122 },
+    { t: `১টি ত্রিভুজের ক্ষেত্রফল = ${triArea.toFixed(2)}`, c: '#334155', y: 154 },
+    { t: `মোট ক্ষেত্রফল = ${area.toFixed(3)} বর্গ একক`, c: '#047857', b: true, y: 192 }
+  ];
+  rows.forEach(r => {
+    const tx = el('text', { x: rx + 16, y: r.y, 'font-size': 14, 'font-weight': r.b ? 700 : 600, fill: r.c }, svg);
+    tx.textContent = r.t;
+  });
+
+  out.innerHTML = `ক্ষেত্রফল = ${formulaText} = <b>${area.toFixed(3)} বর্গ একক</b>`;
+}
+
+L.$('#polyMode').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#polyMode').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.m;
+  sawModes.add(mode);
+  lVal.textContent = mode === 'side' ? 'বাহুর দৈর্ঘ্য (a)' : 'কেন্দ্র থেকে শীর্ষ দূরত্ব (r)';
+  L.pop();
+  drawPoly();
+  checkStar();
+});
+slN.addEventListener('input', drawPoly);
+slVal.addEventListener('input', drawPoly);
+drawPoly();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> নমুনা প্রশ্ন ৬-ক (পৃ. ৩২৫): একটি সুষম চতুর্ভুজের (বর্গ) কেন্দ্র থেকে যেকোনো শীর্ষের দূরত্ব <span class="m">4</span> সে.মি. হলে এর ক্ষেত্রফল কত বর্গসে.মি.?',
+    ans: 32,
+    hint: '4 × (½ × 4² × sin 90°) = 2 × 16। (অথবা কর্ণ d = 8 সে.মি. ⇒ ½ d² = 32!)',
+    exp: 'ক্ষেত্রফল = 4 × ½ × 16 × 1 = 32 বর্গসে.মি.!'
+  },
+  {
+    q: '<b>২.</b> অনু. ১৬.২ প্রশ্ন ১৩: একটি সুষম অষ্টভুজের কেন্দ্র থেকে কৌণিক বিন্দুর দূরত্ব <span class="m">1.5</span> মি. হলে ক্ষেত্রফল কত বর্গমি.? (দশমিকের পর ২ ঘর, যেমন <span class="m">6.36</span>)',
+    ans: 6.36,
+    tol: 0.03,
+    hint: '8 × ½ × (1.5)² × sin 45° = 4 × 2.25 × 0.7071 = 9 × 0.7071।',
+    exp: 'ক্ষেত্রফল ≈ 6.363 বর্গমি.।'
+  },
+  {
+    q: '<b>৩.</b> উদাহরণ ১৭ (পৃ. ৩০৯): <span class="m">50 × 14</span> সে.মি. আয়তের ওপর <span class="m">1200</span> বর্গসে.মি. ক্ষেত্রফলের একটি ত্রিভুজ বসানো আছে। সম্পূর্ণ ক্ষেত্রের ক্ষেত্রফল কত বর্গসে.মি.?',
+    ans: 1900,
+    hint: 'আয়তের ক্ষেত্রফল = 50 × 14 = 700; তার সাথে 1200 যোগ করো!',
+    exp: '700 + 1200 = 1900 বর্গসে.মি.।'
+  }
+], 'solve', 'সুষম বহুভুজ গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'উদাহরণ ১৬ (পৃ. ৩০৮): একটি সুষম ষড়ভুজের কেন্দ্র থেকে কৌণিক বিন্দুর দূরত্ব <span class="m">4</span> মি. হলে এর ক্ষেত্রফল কত বর্গমি.?',
+    ['24√3', '16√3', '12√3', '48√3'],
+    'সঠিক! ৬টি সমবাহু ত্রিভুজ (প্রতিটির বাহু 4) ⇒ 6 × (√3/4) × 4² = 6 × 4√3 = 24√3 বর্গমি.!',
+    'সুষম ষড়ভুজ = 6টি সমবাহু ত্রিভুজ; প্রতিটি ত্রিভুজের ক্ষেত্রফল (√3/4) × 4² = 4√3!'
+  ],
+  [
+    '<span class="m">n</span> বাহুবিশিষ্ট সুষম বহুভুজের প্রতিটি বাহু <span class="m">a</span> হলে ক্ষেত্রফলের সাধারণ সূত্র কোনটি?',
+    ['(na² / 4) cot(180° / n)', '(na² / 2) tan(180° / n)', '(na² / 4) sin(360° / n)', 'na² cos(180° / n)'],
+    'সঠিক! (na² / 4) cot(180° / n) — বইয়ের পৃ. ৩০৮-এ প্রমাণিত মূল সূত্র!',
+    'উচ্চতা h = (a/2) cot(180°/n), তাই n × (½ · a · h) = কী হয়?'
+  ],
+  [
+    'একটি সুষম পঞ্চভুজের (<span class="m">n = 5</span>) কেন্দ্র থেকে শীর্ষগুলো যোগ করলে প্রতিটি ত্রিভুজের শীর্ষকোণ (কেন্দ্রে কোণ) কত ডিগ্রি?',
+    ['72°', '60°', '108°', '54°'],
+    'সঠিক! কেন্দ্রে মোট কোণ 360° ⇒ প্রতিটি কোণ = 360° / 5 = 72°।',
+    '360°-কে বাহু সংখ্যা 5 দিয়ে ভাগ করো!'
+  ]
+], 'quiz', 'সুষম বহুভুজ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'কেন্দ্রে কোণ 60° এবং দুই ব্যাসার্ধ সমান হওয়ার বিষয়টি উল্লেখ করে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! কেন্দ্রে কোণ <span class="m">360°/6 = 60°</span> এবং দুই বাহু <span class="m">r</span> সমান হওয়ায় বাকি দুই কোণও <span class="m">(180°−60°)/2 = 60°</span>—ফলে প্রতিটি ত্রিভুজ সমবাহু এবং <span class="m">a = r</span>!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>
