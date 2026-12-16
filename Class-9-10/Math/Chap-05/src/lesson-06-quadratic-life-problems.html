@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: দ্বিঘাত বাস্তব সমস্যা ২: গড় নম্বর, চাঁদা, অঙ্ক ও বয়স — সাধারণ গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .wrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .wbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .wbtn:hover { border-color: #db2777; background: #fdf2f8; color: #9d174d; }
+  .wbtn.on, .wbtn.on:hover:not(:disabled) { background: #db2777; border-color: #be185d; color: #fff; }
+  .story-card { background: #fff; border: 2px solid #fbcfe8; border-radius: 14px; padding: 13px 15px; line-height: 1.8; }
+  .rule-box { background: #fdf2f8; border-left: 5px solid #db2777; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧠 পাতা ১ · অনুশীলনী ৫.২-এর ৫টি দারুণ বাস্তব গল্পের সমীকরণ (পৃ. ১০৫–১০৯)</span>
+  <h2>বাস্তব গল্পকে ২ লাইনে দ্বিঘাত সমীকরণে বদলে ফেলো!</h2>
+  <p>বোর্ড পরীক্ষার সৃজনশীল ও অনুশীলনী ৫.২-এর সবচেয়ে বুদ্ধিদীপ্ত ৫টি অঙ্ক — প্রতিটি ট্যাবে চাপ দিয়ে সমীকরণ গঠন ও অর্থপূর্ণ মূল নির্বাচন দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="wrow" id="wrRow">
+      <button class="wbtn on" data-i="0">উদা. ১৫: ছাত্রের গড় নম্বর</button>
+      <button class="wbtn" data-i="1">অনু. ২২: সহপাঠী চাঁদা 420 টাকা</button>
+      <button class="wbtn" data-i="2">অনু. ২৩: 30 পয়সা বেশি চাঁদা</button>
+      <button class="wbtn" data-i="3">অনু. ২৫: নাবিল ও শুভর বয়স</button>
+      <button class="wbtn" data-i="4">অনু. ২৬: সোহাগের বাসের লাইন</button>
+    </div>
+    <div class="story-card" id="wrOut"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ২ · অনুশীলনী ৫.২-এর সক্রিয় গণনা ও কুইজ</span>
+  <h2>বাস্তব দ্বিঘাত সমস্যা ড্রিল</h2>
+  <div id="solve6"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৩ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>অনুশীলনী ২২-এ "সহপাঠীর সংখ্যা" মানে <span class="m">x</span> নয়, <span class="m">x − 1</span>!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রাফ থিওরির হ্যান্ডশেক লজিক!</summary>
+    <p>শ্রেণিতে <span class="m">x</span> জন শিক্ষার্থী থাকলে প্রত্যেকের সহপাঠী (নিজে বাদে!) ঠিক <b><span class="m">(x − 1)</span> জন</b>। তাই প্রত্যেকে সহপাঠীর সমান টাকা চাঁদা দিলে মোট চাঁদা = <span class="m">x(x − 1)</span>। গ্রাফ থিওরিতে <span class="m">n</span>টি নোডের সম্পূর্ণ গ্রাফে ঠিক <span class="m">n(n − 1)</span>টি দিকনির্দেশিত সংযোগ থাকে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৫.২-এর ২৬ নং: বাসে ওঠার লাইনে সোহাগের পিছনে <span class="m">x</span> জন দাঁড়িয়ে আছে, সামনে আছে <span class="m">(x + 2)</span> জন। অনেক ছাত্র মোট যাত্রী লিখতে গিয়ে <b><span class="m">x + (x + 2)</span></b> লিখে ফেলে — তারা কাকে গুনতে ভুলে গেছে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> তারা <b>সোহাগ নিজে (+1)</b>-কে গুনতে ভুলে গেছে! মোট যাত্রী = পিছনে <span class="m">x</span> + সোহাগ <span class="m">1</span> + সামনে <span class="m">(x + 2) = 2x + 3</span>। প্রশ্নমতে মোট যাত্রী = <span class="m">3x</span> ⇒ <span class="m">2x + 3 = 3x ⇒ x = 3</span> ⇒ মোট যাত্রী = <span class="m">3 × 3 = <b>9 জন</b></span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l6',
+  title: 'দ্বিঘাত বাস্তব সমস্যা ২: গড় নম্বর, চাঁদা, অঙ্ক ও বয়স',
+  tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ৬ (পৃ. ১০৫–১০৯)',
+  color: '#db2777',
+  maxStars: 3,
+  next: 'lesson-07-practice.html'
+});
+
+const STORIES = [
+  `<div class="m"><b>উদাহরণ ১৫ (পৃ. ১০৬–১০৭):</b> x জন ছাত্রের মোট নম্বর 1950 ⇒ গড় 1950/x। নতুন ছাত্র 34 পাওয়ায় গড় 1 কমে (1984/(x+1))।<br>
+   1950/x − 1984/(x+1) = 1 ⇒ <b>x² + 35x − 1950 = 0</b> ⇒ (x + 65)(x − 30) = 0।<br>
+   ছাত্র সংখ্যা ঋণাত্মক নয় ⇒ <b>x = 30 জন</b> (১ম গড় = 65, ২য় গড় = 64)!</div>`,
+  `<div class="m"><b>অনুশীলনী ৫.২-এর ২২:</b> শ্রেণিতে x জন পড়লে প্রত্যেকের সহপাঠী (x − 1) জন।<br>
+   মোট চাঁদা: x(x − 1) = 420 ⇒ x² − x − 420 = 0 ⇒ (x − 21)(x + 20) = 0।<br>
+   ∴ ছাত্র-ছাত্রী = <b>21 জন</b> এবং প্রত্যেকের চাঁদা = <b>20 টাকা</b>!</div>`,
+  `<div class="m"><b>অনুশীলনী ৫.২-এর ২৩:</b> x জন প্রত্যেকে (x + 30) পয়সা দিলে মোট 70 টাকা = 7000 পয়সা।<br>
+   x(x + 30) = 7000 ⇒ x² + 30x − 7000 = 0 ⇒ (x + 100)(x − 70) = 0।<br>
+   ∴ ছাত্র-ছাত্রী সংখ্যা = <b>70 জন</b>!</div>`,
+  `<div class="m"><b>অনুশীলনী ৫.২-এর ২৫ (চমৎকার বয়স অঙ্ক!):</b> ধরি নাবিলের বর্তমান বয়স 2y এবং অতীতে শুভর বয়স ছিল y (নাবিল তখন শুভর বর্তমান বয়স x-এর সমান)।<br>
+   বয়সের পার্থক্য ধ্রুবক: 2y − x = x − y ⇒ 2x = 3y ⇒ x = 1.5y।<br>
+   ভবিষ্যতে শুভ যখন 2y হবে, নাবিল তখন হবে 2y + 0.5y = 2.5y ⇒ যোগফল 4.5y = 63 ⇒ y = 14।<br>
+   ∴ নাবিলের বর্তমান বয়স = <b>28 বছর</b>, শুভর বর্তমান বয়স = <b>21 বছর</b>!</div>`,
+  `<div class="m"><b>অনুশীলনী ৫.২-এর ২৬:</b> সোহাগের পিছনে x জন, সামনে (x + 2) জন এবং সোহাগ নিজে 1 জন ⇒ মোট (2x + 3) জন।<br>
+   প্রশ্নমতে, 2x + 3 = 3x ⇒ x = 3।<br>
+   ∴ সম্পূর্ণ লাইনে মোট যাত্রী = 3 × 3 = <b>9 জন</b>!</div>`
+];
+let wrTried = new Set([0]);
+function showWr(i) {
+  document.getElementById('wrOut').innerHTML = STORIES[i];
+  document.querySelectorAll('#wrRow .wbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+document.querySelectorAll('#wrRow .wbtn').forEach(b => {
+  b.onclick = () => {
+    const i = +b.dataset.i;
+    showWr(i); L.pop();
+    wrTried.add(i);
+    if (wrTried.size >= 4) L.star('l6-lab', 'বাস্তব গল্প সমীকরণ ল্যাব');
+  };
+});
+showWr(0);
+
+L.solve(document.getElementById('solve6'), [
+  {
+    q: 'উদাহরণ ১৪ (পৃ. ১০৫–১০৬): 240 টাকায় xটি কলম কিনল; 1টি কলম বেশি পেলে দাম গড়ে 1 টাকা কম পড়ত। সে কয়টি কলম কিনেছিল?',
+    ans: 15,
+    hint: '240/(x+1) = 240/x − 1 ⇒ x² + x − 240 = 0 ⇒ (x+16)(x−15) = 0!'
+  },
+  {
+    q: 'অনুশীলনী ৫.২-এর ২৩ নং: x জনে প্রত্যেকে (x + 30) পয়সা চাঁদা দেওয়ায় মোট 70 টাকা উঠল। ছাত্র-ছাত্রী কতজন?',
+    ans: 70,
+    hint: 'x(x + 30) = 7000 ⇒ (x − 70)(x + 100) = 0!'
+  },
+  {
+    q: 'পৃ. ১০৬ কাজ (ক): একটি স্বাভাবিক সংখ্যার বর্গের সাথে সংখ্যাটি যোগ করলে পরবর্তী স্বাভাবিক সংখ্যার 9 গুণের সমান হয়। সংখ্যাটি কত?',
+    ans: 9,
+    hint: 'x² + x = 9(x + 1) ⇒ x(x + 1) = 9(x + 1) ⇒ x = 9!'
+  },
+  {
+    q: 'অনুশীলনী ৫.২-এর ২৬ নং: সোহাগের লাইনে মোট কতজন যাত্রী দাঁড়িয়ে আছে?',
+    ans: 9,
+    hint: 'পিছনে 3, সোহাগ 1, সামনে 5 ⇒ মোট 9 জন!'
+  }
+], 'l6-solve', 'বাস্তব দ্বিঘাত ড্রিল');
+
+L.quiz(document.getElementById('quiz6'), [
+  [
+    '১. (অনুশীলনী ৫.২-এর ১৮) দুই অঙ্কবিশিষ্ট সংখ্যার অঙ্কদ্বয়ের সমষ্টি 15 এবং গুণফল 56; সংখ্যাটি কত?',
+    ['78 বা 87', '78', '87', '69 বা 96'],
+    'x(15 − x) = 56 ⇒ x² − 15x + 56 = 0 ⇒ (x − 7)(x − 8) = 0 ⇒ অঙ্কদ্বয় 7 ও 8 ⇒ সংখ্যাটি 78 বা 87!',
+    'কোন দুটি অঙ্কের যোগফল 15 এবং গুণফল 56? যেকোনোটি দশক অঙ্ক হতে পারে!'
+  ],
+  [
+    '২. (সংক্ষিপ্ত ৬গ, পৃ. ১১০) দুই অঙ্কবিশিষ্ট সংখ্যার অঙ্কদ্বয়ের সমষ্টি 7 এবং গুণফল 10 হলে সংখ্যাটি কত?',
+    ['25 বা 52', '34 বা 43', '16 বা 61', '25'],
+    'x + y = 7 এবং xy = 10 ⇒ অঙ্কদ্বয় 2 ও 5 ⇒ সংখ্যাটি 25 বা 52!',
+    '2 + 5 = 7 এবং 2 × 5 = 10!'
+  ],
+  [
+    '৩. (অনুশীলনী ৫.২-এর ২২) প্রত্যেকে সহপাঠী সংখ্যার সমান টাকা চাঁদা দেওয়ায় 420 টাকা উঠল। শ্রেণির ছাত্র-ছাত্রী ও জনপ্রতি চাঁদা কত?',
+    ['21 জন, 20 টাকা', '20 জন, 21 টাকা', '22 জন, 20 টাকা', '21 জন, 21 টাকা'],
+    'x(x − 1) = 420 = 21 × 20 ⇒ ছাত্র-ছাত্রী 21 জন এবং প্রত্যেকের চাঁদা 20 টাকা!',
+    'সহপাঠী সংখ্যা মোট ছাত্রের চেয়ে 1 কম (21 × 20 = 420)!'
+  ],
+  [
+    '৪. (অনুশীলনী ৫.২-এর ২৪খ) দুই অঙ্কের অঙ্কদ্বয়ের সমষ্টি 7; স্থান বিনিময় করলে প্রাপ্ত সংখ্যা মূল সংখ্যা থেকে 9 বেশি হয়। সংখ্যাটি কত?',
+    ['34', '43', '25', '52'],
+    'x + y = 7 এবং (10y + x) − (10x + y) = 9 ⇒ y − x = 1 ⇒ x = 3, y = 4 ⇒ মূল সংখ্যা 34!',
+    '34 উল্টালে 43 হয়, যা 34-এর চেয়ে ঠিক 9 বেশি!'
+  ]
+], 'l6-quiz', 'বাস্তব দ্বিঘাত কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

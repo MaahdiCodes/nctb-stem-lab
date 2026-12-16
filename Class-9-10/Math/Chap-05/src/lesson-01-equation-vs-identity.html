@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: চলক, ঘাত, মূল এবং সমীকরণ বনাম অভেদ — সাধারণ গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .trow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .tbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .tbtn:hover { border-color: #ea580c; background: #fff7ed; color: #c2410c; }
+  .tbtn.on, .tbtn.on:hover:not(:disabled) { background: #ea580c; border-color: #c2410c; color: #fff; }
+  .test-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+  .test-tbl th, .test-tbl td { border: 1.5px solid #e2e8f0; padding: 7px 9px; text-align: center; font-weight: 700; }
+  .test-tbl th { background: #fff7ed; color: #9a3412; }
+  .test-tbl td.eq { background: #dcfce7; color: #14532d; }
+  .test-tbl td.neq { background: #fee2e2; color: #991b1b; }
+  .rule-box { background: #fff7ed; border-left: 5px solid #ea580c; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ১ · সমীকরণ বনাম অভেদ টেস্টিং মেশিন (পৃ. ৯৩–৯৫, ১০৭)</span>
+  <h2>কিছু মানের জন্য সত্য ⇒ সমীকরণ · সব মানের জন্য সত্য ⇒ অভেদ!</h2>
+  <p>• <b>চলক (Variable) ও ধ্রুবক (Constant):</b> প্রচলিত রীতি অনুযায়ী <span class="m">x, y, z</span> চলক এবং <span class="m">a, b, c</span> ধ্রুবক। যেমন <span class="m">a²x + b = 0</span>-এ <span class="m">x</span> চলক হলে এর <b>ঘাত 1</b> (কারণ <span class="m">a²</span> ধ্রুবক!)।<br>
+  • <b>সমীকরণ (Equation):</b> চলকের নির্দিষ্ট সংখ্যক (সর্বাধিক ঘাতের সমান) মানের জন্য সত্য হয়।<br>
+  • <b>অভেদ (Identity, <span class="m">≡</span>):</b> চলকের <b>সম্ভাব্য সকল মানের</b> জন্য দুই পক্ষ সমান! সকল অভেদই সমীকরণ, কিন্তু সকল সমীকরণ অভেদ নয়।</p>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#c2410c">🧪 লাইভ মান বসিয়ে পরীক্ষা করো — সমীকরণ নাকি অভেদ?</p>
+    <div class="trow" id="idRow">
+      <button class="tbtn on" data-i="0">(x+1)² − (x−1)² = 4x</button>
+      <button class="tbtn" data-i="1">(x+1)² + (x−1)² = 2(x²+1)</button>
+      <button class="tbtn" data-i="2">x² − 5x + 6 = 0</button>
+      <button class="tbtn" data-i="3">(x − 4)² = 0</button>
+    </div>
+    <table class="test-tbl" id="testTbl"></table>
+    <p id="idVerdict" style="text-align:center;font-weight:800;margin:8px 0 0;color:#9a3412"></p>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🗂️ পাতা ২ · সমীকরণ বনাম অভেদ বাছাই ও ঘাত-মূলের সূক্ষ্ম ফাঁদ</span>
+  <h2>একটি দ্বিঘাত সমীকরণের মূল সবসময় ২টি (সমান হলেও!)</h2>
+
+  <div class="rule-box">
+    <b>🚨 বোর্ডের ২টি ফেভারিট MCQ ফাঁদ (পৃ. ৯৪, ১০৭, ১০৯):</b><br>
+    1. <b><span class="m">(x − 4)² = 0</span> সমীকরণের মূল কয়টি?</b> — উত্তর <b>২টি (<span class="m">4, 4</span>)</b>! কারণ এর ঘাত 2! তবে <b>সমাধান সেট</b> লিখলে পুনরাবৃত্তি বাদ দিয়ে <span class="m">{4}</span> (১টি উপাদান) হয়।<br>
+    2. <b><span class="m">3x² − x + 5 = 0</span>-এ <span class="m">x</span>-এর সহগ কত?</b> — চিহ্নসহ <b><span class="m">−1</span></b> (শুধু 1 নয়!)।
+  </div>
+
+  <h3>🗂️ সমীকরণ বনাম অভেদ বাছাই করো:</h3>
+  <div id="sortBox"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>ঘাত, সহগ ও মূল ড্রিল</h2>
+  <div id="solve1"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz1"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>বীজগণিতের মৌলিক উপপাদ্য (Fundamental Theorem of Algebra)</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: n-ঘাত সমীকরণের মূল সংখ্যা সর্বদা nটি!</summary>
+    <p>গণিতবিদ <b>কার্ল ফ্রেডরিখ গাউস</b> প্রমাণ করেন যে, যেকোনো <span class="m">n</span>-ঘাতের বহুপদী সমীকরণের জটিল সংখ্যার জগতে (পুনরাবৃত্তিসহ) ঠিক <b><span class="m">n</span>টি মূল</b> থাকে! তাই <span class="m">(x − 4)² = 0</span>-এর মূল দুটিই সমান (<span class="m">4, 4</span>)।</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>পৃষ্ঠা ৯৪-এ বলা আছে: <b>"সকল অভেদই সমীকরণ, কিন্তু সকল সমীকরণ অভেদ নয়।"</b> একটি করে উদাহরণ দিয়ে কথাটির সত্যতা বন্ধুকে বোঝাও!</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">(x + 1)² − (x − 1)² = 4x</span> একটি অভেদ, কারণ দুই পক্ষে সমান চিহ্ন আছে (তাই এটি সমীকরণও বটে) এবং <span class="m">x</span>-এর যেকোনো মানের জন্যই এটি সত্য। কিন্তু <span class="m">x² − 5x + 6 = 0</span> একটি সমীকরণ যা শুধু <span class="m">x = 2, 3</span>-এর জন্য সত্য (<span class="m">x = 0</span>-এর জন্য মিথ্যা) — তাই এটি অভেদ নয়!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'চলক, ঘাত, মূল এবং সমীকরণ বনাম অভেদ',
+  tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ১ (পৃ. ৯৩–৯৫, ১০৭–১১০)',
+  color: '#ea580c',
+  maxStars: 3,
+  next: 'lesson-02-linear-fractional-equations.html'
+});
+
+const TESTS = [
+  { lhs: x => (x+1)**2 - (x-1)**2, rhs: x => 4*x, verdict: '✅ সকল x-এর জন্য বামপক্ষ = ডানপক্ষ ⇒ এটি একটি অভেদ (Identity)!' },
+  { lhs: x => (x+1)**2 + (x-1)**2, rhs: x => 2*(x*x + 1), verdict: '✅ সকল x-এর জন্য বামপক্ষ = ডানপক্ষ ⇒ এটি একটি অভেদ (অনু. ৫.২-এর ২ ✓)!' },
+  { lhs: x => x*x - 5*x + 6, rhs: () => 0, verdict: '⚖️ কেবল x = 2 ও x = 3-এর জন্য সত্য ⇒ এটি দ্বিঘাত সমীকরণ (অভেদ নয়)!' },
+  { lhs: x => (x - 4)**2, rhs: () => 0, verdict: '⚖️ কেবল x = 4-এর জন্য সত্য (দ্বিঘাত হওয়ায় মূল ২টি: 4, 4) ⇒ সমীকরণ!' }
+];
+const XS = [-2, 0, 2, 3, 4];
+let triedId = new Set([0]);
+function renderTest(i) {
+  const t = TESTS[i];
+  document.querySelectorAll('#idRow .tbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  let html = '<tr><th>x-এর মান</th><th>বামপক্ষ</th><th>ডানপক্ষ</th><th>সমান?</th></tr>';
+  XS.forEach(x => {
+    const l = t.lhs(x), r = t.rhs(x), ok = l === r;
+    html += `<tr><td>${x}</td><td>${l}</td><td>${r}</td><td class="${ok?'eq':'neq'}">${ok ? '✓ সমান' : '✗ অসমান'}</td></tr>`;
+  });
+  document.getElementById('testTbl').innerHTML = html;
+  document.getElementById('idVerdict').textContent = t.verdict;
+}
+document.querySelectorAll('#idRow .tbtn').forEach(b => {
+  b.onclick = () => {
+    const i = +b.dataset.i;
+    renderTest(i); L.pop();
+    triedId.add(i);
+    if (triedId.size >= 3) L.star('l1-lab', 'সমীকরণ-অভেদ টেস্টার');
+  };
+});
+renderTest(0);
+
+L.sort(document.getElementById('sortBox'), [
+  ['অভেদ (Identity)', '#16a34a'],
+  ['সমীকরণ (অভেদ নয়)', '#ea580c']
+], [
+  ['(a + b)² = a² + 2ab + b²', 0],
+  ['x² − x − 12 = 0', 1],
+  ['(x + 1)² − (x − 1)² = 4x', 0],
+  ['3x + 1 = 5', 1],
+  ['a² − b² = (a + b)(a − b)', 0],
+  ['(x − 4)² = 0', 1]
+], 'l1-sort', 'সমীকরণ-অভেদ বাছাই');
+
+L.solve(document.getElementById('solve1'), [
+  {
+    q: 'অনুশীলনী ৫.২-এর ১ নং: x-কে চলক ধরে a²x + b = 0 সমীকরণটির ঘাত কত?',
+    ans: 1,
+    hint: 'চলক x-এর সর্বোচ্চ ঘাত দেখো (a² হলো ধ্রুবক)!'
+  },
+  {
+    q: 'অনুশীলনী ৫.২-এর ৪ নং: 3x² − x + 5 = 0 সমীকরণে x-এর সহগ কত?',
+    ans: -1,
+    hint: '−x = (−1)·x ⇒ চিহ্নসহ সহগ −1!'
+  },
+  {
+    q: 'নমুনা প্রশ্ন ১ (পৃ. ১০৯): (x − 4)² = 0 সমীকরণের মূল কয়টি?',
+    ans: 2,
+    hint: 'দ্বিঘাত সমীকরণের মূল সর্বদা ২টি (এখানে 4 ও 4)!'
+  },
+  {
+    q: 'পৃ. ১০৪ কাজ (ক): x² − 1 = 0 কে ax² + bx + c = 0 এর সাথে তুলনা করলে (a + b + c) এর মান কত?',
+    ans: 0,
+    hint: 'a = 1, b = 0, c = −1 ⇒ 1 + 0 + (−1) = 0!'
+  }
+], 'l1-solve', 'ঘাত ও সহগ ড্রিল');
+
+L.quiz(document.getElementById('quiz1'), [
+  [
+    '১. (অনুশীলনী ৫.২-এর ২) নিচের কোনটি অভেদ?',
+    ['(x + 1)² + (x − 1)² = 2(x² + 1)', '(x + 1)² + (x − 1)² = 4x', '(a + b)² + (a − b)² = 2ab', '(a − b)² = a² + 2ab + b²'],
+    '(x+1)² + (x−1)² = (x²+2x+1) + (x²−2x+1) = 2x² + 2 = 2(x² + 1) — সকল x-এর জন্য সত্য!',
+    'প্রতিটি অপশনের বামপক্ষ ভেঙে ডানপক্ষের সাথে হুবহু মেলে কি না দেখো!'
+  ],
+  [
+    '২. (নমুনা প্রশ্ন ২, পৃ. ১১০) xy = 0 হলে — (i) x=0 অথবা y=0, (ii) x=0 যখন y≠0, (iii) y=0 যখন x≠0। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'দুটি রাশির গুণফল শূন্য হলে অন্তত একটি শূন্য হবেই — তিনটি বিবৃতিই শূন্য-গুণফল বিধির সঠিক রূপ!',
+    'y ≠ 0 হলে xy = 0 থেকে x অবশ্যই 0 হতে হবে!'
+  ],
+  [
+    '৩. (অনুশীলনী ৫.২-এর ৩) x² − x − 12 = 0 সমীকরণের মূলদ্বয় নিচের কোনটি?',
+    ['−3, 4', '3, 4', '3, −4', '−3, −4'],
+    '(x − 4)(x + 3) = 0 ⇒ x = 4 অথবা x = −3!',
+    'x = 4 এবং x = −3 বসিয়ে যাচাই করো!'
+  ],
+  [
+    '৪. (অনুশীলনী ৫.২-এর ৫) x² − (a + b)x + ab = 0 সমীকরণের সমাধান সেট কোনটি?',
+    ['{a, b}', '{a, −b}', '{−a, b}', '{−a, −b}'],
+    '(x − a)(x − b) = 0 ⇒ x = a বা b ⇒ সমাধান সেট {a, b}!',
+    'উৎপাদকে ভাঙলে (x − a)(x − b) = 0 হয়।'
+  ]
+], 'l1-quiz', 'সমীকরণ-অভেদ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: একঘাত বাস্তব সমস্যা: অঙ্ক, বেঞ্চ, বিনিয়োগ ও গতি — সাধারণ গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0f766e; }
+  .num-read {
+    background: #f0fdfa; border: 2px solid #99f6e4; border-radius: 14px;
+    padding: 11px 14px; text-align: center; font-weight: 800; color: #115e59; margin-top: 8px;
+  }
+  .rule-box { background: #f0fdfa; border-left: 5px solid #0f766e; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔢 পাতা ১ · দুই অঙ্কের সংখ্যা ও অঙ্ক স্থান বিনিময় ল্যাব (উদা. ৫ ও অনু. ৫.১-এর ১৭–১৮)</span>
+  <h2>দশক স্থানীয় অঙ্ক <span class="m">x</span> ও একক স্থানীয় অঙ্ক <span class="m">y</span> হলে সংখ্যাটি <span class="m">10x + y</span>!</h2>
+  <p>কখনো <span class="m">xy</span> লিখবে না (কারণ <span class="m">xy</span> মানে গুণফল!)। স্থান বিনিময় করলে হয় <b><span class="m">10y + x</span></b> — আর দুটি সংখ্যার পার্থক্য সর্বদা <b><span class="m">9(x − y)</span></b> (9-এর গুণিতক!) এবং যোগফল সর্বদা <b><span class="m">11(x + y)</span></b>!</p>
+
+  <div class="lab-stage">
+    <div class="sl-grid">
+      <div class="sl-box"><label>দশক অঙ্ক x <span id="vX">7</span></label><input id="slX" type="range" min="1" max="9" value="7"></div>
+      <div class="sl-box"><label>একক অঙ্ক y <span id="vY">2</span></label><input id="slY" type="range" min="0" max="9" value="2"></div>
+    </div>
+
+    <svg viewBox="0 0 540 120" style="width:100%;max-width:540px;display:block;margin:0 auto">
+      <rect x="16" y="14" width="224" height="92" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+      <text x="128" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">মূল সংখ্যা = 10x + y</text>
+      <text id="origNum" x="128" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#0f766e">72</text>
+      <text id="origEq" x="128" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">10(7) + 2 = 72</text>
+
+      <text x="270" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="#0f766e">⇄</text>
+
+      <rect x="300" y="14" width="224" height="92" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="412" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">স্থান বিনিময়ে = 10y + x</text>
+      <text id="flipNum" x="412" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#1e3a8a">27</text>
+      <text id="flipEq" x="412" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">10(2) + 7 = 27</text>
+    </svg>
+
+    <div class="num-read" id="numRead"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🚌 পাতা ২ · অনুশীলনী ৫.১-এর ৪টি ক্লাসিক বাস্তব সমীকরণ মডেল (পৃ. ৯৮–১০১)</span>
+  <h2>বেঞ্চ, লঞ্চের কেবিন, মুদ্রা ও নিউমার্কেট-গাবতলী অঙ্ক!</h2>
+
+  <div class="rule-box">
+    <b>১. বেঞ্চ ও ছাত্র-ছাত্রী (উদা. ৬ ও অনু. ২০):</b><br>
+    • অনু. ২০: প্রতি বেঞ্চে 6 জন বসালে 2টি বেঞ্চ খালি থাকে ⇒ ছাত্রী সংখ্যা = <span class="m">6(x − 2)</span>।<br>
+    • প্রতি বেঞ্চে 5 জন বসালে 6 জন দাঁড়িয়ে থাকে ⇒ ছাত্রী সংখ্যা = <span class="m">5x + 6</span>।<br>
+    • সমীকরণ: <span class="m">6(x − 2) = 5x + 6 ⇒ 6x − 12 = 5x + 6 ⇒ <b>x = 18টি বেঞ্চ</b></span>!
+  </div>
+
+  <div class="rule-box">
+    <b>২. লঞ্চের ডেকার ও কেবিন (অনু. ২১):</b><br>
+    মোট যাত্রী 47; কেবিনে <span class="m">x</span> জন (ভাড়া 60 টাকা) ও ডেকে <span class="m">(47 − x)</span> জন (ভাড়া 30 টাকা):<br>
+    <span class="m">60x + 30(47 − x) = 1680 ⇒ 30x + 1410 = 1680 ⇒ 30x = 270 ⇒ <b>x = 9 জন</b></span>!
+  </div>
+
+  <div class="rule-box">
+    <b>৩. নিউমার্কেট থেকে গাবতলী (অনু. ২৪, চমৎকার গতি অঙ্ক!):</b><br>
+    দূরত্ব 12 কি.মি.; সজল (6 কি.মি./ঘ.) 2 ঘণ্টায় গাবতলী গিয়ে 0.5 ঘণ্টা বিশ্রাম নেয় (মোট 2.5 ঘণ্টা)। এদিকে কাজল (4 কি.মি./ঘ.) 2.5 ঘণ্টায় চলে যায় <span class="m">4 × 2.5 = 10</span> কি.মি.! বাকি 2 কি.মি. তারা পরস্পরের দিকে <span class="m">(6 + 4) = 10</span> কি.মি./ঘ. আপেক্ষিক বেগে <span class="m">2/10 = 0.2</span> ঘণ্টায় পার হয়। কাজল আরও যায় <span class="m">4 × 0.2 = 0.8</span> কি.মি. ⇒ মিলিত দূরত্ব = <span class="m">10 + 0.8 = <b>10.8 = 10⅘ কি.মি.</b></span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (অনুশীলনী ৫.১-এর ১৫–২৪)</span>
+  <h2>একঘাত বাস্তব সমস্যা ড্রিল</h2>
+  <div id="solve3"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>এক চলকে পুরো গল্প গুছিয়ে লেখার কৌশল!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: দুই অঙ্কের সংখ্যার 9-বিভাজ্যতা রহস্য</summary>
+    <p>যেকোনো দুই অঙ্কের সংখ্যা ও তার উল্টো সংখ্যার বিয়োগফল <span class="m">(10x + y) − (10y + x) = 9(x − y)</span> সর্বদা <b>9 দ্বারা বিভাজ্য</b>! তাই অনুশীলনী ৫.১-এর ১৭ নং প্রশ্নে পার্থক্য 45 বলা মানেই এক পলকে <span class="m">x − y = 45/9 = 5</span>, আর <span class="m">x + y = 9</span> ⇒ <span class="m">x = 7, y = 2 ⇒ <b>72</b></span>!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>নমুনা প্রশ্ন ৩ ও ৪ (পৃ. ১১০)-এ একক স্থানীয় অঙ্ক <span class="m">x</span> এবং দশক স্থানীয় অঙ্ক তার দ্বিগুণ (<span class="m">2x</span>)। সংখ্যাটি কেন <span class="m">21x</span> হয় (কেন <span class="m">3x</span> বা <span class="m">2x²</span> নয়?), আর স্থান বিনিময়ে <span class="m">12x</span> হয় কীভাবে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> দশক স্থানীয় অঙ্কের স্থানীয় মান ১০ গুণ! তাই মূল সংখ্যা = <span class="m">10 × (2x) + x = 20x + x = <b>21x</b></span>। আর অঙ্কদ্বয় স্থান বিনিময় করলে দশক স্থানে যায় <span class="m">x</span> এবং একক স্থানে যায় <span class="m">2x</span> ⇒ পরিবর্তিত সংখ্যা = <span class="m">10x + 2x = <b>12x</b></span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'একঘাত বাস্তব সমস্যা: অঙ্ক, বেঞ্চ, বিনিয়োগ ও গতি',
+  tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ৩ (পৃ. ৯৮–১০১)',
+  color: '#0f766e',
+  maxStars: 3,
+  next: 'lesson-04-quadratic-factoring.html'
+});
+
+const slX = document.getElementById('slX'), slY = document.getElementById('slY');
+let dMoves = 0;
+function updNum() {
+  const x = +slX.value, y = +slY.value;
+  const n1 = 10 * x + y, n2 = 10 * y + x;
+  document.getElementById('vX').textContent = x;
+  document.getElementById('vY').textContent = y;
+  document.getElementById('origNum').textContent = n1;
+  document.getElementById('origEq').textContent = `10(${x}) + ${y} = ${n1}`;
+  document.getElementById('flipNum').textContent = n2;
+  document.getElementById('flipEq').textContent = `10(${y}) + ${x} = ${n2}`;
+  document.getElementById('numRead').textContent = `অঙ্কদ্বয়ের সমষ্টি = ${x+y} · পার্থক্য (${n1} − ${n2}) = ${n1 - n2} = 9 × (${x - y}) · যোগফল = ${n1 + n2} = 11 × (${x + y})`;
+}
+[slX, slY].forEach(s => s.oninput = () => { updNum(); dMoves++; if (dMoves >= 3) L.star('l3-lab', 'দুই অঙ্কের সংখ্যা ল্যাব'); });
+updNum();
+
+L.solve(document.getElementById('solve3'), [
+  {
+    q: 'অনুশীলনী ৫.১-এর ১৭ নং: দুই অঙ্কের অঙ্কদ্বয়ের সমষ্টি 9; স্থান বিনিময়ে প্রাপ্ত সংখ্যা মূল সংখ্যা থেকে 45 কম। সংখ্যাটি কত?',
+    ans: 72,
+    hint: 'x + y = 9 এবং 9(x − y) = 45 ⇒ x − y = 5 ⇒ x = 7, y = 2!'
+  },
+  {
+    q: 'অনুশীলনী ৫.১-এর ১৯ নং: 5600 টাকার কিছু অংশ 5% ও বাকি 4% লাভে বিনিয়োগে মোট লাভ 256 টাকা। 5% লাভে কত টাকা বিনিয়োগ করেন?',
+    ans: 3200,
+    hint: '0.05x + 0.04(5600 − x) = 256 ⇒ 0.01x = 32 ⇒ x = 3200!'
+  },
+  {
+    q: 'অনুশীলনী ৫.১-এর ২২ নং: মোট 120টি 25 পয়সা ও 50 পয়সার মুদ্রায় মোট 35 টাকা হলে 25 পয়সার মুদ্রা কয়টি?',
+    ans: 100,
+    hint: '0.25x + 0.50(120 − x) = 35 ⇒ 60 − 0.25x = 35 ⇒ x = 100!'
+  },
+  {
+    q: 'অনুশীলনী ৫.১-এর ২৩ নং: একটি গাড়ি 60 কি.মি./ঘ. ও 40 কি.মি./ঘ. বেগে মোট 5 ঘণ্টায় 240 কি.মি. গেলে 60 কি.মি./ঘ. বেগে কত কি.মি. গেছে?',
+    ans: 120,
+    hint: 'x/60 + (240 − x)/40 = 5 ⇒ 2x + 720 − 3x = 600 ⇒ x = 120!'
+  }
+], 'l3-solve', 'একঘাত বাস্তব সমস্যা ড্রিল');
+
+L.quiz(document.getElementById('quiz3'), [
+  [
+    '১. (নমুনা প্রশ্ন ৩, পৃ. ১১০) একক স্থানীয় অঙ্ক x এবং দশক স্থানীয় অঙ্ক এর দ্বিগুণ হলে সংখ্যাটি কত?',
+    ['21x', '12x', '3x', '2x'],
+    'দশক অঙ্ক 2x ⇒ সংখ্যাটি = 10(2x) + x = 21x!',
+    'দশক স্থানীয় অঙ্ককে 10 দিয়ে গুণ করে একক অঙ্ক যোগ করো।'
+  ],
+  [
+    '২. (নমুনা প্রশ্ন ৪, পৃ. ১১০) উপরের সংখ্যাটির অঙ্কদ্বয় স্থান বিনিময় করলে সংখ্যাটি কত হবে?',
+    ['12x', '21x', '3x', '4x'],
+    'স্থান বিনিময়ে দশক অঙ্ক x এবং একক অঙ্ক 2x ⇒ 10x + 2x = 12x!',
+    '10 × x + 2x হিসাব করো।'
+  ],
+  [
+    '৩. (অনুশীলনী ৫.১-এর ১৬) প্রকৃত ভগ্নাংশের লব ও হরের অন্তর 1; লব থেকে 2 বিয়োগ ও হরে 2 যোগ করলে 1/6 হয়। ভগ্নাংশটি কত?',
+    ['3/4', '2/3', '4/5', '5/6'],
+    'লব x, হর x+1 ⇒ (x − 2)/(x + 3) = 1/6 ⇒ 6x − 12 = x + 3 ⇒ x = 3 ⇒ ভগ্নাংশটি 3/4!',
+    'অপশনগুলোতে লব − 2 এবং হর + 2 করে কোনটি 1/6 হয় দেখো!'
+  ],
+  [
+    '৪. (পৃ. ৯৯ কাজ খ) দুটি ক্রমিক স্বাভাবিক সংখ্যার বর্গের অন্তর 151 হলে বড় সংখ্যাটি কত?',
+    ['76', '75', '74', '77'],
+    '(x + 1)² − x² = 2x + 1 = 151 ⇒ 2x = 150 ⇒ x = 75, তাই বড় সংখ্যাটি x + 1 = 76!',
+    '(x + 1)² − x² = 2x + 1 = 151 সমাধান করো!'
+  ]
+], 'l3-quiz', 'একঘাত বাস্তব সমস্যা কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

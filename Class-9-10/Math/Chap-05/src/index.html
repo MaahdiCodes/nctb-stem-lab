@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সাধারণ গণিত অধ্যায় ৫: এক চলকবিশিষ্ট সমীকরণ</title>
+<!--#common-->
+<style>
+  body { padding-bottom: 48px; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 16px 14px 40px; }
+  .top-crumb { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .crumb-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 12px;
+    background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none;
+    font-weight: 700; font-size: 0.86rem; box-shadow: 0 2px 0 var(--line);
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  }
+  .crumb-link:hover { border-color: #ea580c; background: #fff7ed; color: #c2410c; }
+
+  .hero-card {
+    background: linear-gradient(145deg, #ffffff 0%, #fff7ed 52%, #fef3c7 100%);
+    border-radius: 28px; padding: 24px 22px 22px; border: 2px solid rgba(234, 88, 12, 0.24);
+    box-shadow: var(--shadow); text-align: center;
+  }
+  .hero-art { width: 268px; height: 96px; margin: 0 auto 4px; }
+  .hero-card h1 {
+    font-size: 1.82rem; margin: 4px 0 4px; line-height: 1.25;
+    background: linear-gradient(90deg, #c2410c, #ea580c, #7c3aed);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); margin: 0 0 14px; font-size: 1rem; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 16px; }
+  .stat-pill { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 10px 8px; box-shadow: 0 3px 0 #fed7aa; }
+  .stat-pill b { display: block; font-size: 1.14rem; color: var(--ink); font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+  .stat-pill small { color: var(--muted); font-size: 0.78rem; }
+
+  .foundation-box { background: #fff; border: 1.5px solid #fdba74; border-radius: 18px; padding: 12px 14px; text-align: left; margin-bottom: 16px; }
+  .foundation-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+
+  .go-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 18px;
+    background: linear-gradient(135deg, #ea580c, #d97706); color: #fff; font-weight: 700; font-size: 1.04rem;
+    text-decoration: none; box-shadow: 0 5px 0 #9a3412, 0 10px 24px rgba(234, 88, 12, 0.25);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .go-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .go-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9a3412; }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 4px 10px; gap: 8px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: 1.18rem; color: var(--ink); }
+  .sec-head span { font-size: 0.85rem; color: var(--muted); }
+
+  .path { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+  .tile {
+    display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 12px;
+    padding: 13px 14px; border-radius: 20px; background: #fff; text-decoration: none;
+    color: var(--ink); border: 2px solid var(--line); border-left: 6px solid var(--tc);
+    box-shadow: 0 4px 0 #e2e8f0; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .tile:hover, .tile:focus { transform: translateY(-3px); border-color: var(--tc); box-shadow: 0 7px 0 #e2e8f0; outline: none; }
+  .tile.done { background: linear-gradient(135deg, #ffffff 70%, #f0fdf4 100%); border-color: #86efac; border-left-color: #16a34a; }
+  .medallion {
+    width: 54px; height: 54px; border-radius: 16px;
+    background: var(--tc-soft, #fff7ed); border: 2px solid var(--tc-ring, #fed7aa);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 1.38rem; line-height: 1;
+  }
+  .medallion i { font-style: normal; font-size: 0.68rem; font-weight: 800; color: var(--tc); margin-top: 2px; font-family: "Hind Siliguri", sans-serif; }
+  .tile b { display: block; font-size: 0.98rem; line-height: 1.3; margin-bottom: 3px; font-family: "Hind Siliguri", sans-serif; }
+  .tile small { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.42; }
+  .st { font-size: 0.82rem; font-weight: 800; color: #92400e; background: #fef3c7; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+
+  .foot { margin-top: 26px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  #reset { margin-top: 8px; padding: 7px 14px; border-radius: 12px; border: 1.5px solid #fecaca; background: #fef2f2; color: #b91c1c; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-crumb">
+    <a class="crumb-link" href="../index.html">← সাধারণ গণিত অধ্যায় তালিকা</a>
+    <span style="font-size:0.84rem;color:var(--muted);font-weight:700">নবম-দশম শ্রেণি · সাধারণ গণিত অধ্যায় ৫</span>
+  </div>
+
+  <div class="hero-card">
+    <svg class="hero-art" viewBox="0 0 268 96" aria-hidden="true">
+      <!-- Balance Beam -->
+      <polygon points="134,54 120,86 148,86" fill="#ea580c"/>
+      <line x1="34" y1="54" x2="234" y2="54" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      <rect x="26" y="20" width="84" height="30" rx="10" fill="#fff" stroke="#ea580c" stroke-width="2.2"/>
+      <text x="68" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">ax²+bx+c</text>
+      <rect x="166" y="20" width="76" height="30" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.2"/>
+      <text x="204" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">= 0</text>
+      <text x="134" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#7c3aed">ab = 0 ⇔ a=0 বা b=0</text>
+    </svg>
+
+    <h1>অধ্যায় ৫: এক চলকবিশিষ্ট সমীকরণ</h1>
+    <p class="hero-sub">নবম-দশম শ্রেণি · সাধারণ গণিত (পৃষ্ঠা ৯৩–১১০) · সমীকরণ-অভেদ, একঘাত-ভগ্নাংশ, দ্বিঘাত ও বাস্তব সমস্যার ৭টি ইন্টারঅ্যাকটিভ পাঠ!</p>
+
+    <div class="stats-row">
+      <div class="stat-pill"><b id="total">⭐ ০</b><small>মোট অর্জিত তারা</small></div>
+      <div class="stat-pill"><b id="doneCount">০ / ৭</b><small>পাঠ সম্পন্ন</small></div>
+      <div class="stat-pill"><b id="rank">🌱 নবীন গণিতবিদ</b><small>তোমার পদবি</small></div>
+    </div>
+
+    <div class="foundation-box">
+      <div class="foundation-top">
+        <span>🚀 অধ্যায়ের অগ্রগতি মিটার</span>
+        <span id="foundPct" style="color:#ea580c">০%</span>
+      </div>
+      <div class="meter"><i id="foundBar" style="width:0%"></i></div>
+    </div>
+
+    <div class="hub-actions">
+      <a class="go-btn" id="go" href="lesson-01-equation-vs-identity.html">▶ শুরু করো: পাঠ ১</a>
+      <a class="rapid-btn" href="lesson-07-practice.html">⚡ ৩-মিনিট বেসিক চেক</a>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>⚖️ ধাপ ১: সমীকরণ-অভেদ ও একঘাত সমীকরণ (৩টি পাঠ)</h2>
+    <span>পৃষ্ঠা ৯৩–১০১ · অনুশীলনী ৫.১ — সমীকরণ বনাম অভেদ, ভগ্নাংশ সমীকরণ ও বাস্তব সমস্যা</span>
+  </div>
+  <div class="path" id="g1"></div>
+
+  <div class="sec-head">
+    <h2>⚡ ধাপ ২: দ্বিঘাত সমীকরণ ও বাস্তব প্রয়োগ (৩টি পাঠ)</h2>
+    <span>পৃষ্ঠা ১০১–১০৯ · অনুশীলনী ৫.২ — শূন্য-গুণফল বিধি, জ্যামিতিক ও দৈনন্দিন দ্বিঘাত সমস্যা</span>
+  </div>
+  <div class="path" id="g2"></div>
+
+  <div class="sec-head">
+    <h2>🏆 ধাপ ৩: অনুশীলনী ৫.১–৫.২ ও বোর্ড প্রস্তুতি</h2>
+    <span>পৃষ্ঠা ১০৭–১১০ · ⚡ ৩-মিনিট বেসিক চেক, বইয়ের সব ৯ MCQ, সৃজনশীল, সংক্ষিপ্ত ও ফ্ল্যাশকার্ড</span>
+  </div>
+  <div class="path" id="g3"></div>
+
+  <div class="foot">
+    <p>প্রতিটি পাঠে ভিজ্যুয়াল ল্যাব চালাও, নিজে অঙ্ক কষো আর ⭐ জিতে নাও!</p>
+    <button id="reset">↺ সব অগ্রগতি মুছে নতুন করে শুরু</button>
+  </div>
+</div>
+
+<script>
+const PREFIX = window.NCTB_CHAPTER.storagePrefix;
+const LESSONS = [
+  [1, 'l1', 'lesson-01-equation-vs-identity.html', '⚖️', 'চলক, ঘাত, মূল এবং সমীকরণ বনাম অভেদ', 'সমীকরণ বনাম অভেদ লাইভ টেস্টিং মেশিন, ঘাত ও মূল সংখ্যা ((x−4)²=0) এবং ৫টি পার্থক্য।', '#ea580c'],
+  [1, 'l2', 'lesson-02-linear-fractional-equations.html', '🔧', 'একঘাত ও ভগ্নাংশ সমীকরণের সমাধান ও সমাধান সেট', 'দাঁড়িপাল্লা পক্ষান্তর, সম-লব কৌশল ও অগ্রহণযোগ্য মূল (S = ∅) যাচাই (অনু. ৫.১-এর ১–১৪)।', '#2563eb'],
+  [1, 'l3', 'lesson-03-linear-word-problems.html', '🚌', 'একঘাত বাস্তব সমস্যা: অঙ্ক, বেঞ্চ, বিনিয়োগ ও গতি', 'দুই অঙ্কের সংখ্যা (10x+y), বেঞ্চ-ছাত্রী, লঞ্চের ভাড়া, মুদ্রা ও গাবতলী সাক্ষাৎ (অনু. ৫.১-এর ১৫–২৪)।', '#0f766e'],
+  [2, 'l4', 'lesson-04-quadratic-factoring.html', '⚡', 'দ্বিঘাত সমীকরণ (ax²+bx+c=0) ও শূন্য-গুণফল বিধি', 'ab=0 ⇔ a=0 বা b=0, প্রতিস্থাপন কৌশল ও মূল না হারানোর নিয়ম (অনু. ৫.২-এর ৬–১৭)।', '#7c3aed'],
+  [2, 'l5', 'lesson-05-quadratic-geometry-problems.html', '📐', 'দ্বিঘাত বাস্তব সমস্যা ১: বাগানের রাস্তা, মেঝে ও বৃত্তের জ্যা', 'রাস্তা বাদে ক্ষেত্রফল (50−2x)(40−2x), সমকোণী ত্রিভুজ ও বৃত্তের জ্যা ল্যাব (অনু. ৫.২, সৃজনশীল ৫)।', '#16a34a'],
+  [2, 'l6', 'lesson-06-quadratic-life-problems.html', '🧠', 'দ্বিঘাত বাস্তব সমস্যা ২: গড় নম্বর, চাঁদা, অঙ্ক ও বয়স', 'অর্থপূর্ণ মূল নির্বাচন — কলম, গড় নম্বর, সহপাঠী চাঁদা, নাবিল-শুভর বয়স ও বাসের লাইন (অনু. ৫.২)।', '#db2777'],
+  [3, 'l7', 'lesson-07-practice.html', '🏆', 'অনুশীলনী ৫.১–৫.২ ও বোর্ড সৃজনশীল প্রস্তুতি', '⚡ ৩-মিনিট বেসিক চেক, বইয়ের সব ৯ MCQ, সৃজনশীল ৫ ও ২৪, সংক্ষিপ্ত ৬ ও ১২টি ফ্ল্যাশকার্ড।', '#0284c7']
+];
+
+const BN = L.BN;
+let total = 0, doneLessons = 0, firstOpen = null;
+
+LESSONS.forEach(([g, id, href, emo, name, desc, col], i) => {
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem(PREFIX + id) || '[]'); } catch (e) {}
+  const done = got.includes('done'), stars = got.filter(x => x !== 'done').length;
+  total += stars;
+  if (done) doneLessons++;
+  if (!done && !firstOpen) firstOpen = [href, i + 1, name];
+
+  const a = document.createElement('a');
+  a.href = href;
+  a.className = 'tile' + (done ? ' done' : '');
+  a.style.setProperty('--tc', col);
+  a.style.setProperty('--tc-soft', L.mix(col, '#ffffff', 0.88));
+  a.style.setProperty('--tc-ring', L.mix(col, '#ffffff', 0.62));
+  a.innerHTML = `
+    <span class="medallion">${emo}<i>${BN(i + 1)}</i></span>
+    <span><b>পাঠ ${BN(i + 1)}: ${name}</b><small>${desc}</small></span>
+    <span class="st">${done ? '✅ ' : ''}⭐ ${BN(stars)}</span>
+  `;
+  document.getElementById('g' + g).append(a);
+});
+
+document.getElementById('total').textContent = '⭐ ' + BN(total);
+document.getElementById('doneCount').textContent = `${BN(doneLessons)} / ${BN(LESSONS.length)}`;
+const pct = Math.round((doneLessons / LESSONS.length) * 100);
+document.getElementById('foundPct').textContent = BN(pct) + '%';
+requestAnimationFrame(() => { document.getElementById('foundBar').style.width = pct + '%'; });
+
+const rank = total >= 18 ? '🏆 সমীকরণ মাস্টার' : total >= 11 ? '📐 সমাধান-বিশেষজ্ঞ' : total >= 4 ? '⚖️ কৌতূহলী অভিযাত্রী' : '🌱 নবীন গণিতবিদ';
+document.getElementById('rank').textContent = rank;
+
+const go = document.getElementById('go');
+if (firstOpen) {
+  go.href = firstOpen[0];
+  go.textContent = (firstOpen[1] === 1 ? '▶ শুরু করো: ' : '▶ চালিয়ে যাও: ') + `পাঠ ${BN(firstOpen[1])} — ${firstOpen[2]}`;
+} else {
+  go.href = 'lesson-07-practice.html';
+  go.textContent = '🏆 সব শেষ! আবার রিভিশন দাও';
+}
+
+const reset = document.getElementById('reset');
+let armed = false;
+reset.onclick = () => {
+  if (!armed) {
+    armed = true;
+    reset.textContent = '⚠️ সব ⭐ আর ✅ মুছে যাবে। নিশ্চিত হলে আবার চাপো';
+    setTimeout(() => { armed = false; reset.textContent = '↺ সব অগ্রগতি মুছে নতুন করে শুরু'; }, 4000);
+    return;
+  }
+  try { Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+};
+</script>
+</body>
+</html>

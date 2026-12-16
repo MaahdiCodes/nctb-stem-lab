@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: দ্বিঘাত বাস্তব সমস্যা ১: বাগানের রাস্তা, মেঝে ও বৃত্তের জ্যা — সাধারণ গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .sl-box { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.92rem; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #16a34a; }
+  .read-box {
+    background: #f0fdf4; border: 2px solid #86efac; border-radius: 14px;
+    padding: 11px 14px; text-align: center; font-weight: 800; color: #14532d; margin-top: 8px;
+  }
+  .rule-box { background: #f0fdf4; border-left: 5px solid #16a34a; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌿 পাতা ১ · আয়তাকার বাগান ও রাস্তার লাইভ ভিজ্যুয়ালাইজার (উদাহরণ ১৩, পৃ. ১০৪–১০৫)</span>
+  <h2>ভিতরের চারদিকে <span class="m">x</span> মি. চওড়া রাস্তা ⇒ দৈর্ঘ্য ও প্রস্থ দুই দিক থেকেই <span class="m">2x</span> কমে!</h2>
+  <p><b>উদাহরণ ১৩:</b> 50 মি. দৈর্ঘ্য ও 40 মি. প্রস্থের বাগানের ভিতরের চারদিকে <span class="m">x</span> মি. চওড়া রাস্তা আছে। রাস্তা বাদে বাগানের ক্ষেত্রফল <span class="m">1200</span> বর্গমিটার। স্লাইডার সরিয়ে দেখো কোন <span class="m">x</span>-এ ভেতরের সবুজ ক্ষেত্রফল ঠিক 1200 হয়!</p>
+
+  <div class="lab-stage">
+    <div class="sl-box">
+      <label>রাস্তার প্রস্থ x (মিটার) <span id="vW">5</span> মি.</label>
+      <input id="slW" type="range" min="1" max="15" value="5">
+    </div>
+
+    <svg id="garSvg" viewBox="0 0 460 220" style="width:100%;max-width:460px;display:block;margin:0 auto"></svg>
+    <div class="read-box" id="garRead"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⭕ পাতা ২ · বৃত্তের জ্যা ও লম্বের পিথাগোরাস মডেল (পৃ. ১০৬ কাজ খ ও পৃ. ১১০ সৃজনশীল ৫গ)</span>
+  <h2>কেন্দ্র থেকে জ্যা-এর ওপর লম্ব জ্যা-কে সমদ্বিখণ্ডিত করে!</h2>
+  <p><b>বোর্ড সুপার প্রশ্ন (সৃজনশীল ৫গ, পৃ. ১১০):</b> 20 সে.মি. ব্যাসবিশিষ্ট (অর্থাৎ ব্যাসার্ধ <b><span class="m">r = 10</span> সে.মি.</b>) বৃত্তের কেন্দ্র থেকে একটি জ্যা-এর ওপর অঙ্কিত লম্ব ঐ জ্যা-এর অর্ধেকের চেয়ে 2 সে.মি. কম। জ্যা-টির দৈর্ঘ্য কত?</p>
+
+  <div class="lab-stage">
+    <svg viewBox="0 0 420 210" style="width:100%;max-width:420px;display:block;margin:0 auto">
+      <circle cx="210" cy="105" r="88" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+      <!-- Chord AB -->
+      <line x1="140" y1="158" x2="280" y2="158" stroke="#dc2626" stroke-width="3.5"/>
+      <!-- Perpendicular OM -->
+      <line x1="210" y1="105" x2="210" y2="158" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="5 3"/>
+      <!-- Radius OA -->
+      <line x1="210" y1="105" x2="280" y2="158" stroke="#7c3aed" stroke-width="3"/>
+      <rect x="210" y="146" width="12" height="12" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+      <circle cx="210" cy="105" r="4" fill="#0f172a"/>
+      <text x="200" y="98" text-anchor="end" font-size="13" font-weight="800" fill="#0f172a">O</text>
+      <text x="256" y="126" font-size="13" font-weight="800" fill="#7c3aed">r = 10</text>
+      <text x="198" y="138" text-anchor="end" font-size="12.5" font-weight="800" fill="#2563eb">x − 2</text>
+      <text x="245" y="176" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">অর্ধ-জ্যা = x</text>
+      <text x="132" y="164" text-anchor="end" font-size="13" font-weight="800" fill="#0f172a">A</text>
+      <text x="288" y="164" font-size="13" font-weight="800" fill="#0f172a">B</text>
+      <text x="210" y="196" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">পিথাগোরাস: x² + (x − 2)² = 10² ⇒ x = 8 ⇒ জ্যা AB = 16 সে.মি.!</text>
+    </svg>
+  </div>
+
+  <div class="rule-box">
+    <b>📐 অনুশীলনী ৫.২-এর আরও ৩টি জ্যামিতিক দ্বিঘাত অঙ্ক:</b><br>
+    • <b>অনু. ১৯ (ও সৃজনশীল ৫খ):</b> ক্ষেত্রফল <span class="m">192</span>; দৈর্ঘ্য 4 কমালে ও প্রস্থ 4 বাড়ালে ক্ষেত্রফল একই থাকে ⇒ <span class="m">(x − 4)(192/x + 4) = 192 ⇒ x² − 4x − 192 = 0 ⇒ (x − 16)(x + 12) = 0 ⇒</span> দৈর্ঘ্য <b>16 মি.</b>, প্রস্থ <b>12 মি.</b> (পরিসীমা <span class="m">2(16+12) = <b>56 মি.</b></span>)!<br>
+    • <b>অনু. ২০:</b> সমকোণী ত্রিভুজের অতিভুজ 15, অপর বাহুদ্বয়ের অন্তর 3 ⇒ <span class="m">x² + (x+3)² = 15² ⇒ x = 9</span> ⇒ বাহুদ্বয় <b>9 সে.মি. ও 12 সে.মি.</b>!<br>
+    • <b>অনু. ২১:</b> ভূমি = <span class="m">2h + 6</span>, ক্ষেত্রফল <span class="m">810</span> ⇒ <span class="m">½(2h+6)h = 810 ⇒ h² + 3h − 810 = 0 ⇒ (h+30)(h−27)=0 ⇒ <b>h = 27 সে.মি.</b></span>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
+  <h2>জ্যামিতিক দ্বিঘাত সমীকরণ ড্রিল</h2>
+  <div id="solve5"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz5"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>উদাহরণ ১৩-এ <span class="m">x = 40</span> কেন বাদ পড়ল?</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: 3-4-5 পিথাগোরিয়ান ত্রিপলির ম্যাজিক!</summary>
+    <p>খেয়াল করেছ? অনুশীলনী ৫.২-এর ২০ নং (<span class="m">9, 12, 15</span>) এবং সৃজনশীল ৫(গ) (<span class="m">6, 8, 10</span>) — দুটোই আসলে বিখ্যাত <b><span class="m">3 : 4 : 5</span> সমকোণী ত্রিভুজের</b> গুণিতক (<span class="m">×3</span> এবং <span class="m">×2</span>)! পরীক্ষায় মান যাচাই করতে এই অনুপাত ১ সেকেন্ডে কাজে লাগে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>উদাহরণ ১৩-এ বাগানের দৈর্ঘ্য 50 মি. ও প্রস্থ 40 মি.। সমীকরণ <span class="m">(50 − 2x)(40 − 2x) = 1200</span> সমাধান করে <span class="m">x = 5</span> এবং <span class="m">x = 40</span> দুটিই ধনাত্মক মান আসল! তবুও <span class="m">x = 40</span> অগ্রহণযোগ্য কেন?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> বাগানের পুরো প্রস্থই 40 মিটার! রাস্তার প্রস্থ 40 মিটার হলে দুই পাশ থেকে <span class="m">2x = 80</span> মিটার বাদ যাবে, যা বাস্তবে অসম্ভব (<span class="m">40 − 80 = −40</span> ঋণাত্মক প্রস্থ)! তাই কেবল <span class="m">x = 5</span> মিটারই বাস্তবসম্মত উত্তর!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l5',
+  title: 'দ্বিঘাত বাস্তব সমস্যা ১: বাগানের রাস্তা, মেঝে ও বৃত্তের জ্যা',
+  tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ৫ (পৃ. ১০৪–১০৬, ১০৯–১১০)',
+  color: '#16a34a',
+  maxStars: 3,
+  next: 'lesson-06-quadratic-life-problems.html'
+});
+
+const slW = document.getElementById('slW');
+let gMoves = 0;
+function updGar() {
+  const x = +slW.value;
+  document.getElementById('vW').textContent = x;
+  const sc = 4.2, W = 50 * sc, H = 40 * sc, x0 = 125, y0 = 24;
+  const p = x * sc;
+  const inL = 50 - 2 * x, inW = 40 - 2 * x, area = inL * inW;
+  const hit = area === 1200;
+  document.getElementById('garSvg').innerHTML = `
+    <rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <rect x="${x0 + p}" y="${y0 + p}" width="${Math.max(4, W - 2*p)}" height="${Math.max(4, H - 2*p)}" rx="4" fill="${hit ? '#16a34a' : '#4ade80'}" opacity="0.82" stroke="#15803d" stroke-width="2"/>
+    <text x="${x0 + W/2}" y="${y0 - 6}" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">মোট দৈর্ঘ্য = 50 মি.</text>
+    <text x="${x0 + W + 8}" y="${y0 + H/2}" font-size="12" font-weight="800" fill="#92400e">40 মি.</text>
+    <text x="${x0 + W/2}" y="${y0 + H/2 - 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">রাস্তা বাদে ক্ষেত্রফল</text>
+    <text x="${x0 + W/2}" y="${y0 + H/2 + 16}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${inL} × ${inW} = ${area} ব.মি.</text>
+  `;
+  document.getElementById('garRead').innerHTML = hit
+    ? `🎉 মিলে গেছে! x = 5 মিটার ⇒ (50 − 10) × (40 − 10) = 40 × 30 = <b>1200 বর্গমিটার</b>!`
+    : `x = ${x} মিটার ⇒ রাস্তা বাদে ক্ষেত্রফল = (50 − ${2*x})(40 − ${2*x}) = <b>${area} বর্গমিটার</b> (লক্ষ্য: 1200)`;
+}
+slW.oninput = () => { updGar(); gMoves++; if (gMoves >= 3) L.star('l5-lab', 'বাগান ও রাস্তা ভিজ্যুয়ালাইজার'); };
+updGar();
+
+L.solve(document.getElementById('solve5'), [
+  {
+    q: 'উদাহরণ ১৩: 50 মি. × 40 মি. বাগানের ভিতরের চারদিকে সমান চওড়া রাস্তা বাদে ক্ষেত্রফল 1200 ব.মি. হলে রাস্তা কত মিটার চওড়া?',
+    ans: 5,
+    hint: '(50 − 2x)(40 − 2x) = 1200 ⇒ x² − 45x + 200 = 0 ⇒ x = 5!'
+  },
+  {
+    q: 'অনুশীলনী ৫.২-এর ১৯ (সৃজনশীল ৫খ): মেঝের ক্ষেত্রফল 192 ব.মি.; দৈর্ঘ্য 4 কমালে ও প্রস্থ 4 বাড়ালে ক্ষেত্রফল একই থাকে। পরিসীমা কত মিটার?',
+    ans: 56,
+    hint: 'দৈর্ঘ্য = 16 মি., প্রস্থ = 12 মি. ⇒ পরিসীমা = 2(16 + 12) = 56 মি.!'
+  },
+  {
+    q: 'অনুশীলনী ৫.২-এর ২১ নং: ত্রিভুজের ভূমি উচ্চতার দ্বিগুণ অপেক্ষা 6 সে.মি. বেশি এবং ক্ষেত্রফল 810 বর্গ সে.মি.। উচ্চতা কত সে.মি.?',
+    ans: 27,
+    hint: 'h(2h + 6)/2 = 810 ⇒ h² + 3h − 810 = 0 ⇒ (h − 27)(h + 30) = 0!'
+  },
+  {
+    q: 'সৃজনশীল ৫(গ) (পৃ. ১১০): 20 সে.মি. ব্যাসের বৃত্তে কেন্দ্র থেকে জ্যা-এর লম্ব অর্ধ-জ্যা থেকে 2 সে.মি. কম। সম্পূর্ণ জ্যা-এর দৈর্ঘ্য কত সে.মি.?',
+    ans: 16,
+    hint: 'অর্ধ-জ্যা x হলে x² + (x − 2)² = 10² ⇒ x = 8 ⇒ সম্পূর্ণ জ্যা = 2 × 8 = 16 সে.মি.!'
+  }
+], 'l5-solve', 'জ্যামিতিক দ্বিঘাত ড্রিল');
+
+L.quiz(document.getElementById('quiz5'), [
+  [
+    '১. (অনুশীলনী ৫.২-এর ২০) সমকোণী ত্রিভুজের অতিভুজ 15 সে.মি. এবং অপর বাহুদ্বয়ের অন্তর 3 সে.মি.। বাহুদ্বয় কত?',
+    ['9 সে.মি., 12 সে.মি.', '6 সে.মি., 9 সে.মি.', '8 সে.মি., 11 সে.মি.', '10 সে.মি., 13 সে.মি.'],
+    '9² + 12² = 81 + 144 = 225 = 15² এবং 12 − 9 = 3 ✓!',
+    'কোন জোড়ার বর্গের যোগফল 15² = 225 হয়?'
+  ],
+  [
+    '২. একটি আয়তের দৈর্ঘ্য L ও প্রস্থ W-এর ভিতরের চারদিকে x চওড়া রাস্তা থাকলে রাস্তা বাদে দৈর্ঘ্য কত?',
+    ['L − 2x', 'L − x', 'L + 2x', 'L − 4x'],
+    'বাম ও ডান উভয় পাশ থেকেই x করে মোট 2x কমে যায় ⇒ L − 2x!',
+    'রাস্তা চারদিকে থাকায় দৈর্ঘ্যের দুই প্রান্ত থেকেই x করে বাদ যাবে!'
+  ],
+  [
+    '৩. (পৃ. ১০১ উদাহরণ) 12 বর্গ সে.মি. ক্ষেত্রফলের আয়তের দৈর্ঘ্য x এবং প্রস্থ (x − 1) হলে দৈর্ঘ্য কত?',
+    ['4 সে.মি.', '3 সে.মি.', '6 সে.মি.', '5 সে.মি.'],
+    'x(x − 1) = 12 ⇒ x² − x − 12 = 0 ⇒ (x − 4)(x + 3) = 0 ⇒ x = 4 সে.মি.!',
+    'কোন ধনাত্মক x-এর জন্য x(x − 1) = 12?'
+  ],
+  [
+    '৪. (উদাহরণ ১২, পৃ. ১০৪) একটি প্রকৃত ভগ্নাংশের হর লব অপেক্ষা 4 বেশি; বর্গ করলে হর লব অপেক্ষা 40 বেশি হয়। ভগ্নাংশটি কত?',
+    ['3/7', '2/6', '4/8', '5/9'],
+    '(x + 4)² − x² = 40 ⇒ 8x + 16 = 40 ⇒ x = 3 ⇒ ভগ্নাংশটি 3/7!',
+    '(3/7)² = 9/49 — দেখো 49 − 9 = 40 মিলে যায় কি না!'
+  ]
+], 'l5-quiz', 'জ্যামিতিক দ্বিঘাত কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

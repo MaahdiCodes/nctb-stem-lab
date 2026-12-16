@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: একঘাত ও ভগ্নাংশ সমীকরণের সমাধান ও সমাধান সেট — সাধারণ গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .frow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .fbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .fbtn:hover { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+  .fbtn.on, .fbtn.on:hover:not(:disabled) { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .step-box { background: #fff; border: 2px solid #bfdbfe; border-radius: 14px; padding: 13px 15px; margin-top: 10px; min-height: 115px; line-height: 1.82; }
+  .warn-box { background: #fef2f2; border: 2px solid #fecaca; border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔧 পাতা ১ · ভগ্নাংশ সমীকরণের ৩টি স্মার্ট কৌশল (পৃ. ৯৬–১০০, অনুশীলনী ৫.১)</span>
+  <h2>সব হর একসাথে ল.সা.গু. নয় — জোড়া মিলিয়ে ১ লাইনে সমাধান!</h2>
+  <p>অনুশীলনী ৫.১-এ ভগ্নাংশের অঙ্কগুলো দেখে ভয় পাওয়ার কিছু নেই! এই ৩টি কৌশল জানলেই যেকোনো ভগ্নাংশ সমীকরণ অর্ধেক সময়ে হয়ে যাবে:</p>
+
+  <div class="lab-stage">
+    <div class="frow" id="linRow">
+      <button class="fbtn on" data-i="0">উদা. ৪ (সম-লব): 1/(x−3)+1/(x−4)=1/(x−2)+1/(x−5)</button>
+      <button class="fbtn" data-i="1">অনু. ৫ (বিভাজন): a/(x−a)+b/(x−b)=(a+b)/(x−a−b)</button>
+      <button class="fbtn" data-i="2">অনু. ১০ (সতর্কতা S=∅!): (z−2)/(z−1)=2−1/(z−1)</button>
+      <button class="fbtn" data-i="3">অনু. ১১: 1/x + 1/(x+1) = 2/(x−1)</button>
+      <button class="fbtn" data-i="4">অনু. ৩: 4/(2x+1) + 9/(3x+2) = 25/(5x+4)</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="fbtn on" id="playLin">▶ ধাপে ধাপে সমাধান চালাও</button>
+      <button class="slow-toggle" id="slowLin">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="step-box" id="linSteps"></div>
+  </div>
+
+  <div class="warn-box">
+    <b>🚨 সমাধান সেট নির্ণয়ে সবচেয়ে বড় ফাঁদ (অনুশীলনী ৫.১-এর ১০ নং, পৃ. ১০০):</b><br>
+    <span class="m">(z − 2)/(z − 1) = 2 − 1/(z − 1)</span> সমাধান করলে <span class="m">z = 1</span> আসে! কিন্তু মূল সমীকরণে <span class="m">z = 1</span> বসালে হর <span class="m">z − 1 = 0</span> হয়ে ভগ্নাংশটি <b>অসংজ্ঞায়িত</b> হয়ে যায়! তাই <span class="m">z = 1</span> গ্রহণযোগ্য নয় ⇒ সমাধান সেট <b><span class="m">S = ∅</span></b>!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ২ · অনুশীলনী ৫.১-এর সক্রিয় গণনা ও কুইজ</span>
+  <h2>একঘাত ও ভগ্নাংশ সমীকরণ ড্রিল</h2>
+  <div id="solve2"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz2"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৩ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>সমাধান করার পর মূল সমীকরণে বসিয়ে যাচাই করা জরুরি কেন?</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সমতুল সমীকরণ ও অবান্তর মূল (Extraneous Root)</summary>
+    <p>সমীকরণের উভয় পক্ষকে চলকযুক্ত রাশি <span class="m">(z − 1)</span> দিয়ে গুণ করলে কখনো কখনো এমন মূল ঢুকে পড়ে যা মূল সমীকরণের ডোমেনে নেই (হর শূন্য করে দেয়)। তাই ভগ্নাংশ বা বর্গমূলযুক্ত যেকোনো সমীকরণের সমাধান শেষে <b>শুদ্ধি পরীক্ষা</b> করা আবশ্যক!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>উদাহরণ ৪-এ <span class="m">(2x − 7)/(x² − 7x + 12) = (2x − 7)/(x² − 7x + 10)</span> পাওয়ার পর আমরা আড়গুণন না করেই সরাসরি <b><span class="m">2x − 7 = 0</span></b> লিখে ফেললাম কেন?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> দুই পক্ষের ভগ্নাংশ দুটির <b>লব হুবহু সমান (<span class="m">2x − 7</span>)</b>, কিন্তু <b>হর দুটি কখনোই সমান হতে পারে না</b> (কারণ <span class="m">x² − 7x + 12</span> সর্বদা <span class="m">x² − 7x + 10</span>-এর চেয়ে 2 বেশি)! দুটি ভগ্নাংশের লব সমান ও হর অসমান হলে তারা একমাত্র তখনই সমান হতে পারে যখন <b>লব = 0</b> (<span class="m">0/D₁ = 0/D₂ = 0</span>)! তাই <span class="m">2x − 7 = 0 ⇒ x = 7/2</span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l2',
+  title: 'একঘাত ও ভগ্নাংশ সমীকরণের সমাধান ও সমাধান সেট',
+  tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ২ (পৃ. ৯৫–১০০)',
+  color: '#2563eb',
+  maxStars: 3,
+  next: 'lesson-03-linear-word-problems.html'
+});
+
+const LINS = [
+  [
+    'উদা. ৪: 1/(x−3) + 1/(x−4) = 1/(x−2) + 1/(x−5)',
+    'ল.সা.গু. করে: (2x − 7)/(x² − 7x + 12) = (2x − 7)/(x² − 7x + 10)',
+    'দুই পক্ষের লব সমান কিন্তু হর অসমান ⇒ অবশ্যই লব 2x − 7 = 0!',
+    '∴ <b>x = 7/2</b>'
+  ],
+  [
+    'অনু. ৫: a/(x−a) + b/(x−b) = (a+b)/(x−a−b)',
+    'ডানপক্ষ ভেঙে: [a/(x−a) − a/(x−a−b)] + [b/(x−b) − b/(x−a−b)] = 0',
+    '⇒ [−ab/((x−a)(x−a−b))] + [−ab/((x−b)(x−a−b))] = 0 (দাঁড়াও: 1/(x−a) − 1/(x−a−b) = −b/... ⇒ যোগ করলে (2x−a−b) কমন আসে!)',
+    '⇒ 2x − a − b = 0 ⇒ <b>x = (a + b)/2</b>!'
+  ],
+  [
+    'অনু. ১০: (z − 2)/(z − 1) = 2 − 1/(z − 1)',
+    'পক্ষান্তর করে: (z − 2 + 1)/(z − 1) = 2 ⇒ (z − 1)/(z − 1) = 2 (অসম্ভব!)',
+    'অথবা আড়গুণনে z − 1 = 2z − 2 ⇒ z = 1; কিন্তু z = 1 হলে হর (z−1) = 0 (অসংজ্ঞায়িত)!',
+    '∴ নির্ণেয় সমাধান সেট <b>S = ∅</b>!'
+  ],
+  [
+    'অনু. ১১: 1/x + 1/(x+1) = 2/(x−1)',
+    'বামপক্ষে যোগ: (2x + 1) / (x² + x) = 2 / (x − 1)',
+    'আড়গুণন করে: 2x² − x − 1 = 2x² + 2x ⇒ −3x = 1',
+    '∴ x = −1/3 ⇒ সমাধান সেট <b>S = {−1/3}</b>!'
+  ],
+  [
+    'অনু. ৩: 4/(2x+1) + 9/(3x+2) = 25/(5x+4)',
+    '25 = 10 + 15 ভেঙে: [4/(2x+1) − 10/(5x+4)] + [9/(3x+2) − 15/(5x+4)] = 0',
+    'লব হয় 6/((2x+1)(5x+4)) + 6/((3x+2)(5x+4)) = 0 ⇒ 1/(2x+1) + 1/(3x+2) = 0',
+    '⇒ 5x + 3 = 0 ⇒ <b>x = −3/5</b>!'
+  ]
+];
+
+let curLin = 0, slowLin = false, linPlays = 0;
+const linCh = M.choreo(() => slowLin);
+function resetLin(i) {
+  linCh.clear(); curLin = i;
+  document.querySelectorAll('#linRow .fbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('linSteps').innerHTML = `<div class="m" style="color:#64748b">${LINS[i][0]}<br><i>▶ ধাপে ধাপে সমাধান চালাও চাপো!</i></div>`;
+}
+document.querySelectorAll('#linRow .fbtn').forEach(b => { b.onclick = () => { resetLin(+b.dataset.i); L.pop(); }; });
+document.getElementById('slowLin').onclick = function() { slowLin = !slowLin; this.classList.toggle('on', slowLin); L.pop(); };
+document.getElementById('playLin').onclick = () => {
+  linCh.clear();
+  const box = document.getElementById('linSteps');
+  box.innerHTML = '';
+  LINS[curLin].forEach((line, idx) => {
+    linCh.at(idx * 550, () => { box.innerHTML += `<div class="m">• ${line}</div>`; L.pop(); });
+  });
+  linCh.at(LINS[curLin].length * 550 + 100, () => {
+    L.good(); linPlays++;
+    if (linPlays >= 2) L.star('l2-lab', 'ভগ্নাংশ সমীকরণ ল্যাব');
+  });
+};
+resetLin(0);
+
+L.solve(document.getElementById('solve2'), [
+  {
+    q: 'উদাহরণ ৩ (পৃ. ৯৬–৯৭): (6x+1)/15 − (2x−4)/(7x−1) = (2x−1)/5 হলে x-এর মান কত?',
+    ans: 28,
+    hint: '(6x+1)/15 − (2x−1)/5 = 4/15 = (2x−4)/(7x−1) ⇒ 30x − 60 = 28x − 4 ⇒ 2x = 56!'
+  },
+  {
+    q: 'অনুশীলনী ৫.১-এর ২ নং: (z + 1)(z − 2) = (z − 4)(z + 2) হলে z-এর মান কত?',
+    ans: -6,
+    hint: 'z² − z − 2 = z² − 2z − 8 ⇒ z = −6!'
+  },
+  {
+    q: 'অনুশীলনী ৫.১-এর ১৪ নং: (2t − 6)/9 + (15 − 2t)/(12 − 5t) = (4t − 15)/18 হলে t-এর মান কত?',
+    ans: 6,
+    hint: '(15−2t)/(12−5t) = (4t−15−4t+12)/18 = −3/18 = −1/6 ⇒ 6(15−2t) = −(12−5t) ⇒ 17t = 102 ⇒ t = 6!'
+  },
+  {
+    q: 'সৃজনশীল ৫(ক) (পৃ. ১১০): 3x/2 − 5/3 = 2x/3 হলে x-এর মান কত?',
+    ans: 2,
+    hint: '3x/2 − 2x/3 = 5/3 ⇒ 5x/6 = 5/3 ⇒ x = 2!'
+  }
+], 'l2-solve', 'একঘাত সমীকরণ ড্রিল');
+
+L.quiz(document.getElementById('quiz2'), [
+  [
+    '১. (অনুশীলনী ৫.১-এর ৪) 1/(x+1) + 1/(x+4) = 1/(x+2) + 1/(x+3) এর সমাধান কোনটি?',
+    ['−5/2', '5/2', '−7/2', '−3/2'],
+    'দুই পাশেই লব হয় (2x + 5) এবং হর অসমান ⇒ 2x + 5 = 0 ⇒ x = −5/2!',
+    'বামপক্ষ ও ডানপক্ষ আলাদাভাবে যোগ করে সমান লবটি 0-এর সমান করো!'
+  ],
+  [
+    '২. (অনুশীলনী ৫.১-এর ১০) (z − 2)/(z − 1) = 2 − 1/(z − 1) এর সমাধান সেট কোনটি?',
+    ['∅', '{1}', '{2}', '{0}'],
+    'z = 1 বসালে হর শূন্য (অসংজ্ঞায়িত) হয় — তাই কোনো বৈধ সমাধান নেই ⇒ S = ∅!',
+    'z = 1 মূল সমীকরণে বসিয়ে দেখো হর কত হয়!'
+  ],
+  [
+    '৩. (সংক্ষিপ্ত ৬ক, পৃ. ১১০) 1/(x+1) + 1/(x+2) = 2/(x+3) এর সমাধান কত?',
+    ['−5/3', '5/3', '−1/3', '−3/5'],
+    '(2x+3)/((x+1)(x+2)) = 2/(x+3) ⇒ (2x+3)(x+3) = 2(x²+3x+2) ⇒ 2x²+9x+9 = 2x²+6x+4 ⇒ 3x = −5 ⇒ x = −5/3!',
+    'বামপক্ষে যোগ করে আড়গুণন করো; 2x² দুই পাশ থেকে কেটে যাবে!'
+  ],
+  [
+    '৪. (অনুশীলনী ৫.১-এর ৮) (3 + √3)z + 2 = 5 + 3√3 হলে z-এর মান কত?',
+    ['√3', '3', '1', '3 − √3'],
+    '(3 + √3)z = 3 + 3√3 = √3(√3 + 3) ⇒ z = √3!',
+    'ডানপক্ষে 3 + 3√3 থেকে √3 কমন নিলে √3(√3 + 3) হয়!'
+  ]
+], 'l2-quiz', 'একঘাত সমীকরণ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: দ্বিঘাত সমীকরণ ও শূন্য-গুণফল বিধি — সাধারণ গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .qrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .qbtn {
+    padding: 8px 13px; border-radius: 12px; border: 2px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 800; cursor: pointer;
+    font-family: "Fredoka", "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-size: 0.88rem;
+  }
+  .qbtn:hover { border-color: #7c3aed; background: #f5f3ff; color: #5b21b6; }
+  .qbtn.on, .qbtn.on:hover:not(:disabled) { background: #7c3aed; border-color: #6d28d9; color: #fff; }
+  .slow-toggle {
+    padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+    background: #fff; color: var(--ink); font-weight: 700; cursor: pointer;
+  }
+  .slow-toggle.on, .slow-toggle.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .step-box { background: #fff; border: 2px solid #ddd6fe; border-radius: 14px; padding: 13px 15px; margin-top: 10px; min-height: 115px; line-height: 1.82; }
+  .warn-box { background: #fef2f2; border: 2px solid #fecaca; border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚡ পাতা ১ · দ্বিঘাত সমীকরণ ax² + bx + c = 0 ও শূন্য-গুণফল বিধি (পৃ. ১০১–১০৪, ১০৮)</span>
+  <h2>ডানপক্ষ শূন্য করে উৎপাদকে ভাঙো — দুইটি মূলই হাতে চলে আসবে!</h2>
+  <p><b>শূন্য-গুণফল বিধি (Zero-Product Property):</b> দুটি রাশির গুণফল শূন্য (<span class="m">ab = 0</span>) হলে হয় <b><span class="m">a = 0</span></b>, অথবা <b><span class="m">b = 0</span></b>।</p>
+
+  <div class="warn-box">
+    <b>🚨 সবচেয়ে বড় ভুল — চলক দিয়ে কখনো ভাগ করবে না (উদাহরণ ৯, পৃ. ১০২)!</b><br>
+    <span class="m">y² = √3y</span> সমীকরণে উভয় পক্ষকে <span class="m">y</span> দিয়ে ভাগ করলে <span class="m">y = √3</span> পাবে — কিন্তু <b><span class="m">y = 0</span> মূলটি হারিয়ে যাবে!</b><br>
+    সঠিক নিয়ম: পক্ষান্তর করে কমন নাও ⇒ <span class="m">y² − √3y = 0 ⇒ y(y − √3) = 0 ⇒ <b>S = {0, √3}</b></span>!
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#5b21b6">⚙️ উদাহরণ ১০–১১ ও অনুশীলনী ৫.২-এর সেরা দ্বিঘাত সমাধান ল্যাব:</p>
+    <div class="qrow" id="qdRow">
+      <button class="qbtn on" data-i="0">উদা. ১১: ((x+a)/(x−a))² − 5((x+a)/(x−a)) + 6 = 0</button>
+      <button class="qbtn" data-i="1">অনু. ১৩: 3/x + 4/(x+1) = 2</button>
+      <button class="qbtn" data-i="2">অনু. ১৫: 1/x + 1/a + 1/b = 1/(x+a+b)</button>
+      <button class="qbtn" data-i="3">অনু. ১৭: [(x+1)³−(x−1)³]/[(x+1)²−(x−1)²] = 2</button>
+      <button class="qbtn" data-i="4">অনু. ১১: x/a + a/x = x/b + b/x</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="qbtn on" id="playQd">▶ সমাধান চালাও</button>
+      <button class="slow-toggle" id="slowQd">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="step-box" id="qdSteps"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ২ · অনুশীলনী ৫.২-এর সক্রিয় গণনা ও কুইজ</span>
+  <h2>দ্বিঘাত সমীকরণ সমাধান ড্রিল</h2>
+  <div id="solve4"></div>
+
+  <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
+  <div id="quiz4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🎓 পাতা ৩ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <h2>মূলদ্বয়ের যোগফল ও গুণফলের গোপন সূত্র!</h2>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভিয়েতার সূত্র (Vieta's Formulas) ও শ্রীধর আচার্যের সূত্র</summary>
+    <p><span class="m">ax² + bx + c = 0</span> সমীকরণের মূলদ্বয় <span class="m">α, β</span> হলে সর্বদা <b><span class="m">α + β = −b/a</span></b> এবং <b><span class="m">αβ = c/a</span></b>! আর মধ্যপদ না ভাঙতে পারলেও উচ্চতর গণিতে তুমি <b><span class="m">x = (−b ± √(b² − 4ac)) / (2a)</span></b> সূত্র দিয়ে যেকোনো দ্বিঘাত সমীকরণ সমাধান করতে পারবে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
+    <p>অনুশীলনী ৫.২-এর ১৫ নং <span class="m">1/x + 1/a + 1/b = 1/(x + a + b)</span>-এ আগে <b><span class="m">1/(x + a + b)</span></b>-কে বামে এনে <span class="m">1/x</span>-এর সাথে জোড়া বাঁধলে কীভাবে এক নিমেষে <span class="m">(a + b)</span> কমন চলে আসে?</p>
+    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
+    <div id="teachOut" hidden>
+      <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">[1/x − 1/(x + a + b)] + (1/a + 1/b) = 0</span> লিখলে প্রথম জোড়ার লব হয় <span class="m">(x + a + b − x) = <b>(a + b)</b></span> এবং দ্বিতীয় জোড়ার লবও হয় <b><span class="m">(a + b)</span></b>! দুই দিক থেকে <span class="m">(a + b)</span> কমন নিলেই থাকে <span class="m">ab + x(x+a+b) = 0 ⇒ (x+a)(x+b) = 0 ⇒ <b>x = −a, −b</b></span>!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l4',
+  title: 'দ্বিঘাত সমীকরণ (ax²+bx+c=0) ও শূন্য-গুণফল বিধি',
+  tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ৪ (পৃ. ১০১–১০৪, ১০৮)',
+  color: '#7c3aed',
+  maxStars: 3,
+  next: 'lesson-05-quadratic-geometry-problems.html'
+});
+
+const QDS = [
+  [
+    'উদা. ১১: ধরি (x+a)/(x−a) = y ⇒ y² − 5y + 6 = 0',
+    '(y − 2)(y − 3) = 0 ⇒ y = 2 অথবা y = 3',
+    'y = 2 হলে (x+a)/(x−a) = 2 ⇒ x + a = 2x − 2a ⇒ x = 3a',
+    'y = 3 হলে (x+a)/(x−a) = 3 ⇒ x + a = 3x − 3a ⇒ x = 2a ⇒ <b>S = {2a, 3a}</b>!'
+  ],
+  [
+    'অনু. ১৩ (সৃজনশীল ২৪ক): 3/x + 4/(x+1) = 2',
+    '(3x + 3 + 4x) / (x² + x) = 2 ⇒ 7x + 3 = 2x² + 2x',
+    '2x² − 5x − 3 = 0 ⇒ (2x + 1)(x − 3) = 0',
+    '∴ <b>S = {3, −1/2}</b>!'
+  ],
+  [
+    'অনু. ১৫: 1/x − 1/(x+a+b) + 1/a + 1/b = 0',
+    '(a+b) / [x(x+a+b)] + (a+b) / (ab) = 0',
+    'ab + x² + ax + bx = 0 ⇒ (x + a)(x + b) = 0',
+    '∴ <b>S = {−a, −b}</b>!'
+  ],
+  [
+    'অনু. ১৭: [(x+1)³ − (x−1)³] / [(x+1)² − (x−1)²] = 2',
+    'লব = 6x² + 2 এবং হর = 4x ⇒ (6x² + 2) / (4x) = 2',
+    '6x² + 2 = 8x ⇒ 3x² − 4x + 1 = 0 ⇒ (3x − 1)(x − 1) = 0',
+    '∴ <b>S = {1, 1/3}</b>!'
+  ],
+  [
+    'অনু. ১১: x/a − x/b = b/x − a/x ⇒ x(b − a)/(ab) = (b − a)/x',
+    'a ≠ b হওয়ায় (b − a) বাদ দিয়ে: x/(ab) = 1/x',
+    'x² = ab ⇒ x = ±√(ab)',
+    '∴ <b>x = ±√(ab)</b> (বইয়ের উত্তর: √ab)!'
+  ]
+];
+
+let curQd = 0, slowQd = false, qdPlays = 0;
+const qdCh = M.choreo(() => slowQd);
+function resetQd(i) {
+  qdCh.clear(); curQd = i;
+  document.querySelectorAll('#qdRow .qbtn').forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('qdSteps').innerHTML = `<div class="m" style="color:#64748b">${QDS[i][0]}<br><i>▶ সমাধান চালাও চাপো!</i></div>`;
+}
+document.querySelectorAll('#qdRow .qbtn').forEach(b => { b.onclick = () => { resetQd(+b.dataset.i); L.pop(); }; });
+document.getElementById('slowQd').onclick = function() { slowQd = !slowQd; this.classList.toggle('on', slowQd); L.pop(); };
+document.getElementById('playQd').onclick = () => {
+  qdCh.clear();
+  const box = document.getElementById('qdSteps');
+  box.innerHTML = '';
+  QDS[curQd].forEach((line, idx) => {
+    qdCh.at(idx * 550, () => { box.innerHTML += `<div class="m">• ${line}</div>`; L.pop(); });
+  });
+  qdCh.at(QDS[curQd].length * 550 + 100, () => {
+    L.good(); qdPlays++;
+    if (qdPlays >= 2) L.star('l4-lab', 'দ্বিঘাত সমাধান ল্যাব');
+  });
+};
+resetQd(0);
+
+L.solve(document.getElementById('solve4'), [
+  {
+    q: 'অনুশীলনী ৫.২-এর ৬ নং: (y + 5)(y − 5) = 24 হলে y-এর ধনাত্মক মান কত?',
+    ans: 7,
+    hint: 'y² − 25 = 24 ⇒ y² = 49 ⇒ y = ±7!'
+  },
+  {
+    q: 'অনুশীলনী ৫.২-এর ১৬ নং: x + 1/x = 2 হলে x-এর মান কত?',
+    ans: 1,
+    hint: 'x² − 2x + 1 = 0 ⇒ (x − 1)² = 0 ⇒ x = 1, 1!'
+  },
+  {
+    q: 'উদাহরণ ১০ (পৃ. ১০২): x − 4 = (x − 4)/x সমীকরণের দুটি মূলের যোগফল কত?',
+    ans: 5,
+    hint: '(x − 4)(x − 1) = 0 ⇒ মূলদ্বয় 4 ও 1 ⇒ যোগফল 4 + 1 = 5!'
+  },
+  {
+    q: 'অনুশীলনী ৫.২-এর ১৪ নং: (x+7)/(x+1) + (2x+6)/(2x+1) = 5 হলে x-এর পূর্ণসংখ্যা মূলটি কত?',
+    ans: 2,
+    hint: 'সরল করলে 3x² − 4x − 4 = 0 ⇒ (x − 2)(3x + 2) = 0 ⇒ x = 2 বা −2/3!'
+  }
+], 'l4-solve', 'দ্বিঘাত সমাধান ড্রিল');
+
+L.quiz(document.getElementById('quiz4'), [
+  [
+    '১. (অনুশীলনী ৫.২-এর ৮) 2(z² − 9) + 9z = 0 এর সমাধান কোনটি?',
+    ['−6, 3/2', '6, −3/2', '3, −6', '2, −9'],
+    '2z² + 9z − 18 = 0 ⇒ (z + 6)(2z − 3) = 0 ⇒ z = −6 অথবা 3/2!',
+    '2z² + 12z − 3z − 18 = 0 উৎপাদকে ভাঙো!'
+  ],
+  [
+    '২. (অনুশীলনী ৫.২-এর ১২) (x−a)/(x−b) + (x−b)/(x−a) = a/b + b/a এর সমাধান কোনটি?',
+    ['0, a + b', 'a, b', '−a, −b', '0, a − b'],
+    'x = 0 বসালে (−a)/(−b) + (−b)/(−a) = a/b + b/a ✓ এবং x = a+b বসালে b/a + a/b ✓!',
+    'সমাধানগুলো সরাসরি বামপক্ষে বসিয়ে যাচাই করো!'
+  ],
+  [
+    '৩. (অনুশীলনী ৫.২-এর ৯) 3/(2z + 1) + 4/(5z − 1) = 2 এর একটি মূল 1 হলে অপর মূলটি কত?',
+    ['−3/20', '3/20', '−1/5', '2/5'],
+    '20z² − 17z − 3 = 0 ⇒ (z − 1)(20z + 3) = 0 ⇒ z = 1 অথবা −3/20!',
+    'ল.সা.গু. করে দ্বিঘাত বানালে 20z² − 17z − 3 = 0 হয়।'
+  ],
+  [
+    '৪. (উদাহরণ ৯) y² = √3y সমীকরণের সঠিক সমাধান সেট কোনটি?',
+    ['{0, √3}', '{√3}', '{±√3}', '{0, −√3}'],
+    'y(y − √3) = 0 ⇒ y = 0 অথবা y = √3 ⇒ সমাধান সেট {0, √3}!',
+    'কখনো y দিয়ে ভাগ করবে না; পক্ষান্তর করে y কমন নাও!'
+  ]
+], 'l4-quiz', 'দ্বিঘাত সমীকরণ কুইজ');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.good();
+};
+</script>
+</body>
+</html>
