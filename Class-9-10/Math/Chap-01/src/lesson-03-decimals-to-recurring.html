@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৩: দশমিক ভগ্নাংশ ও সাধারণ → আবৃত্ত দশমিক — সাধারণ গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .ctrl-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #ccfbf1; border-color: #0f766e; color: #115e59; }
+  .div-log {
+    font-family: "Fredoka", monospace; background: #0f172a; color: #e2e8f0;
+    border-radius: 14px; padding: 13px 15px; line-height: 1.75; font-size: 0.94rem;
+    overflow-x: auto;
+  }
+  .rem-hit { background: #f59e0b; color: #0f172a; padding: 1px 6px; border-radius: 6px; font-weight: 800; }
+  .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+  .type-card { background: #f8fafc; border: 2px solid var(--line); border-radius: 14px; padding: 11px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔎 পাতা ১ · দশমিক ভগ্নাংশের তিন ধরন (বই পৃ. ৫–৬)</span>
+  <h2>সসীম, আবৃত্ত আর অসীম অনাবৃত্ত — চিনবে কীভাবে?</h2>
+  <p>প্রত্যেক বাস্তব সংখ্যাকে দশমিক ভগ্নাংশে প্রকাশ করা যায়। দশমিকের পরের অঙ্ক দেখে এরা ৩ প্রকার:</p>
+
+  <div class="type-grid">
+    <div class="type-card" style="border-color:#22c55e;background:#f0fdf4">
+      <b>১. সসীম দশমিক (মূলদ)</b>
+      দশমিকের ডানে অঙ্ক সংখ্যা সসীম। যেমন: <span class="m">0.12, 1.023, 0.0025</span>।
+    </div>
+    <div class="type-card" style="border-color:#0284c7;background:#eff6ff">
+      <b>২. আবৃত্ত দশমিক (মূলদ)</b>
+      দশমিকের ডানে এক বা একাধিক অঙ্ক বারবার আসে। যেমন: <span class="m">3.<span class="rep">3</span>, 2.<span class="rep">4</span><span class="rep">5</span>, 3.1<span class="rep">2</span><span class="rep">4</span></span>।
+    </div>
+    <div class="type-card" style="border-color:#db2777;background:#fdf2f8">
+      <b>৩. অসীম অনাবৃত্ত (অমূলদ)</b>
+      অঙ্ক কখনো শেষ হয় না এবং পুনরাবৃত্তিও হয় না। যেমন: <span class="m">√<span class="rad">2</span> = 1.414213...</span>, <span class="m">2.1356124...</span>।
+    </div>
+  </div>
+
+  <div class="box tip">
+    <b>💡 বিশুদ্ধ বনাম মিশ্র পৌনঃপুনিক (বই পৃ. ৬):</b><br>
+    • <b>বিশুদ্ধ পৌনঃপুনিক:</b> দশমিক বিন্দুর ঠিক পর থেকেই আবৃত্তাংশ শুরু (কোনো অনাবৃত্ত অঙ্ক নেই)। যেমন: <span class="m">1.<span class="rep">3</span>, 0.<span class="rep">2</span><span class="rep">7</span></span>।<br>
+    • <b>মিশ্র পৌনঃপুনিক:</b> দশমিক বিন্দুর পর আবৃত্তাংশের আগে এক বা একাধিক অনাবৃত্ত অঙ্ক থাকে। যেমন: <span class="m">4.235<span class="rep">1</span>1<span class="rep">2</span></span> (এখানে <span class="m">235</span> অনাবৃত্ত ও <span class="m">112</span> আবৃত্ত)।<br>
+    • <b>বিন্দু বসানোর নিয়ম:</b> একটি অঙ্ক আবৃত্ত হলে তার ওপর, আর একাধিক অঙ্ক আবৃত্ত হলে কেবল <b>প্রথম ও শেষ অঙ্কের</b> ওপর পৌনঃপুনিক বিন্দু দিতে হয়!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">➗ পাতা ২ · লাইভ দীর্ঘ ভাগ মেশিন (উদাহরণ ৩ ও অনুশীলনী ৮)</span>
+  <h2>ভাগশেষ ফিরে এলেই পৌনঃপুনিক বিন্দু শুরু!</h2>
+  <p><b>সোনালি নিয়ম (পৃ. ৭):</b> লঘিষ্ঠ ভগ্নাংশের হরে <b>2 ও 5 ছাড়া অন্য কোনো মৌলিক গুণনীয়ক</b> থাকলে ভাগ কখনো শেষ হয় না — এক পর্যায়ে আগের ভাগশেষ ফিরে এসে আবৃত্ত দশমিক তৈরি করে! নিচের যেকোনো ভগ্নাংশে ক্লিক করে লাইভ ভাগ দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="ctrl-row" id="divBtns">
+      <button class="pill-btn on" data-n="23" data-d="6">23 / 6 (পৃ. ৬)</button>
+      <button class="pill-btn" data-n="3" data-d="11">3 / 11 (উদা. ৩)</button>
+      <button class="pill-btn" data-n="95" data-d="37">95 / 37 (উদা. ৩)</button>
+      <button class="pill-btn" data-n="1" data-d="6">1 / 6 (অনু. ৮ক)</button>
+      <button class="pill-btn" data-n="7" data-d="11">7 / 11 (অনু. ৮খ)</button>
+      <button class="pill-btn" data-n="29" data-d="9">3 2/9 = 29/9 (অনু. ৮গ)</button>
+      <button class="pill-btn" data-n="53" data-d="15">3 8/15 = 53/15 (অনু. ৮ঘ)</button>
+    </div>
+    <div id="divOut" class="div-log"></div>
+    <div id="divRes" class="box good" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧪 পাতা ৩ · 2 এবং 5 নিয়ম পরীক্ষাগার</span>
+  <h2>ভাগ না করেই বলে দাও সসীম নাকি আবৃত্ত!</h2>
+  <p>কোনো লঘিষ্ঠ ভগ্নাংশের হরকে মৌলিক উৎপাদকে বিশ্লেষণ করলে যদি কেবল <b>2 এবং/অথবা 5</b> থাকে, তবে তা <b>সসীম</b>; আর 3, 7, 11, 13, 37... থাকলে তা <b>আবৃত্ত</b> হবে!</p>
+  <div id="sortBox"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান</span>
+  <h2>ভগ্নাংশ থেকে আবৃত্ত দশমিক নির্ণয়</h2>
+  <div id="solve3"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>পাঠ ৩ কুইজ</h2>
+  <div id="q3"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আবৃত্তাংশের অঙ্ক সংখ্যা কেন সর্বদা হর q-এর চেয়ে ছোট?</summary>
+    <p>কোনো সংখ্যাকে <span class="m">q</span> দিয়ে ভাগ করলে অশূন্য ভাগশেষ কেবল <span class="m">1, 2, 3, ..., (q − 1)</span> — এই সর্বোচ্চ <span class="m">(q − 1)</span>টি মান হতে পারে! <b>কবুতর-খোপ নীতি (Pigeonhole Principle)</b> অনুযায়ী সর্বোচ্চ <span class="m">(q − 1)</span> ধাপ পর কোনো না কোনো ভাগশেষ অবশ্যই পুনরাবৃত্তি হবেই — তাই আবৃত্তাংশের দৈর্ঘ্য সর্বদা <span class="m">≤ q − 1</span> (যেমন <span class="m">1/7 = 0.<span class="rep">1</span>4285<span class="rep">7</span></span>-এ দৈর্ঘ্য 6 &lt; 7)!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>একজন ছাত্র জানতে চাইল: <b>“3.124124124... সংখ্যায় তিনটি অঙ্ক (1, 2, 4) বারবার আসছে — তাহলে কি তিনটির ওপরেই পৌনঃপুনিক বিন্দু দেব?”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> না! একাধিক অঙ্ক আবৃত্ত হলে কেবল <b>প্রথম ও শেষ অঙ্কের</b> ওপর পৌনঃপুনিক বিন্দু দিতে হয়। তাই <span class="m">3.124124... = 3.<span class="rep">1</span>2<span class="rep">4</span></span> লিখতে হবে!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l3', title: 'দশমিক ভগ্নাংশ ও সাধারণ → আবৃত্ত', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৩ (পৃ. ৫–৭)', color: '#0f766e', maxStars: 4, next: 'lesson-04-recurring-to-fraction.html' });
+
+/* Live Long Division Engine */
+function runDivision(num, den) {
+  const whole = Math.floor(num / den);
+  let rem = num % den;
+  const seen = new Map();
+  const digits = [];
+  const lines = [`ভাগের শুরু: ${num} ÷ ${den} → পূর্ণ ভাগফল = ${whole}, প্রথম ভাগশেষ = ${rem}`];
+  let repStart = -1;
+  while (rem !== 0) {
+    if (seen.has(rem)) {
+      repStart = seen.get(rem);
+      lines.push(`🔁 ভাগশেষ <span class="rem-hit">${rem}</span> আবার ফিরে এসেছে! এখান থেকেই আবৃত্তাংশের পুনরাবৃত্তি!`);
+      break;
+    }
+    seen.set(rem, digits.length);
+    const cur = rem * 10;
+    const q = Math.floor(cur / den);
+    const nextRem = cur % den;
+    digits.push(q);
+    lines.push(`ধাপ ${L.BN(digits.length)}: ${cur} ÷ ${den} = <b>${q}</b> (ভাগশেষ ${nextRem})`);
+    rem = nextRem;
+  }
+  document.getElementById('divOut').innerHTML = lines.join('<br>');
+  let pretty = '';
+  if (repStart === -1) {
+    pretty = `${whole}.${digits.join('')}`;
+  } else {
+    const nonRep = digits.slice(0, repStart).join('');
+    const rep = digits.slice(repStart);
+    const repHtml = rep.length === 1
+      ? `<span class="rep">${rep[0]}</span>`
+      : `<span class="rep">${rep[0]}</span>${rep.slice(1, -1).join('')}<span class="rep">${rep[rep.length - 1]}</span>`;
+    pretty = `${whole}.${nonRep}${repHtml}`;
+  }
+  const kind = repStart === -1 ? 'সসীম দশমিক' : (repStart === 0 ? 'বিশুদ্ধ পৌনঃপুনিক ভগ্নাংশ' : 'মিশ্র পৌনঃপুনিক ভগ্নাংশ');
+  document.getElementById('divRes').innerHTML =
+    `✅ ফলাফল: <span class="m" style="font-size:1.15rem">${num}/${den} = ${pretty}</span> · ধরন: <b>${kind}</b> (আবৃত্ত অঙ্ক সংখ্যা = ${L.BN(repStart === -1 ? 0 : digits.length - repStart)} &lt; হর ${L.BN(den)})`;
+}
+
+let seenDiv = new Set(['23/6']);
+document.querySelectorAll('#divBtns .pill-btn').forEach(b => {
+  b.onclick = () => {
+    L.pop();
+    document.querySelectorAll('#divBtns .pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    runDivision(+b.dataset.n, +b.dataset.d);
+    seenDiv.add(b.dataset.n + '/' + b.dataset.d);
+    if (seenDiv.size === 4) L.star('divlab', 'দীর্ঘ ভাগ মেশিন যাচাই করেছ!');
+  };
+});
+runDivision(23, 6);
+
+/* Sort: Terminating vs Recurring */
+L.sort(document.getElementById('sortBox'), {
+  key: 'sort3',
+  label: 'সসীম বনাম আবৃত্ত বাছাই!',
+  bins: [
+    ['fin', '✅ সসীম দশমিক (হরে শুধু 2 বা 5)', '#16a34a'],
+    ['rec', '🔁 আবৃত্ত দশমিক (অন্য মৌলিক গুণনীয়ক)', '#0284c7']
+  ],
+  items: [
+    ['3 / 8  (হর = 2³)', 'fin'],
+    ['7 / 25  (হর = 5²)', 'fin'],
+    ['11 / 20  (হর = 2²×5)', 'fin'],
+    ['1 / 6  (হর = 2×3)', 'rec'],
+    ['7 / 11  (হর = 11)', 'rec'],
+    ['95 / 37  (হর = 37)', 'rec']
+  ]
+});
+
+/* Solve */
+L.solve(document.getElementById('solve3'), [
+  { q: '3 / 11-কে আবৃত্ত দশমিকে প্রকাশ করলে আবৃত্তাংশে কয়টি অঙ্ক থাকে? (0.2̇7̇)', ans: 2, work: '3/11 = 0.2727... = 0.2̇7̇; আবৃত্তাংশে ২টি অঙ্ক (2 ও 7)।', hint: '0.2727... বারবার কয়টি অঙ্ক আসছে?' },
+  { q: '1 / 6 = 0.1666... — এখানে দশমিকের পর অনাবৃত্ত অঙ্ক কয়টি?', ans: 1, work: '0.16̇-এ দশমিকের পর 1 অনাবৃত্ত (১টি) এবং 6 আবৃত্ত (১টি)। তাই এটি মিশ্র পৌনঃপুনিক।', hint: '6-এর আগে দশমিকের পর কয়টি অঙ্ক পুনরাবৃত্তি হয়নি?' },
+  { q: '3 2/9 = 29/9-কে দশমিকে লিখলে 3.222... হয় — এর প্রথম ২ দশমিক স্থান পর্যন্ত মান কত? (3.22)', ans: 3.22, tol: 0.005, work: '29 ÷ 9 = 3.222... = 3.2̇।', hint: '2 ÷ 9 = 0.222...' }
+], 'solve3', 'দশমিক বিশ্লেষণ!');
+
+/* Quiz */
+L.quiz(document.getElementById('q3'), [
+  [
+    '4.2351̇12̇ — এটি কোন ধরনের আবৃত্ত দশমিক ভগ্নাংশ?',
+    ['মিশ্র পৌনঃপুনিক ভগ্নাংশ', 'বিশুদ্ধ পৌনঃপুনিক ভগ্নাংশ', 'সসীম দশমিক ভগ্নাংশ', 'অসীম অনাবৃত্ত দশমিক'],
+    'দশমিক বিন্দুর পর আবৃত্তাংশ (112)-এর আগে অনাবৃত্ত অঙ্ক (235) থাকায় এটি মিশ্র পৌনঃপুনিক।',
+    'দশমিকের পর কি সব অঙ্কের ওপর পৌনঃপুনিক আছে নাকি কিছু অনাবৃত্ত অঙ্ক আছে?'
+  ],
+  [
+    'কোনো লঘিষ্ঠ ভগ্নাংশের হরে কোন মৌলিক গুণনীয়কগুলো থাকলে তা সসীম দশমিক হয়?',
+    ['শুধুমাত্র 2 অথবা 5 (বা উভয়ই)', 'শুধুমাত্র 3 এবং 7', 'যেকোনো মৌলিক সংখ্যা', 'শুধুমাত্র 11'],
+    'হরে 2 ও 5 ছাড়া অন্য কোনো মৌলিক গুণনীয়ক না থাকলেই কেবল ভাগ নিঃশেষে মিলে সসীম দশমিক হয়।',
+    '10 = 2 × 5 — তাই 10-এর ঘাতে রূপান্তর করতে হরে কোন দুটি উৎপাদক থাকতে হবে?'
+  ],
+  [
+    '95 / 37-কে আবৃত্ত দশমিকে প্রকাশ করলে কোনটি পাওয়া যায়? (উদাহরণ ৩)',
+    ['2.5̇67̇', '2.567', '2.56̇7̇', '2.5̇7̇'],
+    '95 ÷ 37 = 2.567567... = 2.5̇67̇।',
+    'পাঠের লাইভ ভাগ মেশিনে 95/37 বাটনে চাপ দিয়ে দেখে নাও!'
+  ]
+], 'q3', 'পাঠ ৩ কুইজ!');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.win('teach3', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

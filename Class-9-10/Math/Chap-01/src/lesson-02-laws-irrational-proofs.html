@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: বাস্তব সংখ্যার বিধি ও √2 অমূলদ প্রমাণ — সাধারণ গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .proof-step {
+    background: #fff; border: 2px solid var(--line); border-left: 5px solid #7c3aed;
+    border-radius: 14px; padding: 10px 13px; margin: 8px 0; transition: all 0.25s;
+  }
+  .proof-step.hide { opacity: 0.22; filter: blur(1px); }
+  .ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .pill-btn { padding: 7px 13px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #ede9fe; border-color: #7c3aed; color: #4c1d95; }
+  .law-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin: 10px 0; }
+  .law-card { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 0.92rem; }
+  .law-card b { color: #4c1d95; display: block; margin-bottom: 3px; font-family: "Hind Siliguri", sans-serif; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">⚖️ পাতা ১ · বাস্তব সংখ্যার মৌলিক ও অসমতা বিধি (বই পৃ. ৪)</span>
+  <h2>যোগ-গুণের ৬টি বিধি এবং অসমতার ৩টি বিধি (সাবধান: ঋণাত্মক গুণ!)</h2>
+  <p>বীজগণিতের প্রতিটি সমীকরণ ও অসমতা সমাধানের ভিত্তি হলো পৃষ্ঠা ৪-এর এই ৯টি বিধি:</p>
+
+  <div class="law-grid">
+    <div class="law-card"><b>১. আবদ্ধতা বিধি</b><span class="m">a, b ∈ ℝ ⇒ a+b ∈ ℝ</span> এবং <span class="m">ab ∈ ℝ</span></div>
+    <div class="law-card"><b>২. বিনিময় বিধি</b><span class="m">a + b = b + a</span> এবং <span class="m">ab = ba</span></div>
+    <div class="law-card"><b>৩. সংযোগ বিধি</b><span class="m">(a+b)+c = a+(b+c)</span> ও <span class="m">(ab)c = a(bc)</span></div>
+    <div class="law-card"><b>৪. অভেদক (0 ও 1)</b><span class="m">a + 0 = a</span> (যোগাত্মক) এবং <span class="m">a · 1 = a</span> (গুণাত্মক)</div>
+    <div class="law-card"><b>৫. বিপরীতক</b><span class="m">a + (−a) = 0</span> এবং <span class="m">a ≠ 0 ⇒ a · (1/a) = 1</span></div>
+    <div class="law-card"><b>৬. বণ্টন বিধি</b><span class="m">a(b + c) = ab + ac</span></div>
+  </div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#4c1d95">বিধি ৯ (অসমতায় গুণ): ধরি <span class="m">a = 2</span> এবং <span class="m">b = 5</span> (তাই <span class="m">2 &lt; 5</span>)। এবার <span class="m">c</span>-এর মান বদলে দেখো!</p>
+    <div class="ctrl-row">
+      <button class="pill-btn on" id="cPos">c = +2 দিয়ে গুণ করো (c &gt; 0)</button>
+      <button class="pill-btn" id="cNeg">c = −2 দিয়ে গুণ করো (c &lt; 0)</button>
+    </div>
+    <svg id="ineqSvg" viewBox="0 0 600 135">
+      <rect x="0" y="0" width="600" height="135" fill="#faf5ff" rx="12"/>
+      <line x1="30" y1="74" x2="570" y2="74" stroke="#334155" stroke-width="3"/>
+      <circle cx="300" cy="74" r="4" fill="#64748b"/><text x="300" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">0</text>
+      <g id="dotA" transform="translate(390, 74)">
+        <circle r="12" fill="#2563eb"/><text id="txtA" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4</text>
+        <text y="-18" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800">ac</text>
+      </g>
+      <g id="dotB" transform="translate(525, 74)">
+        <circle r="12" fill="#16a34a"/><text id="txtB" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">10</text>
+        <text y="-18" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">bc</text>
+      </g>
+      <text id="ineqCap" x="300" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#166534">c = +2 (&gt; 0): 4 &lt; 10 — অসমতার চিহ্ন ঠিক আছে!</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🎯 পাতা ২ · বোর্ডের সবচেয়ে গুরুত্বপূর্ণ প্রমাণ (বই পৃ. ৪–৫)</span>
+  <h2>প্রতিজ্ঞা: প্রমাণ করো যে, √2 একটি অমূলদ সংখ্যা (পরোক্ষ প্রমাণ)</h2>
+  <p>একই কাঠামো দিয়ে তুমি <b>√3, √5, √6, √7, √10</b> — যেকোনোটি প্রমাণ করতে পারবে! নিচে সংখ্যা বেছে নিয়ে ধাপে ধাপে প্রমাণটি উন্মোচন করো:</p>
+
+  <div class="ctrl-row" id="rootBtns">
+    <button class="pill-btn on" data-n="2">√2</button>
+    <button class="pill-btn" data-n="3">√3 (কাজ ১)</button>
+    <button class="pill-btn" data-n="5">√5 (অনু. ৫ক)</button>
+    <button class="pill-btn" data-n="6">√6 (কাজ ২)</button>
+    <button class="pill-btn" data-n="7">√7 (অনু. ৫খ)</button>
+    <button class="pill-btn" data-n="10">√10 (অনু. ৫গ)</button>
+  </div>
+
+  <div id="proofSteps"></div>
+  <div class="ctrl-row">
+    <button class="fill" id="nextProofBtn">▶ পরের ধাপ দেখাও</button>
+    <button id="allProofBtn">সব ধাপ একসাথে দেখো</button>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">✨ পাতা ৩ · উদাহরণ ১, উদাহরণ ২ ও অনুশীলনী ৭ (পৃ. ৪–৫, ১৯)</span>
+  <h2>দুটি অমূলদ সংখ্যার জাদু এবং ক্রমিক সংখ্যার পূর্ণবর্গ!</h2>
+
+  <div class="box info">
+    <b>১. উদাহরণ ১: √3 এবং 4-এর মধ্যে দুটি অমূলদ সংখ্যা নির্ণয়:</b><br>
+    আমরা জানি <span class="m">√<span class="rad">3</span> = 1.7320508...</span>। তাই <span class="m">a = √<span class="rad">3</span> + 1 ≈ 2.732...</span> এবং <span class="m">b = √<span class="rad">3</span> + 2 ≈ 3.732...</span> উভয়ই অমূলদ এবং <span class="m">√<span class="rad">3</span> &lt; a &lt; b &lt; 4</span>! (এরকম অসংখ্য অমূলদ সংখ্যা নির্ণয় করা যায়।)
+  </div>
+
+  <div class="lab-stage">
+    <h3 style="margin:0 0 6px;font-size:1.05rem">🧩 উদাহরণ ২ লাইভ পরীক্ষক: ৪টি ক্রমিক স্বাভাবিক সংখ্যার গুণফল + 1 = পূর্ণবর্গ!</h3>
+    <p style="margin:0 0 8px;font-size:0.9rem">প্রমাণ: <span class="m">x(x+1)(x+2)(x+3) + 1 = x(x+3)·(x+1)(x+2) + 1 = (x²+3x)(x²+3x+2) + 1 = a(a+2)+1 = (a+1)² = (x²+3x+1)²</span>। স্লাইডার সরিয়ে পরীক্ষা করো:</p>
+    <label for="xSlider"><b>প্রথম সংখ্যা x =</b> <b id="xVal" style="color:#7c3aed;font-size:1.15rem">১</b></label>
+    <input id="xSlider" type="range" min="1" max="15" value="1" style="width:100%;margin:8px 0">
+    <div id="xOut" class="box good" style="margin:6px 0 0"></div>
+  </div>
+
+  <div class="box tip">
+    <b>💡 অনুশীলনী ৭ (দুটি ক্রমিক জোড় সংখ্যার গুণফল 8 দ্বারা বিভাজ্য):</b><br>
+    ধরি, দুটি ক্রমিক জোড় সংখ্যা <span class="m">2x</span> ও <span class="m">2x + 2</span> (যেখানে <span class="m">x ∈ ℕ</span>)। গুণফল <span class="m">= 2x(2x+2) = 4x(x+1)</span>। যেহেতু <span class="m">x</span> ও <span class="m">(x+1)</span> দুটি ক্রমিক স্বাভাবিক সংখ্যা, তাই এদের যেকোনো একটি অবশ্যই জোড় (2 দ্বারা বিভাজ্য)। সুতরাং <span class="m">4x(x+1)</span> সর্বদা <span class="m">4 × 2 = 8</span> দ্বারা বিভাজ্য!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান</span>
+  <h2>বিধি ও ক্রমিক সংখ্যার গণনা</h2>
+  <div id="solve2"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>পাঠ ২ কুইজ</h2>
+  <div id="q2"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রিক গণিতবিদদের √2 সংকট এবং কেন p²/q পূর্ণসংখ্যা নয়?</summary>
+    <p>খ্রিস্টপূর্ব ৫০০ অব্দে পিথাগোরাসের শিষ্যরা আবিষ্কার করেন যে 1 একক বাহুবিশিষ্ট বর্গের কর্ণ <span class="m">√<span class="rad">2</span></span>-কে কোনো দুটি পূর্ণসংখ্যার অনুপাত হিসেবে লেখা যায় না! আর প্রমাণে <span class="m">p</span> ও <span class="m">q</span> সহমৌলিক (গ.সা.গু. = 1) এবং <span class="m">q &gt; 1</span> হলে <span class="m">q</span>-এর কোনো মৌলিক উৎপাদক <span class="m">p</span>-কে ভাগ করে না, ফলে <span class="m">p²</span>-কেও ভাগ করে না — তাই <span class="m">p²/q</span> কখনোই পূর্ণসংখ্যা হতে পারে না!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>একজন ছাত্র জানতে চাইল: <b>“√2 = p/q প্রমাণে কেন উভয়পক্ষকে q দিয়ে গুণ করে 2q = p²/q লেখা হয়?”</b> বুঝিয়ে বলো!</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> বর্গ করলে পাই <span class="m">2 = p²/q²</span>। উভয়পক্ষকে <span class="m">q</span> দিয়ে গুণ করলে বামপাশে থাকে <span class="m">2q</span> (যা নিশ্চিতভাবে একটি পূর্ণসংখ্যা), আর ডানপাশে থাকে <span class="m">p²/q</span> (যা <span class="m">p, q</span> সহমৌলিক ও <span class="m">q &gt; 1</span> হওয়ায় কখনোই পূর্ণসংখ্যা নয়)। পূর্ণসংখ্যা ≠ ভগ্নাংশ — এই বৈপরীত্য থেকেই প্রমাণিত হয় যে <span class="m">√<span class="rad">2</span></span> অমূলদ!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l2', title: 'মৌলিক বিধি ও √2 অমূলদ প্রমাণ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ২ (পৃ. ৪–৫)', color: '#7c3aed', maxStars: 4, next: 'lesson-03-decimals-to-recurring.html' });
+
+/* Page 1: Inequality negative flip */
+const dotA = document.getElementById('dotA'), dotB = document.getElementById('dotB');
+function setIneq(neg) {
+  document.getElementById('cPos').classList.toggle('on', !neg);
+  document.getElementById('cNeg').classList.toggle('on', neg);
+  if (!neg) {
+    dotA.setAttribute('transform', 'translate(390, 74)');
+    dotB.setAttribute('transform', 'translate(525, 74)');
+    document.getElementById('txtA').textContent = '4';
+    document.getElementById('txtB').textContent = '10';
+    document.getElementById('ineqCap').textContent = 'c = +2 (> 0): 4 < 10 — অসমতার চিহ্ন ঠিক আছে!';
+    document.getElementById('ineqCap').setAttribute('fill', '#166534');
+  } else {
+    dotA.setAttribute('transform', 'translate(210, 74)');
+    dotB.setAttribute('transform', 'translate(75, 74)');
+    document.getElementById('txtA').textContent = '−4';
+    document.getElementById('txtB').textContent = '−10';
+    document.getElementById('ineqCap').textContent = '⚠️ c = −2 (< 0): −4 > −10 — ঋণাত্মক গুণ করায় চিহ্ন উল্টে গেল!';
+    document.getElementById('ineqCap').setAttribute('fill', '#dc2626');
+    L.star('ineq', 'অসমতার ঋণাত্মক নিয়ম বুঝেছ!');
+  }
+}
+document.getElementById('cPos').onclick = () => { L.pop(); setIneq(false); };
+document.getElementById('cNeg').onclick = () => { L.pop(); setIneq(true); };
+
+/* Page 2: Step-by-step Proof Machine */
+let curN = 2, shown = 1;
+function renderProof() {
+  const n = curN;
+  const steps = [
+    `<b>ধাপ ১ (বিপরীত অনুমান):</b> ধরি, <span class="m">√<span class="rad">${n}</span></span> একটি মূলদ সংখ্যা। তাহলে <span class="m">√<span class="rad">${n}</span> = <span class="frac"><i>p</i><u>q</u></span></span>, যেখানে <span class="m">p</span> ও <span class="m">q</span> পরস্পর <b>সহমৌলিক স্বাভাবিক সংখ্যা</b> এবং <span class="m">q &gt; 1</span>।`,
+    `<b>ধাপ ২ (বর্গ করে):</b> উভয়পক্ষকে বর্গ করে পাই, <span class="m">${n} = <span class="frac"><i>p²</i><u>q²</u></span></span>`,
+    `<b>ধাপ ৩ (q দ্বারা গুণ):</b> উভয়পক্ষকে <span class="m">q</span> দ্বারা গুণ করে পাই, <span class="m">${n}q = <span class="frac"><i>p²</i><u>q</u></span></span>`,
+    `<b>ধাপ ৪ (বৈপরীত্য শনাক্ত):</b> স্পষ্টত <span class="m">${n}q</span> একটি পূর্ণসংখ্যা, কিন্তু <span class="m"><span class="frac"><i>p²</i><u>q</u></span></span> পূর্ণসংখ্যা নয় (কারণ <span class="m">p, q</span> সহমৌলিক এবং <span class="m">q &gt; 1</span>)।`,
+    `<b>ধাপ ৫ (সিদ্ধান্ত):</b> ∴ <span class="m">${n}q ≠ <span class="frac"><i>p²</i><u>q</u></span></span> ⇒ <span class="m">√<span class="rad">${n}</span></span>-কে <span class="m">p/q</span> আকারে প্রকাশ করা যায় না। সুতরাং <b><span class="m">√<span class="rad">${n}</span></span> একটি অমূলদ সংখ্যা (প্রমাণিত)!</b>`
+  ];
+  const box = document.getElementById('proofSteps');
+  box.innerHTML = steps.map((s, i) => `<div class="proof-step ${i >= shown ? 'hide' : ''}">${s}</div>`).join('');
+}
+document.querySelectorAll('#rootBtns .pill-btn').forEach(b => {
+  b.onclick = () => {
+    L.pop();
+    document.querySelectorAll('#rootBtns .pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    curN = +b.dataset.n;
+    shown = 1;
+    renderProof();
+  };
+});
+document.getElementById('nextProofBtn').onclick = () => {
+  L.pop();
+  if (shown < 5) shown++;
+  renderProof();
+  if (shown === 5) L.star('proof', 'অমূলদ সংখ্যার প্রমাণ আয়ত্ত করেছ!');
+};
+document.getElementById('allProofBtn').onclick = () => {
+  L.pop(); shown = 5; renderProof(); L.star('proof', 'অমূলদ সংখ্যার প্রমাণ আয়ত্ত করেছ!');
+};
+renderProof();
+
+/* Page 3: 4 consecutive numbers */
+function updateX() {
+  const x = +document.getElementById('xSlider').value;
+  document.getElementById('xVal').textContent = L.BN(x);
+  const prod = x * (x + 1) * (x + 2) * (x + 3) + 1;
+  const root = x * x + 3 * x + 1;
+  document.getElementById('xOut').innerHTML =
+    `<span class="m">${x} × ${x + 1} × ${x + 2} × ${x + 3} + 1 = ${prod} = <b>${root}²</b></span> (সর্বদা পূর্ণবর্গ!)`;
+}
+document.getElementById('xSlider').oninput = updateX;
+updateX();
+
+/* Page 4: Solve */
+L.solve(document.getElementById('solve2'), [
+  { q: '2 × 3 × 4 × 5 + 1 = কত? (এবং এটি 11²)', ans: 121, work: '2×3×4×5 = 120; 120 + 1 = 121 = 11²।', hint: 'প্রথমে চারটি গুণ করে 1 যোগ করো।' },
+  { q: 'a, b, c, d চারটি ক্রমিক স্বাভাবিক সংখ্যা হলে abcd + 1-এর বর্গমূল কত যখন a = 3? (সূত্র: a² + 3a + 1)', ans: 19, work: '3² + 3(3) + 1 = 9 + 9 + 1 = 19 (কারণ 3×4×5×6 + 1 = 361 = 19²)।', hint: '3² + 3×3 + 1 হিসাব করো।' },
+  { q: 'দুটি ক্রমিক জোড় সংখ্যার গুণফল সর্বদা সর্বোচ্চ কোন সংখ্যা দ্বারা বিভাজ্য? (অনুশীলনী ৭)', ans: 8, work: '2x(2x+2) = 4x(x+1), যেখানে x(x+1) জোড় হওয়ায় গুণফল সর্বদা 4×2 = 8 দ্বারা বিভাজ্য।', hint: 'যেমন 2×4 = 8, 4×6 = 24 — উভয়ই কোন সংখ্যা দিয়ে ভাগ যায়?' }
+], 'solve2', 'বিধি ও প্রমাণ গণনা!');
+
+/* Page 5: Quiz */
+L.quiz(document.getElementById('q2'), [
+  [
+    'a, b, c, d চারটি ক্রমিক স্বাভাবিক সংখ্যা হলে নিচের কোনটি পূর্ণবর্গ সংখ্যা? (অনুশীলনী ১-এর প্রশ্ন ২)',
+    ['abcd + 1', 'abcd', 'ab + cd', 'abcd − 1'],
+    'উদাহরণ ২ অনুযায়ী, যেকোনো চারটি ক্রমিক স্বাভাবিক সংখ্যার গুণফলের সাথে 1 যোগ করলে (x²+3x+1)² অর্থাৎ পূর্ণবর্গ হয়।',
+    'উদাহরণ ২-এ 1×2×3×4-এর সাথে কত যোগ করলে 25 (= 5²) হয়েছিল?'
+  ],
+  [
+    'a ও b দুটি পূর্ণসংখ্যা হলে a² + b²-এর সাথে নিচের কোনটি যোগ করলে যোগফল পূর্ণবর্গ হবে? (অনুশীলনী ১-এর প্রশ্ন ৪)',
+    ['2ab', '−ab', 'ab', 'a + b'],
+    'a² + b² + 2ab = (a + b)², যা একটি পূর্ণবর্গ সংখ্যা!',
+    '(a + b)²-এর সূত্রটি মনে করো!'
+  ],
+  [
+    'a < b এবং c < 0 হলে নিচের কোন সম্পর্কটি সঠিক?',
+    ['ac > bc', 'ac < bc', 'ac = bc', 'a + c > b + c'],
+    'অসমতার উভয়পক্ষকে ঋণাত্মক সংখ্যা (c < 0) দিয়ে গুণ করলে অসমতার চিহ্ন উল্টে যায়: ac > bc।',
+    '2 < 5-কে −2 দিয়ে গুণ করলে −4 আর −10-এর মধ্যে কোনটি বড়?'
+  ]
+], 'q2', 'পাঠ ২ কুইজ!');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.win('teach2', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

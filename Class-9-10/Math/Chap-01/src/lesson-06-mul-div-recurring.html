@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: আবৃত্ত দশমিকের গুণ ও ভাগ — সাধারণ গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .ctrl-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
+  .pipe {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0;
+  }
+  .pipe-step {
+    background: #fff; border: 2px solid #fde68a; border-radius: 16px; padding: 12px; text-align: center;
+  }
+  .pipe-step small { display: block; color: #92400e; font-weight: 700; margin-bottom: 6px; font-family: "Hind Siliguri", sans-serif; }
+  .pipe-step .val { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">✖️➗ পাতা ১ · ৩-ধাপের গুণ-ভাগ পাইপলাইন (উদাহরণ ১৪–১৯, পৃ. ১৪–১৬)</span>
+  <h2>আবৃত্ত দশমিকের গুণ বা ভাগ করতে কখনো সরাসরি গুণ করবে না!</h2>
+  <p>সরাসরি অনন্ত অঙ্ক গুণ করা অসম্ভব! তাই সোনালি ৩-ধাপের নিয়ম হলো: <b>(১) সাধারণ ভগ্নাংশে রূপান্তর → (২) ভগ্নাংশের গুণ/ভাগ ও কাটাকাটি → (৩) আবার দশমিকে প্রকাশ!</b> নিচের যেকোনো উদাহরণে ক্লিক করে পুরো পাইপলাইন দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="ctrl-row" id="pipeBtns">
+      <button class="pill-btn on" data-i="0">উদা. ১৪: 4.3̇ × 5.7̇</button>
+      <button class="pill-btn" data-i="1">উদা. ১৫: 0.28̇ × 42.1̇8̇</button>
+      <button class="pill-btn" data-i="2">অনু. ১৩(খ): 2.4̇ × 0.8̇1̇</button>
+      <button class="pill-btn" data-i="3">উদা. ১৭: 7.3̇2̇ ÷ 0.27̇</button>
+      <button class="pill-btn" data-i="4">উদা. ১৯: 9.45 ÷ 2.86̇3̇</button>
+      <button class="pill-btn" data-i="5">অনু. ১৪(ক): 0.3̇ ÷ 0.6̇</button>
+    </div>
+
+    <div class="pipe">
+      <div class="pipe-step"><small>ধাপ ১: সাধারণ ভগ্নাংশে নাও</small><div class="val" id="p1"></div></div>
+      <div class="pipe-step"><small>ধাপ ২: গুণ/ভাগ ও কাটাকাটি</small><div class="val" id="p2"></div></div>
+      <div class="pipe-step" style="background:#f0fdf4;border-color:#86efac"><small style="color:#166534">ধাপ ৩: দশমিকে ফলাফল</small><div class="val" id="p3" style="color:#166534"></div></div>
+    </div>
+    <div id="pNote" class="box info"></div>
+  </div>
+
+  <div class="box warn">
+    <b>🌟 চমৎকার মন্তব্য (বই পৃ. ১৬):</b> আবৃত্ত দশমিক ভগ্নাংশের গুণফল ও ভাগফল <b>সর্বদা আবৃত্ত দশমিক নাও হতে পারে</b> — তা সসীম দশমিক (যেমন <span class="m">0.3̇ ÷ 0.6̇ = 0.5</span> বা <span class="m">9.45 ÷ 2.86̇3̇ = 3.3</span>) এমনকি <b>পূর্ণসংখ্যা</b>ও (যেমন <span class="m">2.4̇ × 0.8̇1̇ = 2</span>) হতে পারে!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ২ · হাতে-কলমে সমাধান (অনুশীলনী ১৩ ও ১৪)</span>
+  <h2>ভগ্নাংশে নিয়ে নিজে গুণ ও ভাগ করো</h2>
+  <div id="solve6"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৩ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>পাঠ ৬ কুইজ</h2>
+  <div id="q6"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মূলদ সংখ্যার আবদ্ধতা (Closure of ℚ)</summary>
+    <p>প্রতিটি আবৃত্ত দশমিক একটি মূলদ সংখ্যা (<span class="m">p/q</span>)। গণিতে মূলদ সংখ্যার সেট <b>ℚ</b> যোগ, বিয়োগ, গুণ এবং অশূন্য সংখ্যা দ্বারা ভাগের অধীনে <b>আবদ্ধ (closed)</b> — অর্থাৎ দুটি মূলদ সংখ্যার গুণফল বা ভাগফল সর্বদাই মূলদ (পূর্ণসংখ্যা, সসীম দশমিক অথবা আবৃত্ত দশমিক) হবে; কখনোই অমূলদ হতে পারবে না!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার বন্ধু বলল: <b>“দুটি আবৃত্ত দশমিকের গুণফল সবসময়ই আবৃত্ত দশমিক হয়!”</b> বইয়ের একটি উদাহরণ দিয়ে কীভাবে প্রমাণ করবে যে কথাটি ভুল?</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> অনুশীলনী ১৩(খ) দেখো: <span class="m">2.<span class="rep">4</span> × 0.<span class="rep">8</span><span class="rep">1</span> = (22/9) × (81/99) = (22/9) × (9/11) = <b>2</b></span>! আবার <span class="m">0.<span class="rep">3</span> ÷ 0.<span class="rep">6</span> = (3/9) ÷ (6/9) = 1/2 = <b>0.5</b></span>। তাই গুণফল বা ভাগফল পূর্ণসংখ্যা বা সসীম দশমিকও হতে পারে!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l6', title: 'আবৃত্ত দশমিকের গুণ ও ভাগ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৬ (পৃ. ১৪–১৬)', color: '#d97706', maxStars: 3, next: 'lesson-07-sqrt-approx.html' });
+
+const PIPES = [
+  ['4.3̇ = 39/9 = 13/3<br>5.7̇ = 52/9', '(13/3) × (52/9) = 676/27', '25.<span class="rep">0</span>3<span class="rep">7</span>', 'উদাহরণ ১৪: 676 ÷ 27 = 25.037037... = 25.0̇37̇।'],
+  ['0.28̇ = 26/90 = 13/45<br>42.1̇8̇ = 4176/99 = 464/11', '(13/45) × (464/11) = 6032/495', '12.1<span class="rep">8</span><span class="rep">5</span>', 'উদাহরণ ১৫ ও অনুশীলনী ১৩(ঘ): উভয়ই সমান! 6032 ÷ 495 = 12.18585...।'],
+  ['2.4̇ = 22/9<br>0.8̇1̇ = 81/99 = 9/11', '(22/9) × (9/11) = 2', '<b>2</b> (পূর্ণসংখ্যা!)', 'অনুশীলনী ১৩(খ): দেখো! দুটি আবৃত্ত দশমিকের গুণফল একেবারে নিখুঁত পূর্ণসংখ্যা 2!'],
+  ['7.3̇2̇ = 725/99<br>0.27̇ = 25/90 = 5/18', '(725/99) × (18/5) = 290/11', '26.<span class="rep">3</span><span class="rep">6</span>', 'উদাহরণ ১৭: ভাগকে উল্টে গুণ করে কাটাকাটি করলে সহজেই 290/11 পাওয়া যায়।'],
+  ['9.45 = 945/100<br>2.86̇3̇ = 2835/990', '(945/100) × (990/2835) = 33/10', '<b>3.3</b> (সসীম!)', 'উদাহরণ ১৯: 945 × 3 = 2835! কাটাকাটি করে ভাগফল সসীম দশমিক 3.3!'],
+  ['0.3̇ = 3/9 = 1/3<br>0.6̇ = 6/9 = 2/3', '(1/3) ÷ (2/3) = 1/2', '<b>0.5</b> (সসীম!)', 'অনুশীলনী ১৪(ক): হর দুটোই 9 হওয়ায় সরাসরি 3/6 = 1/2 = 0.5!']
+];
+let seenPipe = new Set([0]);
+function showPipe(i) {
+  document.getElementById('p1').innerHTML = PIPES[i][0];
+  document.getElementById('p2').innerHTML = PIPES[i][1];
+  document.getElementById('p3').innerHTML = PIPES[i][2];
+  document.getElementById('pNote').innerHTML = '💡 ' + PIPES[i][3];
+}
+document.querySelectorAll('#pipeBtns .pill-btn').forEach(b => {
+  b.onclick = () => {
+    L.pop();
+    document.querySelectorAll('#pipeBtns .pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    showPipe(+b.dataset.i);
+    seenPipe.add(+b.dataset.i);
+    if (seenPipe.size === 4) L.star('pipelab', 'গুণ-ভাগ পাইপলাইন আয়ত্ত করেছ!');
+  };
+});
+showPipe(0);
+
+/* Solve */
+L.solve(document.getElementById('solve6'), [
+  { q: 'অনুশীলনী ১৩(ক): 0.<span class="rep">3</span> × 0.<span class="rep">6</span>-এর মান সাধারণ ভগ্নাংশে লেখো (লঘিষ্ঠ আকারে):', ans: '2/9', work: '(3/9) × (6/9) = (1/3) × (2/3) = 2/9 = 0.2̇।', hint: '(1/3) × (2/3) গুণ করো!' },
+  { q: 'অনুশীলনী ১৩(খ): 2.<span class="rep">4</span> × 0.<span class="rep">8</span><span class="rep">1</span> = কত?', ans: 2, work: '(22/9) × (81/99) = (22/9) × (9/11) = 2।', hint: '22/9 এবং 9/11 কাটাকাটি করো!' },
+  { q: 'অনুশীলনী ১৪(ক): 0.<span class="rep">3</span> ÷ 0.<span class="rep">6</span> = কত? (দশমিকে লেখো)', ans: 0.5, work: '(3/9) ÷ (6/9) = 3/6 = 1/2 = 0.5।', hint: '3/9 কে 6/9 দিয়ে ভাগ করো।' },
+  { q: 'অনুশীলনী ১৪(খ): 0.3<span class="rep">5</span> ÷ 1.<span class="rep">7</span> = কত? (দশমিকে লেখো)', ans: 0.2, work: '0.35̇ = 32/90 = 16/45 এবং 1.7̇ = 16/9; (16/45) ÷ (16/9) = 9/45 = 1/5 = 0.2!', hint: '0.35̇ = 32/90 এবং 1.7̇ = 16/9 নিয়ে ভাগ করো!' }
+], 'solve6', 'গুণ-ভাগ মাস্টার!');
+
+/* Quiz */
+L.quiz(document.getElementById('q6'), [
+  [
+    'পৃষ্ঠা ১৬ কাজ (ক): 0.6̇ ÷ 0.9̇-এর মান কত?',
+    ['0.6̇ (বা 2/3)', '1.5', '0.54', '0.6'],
+    '0.9̇ = 9/9 = 1! তাই 0.6̇ ÷ 1 = 0.6̇ = 2/3!',
+    '0.9̇-এর সাধারণ ভগ্নাংশের মান মনে আছে? 9/9 = 1!'
+  ],
+  [
+    '2.4̇ × 0.8̇1̇-এর গুণফল কোন ধরনের সংখ্যা?',
+    ['পূর্ণসংখ্যা (2)', 'অমূলদ সংখ্যা', 'আবৃত্ত দশমিক', 'ঋণাত্মক সংখ্যা'],
+    '(22/9) × (81/99) = 2 — যা একটি পূর্ণসংখ্যা!',
+    'ভগ্নাংশে রূপান্তর করে কাটাকাটি করে দেখো!'
+  ],
+  [
+    'দুটি আবৃত্ত দশমিকের ভাগফল সর্বদা—',
+    ['মূলদ সংখ্যা (সসীম, আবৃত্ত বা পূর্ণসংখ্যা হতে পারে)', 'অবশ্যই আবৃত্ত দশমিক', 'অমূলদ সংখ্যা', 'সর্বদা 1-এর ছোট'],
+    'দুটি মূলদ সংখ্যার ভাগফল (ভাজক ≠ 0) সর্বদা মূলদ সংখ্যা — তা সসীম, আবৃত্ত বা পূর্ণসংখ্যা হতে পারে।',
+    'পৃষ্ঠা ১৬-এর মন্তব্যটি মনে করো!'
+  ]
+], 'q6', 'পাঠ ৬ কুইজ!');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.win('teach6', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

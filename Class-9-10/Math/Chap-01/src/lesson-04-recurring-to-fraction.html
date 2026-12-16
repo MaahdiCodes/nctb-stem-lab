@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: আবৃত্ত দশমিক → সাধারণ ভগ্নাংশ — সাধারণ গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .ctrl-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+  .alg-box {
+    background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 14px 16px;
+    font-family: "Fredoka", monospace; font-size: 0.96rem; line-height: 1.85; overflow-x: auto;
+  }
+  .cut { color: #f472b6; text-decoration: line-through; opacity: 0.72; }
+  .hi9 { color: #38bdf8; font-weight: 800; }
+  .hi0 { color: #fbbf24; font-weight: 800; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🪄 পাতা ১ · অসীম লেজ কাটানোর জাদু (উদাহরণ ৪–৫, পৃ. ৭–৯)</span>
+  <h2>0.3333... থেকে কীভাবে অনন্ত লেজটা এক নিমেষে গায়েব করে 1/3 পাওয়া যায়?</h2>
+  <p>আবৃত্ত দশমিকের অসীম পুনরাবৃত্তি অংশটা হুবহু নিচে নিচে বসিয়ে বিয়োগ করলেই অসীম লেজটা পুরোপুরি কেটে শূন্য হয়ে যায়! নিচের যেকোনো উদাহরণ বেছে নিয়ে বিয়োগের জাদু দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="ctrl-row" id="algBtns">
+      <button class="pill-btn on" data-i="0">0.<span class="rep">3</span> (উদা. ৪)</button>
+      <button class="pill-btn" data-i="1">0.<span class="rep">2</span><span class="rep">4</span> (উদা. ৪)</button>
+      <button class="pill-btn" data-i="2">42.34<span class="rep">7</span><span class="rep">8</span> (উদা. ৪)</button>
+      <button class="pill-btn" data-i="3">5.23<span class="rep">4</span>5<span class="rep">7</span> (উদা. ৫)</button>
+    </div>
+    <div id="algOut" class="alg-box"></div>
+    <div id="algWhy" class="box good" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚡ পাতা ২ · শর্টকাট সূত্র ফ্যাক্টরি (উদাহরণ ৬–৭ ও অনুশীলনী ৯)</span>
+  <h2>৯ আর ০-এর সোনালি সূত্র: ৩ সেকেন্ডে সাধারণ ভগ্নাংশ!</h2>
+  <div class="box info">
+    <b>আবৃত্ত দশমিক → সাধারণ ভগ্নাংশের নিয়ম (বই পৃ. ৯):</b><br>
+    • <b>লব</b> = (দশমিক বিন্দু ও পৌনঃপুনিক বাদে সম্পূর্ণ সংখ্যা) − (আবৃত্তাংশ বাদে বাকি অঙ্ক দ্বারা গঠিত সংখ্যা)<br>
+    • <b>হর</b> = দশমিকের পর যতটি আবৃত্ত অঙ্ক ততটি <b>9</b>, এবং তাদের ডানে দশমিকের পর যতটি অনাবৃত্ত অঙ্ক ততটি <b>0</b>!
+  </div>
+
+  <div class="lab-stage">
+    <div class="ctrl-row" id="shortBtns"></div>
+    <div id="shortOut" style="text-align:center;padding:8px 4px;font-size:1.05rem"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · হাতে-কলমে সমাধান (অনুশীলনী ৯-এর সব অঙ্ক!)</span>
+  <h2>নিজে সাধারণ ভগ্নাংশে রূপান্তর করো</h2>
+  <p>লঘিষ্ঠ আকারে সাধারণ ভগ্নাংশ (যেমন <span class="m">2/9</span> বা <span class="m">35/99</span>) লিখে যাচাই করো:</p>
+  <div id="solve4"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৪ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>পাঠ ৪ কুইজ</h2>
+  <div id="q4"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: 0.9̇ = 1 কেন? অসীম গুণোত্তর ধারার প্রমাণ!</summary>
+    <p>সূত্র অনুযায়ী <span class="m">0.<span class="rep">9</span> = 9/9 = 1</span>! অবিশ্বাস্য মনে হলেও এটি ১০০% সত্য! উচ্চ মাধ্যমিকের অসীম গুণোত্তর ধারায়: <span class="m">0.999... = 9/10 + 9/100 + 9/1000 + ... = a/(1−r) = (9/10)/(1 − 1/10) = (9/10)/(9/10) = 1</span>। বাস্তব সংখ্যারেখায় <span class="m">0.<span class="rep">9</span></span> এবং <span class="m">1</span>-এর মাঝে কোনো সংখ্যা নেই — এরা ঠিক একই বিন্দু!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>একজন ছাত্র <span class="m">45.2<span class="rep">3</span>4<span class="rep">6</span></span>-কে সাধারণ ভগ্নাংশে নিতে গিয়ে হর লিখল <span class="m">999</span> (তিনটি 9, কোনো 0 নয়)! তার ভুলটা কোথায় ধরিয়ে দাও?</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> দশমিকের পর আবৃত্ত অঙ্ক ৩টি (<span class="m">3, 4, 6</span>) বলে ৩টি <span class="m">9</span>, এবং দশমিকের পর <b>অনাবৃত্ত অঙ্ক ১টি (<span class="m">2</span>)</b> বলে ডানে ১টি <span class="m">0</span> বসবে! তাই সঠিক হর হবে <span class="m">9990</span>, আর লব <span class="m">= 452346 − 452 = 451894</span>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l4', title: 'আবৃত্ত দশমিক → সাধারণ ভগ্নাংশ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৪ (পৃ. ৭–১০)', color: '#0284c7', maxStars: 4, next: 'lesson-05-similar-add-sub.html' });
+
+/* Page 1: Subtraction proof visualizer */
+const ALGS = [
+  {
+    lines: [
+      '  x × 10 =  3.<span class="cut">3333...</span>   (দশমিকের পর ১টি অঙ্ক ⇒ ১০ দিয়ে গুণ)',
+      '− x ×  1 =  0.<span class="cut">3333...</span>   (অনাবৃত্ত অঙ্ক ০টি ⇒ ১ দিয়ে গুণ)',
+      '────────────────────────────────────────',
+      '  x × <span class="hi9">9</span>  =  3 − 0 = 3   ⇒   x = 3/9 = <b>1/3</b>'
+    ],
+    why: '১টি আবৃত্ত অঙ্ক, ০টি অনাবৃত্ত অঙ্ক ⇒ হর = 9 (একটি 9), লব = 3 − 0 = 3 ⇒ 1/3!'
+  },
+  {
+    lines: [
+      '  x × 100 = 24.<span class="cut">242424...</span>  (দশমিকের পর ২টি অঙ্ক ⇒ ১০০ দিয়ে গুণ)',
+      '− x ×   1 =  0.<span class="cut">242424...</span>  (অনাবৃত্ত অঙ্ক ০টি ⇒ ১ দিয়ে গুণ)',
+      '────────────────────────────────────────',
+      '  x × <span class="hi9">99</span>  = 24 − 0 = 24  ⇒  x = 24/99 = <b>8/33</b>'
+    ],
+    why: '২টি আবৃত্ত অঙ্ক, ০টি অনাবৃত্ত অঙ্ক ⇒ হর = 99 (দুটি 9), লব = 24 ⇒ 8/33!'
+  },
+  {
+    lines: [
+      '  x × 10000 = 423478.<span class="cut">7878...</span>  (দশমিকের পর ৪টি অঙ্ক ⇒ ১০০০০ দিয়ে গুণ)',
+      '− x ×   100 =   4234.<span class="cut">7878...</span>  (অনাবৃত্ত অঙ্ক ২টি ⇒ ১০০ দিয়ে গুণ)',
+      '────────────────────────────────────────────',
+      '  x × <span class="hi9">99</span><span class="hi0">00</span>  = 423478 − 4234 = 419244  ⇒  <b>34937/825 = 42 287/825</b>'
+    ],
+    why: '২টি আবৃত্ত অঙ্ক (99) + ২টি অনাবৃত্ত অঙ্ক (00) ⇒ হর = 9900!'
+  },
+  {
+    lines: [
+      '  x × 100000 = 523457.<span class="cut">457457...</span> (দশমিকের পর ৫টি অঙ্ক)',
+      '− x ×    100 =    523.<span class="cut">457457...</span> (অনাবৃত্ত ২টি অঙ্ক)',
+      '────────────────────────────────────────────',
+      '  x × <span class="hi9">999</span><span class="hi0">00</span>  = 523457 − 523 = 522934 ⇒ <b>261467/49950 = 5 11717/49950</b>'
+    ],
+    why: '৩টি আবৃত্ত অঙ্ক (999) + ২টি অনাবৃত্ত অঙ্ক (00) ⇒ হর = 99900!'
+  }
+];
+let seenAlg = new Set([0]);
+function showAlg(i) {
+  document.getElementById('algOut').innerHTML = ALGS[i].lines.join('<br>');
+  document.getElementById('algWhy').innerHTML = '✅ ' + ALGS[i].why;
+}
+document.querySelectorAll('#algBtns .pill-btn').forEach(b => {
+  b.onclick = () => {
+    L.pop();
+    document.querySelectorAll('#algBtns .pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    showAlg(+b.dataset.i);
+    seenAlg.add(+b.dataset.i);
+    if (seenAlg.size === 3) L.star('alg4', 'বিয়োগের জাদু আয়ত্ত করেছ!');
+  };
+});
+showAlg(0);
+
+/* Page 2: Shortcut Formula Factory */
+const SHORTS = [
+  ['45.2<span class="rep">3</span>4<span class="rep">6</span>', 452346, 452, 3, 1, 'উদাহরণ ৬'],
+  ['32.<span class="rep">5</span>6<span class="rep">7</span>', 32567, 32, 3, 0, 'উদাহরণ ৭'],
+  ['0.1<span class="rep">3</span>', 13, 1, 1, 1, 'অনুশীলনী ৯(গ)'],
+  ['3.7<span class="rep">8</span>', 378, 37, 1, 1, 'অনুশীলনী ৯(ঘ)'],
+  ['6.2<span class="rep">3</span>0<span class="rep">9</span>', 62309, 62, 3, 1, 'অনুশীলনী ৯(ঙ)']
+];
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const sBtns = document.getElementById('shortBtns');
+function showShort(idx) {
+  const [disp, full, non, rCnt, nCnt, tag] = SHORTS[idx];
+  const num = full - non;
+  const den = Number('9'.repeat(rCnt) + '0'.repeat(nCnt));
+  const g = gcd(num, den);
+  const rn = num / g, rd = den / g;
+  const mix = rn > rd ? ` = ${Math.floor(rn / rd)} <span class="frac"><i>${rn % rd}</i><u>${rd}</u></span>` : '';
+  document.getElementById('shortOut').innerHTML = `
+    <div style="margin-bottom:6px;color:var(--muted);font-size:0.86rem;font-weight:700">${tag} · আবৃত্ত অঙ্ক = ${L.BN(rCnt)}টি (<b style="color:#0284c7">${'9'.repeat(rCnt)}</b>), অনাবৃত্ত = ${L.BN(nCnt)}টি (<b style="color:#d97706">${'0'.repeat(nCnt) || 'নেই'}</b>)</div>
+    <span class="m">${disp}</span> = <span class="frac"><i>${full} − ${non}</i><u><span style="color:#0284c7">${'9'.repeat(rCnt)}</span><span style="color:#d97706">${'0'.repeat(nCnt)}</span></u></span>
+    = <span class="frac"><i>${num}</i><u>${den}</u></span>
+    = <span class="frac" style="color:#16a34a"><i>${rn}</i><u>${rd}</u></span>${mix}`;
+}
+SHORTS.forEach(([disp], idx) => {
+  const b = document.createElement('button');
+  b.className = 'pill-btn' + (idx === 0 ? ' on' : '');
+  b.innerHTML = disp;
+  b.onclick = () => {
+    L.pop();
+    sBtns.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    showShort(idx);
+  };
+  sBtns.append(b);
+});
+showShort(0);
+
+/* Page 3: Solve (Ex 9) */
+L.solve(document.getElementById('solve4'), [
+  { q: 'অনুশীলনী ৯(ক): 0.<span class="rep">2</span>-কে সাধারণ ভগ্নাংশে লেখো (যেমন: 2/9):', ans: '2/9', work: '(2 − 0) / 9 = 2/9।', hint: '১টি আবৃত্ত অঙ্ক ⇒ হর 9।' },
+  { q: 'অনুশীলনী ৯(খ): 0.<span class="rep">3</span><span class="rep">5</span>-কে সাধারণ ভগ্নাংশে লেখো:', ans: '35/99', work: '(35 − 0) / 99 = 35/99।', hint: '২টি আবৃত্ত অঙ্ক ⇒ হর 99।' },
+  { q: 'অনুশীলনী ৯(গ): 0.1<span class="rep">3</span>-কে লঘিষ্ঠ সাধারণ ভগ্নাংশে লেখো:', ans: '2/15', accept: ['12/90'], work: '(13 − 1)/90 = 12/90 = 2/15।', hint: '(13 − 1) / 90 লিখে ৬ দিয়ে কাটাকাটি করো।' },
+  { q: 'অনুশীলনী ৯(ঘ): 3.7<span class="rep">8</span>-কে অপ্রকৃত সাধারণ ভগ্নাংশে লেখো (লঘিষ্ঠ আকারে):', ans: '341/90', accept: ['3 71/90'], work: '(378 − 37)/90 = 341/90 = 3 71/90।', hint: '(378 − 37) / 90 হিসাব করো।' }
+], 'solve4', 'রূপান্তর মাস্টার!');
+
+/* Page 4: Quiz */
+L.quiz(document.getElementById('q4'), [
+  [
+    '0.01̇2̇-কে সাধারণ ভগ্নাংশে রূপান্তর করলে হর কত হবে? (পৃ. ১০ কাজ)',
+    ['990', '99', '900', '999'],
+    'দশমিকের পর আবৃত্ত অঙ্ক ২টি (1, 2) বলে দুটি 9 এবং অনাবৃত্ত অঙ্ক ১টি (0) বলে একটি 0 ⇒ হর = 990।',
+    'দশমিকের পর কয়টি অঙ্কের ওপর বিন্দু আছে, আর কয়টি অঙ্ক অনাবৃত্ত?'
+  ],
+  [
+    'সকল আবৃত্ত দশমিক ভগ্নাংশ কোন শ্রেণির সংখ্যা?',
+    ['মূলদ সংখ্যা', 'অমূলদ সংখ্যা', 'স্বাভাবিক সংখ্যা', 'মৌলিক সংখ্যা'],
+    'প্রতিটি আবৃত্ত দশমিক ভগ্নাংশকে p/q আকারে প্রকাশ করা যায় বলে এরা সর্বদা মূলদ সংখ্যা।',
+    'যাকে সাধারণ ভগ্নাংশ p/q আকারে লেখা যায় তাকে কী সংখ্যা বলে?'
+  ],
+  [
+    '0.9̇-এর সাধারণ ভগ্নাংশের মান কত?',
+    ['1', '9/10', '9/99', '0.9'],
+    '0.9̇ = (9 − 0)/9 = 9/9 = 1!',
+    'সূত্র বসাও: লব = 9, হর = 9!'
+  ]
+], 'q4', 'পাঠ ৪ কুইজ!');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.win('teach4', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

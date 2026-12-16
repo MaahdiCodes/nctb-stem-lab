@@ -12,6 +12,8 @@ const L = (() => {
   const SUB = '₀₁₂₃₄₅₆₇₈₉';
   const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
   function f(s) {
+    const isMath = typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.mode === 'math';
+    if (isMath) return s.replace(/->/g, '⟶');
     return s
       .replace(/\^(\d*[+-])/g, (_, x) => [...x].map(c => SUP[c]).join(''))
       .replace(/([A-Za-z)])(\d+)/g, (_, a, d) => a + [...d].map(c => SUB[c]).join(''))
@@ -139,7 +141,8 @@ const L = (() => {
   function shake(e) { e.classList.remove('shake'); e.getBoundingClientRect(); e.classList.add('shake'); }
 
   /* ---------- Pocket Basics Cheat-Sheet Drawer ---------- */
-  function buildDrawer(customCards) {
+  function buildDrawer(customCards, customTitle) {
+    const dTitle = customTitle || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.drawerTitle) || '🧪 ভিত্তি পকেট কার্ড (যেকোনো সময় দেখো!)';
     const cardsHtml = Array.isArray(customCards) && customCards.length
       ? customCards.map(c => `<div class="mini-card"><h4>${c.title}</h4>${c.body}</div>`).join('')
       : `
@@ -176,7 +179,7 @@ const L = (() => {
     const bg = h('div', 'drawer-bg', `
       <div class="drawer" role="dialog" aria-label="ভিত্তি পকেট কার্ড">
         <div class="drawer-head">
-          <h2 style="margin:0;font-size:1.18rem">🧪 ভিত্তি পকেট কার্ড (যেকোনো সময় দেখো!)</h2>
+          <h2 style="margin:0;font-size:1.18rem">${dTitle}</h2>
           <button class="icon-btn" id="L-close-drawer" aria-label="বন্ধ করো">✕</button>
         </div>
         <div class="drawer-grid">${cardsHtml}</div>
@@ -235,16 +238,18 @@ const L = (() => {
     });
 
     main.prepend(stepper);
+    const dIcon = o.drawerIcon || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.drawerIcon) || '🧪';
+    const dLabel = o.drawerLabel || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.drawerLabel) || 'ভিত্তি কার্ড';
     main.prepend(h('header', 'top', `
       <a class="icon-btn" href="index.html" aria-label="সব পাঠ" title="সব পাঠে ফিরো">🏠</a>
       <h1><small>${o.tag || 'রসায়ন · অধ্যায় ১০'}</small>${o.title}</h1>
-      <button class="cheat-pill" id="L-cheat" title="ভিত্তি পকেট কার্ড">🧪 <span>ভিত্তি কার্ড</span></button>
+      <button class="cheat-pill" id="L-cheat" title="${dLabel}">${dIcon} <span>${dLabel}</span></button>
       <span class="stars" id="L-stars"></span>
       <button class="icon-btn" id="L-mute" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ"></button>
     `));
 
     const drawerCards = o.drawer || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.drawer) || null;
-    const drawer = buildDrawer(drawerCards);
+    const drawer = buildDrawer(drawerCards, o.drawerTitle);
     $('L-cheat').onclick = () => { pop(); drawer.classList.add('open'); };
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));

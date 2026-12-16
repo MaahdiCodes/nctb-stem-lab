@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: বাস্তব সংখ্যার শ্রেণিবিন্যাস — সাধারণ গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .tree-node { cursor: pointer; transition: opacity 0.2s; }
+  .tree-node:hover rect { filter: brightness(0.95); }
+  .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin: 10px 0; }
+  .def-card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 11px 13px; }
+  .def-card b { display: block; color: var(--c-dark); margin-bottom: 4px; font-family: "Hind Siliguri", sans-serif; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 10px 0; }
+  .num-chip {
+    padding: 8px 13px; border-radius: 14px; border: 2px solid #cbd5e1; background: #fff;
+    color: var(--ink); font-weight: 700; font-size: 0.96rem; cursor: pointer; min-height: 0;
+    font-family: "Fredoka", "Noto Sans Bengali", sans-serif;
+  }
+  .num-chip.rat { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .num-chip.irr { background: #fce7f3; border-color: #db2777; color: #831843; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🌍 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১–২)</span>
+  <h2>শূন্য, ভগ্নাংশ আর √2 কীভাবে এক বিশাল পরিবারে বসবাস করে?</h2>
+  <p>প্রাচীন ভারতবর্ষের গণিতবিদগণ সর্বপ্রথম <b>শূন্য (0) ও দশভিত্তিক স্থানীয়মান</b> পদ্ধতির প্রচলন করেন। মধ্যযুগে মুসলিম গণিতবিদরা দশমিক ভগ্নাংশ ও বর্গমূল আকারে অমূলদ সংখ্যার প্রবর্তন করেন, আর গ্রিক গণিতবিদরা খ্রিস্টপূর্ব ৫০০ অব্দে জ্যামিতিক অঙ্কনে <span class="m">√<span class="rad">2</span></span>-এর প্রয়োজনীয়তা অনুভব করেন!</p>
+
+  <div class="def-grid">
+    <div class="def-card" style="border-color:#93c5fd;background:#eff6ff">
+      <b>১. স্বাভাবিক সংখ্যা (ℕ)</b>
+      <span class="m">1, 2, 3, 4, ...</span> (ধনাত্মক অখণ্ড সংখ্যা)।<br>
+      • <b>মৌলিক:</b> <span class="m">2, 3, 5, 7...</span><br>
+      • <b>যৌগিক:</b> <span class="m">4, 6, 8, 9...</span><br>
+      • <b>মনে রেখো:</b> <span class="m">1</span> মৌলিকও নয়, যৌগিকও নয়!
+    </div>
+    <div class="def-card" style="border-color:#c4b5fd;background:#f5f3ff">
+      <b>২. সহমৌলিক ও পূর্ণসংখ্যা (ℤ)</b>
+      • <b>সহমৌলিক:</b> দুটি স্বাভাবিক সংখ্যার গ.সা.গু. <span class="m">1</span> হলে (যেমন: <span class="m">6</span> ও <span class="m">35</span>)।<br>
+      • <b>পূর্ণসংখ্যা:</b> <span class="m">..., −3, −2, −1, 0, 1, 2, 3, ...</span><br>
+      • <b>অঋণাত্মক:</b> <span class="m">0</span> সহ সকল ধনাত্মক সংখ্যা।
+    </div>
+    <div class="def-card" style="border-color:#86efac;background:#f0fdf4">
+      <b>৩. মূলদ সংখ্যা (Rational, ℚ)</b>
+      <span class="frac"><i>p</i><u>q</u></span> আকারে লেখা যায়, যেখানে <span class="m">p, q</span> পূর্ণসংখ্যা এবং <span class="m">q ≠ 0</span>। সকল পূর্ণসংখ্যা, সাধারণ ভগ্নাংশ, সসীম ও আবৃত্ত দশমিক মূলদ!
+    </div>
+    <div class="def-card" style="border-color:#f9a8d4;background:#fdf2f8">
+      <b>৪. অমূলদ সংখ্যা (Irrational)</b>
+      <span class="frac"><i>p</i><u>q</u></span> আকারে লেখা যায় না। পূর্ণবর্গ নয় এমন স্বাভাবিক সংখ্যার বর্গমূল (<span class="m">√<span class="rad">2</span>, √<span class="rad">3</span>, √<span class="rad">5</span></span>) এবং অসীম অনাবৃত্ত দশমিক অমূলদ!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো:</b> <span class="frac"><i>√<span class="rad">27</span></i><u>√<span class="rad">48</span></u></span> সংখ্যাটি কি মূলদ নাকি অমূলদ? (বইয়ের অনুশীলনী ১৬-চ!)
+    <div class="row" style="margin-top:8px">
+      <button id="hookA">মূলদ সংখ্যা! (কাটাকাটি করলে 3/4 হয়)</button>
+      <button id="hookB">অমূলদ সংখ্যা! (কারণ বর্গমূল চিহ্ন আছে)</button>
+    </div>
+    <div class="box" id="hookOut" hidden style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🌳 পাতা ২ · ইন্টারেক্টিভ বাস্তব সংখ্যার মানচিত্র (বই পৃ. ৩)</span>
+  <h2>যেকোনো শাখায় ক্লিক করে তার সংজ্ঞা ও উদাহরণ দেখো!</h2>
+  <p>বইয়ের পৃষ্ঠা ৩-এর পুরো শ্রেণিবিন্যাস ছকটি এখানে জীবন্ত করে দেওয়া হয়েছে — প্রতিটি বাক্সে চাপ দিয়ে যাচাই করো:</p>
+
+  <div class="lab-stage">
+    <svg id="treeSvg" viewBox="0 0 640 315" aria-label="বাস্তব সংখ্যার শ্রেণিবিন্যাস">
+      <rect x="0" y="0" width="640" height="315" fill="#f8fafc" rx="14"/>
+      <!-- Connecting Lines -->
+      <g stroke="#94a3b8" stroke-width="2.2" fill="none">
+        <path d="M320,44 L320,58 L210,58 L210,74"/>
+        <path d="M320,58 L530,58 L530,74"/>
+        <path d="M210,108 L210,122 L115,122 L115,138"/>
+        <path d="M210,122 L335,122 L335,138"/>
+        <path d="M115,172 L115,188 L52,188 L52,202"/>
+        <path d="M115,188 L115,202"/>
+        <path d="M115,188 L178,188 L178,202"/>
+        <path d="M335,172 L335,188 L272,188 L272,202"/>
+        <path d="M335,188 L402,188 L402,202"/>
+        <path d="M530,108 L530,202"/>
+      </g>
+
+      <!-- Nodes -->
+      <g class="tree-node" data-k="real">
+        <rect x="255" y="10" width="130" height="34" rx="10" fill="#1e293b"/>
+        <text x="320" y="32" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">বাস্তব সংখ্যা (ℝ)</text>
+      </g>
+      <g class="tree-node" data-k="rat">
+        <rect x="145" y="74" width="130" height="34" rx="10" fill="#2563eb"/>
+        <text x="210" y="96" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">মূলদ সংখ্যা (ℚ)</text>
+      </g>
+      <g class="tree-node" data-k="irr">
+        <rect x="465" y="74" width="130" height="34" rx="10" fill="#db2777"/>
+        <text x="530" y="96" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">অমূলদ সংখ্যা</text>
+      </g>
+      <g class="tree-node" data-k="int">
+        <rect x="55" y="138" width="120" height="34" rx="10" fill="#0f766e"/>
+        <text x="115" y="160" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">পূর্ণসংখ্যা (ℤ)</text>
+      </g>
+      <g class="tree-node" data-k="frac">
+        <rect x="275" y="138" width="120" height="34" rx="10" fill="#0284c7"/>
+        <text x="335" y="160" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">ভগ্নাংশ</text>
+      </g>
+
+      <!-- Bottom Row -->
+      <g class="tree-node" data-k="pos">
+        <rect x="14" y="202" width="76" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="52" y="222" text-anchor="middle" fill="#14532d" font-size="12" font-weight="800">ধনাত্মক</text>
+        <text x="52" y="238" text-anchor="middle" fill="#15803d" font-size="10">মৌলিক · 1 · যৌগিক</text>
+      </g>
+      <g class="tree-node" data-k="zero">
+        <rect x="96" y="202" width="38" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="115" y="229" text-anchor="middle" fill="#92400e" font-size="14" font-weight="800">0</text>
+      </g>
+      <g class="tree-node" data-k="neg">
+        <rect x="140" y="202" width="76" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="178" y="222" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">ঋণাত্মক</text>
+        <text x="178" y="238" text-anchor="middle" fill="#b91c1c" font-size="10">−1, −2, −3...</text>
+      </g>
+      <g class="tree-node" data-k="common">
+        <rect x="224" y="202" width="98" height="44" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="273" y="222" text-anchor="middle" fill="#0c4a6e" font-size="12" font-weight="800">সাধারণ ভগ্নাংশ</text>
+        <text x="273" y="238" text-anchor="middle" fill="#0369a1" font-size="9.5">প্রকৃত · অপ্রকৃত/মিশ্র</text>
+      </g>
+      <g class="tree-node" data-k="dec">
+        <rect x="332" y="202" width="128" height="44" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="396" y="222" text-anchor="middle" fill="#4c1d95" font-size="12" font-weight="800">দশমিক (মূলদ)</text>
+        <text x="396" y="238" text-anchor="middle" fill="#6d28d9" font-size="10">সসীম · অসীম আবৃত্ত</text>
+      </g>
+      <g class="tree-node" data-k="nonrep">
+        <rect x="468" y="202" width="156" height="44" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+        <text x="546" y="222" text-anchor="middle" fill="#831843" font-size="12" font-weight="800">অসীম অনাবৃত্ত দশমিক</text>
+        <text x="546" y="238" text-anchor="middle" fill="#be185d" font-size="10">√2 = 1.414213..., √3</text>
+      </g>
+
+      <!-- Info bar -->
+      <rect x="14" y="262" width="612" height="42" rx="10" fill="#0f172a"/>
+      <text id="treeCap" x="320" y="288" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">👆 উপরের যেকোনো বাক্সে ক্লিক করে তার পরিচয় ও উদাহরণ জানো!</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🔍 পাতা ৩ · অনুশীলনী ১৬ ও পৃষ্ঠা ৩-এর "কাজ" যাচাই ল্যাব</span>
+  <h2>কোনটি মূলদ আর কোনটি অমূলদ? ক্লিক করে পরীক্ষা করো!</h2>
+  <p>বইয়ের অনুশীলনী ১৬-এর সব ৮টি সংখ্যা ও পৃ. ৩-এর কাজের সংখ্যাগুলো এখানে আছে। প্রতিটি সংখ্যায় ক্লিক করে তার সঠিক পরিচয় ও কারণ দেখে নাও:</p>
+
+  <div class="chip-row" id="numChips"></div>
+  <div class="box info" id="chipOut">👆 যেকোনো একটি সংখ্যায় চাপ দাও — তার পূর্ণ বিশ্লেষণ দেখাবে!</div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান</span>
+  <h2>মৌলিক, সহমৌলিক ও ভগ্নাংশ যাচাই</h2>
+  <div id="solve1"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৫ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>পাঠ ১ কুইজ</h2>
+  <div id="q1"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: 1 কেন মৌলিক সংখ্যা নয়, আর বাস্তব সংখ্যার বাইরে কী আছে?</summary>
+    <p><b>১ কেন মৌলিক নয়?</b> পাটিগণিতের মৌলিক উপপাদ্য (Fundamental Theorem of Arithmetic) অনুযায়ী প্রতিটি যৌগিক সংখ্যাকে মৌলিক সংখ্যার <b>অনন্য (unique)</b> গুণফল আকারে লেখা যায় (যেমন 12 = 2×2×3)। যদি 1 মৌলিক হতো, তবে 12 = 1×2×2×3 = 1×1×2×2×3 অসংখ্যভাবে লেখা যেত! তাই মৌলিক সংখ্যার ঠিক দুটি ভিন্ন গুণনীয়ক (1 এবং নিজে) থাকতে হয়।</p>
+    <p><b>বাস্তব সংখ্যার বাইরে:</b> উচ্চ মাধ্যমিক গণিতে তুমি <span class="m">√<span class="rad">−1</span> = i</span> (কাল্পনিক একক) এবং <b>জটিল সংখ্যা (ℂ)</b> সম্পর্কে জানবে!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>তোমার বন্ধু বলল: <b>“যেকোনো বর্গমূল চিহ্নযুক্ত সংখ্যাই অমূলদ — যেমন √9 বা √27/√48!”</b> তাকে কীভাবে ভুল ভাঙিয়ে দেবে?</p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> কেবল <b>পূর্ণবর্গ নয়</b> এমন স্বাভাবিক সংখ্যার বর্গমূল অমূলদ। কিন্তু <span class="m">√<span class="rad">9</span> = 3 = 3/1</span> এবং <span class="m">√<span class="rad">27</span>/√<span class="rad">48</span> = √<span class="rad">9/16</span> = 3/4</span> — এদের <span class="m">p/q</span> আকারে লেখা যায় বলে এরা <b>মূলদ সংখ্যা</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l1', title: 'বাস্তব সংখ্যার শ্রেণিবিন্যাস', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ১ (পৃ. ১–৩)', color: '#2563eb', maxStars: 4, next: 'lesson-02-laws-irrational-proofs.html' });
+
+/* Page 1 Hook */
+document.getElementById('hookA').onclick = () => {
+  L.win('hook1', 'সঠিক অনুমান!');
+  L.say(document.getElementById('hookOut'), '✅ দারুণ! √27/√48 = √(27/48) = √(9/16) = 3/4 — এটি একটি সাধারণ ভগ্নাংশ, তাই <b>মূলদ সংখ্যা</b>!', 'good');
+};
+document.getElementById('hookB').onclick = () => {
+  L.bad();
+  L.say(document.getElementById('hookOut'), '❌ ফাঁদে পা দিয়েছ! আগে লব ও হরকে 3 দিয়ে ভাগ করে দেখো: √27/√48 = √(9/16) = 3/4 — এটি মূলদ!', 'warn');
+};
+
+/* Page 2 Interactive Tree */
+const treeInfo = {
+  real: 'বাস্তব সংখ্যা (ℝ): সকল মূলদ এবং অমূলদ সংখ্যা নিয়ে বাস্তব সংখ্যা গঠিত।',
+  rat: 'মূলদ সংখ্যা (ℚ): p/q আকারে লেখা যায় (p, q ∈ ℤ, q ≠ 0)। যেমন: 3, 11/2, 0.3̇, 5.6̇39̇।',
+  irr: 'অমূলদ সংখ্যা: p/q আকারে লেখা যায় না। যেমন: √2, √3, √5/2, 0.523050056...।',
+  int: 'পূর্ণসংখ্যা (ℤ): শূন্যসহ সকল ধনাত্মক ও ঋণাত্মক অখণ্ড সংখ্যা (..., −2, −1, 0, 1, 2, ...)।',
+  frac: 'ভগ্নাংশ: p/q আকারের সংখ্যা যেখানে q ≠ 0, q ≠ 1 এবং q দ্বারা p নিঃশেষে বিভাজ্য নয়।',
+  pos: 'ধনাত্মক পূর্ণসংখ্যা (স্বাভাবিক সংখ্যা ℕ): মৌলিক (2,3,5,7...), 1 (না মৌলিক না যৌগিক), যৌগিক (4,6,8...)।',
+  zero: 'শূন্য (0): ধনাত্মকও নয়, ঋণাত্মকও নয়; তবে এটি পূর্ণসংখ্যা, অঋণাত্মক এবং মূলদ সংখ্যা!',
+  neg: 'ঋণাত্মক পূর্ণসংখ্যা: শূন্য থেকে ছোট অখণ্ড সংখ্যা (−1, −2, −3, −7...)।',
+  common: 'সাধারণ ভগ্নাংশ: প্রকৃত (p < q, যেমন 3/4), অপ্রকৃত (p > q, যেমন 9/7), মিশ্র (যেমন 2 4/5)।',
+  dec: 'মূলদ দশমিক: সসীম দশমিক (1.1234) এবং অসীম আবৃত্ত দশমিক (0.32̇3̇, 0.4̇) — দুটোই মূলদ!',
+  nonrep: 'অসীম অনাবৃত্ত দশমিক: দশমিকের পর অঙ্ক শেষ হয় না এবং পুনরাবৃত্তিও হয় না (√2, √13) — এরা অমূলদ!'
+};
+let seenNodes = new Set();
+document.querySelectorAll('.tree-node').forEach(node => {
+  node.onclick = () => {
+    L.pop();
+    const k = node.dataset.k;
+    document.getElementById('treeCap').textContent = treeInfo[k];
+    seenNodes.add(k);
+    if (seenNodes.size === 5) L.star('tree', 'সংখ্যার মানচিত্র ঘুরে দেখেছ!');
+  };
+});
+
+/* Page 3 Number Inspector (Ex 16 + p.3 work) */
+const NUMS = [
+  ['0.<span class="rep">4</span>', 'rat', 'মূলদ — অসীম আবৃত্ত দশমিক (= 4/9)। অনুশীলনী ১৬(ক)'],
+  ['√<span class="rad">9</span>', 'rat', 'মূলদ — √9 = 3 = 3/1, পূর্ণসংখ্যা। অনুশীলনী ১৬(খ)'],
+  ['√<span class="rad">11</span>', 'irr', 'অমূলদ — 11 পূর্ণবর্গ নয়, তাই √11 অমূলদ। অনুশীলনী ১৬(গ)'],
+  ['<span class="frac"><i>√<span class="rad">6</span></i><u>3</u></span>', 'irr', 'অমূলদ — √6 অমূলদ ও 3 অশূন্য মূলদ, তাই ভাগফল অমূলদ। অনুশীলনী ১৬(ঘ)'],
+  ['<span class="frac"><i>√<span class="rad">8</span></i><u>√<span class="rad">7</span></u></span>', 'irr', 'অমূলদ — √(8/7) পূর্ণবর্গ ভগ্নাংশ নয়। অনুশীলনী ১৬(ঙ)'],
+  ['<span class="frac"><i>√<span class="rad">27</span></i><u>√<span class="rad">48</span></u></span>', 'rat', 'মূলদ — √(27/48) = √(9/16) = 3/4! অনুশীলনী ১৬(চ)'],
+  ['<span class="frac"><i>2/3</i><u>3/7</u></span>', 'rat', 'মূলদ — (2/3) × (7/3) = 14/9, যা p/q আকারের! অনুশীলনী ১৬(ছ)'],
+  ['5.<span class="rep">6</span>3<span class="rep">9</span>', 'rat', 'মূলদ — আবৃত্ত দশমিক ভগ্নাংশ সর্বদা মূলদ। অনুশীলনী ১৬(জ)'],
+  ['−7', 'rat', 'মূলদ — ঋণাত্মক পূর্ণসংখ্যা (−7/1)। পৃ. ৩ কাজ'],
+  ['√<span class="rad">13</span>', 'irr', 'অমূলদ — 13 পূর্ণবর্গ নয়। পৃ. ৩ কাজ'],
+  ['0', 'rat', 'মূলদ — শূন্য একটি পূর্ণসংখ্যা (0/1) ও অঋণাত্মক সংখ্যা। পৃ. ৩ কাজ'],
+  ['1.1234', 'rat', 'মূলদ — সসীম দশমিক ভগ্নাংশ (= 11234/10000)। পৃ. ৩ কাজ']
+];
+const chipBox = document.getElementById('numChips');
+let checkedChips = new Set();
+NUMS.forEach(([html, cls, exp], idx) => {
+  const b = document.createElement('button');
+  b.className = 'num-chip';
+  b.innerHTML = html;
+  b.onclick = () => {
+    L.pop();
+    b.classList.add(cls);
+    L.say(document.getElementById('chipOut'), (cls === 'rat' ? '✅ ' : '🟣 ') + exp, cls === 'rat' ? 'good' : 'info');
+    checkedChips.add(idx);
+    if (checkedChips.size === 6) L.star('chips', 'সংখ্যা শনাক্তকরণে পাকা!');
+  };
+  chipBox.append(b);
+});
+
+/* Page 4 Solve */
+L.solve(document.getElementById('solve1'), [
+  { q: '1 থেকে 10 পর্যন্ত মৌলিক সংখ্যা কয়টি? (অনুশীলনী ১-এর প্রশ্ন ৩)', ans: 4, work: 'মৌলিক সংখ্যাগুলো হলো 2, 3, 5 এবং 7 — মোট ৪টি! (মনে রেখো 1 মৌলিক নয়!)' , hint: '1 মৌলিক নয় — 2, 3, 5, 7 গুনে দেখো!' },
+  { q: '6 এবং 35-এর গ.সা.গু. কত? (এরা কি সহমৌলিক?)', ans: 1, work: '6 = 2×3 এবং 35 = 5×7; এদের সাধারণ গুণনীয়ক কেবল 1, তাই এরা সহমৌলিক।', hint: '6 ও 35-এর মধ্যে 1 ছাড়া কোনো সাধারণ উৎপাদক নেই।' },
+  { q: '∛(8/27) সরল করলে একটি সাধারণ ভগ্নাংশ হয় — এর লব কত?', ans: 2, work: '8 = 2³ এবং 27 = 3³, তাই ∛(8/27) = 2/3 (মূলদ সংখ্যা)।', hint: 'কোন সংখ্যার ঘন (cube) 8?' }
+], 'solve1', 'হাতে-কলমে গণিত!');
+
+/* Page 5 Quiz */
+L.quiz(document.getElementById('q1'), [
+  [
+    'নিচের কোনটি অমূলদ সংখ্যা? (অনুশীলনী ১-এর প্রশ্ন ১)',
+    ['5 / √3', '0.3̇', '√(16/9)', '∛(8/27)'],
+    '0.3̇ = 1/3, √(16/9) = 4/3 এবং ∛(8/27) = 2/3 সবই মূলদ; কিন্তু 5/√3-এ √3 অমূলদ থাকায় এটি অমূলদ!',
+    'প্রতিটি অপশন সরল করে দেখো — কোনটির বর্গমূল বা ঘনমূল দূর করা যায় না?'
+  ],
+  [
+    'নিচের কোন সংখ্যাটি মৌলিকও নয়, যৌগিকও নয়?',
+    ['1', '2', '3', '4'],
+    '2 হলো ক্ষুদ্রতম মৌলিক সংখ্যা, 4 ক্ষুদ্রতম যৌগিক সংখ্যা, আর 1 মৌলিকও নয় যৌগিকও নয়।',
+    'স্বাভাবিক সংখ্যার শুরুর সংখ্যাটি নিয়ে ভাবো!'
+  ],
+  [
+    'শূন্যসহ সকল ধনাত্মক বাস্তব সংখ্যাকে কী বলে?',
+    ['অঋণাত্মক সংখ্যা (Non-negative)', 'স্বাভাবিক সংখ্যা', 'মৌলিক সংখ্যা', 'ধনাত্মক সংখ্যা'],
+    'ধনাত্মক সংখ্যা শূন্যের চেয়ে বড় (0 নেই), কিন্তু অঋণাত্মক সংখ্যায় 0 এবং সকল ধনাত্মক সংখ্যা থাকে।',
+    'পৃষ্ঠা ৩-এ ধনাত্মক ও অঋণাত্মক সংখ্যার পার্থক্য দেখো!'
+  ]
+], 'q1', 'পাঠ ১ কুইজ!');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.win('teach1', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>

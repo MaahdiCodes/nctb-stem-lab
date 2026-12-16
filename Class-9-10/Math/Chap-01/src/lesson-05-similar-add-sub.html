@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: সদৃশ আবৃত্ত দশমিক, যোগ ও বিয়োগ — সাধারণ গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .ctrl-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .col-math {
+    background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 14px 16px;
+    font-family: "Fredoka", monospace; font-size: 0.98rem; line-height: 1.85; overflow-x: auto;
+    white-space: pre;
+  }
+  .bar-sep { color: #38bdf8; font-weight: 800; }
+  .carry-hi { color: #fbbf24; font-weight: 800; }
+  .res-hi { color: #4ade80; font-weight: 800; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🧩 পাতা ১ · সদৃশ আবৃত্ত দশমিক ভগ্নাংশ (উদাহরণ ৮–৯, পৃ. ১০–১১)</span>
+  <h2>অসদৃশ আবৃত্ত দশমিককে সদৃশ করার দুটি জাদুকরী নিয়ম!</h2>
+  <p>দুই বা ততোধিক আবৃত্ত দশমিকের <b>অনাবৃত্ত অঙ্ক সংখ্যা সমান</b> এবং <b>আবৃত্ত অঙ্ক সংখ্যা সমান</b> হলে এদের <b>সদৃশ আবৃত্ত দশমিক</b> বলে। অসদৃশকে সদৃশ করতে হলে:</p>
+  <div class="box info">
+    ১. <b>অনাবৃত্ত অঙ্ক সংখ্যা</b> = প্রদত্ত সংখ্যাগুলোর মধ্যে <b>সবচেয়ে বেশি</b> যে অনাবৃত্ত অঙ্ক আছে তার সমান।<br>
+    ২. <b>আবৃত্ত অঙ্ক সংখ্যা</b> = প্রদত্ত সংখ্যাগুলোর আবৃত্ত অঙ্কগুলোর <b>ল.সা.গু. (LCM)</b>-এর সমান!<br>
+    <small>(সসীম দশমিক থাকলে তার ডানে প্রয়োজনীয় শূন্য বসিয়ে অনাবৃত্ত ও আবৃত্ত অংশ পূরণ করতে হয়।)</small>
+  </div>
+
+  <div class="lab-stage">
+    <div class="ctrl-row" id="simBtns">
+      <button class="pill-btn on" data-i="0">উদাহরণ ৮ (5.6̇, 7.34̇5̇, 10.784̇23̇)</button>
+      <button class="pill-btn" data-i="1">উদাহরণ ৯ (1.7643, 3.2̇4̇, 2.783̇46̇)</button>
+      <button class="pill-btn" data-i="2">পৃ. ২০ সংক্ষিপ্ত ৬(গ): 1.257̇4̇ ও 0.36̇12̇</button>
+    </div>
+    <div id="simOut" class="col-math"></div>
+    <div id="simNote" class="box good" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">➕➖ পাতা ২ · যোগ ও বিয়োগে হাতের অঙ্কের রহস্য (উদাহরণ ১০–১৩, পৃ. ১২–১৪)</span>
+  <h2>যোগে সর্বডানে "+হাতের অঙ্ক" এবং বিয়োগে "−1" কেন করতে হয়?</h2>
+  <p>আবৃত্ত দশমিক অনন্তকাল ধরে ডানে চলতে থাকে! তাই আবৃত্ত অংশের ডানে একটা <b>খাড়া রেখা (|)</b> দিয়ে আরও ২টি পুনরাবৃত্তি অঙ্ক লিখে দেখলেই চোখের সামনে ধরা পড়ে হাতের অঙ্কটা কোথা থেকে আসছে! নিচে উদাহরণ ১০–১৩ দেখো:</p>
+
+  <div class="lab-stage">
+    <div class="ctrl-row" id="opBtns">
+      <button class="pill-btn on" data-i="0">➕ উদাহরণ ১০ (যোগ, হাতে +2)</button>
+      <button class="pill-btn" data-i="1">➕ উদাহরণ ১১ (সসীমসহ যোগ, হাতে +1)</button>
+      <button class="pill-btn" data-i="2">➖ উদাহরণ ১২ (বিয়োগ, −1)</button>
+      <button class="pill-btn" data-i="3">➖ উদাহরণ ১৩ (বিয়োগ, −1)</button>
+    </div>
+    <div id="opOut" class="col-math"></div>
+    <div id="opNote" class="box info" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · হাতে-কলমে সমাধান (অনুশীলনী ১০, ১১ ও ১২)</span>
+  <h2>সদৃশকরণ, যোগ ও বিয়োগ যাচাই করো</h2>
+  <div id="solve5"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧠 পাতা ৪ · স্মার্ট কুইজ + কলেজ ব্রিজ + শিক্ষক হও</span>
+  <h2>পাঠ ৫ কুইজ</h2>
+  <div id="q5"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আবৃত্ত অংশের দৈর্ঘ্য কেন ল.সা.গু. হয়?</summary>
+    <p>ধরো একটি সংখ্যার অঙ্ক ২ ঘর পরপর পুনরাবৃত্তি হয় (<span class="m">A B A B A B...</span>) এবং আরেকটির ৩ ঘর পরপর (<span class="m">X Y Z X Y Z...</span>)। এদের যুগল <span class="m">(A,X), (B,Y), (A,Z), (B,X), (A,Y), (B,Z)</span> — ঠিক <b>ল.সা.গু.(2, 3) = 6</b> ঘর পর আবার ঠিক শুরুতে <span class="m">(A,X)</span>-এ ফিরে আসবে! তাই দুটি আবৃত্ত দশমিকের যোগফল বা বিয়োগফলের সর্বোচ্চ আবৃত্ত দৈর্ঘ্য এদের দৈর্ঘ্যের ল.সা.গু.!</p>
+  </details>
+
+  <div class="teach">
+    <h3>👩‍🏫 এবার তুমি শিক্ষক!</h3>
+    <p>একজন ছাত্র জানতে চাইল: <b>“উদাহরণ ১২-এ 8.24̇3̇ − 5.246̇73̇ বিয়োগ করার পর সাধারণ বিয়োগফল 2.99669761-এর সর্বডান থেকে 1 বিয়োগ করে 2.996̇69760̇ করা হলো কেন?”</b></p>
+    <div class="row"><button class="fill" id="teachBtn">✅ আমি বুঝিয়ে বলেছি!</button></div>
+    <div class="box good" id="teachOut" hidden>
+      🌟 <b>আদর্শ উত্তর:</b> খাড়া রেখার ডানে পরের পুনরাবৃত্তি অঙ্কগুলোতে উপরে <span class="m">3</span> আর নিচে <span class="m">6</span> থাকায় <span class="m">3</span> থেকে <span class="m">6</span> বিয়োগ করতে বাম থেকে <span class="m">1</span> ধার (borrow) নিতে হয়! তাই আবৃত্ত অংশের সর্বডানের অঙ্ক <span class="m">1</span> থেকে সেই ধার করা <span class="m">1</span> বিয়োগ হয়ে <span class="m">0</span> হয়!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', title: 'সদৃশ আবৃত্ত দশমিক, যোগ ও বিয়োগ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৫ (পৃ. ১০–১৪)', color: '#16a34a', maxStars: 4, next: 'lesson-06-mul-div-recurring.html' });
+
+/* Page 1: Similar converter */
+const SIMS = [
+  {
+    code:
+`অনাবৃত্ত অঙ্ক: 0, 1, 2  ⇒  সর্বোচ্চ = 2টি
+আবৃত্ত অঙ্ক:   1, 2, 3  ⇒  ল.সা.গু.(1, 2, 3) = 6টি
+
+ 5.6̇       =  5.66 6̇66666̇
+ 7.34̇5̇     =  7.34 5̇45454̇
+10.784̇23̇   = 10.78 4̇23423̇`,
+    note: 'প্রত্যেকটিতে অনাবৃত্ত ২টি এবং আবৃত্ত ৬টি অঙ্ক তৈরি হয়েছে — এখন এরা সদৃশ!'
+  },
+  {
+    code:
+`অনাবৃত্ত অঙ্ক: 4 (সসীম), 0, 2  ⇒  সর্বোচ্চ = 4টি
+আবৃত্ত অঙ্ক:   0, 2, 3         ⇒  ল.সা.গু.(2, 3) = 6টি
+
+1.7643    = 1.7643 0̇00000̇
+3.2̇4̇      = 3.2424 2̇42424̇
+2.783̇46̇   = 2.7834 6̇34634̇`,
+    note: 'সসীম দশমিক 1.7643-এর ডানে 0̇00000̇ বসিয়ে সদৃশ করা হয়েছে!'
+  },
+  {
+    code:
+`অনাবৃত্ত অঙ্ক: 2 (25) এবং 1 (3)   ⇒  সর্বোচ্চ = 2টি
+আবৃত্ত অঙ্ক:   2 (74) এবং 3 (612) ⇒  ল.সা.গু.(2, 3) = 6টি
+
+1.257̇4̇  = 1.25 7̇47474̇
+0.36̇12̇  = 0.36 1̇26126̇`,
+    note: 'এটিই বইয়ের পৃ. ২০ সংক্ষিপ্ত-উত্তর প্রশ্ন ৬(গ)-এর পূর্ণ সমাধান!'
+  }
+];
+function showSim(i) {
+  document.getElementById('simOut').textContent = SIMS[i].code;
+  document.getElementById('simNote').innerHTML = '✅ ' + SIMS[i].note;
+}
+document.querySelectorAll('#simBtns .pill-btn').forEach(b => {
+  b.onclick = () => {
+    L.pop();
+    document.querySelectorAll('#simBtns .pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    showSim(+b.dataset.i);
+  };
+});
+showSim(0);
+
+/* Page 2: Add & Sub visualizer */
+const OPS = [
+  {
+    html:
+`  3.8̇9̇      =  3.89 8̇98989̇ <span class="bar-sep">|</span> 89
+  2.17̇8̇     =  2.17 8̇78787̇ <span class="bar-sep">|</span> 87
++ 5.897̇98̇   =  5.89 7̇98798̇ <span class="bar-sep">|</span> 79
+──────────────────────────────
+  যোগফল     = <span class="res-hi">11.97 5̇76576̇</span> <span class="bar-sep">|</span> <span class="carry-hi">55</span>   (হাতের <span class="carry-hi">+2</span> ডান থেকে যোগ!)
+  সংক্ষিপ্ত  = <span class="res-hi">11.975̇76̇</span>`,
+    note: 'খাড়া রেখার ডানে 8+8+7+2 = 25 → হাতে থাকে 2, যা বামের সর্বডানের 4-এর সাথে যোগ হয়ে 6 হয়েছে! আর 576576 মানেই 576 আবৃত্ত।'
+  },
+  {
+    html:
+`  8.94̇78̇    =  8.947 8̇47847̇ <span class="bar-sep">|</span> 84
+  2.346     =  2.346 0̇00000̇ <span class="bar-sep">|</span> 00
++ 4.7̇1̇      =  4.717 1̇71717̇ <span class="bar-sep">|</span> 17
+──────────────────────────────
+  যোগফল     = <span class="res-hi">16.011 0̇19565̇</span> <span class="bar-sep">|</span> <span class="carry-hi">01</span>   (হাতের <span class="carry-hi">+1</span> যোগ!)`,
+    note: 'সসীম দশমিক 2.346-এর ডানে 0̇00000̇ বসিয়ে সদৃশ করে যোগ করা হয়েছে (অনাবৃত্ত ৩, আবৃত্ত ল.সা.গু.(3,2)=6)।'
+  },
+  {
+    html:
+`  8.24̇3̇     =  8.24 3̇43434̇ <span class="bar-sep">|</span> 34
+− 5.246̇73̇   =  5.24 6̇73673̇ <span class="bar-sep">|</span> 67
+──────────────────────────────
+  বিয়োগফল  = <span class="res-hi"> 2.99 6̇69760̇</span> <span class="bar-sep">|</span> <span class="carry-hi">67</span>   (ডানে 3−6 করতে ধার <span class="carry-hi">−1</span>!)`,
+    note: 'খাড়া রেখার ডানে 3 থেকে 6 বিয়োগ করতে 1 ধার নিতে হয় বলে সর্বডানের অঙ্ক 1 − 1 = 0 হয়েছে!'
+  },
+  {
+    html:
+` 24.456̇45̇   = 24.45 6̇45̇ <span class="bar-sep">|</span> 64
+−16.4̇37̇     = 16.43 7̇43̇ <span class="bar-sep">|</span> 74
+──────────────────────────────
+  বিয়োগফল  = <span class="res-hi"> 8.01 9̇01̇</span> <span class="bar-sep">|</span> <span class="carry-hi">90</span>   (ডানে 6−7 করতে ধার <span class="carry-hi">−1</span>!)`,
+    note: 'দুটিতেই আবৃত্ত অঙ্ক ৩টি, অনাবৃত্ত সর্বোচ্চ ২টি। ডানে 6 < 7 হওয়ায় সর্বডানে 2 − 1 = 1 হয়েছে!'
+  }
+];
+let seenOp = new Set([0]);
+function showOp(i) {
+  document.getElementById('opOut').innerHTML = OPS[i].html;
+  document.getElementById('opNote').innerHTML = '💡 ' + OPS[i].note;
+}
+document.querySelectorAll('#opBtns .pill-btn').forEach(b => {
+  b.onclick = () => {
+    L.pop();
+    document.querySelectorAll('#opBtns .pill-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    showOp(+b.dataset.i);
+    seenOp.add(+b.dataset.i);
+    if (seenOp.size === 3) L.star('oplab', 'আবৃত্ত যোগ-বিয়োগের কৌশল বুঝেছ!');
+  };
+});
+showOp(0);
+
+/* Page 3: Solve */
+L.solve(document.getElementById('solve5'), [
+  { q: 'অনুশীলনী ১০(গ): 5.<span class="rep">7</span>, 8.<span class="rep">3</span><span class="rep">4</span> এবং 6.<span class="rep">2</span>4<span class="rep">5</span>-কে সদৃশ করলে প্রত্যেকের আবৃত্ত অঙ্ক সংখ্যা কত হবে?', ans: 6, work: 'আবৃত্ত অঙ্ক সংখ্যা যথাক্রমে 1, 2 ও 3; এদের ল.সা.গু. = 6!', hint: '1, 2 এবং 3-এর ল.সা.গু. নির্ণয় করো।' },
+  { q: 'অনুশীলনী ১০(ঘ): 12.32, 2.1<span class="rep">9</span> এবং 4.325<span class="rep">6</span>-কে সদৃশ করলে প্রত্যেকের অনাবৃত্ত অঙ্ক সংখ্যা কত হবে?', ans: 3, work: 'অনাবৃত্ত অঙ্ক যথাক্রমে 2, 1 ও 3 — সবচেয়ে বড় 3!', hint: 'তিনটি সংখ্যার মধ্যে দশমিকের পর সর্বোচ্চ কয়টি অনাবৃত্ত অঙ্ক আছে?' },
+  { q: 'অনুশীলনী ১১(ক): 0.4<span class="rep">5</span> + 0.13<span class="rep">4</span> = 0.58<span class="rep">?</span> — শেষ আবৃত্ত অঙ্কটি কত? (উত্তর: 0.589̇)', ans: 9, work: '0.455̇ + 0.134̇ = 0.589̇ (কোনো হাতের অঙ্ক নেই: 5+4 = 9)।', hint: '0.455̇ এবং 0.134̇ যোগ করো!' },
+  { q: 'অনুশীলনী ১২(ক): 3.<span class="rep">4</span> − 2.1<span class="rep">3</span> = কত? (দশমিকের পর প্রথম দুই অঙ্ক লেখো, যেমন: 1.31)', ans: 1.31, tol: 0.005, work: '3.44̇ − 2.13̇ = 1.31̇ (4 > 3 হওয়ায় ধার নিতে হয়নি)।', hint: '3.44̇ থেকে 2.13̇ বিয়োগ করো।' }
+], 'solve5', 'সদৃশ যোগ-বিয়োগ জয়!');
+
+/* Page 4: Quiz */
+L.quiz(document.getElementById('q5'), [
+  [
+    '5.6̇, 7.34̇5̇ ও 10.784̇23̇-কে সদৃশ আবৃত্ত দশমিকে পরিণত করলে অনাবৃত্ত ও আবৃত্ত অঙ্ক সংখ্যা কত হবে?',
+    ['অনাবৃত্ত ২টি ও আবৃত্ত ৬টি', 'অনাবৃত্ত ১টি ও আবৃত্ত ৩টি', 'অনাবৃত্ত ৩টি ও আবৃত্ত ৬টি', 'অনাবৃত্ত ২টি ও আবৃত্ত ৩টি'],
+    'অনাবৃত্ত অঙ্ক 0, 1, 2-এর সর্বোচ্চ 2 এবং আবৃত্ত অঙ্ক 1, 2, 3-এর ল.সা.গু. = 6।',
+    'সর্বোচ্চ অনাবৃত্ত অঙ্ক এবং আবৃত্ত অঙ্কগুলোর ল.সা.গু. আলাদা করে হিসাব করো!'
+  ],
+  [
+    'অনুশীলনী ১১(খ): 2.05̇ + 8.04̇ + 7.018-এর যোগফল কত?',
+    ['17.1179̇', '17.1178̇', '17.1079̇', '17.118'],
+    '2.0555̇ + 8.0444̇ + 7.0180̇ = 17.1179̇ (5+4+0 = 9, হাতে 0)।',
+    'অনাবৃত্ত ৩টি অঙ্ক করে সাজাও: 2.0555̇ + 8.0444̇ + 7.0180̇!'
+  ],
+  [
+    '0.7̇ + 0.15̇ = কত? (পৃ. ২০ সৃজনশীল ৫-এর ক!)',
+    ['0.93̇', '0.85̇', '0.92̇', '0.83̇'],
+    '0.77̇ + 0.15̇ = 0.92̇ + হাতে 1 = 0.93̇! (ডানে 7+5=12, হাতে 1 যোগ হয়!)',
+    'সাবধান! 7 + 5 = 12, তাই হাতের 1 সর্বডানে যোগ করতে ভুলো না!'
+  ]
+], 'q5', 'পাঠ ৫ কুইজ!');
+
+document.getElementById('teachBtn').onclick = () => {
+  document.getElementById('teachOut').hidden = false;
+  L.win('teach5', 'শিক্ষক হয়ে বুঝিয়েছ!');
+};
+</script>
+</body>
+</html>
