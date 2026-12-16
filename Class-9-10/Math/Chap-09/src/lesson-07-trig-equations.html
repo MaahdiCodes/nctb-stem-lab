@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৭: ত্রিকোণমিতিক সমীকরণ সমাধান — অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .eq-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .q-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 13px; border-radius: 12px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .q-tab.on, .q-tab.on:hover:not(:disabled) {
+    background: #fef3c7; color: #78350f; border-color: #d97706;
+  }
+  .step-box { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
+  .s-row { padding: 7px 10px; margin: 5px 0; border-radius: 10px; background: #fff; border: 1px solid #f1f5f9; font-size: 15.5px; }
+  .s-row.hi { background: #fef3c7; border-color: #d97706; font-weight: 700; }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .warn-card { background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 14px; padding: 12px 15px; margin: 12px 0; color: #7f1d1d; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৭ · পৃ. ১৯২–১৯৫ · উদা. ১৪ ও অনু. ৯.২</span>
+  <h1>ত্রিকোণমিতিক সমীকরণ সমাধান</h1>
+  <p>ত্রিকোণমিতিক <b>অভেদ</b> যেকোনো কোণের জন্য সত্য, কিন্তু ত্রিকোণমিতিক <b>সমীকরণ</b> কেবল বিশেষ কিছু কোণের (<span class="m">θ</span> বা <span class="m">A, B</span>) জন্য সত্য হয়! অনুশীলনী ৯.২-এ ঠিক <b>৩ ধরনের সমীকরণ</b> বারবার আসে:</p>
+  <ul>
+    <li><b>ধরন ১ (যুগপৎ <span class="m">A + B</span> ও <span class="m">A − B</span>):</b> উদা. ১৪(ক), অনু. ১৫, ১৬, ১৮।</li>
+    <li><b>ধরন ২ (যোজন-বিয়োজন):</b> <span class="m">(cos A − sin A)/(cos A + sin A)</span> — উদা. ১৪(খ), অনু. ১৭।</li>
+    <li><b>ধরন ৩ (দ্বিঘাত ত্রিকোণমিতিক সমীকরণ):</b> <span class="m">sin²θ = 1 − cos²θ</span> বা <span class="m">cos²θ = 1 − sin²θ</span> বসিয়ে উৎপাদকে বিশ্লেষণ — উদা. ১৪(ঘ), অনু. ২০–২৩!</li>
+  </ul>
+
+  <div class="predict">
+    <b>🤔 সতর্কতা পরীক্ষা:</b> উদাহরণ ১৪(ঘ)-এ <span class="m">2cos²θ + 3sin θ − 3 = 0</span> সমাধান করে দুটি মান এলো: <span class="m">θ = 90°</span> এবং <span class="m">θ = 30°</span>। প্রশ্নে বলা আছে <b>“θ সূক্ষ্মকোণ”</b>—তাহলে কোন মানটি গ্রহণযোগ্য হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr30">কেবল θ = 30° (কারণ 90° সূক্ষ্মকোণ নয়!)</button>
+      <button class="btn ghost" id="prBoth">30° ও 90° উভয়েই</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b45309"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. ধাপে ধাপে সমীকরণ সলভার স্টুডিও (উদা. ১৪ ও অনু. ৯.২)</h2>
+  <div class="eq-tabs" id="eqTabs">
+    <button class="q-tab on" data-k="sim">যুগপৎ: cos(A−B)=1, 2sin(A+B)=√3 (অনু. ১৬)</button>
+    <button class="q-tab" data-k="cd">যোজন-বিয়োজন: উদা. ১৪(খ)</button>
+    <button class="q-tab" data-k="quad">দ্বিঘাত: 2sin²θ + 3cosθ − 3 = 0 (অনু. ২২)</button>
+    <button class="q-tab" data-k="tanq">ট্যান দ্বিঘাত: tan²θ − (1+√3)tanθ + √3 = 0 (অনু. ২৩)</button>
+  </div>
+
+  <div class="lab-stage" style="padding:10px">
+    <svg id="eqSvg" viewBox="0 0 600 76" width="100%" aria-label="ত্রিকোণমিতিক সমীকরণ সমাধান ধাপ"></svg>
+  </div>
+  <div class="step-box" id="eqBox"></div>
+  <div class="step-bar">
+    <button class="btn" id="playQ">▶ ধাপে ধাপে সমাধান</button>
+    <button class="btn ghost" id="prevQ">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextQ">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowQ">🐢 ধীরগতিতে</button>
+  </div>
+
+  <div class="warn-card">
+    <b>⚠️ বোর্ড পরীক্ষার রেড-অ্যালার্ট:</b> প্রশ্নে <b>“θ সূক্ষ্মকোণ”</b> (<span class="m">0° &lt; θ &lt; 90°</span>) বললে <span class="m">0°</span> ও <span class="m">90°</span> বাদ যাবে! আর যদি বলে <b><span class="m">0° ≤ θ ≤ 90°</span></b> (অনু. ২০: <span class="m">sin θ + cos θ = 1</span>), তবে <span class="m">0°</span> ও <span class="m">90°</span> দুটোই বৈধ! (তবে অনু. ২০-এর মূল বর্গ করার পর সমীকরণে বসিয়ে যাচাই করা ভালো।)
+  </div>
+</section>
+
+<section>
+  <h2>২. অনুশীলন ও কুইজ (উত্তর যাচাইকৃত — পৃ. ৩৫১)</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ত্রিকোণমিতিক সমীকরণের সাধারণ সমাধান</summary>
+    <p>নবম-দশম শ্রেণিতে আমরা শুধু প্রথম চতুর্ভাগের (<span class="m">0°–90°</span>) সমাধান খুঁজি। একাদশ-দ্বাদশ শ্রেণিতে <span class="m">sin θ = sin α</span>-এর অসীম সংখ্যক সাধারণ সমাধান শিখবে: <b><span class="m">θ = nπ + (−1)ⁿα</span></b>!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে বুঝিয়ে দাও—<span class="m">2sin²θ + 3cos θ − 3 = 0</span> সমীকরণে আমরা কেন <span class="m">cos θ</span>-কে <span class="m">sin θ</span>-তে না বদলে, <span class="m">sin²θ</span>-কে <span class="m">1 − cos²θ</span>-তে বদলাই?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সঠিক যুক্তি দেখো</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l7',
+  title: 'ত্রিকোণমিতিক সমীকরণ সমাধান',
+  tag: 'অধ্যায় ৯ · পাঠ ৭',
+  color: '#d97706',
+  maxStars: 4,
+  next: 'lesson-08-practice.html'
+});
+
+L.$('#pr30').onclick = () => {
+  L.$('#prOut').textContent = 'একদম ঠিক! 90° হলো সমকোণ (সূক্ষ্মকোণ নয়), তাই সূক্ষ্মকোণ শর্তে একমাত্র উত্তর θ = 30°!';
+  L.good();
+  L.star('pred', 'সূক্ষ্মকোণ শর্ত অনুমান');
+};
+L.$('#prBoth').onclick = () => {
+  L.$('#prOut').textContent = 'সাবধান! সূক্ষ্মকোণ মানে 0° < θ < 90°; তাই 90° গ্রহণযোগ্য নয়!';
+};
+
+const EQS = {
+  sim: {
+    t: 'অনু. ৯.২ (১৬): cos(A − B) = 1, 2sin(A + B) = √3',
+    s: [
+      'cos(A − B) = 1 = cos 0° ⇒ A − B = 0° ... (i)',
+      'sin(A + B) = √3/2 = sin 60° ⇒ A + B = 60° ... (ii)',
+      '(i) ও (ii) যোগ করে: 2A = 60° ⇒ <b>A = 30°</b>',
+      '(ii) থেকে (i) বিয়োগ করে: 2B = 60° ⇒ <b>B = 30°</b> (পৃ. ৩৫১ ✓)'
+    ]
+  },
+  cd: {
+    t: 'উদা. ১৪(খ): (cos A − sin A)/(cos A + sin A) = (1 − √3)/(1 + √3)',
+    s: [
+      'উভয় পক্ষে যোজন-বিয়োজন (লব+হর / লব−হর) প্রয়োগ করি।',
+      'বামপক্ষ: 2cos A / (−2sin A) = −cot A; ডানপক্ষ: 2 / (−2√3) = −1/√3।',
+      'উভয় পাশ থেকে (−) বাদ দিয়ে: cot A = 1/√3 = cot 60°।',
+      'অতএব নির্ণেয় কোণ <b>A = 60°</b> ✓'
+    ]
+  },
+  quad: {
+    t: 'অনু. ৯.২ (২২): 2sin²θ + 3cos θ − 3 = 0 (θ সূক্ষ্মকোণ)',
+    s: [
+      'sin²θ = 1 − cos²θ বসিয়ে: 2(1 − cos²θ) + 3cos θ − 3 = 0',
+      'সাজিয়ে (−1 গুণ করে): 2cos²θ − 3cos θ + 1 = 0',
+      'মিডল টার্ম উৎপাদক: (2cos θ − 1)(cos θ − 1) = 0',
+      'cos θ = 1 ⇒ θ = 0° (গ্রহণযোগ্য নয়); cos θ = 1/2 ⇒ <b>θ = 60°</b> (পৃ. ৩৫১ ✓)'
+    ]
+  },
+  tanq: {
+    t: 'অনু. ৯.২ (২৩): tan²θ − (1 + √3)tan θ + √3 = 0',
+    s: [
+      'বন্ধনী খুলে: tan²θ − tan θ − √3 tan θ + √3 = 0',
+      'জোড়ায় কমন নিয়ে: tan θ(tan θ − 1) − √3(tan θ − 1) = 0',
+      'উৎপাদক: (tan θ − 1)(tan θ − √3) = 0',
+      'tan θ = 1 ⇒ <b>θ = 45°</b> অথবা tan θ = √3 ⇒ <b>θ = 60°</b> (পৃ. ৩৫১ ✓)'
+    ]
+  }
+};
+
+let qk = 'sim', qs = 0, qSlow = false;
+const chQ = M.choreo(() => qSlow);
+const seenQ = new Set();
+
+function renderEq() {
+  const obj = EQS[qk];
+  let g = `<rect x="0" y="0" width="600" height="76" fill="#f8fafc" rx="12"/>`;
+  g += `<text x="300" y="23" text-anchor="middle" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#78350f">${obj.t}</text>`;
+  for (let i = 0; i < 4; i++) {
+    const cx = 105 + i * 130;
+    if (i < 3) g += `<line x1="${cx+16}" y1="50" x2="${cx+114}" y2="50" stroke="${i < qs ? '#d97706' : '#cbd5e1'}" stroke-width="3"/>`;
+    g += `<circle cx="${cx}" cy="50" r="15" fill="${i === qs ? '#d97706' : (i < qs ? '#fef3c7' : '#e2e8f0')}" stroke="${i <= qs ? '#d97706' : '#94a3b8'}" stroke-width="2"/>`;
+    g += `<text x="${cx}" y="55" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="${i === qs ? '#fff' : '#0f172a'}">${L.BN(i+1)}</text>`;
+  }
+  L.$('#eqSvg').innerHTML = g;
+  L.$('#eqBox').innerHTML = obj.s.slice(0, qs + 1).map((ln, idx) =>
+    `<div class="s-row ${idx === qs ? 'hi' : ''}"><b>ধাপ ${L.BN(idx+1)}:</b> ${ln}</div>`
+  ).join('');
+}
+
+document.querySelectorAll('#eqTabs .q-tab').forEach(btn => {
+  btn.onclick = () => {
+    chQ.clear();
+    document.querySelectorAll('#eqTabs .q-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    qk = btn.dataset.k;
+    qs = 0;
+    renderEq();
+  };
+});
+L.$('#prevQ').onclick = () => { chQ.clear(); qs = Math.max(0, qs - 1); renderEq(); };
+L.$('#nextQ').onclick = () => { chQ.clear(); qs = Math.min(3, qs + 1); renderEq(); };
+L.$('#slowQ').onclick = () => { qSlow = !qSlow; L.$('#slowQ').textContent = qSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; };
+L.$('#playQ').onclick = () => {
+  chQ.clear(); qs = 0; renderEq();
+  [1, 2, 3].forEach((k, i) => chQ.at((i+1)*750, () => {
+    qs = k; renderEq();
+    if (k < 3) L.pop();
+    else { L.good(); seenQ.add(qk); if (seenQ.size >= 2) L.star('eqLab', 'সমীকরণ সলভার স্টুডিও'); }
+  }));
+};
+renderEq();
+
+L.solve(L.$('#solveBox'), [
+  { q: '2cos(A + B) = 1 = 2sin(A − B) এবং A, B সূক্ষ্মকোণ হলে A-এর মান কত ডিগ্রি? (অনু. ৯.২, প্রশ্ন ১৫)', ans: 45, unit: '°', hint: 'cos(A+B) = 1/2 ⇒ A+B = 60°; sin(A−B) = 1/2 ⇒ A−B = 30°; যোগ করে 2A = 90° ⇒ A = 45°!' },
+  { q: 'cos²θ − sin²θ = 2 − 5cos θ (θ সূক্ষ্মকোণ) হলে θ-এর মান কত ডিগ্রি? (অনু. ৯.২, প্রশ্ন ২১)', ans: 60, unit: '°', hint: 'sin²θ = 1−cos²θ বসাও ⇒ 2cos²θ + 5cos θ − 3 = 0 ⇒ (2cos θ − 1)(cos θ + 3) = 0 ⇒ cos θ = 1/2 ⇒ θ = 60°!' }
+], 'solve', 'সমীকরণ সমাধান');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '(cos A − sin A)/(cos A + sin A) = (√3 − 1)/(√3 + 1) হলে A-এর মান কত? (অনু. ৯.২, প্রশ্ন ১৭)',
+    ['30°', '60°', '45°', '15°'],
+    'যোজন-বিয়োজন করলে cot A = √3 = cot 30° ⇒ A = 30°! (পৃ. ৩৫১ উত্তর ✓)',
+    'যোজন-বিয়োজন করে cot A = √3 পাও!'
+  ],
+  [
+    'cot(A + B) = 1 এবং cot(A − B) = √3 হলে A ও B-এর মান কত? (অনু. ৯.২, প্রশ্ন ১৮)',
+    ['A = 37.5°, B = 7.5°', 'A = 45°, B = 30°', 'A = 60°, B = 15°', 'A = 30°, B = 30°'],
+    'A + B = 45° এবং A − B = 30° ⇒ 2A = 75° ⇒ A = 37½°, এবং 2B = 15° ⇒ B = 7½°!',
+    'cot 45° = 1 এবং cot 30° = √3 বসিয়ে যোগ-বিয়োগ করো।'
+  ],
+  [
+    'নমুনা সৃজনশীল ৫(ক): tan θ = √(3⁻¹) হলে θ-এর মান কত ডিগ্রি?',
+    ['30°', '60°', '45°', '90°'],
+    '√(3⁻¹) = √(1/3) = 1/√3 = tan 30° ⇒ θ = 30°!',
+    '3⁻¹ = 1/3, তাহলে √(3⁻¹) = 1/√3!'
+  ]
+], 'quiz', 'পাঠ ৭ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক যুক্তি:</b> বর্গবিহীন পদটি হলো <span class="m">3cos θ</span>—একে <span class="m">sin θ</span> বানাতে গেলে বর্গমূল <span class="m">√(1 − sin²θ)</span> এসে অঙ্ক জটিল হয়ে যাবে! কিন্তু বর্গযুক্ত পদ <span class="m">sin²θ</span>-কে সহজেই <span class="m">1 − cos²θ</span> বসালে বর্গমূল ছাড়াই পুরো সমীকরণটি <span class="m">cos θ</span>-এর সহজ দ্বিঘাত সমীকরণ হয়ে যায়!';
+  L.good();
+};
+</script>
+</body>
+</html>

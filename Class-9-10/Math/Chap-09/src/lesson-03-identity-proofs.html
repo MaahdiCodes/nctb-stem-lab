@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: অভেদ প্রমাণ কৌশল (অনুশীলনী ৯.১) — অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .m-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 13px; border-radius: 12px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-tab.on, .m-tab.on:hover:not(:disabled) {
+    background: #fef3c7; color: #78350f; border-color: #d97706;
+  }
+  .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .prf-box {
+    background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px;
+    padding: 14px 16px; margin-top: 10px;
+  }
+  .prf-line {
+    padding: 7px 10px; border-radius: 10px; margin: 5px 0; font-size: 15.5px;
+    background: #fff; border: 1px solid #f1f5f9; transition: background .15s, border-color .15s;
+  }
+  .prf-line.cur { background: #fef3c7; border-color: #d97706; font-weight: 700; }
+  .strat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 10px; margin: 12px 0; }
+  .st-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 15px; padding: 12px 14px; }
+  .st-card b { display: block; font: 700 15px 'Hind Siliguri', sans-serif; color: #b45309; margin-bottom: 4px; }
+  .st-card p { margin: 0; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৩ · পৃ. ১৮০–১৮৬ · অনুশীলনী ৯.১</span>
+  <h1>অভেদ প্রমাণ কৌশল (অনুশীলনী ৯.১)</h1>
+  <p>অনুশীলনী ৯.১-এ ২০টিরও বেশি “প্রমাণ করো” অঙ্ক আছে—কিন্তু মুখস্থ করার কোনো দরকার নেই! মাত্র <b>৪টি গোল্ডেন কৌশল</b> জানলে যেকোনো অভেদ প্রমাণ তুমি নিজেই বানিয়ে ফেলতে পারবে!</p>
+
+  <div class="predict">
+    <b>🤔 চটপট অনুমান:</b> উদাহরণ ১২-এ দেওয়া আছে <span class="m">sec A + tan A = 5/2</span>। কোনো সমকোণী ত্রিভুজ না এঁকেই ১ সেকেন্ডে বলো তো, <span class="m">sec A − tan A</span>-এর মান কত হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prRec">2/5 (ঠিক উল্টো বা গুণাত্মক বিপরীত!)</button>
+      <button class="btn ghost" id="prNeg">−5/2</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b45309"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. অনুশীলনী ৯.১-এর ৪টি মাস্টার কৌশল</h2>
+  <div class="strat-grid">
+    <div class="st-card"><b>কৌশল ১: সব কিছুকে sin ও cos-এ ভাঙো</b><p><span class="m">tan, cot, sec, cosec</span> মিশ্রিত থাকলে (উদা. ৫, ৬, অনু. ৮ক, ৯) <span class="m">sin, cos</span>-এ নিয়ে লসাগু করলেই মিলে যাবে!</p></div>
+    <div class="st-card"><b>কৌশল ২: বর্গমূলের ভেতর অনুবন্ধী গুণ</b><p><span class="m">√((1−sin A)/(1+sin A))</span> থাকলে (উদা. ১০, অনু. ১৯, ২০) লব ও হরকে <span class="m">(1−sin A)</span> দিয়ে গুণ করলে হরে <span class="m">cos²A</span> হয়!</p></div>
+    <div class="st-card"><b>কৌশল ৩: (a+b)(a−b) = 1 বিপরীত জাদু</b><p><span class="m">(sec A + tan A)(sec A − tan A) = 1</span> এবং <span class="m">(cosec A + cot A)(cosec A − cot A) = 1</span> (উদা. ১২, অনু. ২৩, ২৫)!</p></div>
+    <div class="st-card"><b>কৌশল ৪: sin⁴ + sin² = 1 ধরন</b><p><span class="m">sin⁴A + sin²A = 1 ⇒ sin⁴A = 1 − sin²A = cos²A</span>; এরপর <span class="m">cos⁴A</span> দিয়ে ভাগ করলেই <span class="m">tan⁴A − tan²A = 1</span> (পৃ. ১৮৩ কাজ)!</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>২. ধাপে ধাপে প্রমাণ থিয়েটার (বোর্ডের সেরা ৪ প্রমাণ)</h2>
+  <div class="mode-tabs" id="pTabs">
+    <button class="m-tab on" data-p="root">উদা. ১০ / অনু. ১৯: √((1−sinA)/(1+sinA))</button>
+    <button class="m-tab" data-p="ab">উদা. ১১: a² − b² = 4√ab</button>
+    <button class="m-tab" data-p="q21">অনু. ২১: cosA + sinA = √2 cosA</button>
+    <button class="m-tab" data-p="q8a">অনু. ৮(ক): tan/(1−cot) + cot/(1−tan)</button>
+  </div>
+
+  <div class="lab-stage" style="padding:12px">
+    <svg id="flowSvg" viewBox="0 0 600 84" width="100%" aria-label="প্রমাণ ধাপ অগ্রগতি চিত্র"></svg>
+  </div>
+  <div class="prf-box" id="prfBox"></div>
+  <div class="step-bar">
+    <button class="btn" id="playP">▶ ধাপে ধাপে প্রমাণ চালাও</button>
+    <button class="btn ghost" id="prevP">◀ আগের ধাপ</button>
+    <button class="btn ghost" id="nextP">পরের ধাপ ▶</button>
+    <button class="btn ghost" id="slowP">🐢 ধীরগতিতে</button>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: হাইপারবলিক ও ত্রিকোণমিতিক রূপান্তর</summary>
+    <p>অনুশীলনী ৯.১-এ যে অনুবন্ধী গুণ ও <span class="m">sec²A − tan²A = 1</span> রূপান্তর শিখলে, তা একাদশ-দ্বাদশ শ্রেণির <b>যোগজীকরণ (Integration)</b>-এ জটিল ভগ্নাংশকে এক লাইনে সরল করার সবচেয়ে বেশি ব্যবহৃত কৌশল!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে বলে দাও—অনুশীলনী ৯.১, প্রশ্ন ২৪-এ <span class="m">cot A = b/a</span> দেওয়া থাকলে <span class="m">(a sin A − b cos A) / (a sin A + b cos A)</span>-এর মান কীভাবে দ্রুত বের করা যায়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">শর্টকাট সমাধান দেখো</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'অভেদ প্রমাণ কৌশল (অনুশীলনী ৯.১)',
+  tag: 'অধ্যায় ৯ · পাঠ ৩',
+  color: '#d97706',
+  maxStars: 4,
+  next: 'lesson-04-special-angles.html'
+});
+
+L.$('#prRec').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! (sec A + tan A)(sec A − tan A) = sec²A − tan²A = 1 ⇒ sec A − tan A = 1 ÷ (5/2) = 2/5!';
+  L.good();
+  L.star('pred', 'বিপরীত অভেদ অনুমান');
+};
+L.$('#prNeg').onclick = () => {
+  L.$('#prOut').textContent = 'যোগাত্মক নয়—গুণাত্মক বিপরীত! কারণ sec²A − tan²A = 1, তাই (sec A + tan A) × (sec A − tan A) = 1।';
+};
+
+const PROOFS = {
+  root: {
+    title: 'প্রমাণ: √((1 − sin A)/(1 + sin A)) = sec A − tan A',
+    lines: [
+      'বামপক্ষ = √((1 − sin A) / (1 + sin A))',
+      'লব ও হরকে (1 − sin A) দিয়ে গুণ: = √((1 − sin A)² / (1 − sin²A))',
+      '1 − sin²A = cos²A বসিয়ে: = √((1 − sin A)² / cos²A)',
+      'বর্গমূল তুলে দিয়ে: = (1 − sin A) / cos A',
+      'আলাদা করে: = 1/cos A − sin A/cos A = <b>sec A − tan A</b> = ডানপক্ষ ✓'
+    ]
+  },
+  ab: {
+    title: 'প্রমাণ: tan A + sin A = a, tan A − sin A = b ⇒ a² − b² = 4√(ab)',
+    lines: [
+      'বামপক্ষ = a² − b² = (tan A + sin A)² − (tan A − sin A)²',
+      '(x+y)² − (x−y)² = 4xy সূত্রে: = 4 tan A · sin A',
+      'বর্গমূলের ভেতর নিয়ে: = 4 √(tan²A · sin²A) = 4 √(tan²A (1 − cos²A))',
+      'গুণ করে (tan²A · cos²A = sin²A): = 4 √(tan²A − sin²A)',
+      'উৎপাদকে ভেঙে: = 4 √((tan A + sin A)(tan A − sin A)) = <b>4√(ab)</b> ✓'
+    ]
+  },
+  q21: {
+    title: 'প্রমাণ: cos A + sin A = √2 cos A ⇒ cos A − sin A = √2 sin A',
+    lines: [
+      'দেওয়া আছে: cos A + sin A = √2 cos A',
+      'পক্ষান্তর করে: sin A = √2 cos A − cos A = (√2 − 1) cos A',
+      'উভয় পক্ষকে (√2 + 1) দিয়ে গুণ: (√2 + 1) sin A = (√2 + 1)(√2 − 1) cos A',
+      '(√2)² − 1² = 2 − 1 = 1 হওয়ায়: √2 sin A + sin A = cos A',
+      'পক্ষান্তর করে: <b>cos A − sin A = √2 sin A</b> (প্রমাণিত) ✓'
+    ]
+  },
+  q8a: {
+    title: 'প্রমাণ: tan A/(1 − cot A) + cot A/(1 − tan A) = sec A · cosec A + 1',
+    lines: [
+      'সবগুলোকে sin, cos-এ ভেঙে: (sin²A)/(cos A(sin A − cos A)) + (cos²A)/(sin A(cos A − sin A))',
+      'দ্বিতীয় হর থেকে (−) কমন নিয়ে: = (sin³A − cos³A) / (sin A cos A (sin A − cos A))',
+      'a³ − b³ সূত্রে লব ভেঙে: (sin A − cos A)(sin²A + sin A cos A + cos²A) / (sin A cos A(sin A − cos A))',
+      '(sin A − cos A) কেটে ও sin²A + cos²A = 1 বসিয়ে: = (1 + sin A cos A) / (sin A cos A)',
+      'আলাদা করে: = 1/(sin A cos A) + 1 = <b>sec A · cosec A + 1</b> ✓'
+    ]
+  }
+};
+
+let pm = 'root', ps = 0, pSlow = false;
+const chP = M.choreo(() => pSlow);
+const seenP = new Set();
+
+function renderPrf() {
+  const obj = PROOFS[pm];
+  const n = obj.lines.length;
+  /* Progress SVG */
+  let s = `<rect x="0" y="0" width="600" height="84" fill="#f8fafc" rx="12"/>`;
+  s += `<text x="300" y="24" text-anchor="middle" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#78350f">${obj.title}</text>`;
+  for (let i = 0; i < n; i++) {
+    const cx = 70 + i * 115;
+    if (i < n - 1) s += `<line x1="${cx+16}" y1="54" x2="${cx+99}" y2="54" stroke="${i < ps ? '#d97706' : '#cbd5e1'}" stroke-width="3"/>`;
+    const active = i <= ps;
+    s += `<circle cx="${cx}" cy="54" r="16" fill="${i === ps ? '#d97706' : (active ? '#fef3c7' : '#e2e8f0')}" stroke="${active ? '#d97706' : '#94a3b8'}" stroke-width="2"/>`;
+    s += `<text x="${cx}" y="59" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="${i === ps ? '#fff' : '#0f172a'}">${L.BN(i+1)}</text>`;
+  }
+  L.$('#flowSvg').innerHTML = s;
+
+  L.$('#prfBox').innerHTML = obj.lines.slice(0, ps + 1).map((ln, idx) =>
+    `<div class="prf-line ${idx === ps ? 'cur' : ''}"><b>ধাপ ${L.BN(idx+1)}:</b> ${ln}</div>`
+  ).join('');
+}
+
+document.querySelectorAll('#pTabs .m-tab').forEach(btn => {
+  btn.onclick = () => {
+    chP.clear();
+    document.querySelectorAll('#pTabs .m-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    pm = btn.dataset.p;
+    ps = 0;
+    renderPrf();
+  };
+});
+L.$('#prevP').onclick = () => { chP.clear(); ps = Math.max(0, ps - 1); renderPrf(); };
+L.$('#nextP').onclick = () => { chP.clear(); ps = Math.min(PROOFS[pm].lines.length - 1, ps + 1); renderPrf(); };
+L.$('#slowP').onclick = () => { pSlow = !pSlow; L.$('#slowP').textContent = pSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; };
+L.$('#playP').onclick = () => {
+  chP.clear(); ps = 0; renderPrf();
+  [1, 2, 3, 4].forEach((k, i) => chP.at((i+1)*800, () => {
+    ps = k; renderPrf();
+    if (k < 4) L.pop();
+    else { L.good(); seenP.add(pm); if (seenP.size >= 2) L.star('prfTheater', 'অভেদ প্রমাণ থিয়েটার'); }
+  }));
+};
+renderPrf();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'cosec A − cot A = 4/3 হলে cosec A + cot A এর মান ভগ্নাংশে কত? (অনু. ৯.১, প্রশ্ন ২৩)', ans: '3/4', accept: ['3/4'], hint: '(cosec A + cot A)(cosec A − cot A) = 1 ⇒ cosec A + cot A = 1 ÷ (4/3) = 3/4!' },
+  { q: 'যদি tan A = 1/√3 হয়, তবে (cosec²A − sec²A) / (cosec²A + sec²A) এর মান ভগ্নাংশে কত? (অনু. ৯.১, প্রশ্ন ২২)', ans: '1/2', accept: ['1/2', '0.5'], hint: 'tan A = 1/√3 ⇒ A = 30° ⇒ cosec 30° = 2, sec 30° = 2/√3 ⇒ (4 − 4/3)/(4 + 4/3) = (8/3)/(16/3) = 1/2!' }
+], 'solve', 'অনুশীলনী ৯.১ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '1/(1 + sin A) + 1/(1 − sin A) এর সরল মান নিচের কোনটি? (অনু. ৯.১, প্রশ্ন ১৩)',
+    ['2 sec²A', '2 cos²A', '2 tan²A', '1'],
+    'লসাগু (1 + sin A)(1 − sin A) = 1 − sin²A = cos²A; লবে (1 − sin A) + (1 + sin A) = 2 ⇒ 2/cos²A = 2 sec²A!',
+    'লসাগু করো: হরে (1 − sin²A) = cos²A আসবে!'
+  ],
+  [
+    '(tan θ + sec θ)² এর সমান রাশি নিচের কোনটি? (অনু. ৯.১, প্রশ্ন ১৭)',
+    ['(1 + sin θ) / (1 − sin θ)', '(1 − sin θ) / (1 + sin θ)', 'sec²θ + tan²θ', '1'],
+    '(sin θ/cos θ + 1/cos θ)² = (1 + sin θ)² / cos²θ = (1 + sin θ)² / (1 − sin²θ) = (1 + sin θ)/(1 − sin θ)!',
+    'tan θ ও sec θ-কে sin ও cos-এ ভেঙে বর্গ করো।'
+  ],
+  [
+    'tan²A − sin²A নিচের কোনটির সমান? (নমুনা সংক্ষিপ্ত ৬ক)',
+    ['tan²A · sin²A', 'cos²A', '1', 'sec²A · cos²A'],
+    'sin²A/cos²A − sin²A = sin²A (1/cos²A − 1) = sin²A (sec²A − 1) = sin²A · tan²A!',
+    'tan²A = sin²A / cos²A বসিয়ে sin²A কমন নাও!'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>শর্টকাট সমাধান (অনু. ৯.১, প্রশ্ন ২৪):</b> লব ও হর উভয়কে <span class="m">sin A</span> দিয়ে ভাগ করো! তাহলে রাশিটি হয়ে যাবে <span class="m">(a − b cot A) / (a + b cot A)</span>। এবার <span class="m">cot A = b/a</span> বসিয়ে দাও: <span class="m">(a − b²/a) / (a + b²/a) = <b>(a² − b²) / (a² + b²)</b></span> (মাত্র ২ লাইনে!)।';
+  L.good();
+};
+</script>
+</body>
+</html>

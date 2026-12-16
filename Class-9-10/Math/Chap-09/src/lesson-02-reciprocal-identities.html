@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: বিপরীত সম্পর্ক ও ৩টি পিথাগোরীয় অভেদাবলি — অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; margin-bottom: 5px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #d97706; }
+  .id-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+  .id-card { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px; padding: 13px; }
+  .id-card b { display: block; font: 700 16px 'Fredoka', 'Hind Siliguri', sans-serif; color: #b45309; margin-bottom: 5px; }
+  .id-card p { margin: 0; font-size: 14px; color: var(--ink); }
+  .live-eq { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 15px; padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #14532d; }
+  @media (max-width: 680px) { .id-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ২ · পৃ. ১৭৮–১৮০</span>
+  <h1>বিপরীত সম্পর্ক ও ৩টি পিথাগোরীয় অভেদাবলি</h1>
+  <p>সমকোণী ত্রিভুজে পিথাগোরাসের উপপাদ্য <span class="m">PM² + OM² = OP²</span>-কে পালাক্রমে <span class="m">OP²</span>, <span class="m">OM²</span> এবং <span class="m">PM²</span> দিয়ে ভাগ করলেই ত্রিকোণমিতির সবচেয়ে শক্তিশালী <b>৩টি অভেদাবলি (Identities)</b> জন্ম নেয়!</p>
+
+  <div class="predict">
+    <b>🤔 আগে অনুমান করো:</b> <span class="m">θ</span>-এর মান যদি <span class="m">17°</span> থেকে বাড়িয়ে <span class="m">73°</span> করা হয়, তবে <span class="m">sin²θ + cos²θ</span>-এর মান বাড়বে, কমবে, নাকি একই থাকবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prOne">সর্বদা ঠিক 1 থাকবে!</button>
+      <button class="btn ghost" id="prChg">কোণ বাড়ার সাথে সাথে বাড়বে</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b45309"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. ৩টি পিথাগোরীয় অভেদের জাদুকরী পরিবার</h2>
+  <div class="id-grid">
+    <div class="id-card">
+      <b>১. sin²θ + cos²θ = 1</b>
+      <p>পিথাগোরাসকে <span class="m">OP²</span> দিয়ে ভাগ করে।<br>⇒ <span class="m">sin²θ = 1 − cos²θ</span><br>⇒ <span class="m">cos²θ = 1 − sin²θ</span></p>
+    </div>
+    <div class="id-card">
+      <b>২. sec²θ − tan²θ = 1</b>
+      <p>পিথাগোরাসকে <span class="m">OM²</span> দিয়ে ভাগ করে।<br>⇒ <span class="m">sec²θ = 1 + tan²θ</span><br>⇒ <span class="m">tan²θ = sec²θ − 1</span></p>
+    </div>
+    <div class="id-card">
+      <b>৩. cosec²θ − cot²θ = 1</b>
+      <p>পিথাগোরাসকে <span class="m">PM²</span> দিয়ে ভাগ করে।<br>⇒ <span class="m">cosec²θ = 1 + cot²θ</span><br>⇒ <span class="m">cot²θ = cosec²θ − 1</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>২. লাইভ অভেদ যাচাইকারী মেশিন</h2>
+  <p>স্লাইডার ঘুরিয়ে যেকোনো কোণ <span class="m">θ</span> বেছে নাও এবং দেখো—<span class="m">sin²θ</span> ও <span class="m">cos²θ</span>-এর রঙিন বার দুটি মিলে সবসময় ঠিক <b>১.০০০</b> হয়, আর বাকি দুটি অভেদও ঠিক <b>১.০০০</b>-এ লক থাকে!</p>
+  <div class="sl-box">
+    <label><span>কোণ θ নির্বাচন করো</span><b id="vTh">35°</b></label>
+    <input id="slTh" type="range" min="10" max="80" step="1" value="35">
+  </div>
+  <div class="lab-stage">
+    <svg id="idSvg" viewBox="0 0 600 220" width="100%" aria-label="তিনটি পিথাগোরীয় অভেদের লাইভ বার গ্রাফ"></svg>
+  </div>
+  <div class="live-eq" id="liveEq"></div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: একটিমাত্র অনুপাত জানলে বাকি ৫টি বের করা</summary>
+    <p>৩টি পিথাগোরীয় অভেদ ও বিপরীত সম্পর্কের কারণে তুমি যেকোনো <b>১টি</b> ত্রিকোণমিতিক অনুপাত জানলেই (যেমন <span class="m">sin θ = x</span>) বাকি ৫টি অনুপাত সরাসরি <span class="m">x</span>-এর মাধ্যমে প্রকাশ করতে পারো: <span class="m">cos θ = √(1−x²)</span>, <span class="m">tan θ = x/√(1−x²)</span> ইত্যাদি!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে দেখিয়ে দাও—পৃষ্ঠা ১৮০-এর কাজে <span class="m">AB = 29, BC = 21, ∠C = 90°, ∠B = θ</span> হলে <span class="m">cos²θ − sin²θ</span>-এর মান কীভাবে বের করতে হয়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমাধান দেখো</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l2',
+  title: 'বিপরীত সম্পর্ক ও ৩টি পিথাগোরীয় অভেদাবলি',
+  tag: 'অধ্যায় ৯ · পাঠ ২',
+  color: '#d97706',
+  maxStars: 4,
+  next: 'lesson-03-identity-proofs.html'
+});
+
+L.$('#prOne').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! এটি একটি অভেদ (Identity)—অর্থাৎ যেকোনো কোণ θ-এর জন্য sin²θ + cos²θ সর্বদা ঠিক 1!';
+  L.good();
+  L.star('pred', 'অভেদ অনুমান');
+};
+L.$('#prChg').onclick = () => {
+  L.$('#prOut').textContent = 'কোণ বাড়লে sin²θ বাড়ে ঠিকই, কিন্তু cos²θ ঠিক ততটাই কমে—ফলে যোগফল সর্বদা 1 থাকে!';
+};
+
+const idSvg = L.$('#idSvg'), slTh = L.$('#slTh');
+let mCnt = 0;
+
+function drawId() {
+  const th = +slTh.value, r = th * Math.PI / 180;
+  L.$('#vTh').textContent = L.BN(th) + '°';
+  const s2 = Math.sin(r)**2, c2 = Math.cos(r)**2;
+  const sec2 = 1 / c2, tan2 = Math.tan(r)**2;
+  const csc2 = 1 / s2, cot2 = 1 / tan2;
+
+  const wFull = 400;
+  const wS = s2 * wFull, wC = c2 * wFull;
+
+  let g = `<rect x="0" y="0" width="600" height="220" fill="#f8fafc" rx="14"/>`;
+  g += `<text x="24" y="34" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#0f172a">১. sin²${L.BN(th)}° + cos²${L.BN(th)}° = ১.০০০</text>`;
+  g += `<rect x="24" y="46" width="${wS.toFixed(1)}" height="32" rx="6" fill="#dc2626"/>`;
+  g += `<rect x="${(24+wS).toFixed(1)}" y="46" width="${wC.toFixed(1)}" height="32" rx="6" fill="#2563eb"/>`;
+  g += `<text x="438" y="67" font-family="Fredoka" font-size="15" font-weight="700" fill="#15803d">= 1.000 ✓</text>`;
+  g += `<text x="24" y="96" font-family="Hind Siliguri" font-size="13" fill="#dc2626">■ sin²θ = ${L.BN(s2.toFixed(3))}</text>`;
+  g += `<text x="190" y="96" font-family="Hind Siliguri" font-size="13" fill="#2563eb">■ cos²θ = ${L.BN(c2.toFixed(3))}</text>`;
+
+  g += `<text x="24" y="132" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#b45309">২. sec²${L.BN(th)}° − tan²${L.BN(th)}° = ${L.BN(sec2.toFixed(3))} − ${L.BN(tan2.toFixed(3))} = 1.000 ✓</text>`;
+  g += `<text x="24" y="168" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#7c3aed">৩. cosec²${L.BN(th)}° − cot²${L.BN(th)}° = ${L.BN(csc2.toFixed(3))} − ${L.BN(cot2.toFixed(3))} = 1.000 ✓</text>`;
+  g += `<text x="24" y="200" font-family="Hind Siliguri" font-size="13.5" fill="#475569">যেকোনো কোণে তিনটি পিথাগোরীয় অভেদের মানই ঠিক ১!</text>`;
+
+  idSvg.innerHTML = g;
+  L.$('#liveEq').innerHTML = `<b>θ = ${L.BN(th)}° এর জন্য:</b> <span class="m">sin²θ + cos²θ = ${L.BN(s2.toFixed(3))} + ${L.BN(c2.toFixed(3))} = <b>1</b></span> · <span class="m">tan θ = sin θ / cos θ = <b>${L.BN(Math.tan(r).toFixed(3))}</b></span>`;
+}
+slTh.addEventListener('input', () => { drawId(); mCnt++; if (mCnt >= 4) L.star('idLab', 'অভেদ যাচাইকারী ল্যাব'); });
+drawId();
+
+L.solve(L.$('#solveBox'), [
+  { q: '1/sec²A + 1/cosec²A এর সরল মান কত? (অনু. ৯.১, প্রশ্ন ৬ক)', ans: 1, hint: '1/sec²A = cos²A এবং 1/cosec²A = sin²A; যোগফল = cos²A + sin²A = 1!' },
+  { q: 'cos²θ − sin²θ = 1/3 হলে cos⁴θ − sin⁴θ এর মান ভগ্নাংশে কত? (অনু. ৯.২, প্রশ্ন ২)', ans: '1/3', accept: ['1/3'], hint: 'a²−b² সূত্রে ভাঙো: (cos²θ + sin²θ)(cos²θ − sin²θ) = 1 × (1/3) = 1/3!' }
+], 'solve', 'অভেদ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '1/cos²A − 1/cot²A এর মান কত? (অনু. ৯.১, প্রশ্ন ৬খ)',
+    ['1', '0', '2', '−1'],
+    '1/cos²A = sec²A এবং 1/cot²A = tan²A; তাই sec²A − tan²A = 1!',
+    'cos এবং cot-এর বিপরীত অনুপাত কী কী?'
+  ],
+  [
+    '1/(1 + sin²θ) + 1/(1 + cosec²θ) এর মান নিচের কোনটি? (উদাহরণ ৭ / অনু. ৯.১, প্রশ্ন ৭গ)',
+    ['1', '2', '0', 'sin²θ'],
+    'cosec²θ = 1/sin²θ বসিয়ে লব-হর গুণ করলে দ্বিতীয় পদ হয় sin²θ/(1 + sin²θ)। যোগ করলে (1 + sin²θ)/(1 + sin²θ) = 1!',
+    'cosec²θ-এর জায়গায় 1/sin²θ বসিয়ে দেখো!'
+  ],
+  [
+    'sec²θ + cosec²θ এর মান নিচের কোনটির সমান? (উদাহরণ ৬)',
+    ['sec²θ · cosec²θ', '1', 'tan²θ + cot²θ', '2'],
+    '1/cos²θ + 1/sin²θ = (sin²θ + cos²θ)/(cos²θ·sin²θ) = 1/(cos²θ·sin²θ) = sec²θ · cosec²θ!',
+    'sec ও cosec-কে cos ও sin-এ ভেঙে লসাগু করো।'
+  ]
+], 'quiz', 'পাঠ ২ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সমাধান (পৃ. ১৮০ কাজ):</b> অতিভুজ <span class="m">AB = 29</span>, সন্নিহিত <span class="m">BC = 21</span> ⇒ বিপরীত বাহু <span class="m">AC = √(29² − 21²) = √(841 − 441) = √400 = 20</span>। অতএব <span class="m">cos θ = 21/29</span>, <span class="m">sin θ = 20/29</span> ⇒ <span class="m">cos²θ − sin²θ = (441 − 400)/841 = <b>41/841</b></span>!';
+  L.good();
+};
+</script>
+</body>
+</html>

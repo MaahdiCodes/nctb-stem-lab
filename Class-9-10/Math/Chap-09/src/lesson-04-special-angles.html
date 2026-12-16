@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: জ্যামিতিক পদ্ধতিতে 30°, 45°, 60° ও পূরক কোণ — অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .m-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-tab.on, .m-tab.on:hover:not(:disabled) {
+    background: #fef3c7; color: #78350f; border-color: #d97706;
+  }
+  .val-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .v-card { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px; padding: 10px; text-align: center; }
+  .v-card b { display: block; font: 700 16px 'Fredoka', 'Hind Siliguri', sans-serif; color: #b45309; }
+  .v-card span { font-size: 13px; color: var(--muted); }
+  .comp-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px 16px; margin-top: 12px; }
+  .comp-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .c-pill { background: #fff; border: 1.5px solid #fde68a; border-radius: 12px; padding: 9px; text-align: center; font: 700 14.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #78350f; }
+  @media (max-width: 640px) { .val-grid, .comp-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৪ · পৃ. ১৮৬–১৮৮</span>
+  <h1>জ্যামিতিক পদ্ধতিতে 30°, 45°, 60° ও পূরক কোণ</h1>
+  <p>ক্যালকুলেটর ছাড়াই <span class="m">sin 30° = ½</span>, <span class="m">cos 30° = √3/2</span> কিংবা <span class="m">sin 45° = 1/√2</span> কোথা থেকে এলো? মাত্র <b>দুটি বিশেষ জ্যামিতিক ত্রিভুজ</b> থেকেই এই সবগুলো মান একদম নিখুঁতভাবে বের হয়ে আসে!</p>
+
+  <div class="predict">
+    <b>🤔 চটপট অনুমান:</b> <span class="m">2a</span> বাহুবিশিষ্ট একটি সমবাহু ত্রিভুজকে মাঝখান দিয়ে সমান দুই ভাগে কাটলে যে সমকোণী ত্রিভুজ তৈরি হয়, তার কোণগুলো হয় <span class="m">30°, 60°, 90°</span> এবং বাহু দুটি হয় <span class="m">2a</span> ও <span class="m">a</span>। পিথাগোরাস দিয়ে তৃতীয় বাহুটি কত হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prR3">√3·a (কারণ √(4a² − a²) = √3a!)</button>
+      <button class="btn ghost" id="prR2">√2·a</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b45309"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. জ্যামিতিক ত্রিভুজ ল্যাব: 30°, 60° ও 45°-এর উৎপত্তি</h2>
+  <div class="mode-tabs" id="spTabs">
+    <button class="m-tab on" data-a="30">30° কোণ (সমবাহু ত্রিভুজের অর্ধেক)</button>
+    <button class="m-tab" data-a="60">60° কোণ (একই ত্রিভুজের অপর কোণ!)</button>
+    <button class="m-tab" data-a="45">45° কোণ (সমদ্বিবাহু সমকোণী ত্রিভুজ)</button>
+  </div>
+  <div class="lab-stage">
+    <svg id="spSvg" viewBox="0 0 600 265" width="100%" aria-label="30, 45, 60 ডিগ্রি জ্যামিতিক ত্রিভুজ"></svg>
+  </div>
+  <div class="val-grid" id="valGrid"></div>
+</section>
+
+<section>
+  <h2>২. পূরক কোণের ত্রিকোণমিতিক সম্পর্ক (পৃ. ১৮৮)</h2>
+  <p>সমকোণী ত্রিভুজের একটি সূক্ষ্মকোণ <span class="m">θ</span> হলে অপর সূক্ষ্মকোণটি হয় <b><span class="m">90° − θ</span></b> (পূরক কোণ)। এক কোণের বিপরীত বাহু হলো অপর কোণের সন্নিহিত বাহু! তাই স্লাইডার ঘুরিয়ে দেখো—কীভাবে <span class="m">sin</span> ↔ <span class="m">cos</span>, <span class="m">tan</span> ↔ <span class="m">cot</span>, আর <span class="m">sec</span> ↔ <span class="m">cosec</span> জোড়ায় জোড়ায় রূপান্তরিত হয়:</p>
+
+  <div class="comp-box">
+    <label style="display:flex;justify-content:space-between;font:700 14.5px 'Hind Siliguri',sans-serif">
+      <span>কোণ θ বাছো: <b id="cTh">30°</b></span>
+      <span>পূরক কোণ (90° − θ): <b id="cComp">60°</b></span>
+    </label>
+    <input id="slComp" type="range" min="10" max="80" step="5" value="30" style="width:100%;accent-color:#d97706;margin-top:6px">
+    <div class="comp-row" id="compRow"></div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: “Co” উপসর্গের আসল অর্থ = Complementary!</summary>
+    <p>তুমি কি জানতে <b>co</b>sine, <b>co</b>tangent, <b>co</b>secant-এর শুরুতে <b>“co”</b> কোথা থেকে এসেছে? লাতিন <i>Complementi sinus</i> (“পূরক কোণের সাইন”) থেকেই এসেছে <b>cosine</b>! তাই <span class="m">cos θ = sin(90° − θ)</span>, <span class="m">cot θ = tan(90° − θ)</span> এবং <span class="m">cosec θ = sec(90° − θ)</span>!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> পৃষ্ঠা ১৮৮-এর কাজটি বন্ধুকে ২ লাইনে সমাধান করে দেখাও: <span class="m">sec(90° − θ) = 5/3</span> হলে <span class="m">cosec θ − cot θ</span>-এর মান কত?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমাধান মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l4',
+  title: 'জ্যামিতিক পদ্ধতিতে 30°, 45°, 60° ও পূরক কোণ',
+  tag: 'অধ্যায় ৯ · পাঠ ৪',
+  color: '#d97706',
+  maxStars: 4,
+  next: 'lesson-05-zero-ninety-table.html'
+});
+
+L.$('#prR3').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! অতিভুজ 2a ও এক বাহু a হলে তৃতীয় বাহু = √((2a)² − a²) = √(3a²) = √3·a!';
+  L.good();
+  L.star('pred', '30-60-90 ত্রিভুজ অনুমান');
+};
+L.$('#prR2').onclick = () => {
+  L.$('#prOut').textContent = '√2·a হয় 45°-45°-90° সমদ্বিবাহু সমকোণী ত্রিভুজে (যখন দুই সমান বাহু a ও a হয়)!';
+};
+
+const spSvg = L.$('#spSvg'), valGrid = L.$('#valGrid');
+const seenSp = new Set(['30']);
+
+const SP_VALS = {
+  30: [['sin 30° = 1/2', 'a / 2a'], ['cos 30° = √3/2', '√3a / 2a'], ['tan 30° = 1/√3', 'a / √3a'],
+       ['cosec 30° = 2', '2a / a'], ['sec 30° = 2/√3', '2a / √3a'], ['cot 30° = √3', '√3a / a']],
+  60: [['sin 60° = √3/2', '√3a / 2a'], ['cos 60° = 1/2', 'a / 2a'], ['tan 60° = √3', '√3a / a'],
+       ['cosec 60° = 2/√3', '2a / √3a'], ['sec 60° = 2', '2a / a'], ['cot 60° = 1/√3', 'a / √3a']],
+  45: [['sin 45° = 1/√2', 'a / √2a'], ['cos 45° = 1/√2', 'a / √2a'], ['tan 45° = 1', 'a / a'],
+       ['cosec 45° = √2', '√2a / a'], ['sec 45° = √2', '√2a / a'], ['cot 45° = 1', 'a / a']]
+};
+
+function drawSp(ang) {
+  let g = `<rect x="0" y="0" width="600" height="265" fill="#f8fafc" rx="14"/>`;
+  if (ang === '30' || ang === '60') {
+    const O = { x: 145, y: 135 }, M = { x: 405, y: 135 }, P = { x: 405, y: 38 }, Q = { x: 405, y: 232 };
+    /* Lower half ghost equilateral */
+    g += `<polygon points="${O.x},${O.y} ${M.x},${M.y} ${Q.x},${Q.y}" fill="rgba(148,163,184,.12)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>`;
+    /* Active upper triangle OPM */
+    g += `<polygon points="${O.x},${O.y} ${M.x},${M.y} ${P.x},${P.y}" fill="rgba(217,119,6,.16)" stroke="#d97706" stroke-width="3.2" stroke-linejoin="round"/>`;
+    g += `<rect x="${M.x-14}" y="${M.y-14}" width="14" height="14" fill="none" stroke="#475569" stroke-width="2"/>`;
+    g += `<text x="${O.x-20}" y="${O.y+5}" font-family="Fredoka" font-size="16" font-weight="700">O</text>`;
+    g += `<text x="${M.x+10}" y="${M.y+5}" font-family="Fredoka" font-size="16" font-weight="700">M</text>`;
+    g += `<text x="${P.x+10}" y="${P.y+4}" font-family="Fredoka" font-size="16" font-weight="700">P</text>`;
+    g += `<text x="${Q.x+10}" y="${Q.y+6}" font-family="Fredoka" font-size="14" fill="#64748b">Q</text>`;
+    g += `<text x="248" y="74" font-family="Fredoka" font-size="16" font-weight="700" fill="#0f172a">OP = 2a</text>`;
+    g += `<text x="275" y="156" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="${ang==='60'?'#dc2626':'#2563eb'}">OM = √3a</text>`;
+    g += `<text x="415" y="92" font-family="Fredoka" font-size="16" font-weight="700" fill="${ang==='30'?'#dc2626':'#2563eb'}">PM = a</text>`;
+    g += `<text x="${O.x+42}" y="${O.y-10}" font-family="Fredoka" font-size="15" font-weight="700" fill="${ang==='30'?'#dc2626':'#64748b'}">30°</text>`;
+    g += `<text x="${P.x-42}" y="${P.y+38}" font-family="Fredoka" font-size="15" font-weight="700" fill="${ang==='60'?'#dc2626':'#64748b'}">60°</text>`;
+  } else {
+    const O = { x: 200, y: 225 }, M = { x: 380, y: 225 }, P = { x: 380, y: 45 };
+    g += `<polygon points="${O.x},${O.y} ${M.x},${M.y} ${P.x},${P.y}" fill="rgba(217,119,6,.16)" stroke="#d97706" stroke-width="3.2" stroke-linejoin="round"/>`;
+    g += `<rect x="${M.x-15}" y="${M.y-15}" width="15" height="15" fill="none" stroke="#475569" stroke-width="2"/>`;
+    g += `<text x="${O.x-20}" y="${O.y+10}" font-family="Fredoka" font-size="16" font-weight="700">O</text>`;
+    g += `<text x="${M.x+10}" y="${M.y+10}" font-family="Fredoka" font-size="16" font-weight="700">M</text>`;
+    g += `<text x="${P.x+10}" y="${P.y+4}" font-family="Fredoka" font-size="16" font-weight="700">P</text>`;
+    g += `<text x="242" y="122" font-family="Fredoka" font-size="16" font-weight="700" fill="#0f172a">OP = √2a</text>`;
+    g += `<text x="290" y="248" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#2563eb">OM = a</text>`;
+    g += `<text x="394" y="140" font-family="Fredoka" font-size="16" font-weight="700" fill="#dc2626">PM = a</text>`;
+    g += `<text x="${O.x+30}" y="${O.y-10}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">45°</text>`;
+    g += `<text x="${P.x-38}" y="${P.y+42}" font-family="Fredoka" font-size="15" font-weight="700" fill="#64748b">45°</text>`;
+  }
+  spSvg.innerHTML = g;
+  valGrid.innerHTML = SP_VALS[ang].map(([b, sp]) => `<div class="v-card"><b>${b}</b><span>${sp}</span></div>`).join('');
+}
+
+document.querySelectorAll('#spTabs .m-tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#spTabs .m-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    drawSp(btn.dataset.a);
+    seenSp.add(btn.dataset.a);
+    if (seenSp.size === 3) L.star('spLab', '30-45-60 জ্যামিতিক ল্যাব');
+  };
+});
+drawSp('30');
+
+/* Complementary Angle Live Converter */
+const slComp = L.$('#slComp');
+function drawComp() {
+  const t = +slComp.value, c = 90 - t;
+  L.$('#cTh').textContent = L.BN(t) + '°';
+  L.$('#cComp').textContent = L.BN(c) + '°';
+  L.$('#compRow').innerHTML = [
+    `sin ${L.BN(c)}° = cos ${L.BN(t)}°`,
+    `tan ${L.BN(c)}° = cot ${L.BN(t)}°`,
+    `sec ${L.BN(c)}° = cosec ${L.BN(t)}°`
+  ].map(x => `<div class="c-pill">${x}</div>`).join('');
+}
+slComp.addEventListener('input', drawComp);
+drawComp();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি সমকোণী ত্রিভুজ ABC-তে অতিভুজ AC = 2 একক এবং AB = 1 একক (∠B = 90°)। তবে ∠ACB-এর মান কত ডিগ্রি? (নমুনা MCQ ২)', ans: 30, unit: '°', hint: 'sin(∠ACB) = AB/AC = 1/2 ⇒ ∠ACB = 30°!' },
+  { q: 'tan(3A) = √3 হলে A-এর মান কত ডিগ্রি? (অনু. ৯.২, প্রশ্ন ৪)', ans: 20, unit: '°', hint: 'tan 60° = √3 ⇒ 3A = 60° ⇒ A = 20°!' }
+], 'solve', 'বিশেষ কোণ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'cos θ = 1/2 হলে cot θ-এর মান কোনটি? (অনু. ৯.২, প্রশ্ন ১)',
+    ['1/√3', '1', '√3', '2'],
+    'cos θ = 1/2 ⇒ θ = 60° ⇒ cot 60° = 1/√3!',
+    'কত ডিগ্রি কোণের cos-এর মান 1/2?'
+  ],
+  [
+    'cot(θ − 30°) = 1/√3 হলে sin θ = কত? (অনু. ৯.২, প্রশ্ন ৩)',
+    ['1', '1/2', '0', '√3/2'],
+    'cot 60° = 1/√3 ⇒ θ − 30° = 60° ⇒ θ = 90° ⇒ sin 90° = 1!',
+    'আগে (θ − 30°) = 60° থেকে θ-এর মান বের করো।'
+  ],
+  [
+    'sin 3A = cos 3A সত্য হয় যখন A-এর মান কত ডিগ্রি? (অনু. ৯.২, প্রশ্ন ১২)',
+    ['15°', '30°', '45°', '60°'],
+    'sin 45° = cos 45° = 1/√2 ⇒ 3A = 45° ⇒ A = 15°!',
+    'কোন কোণের জন্য sin ও cos সমান হয়?'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সমাধান (পৃ. ১৮৮ কাজ):</b> পূরক কোণের সূত্রে <span class="m">sec(90° − θ) = cosec θ = 5/3</span>। যেহেতু <span class="m">cot²θ = cosec²θ − 1 = 25/9 − 1 = 16/9 ⇒ cot θ = 4/3</span>। অতএব <span class="m">cosec θ − cot θ = 5/3 − 4/3 = <b>1/3</b></span>!';
+  L.good();
+};
+</script>
+</body>
+</html>

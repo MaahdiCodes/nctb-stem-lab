@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: সমকোণী ত্রিভুজ ও ৬টি ত্রিকোণমিতিক অনুপাত — অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #d97706; }
+  .ratio-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+  .r-card { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px; padding: 10px 12px; text-align: center; }
+  .r-card b { display: block; font: 700 16px 'Fredoka', 'Hind Siliguri', sans-serif; color: #b45309; }
+  .r-card span { font-size: 13px; color: var(--muted); }
+  .mode-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .m-btn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 7px 13px; border-radius: 12px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-btn.on, .m-btn.on:hover:not(:disabled) {
+    background: #fef3c7; color: #78350f; border-color: #d97706;
+  }
+  @media (max-width: 640px) { .sl-grid, .ratio-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ১ · পৃ. ১৭৪–১৭৮</span>
+  <h1>সমকোণী ত্রিভুজ ও ৬টি ত্রিকোণমিতিক অনুপাত</h1>
+  <p><b>Trigonometry</b> শব্দটি এসেছে গ্রিক <i>trigonon</i> (ত্রিভুজ) ও <i>metron</i> (পরিমাপ) থেকে। গাছে না উঠেই গাছের ছায়া মেপে উচ্চতা বের করা বা নদীর এপারে দাঁড়িয়ে নদীর প্রস্থ মাপাই এর আসল জাদু! এর প্রথম ধাপ হলো—একটি প্রদত্ত সূক্ষ্মকোণ <span class="m">θ</span>-এর সাপেক্ষে সমকোণী ত্রিভুজের তিন বাহু চেনা:</p>
+  <ul>
+    <li><b>অতিভুজ (Hypotenuse):</b> সমকোণের (<span class="m">90°</span>) বিপরীত বৃহত্তম বাহু (এটা কখনো বদলায় না!)।</li>
+    <li><b>বিপরীত বাহু (Opposite / লম্ব):</b> বিবেচিত কোণ <span class="m">θ</span>-এর ঠিক সামনের বাহু।</li>
+    <li><b>সন্নিহিত বাহু (Adjacent / ভূমি):</b> কোণ <span class="m">θ</span>-এর গা ঘেঁষে থাকা বাহু।</li>
+  </ul>
+
+  <div class="predict">
+    <b>🤔 আগে অনুমান করো:</b> একই সূক্ষ্মকোণ <span class="m">θ = 30°</span> ঠিক রেখে সমকোণী ত্রিভুজটিকে যদি দ্বিগুণ বড় করে আঁকা হয়, তবে <span class="m">sin 30°</span> (বিপরীত / অতিভুজ)-এর মান কী হবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prSame">একই থাকবে (ধ্রুবক!)</button>
+      <button class="btn ghost" id="pr2x">দ্বিগুণ হয়ে যাবে</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b45309"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ ত্রিকোণমিতিক অনুপাত এক্সপ্লোরার</h2>
+  <p>কোণ <span class="m">θ</span> এবং ত্রিভুজের আকার (<b>স্কেল k</b>) পরিবর্তন করে দেখো—আকার <span class="m">k</span> বদলালে বাহুগুলো বড়-ছোট হয়, কিন্তু ৬টি অনুপাত এক বিন্দুও বদলায় না! আবার <b>কোণ বদলালে</b> কীভাবে বিপরীত ও সন্নিহিত বাহু অদলবদল হয় তাও পরীক্ষা করো:</p>
+
+  <div class="mode-row">
+    <button class="m-btn on" id="btnBottom">নিচের কোণ θ সাপেক্ষে</button>
+    <button class="m-btn" id="btnTop">উপরের কোণ φ (= 90°−θ) সাপেক্ষে</button>
+  </div>
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>কোণ θ</span><b id="vTh">37°</b></label><input id="slTh" type="range" min="15" max="75" step="1" value="37"></div>
+    <div class="sl-box"><label><span>ত্রিভুজের আকার (স্কেল k)</span><b id="vSc">1.0×</b></label><input id="slSc" type="range" min="6" max="14" step="1" value="10"></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="triSvg" viewBox="0 0 600 265" width="100%" aria-label="সমকোণী ত্রিভুজের ৬টি ত্রিকোণমিতিক অনুপাত ল্যাব"></svg>
+  </div>
+  <div class="ratio-grid" id="ratioGrid"></div>
+</section>
+
+<section>
+  <h2>২. ৬টি অনুপাত মনে রাখার সহজ ছন্দ ও গুরুত্বপূর্ণ সতর্কতা</h2>
+  <p><b>মনে রাখার চাবি:</b> <span class="m">sin θ = বিপরীত / অতিভুজ</span> · <span class="m">cos θ = সন্নিহিত / অতিভুজ</span> · <span class="m">tan θ = বিপরীত / সন্নিহিত</span>। আর এদের উল্টে দিলেই বাকি ৩টি: <span class="m">cosec θ = 1/sin θ</span>, <span class="m">sec θ = 1/cos θ</span>, <span class="m">cot θ = 1/tan θ</span>।</p>
+  <p><b>সতর্কতা (অনু. ৯.১, প্রশ্ন ১):</b> <span class="m">sin θ</span> বা <span class="m">cot A</span> কখনো <span class="m">sin × θ</span> বা <span class="m">cot × A</span> গুণফল <b>নয়</b>! কোণ <span class="m">θ</span> ছাড়া শুধু <span class="m">sin</span>-এর কোনো অর্থ নেই। আর <span class="m">tan A</span>-এর মান <span class="m">1</span>-এর চেয়ে বড়ও হতে পারে (যেমন <span class="m">tan 60° = √3 ≈ 1.732 &gt; 1</span>)!</p>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সূক্ষ্মকোণ থেকে যেকোনো কোণে একক বৃত্ত (Unit Circle)</summary>
+    <p>নবম-দশম শ্রেণিতে আমরা সমকোণী ত্রিভুজের <span class="m">0°</span> থেকে <span class="m">90°</span> কোণ শিখছি। একাদশ-দ্বাদশ শ্রেণিতে মূলবিন্দুকেন্দ্রিক <span class="m">r = 1</span> ব্যাসার্ধের বৃত্তে <span class="m">(x, y) = (cos θ, sin θ)</span> ধরে <span class="m">0°</span> থেকে <span class="m">360°</span> বা ঋণাত্মক যেকোনো কোণের ত্রিকোণমিতি সংজ্ঞায়িত করা হয়!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে বুঝিয়ে দাও—উদাহরণ ২-এ একটি <span class="m">7-24-25</span> সমকোণী ত্রিভুজে <span class="m">α</span> কোণের জন্য বিপরীত বাহু <span class="m">24</span> হলেও, অপর সূক্ষ্মকোণ <span class="m">β</span>-এর জন্য কেন বিপরীত বাহু <span class="m">7</span> হয়ে যায়?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l1',
+  title: 'সমকোণী ত্রিভুজ ও ৬টি ত্রিকোণমিতিক অনুপাত',
+  tag: 'অধ্যায় ৯ · পাঠ ১',
+  color: '#d97706',
+  maxStars: 4,
+  next: 'lesson-02-reciprocal-identities.html'
+});
+
+L.$('#prSame').onclick = () => {
+  L.$('#prOut').textContent = 'একদম ঠিক! সদৃশ সমকোণী ত্রিভুজের অনুরূপ বাহুগুলোর অনুপাত সর্বদা ধ্রুবক (পৃ. ১৭৭)—তাই ত্রিভুজ যত বড় বা ছোটই হোক, sin 30° সর্বদা ½!';
+  L.good();
+  L.star('pred', 'অনুপাতের ধ্রুবতা অনুমান');
+};
+L.$('#pr2x').onclick = () => {
+  L.$('#prOut').textContent = 'বিপরীত বাহু ২ গুণ হলে অতিভুজও ২ গুণ হবে—ভাগ করলে ২ ও ২ কেটে গিয়ে অনুপাত ঠিক একই থাকবে!';
+};
+
+const triSvg = L.$('#triSvg'), slTh = L.$('#slTh'), slSc = L.$('#slSc'), rGrid = L.$('#ratioGrid');
+let useTop = false, moves = 0;
+
+function drawTri() {
+  const th = +slTh.value, sc = +slSc.value / 10;
+  L.$('#vTh').textContent = L.BN(th) + '°';
+  L.$('#vSc').textContent = L.BN(sc.toFixed(1)) + '×';
+
+  const rad = th * Math.PI / 180;
+  const hyp = 200 * sc;
+  const adj = hyp * Math.cos(rad);
+  const opp = hyp * Math.sin(rad);
+
+  const Ox = 160, Oy = 225;
+  const Mx = Ox + adj, My = Oy;
+  const Px = Mx, Py = Oy - opp;
+
+  const activeAng = useTop ? (90 - th) : th;
+  const aRad = activeAng * Math.PI / 180;
+  const sinV = Math.sin(aRad), cosV = Math.cos(aRad), tanV = Math.tan(aRad);
+
+  const oppName = useTop ? 'OM (বিপরীত)' : 'PM (বিপরীত)';
+  const adjName = useTop ? 'PM (সন্নিহিত)' : 'OM (সন্নিহিত)';
+
+  let s = `<rect x="0" y="0" width="600" height="265" fill="#f8fafc" rx="14"/>`;
+  s += `<polygon points="${Ox},${Oy} ${Mx},${My} ${Px},${Py}" fill="rgba(217,119,6,.12)" stroke="none"/>`;
+  /* Hypotenuse OP */
+  s += `<line x1="${Ox}" y1="${Oy}" x2="${Px}" y2="${Py}" stroke="#0f172a" stroke-width="3.4"/>`;
+  /* Base OM */
+  s += `<line x1="${Ox}" y1="${Oy}" x2="${Mx}" y2="${My}" stroke="${useTop ? '#dc2626' : '#2563eb'}" stroke-width="3.8"/>`;
+  /* Height PM */
+  s += `<line x1="${Mx}" y1="${My}" x2="${Px}" y2="${Py}" stroke="${useTop ? '#2563eb' : '#dc2626'}" stroke-width="3.8"/>`;
+  s += `<rect x="${Mx-14}" y="${My-14}" width="14" height="14" fill="none" stroke="#475569" stroke-width="2"/>`;
+
+  s += `<text x="${Ox-18}" y="${Oy+16}" font-family="Fredoka" font-size="16" font-weight="700">O</text>`;
+  s += `<text x="${Mx+8}" y="${My+16}" font-family="Fredoka" font-size="16" font-weight="700">M</text>`;
+  s += `<text x="${Px+8}" y="${Math.max(20, Py)}" font-family="Fredoka" font-size="16" font-weight="700">P</text>`;
+
+  s += `<text x="${(Ox+Px)/2 - 46}" y="${(Oy+Py)/2 - 8}" font-family="Hind Siliguri" font-size="13.5" font-weight="700" fill="#0f172a">অতিভুজ (${L.BN((hyp/20).toFixed(1))})</text>`;
+  s += `<text x="${(Ox+Mx)/2}" y="${Oy+22}" text-anchor="middle" font-family="Hind Siliguri" font-size="13.5" font-weight="700" fill="${useTop ? '#dc2626' : '#2563eb'}">${useTop ? 'বিপরীত' : 'সন্নিহিত'} (${L.BN((adj/20).toFixed(1))})</text>`;
+  s += `<text x="${Mx+12}" y="${(My+Py)/2}" font-family="Hind Siliguri" font-size="13.5" font-weight="700" fill="${useTop ? '#2563eb' : '#dc2626'}">${useTop ? 'সন্নিহিত' : 'বিপরীত'} (${L.BN((opp/20).toFixed(1))})</text>`;
+
+  if (!useTop) {
+    s += `<text x="${Ox+26}" y="${Oy-8}" font-family="Fredoka" font-size="15" font-weight="700" fill="#b45309">θ=${L.BN(th)}°</text>`;
+  } else {
+    s += `<text x="${Px-46}" y="${Py+34}" font-family="Fredoka" font-size="15" font-weight="700" fill="#b45309">φ=${L.BN(90-th)}°</text>`;
+  }
+  triSvg.innerHTML = s;
+
+  const sym = useTop ? 'φ' : 'θ';
+  rGrid.innerHTML = [
+    [`sin ${sym} = ${L.BN(sinV.toFixed(3))}`, 'বিপরীত / অতিভুজ'],
+    [`cos ${sym} = ${L.BN(cosV.toFixed(3))}`, 'সন্নিহিত / অতিভুজ'],
+    [`tan ${sym} = ${L.BN(tanV.toFixed(3))}`, 'বিপরীত / সন্নিহিত'],
+    [`cosec ${sym} = ${L.BN((1/sinV).toFixed(3))}`, 'অতিভুজ / বিপরীত'],
+    [`sec ${sym} = ${L.BN((1/cosV).toFixed(3))}`, 'অতিভুজ / সন্নিহিত'],
+    [`cot ${sym} = ${L.BN((1/tanV).toFixed(3))}`, 'সন্নিহিত / বিপরীত']
+  ].map(([b, sp]) => `<div class="r-card"><b>${b}</b><span>${sp}</span></div>`).join('');
+}
+
+L.$('#btnBottom').onclick = () => { useTop = false; L.$('#btnBottom').classList.add('on'); L.$('#btnTop').classList.remove('on'); drawTri(); };
+L.$('#btnTop').onclick = () => { useTop = true; L.$('#btnTop').classList.add('on'); L.$('#btnBottom').classList.remove('on'); drawTri(); L.star('lab', 'ত্রিকোণমিতিক অনুপাত ল্যাব'); };
+[slTh, slSc].forEach(el => el.addEventListener('input', () => { drawTri(); moves++; if (moves >= 4) L.star('lab', 'ত্রিকোণমিতিক অনুপাত ল্যাব'); }));
+drawTri();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'ABC সমকোণী ত্রিভুজের ∠C সমকোণ, AB = 13 সে.মি., BC = 12 সে.মি. এবং ∠ABC = θ হলে sin θ-এর মান ভগ্নাংশে কত? (অনু. ৯.১, প্রশ্ন ৪)', ans: '5/13', accept: ['5/13'], hint: 'পিথাগোরাসে AC = √(13² − 12²) = 5 সে.মি. (বিপরীত বাহু); sin θ = AC/AB = 5/13!' },
+  { q: 'দেওয়া আছে 15 cot A = 8। তবে sec A-এর মান ভগ্নাংশে কত? (অনু. ৯.১, প্রশ্ন ৩)', ans: '17/8', accept: ['17/8'], hint: 'cot A = 8/15 ⇒ সন্নিহিত = 8, বিপরীত = 15 ⇒ অতিভুজ = √(8²+15²) = 17 ⇒ sec A = 17/8!' }
+], 'solve', 'অনুপাত নির্ণয়');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নিচের কোন উক্তিটি সত্য? (অনুশীলনী ৯.১, প্রশ্ন ১)',
+    ['A-এর কোনো একটি মানের জন্য sec A = 12/5 হতে পারে', 'tan A-এর মান সর্বদা 1-এর চেয়ে কম', 'cot A হলো cot ও A-এর গুণফল', 'cos হলো cotangent-এর সংক্ষিপ্ত রূপ'],
+    'sec A = অতিভুজ / সন্নিহিত ≥ 1; যেহেতু 12/5 = 2.4 > 1, তাই এটি সম্পূর্ণ সত্য! (আর cos হলো cosine-এর সংক্ষিপ্ত রূপ।)',
+    'অতিভুজ সর্বদা সন্নিহিত বাহু অপেক্ষা বড় বা সমান হয়, তাই sec A ≥ 1।'
+  ],
+  [
+    'উদাহরণ ১(ক) অনুযায়ী একটি সমকোণী ত্রিভুজে অতিভুজ 17, θ-এর বিপরীত বাহু 8 এবং সন্নিহিত বাহু 15 হলে cos θ-এর মান কত?',
+    ['15/17', '8/17', '8/15', '17/15'],
+    'cos θ = সন্নিহিত বাহু / অতিভুজ = 15/17!',
+    'cos θ-এর লবে কোন বাহু থাকে—সন্নিহিত নাকি বিপরীত?'
+  ],
+  [
+    'ABC সমকোণী ত্রিভুজে ∠B = 90°, BC = 6 সে.মি. এবং AB = 8 সে.মি. হলে sin A-এর মান কত? (নমুনা সংক্ষিপ্ত ৬খ)',
+    ['3/5', '4/5', '3/4', '5/3'],
+    'অতিভুজ AC = √(6² + 8²) = 10। ∠A-এর বিপরীত বাহু BC = 6 ⇒ sin A = 6/10 = 3/5!',
+    'আগে অতিভুজ AC = √(6² + 8²) বের করো, আর খেয়াল করো ∠A-এর বিপরীত বাহু কোনটি!'
+  ]
+], 'quiz', 'পাঠ ১ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক ব্যাখ্যা:</b> সমকোণী ত্রিভুজে <b>অতিভুজ (25)</b> কখনো বদলায় না—কিন্তু <b>বিপরীত ও সন্নিহিত বাহু</b> নির্ভর করে আমরা কোন কোণ থেকে তাকাচ্ছি তার ওপর! <span class="m">α</span> কোণের ঠিক সামনের বাহু <span class="m">24</span>, আর <span class="m">β</span> কোণের ঠিক সামনের বাহু <span class="m">7</span>!';
+  L.good();
+};
+</script>
+</body>
+</html>
