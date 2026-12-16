@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: টাওয়ার, গাছ ও ছায়া সমস্যা (tan θ) — অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .sl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0891b2; }
+  .ang-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .a-btn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 7px 14px; border-radius: 12px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .a-btn.on, .a-btn.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+  .out-card {
+    background: #ecfeff; border: 1.5px solid #a5f3fc; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #164e63;
+  }
+  @media (max-width: 640px) { .sl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ২ · পৃ. ১৯৮–১৯৯ · উদাহরণ ১–২ ও অনু. ৫–৬</span>
+  <h1>টাওয়ার, গাছ ও ছায়া সমস্যা (<span class="m">tan θ</span>)</h1>
+  <p>কোনো টাওয়ার, মিনার বা গাছের <b>উচ্চতা (<span class="m">h</span>)</b> এবং গোড়া থেকে দূরত্ব বা <b>ছায়ার দৈর্ঘ্য (<span class="m">x</span>)</b>—এই দুটির কথা থাকলেই (অতিভুজ না থাকলে!) ১ সেকেন্ডে বেছে নেবে <b><span class="m">tan θ = উচ্চতা / দূরত্ব = h / x</span></b>!</p>
+
+  <div class="predict">
+    <b>🤔 অনুমান করো:</b> একটি খুঁটির উচ্চতা <span class="m">h</span> এর ছায়ার দৈর্ঘ্য <span class="m">x</span>-এর <b><span class="m">1/√3</span> গুণ</b> হলে (নমুনা প্রশ্ন ৬খ / অনু. ১০ প্রশ্ন ১), সূর্যের উন্নতি কোণ কত ডিগ্রি?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr30">30° (কারণ tan θ = h/x = 1/√3!)</button>
+      <button class="btn ghost" id="pr60">60°</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#0e7490"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ টাওয়ার ও ছায়া ক্যালকুলেটর ল্যাব</h2>
+  <p>দূরত্ব <span class="m">BC = x</span> মিটার ও উন্নতি কোণ <span class="m">θ</span> পরিবর্তন করে দেখো—<span class="m">h = x · tan θ</span> এবং <span class="m">x = h / tan θ</span> কীভাবে কাজ করে! (উদাহরণ ১: <span class="m">x = 75, θ = 30° ⇒ h = 43.30</span> মি. পরীক্ষা করো!)</p>
+
+  <div class="ang-row" id="thBtns">
+    <button class="a-btn on" data-t="30">θ = 30° (tan = 1/√3)</button>
+    <button class="a-btn" data-t="45">θ = 45° (tan = 1)</button>
+    <button class="a-btn" data-t="60">θ = 60° (tan = √3)</button>
+  </div>
+  <div class="sl-grid">
+    <div class="sl-box"><label><span>গোড়া থেকে দূরত্ব / ছায়া (x)</span><b id="vX">75 মিটার</b></label><input id="slX" type="range" min="10" max="100" step="5" value="75"></div>
+    <div class="sl-box"><label><span>টাওয়ারের উচ্চতা (h = x tan θ)</span><b id="vH">43.30 মিটার</b></label><div style="font-size:13.5px;color:var(--muted);margin-top:6px">হরে <span class="m">√3</span> এলে লব-হরকে <span class="m">√3</span> গুণ করে সরল করো!</div></div>
+  </div>
+  <div class="lab-stage">
+    <svg id="twSvg" viewBox="0 0 600 260" width="100%" aria-label="টাওয়ার ও ছায়া tan θ ল্যাব"></svg>
+  </div>
+  <div class="out-card" id="twOut"></div>
+</section>
+
+<section>
+  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫১ উত্তর যাচাইকৃত)</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: দিনের সময় অনুযায়ী ছায়ার দৈর্ঘ্য</summary>
+    <p>সকালে ও বিকেলে সূর্য নিচে থাকে (<span class="m">θ</span> ছোট ⇒ <span class="m">tan θ</span> ছোট ⇒ ছায়া <span class="m">x = h/tan θ</span> অনেক লম্বা!)। আর ঠিক দুপুর ১২টায় সূর্য মাথার ওপর থাকে (<span class="m">θ → 90° ⇒ x → 0</span>)!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> পৃষ্ঠা ১৯৯-এর কাজটি বন্ধুকে বুঝিয়ে দাও: গাছ <span class="m">AB</span>-এর বাম পাশে <span class="m">DB = 20</span> মি., <span class="m">∠ADB = 60°</span> এবং ডান পাশে শীর্ষে <span class="m">∠BAC = 60°</span> হলে কীভাবে গাছের উচ্চতা <span class="m">AB</span> ও দূরত্ব <span class="m">BC</span> বের করবে?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমাধান দেখো</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l2',
+  title: 'টাওয়ার, গাছ ও ছায়া সমস্যা (tan θ)',
+  tag: 'অধ্যায় ১০ · পাঠ ২',
+  color: '#0891b2',
+  maxStars: 4,
+  next: 'lesson-03-ladder-depression-sin.html'
+});
+
+L.$('#pr30').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! h = x/√3 ⇒ tan θ = h/x = 1/√3 = tan 30° ⇒ θ = 30°!';
+  L.good();
+  L.star('pred', 'ছায়ার উন্নতি কোণ অনুমান');
+};
+L.$('#pr60').onclick = () => {
+  L.$('#prOut').textContent = 'উল্টো হয়ে গেছে! উচ্চতা ছায়ার চেয়ে ছোট (1/√3 গুণ), তাই tan θ = 1/√3 ⇒ 30°!';
+};
+
+const twSvg = L.$('#twSvg'), slX = L.$('#slX');
+let th = 30, moves = 0;
+
+function drawTw() {
+  const x = +slX.value;
+  const h = x * Math.tan(th * Math.PI / 180);
+  L.$('#vX').textContent = L.BN(x) + ' মিটার';
+  L.$('#vH').textContent = L.BN(h.toFixed(2)) + ' মিটার';
+
+  const Bx = 450, By = 220;
+  const scale = Math.min(280 / x, 165 / h);
+  const bPx = x * scale, hPx = h * scale;
+  const Cx = Bx - bPx, Ay = By - hPx;
+
+  let s = `<rect x="0" y="0" width="600" height="260" fill="#f8fafc" rx="14"/>`;
+  /* Sun */
+  s += `<circle cx="540" cy="44" r="22" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/>`;
+  /* Ground & Shadow */
+  s += `<line x1="40" y1="${By}" x2="560" y2="${By}" stroke="#64748b" stroke-width="2"/>`;
+  s += `<line x1="${Cx}" y1="${By}" x2="${Bx}" y2="${By}" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>`;
+  /* Tower */
+  s += `<line x1="${Bx}" y1="${By}" x2="${Bx}" y2="${Ay}" stroke="#0e7490" stroke-width="6" stroke-linecap="round"/>`;
+  /* Sight line */
+  s += `<line x1="${Cx}" y1="${By}" x2="${Bx}" y2="${Ay}" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6 4"/>`;
+  s += `<rect x="${Bx-13}" y="${By-13}" width="13" height="13" fill="none" stroke="#475569" stroke-width="2"/>`;
+  s += `<text x="${Bx+12}" y="${(By+Ay)/2}" font-family="Hind Siliguri" font-size="15" font-weight="700" fill="#0e7490">h = ${L.BN(h.toFixed(2))} মি.</text>`;
+  s += `<text x="${(Cx+Bx)/2}" y="${By+24}" text-anchor="middle" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#2563eb">x = ${L.BN(x)} মি.</text>`;
+  s += `<text x="${Cx+22}" y="${By-10}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">${L.BN(th)}°</text>`;
+
+  twSvg.innerHTML = s;
+  const expr = th === 30 ? `${L.BN(x)} / √3 = ${L.BN(h.toFixed(3))}` : (th === 45 ? `${L.BN(x)} × 1 = ${L.BN(x)}` : `${L.BN(x)} × √3 = ${L.BN(h.toFixed(3))}`);
+  L.$('#twOut').innerHTML = `<b>সূত্র:</b> <span class="m">tan ${L.BN(th)}° = h / ${L.BN(x)} ⇒ h = <b>${expr}</b> মিটার (প্রায়)</span>।`;
+}
+
+document.querySelectorAll('#thBtns .a-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#thBtns .a-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    th = +btn.dataset.t;
+    drawTw();
+    moves++;
+    if (moves >= 3) L.star('twLab', 'টাওয়ার ও ছায়া ল্যাব');
+  };
+});
+slX.addEventListener('input', () => { drawTw(); moves++; if (moves >= 3) L.star('twLab', 'টাওয়ার ও ছায়া ল্যাব'); });
+drawTw();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি গাছের পাদদেশ থেকে 20 মিটার দূরে ভূতলের কোনো বিন্দুতে গাছের চূড়ার উন্নতি কোণ 60° হলে গাছটির উচ্চতা কত মিটার? (অনু. ১০, প্রশ্ন ৬ — ২ দশমিক স্থান পর্যন্ত)', ans: 34.64, tol: 0.05, unit: 'মিটার', hint: 'tan 60° = h/20 ⇒ h = 20√3 = 20 × 1.73205 ≈ 34.641 মিটার!' },
+  { q: 'একটি মিনারের উচ্চতা 26 মিটার এবং ভূতলের একটি বিন্দুতে শীর্ষের উন্নতি কোণ 30° হলে মিনার থেকে ওই বিন্দুর দূরত্ব কত মিটার? (অনু. ১০, প্রশ্ন ৫ — ২ দশমিক স্থান পর্যন্ত)', ans: 45.03, tol: 0.05, unit: 'মিটার', hint: 'tan 30° = 26/x ⇒ 1/√3 = 26/x ⇒ x = 26√3 ≈ 45.033 মিটার!' }
+], 'solve', 'টাওয়ার ও গাছ গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'একটি দণ্ডের দৈর্ঘ্যের বর্গ তার ছায়ার দৈর্ঘ্যের বর্গের এক তৃতীয়াংশ (h² = x²/3) হলে ছায়ার প্রান্তবিন্দুতে সূর্যের উন্নতি কোণ কত? (অনু. ১০, প্রশ্ন ১)',
+    ['30°', '15°', '45°', '60°'],
+    'h²/x² = 1/3 ⇒ h/x = 1/√3 ⇒ tan θ = 1/√3 ⇒ θ = 30°!',
+    'উভয় পক্ষে বর্গমূল নাও: h/x = 1/√3!'
+  ],
+  [
+    'অনু. ১০, প্রশ্ন ২: সমকোণী △CBD-এ ∠B = 90°, ভূমি BD = 60 মি., এবং শীর্ষকোণ ∠BCD = 60°। তবে লম্ব BC = x এর মান কোনটি?',
+    ['60 / √3 মিটার', '60√3 মিটার', '60√2 মিটার', '√3 / 60 মিটার'],
+    'সাবধান! 60° কোণটি শীর্ষ C-তে দেওয়া আছে! এর বিপরীত বাহু BD = 60 এবং সন্নিহিত বাহু BC = x ⇒ tan 60° = 60/x ⇒ √3 = 60/x ⇒ x = 60/√3!',
+    '∠BCD = 60°-এর বিপরীত বাহু BD = 60 আর সন্নিহিত বাহু x!'
+  ],
+  [
+    'একটি গাছের উচ্চতা 105 মিটার এবং উন্নতি কোণ 60° হলে গাছের গোড়া থেকে বিন্দুটির দূরত্ব কত? (উদাহরণ ২)',
+    ['35√3 ≈ 60.62 মিটার', '105√3 ≈ 181.87 মিটার', '105 মিটার', '52.5 মিটার'],
+    'tan 60° = 105/x ⇒ x = 105/√3 = (105√3)/3 = 35√3 ≈ 60.62 মিটার!',
+    'x = 105 / √3-এর হর থেকে বর্গমূল তাড়াও!'
+  ]
+], 'quiz', 'পাঠ ২ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সমাধান (পৃ. ১৯৯ কাজ):</b> (ক) <span class="m">△ABD</span>-এ <span class="m">tan 60° = AB/20 ⇒ AB = 20√3 ≈ <b>34.64</b></span> মিটার। (খ) <span class="m">△ABC</span>-এ শীর্ষকোণ <span class="m">∠BAC = 60°</span> ⇒ এর বিপরীত বাহু <span class="m">BC</span> ও সন্নিহিত <span class="m">AB</span> ⇒ <span class="m">tan 60° = BC / AB ⇒ BC = AB·√3 = (20√3)·√3 = <b>60</b></span> মিটার!';
+  L.good();
+};
+</script>
+</body>
+</html>

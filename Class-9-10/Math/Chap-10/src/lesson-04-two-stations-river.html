@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: দুই অবস্থান, নদীর বিস্তার ও বেলুন সমস্যা — অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .m-tab {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .m-tab.on, .m-tab.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0891b2; }
+  .out-card {
+    background: #ecfeff; border: 1.5px solid #a5f3fc; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #164e63;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৪ · পৃ. ২০০–২০৩ · উদা. ৫ ও অনু. ৯–১১, ১৪</span>
+  <h1>দুই অবস্থান, নদীর বিস্তার ও বেলুন সমস্যা</h1>
+  <p>এসএসসি বোর্ড পরীক্ষার সবচেয়ে জনপ্রিয় সৃজনশীল হলো <b>“দুই অবস্থানের অঙ্ক”</b>: একটি মিনার বা নদীর এপার থেকে উন্নতি কোণ <span class="m">60°</span>; ওই স্থান থেকে <span class="m">d</span> মিটার পিছিয়ে গেলে উন্নতি কোণ <span class="m">30°</span> বা <span class="m">45°</span> হয়! মিনার বা টাওয়ারের কাছে এলে কোণ <b>বাড়ে</b> (<span class="m">60°</span>), আর দূরে সরে গেলে কোণ <b>কমে</b> (<span class="m">30°/45°</span>)।</p>
+
+  <div class="predict">
+    <b>🤔 জাদুর অনুমান (অনু. ১০, প্রশ্ন ১৪):</b> কোনো মিনার থেকে পিছিয়ে <span class="m">CD = 96</span> মিটার গেলে উন্নতি কোণ <span class="m">60°</span> থেকে <span class="m">30°</span> হয়। ত্রিভুজ <span class="m">△ACD</span>-এ <span class="m">∠ADC = 30°</span> এবং বহিঃস্থ <span class="m">∠ACB = 60°</span> ⇒ <span class="m">∠CAD</span> কত ডিগ্রি? আর এর ফলে <span class="m">AC</span>-এর দৈর্ঘ্য কত মিটার?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="pr30">∠CAD = 30° এবং সমদ্বিবাহু বলে AC = CD = 96 মি.!</button>
+      <button class="btn ghost" id="pr60">∠CAD = 60° এবং AC = 48 মি.</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#0e7490"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ দুই-অবস্থান ও নদীর বিস্তার সিমুলেটর</h2>
+  <p>কোণের জোড়া (<b><span class="m">60° → 30°</span></b> নাকি <b><span class="m">60° → 45°</span></b>) এবং পিছিয়ে যাওয়ার দূরত্ব <span class="m">d</span> পরিবর্তন করে দেখো—একসাথে উচ্চতা <span class="m">h</span> এবং কাছের দূরত্ব (নদীর প্রস্থ) <span class="m">x</span> কীভাবে নিখুঁতভাবে বের হয়!</p>
+
+  <div class="mode-tabs" id="stTabs">
+    <button class="m-tab on" data-m="60-30">60° → 30° (অনু. ৯, ১১, ১৪)</button>
+    <button class="m-tab" data-m="60-45">60° → 45° (উদা. ৫, অনু. ১০)</button>
+  </div>
+  <div class="sl-box">
+    <label><span>পিছিয়ে যাওয়ার দূরত্ব CD = d</span><b id="vD">32 মিটার</b></label>
+    <input id="slD" type="range" min="16" max="100" step="2" value="32">
+  </div>
+  <div class="lab-stage">
+    <svg id="twoSvg" viewBox="0 0 600 265" width="100%" aria-label="দুই অবস্থানে উন্নতি কোণ পরিবর্তন ল্যাব"></svg>
+  </div>
+  <div class="out-card" id="twoOut"></div>
+</section>
+
+<section>
+  <h2>২. দুইটি গোল্ডেন বোর্ড শর্টকাট (MCQ ও যাচাইয়ের জন্য!)</h2>
+  <ul>
+    <li><b>কেস ১ (<span class="m">60° → 30°</span>, দূরত্ব <span class="m">d</span>):</b> <span class="m">tan 60° = h/x ⇒ x = h/√3</span> এবং <span class="m">tan 30° = h/(x+d) ⇒ √3 h = h/√3 + d ⇒ 2h = d√3</span>।<br>
+    অতএব <b>নদীর প্রস্থ <span class="m">x = d / 2</span></b> এবং <b>উচ্চতা <span class="m">h = (d√3) / 2</span></b>! (পরীক্ষা করো: অনু. ১১-এ <span class="m">d = 32 ⇒ x = 16</span> মিটার এবং <span class="m">h = 16√3 ≈ 27.713</span> মিটার!)</li>
+    <li><b>কেস ২ (<span class="m">60° → 45°</span>, দূরত্ব <span class="m">d</span>):</b> <span class="m">x = h/√3</span> এবং <span class="m">h = x + d</span> ⇒ <b><span class="m">h = d√3 / (√3 − 1)</span></b>! (পরীক্ষা করো: উদা. ৫-এ <span class="m">d = 42 ⇒ h ≈ 99.37</span> মি.; অনু. ১০-এ <span class="m">d = 60 ⇒ h ≈ 141.962</span> মি.!)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ (পৃ. ৩৫১ উত্তর যাচাইকৃত)</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: পৃ. ২০২ কাজ (দুই কিলোমিটার পোস্টের মাঝে বেলুন!)</summary>
+    <p>দুই কিলোমিটার পোস্টের মধ্যবর্তী দূরত্ব <span class="m">1000</span> মিটার; বেলুনটি মাঝে থেকে দুদিকে <span class="m">30°</span> ও <span class="m">60°</span> অবনতি কোণ তৈরি করে। বাম অংশ <span class="m">x = h√3</span> ও ডান অংশ <span class="m">y = h/√3</span>। যোগ করে: <span class="m">h(√3 + 1/√3) = 1000 ⇒ (4/√3)h = 1000 ⇒ <b>h = 250√3 ≈ 433.01</b></span> মিটার!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ১ লাইনে বুঝিয়ে দাও—যখন দুটি উন্নতি কোণ <span class="m">30°</span> ও <span class="m">60°</span> দেওয়া থাকে, তখন কোন কোণটি মিনারের <b>কাছে</b> আর কোন কোণটি <b>দূরে</b> বসাতে হবে?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l4',
+  title: 'দুই অবস্থান, নদীর বিস্তার ও বেলুন সমস্যা',
+  tag: 'অধ্যায় ১০ · পাঠ ৪',
+  color: '#0891b2',
+  maxStars: 4,
+  next: 'lesson-05-broken-tree.html'
+});
+
+L.$('#pr30').onclick = () => {
+  L.$('#prOut').textContent = 'একদম দারুণ! বহিঃস্থ ∠ACB = ∠ADC + ∠CAD ⇒ 60° = 30° + ∠CAD ⇒ ∠CAD = 30°! ফলে △ACD সমদ্বিবাহু ⇒ AC = CD = 96 মি., এবং BC = AC·cos 60° = 48 মি.!';
+  L.good();
+  L.star('pred', 'সমদ্বিবাহু 30-60 অনুমান');
+};
+L.$('#pr60').onclick = () => {
+  L.$('#prOut').textContent = 'বহিঃস্থ কোণের উপপাদ্য দেখো: 60° = 30° + ∠CAD ⇒ ∠CAD = 30°!';
+};
+
+const twoSvg = L.$('#twoSvg'), slD = L.$('#slD');
+let mode = '60-30', mvs = 0;
+
+function drawTwo() {
+  const d = +slD.value;
+  L.$('#vD').textContent = L.BN(d) + ' মিটার';
+  const sq3 = Math.sqrt(3);
+  let h, x, farAng;
+  if (mode === '60-30') {
+    farAng = 30;
+    x = d / 2;
+    h = (d * sq3) / 2;
+  } else {
+    farAng = 45;
+    h = (d * sq3) / (sq3 - 1);
+    x = h / sq3;
+  }
+
+  const Bx = 480, By = 222;
+  const totalBase = x + d;
+  const sc = Math.min(390 / totalBase, 165 / h);
+  const Ay = By - h * sc;
+  const Cx = Bx - x * sc;
+  const Dx = Bx - totalBase * sc;
+
+  let s = `<rect x="0" y="0" width="600" height="265" fill="#f8fafc" rx="14"/>`;
+  /* River water highlight on BC */
+  s += `<rect x="${Cx}" y="${By}" width="${Bx-Cx}" height="10" fill="#38bdf8" rx="3"/>`;
+  s += `<line x1="40" y1="${By}" x2="560" y2="${By}" stroke="#64748b" stroke-width="2"/>`;
+  s += `<line x1="${Bx}" y1="${By}" x2="${Bx}" y2="${Ay}" stroke="#0e7490" stroke-width="5.5" stroke-linecap="round"/>`;
+  s += `<line x1="${Cx}" y1="${By}" x2="${Bx}" y2="${Ay}" stroke="#dc2626" stroke-width="2.8"/>`;
+  s += `<line x1="${Dx}" y1="${By}" x2="${Bx}" y2="${Ay}" stroke="#2563eb" stroke-width="2.8"/>`;
+  s += `<rect x="${Bx-13}" y="${By-13}" width="13" height="13" fill="none" stroke="#475569" stroke-width="2"/>`;
+
+  s += `<text x="${Bx-4}" y="${Ay-10}" font-family="Fredoka" font-size="15" font-weight="700">A</text>`;
+  s += `<text x="${Bx+8}" y="${By+18}" font-family="Fredoka" font-size="15" font-weight="700">B</text>`;
+  s += `<text x="${Cx-4}" y="${By+24}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">C</text>`;
+  s += `<text x="${Dx-6}" y="${By+24}" font-family="Fredoka" font-size="15" font-weight="700" fill="#2563eb">D</text>`;
+
+  s += `<text x="${Bx+12}" y="${(By+Ay)/2}" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#0e7490">h = ${L.BN(h.toFixed(2))} মি.</text>`;
+  s += `<text x="${(Cx+Bx)/2}" y="${By+26}" text-anchor="middle" font-family="Hind Siliguri" font-size="13.5" font-weight="700" fill="#0284c7">x = ${L.BN(x.toFixed(2))}</text>`;
+  s += `<text x="${(Dx+Cx)/2}" y="${By+26}" text-anchor="middle" font-family="Hind Siliguri" font-size="13.5" font-weight="700" fill="#475569">d = ${L.BN(d)} মি.</text>`;
+  s += `<text x="${Cx+12}" y="${By-10}" font-family="Fredoka" font-size="14" font-weight="700" fill="#dc2626">60°</text>`;
+  s += `<text x="${Dx+22}" y="${By-8}" font-family="Fredoka" font-size="14" font-weight="700" fill="#2563eb">${L.BN(farAng)}°</text>`;
+
+  twoSvg.innerHTML = s;
+  L.$('#twoOut').innerHTML = `<b>উচ্চতা h = ${L.BN(h.toFixed(3))} মিটার</b> · <b>কাছের দূরত্ব (নদীর প্রস্থ) x = ${L.BN(x.toFixed(3))} মিটার</b>।`;
+}
+
+document.querySelectorAll('#stTabs .m-tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#stTabs .m-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    mode = btn.dataset.m;
+    drawTwo(); mvs++;
+    if (mvs >= 3) L.star('twoLab', 'দুই-অবস্থান সিমুলেটর');
+  };
+});
+slD.addEventListener('input', () => { drawTwo(); mvs++; if (mvs >= 3) L.star('twoLab', 'দুই-অবস্থান সিমুলেটর'); });
+drawTwo();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'নদীর তীরে দাঁড়িয়ে টাওয়ারের উন্নতি কোণ 60°; 32 মিটার পিছিয়ে গেলে উন্নতি কোণ 30° হয়। নদীর বিস্তার (প্রস্থ) কত মিটার? (অনু. ১০, প্রশ্ন ১১)', ans: 16, unit: 'মিটার', hint: '60°→30° শর্টকাট: নদীর বিস্তার x = d/2 = 32/2 = 16 মিটার!' },
+  { q: 'স্তম্ভের শীর্ষের উন্নতি কোণ 60°; ওই স্থান থেকে 25 মিটার পিছিয়ে গেলে উন্নতি কোণ 30° হয়। স্তম্ভটির উচ্চতা কত মিটার? (অনু. ১০, প্রশ্ন ৯ — ২ দশমিক স্থান পর্যন্ত)', ans: 21.65, tol: 0.05, unit: 'মিটার', hint: 'h = (d√3)/2 = (25 × 1.73205)/2 ≈ 21.651 মিটার!' }
+], 'solve', 'দুই-অবস্থান গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'কোনো স্থান থেকে একটি মিনারের দিকে 60 মিটার এগিয়ে আসলে উন্নতি কোণ 45° থেকে 60° হয়। মিনারটির উচ্চতা কত? (অনু. ১০, প্রশ্ন ১০)',
+    ['141.962 মিটার (প্রায়)', '99.373 মিটার', '51.962 মিটার', '120 মিটার'],
+    'h = 60√3 / (√3 − 1) = 60√3(√3 + 1) / 2 = 30(3 + √3) ≈ 141.962 মিটার! (পৃ. ৩৫১ উত্তর ✓)',
+    'h = d√3 / (√3 − 1) সূত্রে d = 60 বসাও।'
+  ],
+  [
+    'অনু. ১০, প্রশ্ন ১৪: চিত্রে CD = 96 মিটার, ∠ACB = 60°, ∠ADB = 30° হলে BC-এর দৈর্ঘ্য কত মিটার?',
+    ['48 মিটার', '96 মিটার', '32 মিটার', '48√3 মিটার'],
+    '60° ও 30° হলে BC = CD / 2 = 96 / 2 = 48 মিটার!',
+    'সমদ্বিবাহু △ACD-এ AC = 96 এবং সমকোণী △ABC-এ BC = AC cos 60°!'
+  ],
+  [
+    'উদাহরণ ৫ অনুযায়ী 42 মিটার পিছিয়ে গেলে উন্নতি কোণ 60° থেকে 45° হয়। দালানের উচ্চতা কত?',
+    ['99.37 মিটার (প্রায়)', '72.75 মিটার', '42 মিটার', '21√3 মিটার'],
+    'h = 42√3 / (√3 − 1) ≈ 99.373 মিটার!',
+    'উদাহরণ ৫ (পৃ. ২০১)-এর সূত্র দেখো।'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সহজ নিয়ম:</b> কোনো উঁচু মিনারের যত <b>কাছে</b> যাবে, চূড়া দেখতে মাথা তত বেশি <b>ওপরে</b> তুলতে হবে—তাই বড় কোণ (<span class="m">60°</span>) সবসময় মিনারের <b>কাছে</b>, আর ছোট কোণ (<span class="m">30°</span> বা <span class="m">45°</span>) সবসময় <b>দূরে</b> বসবে!';
+  L.good();
+};
+</script>
+</body>
+</html>

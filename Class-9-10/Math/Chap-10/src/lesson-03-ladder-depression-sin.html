@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: মই, খুঁটি ও অবনতি কোণ (sin θ ও cos θ) — অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .sl-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0891b2; }
+  .ang-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .a-btn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    padding: 7px 14px; border-radius: 12px; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .a-btn.on, .a-btn.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+  .out-card {
+    background: #ecfeff; border: 1.5px solid #a5f3fc; border-radius: 15px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #164e63;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="tag">পাঠ ৩ · পৃ. ২০০ · উদাহরণ ৩–৪ ও অনু. ৭–৮</span>
+  <h1>মই, খুঁটি ও অবনতি কোণ (<span class="m">sin θ</span> ও <span class="m">cos θ</span>)</h1>
+  <p>কোনো দেওয়ালের সাথে হেলানো <b>মই</b>, হেলে পড়া গাছে ঠেস দেওয়া <b>খুঁটি</b>, অথবা ঘুড়ির <b>সুতা</b>—এসব হলো সমকোণী ত্রিভুজের <b>অতিভুজ (Hypotenuse)</b>! যখনই প্রশ্নে অতিভুজ থাকে, তখন <span class="m">tan θ</span> নয়—ব্যবহার করতে হয় <b><span class="m">sin θ = লম্ব/অতিভুজ</span></b> অথবা <b><span class="m">cos θ = ভূমি/অতিভুজ</span></b>!</p>
+
+  <div class="predict">
+    <b>🤔 চটপট অনুমান:</b> <span class="m">16</span> মিটার দীর্ঘ একটি মই দেওয়ালের সাথে হেলিয়ে রাখলে তা ভূমির সাথে <span class="m">60°</span> কোণ উৎপন্ন করে (নমুনা সৃজনশীল ৫খ)। মইটি মাটি থেকে দেওয়ালের কত মিটার উঁচুতে স্পর্শ করেছে তা বের করতে কোন অনুপাত লাগবে?
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="prSin">sin 60° = উচ্চতা / 16 (লম্ব ও অতিভুজ!)</button>
+      <button class="btn ghost" id="prTan">tan 60° = উচ্চতা / 16</button>
+    </div>
+    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#0e7490"></p>
+  </div>
+</section>
+
+<section>
+  <h2>১. লাইভ মই ও দেওয়াল ল্যাব (sin θ ও cos θ একসাথে!)</h2>
+  <p>মইয়ের দৈর্ঘ্য <span class="m">L</span> এবং ভূমির সাথে কোণ <span class="m">θ</span> পরিবর্তন করে দেখো—মই কত উঁচুতে পৌঁছেছে (<b><span class="m">h = L sin θ</span></b>) এবং দেওয়ালের গোড়া থেকে কত দূরে আছে (<b><span class="m">d = L cos θ</span></b>)!</p>
+
+  <div class="ang-row" id="ldBtns">
+    <button class="a-btn" data-t="30">θ = 30°</button>
+    <button class="a-btn on" data-t="45">θ = 45° (উদা. ৩)</button>
+    <button class="a-btn" data-t="60">θ = 60° (নমুনা ৫খ)</button>
+  </div>
+  <div class="sl-box">
+    <label><span>মইয়ের দৈর্ঘ্য L (অতিভুজ)</span><b id="vL">18 মিটার</b></label>
+    <input id="slL" type="range" min="6" max="24" step="2" value="18">
+  </div>
+  <div class="lab-stage">
+    <svg id="ladSvg" viewBox="0 0 600 265" width="100%" aria-label="দেওয়ালে হেলানো মই ল্যাব"></svg>
+  </div>
+  <div class="out-card" id="ladOut"></div>
+</section>
+
+<section>
+  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫১ উত্তর যাচাইকৃত)</h2>
+  <div id="solveBox"></div>
+  <div id="quizBox" style="margin-top:16px"></div>
+
+  <details class="bridge">
+    <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: পদার্থবিজ্ঞানে ভেক্টর উপাংশ (L cos θ ও L sin θ)</summary>
+    <p>তুমি এইমাত্র যা দেখলে—অতিভুজ <span class="m">L</span>-এর উল্লম্ব অংশ <span class="m">L sin θ</span> এবং অনুভূমিক অংশ <span class="m">L cos θ</span>—এটিই উচ্চতর পদার্থবিজ্ঞানে বল, বেগ ও সরণের <b>লম্ব উপাংশ বিভাজন</b> (<span class="m">Fₓ = F cos θ, Fᵧ = F sin θ</span>)!</p>
+  </details>
+
+  <div class="teach">
+    <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> পৃষ্ঠা ২০০-এর উদাহরণ ৪ বন্ধুকে বুঝিয়ে দাও: গাছের গোড়া থেকে <span class="m">7</span> মিটার উঁচুতে খুঁটি ঠেস দেওয়া হলো এবং মাটিতে খুঁটির স্পর্শবিন্দুর অবনতি কোণ <span class="m">30°</span> হলে খুঁটিটির দৈর্ঘ্য ঠিক দ্বিগুণ (<span class="m">14</span> মিটার) কেন হলো?
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({
+  id: 'l3',
+  title: 'মই, খুঁটি ও অবনতি কোণ (sin θ ও cos θ)',
+  tag: 'অধ্যায় ১০ · পাঠ ৩',
+  color: '#0891b2',
+  maxStars: 4,
+  next: 'lesson-04-two-stations-river.html'
+});
+
+L.$('#prSin').onclick = () => {
+  L.$('#prOut').textContent = 'একদম সঠিক! মই = অতিভুজ (16 মি.), দেওয়াল = লম্ব (h) ⇒ sin 60° = h/16 ⇒ h = 16 × (√3/2) = 8√3 ≈ 13.86 মিটার!';
+  L.good();
+  L.star('pred', 'অনুপাত নির্বাচন অনুমান');
+};
+L.$('#prTan').onclick = () => {
+  L.$('#prOut').textContent = '16 মিটার হলো মইয়ের দৈর্ঘ্য (অতিভুজ), ভূমি নয়! লম্ব ও অতিভুজের অনুপাত হলো sin θ!';
+};
+
+const ladSvg = L.$('#ladSvg'), slL = L.$('#slL');
+let lt = 45, mv = 0;
+
+function drawLad() {
+  const len = +slL.value, rad = lt * Math.PI / 180;
+  const h = len * Math.sin(rad), d = len * Math.cos(rad);
+  L.$('#vL').textContent = L.BN(len) + ' মিটার';
+
+  const Bx = 435, By = 225, Rpx = 185;
+  const hPx = Rpx * Math.sin(rad), dPx = Rpx * Math.cos(rad);
+  const Ax = Bx, Ay = By - hPx;
+  const Cx = Bx - dPx, Cy = By;
+
+  let s = `<rect x="0" y="0" width="600" height="265" fill="#f8fafc" rx="14"/>`;
+  /* Wall */
+  s += `<rect x="${Bx}" y="25" width="42" height="${By-25}" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>`;
+  s += `<line x1="60" y1="${By}" x2="540" y2="${By}" stroke="#475569" stroke-width="2.5"/>`;
+  /* Ladder */
+  s += `<line x1="${Cx}" y1="${Cy}" x2="${Ax}" y2="${Ay}" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>`;
+  s += `<line x1="${Bx}" y1="${By}" x2="${Ax}" y2="${Ay}" stroke="#0891b2" stroke-width="3.5"/>`;
+  s += `<line x1="${Cx}" y1="${Cy}" x2="${Bx}" y2="${By}" stroke="#2563eb" stroke-width="3.5"/>`;
+  s += `<rect x="${Bx-13}" y="${By-13}" width="13" height="13" fill="none" stroke="#475569" stroke-width="2"/>`;
+
+  s += `<text x="${(Cx+Ax)/2 - 58}" y="${(Cy+Ay)/2 - 8}" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#b45309">মই L = ${L.BN(len)} মি.</text>`;
+  s += `<text x="${Bx+50}" y="${(By+Ay)/2}" font-family="Hind Siliguri" font-size="14.5" font-weight="700" fill="#0e7490">উচ্চতা h = ${L.BN(h.toFixed(2))} মি.</text>`;
+  s += `<text x="${(Cx+Bx)/2}" y="${By+24}" text-anchor="middle" font-family="Hind Siliguri" font-size="14" font-weight="700" fill="#2563eb">দূরত্ব d = ${L.BN(d.toFixed(2))} মি.</text>`;
+  s += `<text x="${Cx+22}" y="${Cy-10}" font-family="Fredoka" font-size="15" font-weight="700" fill="#dc2626">${L.BN(lt)}°</text>`;
+
+  ladSvg.innerHTML = s;
+  L.$('#ladOut').innerHTML = `<b>উচ্চতা h = L · sin ${L.BN(lt)}° = ${L.BN(h.toFixed(3))} মিটার</b> · <b>ভূমি d = L · cos ${L.BN(lt)}° = ${L.BN(d.toFixed(3))} মিটার</b>।`;
+}
+
+document.querySelectorAll('#ldBtns .a-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#ldBtns .a-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    lt = +btn.dataset.t;
+    drawLad(); mv++;
+    if (mv >= 3) L.star('ladLab', 'মই ও দেওয়াল ল্যাব');
+  };
+});
+slL.addEventListener('input', () => { drawLad(); mv++; if (mv >= 3) L.star('ladLab', 'মই ও দেওয়াল ল্যাব'); });
+drawLad();
+
+L.solve(L.$('#solveBox'), [
+  { q: 'একটি ঘরের ছাদের কোনো বিন্দুতে ওই বিন্দু থেকে 20 মিটার দূরের ভূতলস্থ একটি বিন্দুর অবনতি কোণ 30° হলে ঘরটির উচ্চতা কত মিটার? (অনু. ১০, প্রশ্ন ৮)', ans: 10, unit: 'মিটার', hint: 'ছাদের বিন্দু থেকে ভূতলস্থ বিন্দুর সরাসরি দূরত্ব (অতিভুজ) = 20 মি.! sin 30° = h/20 ⇒ h = 20 × ½ = 10!' },
+  { q: '18 মিটার দৈর্ঘ্যের একটি মই ভূমির সাথে 45° কোণ উৎপন্ন করে দেওয়ালের ছাদ স্পর্শ করে। দেওয়ালটির উচ্চতা কত মিটার? (অনু. ১০, প্রশ্ন ৭ — ২ দশমিক স্থান পর্যন্ত)', ans: 12.73, tol: 0.05, unit: 'মিটার', hint: 'sin 45° = h/18 ⇒ h = 18/√2 = 9√2 ≈ 12.728 মিটার!' }
+], 'solve', 'মই ও অবনতি গণনা');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা MCQ ৩: সমকোণী △ABC-তে ∠B = 90°, অতিভুজ AC = 8 মিটার এবং ∠ACB = 60° হলে ভূমি BC-এর দৈর্ঘ্য কত?',
+    ['4 মিটার', '4√3 মিটার', '4√2 মিটার', '4/√3 মিটার'],
+    'cos 60° = BC / AC ⇒ 1/2 = BC / 8 ⇒ BC = 4 মিটার!',
+    'ভূমি BC ও অতিভুজ AC-এর অনুপাত হলো cos 60° = 1/2!'
+  ],
+  [
+    'একই চিত্রে (AC = 8 মি., ∠ACB = 60°) লম্ব AB-এর দৈর্ঘ্য কত? (নমুনা MCQ ৪)',
+    ['4√3 মিটার', '4 মিটার', '4√2 মিটার', '4/√3 মিটার'],
+    'sin 60° = AB / 8 ⇒ √3/2 = AB / 8 ⇒ AB = 4√3 মিটার!',
+    'sin 60° = √3/2 ব্যবহার করো।'
+  ],
+  [
+    '3 মিটার দীর্ঘ একটি মই ভূমির সাথে 60° কোণ করে দেওয়ালের শীর্ষ স্পর্শ করলে দেওয়ালটির উচ্চতা কত? (নমুনা সংক্ষিপ্ত ৬গ)',
+    ['(3√3)/2 ≈ 2.60 মিটার', '1.5 মিটার', '3√3 মিটার', '3/√2 মিটার'],
+    'sin 60° = h / 3 ⇒ h = 3 × (√3/2) = (3√3)/2 ≈ 2.598 মিটার!',
+    'h = L sin 60°।'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজ');
+
+L.$('#teachBtn').onclick = () => {
+  L.$('#teachOut').innerHTML = '<b>সঠিক ব্যাখ্যা:</b> একান্তর কোণ হিসেবে মাটিতে উন্নতি কোণও <span class="m">30°</span>। আমরা জানি <span class="m">sin 30° = 1/2</span> (অর্থাৎ অতিভুজ সবসময় <span class="m">30°</span> কোণের বিপরীত বাহুর ঠিক <b>২ গুণ</b>!)। তাই <span class="m">7</span> মিটার উঁচুতে ঠেস দিলে খুঁটিটির দৈর্ঘ্য = <span class="m">2 × 7 = <b>14</b></span> মিটার!';
+  L.good();
+};
+</script>
+</body>
+</html>
