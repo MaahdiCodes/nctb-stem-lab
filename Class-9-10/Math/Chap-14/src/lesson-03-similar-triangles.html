@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সদৃশ ত্রিভুজ — AAA, SSS ও SAS (উপপাদ্য ৩২–৩৪) — অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #e11d48; }
+  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .tbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .tbtn.on, .tbtn.on:hover:not(:disabled) {
+    background: #ffe4e6; border-color: #e11d48; color: #9f1239;
+  }
+  .thm-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .thm-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 15px; padding: 13px; font-size: 14.5px; }
+  .thm-card h4 { margin: 0 0 5px; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #be123c; }
+  @media (max-width: 680px) { .thm-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. সদৃশকোণী হলেই কি সদৃশ হয়? — আয়ত ও বর্গের বিখ্যাত ফাঁদ! (পৃ. ২৭১–২৭২)</h2>
+    <p>সমান সংখ্যক বাহুবিশিষ্ট দুটি বহুভুজ <b>সদৃশ (Similar)</b> হওয়ার জন্য ২টি শর্তই মানতে হয়: (১) অনুরূপ কোণগুলো সমান (<b>সদৃশকোণী</b>), এবং (২) অনুরূপ বাহুগুলোর অনুপাত সমান।</p>
+    <div class="callout">
+      <b>⚠️ সাবধান — চতুর্ভুজ বনাম ত্রিভুজ!</b><br>
+      • একটি <b>আয়ত</b> (<span class="m">6 × 4</span>) ও একটি <b>বর্গ</b> (<span class="m">4 × 4</span>)-এর সব কোণই <span class="m">90°</span> (তাই তারা <b>সদৃশকোণী</b>), কিন্তু বাহুর অনুপাত <span class="m">6/4 ≠ 4/4</span> — তাই তারা <b>সদৃশ নয়!</b><br>
+      • কিন্তু <b>ত্রিভুজের ক্ষেত্রে</b> একটা জাদু আছে: দুটি ত্রিভুজ সদৃশকোণী হলেই তারা <b>অবশ্যই সদৃশ</b> হয় (উপপাদ্য ৩২)! আর বাহু সমানুপাতিক হলেই কোণ সমান হয় (উপপাদ্য ৩৩)!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: সদৃশ জুম মেশিন ও আয়ত-বর্গ তুলনা (উপ. ৩২–৩৪, পৃ. ২৭২–২৭৫)</h2>
+    <p>স্কেল ফ্যাক্টর <span class="m">k</span> বদলে দেখো কীভাবে <span class="m">ΔABC</span> বড়-ছোট হয় অথচ তিনটি কোণ (<span class="m">53°, 90°, 37°</span>) এক চুলও বদলায় না! তারপর <b>“📦 আয়ত বনাম বর্গ ফাঁদ”</b> মোডে চাপ দিয়ে পার্থক্যটা চাক্ষুষ দেখো!</p>
+
+    <div class="tab-bar" id="simTabs">
+      <button class="tbtn on" data-m="tri" type="button">🔺 সদৃশ ত্রিভুজ জুম (AAA / SSS / SAS)</button>
+      <button class="tbtn" data-m="quad" type="button">📦 আয়ত বনাম বর্গ (কেন সদৃশ নয়?)</button>
+    </div>
+
+    <div class="ctrl-row" id="zoomRow">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#881337">জুম স্কেল <span class="m">k</span> = <b id="vK">1.5×</b></label>
+      <input id="slK" type="range" min="0.6" max="2.0" step="0.1" value="1.5">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="simSvg" viewBox="0 0 680 275" width="100%" aria-label="সদৃশ ত্রিভুজ ও বহুভুজ জুম ল্যাব"></svg>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">জুম স্কেল k বদলাও এবং আয়ত-বর্গ ফাঁদ মোডটি দেখো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. সদৃশতার ৩টি প্রধান উপপাদ্য (উপপাদ্য ৩২, ৩৩, ৩৪ — পৃ. ২৭২–২৭৫)</h2>
+    <div class="thm-grid">
+      <div class="thm-card">
+        <h4>📐 উপপাদ্য ৩২ (AAA সদৃশতা)</h4>
+        <p style="margin:0">দুটি ত্রিভুজ সদৃশকোণী (<span class="m">∠A=∠D, ∠B=∠E, ∠C=∠F</span>) হলে এদের অনুরূপ বাহুগুলো সমানুপাতিক: <span class="m">AB/DE = AC/DF = BC/EF</span>। (আসলে ২টি কোণ সমান হলেই ৩য় কোণ স্বয়ংক্রিয়ভাবে সমান হয়!)</p>
+      </div>
+      <div class="thm-card">
+        <h4>📏 উপপাদ্য ৩৩ (SSS সদৃশতা)</h4>
+        <p style="margin:0">দুটি ত্রিভুজের বাহুগুলো সমানুপাতিক (<span class="m">AB/DE = AC/DF = BC/EF</span>) হলে অনুরূপ বাহুর বিপরীত কোণগুলো পরস্পর সমান হয় (<span class="m">∠A=∠D, ∠B=∠E, ∠C=∠F</span>)।</p>
+      </div>
+      <div class="thm-card">
+        <h4>🧭 উপপাদ্য ৩৪ (SAS সদৃশতা)</h4>
+        <p style="margin:0">একটি কোণ অপরটির সমান (<span class="m">∠A = ∠D</span>) এবং ওই সমান কোণ সংলগ্ন বাহুগুলো সমানুপাতিক (<span class="m">AB/DE = AC/DF</span>) হলে ত্রিভুজদ্বয় সদৃশ!</p>
+      </div>
+    </div>
+    <p style="margin-top:12px"><b>💡 প্রমাণের সাধারণ কৌশল (তিনটিতেই একই!):</b> বড় ত্রিভুজ <span class="m">ΔABC</span>-এর বাহু <span class="m">AB</span> ও <span class="m">AC</span> থেকে ছোট ত্রিভুজের সমান করে <span class="m">AP = DE</span> এবং <span class="m">AQ = DF</span> কেটে নাও → <span class="m">ΔAPQ ≅ ΔDEF</span> এবং <span class="m">PQ ∥ BC</span> দেখালেই থ্যালেস উপপাদ্যে প্রমাণ শেষ!</p>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৪.২)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: সদৃশতা শর্ত</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ত্রিকোণমিতি আসলে সদৃশ ত্রিভুজ!</summary>
+      <p>অধ্যায় ৯-এ আমরা বলেছিলাম সমকোণী ত্রিভুজের আকার যাই হোক না কেন, নির্দিষ্ট কোণ <span class="m">θ</span>-এর জন্য <span class="m">sin θ = লম্ব/অতিভুজ</span> সর্বদা ধ্রুবক! কেন? ঠিক এই <b>উপপাদ্য ৩২ (AAA সদৃশতা)</b>-এর কারণে! একই সূক্ষ্মকোণ <span class="m">θ</span> বিশিষ্ট সব সমকোণী ত্রিভুজ সদৃশকোণী, তাই তাদের বাহুর অনুপাত চিরস্থির!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: সব বর্গ সদৃশ, কিন্তু সব আয়ত নয় কেন?</h3>
+      <p>তোমার বন্ধুকে এক-দুই লাইনে বোঝাও—কেন যেকোনো দুটি বর্গ সর্বদা সদৃশ, কিন্তু যেকোনো দুটি আয়ত সবসময় সদৃশ হয় না?</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: দুটি বর্গের সব কোণ ৯০° এবং বাহুগুলোর অনুপাত সর্বদা সমান, কিন্তু আয়তের দৈর্ঘ্য-প্রস্থের অনুপাত ভিন্ন হতে পারে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সদৃশ ত্রিভুজ: AAA, SSS ও SAS (উপপাদ্য ৩২–৩৪)',
+  tag: 'অধ্যায় ১৪ · পাঠ ৩',
+  color: '#e11d48',
+  maxStars: 4,
+  prev: { href: 'lesson-02-angle-bisector.html', label: 'পাঠ ২: কোণের সমদ্বিখণ্ডক' },
+  next: { href: 'lesson-04-area-ratio-division.html', label: 'পাঠ ৪: ক্ষেত্রফল ও অন্তর্বিভক্তি' }
+});
+
+const svg = L.$('#simSvg');
+const slK = L.$('#slK'), vK = L.$('#vK'), zoomRow = L.$('#zoomRow'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let mode = 'tri', changedK = false, sawQuad = false;
+
+function checkStar(){
+  if (changedK && sawQuad) {
+    L.star('lab', 'সদৃশ ত্রিভুজ ও আয়ত-বর্গ পার্থক্য আয়ত্ত!');
+    hintEl.textContent = '★ চমৎকার! তুমি স্কেল-জুম ও সদৃশকোণী-বনাম-সদৃশের পার্থক্য দেখেছ!';
+  }
+}
+
+function drawSim(){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 275, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'tri') {
+    const k = +slK.value;
+    vK.textContent = k.toFixed(1) + '×';
+    // Base 3-4-5 right triangle (scaled by 24px)
+    const u = 24;
+    const x1 = 68, y1 = 224;
+    const w1 = 4 * u, h1 = 3 * u;
+    el('polygon', { points: `${x1},${y1} ${x1+w1},${y1} ${x1},${y1-h1}`, fill: '#ffe4e6', stroke: '#be123c', 'stroke-width': 2.5 }, svg);
+    el('rect', { x: x1, y: y1 - 12, width: 12, height: 12, fill: 'none', stroke: '#be123c', 'stroke-width': 1.6 }, svg);
+
+    const lbl1 = [
+      { x: x1 - 14, y: y1 - h1/2, t: '3' },
+      { x: x1 + w1/2, y: y1 + 18, t: '4' },
+      { x: x1 + w1/2 + 12, y: y1 - h1/2 - 6, t: '5' },
+      { x: x1 + w1 - 24, y: y1 - 6, t: '37°', c: '#0284c7' },
+      { x: x1 + 6, y: y1 - h1 + 26, t: '53°', c: '#059669' },
+      { x: x1 + w1/2, y: y1 + 38, t: 'ΔDEF (মূল)', c: '#334155' }
+    ];
+    lbl1.forEach(o => {
+      const tx = el('text', { x: o.x, y: o.y, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: o.c || '#be123c' }, svg);
+      tx.textContent = o.t;
+    });
+
+    // Scaled triangle ΔABC
+    const x2 = 280, y2 = 224;
+    const w2 = 4 * u * k, h2 = 3 * u * k;
+    el('polygon', { points: `${x2},${y2} ${x2+w2},${y2} ${x2},${y2-h2}`, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2.5 }, svg);
+    el('rect', { x: x2, y: y2 - 12, width: 12, height: 12, fill: 'none', stroke: '#0284c7', 'stroke-width': 1.6 }, svg);
+
+    const lbl2 = [
+      { x: x2 - 22, y: y2 - h2/2, t: (3*k).toFixed(1) },
+      { x: x2 + w2/2, y: y2 + 18, t: (4*k).toFixed(1) },
+      { x: x2 + w2/2 + 16, y: y2 - h2/2 - 6, t: (5*k).toFixed(1) },
+      { x: x2 + w2 - 26, y: y2 - 6, t: '37°', c: '#0284c7' },
+      { x: x2 + 8, y: y2 - h2 + 26, t: '53°', c: '#059669' },
+      { x: x2 + w2/2, y: y2 + 38, t: `ΔABC (${k.toFixed(1)}× জুম)`, c: '#0369a1' }
+    ];
+    lbl2.forEach(o => {
+      const tx = el('text', { x: o.x, y: o.y, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: o.c || '#0369a1' }, svg);
+      tx.textContent = o.t;
+    });
+
+    const head = el('text', { x: 340, y: 28, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#065f46' }, svg);
+    head.textContent = `কোণ অপরিবর্তিত (90°, 53°, 37°) ও অনুপাত = ${(3*k).toFixed(1)}/3 = ${(4*k).toFixed(1)}/4 = ${(5*k).toFixed(1)}/5 = ${k.toFixed(1)} ✓`;
+  } else {
+    // Rectangle 6x4 vs Square 4x4
+    el('rect', { x: 75, y: 78, width: 192, height: 128, fill: '#ffe4e6', stroke: '#be123c', 'stroke-width': 2.6 }, svg);
+    el('rect', { x: 390, y: 78, width: 128, height: 128, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2.6 }, svg);
+    const items = [
+      { x: 171, y: 68, t: 'দৈর্ঘ্য = 6', c: '#be123c' },
+      { x: 56, y: 146, t: '4', c: '#be123c' },
+      { x: 171, y: 148, t: 'আয়ত ABCD (সব কোণ 90°)', c: '#881337' },
+      { x: 454, y: 68, t: 'বাহু = 4', c: '#0369a1' },
+      { x: 372, y: 146, t: '4', c: '#0369a1' },
+      { x: 454, y: 148, t: 'বর্গ PQRS (সব কোণ 90°)', c: '#075985' },
+      { x: 340, y: 34, t: 'সব কোণ সমান (সদৃশকোণী ✓), কিন্তু 6/4 = 1.5 ≠ 4/4 = 1.0!', c: '#dc2626' },
+      { x: 340, y: 244, t: '∴ আয়ত ও বর্গ সদৃশকোণী হলেও সদৃশ নয়! (ত্রিভুজে এমন কখনো হয় না!)', c: '#0f172a' }
+    ];
+    items.forEach(o => {
+      const tx = el('text', { x: o.x, y: o.y, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: o.c }, svg);
+      tx.textContent = o.t;
+    });
+  }
+}
+
+slK.addEventListener('input', () => { changedK = true; drawSim(); checkStar(); });
+L.$('#simTabs').addEventListener('click', e => {
+  const b = e.target.closest('.tbtn');
+  if (!b) return;
+  L.$('#simTabs').querySelectorAll('.tbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.m;
+  zoomRow.style.display = mode === 'tri' ? 'flex' : 'none';
+  if (mode === 'quad') sawQuad = true;
+  L.pop();
+  drawSim();
+  checkStar();
+});
+drawSim();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> <span class="m">ΔABC</span> ও <span class="m">ΔDEF</span> সদৃশ। <span class="m">AB = 6, DE = 9</span> এবং <span class="m">BC = 8</span> হলে <span class="m">EF</span> কত সে.মি.?',
+    ans: 12,
+    hint: 'AB / DE = BC / EF ⇒ 6 / 9 = 8 / EF ⇒ 6 × EF = 72।',
+    exp: 'EF = (8 × 9) / 6 = 12 সে.মি.।'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ১৪.২ প্রশ্ন ৬: <span class="m">∠B = ∠D</span> এবং <span class="m">CD = 4·AB</span>। <span class="m">ΔABL</span> ও <span class="m">ΔCDL</span> সদৃশ। যদি <span class="m">BL = 3</span> সে.মি. হয়, তবে <span class="m">BD = BL + LD</span> কত সে.মি.?',
+    ans: 15,
+    hint: 'সদৃশ হওয়ায় LD / BL = CD / AB = 4 ⇒ LD = 4 × BL = 12। তাই BD = BL + 4·BL = 5·BL!',
+    exp: 'BD = 5 × BL = 5 × 3 = 15 সে.মি. (এইভাবেই BD = 5BL প্রমাণিত হয়!)।'
+  },
+  {
+    q: '<b>৩.</b> দুটি সদৃশকোণী ত্রিভুজের অনুরূপ বাহু <span class="m">AB = 10, DE = 15</span> এবং <span class="m">ΔABC</span>-এর উচ্চতা <span class="m">AM = 6</span> হলে <span class="m">ΔDEF</span>-এর উচ্চতা <span class="m">DN</span> কত? (অনু. ১৪.২ প্রশ্ন ৮)',
+    ans: 9,
+    hint: 'সদৃশ ত্রিভুজের উচ্চতার অনুপাত বাহুর অনুপাতের সমান: AM / DN = AB / DE ⇒ 6 / DN = 10 / 15।',
+    exp: 'DN = (6 × 15) / 10 = 9।'
+  }
+], 'solve', 'সদৃশ ত্রিভুজ অনুপাত দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নিচের কোন বক্তব্যটি সঠিক?',
+    ['দুটি সর্বসম ত্রিভুজ সর্বদা সদৃশ, কিন্তু দুটি সদৃশ ত্রিভুজ সর্বসম নাও হতে পারে', 'দুটি সদৃশ ত্রিভুজ সর্বদা সর্বসম', 'আয়ত ও বর্গ সর্বদা সদৃশ', 'দুটি সমকোণী ত্রিভুজ সর্বদা সদৃশ'],
+    'সঠিক! সর্বসমতা হলো স্কেল k = 1 বিশিষ্ট সদৃশতার বিশেষ রূপ।',
+    'সর্বসম মানে আকার ও আকৃতি উভয়ই সমান; সদৃশ মানে শুধু আকৃতি সমান (আকার বড়-ছোট হতে পারে)!'
+  ],
+  [
+    'সমকোণী ত্রিভুজের সমকৌণিক শীর্ষ থেকে অতিভুজের ওপর লম্ব আঁকলে উৎপন্ন দুটি ছোট ত্রিভুজ: (অনু. ১৪.২ প্রশ্ন ৫)',
+    ['পরস্পর সদৃশ এবং প্রত্যেকে মূল ত্রিভুজের সদৃশ', 'শুধু সমান ক্ষেত্রফলবিশিষ্ট', 'সর্বদা সর্বসম', 'কখনোই সদৃশ নয়'],
+    'সঠিক! প্রতিটি ছোট ত্রিভুজে একটি সমকোণ এবং মূল ত্রিভুজের সাথে একটি সাধারণ সূক্ষ্মকোণ থাকায় AAA শর্তে সবগুলো সদৃশ!',
+    'সমকোণ + সাধারণ সূক্ষ্মকোণ ⇒ ত্রিভুজগুলোর ৩টি কোণই সমান!'
+  ],
+  [
+    'দুটি ত্রিভুজের একটির দুটি কোণ অপরটির দুটি কোণের সমান হলে ত্রিভুজদ্বয় অবশ্যই:',
+    ['সদৃশ', 'সর্বসম', 'সমবাহু', 'সমদ্বিবাহু'],
+    'সঠিক! ২টি কোণ সমান হলে ৩য় কোণও (180° − সমষ্টি) সমান হয় ⇒ সদৃশকোণী ⇒ উপপাদ্য ৩২ মতে সদৃশ!',
+    'ত্রিভুজের তিন কোণের সমষ্টি ১৮০°—তাই ২টি কোণ সমান হলেই ৩য় কোণও সমান!'
+  ]
+], 'quiz', 'সদৃশতা শর্ত কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'বাহুর অনুপাত সমান হওয়ার শর্তটি উল্লেখ করে এক লাইনে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! যেকোনো দুটি বর্গের সব কোণ <span class="m">90°</span> এবং সব বাহুর অনুপাত সমান (<span class="m">a/b</span>), কিন্তু দুটি আয়তের দৈর্ঘ্য ও প্রস্থের অনুপাত ভিন্ন হতে পারে!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: ক্ষেত্রফল অনুপাত ও রেখাংশের অন্তর্বিভক্তি — অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #e11d48; }
+  .area-banner {
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px;
+    padding: 11px 14px; text-align: center; font: 700 15.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #9f1239; margin-top: 10px;
+  }
+  .ratio-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .rbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .rbtn.on, .rbtn.on:hover:not(:disabled) {
+    background: #ffe4e6; border-color: #e11d48; color: #9f1239;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. পিজ্জা ও ত্রিভুজের বড় ভুল: বাহু দ্বিগুণ হলে ক্ষেত্রফল দ্বিগুণ নয়—৪ গুণ!</h2>
+    <p>একটা ছোট ত্রিভুজাকার পরোটার প্রতিটি বাহুকে তুমি যদি <b>২ গুণ</b> বড় বানাও, তাহলে ভেতরে কয়টা ছোট পরোটা আঁটবে? ২টা? একদম না—ঠিক <b><span class="m">2² = 4</span>টা</b>! আর বাহু <b>৩ গুণ</b> করলে আঁটবে <b><span class="m">3² = 9</span>টা</b>!</p>
+    <div class="callout">
+      <b>উপপাদ্য ৩৫ (পৃ. ২৭৫):</b> দুটি সদৃশ ত্রিভুজক্ষেত্রের ক্ষেত্রফলদ্বয়ের অনুপাত এদের যেকোনো দুই অনুরূপ বাহুর ওপর অঙ্কিত বর্গক্ষেত্রের ক্ষেত্রফলদ্বয়ের অনুপাতের সমান:<br>
+      <b><span class="m">ΔABC / ΔDEF = AB² / DE² = BC² / EF² = AC² / DF²</span></b><br>
+      কারণ: ক্ষেত্রফল <span class="m">= ½ × ভূমি × উচ্চতা</span>। সদৃশ হলে ভূমিও <span class="m">k</span> গুণ হয়, উচ্চতাও <span class="m">k</span> গুণ হয় ⇒ ক্ষেত্রফল হয় <span class="m">k × k = <b>k²</b></span> গুণ!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব ১: <span class="m">k²</span> টাইল কাউন্টার (উপপাদ্য ৩৫, পৃ. ২৭৫)</h2>
+    <p>স্লাইডার ঘুরিয়ে বাহুর অনুপাত <span class="m">k = 1, 2, 3, 4</span> করো এবং গুনো—বড় ত্রিভুজের ভেতরে হুবহু কয়টি ছোট সদৃশ ত্রিভুজ এঁটে যায়!</p>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#881337">বাহুর অনুপাত <span class="m">k</span> = <b id="vK">৩</b></label>
+      <input id="slK" type="range" min="1" max="4" step="1" value="3">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="tileSvg" viewBox="0 0 680 255" width="100%" aria-label="সদৃশ ত্রিভুজের k বর্গ ক্ষেত্রফল টাইল"></svg>
+    </div>
+    <div class="area-banner" id="tileOut">বাহু 3 গুণ ⇒ ক্ষেত্রফল = 3² = 9 গুণ (১ + ৩ + ৫ = ৯টি ছোট ত্রিভুজ!)</div>
+  </section>
+
+  <section class="card">
+    <h2>৩. লাইভ ল্যাব ২: সম্পাদ্য ১২ — রেখাংশকে <span class="m">m : n</span> অনুপাতে অন্তর্বিভক্তি (পৃ. ২৭৬)</h2>
+    <p>স্কেল দিয়ে ভাগ না করে শুধু কম্পাস আর সমান্তরাল রেখা (থ্যালেস উপপাদ্য ২৮!) দিয়ে যেকোনো রেখাংশ <span class="m">AB</span>-কে নিখুঁত <span class="m">m : n</span> অনুপাতে ভাগ করা যায়! অনুপাত বেছে <b>“▶ ধাপে ধাপে আঁকো”</b> চালাও:</p>
+
+    <div class="ratio-btns" id="divBtns">
+      <button class="rbtn on" data-m="3" data-n="2" type="button">৩ : ২ (উদাহরণ ১: ৭ সে.মি.)</button>
+      <button class="rbtn" data-m="2" data-n="3" type="button">২ : ৩</button>
+      <button class="rbtn" data-m="4" data-n="3" type="button">৪ : ৩</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="constSvg" viewBox="0 0 680 265" width="100%" aria-label="সম্পাদ্য ১২ রেখাংশের অন্তর্বিভক্তি অঙ্কন"></svg>
+    </div>
+
+    <div class="row" style="justify-content:center;gap:10px;margin-top:10px">
+      <button class="btn" id="playConst" type="button">▶ ধাপে ধাপে আঁকো</button>
+      <button class="btn ghost" id="slowConst" type="button">🐢 ধীরগতিতে</button>
+    </div>
+    <div class="area-banner" id="constMsg">ধাপ ১: AB রেখাংশ নিই এবং A বিন্দুতে যেকোনো সূক্ষ্মকোণ ∠BAX আঁকি।</div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (উপপাদ্য ৩৫ ও অনুশীলনী ১৪.২)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: ক্ষেত্রফল ও অন্তর্বিভক্তি</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: স্কোয়ার-কিউব ল (Square-Cube Law)</summary>
+      <p>সদৃশ আকৃতির দৈর্ঘ্য <span class="m">k</span> গুণ হলে ক্ষেত্রফল হয় <span class="m">k²</span> গুণ (উপপাদ্য ৩৫!), আর ৩ডি আয়তন হয় <span class="m">k³</span> গুণ! এ কারণেই একটা পিঁপড়াকে যদি মানুষের সমান (<span class="m">k = 100</span> গুণ) বড় করা যেত, তার ওজন বাড়ত <span class="m">100³ = 10,00,000</span> গুণ, কিন্তু পায়ের হাড়ের প্রস্থচ্ছেদের ক্ষেত্রফল বাড়ত মাত্র <span class="m">100² = 10,000</span> গুণ—ফলে পিঁপড়াটি নিজের ওজনেই ভেঙে পড়ত!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">k</span> নয়, <span class="m">k²</span> কেন?</h3>
+      <p>দুটি সদৃশ ত্রিভুজের বাহুর অনুপাত <span class="m">3 : 4</span> হলে ক্ষেত্রফলের অনুপাত কেন <span class="m">3 : 4</span> না হয়ে <span class="m">9 : 16</span> হয়? নিজের ভাষায় বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ক্ষেত্রফলে ভূমি ও উচ্চতা দুটিই গুণ হয়, তাই অনুপাত দুবার গুণ হয়ে (3/4)×(3/4) = 9/16 হয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'ক্ষেত্রফল অনুপাত (উপ. ৩৫) ও রেখাংশ অন্তর্বিভক্তি (সম্পাদ্য ১২)',
+  tag: 'অধ্যায় ১৪ · পাঠ ৪',
+  color: '#e11d48',
+  maxStars: 4,
+  prev: { href: 'lesson-03-similar-triangles.html', label: 'পাঠ ৩: সদৃশ ত্রিভুজ' },
+  next: { href: 'lesson-05-line-symmetry.html', label: 'পাঠ ৫: রেখা প্রতিসমতা' }
+});
+
+const tileSvg = L.$('#tileSvg'), slK = L.$('#slK'), vK = L.$('#vK'), tileOut = L.$('#tileOut');
+const constSvg = L.$('#constSvg'), constMsg = L.$('#constMsg');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let didTile = false, didConst = false;
+function checkStar(){
+  if (didTile && didConst) L.star('lab', 'ক্ষেত্রফল বর্গ অনুপাত ও অন্তর্বিভক্তি অঙ্কন আয়ত্ত!');
+}
+
+function drawTiles(){
+  const k = +slK.value;
+  vK.textContent = L.BN(k);
+  tileSvg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 255, rx: 14, fill: '#f8fafc' }, tileSvg);
+
+  // Small reference triangle (unit = 1)
+  const ux = 50, uy = 44;
+  const rx = 105, ry = 190;
+  el('polygon', { points: `${rx},${ry-uy} ${rx-ux/2},${ry} ${rx+ux/2},${ry}`, fill: '#e11d48', stroke: '#881337', 'stroke-width': 2 }, tileSvg);
+  const rl = el('text', { x: rx, y: ry + 26, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#881337' }, tileSvg);
+  rl.textContent = 'মূল Δ (বাহু = 1, ক্ষেত্রফল = 1)';
+
+  // Big tiled triangle of side k
+  const bigBase = 210, bigH = 182;
+  const cx = 445, topY = 26;
+  const stepX = bigBase / k, stepY = bigH / k;
+  const palette = ['#fecdd3', '#fda4af', '#fb7185', '#f43f5e'];
+
+  for (let row = 0; row < k; row++) {
+    const yTop = topY + row * stepY, yBot = yTop + stepY;
+    const rowStartX = cx - (row + 1) * stepX / 2;
+    // Upright triangles (row + 1 of them)
+    for (let j = 0; j <= row; j++) {
+      const px = rowStartX + j * stepX;
+      el('polygon', {
+        points: `${px + stepX/2},${yTop} ${px},${yBot} ${px + stepX},${yBot}`,
+        fill: palette[row % palette.length], stroke: '#881337', 'stroke-width': 1.5
+      }, tileSvg);
+    }
+    // Inverted triangles (row of them)
+    for (let j = 0; j < row; j++) {
+      const px = rowStartX + (j + 0.5) * stepX;
+      el('polygon', {
+        points: `${px},${yTop} ${px + stepX},${yTop} ${px + stepX/2},${yBot}`,
+        fill: '#fff1f2', stroke: '#881337', 'stroke-width': 1.5
+      }, tileSvg);
+    }
+  }
+  const bl = el('text', { x: cx, y: topY + bigH + 26, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#be123c' }, tileSvg);
+  bl.textContent = `সদৃশ Δ (বাহু = ${k}, মোট ছোট ত্রিভুজ = ${k*k}টি!)`;
+
+  const odds = Array.from({ length: k }, (_, i) => 2 * i + 1).join(' + ');
+  tileOut.innerHTML = `বাহু <b>${L.BN(k)} গুণ</b> ⇒ ক্ষেত্রফল = <b>${k}² = ${L.BN(k*k)} গুণ</b> (${odds} = ${k*k}টি ছোট ত্রিভুজ!)`;
+}
+
+slK.addEventListener('input', () => { didTile = true; drawTiles(); checkStar(); });
+drawTiles();
+
+// Construction 12 animator
+let mVal = 3, nVal = 2, isSlow = false;
+const ch = M.choreo(() => isSlow);
+
+function drawConst(step){
+  constSvg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: '#f8fafc' }, constSvg);
+  const A = { x: 86, y: 215 }, B = { x: 560, y: 215 };
+  const total = mVal + nVal;
+  const ang = -34 * Math.PI / 180;
+  const segLen = 330 / total;
+  const E = { x: A.x + Math.cos(ang) * segLen * mVal, y: A.y + Math.sin(ang) * segLen * mVal };
+  const C = { x: A.x + Math.cos(ang) * segLen * total, y: A.y + Math.sin(ang) * segLen * total };
+  const X = { x: A.x + Math.cos(ang) * 380, y: A.y + Math.sin(ang) * 380 };
+  const D = { x: A.x + (B.x - A.x) * (mVal / total), y: A.y };
+
+  // Step 1: AB and ray AX
+  el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#0f172a', 'stroke-width': 3 }, constSvg);
+  if (step >= 1) {
+    el('line', { x1: A.x, y1: A.y, x2: X.x, y2: X.y, stroke: '#475569', 'stroke-width': 2 }, constSvg);
+    const tx = el('text', { x: X.x + 10, y: X.y, 'font-size': 14, 'font-weight': 700, fill: '#475569' }, constSvg);
+    tx.textContent = 'X';
+  }
+  // Step 2: Cut m and n parts along AX (compass arcs)
+  if (step >= 2) {
+    for (let i = 1; i <= total; i++) {
+      const px = A.x + Math.cos(ang) * segLen * i, py = A.y + Math.sin(ang) * segLen * i;
+      el('circle', { cx: px, cy: py, r: (i === mVal || i === total) ? 5.5 : 3.5, fill: i === mVal ? '#e11d48' : (i === total ? '#0284c7' : '#94a3b8') }, constSvg);
+    }
+    const te = el('text', { x: E.x - 14, y: E.y - 10, 'font-size': 15, 'font-weight': 700, fill: '#be123c' }, constSvg);
+    te.textContent = `E (m=${mVal})`;
+    const tc = el('text', { x: C.x - 10, y: C.y - 12, 'font-size': 15, 'font-weight': 700, fill: '#0284c7' }, constSvg);
+    tc.textContent = `C (m+n=${total})`;
+  }
+  // Step 3: Join B and C
+  if (step >= 3) {
+    el('line', { x1: C.x, y1: C.y, x2: B.x, y2: B.y, stroke: '#0284c7', 'stroke-width': 2.4 }, constSvg);
+  }
+  // Step 4: Draw ED || CB cutting AB at D
+  if (step >= 4) {
+    el('line', { x1: E.x, y1: E.y, x2: D.x, y2: D.y, stroke: '#e11d48', 'stroke-width': 3 }, constSvg);
+    el('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: '#059669', 'stroke-width': 4.5 }, constSvg);
+    el('circle', { cx: D.x, cy: D.y, r: 6.5, fill: '#e11d48' }, constSvg);
+    const td = el('text', { x: D.x, y: D.y + 24, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#be123c' }, constSvg);
+    td.textContent = 'D';
+    const res = el('text', { x: 340, y: 254, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#065f46' }, constSvg);
+    res.textContent = `যেহেতু ED ∥ CB, থ্যালেস মতে AD : DB = AE : EC = ${mVal} : ${nVal} ✓`;
+  }
+
+  // Endpoints A, B
+  [{ p: A, l: 'A' }, { p: B, l: 'B' }].forEach(o => {
+    el('circle', { cx: o.p.x, cy: o.p.y, r: 5, fill: '#0f172a' }, constSvg);
+    const t = el('text', { x: o.p.x, y: o.p.y + 24, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#0f172a' }, constSvg);
+    t.textContent = o.l;
+  });
+}
+
+function playConst(){
+  ch.clear();
+  L.pop();
+  const msgs = [
+    `ধাপ ১: AB রেখাংশ নিয়ে A বিন্দুতে সূক্ষ্মকোণ ∠BAX আঁকি।`,
+    `ধাপ ২: AX থেকে পরপর AE = ${mVal} অংশ এবং EC = ${nVal} অংশ (মোট ${mVal+nVal} অংশ) কেটে নিই।`,
+    `ধাপ ৩: B ও C বিন্দু যোগ করে ΔABC গঠন করি।`,
+    `ধাপ ৪: E বিন্দু দিয়ে CB-এর সমান্তরাল ED আঁকি (∠AED = ∠ACB)। ফলে AD : DB = ${mVal} : ${nVal}!`
+  ];
+  for (let s = 1; s <= 4; s++) {
+    ch.at((s - 1) * 1000, () => {
+      drawConst(s);
+      constMsg.textContent = msgs[s - 1];
+      M.spark(constSvg, 300, 160, { color: '#e11d48', count: 7 });
+      if (s === 4) {
+        M.burst(constSvg, 320, 210, { color: '#059669', count: 14 });
+        L.good();
+        didConst = true;
+        checkStar();
+      }
+    });
+  }
+}
+
+L.$('#divBtns').addEventListener('click', e => {
+  const b = e.target.closest('.rbtn');
+  if (!b) return;
+  ch.clear();
+  L.$('#divBtns').querySelectorAll('.rbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mVal = +b.dataset.m; nVal = +b.dataset.n;
+  drawConst(4);
+  constMsg.textContent = `সম্পন্ন: AB রেখাংশ D বিন্দুতে ${L.BN(mVal)} : ${L.BN(nVal)} অনুপাতে অন্তর্বিভক্ত!`;
+});
+L.$('#playConst').addEventListener('click', playConst);
+L.$('#slowConst').addEventListener('click', e => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+});
+drawConst(4);
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> দুটি সদৃশ ত্রিভুজের অনুরূপ বাহু <span class="m">AB : DE = 3 : 4</span>। ছোটটির ক্ষেত্রফল <span class="m">27</span> বর্গসে.মি. হলে বড়টির ক্ষেত্রফল কত বর্গসে.মি.?',
+    ans: 48,
+    hint: 'ক্ষেত্রফলের অনুপাত = 3² : 4² = 9 : 16। তাই 27 / x = 9 / 16।',
+    exp: 'x = (27 × 16) / 9 = 3 × 16 = 48 বর্গসে.মি.।'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ১৪.২ প্রশ্ন ১২(গ): <span class="m">ΔABC ~ ΔDEF</span>, <span class="m">BC = 3</span> সে.মি., <span class="m">EF = 8</span> সে.মি. এবং <span class="m">ΔABC = 3</span> বর্গসে.মি. হলে <span class="m">ΔDEF</span>-এর ক্ষেত্রফল কত বর্গসে.মি.? (ভগ্নাংশে লেখো যেমন <span class="m">64/3</span>)',
+    ans: '64/3',
+    accept: ['64/3', '21.33', '21.3'],
+    hint: 'ΔDEF / ΔABC = EF² / BC² = 8² / 3² = 64 / 9 ⇒ ΔDEF = 3 × (64/9)।',
+    exp: 'ΔDEF = 3 × (64 / 9) = 64 / 3 ≈ 21.33 বর্গসে.মি.।'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">10</span> সে.মি. দৈর্ঘ্যের একটি রেখাংশকে <span class="m">3 : 2</span> অনুপাতে অন্তর্বিভক্ত করলে বড় অংশের দৈর্ঘ্য কত সে.মি.?',
+    ans: 6,
+    hint: 'মোট ভাগ = 3 + 2 = 5। বড় অংশ = (3 / 5) × 10।',
+    exp: 'বড় অংশ = (3 / 5) × 10 = 6 সে.মি. (ছোট অংশ = 4 সে.মি.)।'
+  }
+], 'solve', 'ক্ষেত্রফল অনুপাত ও অন্তর্বিভক্তি দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '<span class="m">ΔABC</span> ও <span class="m">ΔDEF</span> সদৃশকোণী এবং <span class="m">AB : DE = 3 : 4</span> হলে <span class="m">ΔABC : ΔDEF</span> কত? (নমুনা প্রশ্ন ৬-গ)',
+    ['9 : 16', '3 : 4', '6 : 8', '27 : 64'],
+    'সঠিক! উপপাদ্য ৩৫ অনুযায়ী ক্ষেত্রফলের অনুপাত = 3² : 4² = 9 : 16!',
+    'ক্ষেত্রফলের অনুপাত অনুরূপ বাহুর অনুপাতের বর্গের সমান!'
+  ],
+  [
+    'দুটি সদৃশ ত্রিভুজের ক্ষেত্রফলের অনুপাত <span class="m">25 : 49</span> হলে এদের অনুরূপ বাহুগুলোর অনুপাত কত?',
+    ['5 : 7', '25 : 49', '5 : 49', '12.5 : 24.5'],
+    'সঠিক! বাহুর অনুপাত = √25 : √49 = 5 : 7।',
+    'ক্ষেত্রফল থেকে বাহুতে ফিরতে বর্গমূল নাও!'
+  ],
+  [
+    '<span class="m">ΔABC</span>-এ <span class="m">BC</span>-এর সমান্তরাল <span class="m">DE</span> রেখা <span class="m">AB</span> ও <span class="m">AC</span>-কে <span class="m">D, E</span> বিন্দুতে ছেদ করলে: (i) <span class="m">ΔABC ~ ΔADE</span>, (ii) <span class="m">AD/BD = CE/AE</span>, (iii) <span class="m">ΔABC/ΔADE = BC²/DE²</span>। কোনটি সঠিক? (অনু. ১৪.২ প্রশ্ন ১)',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'সঠিক! (i) সদৃশ ✓, (iii) উপপাদ্য ৩৫ অনুযায়ী ক্ষেত্রফল ∝ বাহু² ✓; কিন্তু (ii)-এ CE/AE উল্টে লেখা আছে (সঠিক হতো AE/CE)!',
+    'বিবৃতি (ii)-এর ডানপক্ষ CE/AE ভালো করে দেখো—ভগ্নাংশটা কি উল্টানো আছে?'
+  ]
+], 'quiz', 'উপপাদ্য ৩৫ ও সম্পাদ্য ১২ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'ভূমি ও উচ্চতা দুটোই একই অনুপাতে গুণ হওয়ার বিষয়টি উল্লেখ করো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! ক্ষেত্রফল <span class="m">= ½ × ভূমি × উচ্চতা</span>; সদৃশ ত্রিভুজে ভূমি ও উচ্চতা উভয়ই <span class="m">3 : 4</span> অনুপাতে থাকায় ক্ষেত্রফলের অনুপাত হয় <span class="m">(3/4) × (3/4) = 9 : 16</span>!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

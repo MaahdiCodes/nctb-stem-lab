@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: কোণের সমদ্বিখণ্ডক উপপাদ্য ও অনুশীলনী ১৪.১ — অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 150px; accent-color: #e11d48; }
+  .ratio-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .rbox { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px; text-align: center; }
+  .rbox .lb { font: 700 13px 'Hind Siliguri', sans-serif; color: #64748b; }
+  .rbox .vl { font: 700 20px 'Fredoka', 'Hind Siliguri', sans-serif; color: #be123c; margin-top: 3px; }
+  .ex-list { display: grid; gap: 10px; margin-top: 10px; }
+  .ex-item { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px 15px; font-size: 14.5px; }
+  @media (max-width: 640px) { .ratio-two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. কোণকে সমান দু’ভাগ করলে বিপরীত বাহু কোন অনুপাতে ভাগ হয়?</h2>
+    <p><span class="m">ΔABC</span>-এর শীর্ষকোণ <span class="m">∠A</span>-কে ঠিক মাঝখান দিয়ে দু’ভাগ করে <span class="m">AD</span> রেখাংশ আঁকলাম। যদি বাম বাহু <span class="m">AB = 6</span> সে.মি. আর ডান বাহু <span class="m">AC = 9</span> সে.মি. হয়, তবে <span class="m">D</span> বিন্দুটি কি <span class="m">BC</span>-এর ঠিক মাঝখানে পড়বে?</p>
+    <p>না! <span class="m">D</span> বিন্দুটি ছোট বাহু <span class="m">AB</span>-এর দিকে সরে আসবে—এমনভাবে যাতে <b><span class="m">BD : DC = BA : AC = 6 : 9 = 2 : 3</span></b> হয়! এটাই বিখ্যাত <b>উপপাদ্য ৩০ (কোণের অন্তঃসমদ্বিখণ্ডক উপপাদ্য)</b>!</p>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: কোণের সমদ্বিখণ্ডক ও সমদ্বিবাহু ত্রিভুজের অঙ্কন (উপ. ৩০–৩১, পৃ. ২৬৯–২৭১)</h2>
+    <p>স্লাইডার টেনে শীর্ষবিন্দু <span class="m">A</span>-কে বামে-ডানে সরাও! দেখো <span class="m">BD : DC</span> এবং <span class="m">BA : AC</span> সর্বদা সমান থাকছে! তারপর <b>“📐 অঙ্কন <span class="m">CE ∥ DA</span> দেখাও”</b> চেপে উপপাদ্য ৩০-এর মূল প্রমাণ কৌশল দেখো!</p>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#881337">শীর্ষ <span class="m">A</span>-এর অবস্থান:</label>
+      <input id="slAx" type="range" min="150" max="380" step="2" value="230">
+      <button class="btn" id="constBtn" type="button">📐 অঙ্কন CE ∥ DA দেখাও</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="bisSvg" viewBox="0 0 680 285" width="100%" aria-label="কোণের অন্তঃসমদ্বিখণ্ডক উপপাদ্য ৩০ ল্যাব"></svg>
+    </div>
+
+    <div class="ratio-two">
+      <div class="rbox"><div class="lb">সংলগ্ন বাহুর অনুপাত (BA : AC)</div><div class="vl" id="rSide">0.75</div></div>
+      <div class="rbox" style="border-color:#e11d48;background:#fff1f2"><div class="lb">ভূমি খণ্ডের অনুপাত (BD : DC)</div><div class="vl" id="rBase">0.75</div></div>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">শীর্ষ A সরাও এবং CE ∥ DA অঙ্কন চালু করে প্রমাণটি দেখো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. উপপাদ্য ৩০-এর চাবিকাঠি ও অনুশীলনী ১৪.১ (পৃ. ২৭০–২৭১)</h2>
+    <div class="callout">
+      <b>উপপাদ্য ৩০-এর ৪ লাইনের প্রমাণ:</b><br>
+      <b>অঙ্কন:</b> <span class="m">C</span> বিন্দু দিয়ে <span class="m">DA</span>-এর সমান্তরাল <span class="m">CE</span> আঁকি, যা বর্ধিত <span class="m">BA</span>-কে <span class="m">E</span> বিন্দুতে ছেদ করে।<br>
+      ১. <span class="m">DA ∥ CE</span> হওয়ায় অনুরূপ কোণ <span class="m">∠AEC = ∠BAD</span> এবং একান্তর কোণ <span class="m">∠ACE = ∠CAD</span>।<br>
+      ২. কিন্তু <span class="m">∠BAD = ∠CAD</span> ⇒ <span class="m">∠AEC = ∠ACE</span> ⇒ সমদ্বিবাহু <span class="m">ΔACE</span>-এ <b><span class="m">AE = AC</span></b>!<br>
+      ৩. এখন <span class="m">ΔBCE</span>-এ <span class="m">DA ∥ CE</span> হওয়ায় থ্যালেস (উপ. ২৮) মতে: <span class="m">BD / DC = BA / AE = <b>BA / AC</b></span> (প্রমাণিত!)
+    </div>
+
+    <div class="ex-list">
+      <div class="ex-item"><b>📘 অনু. ১৪.১ প্রশ্ন ৩ (ট্রাপিজিয়ামের কর্ণ):</b> ট্রাপিজিয়াম <span class="m">ABCD</span> (<span class="m">AB ∥ DC</span>)-এর কর্ণ <span class="m">AC, BD</span> পরস্পর <span class="m">O</span> বিন্দুতে ছেদ করলে <span class="m">O</span> দিয়ে <span class="m">OE ∥ AB ∥ DC</span> আঁকো → থ্যালেস প্রয়োগে <span class="m">AO / OC = BO / OD</span>!</div>
+      <div class="ex-item"><b>📘 অনু. ১৪.১ প্রশ্ন ৭ (নমুনা সৃজনশীল ৫-গ):</b> <span class="m">∠A</span>-এর সমদ্বিখণ্ডক <span class="m">AD</span> এবং <span class="m">EF ∥ BC</span>। উপ. ৩০ হতে <span class="m">BD : DC = AB : AC</span>; আর উপ. ২৮ হতে <span class="m">AB : AC = BE : CF</span> (একান্তরকরণে)। সুতরাং <b><span class="m">BD : DC = BE : CF</span></b>!</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (কোণের সমদ্বিখণ্ডক প্রয়োগ)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: উপপাদ্য ৩০–৩১ ও অনু. ১৪.১</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অন্তঃকেন্দ্র (Incenter) ও ভরকেন্দ্র</summary>
+      <p>ত্রিভুজের তিনটি কোণের সমদ্বিখণ্ডক যে বিন্দুতে মেশে তাকে <b>অন্তঃকেন্দ্র (Incenter)</b> বলে। উপপাদ্য ৩০ ব্যবহার করেই স্থানাঙ্ক জ্যামিতিতে অন্তঃকেন্দ্রের বিখ্যাত সূত্র প্রমাণ করা হয়: <span class="m">I = ((ax₁+bx₂+cx₃)/(a+b+c), (ay₁+by₂+cy₃)/(a+b+c))</span>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">AE = AC</span> কেন হলো?</h3>
+      <p>উপপাদ্য ৩০-এর প্রমাণে আমরা <span class="m">CE ∥ DA</span> আঁকার পর কেন নিশ্চিতভাবে বলতে পারি যে <span class="m">AE = AC</span>? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: অনুরূপ ও একান্তর কোণ দুটি সমদ্বিখণ্ডিত কোণের সমান হওয়ায় ∠AEC = ∠ACE হয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'কোণের সমদ্বিখণ্ডক উপপাদ্য ও অনুশীলনী ১৪.১',
+  tag: 'অধ্যায় ১৪ · পাঠ ২',
+  color: '#e11d48',
+  maxStars: 4,
+  prev: { href: 'lesson-01-thales-bpt.html', label: 'পাঠ ১: থ্যালেস উপপাদ্য ২৮–২৯' },
+  next: { href: 'lesson-03-similar-triangles.html', label: 'পাঠ ৩: সদৃশ ত্রিভুজ (AAA, SSS, SAS)' }
+});
+
+const svg = L.$('#bisSvg');
+const slAx = L.$('#slAx');
+const rSide = L.$('#rSide'), rBase = L.$('#rBase'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const B = { x: 100, y: 248 }, C = { x: 420, y: 248 };
+let showCE = false, moved = 0, toggledCE = false;
+
+function checkStar(){
+  if (moved >= 2 && toggledCE) {
+    L.star('lab', 'কোণের সমদ্বিখণ্ডক ও CE ∥ DA প্রমাণ আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি উপপাদ্য ৩০-এর অনুপাত ও সমদ্বিবাহু ΔACE-এর রহস্য দেখেছ!';
+  }
+}
+
+function drawBis(){
+  const A = { x: +slAx.value, y: 122 };
+  const ba = Math.hypot(A.x - B.x, A.y - B.y);
+  const ac = Math.hypot(C.x - A.x, C.y - A.y);
+  // Point D on BC dividing BC in ratio ba : ac
+  const frac = ba / (ba + ac);
+  const D = { x: B.x + (C.x - B.x) * frac, y: B.y };
+
+  // Point E on ray BA extended past A such that AE = AC
+  const ux = (A.x - B.x) / ba, uy = (A.y - B.y) / ba;
+  const E = { x: A.x + ux * ac, y: A.y + uy * ac };
+
+  const baU = ba / 28, acU = ac / 28, bdU = (D.x - B.x) / 28, dcU = (C.x - D.x) / 28;
+  rSide.textContent = `${baU.toFixed(1)} : ${acU.toFixed(1)} = ${(ba / ac).toFixed(2)}`;
+  rBase.textContent = `${bdU.toFixed(1)} : ${dcU.toFixed(1)} = ${((D.x - B.x) / (C.x - D.x)).toFixed(2)}`;
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 285, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (showCE) {
+    el('polygon', { points: `${A.x},${A.y} ${C.x},${C.y} ${E.x},${E.y}`, fill: '#fef3c7', opacity: 0.72 }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: E.x, y2: E.y, stroke: '#d97706', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+    el('line', { x1: C.x, y1: C.y, x2: E.x, y2: E.y, stroke: '#0284c7', 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }, svg);
+    el('circle', { cx: E.x, cy: E.y, r: 5, fill: '#d97706' }, svg);
+    const te = el('text', { x: E.x + 12, y: E.y + 4, 'font-size': 15, 'font-weight': 700, fill: '#b45309' }, svg);
+    te.textContent = 'E';
+    const note = el('text', { x: 525, y: 80, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#b45309' }, svg);
+    note.textContent = 'ΔACE সমদ্বিবাহু ⇒ AE = AC!';
+    const note2 = el('text', { x: 525, y: 106, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#0284c7' }, svg);
+    note2.textContent = 'DA ∥ CE ⇒ BD/DC = BA/AE';
+    const note3 = el('text', { x: 525, y: 132, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#059669' }, svg);
+    note3.textContent = '∴ BD : DC = BA : AC ✓';
+  } else {
+    const note = el('text', { x: 540, y: 130, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#64748b' }, svg);
+    note.textContent = '∠BAD = ∠CAD (সমদ্বিখণ্ডক)';
+  }
+
+  // Main triangle ABC
+  el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(255,255,255,0.65)', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+  // Angle bisector AD
+  el('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: '#e11d48', 'stroke-width': 3 }, svg);
+
+  // Vertices
+  [{ p: A, l: 'A', dx: -14, dy: -10 }, { p: B, l: 'B', dx: -16, dy: 10 }, { p: C, l: 'C', dx: 16, dy: 10 }, { p: D, l: 'D', dx: 0, dy: 20 }].forEach(o => {
+    el('circle', { cx: o.p.x, cy: o.p.y, r: 5, fill: o.l === 'D' ? '#e11d48' : '#0f172a' }, svg);
+    const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: o.l === 'D' ? '#be123c' : '#0f172a' }, svg);
+    t.textContent = o.l;
+  });
+
+  // Side values
+  const lbBA = el('text', { x: (A.x + B.x)/2 - 22, y: (A.y + B.y)/2, 'font-size': 13, 'font-weight': 700, fill: '#0f172a' }, svg);
+  lbBA.textContent = baU.toFixed(1);
+  const lbAC = el('text', { x: (A.x + C.x)/2 + 12, y: (A.y + C.y)/2 - 4, 'font-size': 13, 'font-weight': 700, fill: '#0f172a' }, svg);
+  lbAC.textContent = acU.toFixed(1);
+  const lbBD = el('text', { x: (B.x + D.x)/2, y: B.y + 18, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#be123c' }, svg);
+  lbBD.textContent = bdU.toFixed(1);
+  const lbDC = el('text', { x: (D.x + C.x)/2, y: C.y + 18, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#be123c' }, svg);
+  lbDC.textContent = dcU.toFixed(1);
+}
+
+slAx.addEventListener('input', () => { moved++; drawBis(); checkStar(); });
+L.$('#constBtn').addEventListener('click', () => {
+  showCE = !showCE;
+  toggledCE = true;
+  L.$('#constBtn').textContent = showCE ? '🙈 অঙ্কন CE ∥ DA লুকাও' : '📐 অঙ্কন CE ∥ DA দেখাও';
+  L.pop();
+  drawBis();
+  if (showCE) M.spark(svg, 340, 120, { color: '#d97706', count: 10 });
+  checkStar();
+});
+drawBis();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> <span class="m">ΔABC</span>-এ <span class="m">∠A</span>-এর সমদ্বিখণ্ডক <span class="m">AD</span>, <span class="m">BC</span>-কে <span class="m">D</span> বিন্দুতে ছেদ করে। <span class="m">AB = 6</span> সে.মি., <span class="m">AC = 9</span> সে.মি. এবং <span class="m">BD = 4</span> সে.মি. হলে <span class="m">DC</span> কত সে.মি.?',
+    ans: 6,
+    hint: 'BD / DC = AB / AC ⇒ 4 / DC = 6 / 9 ⇒ 6 × DC = 36।',
+    exp: 'DC = (4 × 9) / 6 = 6 সে.মি.।'
+  },
+  {
+    q: '<b>২.</b> <span class="m">ΔABC</span>-এ <span class="m">∠A</span>-এর সমদ্বিখণ্ডক <span class="m">AD</span>। <span class="m">AB = 8</span> সে.মি., <span class="m">AC = 12</span> সে.মি. এবং পুরো <span class="m">BC = 10</span> সে.মি. হলে <span class="m">BD</span> কত সে.মি.?',
+    ans: 4,
+    hint: 'BD : DC = 8 : 12 = 2 : 3। তাই BD = (2 / (2+3)) × 10।',
+    exp: 'BD = (2 / 5) × 10 = 4 সে.মি. (এবং DC = 6 সে.মি.)।'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">ΔABC</span>-এ <span class="m">BD = 5</span>, <span class="m">DC = 5</span> এবং <span class="m">AD</span> হলো <span class="m">∠A</span>-এর সমদ্বিখণ্ডক। যদি <span class="m">AB = 11</span> সে.মি. হয়, তবে <span class="m">AC</span> কত সে.মি.?',
+    ans: 11,
+    hint: 'BD = DC ⇒ BD : DC = 1 : 1 ⇒ AB : AC = 1 : 1!',
+    exp: 'AB = AC = 11 সে.মি. (সমদ্বিবাহু ত্রিভুজ!)।'
+  }
+], 'solve', 'কোণের সমদ্বিখণ্ডক গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '<span class="m">ΔABC</span>-এ <span class="m">∠A</span>-এর সমদ্বিখণ্ডক <span class="m">BC</span>-কে <span class="m">D</span> বিন্দুতে ছেদ করলে কোন অনুপাতটি সঠিক? (উপপাদ্য ৩০)',
+    ['BD : DC = BA : AC', 'BD : DC = AC : BA', 'AD : BC = AB : AC', 'BD : AB = AD : AC'],
+    'সঠিক! উপপাদ্য ৩০ অনুযায়ী BD : DC = BA : AC।',
+    'BD-এর পাশের বাহু BA এবং DC-এর পাশের বাহু AC—একই ক্রমে অনুপাত নাও!'
+  ],
+  [
+    '<span class="m">ΔABC</span>-এর <span class="m">AB = 10, AC = 15, BD = 6, DC = 9</span> হলে <span class="m">AD</span> রেখাংশটি কী? (উপপাদ্য ৩১)',
+    ['∠BAC-এর সমদ্বিখণ্ডক', 'BC-এর মধ্যমা', 'BC-এর ওপর লম্ব', 'AB-এর সমান্তরাল'],
+    'সঠিক! BD : DC = 6 : 9 = 2 : 3 এবং BA : AC = 10 : 15 = 2 : 3। সমান অনুপাতে বিভক্ত করায় উপপাদ্য ৩১ মতে AD হলো ∠BAC-এর সমদ্বিখণ্ডক!',
+    'BD : DC এবং BA : AC দুটো অনুপাত বের করে তুলনা করো!'
+  ],
+  [
+    'ট্রাপিজিয়ামের কর্ণদ্বয় তাদের ছেদবিন্দুতে কীভাবে বিভক্ত হয়? (অনুশীলনী ১৪.১ প্রশ্ন ৩)',
+    ['সমান অনুপাতে (সমানুপাতিকভাবে)', 'সমান দুভাগে (সমদ্বিখণ্ডিত)', 'সমকোণে', '৩ : ১ অনুপাতে'],
+    'সঠিক! ট্রাপিজিয়ামের কর্ণদ্বয় ছেদবিন্দুতে সমান অনুপাতে (AO : OC = BO : OD) বিভক্ত হয়।',
+    'সমান্তরাল বাহুর সাথে থ্যালেস উপপাদ্য প্রয়োগ করলে কী সম্পর্ক আসে?'
+  ]
+], 'quiz', 'সমদ্বিখণ্ডক উপপাদ্য কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'অনুরূপ ও একান্তর কোণের সমতার কথাটি উল্লেখ করে ১ বাক্যে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">DA ∥ CE</span> হওয়ায় <span class="m">∠AEC = ∠BAD</span> (অনুরূপ) এবং <span class="m">∠ACE = ∠CAD</span> (একান্তর); যেহেতু <span class="m">∠BAD = ∠CAD</span>, তাই <span class="m">∠AEC = ∠ACE ⇒ AE = AC</span>!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

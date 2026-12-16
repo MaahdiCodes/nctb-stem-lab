@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: জ্যামিতিক অনুপাত ও থ্যালেস উপপাদ্য — অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 150px; accent-color: #e11d48; }
+  .ratio-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .rcard { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 11px; text-align: center; }
+  .rcard .lb { font: 700 13px 'Hind Siliguri', sans-serif; color: #64748b; }
+  .rcard .vl { font: 700 20px 'Fredoka', 'Hind Siliguri', sans-serif; color: #be123c; margin-top: 3px; }
+  .proof-strip {
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px;
+    padding: 12px 15px; margin-top: 10px; font-size: 15px; color: #881337;
+  }
+  @media (max-width: 640px) { .ratio-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. দুটি সোনার চাবিকাঠি: উচ্চতা সমান হলে ক্ষেত্রফল ∝ ভূমি! (পৃ. ২৬৭)</h2>
+    <p>উপপাদ্য ২৮ (থ্যালেসের উপপাদ্য) বোঝার আগে মাত্র ২ সেকেন্ডের একটি মূলনীতি মনে গেঁথে নাও:</p>
+    <ul>
+      <li><b>নীতি ১:</b> দুটি ত্রিভুজের <b>উচ্চতা সমান</b> হলে, তাদের ক্ষেত্রফলের অনুপাত = <b>ভূমিদ্বয়ের অনুপাত</b> (<span class="m">ΔABC : ΔDEF = BC : EF</span>)।</li>
+      <li><b>নীতি ২:</b> দুটি ত্রিভুজের <b>ভূমি সমান</b> হলে, তাদের ক্ষেত্রফলের অনুপাত = <b>উচ্চতাদ্বয়ের অনুপাত</b> (<span class="m">ΔABC : ΔDEF = h : k</span>)।</li>
+    </ul>
+    <div class="callout">
+      <b>⚡ কেন এটা এত শক্তিশালী?</b> যখন <span class="m">ΔABC</span>-এর ভেতরে <span class="m">DE ∥ BC</span> আঁকি এবং <span class="m">B,E</span> ও <span class="m">C,D</span> যোগ করি, তখন <span class="m">ΔBDE</span> ও <span class="m">ΔDEC</span> একই ভূমি <span class="m">DE</span> এবং একই সমান্তরাল যুগল <span class="m">(DE, BC)</span>-এর মাঝে থাকায় তাদের <b>ক্ষেত্রফল হুবহু সমান</b> হয়!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: সমান্তরাল কাটার (উপপাদ্য ২৮ ও ২৯, পৃ. ২৬৮–২৬৯)</h2>
+    <p>স্লাইডার টেনে সমান্তরাল রেখা <span class="m">DE ∥ BC</span>-কে ওপরে-নিচে নামাও! দেখো <span class="m">AD / DB</span> আর <span class="m">AE / EC</span> প্রতি মুহূর্তে হুবহু সমান থাকছে, আর <b>“▶ প্রমাণ অ্যানিমেশন”</b> চালিয়ে উপপাদ্য ২৮-এর ৪ ধাপ দেখো!</p>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#881337"><span class="m">DE</span>-এর অবস্থান: <b id="vPos">৫০%</b></label>
+      <input id="slPos" type="range" min="22" max="82" step="1" value="50">
+      <button class="btn" id="proofBtn" type="button">▶ প্রমাণ অ্যানিমেশন</button>
+      <button class="btn ghost" id="slowBtn" type="button">🐢 ধীরগতিতে</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="bptSvg" viewBox="0 0 680 285" width="100%" aria-label="থ্যালেস উপপাদ্য ২৮ লাইভ সমান্তরাল কাটার"></svg>
+    </div>
+
+    <div class="ratio-grid">
+      <div class="rcard"><div class="lb">বাম পাশের অনুপাত (AD : DB)</div><div class="vl" id="rLeft">1.00</div></div>
+      <div class="rcard"><div class="lb">ডান পাশের অনুপাত (AE : EC)</div><div class="vl" id="rRight">1.00</div></div>
+      <div class="rcard" style="border-color:#e11d48;background:#fff1f2"><div class="lb">অনুসিদ্ধান্ত ১ (AB : AD = AC : AE)</div><div class="vl" id="rFull">2.00</div></div>
+    </div>
+
+    <div class="proof-strip" id="proofStrip">স্লাইডার টেনে DE ∥ BC পরীক্ষা করো অথবা “▶ প্রমাণ অ্যানিমেশন” চালাও!</div>
+  </section>
+
+  <section class="card">
+    <h2>৩. উপপাদ্য ২৮, অনুসিদ্ধান্ত ও উপপাদ্য ২৯ (পৃ. ২৬৮–২৬৯)</h2>
+    <div class="callout">
+      <b>উপপাদ্য ২৮ (থ্যালেস / BPT):</b> ত্রিভুজের যেকোনো বাহুর সমান্তরাল সরলরেখা ওই ত্রিভুজের অপর বাহুদ্বয়কে বা এদের বর্ধিতাংশদ্বয়কে সমান অনুপাতে বিভক্ত করে: <b><span class="m">AD : DB = AE : EC</span></b>।<br>
+      <b>অনুসিদ্ধান্ত ১:</b> <span class="m">AB / AD = AC / AE</span> এবং <span class="m">AB / BD = AC / CE</span>।<br>
+      <b>অনুসিদ্ধান্ত ২:</b> কোনো বাহুর মধ্যবিন্দু দিয়ে অপর বাহুর সমান্তরাল রেখা আঁকলে তা তৃতীয় বাহুকে সমদ্বিখণ্ডিত করে!<br>
+      <b>উপপাদ্য ২৯ (বিপরীত):</b> যদি <span class="m">AD : DB = AE : EC</span> হয়, তবে অবশ্যই <b><span class="m">DE ∥ BC</span></b> হবে!
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (থ্যালেস অনুপাত প্রয়োগ)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: উপপাদ্য ২৮ ও ২৯</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: স্থানাঙ্ক জ্যামিতি ও ক্যামেরা পার্সপেক্টিভ</summary>
+      <p>উপপাদ্য ২৮-ই হলো ৩ডি কম্পিউটার গ্রাফিক্সের <b>পিনহোল ক্যামেরা প্রজেকশন (Perspective Projection)</b>-এর মূল সূত্র! দূরের কোনো গাছ বা ভবনের উচ্চতা ক্যামেরা সেন্সরে ছোট দেখায় ঠিক একই অনুপাতে: <span class="m">h_image / h_real = f / d</span>!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: কেন <span class="m">ΔBDE = ΔDEC</span>?</h3>
+      <p>উপপাদ্য ২৮-এর প্রমাণে ৩য় ধাপে আমরা বলি <span class="m">ΔBDE</span> ও <span class="m">ΔDEC</span>-এর ক্ষেত্রফল সমান। কেন তারা সমান হয়? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: দুটি ত্রিভুজই একই ভূমি DE-এর ওপর এবং একই সমান্তরাল রেখা DE ও BC-এর মাঝে অবস্থিত..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'জ্যামিতিক অনুপাত ও থ্যালেস উপপাদ্য (উপ. ২৮–২৯)',
+  tag: 'অধ্যায় ১৪ · পাঠ ১',
+  color: '#e11d48',
+  maxStars: 4,
+  next: { href: 'lesson-02-angle-bisector.html', label: 'পাঠ ২: কোণের সমদ্বিখণ্ডক উপপাদ্য' }
+});
+
+const svg = L.$('#bptSvg');
+const slPos = L.$('#slPos'), vPos = L.$('#vPos');
+const rLeft = L.$('#rLeft'), rRight = L.$('#rRight'), rFull = L.$('#rFull');
+const strip = L.$('#proofStrip');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const A = { x: 260, y: 34 }, B = { x: 110, y: 244 }, C = { x: 450, y: 244 };
+let isSlow = false, moved = 0, didAnim = false, phase = 0;
+const ch = M.choreo(() => isSlow);
+
+function checkStar(){
+  if (moved >= 2 && didAnim) {
+    L.star('lab', 'থ্যালেস উপপাদ্য ২৮ হাতে-কলমে প্রমাণ!');
+  }
+}
+
+function drawBPT(st){
+  const t = +slPos.value / 100;
+  vPos.textContent = L.BN(Math.round(t * 100)) + '%';
+  const D = { x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t };
+  const E = { x: A.x + (C.x - A.x) * t, y: A.y + (C.y - A.y) * t };
+
+  const ab = Math.hypot(B.x - A.x, B.y - A.y) / 25;
+  const ac = Math.hypot(C.x - A.x, C.y - A.y) / 25;
+  const ad = ab * t, db = ab * (1 - t);
+  const ae = ac * t, ec = ac * (1 - t);
+
+  rLeft.textContent = `${ad.toFixed(1)}/${db.toFixed(1)} = ${(ad / db).toFixed(2)}`;
+  rRight.textContent = `${ae.toFixed(1)}/${ec.toFixed(1)} = ${(ae / ec).toFixed(2)}`;
+  rFull.textContent = (1 / t).toFixed(2);
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 285, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Shaded triangles during proof steps
+  if (st >= 1) {
+    el('polygon', { points: `${A.x},${A.y} ${D.x},${D.y} ${E.x},${E.y}`, fill: '#fde68a', opacity: 0.72 }, svg);
+    el('polygon', { points: `${B.x},${B.y} ${D.x},${D.y} ${E.x},${E.y}`, fill: '#fecdd3', opacity: 0.75 }, svg);
+  }
+  if (st >= 2) {
+    el('polygon', { points: `${C.x},${C.y} ${D.x},${D.y} ${E.x},${E.y}`, fill: '#bae6fd', opacity: 0.72 }, svg);
+  }
+
+  // Main triangle ABC
+  el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: st ? 'none' : '#fff', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+
+  // Construction diagonals BE and CD
+  if (st >= 1) {
+    el('line', { x1: B.x, y1: B.y, x2: E.x, y2: E.y, stroke: '#e11d48', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+    el('line', { x1: C.x, y1: C.y, x2: D.x, y2: D.y, stroke: '#0284c7', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+  }
+
+  // Parallel line DE
+  el('line', { x1: D.x - 16, y1: D.y, x2: E.x + 16, y2: E.y, stroke: '#e11d48', 'stroke-width': 3.2 }, svg);
+  // Parallel arrows on DE and BC
+  const mxD = (D.x + E.x) / 2, mxB = (B.x + C.x) / 2;
+  el('path', { d: `M ${mxD-5} ${D.y-5} L ${mxD+4} ${D.y} L ${mxD-5} ${D.y+5}`, fill: 'none', stroke: '#be123c', 'stroke-width': 2.2 }, svg);
+  el('path', { d: `M ${mxB-5} ${B.y-5} L ${mxB+4} ${B.y} L ${mxB-5} ${B.y+5}`, fill: 'none', stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+
+  // Vertex dots & labels
+  const pts = [
+    { p: A, l: 'A', dx: 0, dy: -12 },
+    { p: B, l: 'B', dx: -16, dy: 12 },
+    { p: C, l: 'C', dx: 16, dy: 12 },
+    { p: D, l: 'D', dx: -20, dy: 4 },
+    { p: E, l: 'E', dx: 20, dy: 4 }
+  ];
+  pts.forEach(o => {
+    el('circle', { cx: o.p.x, cy: o.p.y, r: 5, fill: o.l === 'D' || o.l === 'E' ? '#e11d48' : '#0f172a' }, svg);
+    const tx = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: o.l === 'D' || o.l === 'E' ? '#be123c' : '#0f172a' }, svg);
+    tx.textContent = o.l;
+  });
+
+  // Live side lengths on segments
+  const lAD = el('text', { x: (A.x + D.x)/2 - 22, y: (A.y + D.y)/2, 'font-size': 12.5, 'font-weight': 700, fill: '#be123c' }, svg);
+  lAD.textContent = ad.toFixed(1);
+  const lDB = el('text', { x: (D.x + B.x)/2 - 22, y: (D.y + B.y)/2, 'font-size': 12.5, 'font-weight': 700, fill: '#475569' }, svg);
+  lDB.textContent = db.toFixed(1);
+  const lAE = el('text', { x: (A.x + E.x)/2 + 12, y: (A.y + E.y)/2, 'font-size': 12.5, 'font-weight': 700, fill: '#be123c' }, svg);
+  lAE.textContent = ae.toFixed(1);
+  const lEC = el('text', { x: (E.x + C.x)/2 + 12, y: (E.y + C.y)/2, 'font-size': 12.5, 'font-weight': 700, fill: '#475569' }, svg);
+  lEC.textContent = ec.toFixed(1);
+
+  // Right-side proof summary box
+  const bx = 478;
+  el('rect', { x: bx, y: 26, width: 186, height: 222, rx: 14, fill: '#fff', stroke: '#fecdd3', 'stroke-width': 1.8 }, svg);
+  const lines = [
+    { txt: 'প্রমাণের ৪ ধাপ:', col: '#be123c', bold: true, y: 52 },
+    { txt: '১. ΔADE / ΔBDE = AD / DB', col: st >= 1 ? '#0f172a' : '#94a3b8', y: 84 },
+    { txt: '২. ΔADE / ΔDEC = AE / EC', col: st >= 2 ? '#0f172a' : '#94a3b8', y: 118 },
+    { txt: '৩. ΔBDE = ΔDEC', col: st >= 3 ? '#0284c7' : '#94a3b8', y: 152 },
+    { txt: '   (একই ভূমি DE, DE∥BC)', col: st >= 3 ? '#475569' : '#cbd5e1', y: 170, sm: true },
+    { txt: '৪. ∴ AD : DB = AE : EC ✓', col: st >= 4 ? '#059669' : '#94a3b8', bold: true, y: 208 }
+  ];
+  lines.forEach(ln => {
+    const tEl = el('text', { x: bx + 12, y: ln.y, 'font-size': ln.sm ? 11.5 : 13, 'font-weight': ln.bold ? 700 : 600, fill: ln.col }, svg);
+    tEl.textContent = ln.txt;
+  });
+}
+
+function runProof(){
+  ch.clear();
+  L.pop();
+  const msgs = [
+    'ধাপ ১: B, E যোগ করি। ΔADE ও ΔBDE-এর উচ্চতা সমান ⇒ ΔADE / ΔBDE = AD / DB।',
+    'ধাপ ২: C, D যোগ করি। ΔADE ও ΔDEC-এর উচ্চতা সমান ⇒ ΔADE / ΔDEC = AE / EC।',
+    'ধাপ ৩: ΔBDE ও ΔDEC একই ভূমি DE ও একই সমান্তরাল যুগল (DE, BC)-এর মাঝে ⇒ ΔBDE = ΔDEC!',
+    'ধাপ ৪: বামপক্ষ সমান হওয়ায় ডানপক্ষও সমান ⇒ AD : DB = AE : EC (প্রমাণিত!)'
+  ];
+  for (let s = 1; s <= 4; s++) {
+    ch.at((s - 1) * 1050, () => {
+      phase = s;
+      drawBPT(s);
+      strip.textContent = msgs[s - 1];
+      M.spark(svg, 260, 140, { color: '#e11d48', count: 7 });
+      if (s === 4) {
+        M.burst(svg, 280, 140, { color: '#059669', count: 14 });
+        L.good();
+        didAnim = true;
+        checkStar();
+      }
+    });
+  }
+}
+
+slPos.addEventListener('input', () => { moved++; ch.clear(); drawBPT(phase); checkStar(); });
+L.$('#proofBtn').addEventListener('click', runProof);
+L.$('#slowBtn').addEventListener('click', e => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+});
+drawBPT(0);
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> <span class="m">ΔABC</span>-এ <span class="m">DE ∥ BC</span>। যদি <span class="m">AD = 4</span> সে.মি., <span class="m">DB = 6</span> সে.মি. এবং <span class="m">AE = 6</span> সে.মি. হয়, তবে <span class="m">EC</span> কত সে.মি.?',
+    ans: 9,
+    hint: 'AD / DB = AE / EC ⇒ 4 / 6 = 6 / EC ⇒ 4 × EC = 36।',
+    exp: 'EC = (6 × 6) / 4 = 36 / 4 = 9 সে.মি.।'
+  },
+  {
+    q: '<b>২.</b> <span class="m">ΔABC</span>-এ <span class="m">DE ∥ BC</span> এবং <span class="m">AB : AD = 2 : 1</span>। যদি <span class="m">BC = 12</span> সে.মি. হয়, তবে <span class="m">DE</span> কত সে.মি.? (নমুনা প্রশ্ন ৬-ক)',
+    ans: 6,
+    hint: 'AB : AD = 2 : 1 ⇒ D হলো AB-এর মধ্যবিন্দু! তাই DE : BC = 1 : 2।',
+    exp: 'DE = BC / 2 = 12 / 2 = 6 সে.মি.।'
+  },
+  {
+    q: '<b>৩.</b> দুটি ত্রিভুজের উচ্চতা সমান এবং ভূমির দৈর্ঘ্য যথাক্রমে <span class="m">6</span> সে.মি. ও <span class="m">10</span> সে.মি.। ১ম ত্রিভুজের ক্ষেত্রফল <span class="m">18</span> বর্গসে.মি. হলে ২য়টির ক্ষেত্রফল কত বর্গসে.মি.?',
+    ans: 30,
+    hint: 'উচ্চতা সমান হলে ক্ষেত্রফল₁ / ক্ষেত্রফল₂ = ভূমি₁ / ভূমি₂ ⇒ 18 / x = 6 / 10।',
+    exp: 'x = (18 × 10) / 6 = 30 বর্গসে.মি.।'
+  }
+], 'solve', 'থ্যালেস উপপাদ্য গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '<span class="m">ΔABC</span>-এ <span class="m">PQ ∥ BC</span> হলে নিচের কোনটি সঠিক? (অনু. ১৪.২ প্রশ্ন ২)',
+    ['AP : PB = AQ : QC', 'AB : PQ = AC : PQ', 'AB : AC = PQ : BC', 'PQ : BC = BP : BQ'],
+    'সঠিক! উপপাদ্য ২৮ (থ্যালেস) অনুযায়ী PQ ∥ BC হলে AP : PB = AQ : QC।',
+    'সমান্তরাল রেখা PQ অপর দুই বাহু AB ও AC-কে সমান অনুপাতে ভাগ করে—কোন অপশনে AP, PB, AQ, QC সঠিকভাবে আছে?'
+  ],
+  [
+    'ত্রিভুজের কোনো বাহুর মধ্যবিন্দু দিয়ে অঙ্কিত অপর এক বাহুর সমান্তরাল রেখা তৃতীয় বাহুকে কী করে? (অনুসিদ্ধান্ত ২)',
+    ['সমদ্বিখণ্ডিত করে', 'সমত্রিখণ্ডিত করে', 'লম্বভাবে ছেদ করে', 'দ্বিগুণ করে'],
+    'সঠিক! AD = DB হলে AD/DB = 1 ⇒ AE/EC = 1 ⇒ AE = EC, অর্থাৎ তৃতীয় বাহুকে সমদ্বিখণ্ডিত করে!',
+    'AD : DB = 1 : 1 হলে AE : EC কত হবে?'
+  ],
+  [
+    'উপপাদ্য ২৯ অনুযায়ী, কোনো রেখা <span class="m">DE</span> যদি <span class="m">AD : DB = AE : EC</span> অনুপাতে বিভক্ত করে, তবে:',
+    ['DE ∥ BC', 'DE ⊥ BC', 'DE = BC', 'ΔADE ≅ ΔABC'],
+    'সঠিক! সমান অনুপাতে বিভক্ত করলে রেখাটি অবশ্যই তৃতীয় বাহুর সমান্তরাল (DE ∥ BC) হবে।',
+    'এটি উপপাদ্য ২৮-এর ঠিক বিপরীত প্রতিজ্ঞা!'
+  ]
+], 'quiz', 'থ্যালেস উপপাদ্য কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'একই ভূমি ও একই সমান্তরাল রেখাযুগলের কথাটি উল্লেখ করে এক বাক্যে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! <span class="m">ΔBDE</span> ও <span class="m">ΔDEC</span> উভয়েই একই ভূমি <span class="m">DE</span>-এর ওপর এবং একই সমান্তরাল যুগল <span class="m">DE ∥ BC</span>-এর মাঝে থাকায় তাদের উচ্চতাও সমান, তাই ক্ষেত্রফল সমান!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

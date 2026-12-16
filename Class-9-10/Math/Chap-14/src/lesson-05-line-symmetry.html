@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: রেখা প্রতিসমতা ও সুষম বহুভুজ — অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .shape-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
+  .sbtn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) {
+    background: #ffe4e6; border-color: #e11d48; color: #9f1239;
+  }
+  .sym-banner {
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #9f1239; margin-top: 10px;
+  }
+  .sym-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; }
+  .sym-table th, .sym-table td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: center; }
+  .sym-table th { background: #fff1f2; color: #9f1239; font-family: 'Hind Siliguri', sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. কাগজ ভাঁজের আয়না-জাদু: রেখা প্রতিসমতা (পৃ. ২৭৮–২৮০)</h2>
+    <p>কোনো চিত্রকে একটি সরলরেখা বরাবর ভাঁজ করলে যদি তার বাম অংশ ও ডান অংশ <b>সম্পূর্ণভাবে মিলে যায়</b> (ঠিক আয়নার প্রতিচ্ছবির মতো!), তবে ওই সরলরেখাটিকে বলে <b>প্রতিসাম্য রেখা (Line of Symmetry)</b>, আর এই গুণকে বলে <b>রেখা বা প্রতিফলন প্রতিসমতা</b>।</p>
+    <div class="callout">
+      <b>⚡ সুষম বহুভুজের সোনালি নিয়ম (পৃ. ২৭৯):</b><br>
+      যে বহুভুজের সব বাহু ও সব কোণ সমান তাকে <b>সুষম বহুভুজ (Regular Polygon)</b> বলে।<br>
+      <b><span class="m">n</span> বাহুবিশিষ্ট সুষম বহুভুজের ঠিক <span class="m">n</span>টি প্রতিসাম্য রেখা থাকে!</b><br>
+      (সমবাহু ত্রিভুজ = ৩টি · বর্গ = ৪টি · সুষম পঞ্চভুজ = ৫টি · সুষম ষড়ভুজ = ৬টি · বৃত্ত = <b>অসংখ্য</b>!)
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: প্রতিসাম্য রেখা এক্সপ্লোরার (পৃ. ২৭৯–২৮০)</h2>
+    <p>নিচের যেকোনো জ্যামিতিক চিত্র বা ইংরেজি বর্ণ বেছে নাও—দেখো এর সব <b>প্রতিসাম্য রেখা (লাল ড্যাশ-রেখা)</b> কীভাবে চিত্রটিকে সমান দু’ভাগে ভাঁজ করে!</p>
+
+    <div class="shape-tabs" id="shapeTabs">
+      <button class="sbtn on" data-k="tri3" type="button">🔺 সমবাহু ত্রিভুজ (৩)</button>
+      <button class="sbtn" data-k="sq" type="button">⬜ বর্গ (৪)</button>
+      <button class="sbtn" data-k="pent" type="button">⬠ সুষম পঞ্চভুজ (৫)</button>
+      <button class="sbtn" data-k="hex" type="button">⬡ সুষম ষড়ভুজ (৬)</button>
+      <button class="sbtn" data-k="rect" type="button">▭ আয়ত (২)</button>
+      <button class="sbtn" data-k="rhomb" type="button">🔷 রম্বস (২)</button>
+      <button class="sbtn" data-k="iso" type="button">△ সমদ্বিবাহু Δ (১)</button>
+      <button class="sbtn" data-k="scal" type="button">◿ বিষমবাহু Δ (০)</button>
+      <button class="sbtn" data-k="circ" type="button">⭕ বৃত্ত (∞)</button>
+      <button class="sbtn" data-k="letH" type="button">🔤 বর্ণ H (২)</button>
+      <button class="sbtn" data-k="letZ" type="button">🔤 বর্ণ Z (০)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="symSvg" viewBox="0 0 680 270" width="100%" aria-label="রেখা প্রতিসমতা আয়না ভাঁজ ল্যাব"></svg>
+    </div>
+
+    <div class="sym-banner" id="symBanner">সমবাহু ত্রিভুজ: প্রতিসাম্য রেখা = ৩টি (প্রতিটি শীর্ষ থেকে বিপরীত বাহুর মধ্যবিন্দু পর্যন্ত)</div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৫টি ভিন্ন চিত্র পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. বোর্ড পরীক্ষার দ্রুত মুখস্থ ছক (পৃ. ২৭৯–২৮২)</h2>
+    <table class="sym-table">
+      <thead><tr><th>জ্যামিতিক চিত্র / বর্ণ</th><th>প্রতিসাম্য রেখার সংখ্যা</th><th>সতর্কতা (বোর্ড ফাঁদ!)</th></tr></thead>
+      <tbody>
+        <tr><td>বিষমবাহু ত্রিভুজ / সামান্তরিক / বর্ণ <b>Z, N, S</b></td><td><b>০টি</b></td><td>সামান্তরিকের কর্ণ বরাবর ভাঁজ করলে মেলে না!</td></tr>
+        <tr><td>সমদ্বিবাহু ত্রিভুজ / সমদ্বিবাহু ট্রাপিজিয়াম / বর্ণ <b>A, M, T, E, C</b></td><td><b>১টি</b></td><td>A, M, T-এর উল্লম্ব; E, C-এর অনুভূমিক রেখা!</td></tr>
+        <tr><td>আয়ত / রম্বস / বর্ণ <b>H, I, X</b></td><td><b>২টি</b></td><td>আয়তের কর্ণ প্রতিসাম্য রেখা নয়! (রম্বসের কর্ণ দুটিই!)</td></tr>
+        <tr><td>সমবাহু ত্রিভুজ / বর্গ / সুষম পঞ্চভুজ / সুষম ষড়ভুজ</td><td><b>৩ / ৪ / ৫ / ৬টি</b></td><td>সুষম <span class="m">n</span>-ভুজে ঠিক <span class="m">n</span>টি!</td></tr>
+        <tr><td>বৃত্ত (এবং পূর্ণ গোল <b>O</b>)</td><td><b>অসংখ্য (∞)</b></td><td>কেন্দ্রগামী যেকোনো ব্যাসই প্রতিসাম্য রেখা!</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (প্রতিসাম্য রেখা গণনা)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: রেখা প্রতিসমতা (অনু. ১৪.৩ ও নমুনা প্রশ্ন)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: জোড় ফাংশন <span class="m">f(−x) = f(x)</span> ও প্রকৃতির প্রতিসমতা</summary>
+      <p>গ্রাফ পেপারে <span class="m">y = x²</span> বা <span class="m">y = cos x</span> ফাংশনগুলোর <span class="m">y</span>-অক্ষ বরাবর নিখুঁত <b>রেখা প্রতিসমতা</b> আছে—গণিতে এদের <b>জোড় ফাংশন (Even Function)</b> বলে! আর পদার্থবিজ্ঞানে নোয়েথারের উপপাদ্য (Noether's Theorem) বলে: প্রকৃতির প্রতিটি প্রতিসমতা একটি সংরক্ষণ সূত্র তৈরি করে (যেমন স্থান-প্রতিসমতা → ভরবেগের সংরক্ষণ)!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: আয়তের কর্ণ কেন প্রতিসাম্য রেখা নয়?</h3>
+      <p>একজন ছাত্র ভাবল: “বর্গের কর্ণ প্রতিসাম্য রেখা, তাহলে আয়তের কর্ণও তো প্রতিসাম্য রেখা!” তুমি কাগজ ভাঁজ করে তাকে কীভাবে বোঝাবে যে আয়তের কর্ণ প্রতিসাম্য রেখা নয়?</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: আয়তের দৈর্ঘ্য ও প্রস্থ অসমান, তাই কর্ণ বরাবর ভাঁজ করলে কোণা দুটি এক জায়গায় মেলে না..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'রেখা প্রতিসমতা ও সুষম বহুভুজ',
+  tag: 'অধ্যায় ১৪ · পাঠ ৫',
+  color: '#e11d48',
+  maxStars: 4,
+  prev: { href: 'lesson-04-area-ratio-division.html', label: 'পাঠ ৪: ক্ষেত্রফল ও অন্তর্বিভক্তি' },
+  next: { href: 'lesson-06-rotational-symmetry.html', label: 'পাঠ ৬: ঘূর্ণন প্রতিসমতা' }
+});
+
+const svg = L.$('#symSvg'), banner = L.$('#symBanner'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const CX = 340, CY = 135;
+function regPoly(n, r, rotDeg){
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (rotDeg + (360 / n) * i) * Math.PI / 180;
+    pts.push([CX + r * Math.cos(a), CY + r * Math.sin(a)]);
+  }
+  return pts.map(p => p.join(',')).join(' ');
+}
+function drawAxis(deg, len = 118){
+  const a = deg * Math.PI / 180;
+  el('line', {
+    x1: CX - len * Math.cos(a), y1: CY - len * Math.sin(a),
+    x2: CX + len * Math.cos(a), y2: CY + len * Math.sin(a),
+    stroke: '#e11d48', 'stroke-width': 2.2, 'stroke-dasharray': '6 4'
+  }, svg);
+}
+
+const SHAPES = {
+  tri3: {
+    info: 'সমবাহু ত্রিভুজ: প্রতিসাম্য রেখা = ৩টি (প্রতিটি কোণ 60°)',
+    draw(){
+      el('polygon', { points: regPoly(3, 92, -90), fill: '#ffe4e6', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      [90, 30, 150].forEach(a => drawAxis(a));
+    }
+  },
+  sq: {
+    info: 'বর্গক্ষেত্র: প্রতিসাম্য রেখা = ৪টি (২টি মধ্যবিন্দু সংযোজক + ২টি কর্ণ)',
+    draw(){
+      el('rect', { x: CX-74, y: CY-74, width: 148, height: 148, fill: '#ffe4e6', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      [0, 45, 90, 135].forEach(a => drawAxis(a));
+    }
+  },
+  pent: {
+    info: 'সুষম পঞ্চভুজ: প্রতিসাম্য রেখা = ৫টি (প্রতিটি অন্তঃস্থ কোণ 108°)',
+    draw(){
+      el('polygon', { points: regPoly(5, 88, -90), fill: '#ffe4e6', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      for (let i = 0; i < 5; i++) drawAxis(-90 + i * 36);
+    }
+  },
+  hex: {
+    info: 'সুষম ষড়ভুজ: প্রতিসাম্য রেখা = ৬টি (৩টি কর্ণ + ৩টি বিপরীত বাহুর মধ্যবিন্দু; প্রতিটি কোণ 120°)',
+    draw(){
+      el('polygon', { points: regPoly(6, 88, -90), fill: '#ffe4e6', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      for (let i = 0; i < 6; i++) drawAxis(i * 30);
+    }
+  },
+  rect: {
+    info: 'আয়তক্ষেত্র: প্রতিসাম্য রেখা = ২টি (শুধু অনুভূমিক ও উল্লম্ব; কর্ণ প্রতিসাম্য রেখা নয়!)',
+    draw(){
+      el('rect', { x: CX-104, y: CY-62, width: 208, height: 124, fill: '#e0f2fe', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      [0, 90].forEach(a => drawAxis(a, 128));
+    }
+  },
+  rhomb: {
+    info: 'রম্বস: প্রতিসাম্য রেখা = ২টি (এর দুটি কর্ণই প্রতিসাম্য রেখা!)',
+    draw(){
+      el('polygon', { points: `${CX},${CY-78} ${CX+108},${CY} ${CX},${CY+78} ${CX-108},${CY}`, fill: '#fef3c7', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      [0, 90].forEach(a => drawAxis(a, 126));
+    }
+  },
+  iso: {
+    info: 'সমদ্বিবাহু ত্রিভুজ: প্রতিসাম্য রেখা = ১টি (শীর্ষবিন্দু থেকে ভূমির মধ্যবিন্দু পর্যন্ত)',
+    draw(){
+      el('polygon', { points: `${CX},${CY-88} ${CX-76},${CY+76} ${CX+76},${CY+76}`, fill: '#dcfce7', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      drawAxis(90);
+    }
+  },
+  scal: {
+    info: 'বিষমবাহু ত্রিভুজ: প্রতিসাম্য রেখা = ০টি (কোনো রেখা বরাবর ভাঁজ করলেই মেলে না!)',
+    draw(){
+      el('polygon', { points: `${CX-46},${CY-82} ${CX-98},${CY+74} ${CX+112},${CY+74}`, fill: '#f1f5f9', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      const t = el('text', { x: CX, y: 248, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#dc2626' }, svg);
+      t.textContent = '❌ একটিও প্রতিসাম্য রেখা নেই!';
+    }
+  },
+  circ: {
+    info: 'বৃত্ত: প্রতিসাম্য রেখা = অসংখ্য (∞)! কেন্দ্রগামী যেকোনো রেখাই প্রতিসাম্য রেখা।',
+    draw(){
+      el('circle', { cx: CX, cy: CY, r: 84, fill: '#ede9fe', stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+      for (let i = 0; i < 12; i++) drawAxis(i * 15, 108);
+    }
+  },
+  letH: {
+    info: 'ইংরেজি বর্ণ H: প্রতিসাম্য রেখা = ২টি (১টি উল্লম্ব + ১টি অনুভূমিক আয়না)',
+    draw(){
+      const t = el('text', { x: CX, y: CY + 54, 'text-anchor': 'middle', 'font-size': 152, 'font-weight': 700, fill: '#0f172a', 'font-family': 'Arial, sans-serif' }, svg);
+      t.textContent = 'H';
+      [0, 90].forEach(a => drawAxis(a, 110));
+    }
+  },
+  letZ: {
+    info: 'ইংরেজি বর্ণ Z: প্রতিসাম্য রেখা = ০টি! (ভুল কোরো না—Z-এর রেখা প্রতিসমতা নেই, তবে ঘূর্ণন প্রতিসমতা ২!)',
+    draw(){
+      const t = el('text', { x: CX, y: CY + 54, 'text-anchor': 'middle', 'font-size': 152, 'font-weight': 700, fill: '#0f172a', 'font-family': 'Arial, sans-serif' }, svg);
+      t.textContent = 'Z';
+      const n = el('text', { x: CX, y: 248, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#dc2626' }, svg);
+      n.textContent = '❌ আয়না ভাঁজে মেলে না (রেখা প্রতিসমতা = ০)';
+    }
+  }
+};
+
+const seen = new Set(['tri3']);
+function showShape(k){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 270, rx: 14, fill: '#f8fafc' }, svg);
+  SHAPES[k].draw();
+  banner.textContent = SHAPES[k].info;
+  seen.add(k);
+  if (seen.size >= 5) {
+    L.star('lab', 'রেখা প্রতিসমতা এক্সপ্লোরার আয়ত্ত!');
+    hintEl.textContent = '★ দারুণ! তুমি বহুভুজ ও বর্ণমালার প্রতিসাম্য রেখা চাক্ষুষ দেখেছ!';
+  }
+}
+
+L.$('#shapeTabs').addEventListener('click', e => {
+  const b = e.target.closest('.sbtn');
+  if (!b) return;
+  L.$('#shapeTabs').querySelectorAll('.sbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  showShape(b.dataset.k);
+  M.spark(svg, CX, CY, { color: '#e11d48', count: 7 });
+});
+showShape('tri3');
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> একটি সুষম অষ্টভুজের (Regular Octagon, ৮ বাহু) মোট কতটি প্রতিসাম্য রেখা আছে?',
+    ans: 8,
+    hint: 'n বাহুবিশিষ্ট সুষম বহুভুজের ঠিক nটি প্রতিসাম্য রেখা থাকে!',
+    exp: 'সুষম অষ্টভুজে n = 8, তাই প্রতিসাম্য রেখা 8টি।'
+  },
+  {
+    q: '<b>২.</b> আয়ত, রম্বস ও বর্গের প্রতিসাম্য রেখার সংখ্যার যোগফল কত?',
+    ans: 8,
+    hint: 'আয়ত = 2টি, রম্বস = 2টি, বর্গ = 4টি।',
+    exp: '2 + 2 + 4 = 8টি।'
+  },
+  {
+    q: '<b>৩.</b> বিষমবাহু ত্রিভুজের প্রতিসাম্য রেখার সংখ্যা কত? (অনুশীলনী ১৪.৩ প্রশ্ন ১)',
+    ans: 0,
+    hint: 'তিনটি বাহুই অসমান হওয়ায় কোনো ভাঁজেই দুই অংশ মেলে না!',
+    exp: '0টি (শূন্যটি)।'
+  }
+], 'solve', 'প্রতিসাম্য রেখা গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'একটি সুষম ষড়ভুজের প্রতিটি বাহুর দৈর্ঘ্য <span class="m">6</span> সে.মি.। বহুভুজটির মোট কতটি প্রতিসাম্য রেখা আছে? (অনুশীলনী ১৪.৩ প্রশ্ন ২)',
+    ['6টি', '3টি', '7টি', 'অসংখ্য'],
+    'সঠিক! সুষম ষড়ভুজ (6 বাহু)-এর ঠিক 6টি প্রতিসাম্য রেখা আছে!',
+    'সুষম n-ভুজের প্রতিসাম্য রেখা কয়টি? এখানে n = 6!'
+  ],
+  [
+    'সমতলীয় জ্যামিতিতে: (i) ত্রিভুজ সবচেয়ে কম সংখ্যক রেখাংশ দিয়ে গঠিত বহুভুজ, (ii) চার বাহুবিশিষ্ট সুষম বহুভুজ হলো রম্বস, (iii) সুষম পঞ্চভুজের কোণগুলো অসমান। কোনটি সঠিক? (নমুনা প্রশ্ন ২)',
+    ['i', 'i ও ii', 'i ও iii', 'i, ii ও iii'],
+    'সঠিক! শুধু (i) সঠিক! চার বাহুর সুষম বহুভুজ হলো বর্গ (রম্বসের কোণ সমান নয়), আর সুষম বহুভুজের সব কোণ সমান হয়!',
+    'সুষম বহুভুজ হতে হলে সব বাহু ও সব কোণ উভয়ই সমান হতে হবে—রম্বসের কোণগুলো কি সব সমান?'
+  ],
+  [
+    'ইংরেজি বর্ণমালার কোন বর্ণটির অনুভূমিক ও উল্লম্ব উভয় প্রতিসাম্য রেখা আছে? (অনুশীলনী ১৪.৩ প্রশ্ন ৯-গ)',
+    ['H', 'A', 'E', 'Z'],
+    'সঠিক! H-এর ২টি (উল্লম্ব ও অনুভূমিক) প্রতিসাম্য রেখা আছে! A-এর শুধু উল্লম্ব, E-এর শুধু অনুভূমিক, আর Z-এর ০টি।',
+    'ওপর-নিচে ভাঁজ করলেও মিলবে এবং ডানে-বামে ভাঁজ করলেও মিলবে—কোন বর্ণটি?'
+  ]
+], 'quiz', 'রেখা প্রতিসমতা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'দৈর্ঘ্য ও প্রস্থ অসমান হওয়ার বিষয়টি উল্লেখ করে এক লাইনে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! আয়তের দৈর্ঘ্য ও প্রস্থ সমান নয় বলে কর্ণ বরাবর ভাঁজ করলে বিপরীত শীর্ষবিন্দু দুটি একে অপরের ওপর পড়ে না—তাই কর্ণ প্রতিসাম্য রেখা নয়!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

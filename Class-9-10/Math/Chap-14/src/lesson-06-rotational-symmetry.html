@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: ঘূর্ণন প্রতিসমতা ও মাত্রা নির্ণয় — অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .spin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .spbtn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .spbtn.on, .spbtn.on:hover:not(:disabled) {
+    background: #ffe4e6; border-color: #e11d48; color: #9f1239;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #e11d48; }
+  .rot-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; }
+  .rstat { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 11px; text-align: center; }
+  .rstat .lb { font: 700 12.5px 'Hind Siliguri', sans-serif; color: #64748b; }
+  .rstat .vl { font: 700 19px 'Fredoka', 'Hind Siliguri', sans-serif; color: #be123c; margin-top: 3px; }
+  .rot-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  .rot-table th, .rot-table td { border: 1px solid #e2e8f0; padding: 7px 9px; text-align: center; }
+  .rot-table th { background: #fff1f2; color: #9f1239; font-family: 'Hind Siliguri', sans-serif; }
+  @media (max-width: 640px) { .rot-stats { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>১. সিলিং ফ্যান আর অক্ষর Z-এর জাদু: ঘূর্ণন প্রতিসমতা (পৃ. ২৮০–২৮২)</h2>
+    <p>কোনো বস্তুকে একটি নির্দিষ্ট বিন্দুর (<b>ঘূর্ণন কেন্দ্র</b>) চারদিকে <span class="m">360°</span> পুরো এক পাক ঘোরালে যতবার সেটি দেখতে হুবহু আগের মতো দেখায়, সেই সংখ্যাটিকে বলে <b>ঘূর্ণন প্রতিসমতার মাত্রা (Order of Rotational Symmetry)</b>!</p>
+    <div class="callout">
+      <b>🔄 ঘূর্ণন প্রতিসমতার ৪টি মূল সত্য (পৃ. ২৮০–২৮৩):</b><br>
+      ১. <b>ঘূর্ণন কোণ = <span class="m">360° / মাত্রা</span></b> (যেমন ৪-পাখা ফ্যান বা বর্গের মাত্রা ৪ ⇒ ঘূর্ণন কোণ <span class="m">360°/4 = 90°</span>)।<br>
+      ২. ঘড়ির কাঁটার বিপরীত (CCW) দিককে <b>ধনাত্মক দিক</b> ধরা হয়।<br>
+      ৩. প্রতিটি চিত্র <span class="m">360°</span> ঘুরলে আগের অবস্থানে ফেরে—তাই যেকোনো চিত্রের ন্যূনতম ঘূর্ণন মাত্রা <b>১</b>।<br>
+      ৪. কোনো কোণ <span class="m">θ</span> ঘূর্ণন কোণ হতে পারবে <b>তখনই যখন <span class="m">360°</span> সংখ্যাটি <span class="m">θ</span> দিয়ে নিঃশেষে বিভাজ্য!</b> (যেমন <span class="m">18°</span> সম্ভব কারণ <span class="m">360° / 18° = 20</span> পূর্ণসংখ্যা — অনু. ১৪.৩ প্রশ্ন ১৪!)
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ৩৬০° ঘূর্ণন স্পিনার (পৃ. ২৮০–২৮৩)</h2>
+    <p>একটি চিত্র বেছে নিয়ে <b>“🔄 ৩৬০° ঘোরাও”</b> বোতামে চাপ দাও বা কোণের স্লাইডার ঘোরাও! প্রতিবার মূল ছায়ার সাথে হুবহু মিলে গেলে সবুজ আলো জ্বলে উঠবে!</p>
+
+    <div class="spin-tabs" id="spinTabs">
+      <button class="spbtn on" data-k="fan" type="button">🌀 ৪-পাখা ফ্যান (মাত্রা ৪)</button>
+      <button class="spbtn" data-k="tri" type="button">🔺 সমবাহু Δ (মাত্রা ৩)</button>
+      <button class="spbtn" data-k="hex" type="button">⬡ সুষম ষড়ভুজ (মাত্রা ৬)</button>
+      <button class="spbtn" data-k="rect" type="button">▭ আয়ত (মাত্রা ২)</button>
+      <button class="spbtn" data-k="letZ" type="button">🔤 বর্ণ Z (মাত্রা ২, রেখা ০!)</button>
+      <button class="spbtn" data-k="semi" type="button">🌓 অর্ধবৃত্ত (মাত্রা ১)</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#881337">ঘূর্ণন কোণ: <b id="vAng">0°</b></label>
+      <input id="slAng" type="range" min="0" max="360" step="5" value="0">
+      <button class="btn" id="spinBtn" type="button">🔄 ৩৬০° ঘোরাও</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="rotSvg" viewBox="0 0 680 265" width="100%" aria-label="ঘূর্ণন প্রতিসমতা ৩৬০ ডিগ্রি স্পিনার ল্যাব"></svg>
+    </div>
+
+    <div class="rot-stats">
+      <div class="rstat"><div class="lb">ঘূর্ণন প্রতিসমতার মাত্রা</div><div class="vl" id="stOrd">৪</div></div>
+      <div class="rstat"><div class="lb">ন্যূনতম ঘূর্ণন কোণ</div><div class="vl" id="stAng">90°</div></div>
+      <div class="rstat" style="border-color:#e11d48;background:#fff1f2"><div class="lb">রেখা প্রতিসমতা বনাম ঘূর্ণন</div><div class="vl" id="stCmp">রেখা ০ · ঘূর্ণন ৪</div></div>
+    </div>
+    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৩টি চিত্র ঘুরিয়ে দেখো (বিশেষ করে বর্ণ Z ও সুষম ষড়ভুজ!) ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. অনুশীলনী ১৪.৩ প্রশ্ন ১২ ও পৃ. ২৮২ ছকের পূর্ণ উত্তর</h2>
+    <table class="rot-table">
+      <thead><tr><th>চিত্র / বর্ণ</th><th>ঘূর্ণন কেন্দ্র</th><th>প্রতিসাম্য রেখা</th><th>ঘূর্ণন মাত্রা</th><th>ঘূর্ণন কোণ</th></tr></thead>
+      <tbody>
+        <tr><td>বর্গ</td><td>কর্ণদ্বয়ের ছেদবিন্দু</td><td>৪টি</td><td><b>৪</b></td><td><span class="m">90°</span></td></tr>
+        <tr><td>আয়ত / রম্বস</td><td>কর্ণদ্বয়ের ছেদবিন্দু</td><td>২টি</td><td><b>২</b></td><td><span class="m">180°</span></td></tr>
+        <tr><td>সমবাহু ত্রিভুজ</td><td>মধ্যমাত্রয়ের ছেদবিন্দু (ভরকেন্দ্র)</td><td>৩টি</td><td><b>৩</b></td><td><span class="m">120°</span></td></tr>
+        <tr><td>সুষম পঞ্চভুজ</td><td>কেন্দ্র</td><td>৫টি</td><td><b>৫</b></td><td><span class="m">72°</span></td></tr>
+        <tr><td>সুষম ষড়ভুজ</td><td>কেন্দ্র</td><td>৬টি</td><td><b>৬</b></td><td><span class="m">60°</span></td></tr>
+        <tr><td>অর্ধবৃত্ত</td><td>ব্যাসের মধ্যবিন্দু</td><td>১টি</td><td><b>১</b></td><td><span class="m">360°</span></td></tr>
+        <tr><td>বর্ণ <b>Z</b> / <b>H</b> / <b>E</b></td><td>কেন্দ্র</td><td>Z: ০ · H: ২ · E: ১</td><td>Z: <b>২</b> · H: <b>২</b> · E: <b>১</b></td><td>Z,H: <span class="m">180°</span> · E: <span class="m">360°</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১৪.৩)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: ঘূর্ণন প্রতিসমতা</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রুপ থিওরি ও রসায়নের ক্রিস্টাল প্রতিসমতা</summary>
+      <p>একটি সুষম <span class="m">n</span>-ভুজের সব প্রতিফলন ও ঘূর্ণন প্রতিসমতা মিলে তৈরি করে বিখ্যাত <b>ডাইহেড্রাল গ্রুপ (Dihedral Group, <span class="m">Dₙ</span>)</b>, যার উপাদান সংখ্যা <span class="m">2n</span>! রসায়নে অণুর আকৃতি ও স্পেকট্রোস্কোপি বুঝতে এই গ্রুপ থিওরি (Point Groups) সরাসরি ব্যবহার করা হয়!</p>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: ঘূর্ণন কোণ কি <span class="m">18°</span> বা <span class="m">50°</span> হতে পারে?</h3>
+      <p>অনুশীলনী ১৪.৩ প্রশ্ন ১৪ অনুযায়ী, ১-এর বেশি মাত্রার ঘূর্ণন প্রতিসমতায় ঘূর্ণন কোণ <span class="m">18°</span> হতে পারে কিন্তু <span class="m">50°</span> হতে পারে না কেন? এক লাইনে যুক্তি দাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: 360° ÷ 18° = 20 পূর্ণসংখ্যা, তাই 18° সম্ভব; কিন্তু 360° সংখ্যাটি 50° দিয়ে নিঃশেষে বিভাজ্য নয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l6',
+  title: 'ঘূর্ণন প্রতিসমতা ও মাত্রা নির্ণয়',
+  tag: 'অধ্যায় ১৪ · পাঠ ৬',
+  color: '#e11d48',
+  maxStars: 4,
+  prev: { href: 'lesson-05-line-symmetry.html', label: 'পাঠ ৫: রেখা প্রতিসমতা' },
+  next: { href: 'lesson-07-practice.html', label: 'পাঠ ৭: অনুশীলনী ও বোর্ড সৃজনশীল' }
+});
+
+const svg = L.$('#rotSvg'), slAng = L.$('#slAng'), vAng = L.$('#vAng');
+const stOrd = L.$('#stOrd'), stAng = L.$('#stAng'), stCmp = L.$('#stCmp'), hintEl = L.$('#labHint');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const CX = 340, CY = 135;
+function polyPts(n, r, startDeg){
+  return Array.from({ length: n }, (_, i) => {
+    const a = (startDeg + i * 360 / n) * Math.PI / 180;
+    return `${(r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+}
+
+const ITEMS = {
+  fan: {
+    ord: 4, ang: 90, lines: 0,
+    shape(g, ghost){
+      const fill = ghost ? 'none' : '#ffe4e6', stroke = ghost ? '#cbd5e1' : '#be123c';
+      for (let i = 0; i < 4; i++) {
+        el('path', {
+          d: 'M 0 0 C 20 -35, 36 -75, 0 -82 C -14 -72, -6 -30, 0 0 Z',
+          transform: `rotate(${i * 90})`, fill, stroke, 'stroke-width': ghost ? 2 : 2.2,
+          'stroke-dasharray': ghost ? '5 4' : ''
+        }, g);
+      }
+      if (!ghost) el('circle', { cx: 0, cy: -70, r: 5.5, fill: '#f59e0b' }, g);
+    }
+  },
+  tri: {
+    ord: 3, ang: 120, lines: 3,
+    shape(g, ghost){
+      el('polygon', {
+        points: polyPts(3, 86, -90), fill: ghost ? 'none' : '#dcfce7', stroke: ghost ? '#cbd5e1' : '#059669',
+        'stroke-width': 2.5, 'stroke-dasharray': ghost ? '5 4' : ''
+      }, g);
+      if (!ghost) el('circle', { cx: 0, cy: -86, r: 6, fill: '#f59e0b' }, g);
+    }
+  },
+  hex: {
+    ord: 6, ang: 60, lines: 6,
+    shape(g, ghost){
+      el('polygon', {
+        points: polyPts(6, 84, -90), fill: ghost ? 'none' : '#e0f2fe', stroke: ghost ? '#cbd5e1' : '#0284c7',
+        'stroke-width': 2.5, 'stroke-dasharray': ghost ? '5 4' : ''
+      }, g);
+      if (!ghost) el('circle', { cx: 0, cy: -84, r: 6, fill: '#f59e0b' }, g);
+    }
+  },
+  rect: {
+    ord: 2, ang: 180, lines: 2,
+    shape(g, ghost){
+      el('rect', {
+        x: -96, y: -54, width: 192, height: 108, fill: ghost ? 'none' : '#fef3c7', stroke: ghost ? '#cbd5e1' : '#d97706',
+        'stroke-width': 2.5, 'stroke-dasharray': ghost ? '5 4' : ''
+      }, g);
+      if (!ghost) el('circle', { cx: 96, cy: -54, r: 6, fill: '#e11d48' }, g);
+    }
+  },
+  letZ: {
+    ord: 2, ang: 180, lines: 0,
+    shape(g, ghost){
+      const d = 'M -58 -68 L 58 -68 L 58 -46 L -28 46 L 58 46 L 58 68 L -58 68 L -58 46 L 28 -46 L -58 -46 Z';
+      el('path', { d, fill: ghost ? 'none' : '#ede9fe', stroke: ghost ? '#cbd5e1' : '#7c3aed', 'stroke-width': 2.5, 'stroke-dasharray': ghost ? '5 4' : '' }, g);
+      if (!ghost) el('circle', { cx: -50, cy: -57, r: 5.5, fill: '#f59e0b' }, g);
+    }
+  },
+  semi: {
+    ord: 1, ang: 360, lines: 1,
+    shape(g, ghost){
+      el('path', {
+        d: 'M -82 14 A 82 82 0 0 1 82 14 Z',
+        fill: ghost ? 'none' : '#fce7f3', stroke: ghost ? '#cbd5e1' : '#db2777',
+        'stroke-width': 2.5, 'stroke-dasharray': ghost ? '5 4' : ''
+      }, g);
+      if (!ghost) el('circle', { cx: 0, cy: -68, r: 5.5, fill: '#f59e0b' }, g);
+    }
+  }
+};
+
+let curKey = 'fan', spinTimer = null;
+const spun = new Set();
+
+function drawRot(){
+  const it = ITEMS[curKey];
+  const ang = +slAng.value;
+  vAng.textContent = ang + '°';
+  stOrd.textContent = L.BN(it.ord);
+  stAng.textContent = it.ang + '°';
+  stCmp.textContent = `রেখা ${L.BN(it.lines)} · ঘূর্ণন ${L.BN(it.ord)}`;
+
+  const isMatch = (ang % it.ang === 0);
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 265, rx: 14, fill: isMatch && ang > 0 ? '#ecfdf5' : '#f8fafc' }, svg);
+
+  // Ghost original outline
+  const ghostG = el('g', { transform: `translate(${CX},${CY})` }, svg);
+  it.shape(ghostG, true);
+
+  // Rotated active shape (CCW = -ang in SVG)
+  const rotG = el('g', { transform: `translate(${CX},${CY}) rotate(${-ang})` }, svg);
+  it.shape(rotG, false);
+
+  // Center pivot
+  el('circle', { cx: CX, cy: CY, r: 4.5, fill: '#0f172a' }, svg);
+
+  // Status badge
+  const badge = el('text', { x: CX, y: 248, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: isMatch && ang > 0 ? '#047857' : '#475569' }, svg);
+  if (ang === 0) badge.textContent = 'হলুদ বিন্দুটি চিহ্নিত করে রাখো এবং ৩৬০° ঘুরিয়ে দেখো কয়বার হুবহু মেলে!';
+  else if (isMatch) badge.textContent = `✨ ${ang}° কোণে হুবহু মিলে গেছে! (${L.BN(ang / it.ang)} নম্বর মিল / মোট ${L.BN(it.ord)} বার)`;
+  else badge.textContent = `${ang}° কোণে ঘোরানো হয়েছে — মূল অবস্থানের সাথে এখনো মেলেনি`;
+}
+
+function runSpin(){
+  if (spinTimer) clearInterval(spinTimer);
+  let a = 0;
+  slAng.value = 0;
+  L.pop();
+  const it = ITEMS[curKey];
+  spinTimer = setInterval(() => {
+    a += 5;
+    slAng.value = a;
+    drawRot();
+    if (a > 0 && a % it.ang === 0) {
+      M.spark(svg, CX, CY, { color: '#059669', count: 8 });
+    }
+    if (a >= 360) {
+      clearInterval(spinTimer); spinTimer = null;
+      M.burst(svg, CX, CY, { color: '#059669', count: 14 });
+      L.good();
+      spun.add(curKey);
+      if (spun.size >= 3) {
+        L.star('lab', 'ঘূর্ণন প্রতিসমতা স্পিনার আয়ত্ত!');
+        hintEl.textContent = '★ অসাধারণ! তুমি একাধিক চিত্রের ঘূর্ণন মাত্রা ও কোণ হাতে-কলমে যাচাই করেছ!';
+      }
+    }
+  }, 35);
+}
+
+L.$('#spinTabs').addEventListener('click', e => {
+  const b = e.target.closest('.spbtn');
+  if (!b) return;
+  if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+  L.$('#spinTabs').querySelectorAll('.spbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curKey = b.dataset.k;
+  slAng.value = 0;
+  drawRot();
+});
+slAng.addEventListener('input', () => {
+  if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+  drawRot();
+});
+L.$('#spinBtn').addEventListener('click', runSpin);
+drawRot();
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> একটি সুষম পঞ্চভুজের ঘূর্ণন প্রতিসমতার কোণ কত ডিগ্রি? (শুধু সংখ্যা লেখো)',
+    ans: 72,
+    hint: 'সুষম পঞ্চভুজের ঘূর্ণন মাত্রা 5। ঘূর্ণন কোণ = 360° / 5।',
+    exp: '360° / 5 = 72°।'
+  },
+  {
+    q: '<b>২.</b> কোনো চিত্রের ঘূর্ণন প্রতিসমতার কোণ <span class="m">18°</span> হলে এর ঘূর্ণন প্রতিসমতার মাত্রা কত? (অনু. ১৪.৩ প্রশ্ন ১৪)',
+    ans: 20,
+    hint: 'মাত্রা = 360° / 18°।',
+    exp: '360° / 18° = 20 মাত্রা (যেমন সুষম ২০-ভুজ)!'
+  },
+  {
+    q: '<b>৩.</b> ইংরেজি বর্ণ <b>H</b>-এর প্রতিসাম্য রেখার সংখ্যা এবং ঘূর্ণন প্রতিসমতার মাত্রার যোগফল কত?',
+    ans: 4,
+    hint: 'H-এর প্রতিসাম্য রেখা 2টি এবং ঘূর্ণন মাত্রা 2 (180° ও 360°)।',
+    exp: '2 + 2 = 4।'
+  }
+], 'solve', 'ঘূর্ণন প্রতিসমতা গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'একটি সুষম ষড়ভুজের ক্ষেত্রে: (i) ঘূর্ণন মাত্রা <span class="m">4</span>, (ii) ঘূর্ণন কোণ <span class="m">60°</span>, (iii) প্রতিটি কোণ সমান। কোনটি সঠিক? (অনু. ১৪.৩ প্রশ্ন ৩)',
+    ['ii ও iii', 'i', 'ii', 'i, ii ও iii'],
+    'সঠিক! সুষম ষড়ভুজের ঘূর্ণন মাত্রা 6 (4 নয়!), ঘূর্ণন কোণ 360°/6 = 60° (ii ✓), এবং প্রতিটি কোণ 120° সমান (iii ✓)!',
+    'সুষম ষড়ভুজে ৬টি বাহু—তাই ঘূর্ণন মাত্রা ৪ না ৬?'
+  ],
+  [
+    'ইংরেজি বর্ণ <b>Z</b>-এর ক্ষেত্রে কোনটি সঠিক? (পৃ. ২৮২ ছক)',
+    ['রেখা প্রতিসমতা নেই (০), কিন্তু ঘূর্ণন প্রতিসমতার মাত্রা ২', 'রেখা প্রতিসমতা ১, ঘূর্ণন মাত্রা ২', 'রেখা প্রতিসমতা ২, ঘূর্ণন মাত্রা ২', 'কোনো প্রতিসমতাই নেই'],
+    'সঠিক! Z-কে 180° ঘোরালে হুবহু Z হয় (মাত্রা ২), কিন্তু কোনো রেখায় ভাঁজ করলে মেলে না (রেখা ০)!',
+    'Z-কে উল্টো করে (১৮০°) ঘুরিয়ে দেখো—একই রকম দেখায় তো!'
+  ],
+  [
+    'অর্ধবৃত্তের ঘূর্ণন প্রতিসমতার মাত্রা কত? (অনুশীলনী ১৪.৩ প্রশ্ন ১২)',
+    ['১ (ঘূর্ণন কোণ 360°)', '২ (ঘূর্ণন কোণ 180°)', '৪ (ঘূর্ণন কোণ 90°)', 'অসংখ্য'],
+    'সঠিক! অর্ধবৃত্তের ১টি প্রতিসাম্য রেখা থাকলেও এটিকে পুরো 360° না ঘোরালে আগের অবস্থানে ফেরে না—তাই ঘূর্ণন মাত্রা ১!',
+    'অর্ধবৃত্তকে ১৮০° ঘোরালে কি একই রকম থাকে নাকি উল্টে যায়?'
+  ]
+], 'quiz', 'ঘূর্ণন প্রতিসমতা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = '360° দিয়ে নিঃশেষে বিভাজ্যতার যুক্তিটি স্পষ্ট করে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ যুক্তি! ঘূর্ণন মাত্রা অবশ্যই পূর্ণসংখ্যা (<span class="m">360° / θ</span>)। যেহেতু <span class="m">360/18 = 20</span> পূর্ণসংখ্যা তাই <span class="m">18°</span> সম্ভব, কিন্তু <span class="m">360/50 = 7.2</span> পূর্ণসংখ্যা নয় বলে <span class="m">50°</span> সম্ভব নয়!';
+  L.good();
+  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>
