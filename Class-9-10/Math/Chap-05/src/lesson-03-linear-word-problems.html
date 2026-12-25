@@ -22,31 +22,46 @@
 
 <section>
   <span class="step-badge">🔢 পাতা ১ · দুই অঙ্কের সংখ্যা ও অঙ্ক স্থান বিনিময় ল্যাব (উদা. ৫ ও অনু. ৫.১-এর ১৭–১৮)</span>
+  <div class="coach">
+    <div class="coach-av">🚌</div>
+    <div><b>কোচ অভিযাত্রী বলছে:</b> কথার অঙ্ক মানেই লুকানো গল্পকে <span class="m">x</span>-এর ভাষায় অনুবাদ করা! আগে দুই অঙ্কের সংখ্যার একটা জনপ্রিয় বোর্ড প্রশ্ন অনুমান করো, তারপর স্লাইডারে ম্যাজিক দেখো!</div>
+  </div>
+
+  <div class="callout" id="predBox3">
+    <b>🔮 শুরুর অনুমান:</b> কোনো দুই অঙ্কের সংখ্যার একক স্থানীয় অঙ্ক <span class="m">x</span> এবং দশক স্থানীয় অঙ্ক <span class="m">2x</span> হলে সংখ্যাটি কত?
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="pred-btn" data-ok="1">21x</button>
+      <button class="pred-btn" data-ok="0">3x</button>
+    </div>
+    <p id="predOut3" style="margin:8px 0 0;font-weight:700" hidden></p>
+  </div>
+
   <h2>দশক স্থানীয় অঙ্ক <span class="m">x</span> ও একক স্থানীয় অঙ্ক <span class="m">y</span> হলে সংখ্যাটি <span class="m">10x + y</span>!</h2>
   <p>কখনো <span class="m">xy</span> লিখবে না (কারণ <span class="m">xy</span> মানে গুণফল!)। স্থান বিনিময় করলে হয় <b><span class="m">10y + x</span></b> — আর দুটি সংখ্যার পার্থক্য সর্বদা <b><span class="m">9(x − y)</span></b> (9-এর গুণিতক!) এবং যোগফল সর্বদা <b><span class="m">11(x + y)</span></b>!</p>
 
   <div class="lab-stage">
     <div class="sl-grid">
-      <div class="sl-box"><label>দশক অঙ্ক x <span id="vX">7</span></label><input id="slX" type="range" min="1" max="9" value="7"></div>
-      <div class="sl-box"><label>একক অঙ্ক y <span id="vY">2</span></label><input id="slY" type="range" min="0" max="9" value="2"></div>
+      <div class="sl-box"><label>দশক অঙ্ক x <span id="vX">5</span></label><input id="slX" type="range" min="1" max="9" value="5"></div>
+      <div class="sl-box"><label>একক অঙ্ক y <span id="vY">3</span></label><input id="slY" type="range" min="0" max="9" value="3"></div>
     </div>
 
     <svg viewBox="0 0 540 120" style="width:100%;max-width:540px;display:block;margin:0 auto">
       <rect x="16" y="14" width="224" height="92" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
       <text x="128" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#115e59">মূল সংখ্যা = 10x + y</text>
-      <text id="origNum" x="128" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#0f766e">72</text>
-      <text id="origEq" x="128" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">10(7) + 2 = 72</text>
+      <text id="origNum" x="128" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#0f766e">53</text>
+      <text id="origEq" x="128" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">10(5) + 3 = 53</text>
 
       <text x="270" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="#0f766e">⇄</text>
 
       <rect x="300" y="14" width="224" height="92" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
       <text x="412" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">স্থান বিনিময়ে = 10y + x</text>
-      <text id="flipNum" x="412" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#1e3a8a">27</text>
-      <text id="flipEq" x="412" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">10(2) + 7 = 27</text>
+      <text id="flipNum" x="412" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#1e3a8a">35</text>
+      <text id="flipEq" x="412" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">10(3) + 5 = 35</text>
     </svg>
 
     <div class="num-read" id="numRead"></div>
   </div>
+  <div id="m3"></div>
 </section>
 
 <section>
@@ -70,6 +85,21 @@
     <b>৩. নিউমার্কেট থেকে গাবতলী (অনু. ২৪, চমৎকার গতি অঙ্ক!):</b><br>
     দূরত্ব 12 কি.মি.; সজল (6 কি.মি./ঘ.) 2 ঘণ্টায় গাবতলী গিয়ে 0.5 ঘণ্টা বিশ্রাম নেয় (মোট 2.5 ঘণ্টা)। এদিকে কাজল (4 কি.মি./ঘ.) 2.5 ঘণ্টায় চলে যায় <span class="m">4 × 2.5 = 10</span> কি.মি.! বাকি 2 কি.মি. তারা পরস্পরের দিকে <span class="m">(6 + 4) = 10</span> কি.মি./ঘ. আপেক্ষিক বেগে <span class="m">2/10 = 0.2</span> ঘণ্টায় পার হয়। কাজল আরও যায় <span class="m">4 × 0.2 = 0.8</span> কি.মি. ⇒ মিলিত দূরত্ব = <span class="m">10 + 0.8 = <b>10.8 = 10⅘ কি.মি.</b></span>!
   </div>
+  <h3 style="margin-top:16px">🧩 গল্পের সাথে সমীকরণ মেলাও:</h3>
+  <div id="match3"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "দশক অঙ্কে দশের গুণ, উল্টালে নয়-গুণ অন্তর — বেঞ্চ-লঞ্চ-মুদ্রা সব, এক চলকেই সমীকরণ সুন্দর!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 পার্থক্য 45 শুনেই <span class="m">x − y</span> কীভাবে বের করব?</div>
+      <div class="back">পার্থক্য = <span class="m">9(x − y) = 45</span> ⇒ সরাসরি 9 দিয়ে ভাগ করে <b><span class="m">x − y = 5</span></b>!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 দুই বেগে মোট সময় দেওয়া থাকলে সমীকরণ কী?</div>
+      <div class="back"><span class="m">x/v₁ + (মোট দূরত্ব − x)/v₂ = মোট সময়</span> — অর্থাৎ <b>সময় = দূরত্ব / বেগ</b>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -87,7 +117,9 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: দুই অঙ্কের সংখ্যার 9-বিভাজ্যতা রহস্য</summary>
-    <p>যেকোনো দুই অঙ্কের সংখ্যা ও তার উল্টো সংখ্যার বিয়োগফল <span class="m">(10x + y) − (10y + x) = 9(x − y)</span> সর্বদা <b>9 দ্বারা বিভাজ্য</b>! তাই অনুশীলনী ৫.১-এর ১৭ নং প্রশ্নে পার্থক্য 45 বলা মানেই এক পলকে <span class="m">x − y = 45/9 = 5</span>, আর <span class="m">x + y = 9</span> ⇒ <span class="m">x = 7, y = 2 ⇒ <b>72</b></span>!</p>
+    <div class="bridge-body">
+      <p>যেকোনো দুই অঙ্কের সংখ্যা ও তার উল্টো সংখ্যার বিয়োগফল <span class="m">(10x + y) − (10y + x) = 9(x − y)</span> সর্বদা <b>9 দ্বারা বিভাজ্য</b>! তাই অনুশীলনী ৫.১-এর ১৭ নং প্রশ্নে পার্থক্য 45 বলা মানেই এক পলকে <span class="m">x − y = 45/9 = 5</span>, আর <span class="m">x + y = 9</span> ⇒ <span class="m">x = 7, y = 2 ⇒ <b>72</b></span>!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -98,6 +130,11 @@
       <p><b>আদর্শ ব্যাখ্যা:</b> দশক স্থানীয় অঙ্কের স্থানীয় মান ১০ গুণ! তাই মূল সংখ্যা = <span class="m">10 × (2x) + x = 20x + x = <b>21x</b></span>। আর অঙ্কদ্বয় স্থান বিনিময় করলে দশক স্থানে যায় <span class="m">x</span> এবং একক স্থানে যায় <span class="m">2x</span> ⇒ পরিবর্তিত সংখ্যা = <span class="m">10x + 2x = <b>12x</b></span>!</p>
     </div>
   </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">⚡</div>
+    <div><b>অনুশীলনী ৫.১ সম্পূর্ণ!</b> এবার চলো <b>ধাপ ২: দ্বিঘাত সমীকরণে</b> পা রাখি — যেখানে শূন্য-গুণফল বিধির সাহায্যে একসাথে ২টি মূল বের করা শিখব!</div>
+  </div>
 </section>
 
 </main>
@@ -107,13 +144,37 @@ L.init({
   title: 'একঘাত বাস্তব সমস্যা: অঙ্ক, বেঞ্চ, বিনিয়োগ ও গতি',
   tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ৩ (পৃ. ৯৮–১০১)',
   color: '#0f766e',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-04-quadratic-factoring.html'
 });
 
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = document.getElementById('predOut3');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.innerHTML = ok
+      ? '✅ দারুণ! দশক অঙ্ককে 10 দিয়ে গুণ করে একক অঙ্ক যোগ ⇒ 10(2x) + x = 21x!'
+      : '💡 খেয়াল রেখো: দশক অঙ্কের স্থানীয় মান ১০ গুণ! তাই 10(2x) + x = 21x (কখনো 2x + x = 3x নয়)!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m3 = L.mission(document.getElementById('m3'), {
+  key: 'l3-mission',
+  starLabel: 'দুই অঙ্কের সংখ্যা মিশন',
+  goals: [
+    'অনু. ১৭-এর সংখ্যা বানাও: x = 7, y = 2 সেট করে পার্থক্য 45 দেখো',
+    'x = y সেট করে দেখো উল্টালেও সংখ্যা বদলায় না (পার্থক্য 0)',
+    'y > x সেট করে দেখো স্থান বিনিময়ে সংখ্যা বড় হয়ে যায়'
+  ]
+});
+
 const slX = document.getElementById('slX'), slY = document.getElementById('slY');
-let dMoves = 0;
-function updNum() {
+function updNum(fromUser) {
   const x = +slX.value, y = +slY.value;
   const n1 = 10 * x + y, n2 = 10 * y + x;
   document.getElementById('vX').textContent = x;
@@ -123,9 +184,24 @@ function updNum() {
   document.getElementById('flipNum').textContent = n2;
   document.getElementById('flipEq').textContent = `10(${y}) + ${x} = ${n2}`;
   document.getElementById('numRead').textContent = `অঙ্কদ্বয়ের সমষ্টি = ${x+y} · পার্থক্য (${n1} − ${n2}) = ${n1 - n2} = 9 × (${x - y}) · যোগফল = ${n1 + n2} = 11 × (${x + y})`;
+  if (fromUser) {
+    if (x === 7 && y === 2) m3.hit(0);
+    if (x === y) m3.hit(1);
+    if (y > x) m3.hit(2);
+  }
 }
-[slX, slY].forEach(s => s.oninput = () => { updNum(); dMoves++; if (dMoves >= 3) L.star('l3-lab', 'দুই অঙ্কের সংখ্যা ল্যাব'); });
-updNum();
+[slX, slY].forEach(s => s.oninput = () => updNum(true));
+updNum(false);
+
+L.match(document.getElementById('match3'), {
+  pairs: [
+    ['প্রতি বেঞ্চে 6 জন বসালে 2টি খালি ও 5 জন বসালে 6 জন দাঁড়ায়', '6(x − 2) = 5x + 6'],
+    ['মোট 47 যাত্রী: কেবিন 60 টাকা, ডেক 30 টাকা, মোট 1680 টাকা', '60x + 30(47 − x) = 1680'],
+    ['দশক x ও একক y: মূল ও উল্টো সংখ্যার পার্থক্য', '9(x − y)'],
+    ['দুটি ক্রমিক সংখ্যার বর্গের অন্তর 151', '(x + 1)² − x² = 2x + 1 = 151']
+  ],
+  key: 'l3-match'
+});
 
 L.solve(document.getElementById('solve3'), [
   {
@@ -179,7 +255,7 @@ L.quiz(document.getElementById('quiz3'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l3-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1246,13 +1306,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1805,7 +1869,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1831,6 +1943,20 @@ const L = (() => {
 
 <section>
   <span class="step-badge">🔧 পাতা ১ · ভগ্নাংশ সমীকরণের ৩টি স্মার্ট কৌশল (পৃ. ৯৬–১০০, অনুশীলনী ৫.১)</span>
+  <div class="coach">
+    <div class="coach-av">🔧</div>
+    <div><b>কোচ কারিগর বলছে:</b> ভগ্নাংশ সমীকরণে সবাই একসাথে বড় ল.সা.গু. করতে গিয়ে সময় নষ্ট করে! কিন্তু বুদ্ধিমান জোড়া বাঁধলে ২ লাইনেই উত্তর বের হয় — আর হর শূন্য হলে লুকানো ফাঁদ ধরতে হয়!</div>
+  </div>
+
+  <div class="callout" id="predBox2">
+    <b>🔮 সমাধানের আগে অনুমান:</b> <span class="m">(z − 2)/(z − 1) = 2 − 1/(z − 1)</span> সমাধান করলে <span class="m">z = 1</span> আসে। এর <b>সমাধান সেট</b> কোনটি?
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="pred-btn" data-ok="1">S = ∅ (ফাঁকা সেট)</button>
+      <button class="pred-btn" data-ok="0">S = {1}</button>
+    </div>
+    <p id="predOut2" style="margin:8px 0 0;font-weight:700" hidden></p>
+  </div>
+
   <h2>সব হর একসাথে ল.সা.গু. নয় — জোড়া মিলিয়ে ১ লাইনে সমাধান!</h2>
   <p>অনুশীলনী ৫.১-এ ভগ্নাংশের অঙ্কগুলো দেখে ভয় পাওয়ার কিছু নেই! এই ৩টি কৌশল জানলেই যেকোনো ভগ্নাংশ সমীকরণ অর্ধেক সময়ে হয়ে যাবে:</p>
 
@@ -1848,6 +1974,7 @@ const L = (() => {
     </div>
     <div class="step-box" id="linSteps"></div>
   </div>
+  <div id="m2"></div>
 
   <div class="warn-box">
     <b>🚨 সমাধান সেট নির্ণয়ে সবচেয়ে বড় ফাঁদ (অনুশীলনী ৫.১-এর ১০ নং, পৃ. ১০০):</b><br>
@@ -1856,7 +1983,27 @@ const L = (() => {
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ২ · অনুশীলনী ৫.১-এর সক্রিয় গণনা ও কুইজ</span>
+  <span class="step-badge">🧩 পাতা ২ · ধাপ সাজানোর খেলা ও মনে রাখার ফ্লিপ কার্ড</span>
+  <h2>সম-লব কৌশলের ৪টি ধাপ সঠিক ক্রমে সাজাও!</h2>
+  <p>উদাহরণ ৪: <span class="m">1/(x−3) + 1/(x−4) = 1/(x−2) + 1/(x−5)</span> সমাধানের ধাপগুলো সাজাও:</p>
+  <div id="order2"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "লব যদি সমান হয়, হর যদি ভিন্ন — বিনা গুণনেই লব সমান <b>শূন্য</b>! শেষে হর শূন্য কি না দেখো মনোযোগী, নইলে উত্তর হবে <b>ফাঁকা সেট ∅</b>!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 বিভাজন কৌশল: <span class="m">25/(5x+4)</span>-কে কেন <span class="m">10 + 15</span> ভাঙলাম?</div>
+      <div class="back">কারণ <span class="m">4/(2x+1) − 10/(5x+4)</span> ও <span class="m">9/(3x+2) − 15/(5x+4)</span>-এ <span class="m">x</span>-এর পদ কেটে গিয়ে দুই লবেই <b>ধ্রুবক 6</b> থাকে!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 শুদ্ধি পরীক্ষা কখন বাধ্যতামূলক?</div>
+      <div class="back">ভগ্নাংশ সমীকরণের হরে চলক থাকলে! প্রাপ্ত মান হরে বসিয়ে <b>হর ≠ 0</b> নিশ্চিত না করে কখনো সমাধান সেট লিখবে না।</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · অনুশীলনী ৫.১-এর সক্রিয় গণনা ও কুইজ</span>
   <h2>একঘাত ও ভগ্নাংশ সমীকরণ ড্রিল</h2>
   <div id="solve2"></div>
 
@@ -1865,12 +2012,14 @@ const L = (() => {
 </section>
 
 <section>
-  <span class="step-badge">🎓 পাতা ৩ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
   <h2>সমাধান করার পর মূল সমীকরণে বসিয়ে যাচাই করা জরুরি কেন?</h2>
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সমতুল সমীকরণ ও অবান্তর মূল (Extraneous Root)</summary>
-    <p>সমীকরণের উভয় পক্ষকে চলকযুক্ত রাশি <span class="m">(z − 1)</span> দিয়ে গুণ করলে কখনো কখনো এমন মূল ঢুকে পড়ে যা মূল সমীকরণের ডোমেনে নেই (হর শূন্য করে দেয়)। তাই ভগ্নাংশ বা বর্গমূলযুক্ত যেকোনো সমীকরণের সমাধান শেষে <b>শুদ্ধি পরীক্ষা</b> করা আবশ্যক!</p>
+    <div class="bridge-body">
+      <p>সমীকরণের উভয় পক্ষকে চলকযুক্ত রাশি <span class="m">(z − 1)</span> দিয়ে গুণ করলে কখনো কখনো এমন মূল ঢুকে পড়ে যা মূল সমীকরণের ডোমেনে নেই (হর শূন্য করে দেয়)। তাই ভগ্নাংশ বা বর্গমূলযুক্ত যেকোনো সমীকরণের সমাধান শেষে <b>শুদ্ধি পরীক্ষা</b> করা আবশ্যক!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -1881,6 +2030,11 @@ const L = (() => {
       <p><b>আদর্শ ব্যাখ্যা:</b> দুই পক্ষের ভগ্নাংশ দুটির <b>লব হুবহু সমান (<span class="m">2x − 7</span>)</b>, কিন্তু <b>হর দুটি কখনোই সমান হতে পারে না</b> (কারণ <span class="m">x² − 7x + 12</span> সর্বদা <span class="m">x² − 7x + 10</span>-এর চেয়ে 2 বেশি)! দুটি ভগ্নাংশের লব সমান ও হর অসমান হলে তারা একমাত্র তখনই সমান হতে পারে যখন <b>লব = 0</b> (<span class="m">0/D₁ = 0/D₂ = 0</span>)! তাই <span class="m">2x − 7 = 0 ⇒ x = 7/2</span>!</p>
     </div>
   </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🚌</div>
+    <div><b>চমৎকার!</b> ভগ্নাংশের জাদুকরী কৌশল এখন তোমার হাতে। পরের পাঠে আমরা দুই অঙ্কের সংখ্যা, বেঞ্চ, লঞ্চ আর গাবতলী-নিউমার্কেটের বাস্তব গল্পকে একঘাত সমীকরণে বদলে ফেলব!</div>
+  </div>
 </section>
 
 </main>
@@ -1890,8 +2044,33 @@ L.init({
   title: 'একঘাত ও ভগ্নাংশ সমীকরণের সমাধান ও সমাধান সেট',
   tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ২ (পৃ. ৯৫–১০০)',
   color: '#2563eb',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-03-linear-word-problems.html'
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = document.getElementById('predOut2');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.innerHTML = ok
+      ? '✅ সাবাশ! z = 1 বসালে হর (z − 1) = 0 হয়ে অসংজ্ঞায়িত হয় ⇒ সমাধান সেট S = ∅!'
+      : '💡 সতর্কতা! z = 1 মূল সমীকরণের হরে বসালে 1 − 1 = 0 (অসংজ্ঞায়িত) হয়! তাই z = 1 বাদ গিয়ে S = ∅ হয়!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m2 = L.mission(document.getElementById('m2'), {
+  key: 'l2-mission',
+  starLabel: 'ভগ্নাংশ সমীকরণ মিশন',
+  goals: [
+    'উদা. ৪ (সম-লব কৌশল) ধাপে ধাপে চালিয়ে x = 7/2 দেখো',
+    'অনু. ১০ (সতর্কতা S = ∅) চালিয়ে অবান্তর মূল দেখো',
+    'অনু. ৫ অথবা অনু. ৩-এর বিভাজন কৌশল চালিয়ে দেখো'
+  ]
 });
 
 const LINS = [
@@ -1904,7 +2083,7 @@ const LINS = [
   [
     'অনু. ৫: a/(x−a) + b/(x−b) = (a+b)/(x−a−b)',
     'ডানপক্ষ ভেঙে: [a/(x−a) − a/(x−a−b)] + [b/(x−b) − b/(x−a−b)] = 0',
-    '⇒ [−ab/((x−a)(x−a−b))] + [−ab/((x−b)(x−a−b))] = 0 (দাঁড়াও: 1/(x−a) − 1/(x−a−b) = −b/... ⇒ যোগ করলে (2x−a−b) কমন আসে!)',
+    '⇒ [−ab/((x−a)(x−a−b))] + [−ab/((x−b)(x−a−b))] = 0 ⇒ −ab(2x − a − b)/[(x−a)(x−b)(x−a−b)] = 0',
     '⇒ 2x − a − b = 0 ⇒ <b>x = (a + b)/2</b>!'
   ],
   [
@@ -1927,7 +2106,7 @@ const LINS = [
   ]
 ];
 
-let curLin = 0, slowLin = false, linPlays = 0;
+let curLin = 0, slowLin = false;
 const linCh = M.choreo(() => slowLin);
 function resetLin(i) {
   linCh.clear(); curLin = i;
@@ -1940,15 +2119,28 @@ document.getElementById('playLin').onclick = () => {
   linCh.clear();
   const box = document.getElementById('linSteps');
   box.innerHTML = '';
-  LINS[curLin].forEach((line, idx) => {
+  const runIdx = curLin;
+  LINS[runIdx].forEach((line, idx) => {
     linCh.at(idx * 550, () => { box.innerHTML += `<div class="m">• ${line}</div>`; L.pop(); });
   });
-  linCh.at(LINS[curLin].length * 550 + 100, () => {
-    L.good(); linPlays++;
-    if (linPlays >= 2) L.star('l2-lab', 'ভগ্নাংশ সমীকরণ ল্যাব');
+  linCh.at(LINS[runIdx].length * 550 + 100, () => {
+    L.good();
+    if (runIdx === 0) m2.hit(0);
+    if (runIdx === 2) m2.hit(1);
+    if (runIdx === 1 || runIdx === 4) m2.hit(2);
   });
 };
 resetLin(0);
+
+L.order(document.getElementById('order2'), {
+  items: [
+    'বামপক্ষ ও ডানপক্ষ আলাদাভাবে যোগ করে: (2x − 7)/(x² − 7x + 12) = (2x − 7)/(x² − 7x + 10)',
+    'লক্ষ্য করি দুই পক্ষের লব সমান (2x − 7), কিন্তু হর দুটি কখনোই সমান নয়',
+    'তাই আড়গুণন ছাড়াই সরাসরি লব শূন্য ধরি: 2x − 7 = 0',
+    'সমাধান করে x = 7/2 পাই এবং হর অশূন্য যাচাই করি ✓'
+  ],
+  key: 'l2-order'
+});
 
 L.solve(document.getElementById('solve2'), [
   {
@@ -2002,7 +2194,7 @@ L.quiz(document.getElementById('quiz2'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l2-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

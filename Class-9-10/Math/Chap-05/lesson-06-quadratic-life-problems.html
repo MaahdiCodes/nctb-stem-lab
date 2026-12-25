@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1246,13 +1306,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1805,7 +1869,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1826,6 +1938,20 @@ const L = (() => {
 
 <section>
   <span class="step-badge">🧠 পাতা ১ · অনুশীলনী ৫.২-এর ৫টি দারুণ বাস্তব গল্পের সমীকরণ (পৃ. ১০৫–১০৯)</span>
+  <div class="coach">
+    <div class="coach-av">🧠</div>
+    <div><b>কোচ গোয়েন্দা বলছে:</b> দ্বিঘাত সমীকরণের বাস্তব অঙ্কে ২টি মূল বের হয় — কিন্তু বাস্তব জীবনে প্রায়ই ১টি মূল অবাস্তব বা ঋণাত্মক হয়ে বাদ পড়ে! চলো আগে সহপাঠীর ফাঁদটি ধরো, তারপর ৫টি গল্পের সমাধান দেখো!</div>
+  </div>
+
+  <div class="callout" id="predBox6">
+    <b>🔮 শুরুর অনুমান:</b> কোনো শ্রেণিতে মোট <span class="m">x</span> জন শিক্ষার্থী থাকলে প্রত্যেকের <b>সহপাঠীর সংখ্যা</b> কত?
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="pred-btn" data-ok="1">x − 1 জন</button>
+      <button class="pred-btn" data-ok="0">x জন</button>
+    </div>
+    <p id="predOut6" style="margin:8px 0 0;font-weight:700" hidden></p>
+  </div>
+
   <h2>বাস্তব গল্পকে ২ লাইনে দ্বিঘাত সমীকরণে বদলে ফেলো!</h2>
   <p>বোর্ড পরীক্ষার সৃজনশীল ও অনুশীলনী ৫.২-এর সবচেয়ে বুদ্ধিদীপ্ত ৫টি অঙ্ক — প্রতিটি ট্যাবে চাপ দিয়ে সমীকরণ গঠন ও অর্থপূর্ণ মূল নির্বাচন দেখো:</p>
 
@@ -1839,10 +1965,30 @@ const L = (() => {
     </div>
     <div class="story-card" id="wrOut"></div>
   </div>
+  <div id="m6"></div>
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ২ · অনুশীলনী ৫.২-এর সক্রিয় গণনা ও কুইজ</span>
+  <span class="step-badge">🗂️ পাতা ২ · অর্থপূর্ণ মূল নাকি বর্জনযোগ্য? (বাছাই খেলা ও ফ্লিপ কার্ড)</span>
+  <h2>বাস্তব সমস্যার কোন মূলটি গ্রহণ করবে আর কোনটি বাদ দেবে?</h2>
+  <div id="sort6"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "বয়স, মানুষ, দৈর্ঘ্য, কলম — ঋণাত্মক কভু নয়! সহপাঠী হলে <b>(x − 1)</b>, লাইনে নিজেকে <b>+1</b> ধরতেই হয়!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 পয়সা আর টাকা এক অঙ্কে থাকলে কী করবে?</div>
+      <div class="back">সবগুলোকে <b>একই এককে</b> নিয়ে নাও! যেমন 70 টাকা = <b>7000 পয়সা</b> (তাহলে দশমিকের ঝামেলা নেই)।</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 অনু. ২৫ (বয়স অঙ্ক)-এর গোপন সূত্র কী?</div>
+      <div class="back">দুজন মানুষের <b>বয়সের পার্থক্য অতীত, বর্তমান ও ভবিষ্যতে সর্বদা সমান থাকে!</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🧮 পাতা ৩ · অনুশীলনী ৫.২-এর সক্রিয় গণনা ও কুইজ</span>
   <h2>বাস্তব দ্বিঘাত সমস্যা ড্রিল</h2>
   <div id="solve6"></div>
 
@@ -1851,12 +1997,14 @@ const L = (() => {
 </section>
 
 <section>
-  <span class="step-badge">🎓 পাতা ৩ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
+  <span class="step-badge">🎓 পাতা ৪ · ব্রিজ ও ফাইনম্যান টিচ-ব্যাক</span>
   <h2>অনুশীলনী ২২-এ "সহপাঠীর সংখ্যা" মানে <span class="m">x</span> নয়, <span class="m">x − 1</span>!</h2>
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রাফ থিওরির হ্যান্ডশেক লজিক!</summary>
-    <p>শ্রেণিতে <span class="m">x</span> জন শিক্ষার্থী থাকলে প্রত্যেকের সহপাঠী (নিজে বাদে!) ঠিক <b><span class="m">(x − 1)</span> জন</b>। তাই প্রত্যেকে সহপাঠীর সমান টাকা চাঁদা দিলে মোট চাঁদা = <span class="m">x(x − 1)</span>। গ্রাফ থিওরিতে <span class="m">n</span>টি নোডের সম্পূর্ণ গ্রাফে ঠিক <span class="m">n(n − 1)</span>টি দিকনির্দেশিত সংযোগ থাকে!</p>
+    <div class="bridge-body">
+      <p>শ্রেণিতে <span class="m">x</span> জন শিক্ষার্থী থাকলে প্রত্যেকের সহপাঠী (নিজে বাদে!) ঠিক <b><span class="m">(x − 1)</span> জন</b>। তাই প্রত্যেকে সহপাঠীর সমান টাকা চাঁদা দিলে মোট চাঁদা = <span class="m">x(x − 1)</span>। গ্রাফ থিওরিতে <span class="m">n</span>টি নোডের সম্পূর্ণ গ্রাফে ঠিক <span class="m">n(n − 1)</span>টি দিকনির্দেশিত সংযোগ থাকে!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -1867,6 +2015,11 @@ const L = (() => {
       <p><b>আদর্শ ব্যাখ্যা:</b> তারা <b>সোহাগ নিজে (+1)</b>-কে গুনতে ভুলে গেছে! মোট যাত্রী = পিছনে <span class="m">x</span> + সোহাগ <span class="m">1</span> + সামনে <span class="m">(x + 2) = 2x + 3</span>। প্রশ্নমতে মোট যাত্রী = <span class="m">3x</span> ⇒ <span class="m">2x + 3 = 3x ⇒ x = 3</span> ⇒ মোট যাত্রী = <span class="m">3 × 3 = <b>9 জন</b></span>!</p>
     </div>
   </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🏆</div>
+    <div><b>সবগুলো কনসেপ্ট পাঠ শেষ!</b> এবার চলো <b>পাঠ ৭: বোর্ড সৃজনশীল প্রস্তুতিতে</b> গিয়ে ⚡ ৩-মিনিট বেসিক চেক আর সব সরকারি MCQ জিতে অধ্যায় ৫-এর মুকুট পরি!</div>
+  </div>
 </section>
 
 </main>
@@ -1876,8 +2029,33 @@ L.init({
   title: 'দ্বিঘাত বাস্তব সমস্যা ২: গড় নম্বর, চাঁদা, অঙ্ক ও বয়স',
   tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ৬ (পৃ. ১০৫–১০৯)',
   color: '#db2777',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-07-practice.html'
+});
+
+document.querySelectorAll('#predBox6 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox6 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = document.getElementById('predOut6');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.innerHTML = ok
+      ? '✅ একদম ঠিক! কেউ নিজের সহপাঠী হয় না ⇒ x জন ছাত্রের প্রত্যেকের সহপাঠী (x − 1) জন!'
+      : '💡 একটু ভাবো: তুমি নিজেকে বাদ দিলে তোমার সহপাঠী সংখ্যা মোট ছাত্রের চেয়ে ১ কম ⇒ (x − 1) জন!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m6 = L.mission(document.getElementById('m6'), {
+  key: 'l6-mission',
+  starLabel: 'বাস্তব গল্প সমীকরণ মিশন',
+  goals: [
+    'অনু. ২২ (সহপাঠী চাঁদা 420 টাকা) খুলে x(x − 1) = 420 দেখো',
+    'অনু. ২৩ (30 পয়সা বেশি চাঁদা) খুলে 70 টাকা → 7000 পয়সা রূপান্তর দেখো',
+    'অনু. ২৫ (নাবিল-শুভর বয়স) অথবা অনু. ২৬ (বাসের লাইন) খুলে দেখো'
+  ]
 });
 
 const STORIES = [
@@ -1898,7 +2076,6 @@ const STORIES = [
    প্রশ্নমতে, 2x + 3 = 3x ⇒ x = 3।<br>
    ∴ সম্পূর্ণ লাইনে মোট যাত্রী = 3 × 3 = <b>9 জন</b>!</div>`
 ];
-let wrTried = new Set([0]);
 function showWr(i) {
   document.getElementById('wrOut').innerHTML = STORIES[i];
   document.querySelectorAll('#wrRow .wbtn').forEach((b, k) => b.classList.toggle('on', k === i));
@@ -1907,11 +2084,29 @@ document.querySelectorAll('#wrRow .wbtn').forEach(b => {
   b.onclick = () => {
     const i = +b.dataset.i;
     showWr(i); L.pop();
-    wrTried.add(i);
-    if (wrTried.size >= 4) L.star('l6-lab', 'বাস্তব গল্প সমীকরণ ল্যাব');
+    if (i === 1) m6.hit(0);
+    if (i === 2) m6.hit(1);
+    if (i === 3 || i === 4) m6.hit(2);
   };
 });
 showWr(0);
+
+L.sort(document.getElementById('sort6'), {
+  buckets: [
+    ['ok', '✅ অর্থপূর্ণ (গ্রহণযোগ্য)', '#16a34a'],
+    ['bad', '🚫 অবাস্তব (বর্জনযোগ্য)', '#dc2626']
+  ],
+  items: [
+    ['ছাত্র সংখ্যা x = −65', 'bad', 'মানুষের সংখ্যা কখনো ঋণাত্মক হতে পারে না ⇒ বর্জনযোগ্য!', 'ছাত্র সংখ্যা কি মাইনাস হতে পারে?'],
+    ['কলমের সংখ্যা x = 15', 'ok', 'ধনাত্মক পূর্ণসংখ্যা — একদম অর্থপূর্ণ উত্তর!', '15টি কলম বাস্তবে কেনা সম্ভব।'],
+    ['40 মি. প্রস্থের বাগানে রাস্তার প্রস্থ x = 40 মি.', 'bad', 'দুই পাশ থেকে 2x = 80 মি. বাদ দেওয়া অসম্ভব ⇒ বর্জনযোগ্য!', '40 মি. থেকে 2×40 = 80 মি. বিয়োগ করা যায়?'],
+    ['অঙ্কদ্বয় 7 ও 8 ⇒ সংখ্যা 78 ও 87 উভয়ই', 'ok', 'যেহেতু কোনোটি বড় বলা নেই, তাই দুটিই বৈধ উত্তর!', '7 + 8 = 15 এবং 7 × 8 = 56 — দুটোই শর্ত মানে!'],
+    ['ত্রিভুজের উচ্চতা h = −30 সে.মি.', 'bad', 'জ্যামিতিক দৈর্ঘ্য বা উচ্চতা কখনো ঋণাত্মক নয়!', 'উচ্চতা কি ঋণাত্মক হতে পারে?'],
+    ['ছাত্র সংখ্যা x = 21 এবং চাঁদা 20 টাকা', 'ok', '21 × 20 = 420 টাকা — সম্পূর্ণ বাস্তবসম্মত!', '21 জন ছাত্র ও 20 টাকা চাঁদা শর্ত মেলায়।']
+  ],
+  key: 'l6-sort',
+  starLabel: 'অর্থপূর্ণ মূল বাছাই'
+});
 
 L.solve(document.getElementById('solve6'), [
   {
@@ -1965,7 +2160,7 @@ L.quiz(document.getElementById('quiz6'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l6-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

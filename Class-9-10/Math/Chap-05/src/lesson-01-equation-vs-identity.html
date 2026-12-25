@@ -27,6 +27,20 @@
 
 <section>
   <span class="step-badge">⚖️ পাতা ১ · সমীকরণ বনাম অভেদ টেস্টিং মেশিন (পৃ. ৯৩–৯৫, ১০৭)</span>
+  <div class="coach">
+    <div class="coach-av">⚖️</div>
+    <div><b>কোচ তূলা বলছে:</b> সমীকরণ আর অভেদ দেখতে একই রকম—দুই পাশেই `=` চিহ্ন! কিন্তু ভেতরের শক্তি একদম আলাদা। চলো আগে একটা বোর্ডের ফাঁদ অনুমান করে নিই, তারপর টেস্টিং মেশিনে পরীক্ষা করি!</div>
+  </div>
+
+  <div class="callout" id="predBox1">
+    <b>🔮 পরীক্ষা শুরুর আগে অনুমান:</b> দ্বিঘাত সমীকরণ <span class="m">(x − 4)² = 0</span>-এর <b>মূল কয়টি</b>?
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="pred-btn" data-ok="1">২টি (4 এবং 4)</button>
+      <button class="pred-btn" data-ok="0">১টি (শুধু 4)</button>
+    </div>
+    <p id="predOut1" style="margin:8px 0 0;font-weight:700" hidden></p>
+  </div>
+
   <h2>কিছু মানের জন্য সত্য ⇒ সমীকরণ · সব মানের জন্য সত্য ⇒ অভেদ!</h2>
   <p>• <b>চলক (Variable) ও ধ্রুবক (Constant):</b> প্রচলিত রীতি অনুযায়ী <span class="m">x, y, z</span> চলক এবং <span class="m">a, b, c</span> ধ্রুবক। যেমন <span class="m">a²x + b = 0</span>-এ <span class="m">x</span> চলক হলে এর <b>ঘাত 1</b> (কারণ <span class="m">a²</span> ধ্রুবক!)।<br>
   • <b>সমীকরণ (Equation):</b> চলকের নির্দিষ্ট সংখ্যক (সর্বাধিক ঘাতের সমান) মানের জন্য সত্য হয়।<br>
@@ -43,6 +57,7 @@
     <table class="test-tbl" id="testTbl"></table>
     <p id="idVerdict" style="text-align:center;font-weight:800;margin:8px 0 0;color:#9a3412"></p>
   </div>
+  <div id="m1"></div>
 </section>
 
 <section>
@@ -57,6 +72,19 @@
 
   <h3>🗂️ সমীকরণ বনাম অভেদ বাছাই করো:</h3>
   <div id="sortBox"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "সব মানে সত্য হলে <b>অভেদ</b> বলি তারে, নির্দিষ্ট মানে সত্য হলে <b>সমীকরণ</b> ভারে — ঘাত যত মূল তত, সেটে দুবার নয়!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফাঁদ ১: <span class="m">a²x + b = 0</span>-এ ঘাত ২ নাকি ১?</div>
+      <div class="back"><b>ঘাত ১!</b> কারণ চলক <span class="m">x</span> (আর <span class="m">a²</span> ধ্রুবক)। চলকের সর্বোচ্চ ঘাতই সমীকরণের ঘাত!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফাঁদ ২: <span class="m">(x − 4)² = 0</span>-এর মূল কয়টি ও সমাধান সেট কত?</div>
+      <div class="back"><b>মূল ২টি (<span class="m">4, 4</span>)</b> কারণ এটি দ্বিঘাত; কিন্তু সমাধান সেটে পুনরাবৃত্তি হয় না ⇒ <b><span class="m">{4}</span></b>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -74,7 +102,9 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: n-ঘাত সমীকরণের মূল সংখ্যা সর্বদা nটি!</summary>
-    <p>গণিতবিদ <b>কার্ল ফ্রেডরিখ গাউস</b> প্রমাণ করেন যে, যেকোনো <span class="m">n</span>-ঘাতের বহুপদী সমীকরণের জটিল সংখ্যার জগতে (পুনরাবৃত্তিসহ) ঠিক <b><span class="m">n</span>টি মূল</b> থাকে! তাই <span class="m">(x − 4)² = 0</span>-এর মূল দুটিই সমান (<span class="m">4, 4</span>)।</p>
+    <div class="bridge-body">
+      <p>গণিতবিদ <b>কার্ল ফ্রেডরিখ গাউস</b> প্রমাণ করেন যে, যেকোনো <span class="m">n</span>-ঘাতের বহুপদী সমীকরণের জটিল সংখ্যার জগতে (পুনরাবৃত্তিসহ) ঠিক <b><span class="m">n</span>টি মূল</b> থাকে! তাই <span class="m">(x − 4)² = 0</span>-এর মূল দুটিই সমান (<span class="m">4, 4</span>)।</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -85,6 +115,11 @@
       <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">(x + 1)² − (x − 1)² = 4x</span> একটি অভেদ, কারণ দুই পক্ষে সমান চিহ্ন আছে (তাই এটি সমীকরণও বটে) এবং <span class="m">x</span>-এর যেকোনো মানের জন্যই এটি সত্য। কিন্তু <span class="m">x² − 5x + 6 = 0</span> একটি সমীকরণ যা শুধু <span class="m">x = 2, 3</span>-এর জন্য সত্য (<span class="m">x = 0</span>-এর জন্য মিথ্যা) — তাই এটি অভেদ নয়!</p>
     </div>
   </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🔧</div>
+    <div><b>দারুণ শুরু!</b> সমীকরণ ও অভেদের পার্থক্য এখন পানির মতো পরিষ্কার। পরের পাঠে আমরা ভগ্নাংশ সমীকরণের <b>সম-লব কৌশল</b> আর <b>অবান্তর মূল (<span class="m">S = ∅</span>)</b>-এর রহস্য খুলব!</div>
+  </div>
 </section>
 
 </main>
@@ -94,8 +129,33 @@ L.init({
   title: 'চলক, ঘাত, মূল এবং সমীকরণ বনাম অভেদ',
   tag: 'সাধারণ গণিত অধ্যায় ৫ · পাঠ ১ (পৃ. ৯৩–৯৫, ১০৭–১১০)',
   color: '#ea580c',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-02-linear-fractional-equations.html'
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = document.getElementById('predOut1');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.innerHTML = ok
+      ? '✅ একদম ঠিক! ঘাত ২ বলে এর মূল ২টি (4 ও 4) — তবে সমাধান সেট {4}!'
+      : '💡 দারুণ ফাঁদে পড়েছ! এটি দ্বিঘাত সমীকরণ ⇒ মূল সবসময় ২টি (4 ও 4); কেবল সমাধান সেটে ১টি উপাদান {4} লেখা হয়!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m1 = L.mission(document.getElementById('m1'), {
+  key: 'l1-mission',
+  starLabel: 'সমীকরণ-অভেদ টেস্টিং মিশন',
+  goals: [
+    'দ্বিতীয় অভেদ (x+1)² + (x−1)² = 2(x²+1) চালিয়ে দেখো সব x সমান হয়',
+    'দ্বিঘাত সমীকরণ x² − 5x + 6 = 0 চালিয়ে দেখো কেবল ২টি মানে সমান হয়',
+    '(x − 4)² = 0 চালিয়ে সমান দুটি মূলের নমুনা দেখো'
+  ]
 });
 
 const TESTS = [
@@ -105,7 +165,6 @@ const TESTS = [
   { lhs: x => (x - 4)**2, rhs: () => 0, verdict: '⚖️ কেবল x = 4-এর জন্য সত্য (দ্বিঘাত হওয়ায় মূল ২টি: 4, 4) ⇒ সমীকরণ!' }
 ];
 const XS = [-2, 0, 2, 3, 4];
-let triedId = new Set([0]);
 function renderTest(i) {
   const t = TESTS[i];
   document.querySelectorAll('#idRow .tbtn').forEach((b, k) => b.classList.toggle('on', k === i));
@@ -121,23 +180,29 @@ document.querySelectorAll('#idRow .tbtn').forEach(b => {
   b.onclick = () => {
     const i = +b.dataset.i;
     renderTest(i); L.pop();
-    triedId.add(i);
-    if (triedId.size >= 3) L.star('l1-lab', 'সমীকরণ-অভেদ টেস্টার');
+    if (i === 1) m1.hit(0);
+    if (i === 2) m1.hit(1);
+    if (i === 3) m1.hit(2);
   };
 });
 renderTest(0);
 
-L.sort(document.getElementById('sortBox'), [
-  ['অভেদ (Identity)', '#16a34a'],
-  ['সমীকরণ (অভেদ নয়)', '#ea580c']
-], [
-  ['(a + b)² = a² + 2ab + b²', 0],
-  ['x² − x − 12 = 0', 1],
-  ['(x + 1)² − (x − 1)² = 4x', 0],
-  ['3x + 1 = 5', 1],
-  ['a² − b² = (a + b)(a − b)', 0],
-  ['(x − 4)² = 0', 1]
-], 'l1-sort', 'সমীকরণ-অভেদ বাছাই');
+L.sort(document.getElementById('sortBox'), {
+  buckets: [
+    ['id', 'অভেদ (Identity)', '#16a34a'],
+    ['eq', 'সমীকরণ (অভেদ নয়)', '#ea580c']
+  ],
+  items: [
+    ['(a + b)² = a² + 2ab + b²', 'id', 'a, b-এর যেকোনো মানের জন্যই দুই পক্ষ সমান ⇒ অভেদ!', 'বর্গের সূত্রটি কি সব মানেই সত্য?'],
+    ['x² − x − 12 = 0', 'eq', 'কেবল x = 4 এবং −3-এর জন্য সত্য ⇒ সমীকরণ!', 'x = 0 বসালে −12 = 0 (মিথ্যা)!'],
+    ['(x + 1)² − (x − 1)² = 4x', 'id', 'বামপক্ষ ভাঙলে সবসময় 4x হয় ⇒ অভেদ!', 'বামপক্ষের বর্গ দুটি ভেঙে বিয়োগ করে দেখো!'],
+    ['3x + 1 = 5', 'eq', 'কেবল x = 4/3-এর জন্য সত্য ⇒ একঘাত সমীকরণ!', 'একটি নির্দিষ্ট x ছাড়া সত্য নয়!'],
+    ['a² − b² = (a + b)(a − b)', 'id', 'সব বাস্তব a, b-এর জন্য সত্য ⇒ অভেদ!', 'ডানপক্ষ গুণ করলে সবসময় a² − b² হয়!'],
+    ['(x − 4)² = 0', 'eq', 'কেবল x = 4-এর জন্য সত্য (মূল ২টি: 4, 4) ⇒ সমীকরণ!', 'x = 0 বসালে 16 = 0 (মিথ্যা)!']
+  ],
+  key: 'l1-sort',
+  starLabel: 'সমীকরণ-অভেদ বাছাই'
+});
 
 L.solve(document.getElementById('solve1'), [
   {
@@ -191,7 +256,7 @@ L.quiz(document.getElementById('quiz1'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l1-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>
