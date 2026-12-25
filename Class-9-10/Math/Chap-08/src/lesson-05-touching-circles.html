@@ -23,16 +23,20 @@
 
 <section>
   <span class="tag">পাঠ ৫ · পৃ. ১৬৫–১৬৭ · উপপাদ্য ২৭ ও অনু. ৮.৪</span>
+  <div class="coach">
+    <div class="coach-av">⚙️</div>
+    <div><b>কোচ গিয়ার বলছে:</b> দুটি বৃত্ত পরস্পরের কাছাকাছি এলে ৫টি মজার অবস্থান তৈরি হয় — আর বোর্ড MCQ-তে প্রতিবার জিজ্ঞেস করে বহিঃস্পর্শ আর অন্তঃস্পর্শে কেন্দ্রদ্বয়ের দূরত্ব কত! চলো অনুমান করো!</div>
+  </div>
   <h1>স্পর্শকারী দুইটি বৃত্ত (Touching Circles)</h1>
   <p>দুইটি বৃত্তের যদি ঠিক <b>একটিই সাধারণ বিন্দু</b> থাকে, তবে তারা পরস্পরকে স্পর্শ করে—বাইরে থেকে হলে <b>বহিঃস্পর্শ</b>, আর ছোট বৃত্তটি বড়টির ভেতরে থেকে ছুঁয়ে গেলে <b>অন্তঃস্পর্শ</b>।</p>
 
-  <div class="predict">
-    <b>🤔 চটপট অনুমান:</b> দুইটি বৃত্তের ব্যাসার্ধ <span class="m">5</span> সে.মি. ও <span class="m">3</span> সে.মি.। তারা পরস্পরকে <b>অন্তঃস্পর্শ</b> করলে তাদের কেন্দ্রদ্বয়ের মধ্যবর্তী দূরত্ব কত সে.মি. হবে?
+  <div class="callout" id="predBox5">
+    <b>🔮 চটপট অনুমান:</b> দুইটি বৃত্তের ব্যাসার্ধ <span class="m">5</span> সে.মি. ও <span class="m">3</span> সে.মি.। তারা পরস্পরকে <b>অন্তঃস্পর্শ</b> করলে তাদের কেন্দ্রদ্বয়ের মধ্যবর্তী দূরত্ব কত সে.মি. হবে?
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="pr2">2 সে.মি. (ব্যাসার্ধের অন্তর!)</button>
-      <button class="btn ghost" id="pr8">8 সে.মি. (ব্যাসার্ধের সমষ্টি)</button>
+      <button class="pred-btn" data-ok="1">2 সে.মি. (ব্যাসার্ধের অন্তর!)</button>
+      <button class="pred-btn" data-ok="0">8 সে.মি. (ব্যাসার্ধের সমষ্টি)</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b91c1c"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700" hidden></p>
   </div>
 </section>
 
@@ -48,6 +52,7 @@
     <svg id="twoSvg" viewBox="0 0 600 250" width="100%" aria-label="দুইটি বৃত্তের পারস্পরিক অবস্থান ল্যাব"></svg>
   </div>
   <div class="readout" id="twoOut"></div>
+  <div id="m5"></div>
 </section>
 
 <section>
@@ -66,6 +71,22 @@
       <tr><td>একটি অপরটির সম্পূর্ণ ভেতরে</td><td><span class="m">d &lt; |r₁ − r₂|</span></td><td><b>০টি</b></td></tr>
     </tbody>
   </table>
+
+  <h3 style="margin-top:16px">🧩 দুই বৃত্তের অবস্থান ও সাধারণ স্পর্শক সংখ্যা মেলাও:</h3>
+  <div id="match5"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "বহিঃস্পর্শে <b>যোগফল (r₁ + r₂)</b> — স্পর্শক <b>৩টি</b> পায়! অন্তঃস্পর্শে <b>বিয়োগফল (|r₁ − r₂|)</b> — স্পর্শক <b>১টি</b> মাত্র হায়!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 বোর্ড ফাঁদ: একটির ব্যাস 8 ও অপরটির ব্যাসার্ধ 4 (বহিঃস্পর্শ) ⇒ d কত?</div>
+      <div class="back"><b>ব্যাস 8 ⇒ ব্যাসার্ধ r₁ = 4!</b> তাই দূরত্ব <span class="m">d = 4 + 4 = <b>8 সে.মি.</b></span> (12 নয়!)।</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 স্পর্শকারী দুই বৃত্তের কেন্দ্রদ্বয় ও স্পর্শবিন্দু সর্বদা কেমন?</div>
+      <div class="back">সর্বদা <b>সমরেখ</b> (একই সরলরেখায় অবস্থিত — উপপাদ্য ২৭)!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -75,13 +96,20 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গিয়ার, পুলি ও বেল্ট ডিজাইনে স্পর্শকারী বৃত্ত</summary>
-    <p>যন্ত্রকৌশলে দুটি গিয়ার যখন পরস্পরকে ঘোরায় তখন তারা <b>বহিঃস্পর্শ</b> (<span class="m">d = r₁ + r₂</span>) মেনে চলে; আর বেল্ট-পুলি সিস্টেমে বেল্টটি আসলে দুটি বৃত্তের <b>সরল সাধারণ স্পর্শক</b> (ওপেন বেল্ট) অথবা <b>তির্যক সাধারণ স্পর্শক</b> (ক্রস বেল্ট)!</p>
+    <div class="bridge-body">
+      <p>যন্ত্রকৌশলে দুটি গিয়ার যখন পরস্পরকে ঘোরায় তখন তারা <b>বহিঃস্পর্শ</b> (<span class="m">d = r₁ + r₂</span>) মেনে চলে; আর বেল্ট-পুলি সিস্টেমে বেল্টটি আসলে দুটি বৃত্তের <b>সরল সাধারণ স্পর্শক</b> (ওপেন বেল্ট) অথবা <b>তির্যক সাধারণ স্পর্শক</b> (ক্রস বেল্ট)!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে প্রমাণ করে দাও—দুইটি বৃত্ত <span class="m">O</span> বিন্দুতে <b>অন্তঃস্পর্শ</b> করলেও কেন কেন্দ্রদ্বয় <span class="m">A, B</span> ও স্পর্শবিন্দু <span class="m">O</span> সমরেখ হয়? (পৃ. ১৬৬ কাজ)
     <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">প্রমাণটা মিলিয়ে নাও</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🧭</div>
+    <div><b>উপপাদ্য ১৭–২৭ সব শেষ!</b> পরের পাঠে আমরা হাতে স্কেল-কম্পাস নিয়ে বৃত্তের <b>সম্পাদ্য ৬, ৭ ও ৮</b> (বৃত্তচাপের কেন্দ্র ও স্পর্শক অঙ্কন) শিখব!</div>
   </div>
 </section>
 
@@ -92,34 +120,49 @@ L.init({
   title: 'স্পর্শকারী দুইটি বৃত্ত (উপপাদ্য ২৭ ও অনু. ৮.৪)',
   tag: 'অধ্যায় ৮ · পাঠ ৫',
   color: '#dc2626',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-06-constructions-6-8.html'
 });
 
-L.$('#pr2').onclick = () => {
-  L.$('#prOut').textContent = 'একদম সঠিক! অন্তঃস্পর্শে কেন্দ্রদ্বয়ের দূরত্ব = ব্যাসার্ধদ্বয়ের অন্তর = 5 − 3 = 2 সে.মি. (অনুসিদ্ধান্ত ১২)!';
-  L.good();
-  L.star('pred', 'অন্তঃস্পর্শ দূরত্ব অনুমান');
-};
-L.$('#pr8').onclick = () => {
-  L.$('#prOut').textContent = '5 + 3 = 8 সে.মি. হয় বহিঃস্পর্শে! অন্তঃস্পর্শে ছোট বৃত্তটি বড়টির ভেতরে থাকে বলে দূরত্ব হয় অন্তর (5 − 3 = 2 সে.মি.)।';
-};
+document.querySelectorAll('#predBox5 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox5 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = L.$('#prOut');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.textContent = ok
+      ? '✅ একদম সঠিক! অন্তঃস্পর্শে কেন্দ্রদ্বয়ের দূরত্ব = ব্যাসার্ধদ্বয়ের অন্তর = 5 − 3 = 2 সে.মি. (অনুসিদ্ধান্ত ১২)!'
+      : '💡 5 + 3 = 8 সে.মি. হয় বহিঃস্পর্শে! অন্তঃস্পর্শে ছোট বৃত্তটি বড়টির ভেতরে থাকে বলে দূরত্ব হয় অন্তর (5 − 3 = 2 সে.মি.)।';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m5 = L.mission(L.$('#m5'), {
+  key: 'l5-mission',
+  starLabel: 'দুই বৃত্তের অবস্থান মিশন',
+  goals: [
+    'd > 10 সেট করে দেখো বৃত্ত দুটি আলাদা থাকলে ৪টি সাধারণ স্পর্শক হয়',
+    'd = 2 সেট করে নিখুঁত অন্তঃস্পর্শ (১টি সাধারণ স্পর্শক) তৈরি করো',
+    'd < 2 সেট করে ছোট বৃত্তকে সম্পূর্ণ ভেতরে নিয়ে দেখো ০টি স্পর্শক!'
+  ]
+});
 
 const twoSvg = L.$('#twoSvg'), slD = L.$('#slD');
-const seenPos = new Set();
 
-function drawTwo() {
+function drawTwo(fromUser) {
   const d = +slD.value, r1 = 6, r2 = 4, sc = 15;
   L.$('#vD').textContent = L.BN(d) + ' সে.মি.';
   const cy = 128;
   const x1 = 270 - (d * sc) / 2, x2 = 270 + (d * sc) / 2;
 
   let status = '', tanCnt = 0, col = '#2563eb';
-  if (d > r1 + r2) { status = 'পরস্পর বাইরে (ছেদ করেনি): d > r₁ + r₂'; tanCnt = 4; seenPos.add('out'); }
-  else if (d === r1 + r2) { status = '🎯 বহিঃস্পর্শ (অনুসিদ্ধান্ত ১১): d = r₁ + r₂ = ১০'; tanCnt = 3; col = '#16a34a'; seenPos.add('ext'); }
-  else if (d > Math.abs(r1 - r2)) { status = 'দুই বিন্দুতে ছেদ করেছে: |r₁ − r₂| < d < r₁ + r₂'; tanCnt = 2; col = '#d97706'; seenPos.add('int2'); }
-  else if (d === Math.abs(r1 - r2)) { status = '🎯 অন্তঃস্পর্শ (অনুসিদ্ধান্ত ১২): d = r₁ − r₂ = ২'; tanCnt = 1; col = '#16a34a'; seenPos.add('int1'); }
-  else { status = 'ছোট বৃত্তটি সম্পূর্ণ ভেতরে: d < |r₁ − r₂|'; tanCnt = 0; col = '#7c3aed'; seenPos.add('in'); }
+  if (d > r1 + r2) { status = 'পরস্পর বাইরে (ছেদ করেনি): d > r₁ + r₂'; tanCnt = 4; }
+  else if (d === r1 + r2) { status = '🎯 বহিঃস্পর্শ (অনুসিদ্ধান্ত ১১): d = r₁ + r₂ = ১০'; tanCnt = 3; col = '#16a34a'; }
+  else if (d > Math.abs(r1 - r2)) { status = 'দুই বিন্দুতে ছেদ করেছে: |r₁ − r₂| < d < r₁ + r₂'; tanCnt = 2; col = '#d97706'; }
+  else if (d === Math.abs(r1 - r2)) { status = '🎯 অন্তঃস্পর্শ (অনুসিদ্ধান্ত ১২): d = r₁ − r₂ = ২'; tanCnt = 1; col = '#16a34a'; }
+  else { status = 'ছোট বৃত্তটি সম্পূর্ণ ভেতরে: d < |r₁ − r₂|'; tanCnt = 0; col = '#7c3aed'; }
 
   let s = `<rect x="0" y="0" width="600" height="250" fill="#f8fafc" rx="14"/>`;
   s += `<circle cx="${x1}" cy="${cy}" r="${r1*sc}" fill="rgba(220,38,38,.10)" stroke="#dc2626" stroke-width="3"/>`;
@@ -140,10 +183,24 @@ function drawTwo() {
 
   twoSvg.innerHTML = s;
   L.$('#twoOut').innerHTML = `<b>অবস্থা:</b> ${status} · <b>সর্বোচ্চ সাধারণ স্পর্শক: ${L.BN(tanCnt)}টি</b>।`;
-  if (seenPos.size >= 4) L.star('posLab', 'দুই বৃত্তের অবস্থান ল্যাব');
+  if (fromUser) {
+    if (d > r1 + r2) m5.hit(0);
+    if (d === Math.abs(r1 - r2)) m5.hit(1);
+    if (d < Math.abs(r1 - r2)) m5.hit(2);
+  }
 }
-slD.addEventListener('input', drawTwo);
-drawTwo();
+slD.addEventListener('input', () => drawTwo(true));
+drawTwo(false);
+
+L.match(L.$('#match5'), {
+  pairs: [
+    ['পরস্পর বাইরে (d > r₁ + r₂)', '৪টি সাধারণ স্পর্শক (২ সরল + ২ তির্যক)'],
+    ['বহিঃস্পর্শ (d = r₁ + r₂)', '৩টি সাধারণ স্পর্শক'],
+    ['দুই বিন্দুতে ছেদ', '২টি সাধারণ স্পর্শক'],
+    ['অন্তঃস্পর্শ (d = |r₁ − r₂|)', '১টি সাধারণ স্পর্শক']
+  ],
+  key: 'l5-match'
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'দুইটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করে। একটির ব্যাস 8 সে.মি. এবং অপরটির ব্যাসার্ধ 4 সে.মি. হলে কেন্দ্রদ্বয়ের মধ্যবর্তী দূরত্ব কত সে.মি.? (নমুনা MCQ ২)', ans: 8, unit: 'সে.মি.', hint: 'সাবধান! প্রথমটির ব্যাস 8 ⇒ ব্যাসার্ধ r₁ = 4; দ্বিতীয়টির ব্যাসার্ধ r₂ = 4 ⇒ দূরত্ব = 4 + 4 = 8!' },
@@ -173,7 +230,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সঠিক প্রমাণ:</b> <span class="m">O</span> বিন্দুতে সাধারণ স্পর্শক <span class="m">POQ</span> আঁকো। উপপাদ্য ২৫ অনুযায়ী <span class="m">OA ⊥ POQ</span> এবং <span class="m">OB ⊥ POQ</span>; অর্থাৎ একই বিন্দু <span class="m">O</span>-তে <span class="m">POQ</span>-এর একই পাশে <span class="m">OA</span> ও <span class="m">OB</span> উভয়েই লম্ব। যেহেতু একটি নির্দিষ্ট বিন্দুতে সরলরেখার একই পাশে একটিমাত্র লম্ব আঁকা যায়, তাই <span class="m">OA</span> ও <span class="m">OB</span> একই রেখায় অবস্থিত ⇒ <b><span class="m">A, B, O</span> সমরেখ</b>!';
-  L.good();
+  L.win('l5-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

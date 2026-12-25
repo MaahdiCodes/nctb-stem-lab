@@ -20,10 +20,10 @@
     transition: transform .15s, border-color .15s, background .15s;
   }
   .fc:hover { transform: translateY(-2px); border-color: #dc2626; }
-  .fc.flip { background: #fef2f2; border-color: #dc2626; }
+  .fc.flipped { background: #fef2f2; border-color: #dc2626; }
   .fc .q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
   .fc .a { font-size: 14.5px; color: #7f1d1d; display: none; margin-top: 6px; }
-  .fc.flip .a { display: block; }
+  .fc.flipped .a { display: block; }
   .fc .hint-tap { font-size: 12px; color: var(--muted); margin-top: 8px; }
   .thm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
   .th-btn {
@@ -44,9 +44,16 @@
 
 <section id="rapid">
   <span class="tag">পাঠ ৮ · পৃ. ১৫৫–১৭৩ · বোর্ড প্রস্তুতি</span>
+  <div class="coach">
+    <div class="coach-av">🏆</div>
+    <div><b>বোর্ড কোচ বলছে:</b> উপপাদ্য ১৭–২৭ আর সম্পাদ্য ৬–১১ শেষ করে তুমি এখন অধ্যায় ৮-এর চূড়ান্ত বোর্ড অ্যারেনায়! আগে ⚡ ৩-মিনিট বেসিক চেক আর বোর্ড ফাঁদ ক্যাচার সেরে নাও!</div>
+  </div>
   <h1>অনুশীলনী ৮.১–৮.৫ ও বোর্ড সৃজনশীল</h1>
   <p>এসএসসি পরীক্ষায় <b>বৃত্ত (অধ্যায় ৮)</b> থেকে প্রতি বছর নিশ্চিতভাবে ১টি পূর্ণ সৃজনশীল (১০ নম্বর) ও ৩–৪টি MCQ আসে! নিচে ৩ মিনিটের বেসিক চেক, উপপাদ্য বাছাইকারী, সব অফিসিয়াল MCQ, সৃজনশীল ও ফ্ল্যাশকার্ড ঝালিয়ে নাও।</p>
   <div id="rapidBox"></div>
+
+  <h3 style="margin-top:18px">🎯 বোর্ড ফাঁদ ক্যাচার (জোড়া মেলাও)</h3>
+  <div id="trapMatch"></div>
 </section>
 
 <section>
@@ -166,13 +173,20 @@
 
   <details class="bridge">
     <summary>🎓 অধ্যায় ৮ বোর্ড পরীক্ষায় ১০/১০ পাওয়ার ৩টি গোপন টিপস</summary>
-    <p>১) জ্যামিতি প্রমাণে প্রতিটি ধাপের পাশে <b>যথার্থতা (সর্বসমতার শর্ত SSS/RHS বা পূর্বের উপপাদ্য)</b> অবশ্যই তৃতীয় বন্ধনীতে লিখবে। ২) স্পর্শক ও পরিবৃত্ত-অন্তর্বৃত্ত-বহির্বৃত্তে কম্পাসের <b>চাপগুলো স্পষ্ট</b> রাখবে। ৩) MCQ-তে ব্যাস ও ব্যাসার্ধের পার্থক্য (যেমন ব্যাস 8 ⇒ ব্যাসার্ধ 4) ভালো করে পড়ে উত্তর দেবে!</p>
+    <div class="bridge-body">
+      <p>১) জ্যামিতি প্রমাণে প্রতিটি ধাপের পাশে <b>যথার্থতা (সর্বসমতার শর্ত SSS/RHS বা পূর্বের উপপাদ্য)</b> অবশ্যই তৃতীয় বন্ধনীতে লিখবে। ২) স্পর্শক ও পরিবৃত্ত-অন্তর্বৃত্ত-বহির্বৃত্তে কম্পাসের <b>চাপগুলো স্পষ্ট</b> রাখবে। ৩) MCQ-তে ব্যাস ও ব্যাসার্ধের পার্থক্য (যেমন ব্যাস 8 ⇒ ব্যাসার্ধ 4) ভালো করে পড়ে উত্তর দেবে!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ৩টি বাক্যে পুরো অধ্যায় ৮-এর উপপাদ্য ১৭–২৭-এর মানচিত্র বলে শোনাও!
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">মানচিত্রটা মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">🏆 মানচিত্র মিলিয়ে অধ্যায় ৮ ব্যাজ নাও</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🎉</div>
+    <div><b>সাবাশ বৃত্ত-বিশেষজ্ঞ!</b> বৃত্তের প্রতিটি উপপাদ্য, সম্পাদ্য ও সৃজনশীল এখন তোমার দখলে। এবার অধ্যায় তালিকায় ফিরে <b>অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত</b> শুরু করো!</div>
   </div>
 </section>
 
@@ -183,7 +197,7 @@ L.init({
   title: 'অনুশীলনী ৮.১–৮.৫ ও বোর্ড সৃজনশীল',
   tag: 'অধ্যায় ৮ · অনুশীলন',
   color: '#dc2626',
-  maxStars: 3,
+  maxStars: 4,
   next: 'index.html'
 });
 
@@ -198,6 +212,17 @@ L.rapidCheck(L.$('#rapidBox'), [
   '<b>সম্পাদ্য ৯–১১:</b> পরিবৃত্ত = বাহুর লম্ব সমদ্বিখণ্ডক · অন্তর্বৃত্ত = অন্তঃকোণের সমদ্বিখণ্ডক · বহির্বৃত্ত = বহিঃকোণের সমদ্বিখণ্ডক (৩টি হয়!)।'
 ], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ৮ (বৃত্ত)');
 
+L.match(L.$('#trapMatch'), {
+  pairs: [
+    ['অধিচাপে অন্তর্লিখিত কোণ', 'সূক্ষ্মকোণ (< 90°)'],
+    ['বৃত্তস্থ সামান্তরিক আসলে কী?', 'আয়তক্ষেত্র (সব কোণ 90°)'],
+    ['ব্যাস 8 ও ব্যাসার্ধ 4 বহিঃস্পর্শে d', '4 + 4 = 8 সে.মি. (ব্যাস÷2 = 4!)'],
+    ['স্পর্শকদ্বয়ের কোণ 60° হলে ∠BOC', '180° − 60° = 120°'],
+    ['ত্রিভুজের বহির্বৃত্ত কয়টি?', '৩টি (প্রতিটি বাহুর বিপরীতে ১টি)']
+  ],
+  key: 'l8-match'
+});
+
 /* Clue Matcher */
 const CLUES = [
   ['“জ্যা-এর দৈর্ঘ্য ও কেন্দ্র থেকে দূরত্ব”', '👉 <b>উপপাদ্য ১৭ + পিথাগোরাস:</b> r² = d² + (c/2)² ব্যবহার করো!'],
@@ -207,8 +232,8 @@ const CLUES = [
   ['“দুটি বৃত্ত বহিঃস্পর্শ বা অন্তঃস্পর্শ করেছে”', '👉 <b>উপপাদ্য ২৭ ও অনুসিদ্ধান্ত ১১–১২:</b> কেন্দ্রদ্বয়ের দূরত্ব যথাক্রমে r₁ + r₂ এবং |r₁ − r₂|!'],
   ['“ত্রিভুজের পরিবৃত্ত / অন্তর্বৃত্ত / বহির্বৃত্ত”', '👉 <b>সম্পাদ্য ৯–১১:</b> পরিবৃত্তে বাহুর লম্বদ্বিখণ্ডক, অন্তর্বৃত্তে অন্তঃকোণ, বহির্বৃত্তে বহিঃকোণের সমদ্বিখণ্ডক!']
 ];
-const cg = L.$('#clueGrid'), co = L.$('#clueOut'), seenCl = new Set();
-CLUES.forEach(([q, a], i) => {
+const cg = L.$('#clueGrid'), co = L.$('#clueOut');
+CLUES.forEach(([q, a]) => {
   const b = document.createElement('button');
   b.className = 'th-btn';
   b.textContent = q;
@@ -216,8 +241,7 @@ CLUES.forEach(([q, a], i) => {
     cg.querySelectorAll('.th-btn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     co.innerHTML = a;
-    seenCl.add(i);
-    if (seenCl.size >= 4) L.star('clues', 'উপপাদ্য ক্লু মেশিন');
+    L.pop();
   };
   cg.appendChild(b);
 });
@@ -283,13 +307,13 @@ CARDS.forEach(([q, a]) => {
   const d = document.createElement('div');
   d.className = 'fc';
   d.innerHTML = `<div class="q">${q}</div><div class="a">${a}</div><div class="hint-tap">👆 উত্তর দেখতে ক্লিক করো</div>`;
-  d.onclick = () => { d.classList.toggle('flip'); L.pop(); };
+  d.onclick = () => { d.classList.toggle('flipped'); L.pop(); };
   fcWrap.appendChild(d);
 });
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>অধ্যায় ৮-এর ৩-বাক্যের মানচিত্র:</b> (১) <b>জ্যা (উপ. ১৭–১৯):</b> কেন্দ্র থেকে লম্ব জ্যা-কে সমদ্বিখণ্ডিত করে এবং সমান জ্যা সমদূরবর্তী। (২) <b>কোণ ও চতুর্ভুজ (উপ. ২০–২৪):</b> কেন্দ্রস্থ কোণ = ২×বৃত্তস্থ কোণ, অর্ধবৃত্তস্থ কোণ = ৯০°, এবং বৃত্তস্থ চতুর্ভুজের বিপরীত কোণদ্বয় সম্পূরক (১৮০°)। (৩) <b>স্পর্শক ও দুই বৃত্ত (উপ. ২৫–২৭):</b> স্পর্শক ব্যাসার্ধের ওপর লম্ব, বহিঃস্থ বিন্দু থেকে দুটি স্পর্শক সমান, আর বহিঃ/অন্তঃস্পর্শে কেন্দ্রের দূরত্ব r₁±r₂!';
-  L.good();
+  L.win('l8-cert', 'অধ্যায় ৮ মাস্টার!');
 };
 </script>
 </body>
