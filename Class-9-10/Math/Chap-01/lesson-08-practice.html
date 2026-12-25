@@ -1932,7 +1932,7 @@ const L = (() => {
     transition: transform 0.15s, border-color 0.15s, background 0.15s;
   }
   .fcard:hover { transform: translateY(-2px); border-color: #2563eb; }
-  .fcard.flip { background: #eff6ff; border-color: #2563eb; }
+  .fcard.flipped { background: #eff6ff; border-color: #2563eb; }
   .fcard b { font-size: 0.94rem; color: var(--ink); }
   .fcard small { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 </style>
@@ -1941,10 +1941,21 @@ const L = (() => {
 <main>
 
 <section>
-  <span class="step-badge">⚡ পাতা ১ · পরীক্ষার আগে ৩-মিনিট বেসিক চেক</span>
+  <span class="step-badge">⚡ পাতা ১ · ৩-মিনিট বেসিক চেক + বোর্ড ফাঁদ-ধরা খেলা</span>
   <h2>অধ্যায় ১-এর ১০টি মাস্টার পয়েন্ট ঝালাই করো!</h2>
+
+  <div class="coach">
+    <div class="coach-face">🏆</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> অভিনন্দন! তুমি চূড়ান্ত বোর্ড প্রস্তুতি পর্বে চলে এসেছ! আগে ৩-মিনিট বেসিক চেক ও ফাঁদ-ধরা জোড়া খেলায় ওয়ার্ম-আপ করো, তারপর বইয়ের সব MCQ ও সৃজনশীল জয় করো!
+    </div>
+  </div>
+
   <p>বোর্ড পরীক্ষার আগে প্রতিটি সূত্র ও কৌশল নিজের মনে যাচাই করে টিক দাও:</p>
   <div id="rapidBox"></div>
+
+  <h3 style="margin-top:20px">🎯 ওয়ার্ম-আপ: বোর্ড পরীক্ষার ৫টি সুপার-ফাঁদ জোড়া মেলাও!</h3>
+  <div id="match8"></div>
 </section>
 
 <section>
@@ -2000,17 +2011,26 @@ const L = (() => {
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ৪ · চূড়ান্ত সমাধান ড্রিল ও ১২টি ফ্ল্যাশকার্ড</span>
+  <span class="step-badge">🧮 পাতা ৪ · চূড়ান্ত সমাধান ড্রিল, ১২টি ফ্ল্যাশকার্ড ও অধ্যায় মাস্টারি</span>
   <h2>মাস্টার গণনা ড্রিল</h2>
   <div id="solve8"></div>
 
   <h3 style="margin-top:20px">🃏 ১২টি রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h3>
   <div class="flash-grid" id="flashGrid"></div>
+
+  <div class="teach" style="margin-top:18px">
+    <h3>🎓 অধ্যায় ১ সমাপ্তি শপথ!</h3>
+    <p>একজন বন্ধুকে তুমি এখন অধ্যায় ১-এর যেকোনো একটি কঠিন নিয়ম (√2 প্রমাণ, 99..00.. সূত্র, অথবা আসন্ন মান) নিজেই বুঝিয়ে দিতে পারবে তো?</p>
+    <div class="row"><button class="fill" id="certBtn">🏆 হ্যাঁ, আমি অধ্যায় ১-এ প্রস্তুত!</button></div>
+    <div class="box good" id="certOut" hidden>
+      🎉 <b>শাবাশ!</b> বাস্তব সংখ্যার পুরো ভিত্তি এখন তোমার নখদর্পণে — এবার অধ্যায় ২ (সেট ও ফাংশন)-এ দারুণভাবে এগিয়ে যাও!
+    </div>
+  </div>
 </section>
 
 </main>
 <script>
-L.init({ id: 'l8', title: 'অনুশীলনী ১ ও বোর্ড সৃজনশীল প্রস্তুতি', tag: 'সাধারণ গণিত অধ্যায় ১ · বোর্ড প্রস্তুতি (পৃ. ১৮–২০)', color: '#ea580c', maxStars: 3, next: 'index.html' });
+L.init({ id: 'l8', title: 'অনুশীলনী ১ ও বোর্ড সৃজনশীল প্রস্তুতি', tag: 'সাধারণ গণিত অধ্যায় ১ · বোর্ড প্রস্তুতি (পৃ. ১৮–২০)', color: '#ea580c', maxStars: 4, next: 'index.html' });
 
 /* Rapid Check */
 L.rapidCheck(document.getElementById('rapidBox'), [
@@ -2025,6 +2045,18 @@ L.rapidCheck(document.getElementById('rapidBox'), [
   '<b>আবৃত্ত যোগ/বিয়োগ ও গুণ/ভাগ:</b> যোগ-বিয়োগে সদৃশ করে হাতের অঙ্ক ডানে সমন্বয়; গুণ-ভাগে সাধারণ ভগ্নাংশে রূপান্তর।',
   '<b>মান বনাম আসন্ন মান:</b> d স্থান আসন্ন মান বের করতে (d+1)-তম অঙ্ক 5–9 হলে +1 যোগ, 0–4 হলে অপরিবর্তিত।'
 ], '⚡ পরীক্ষার আগে ৩-মিনিট ফাউন্ডেশন চেক (অধ্যায় ১: বাস্তব সংখ্যা)');
+
+/* Page 1: Fast Board Trap-Catcher Warmup (L.match) */
+L.match(document.getElementById('match8'), {
+  pairs: [
+    ['√27 / √48', 'মূলদ সংখ্যা (= 3/4)'],
+    ['a &lt; b এবং c &lt; 0', 'ac &gt; bc (চিহ্ন উল্টে যায়)'],
+    ['0.<span class="rep">9</span> (= 9/9)', 'ঠিক 1-এর সমান'],
+    ['abcd + 1 (৪ ক্রমিক)', 'সর্বদা পূর্ণবর্গ'],
+    ['(2m − 1)² − 1', 'সর্বদা 8 দ্বারা বিভাজ্য']
+  ],
+  key: 'match8'
+});
 
 /* All 8 Official MCQs + 2 Bonus */
 L.quiz(document.getElementById('mcqBox'), [
@@ -2121,13 +2153,18 @@ CARDS.forEach(([front, back]) => {
   d.onclick = () => {
     L.pop();
     flipped = !flipped;
-    d.classList.toggle('flip', flipped);
+    d.classList.toggle('flipped', flipped);
     d.innerHTML = flipped
       ? `<b>${back}</b><small>${front}</small>`
       : `<b>${front}</b><small>ক্লিক করে উত্তর দেখো</small>`;
   };
   fg.append(d);
 });
+
+document.getElementById('certBtn').onclick = () => {
+  document.getElementById('certOut').hidden = false;
+  L.win('cert8', 'অধ্যায় ১ মাস্টার!');
+};
 </script>
 </body>
 </html>
