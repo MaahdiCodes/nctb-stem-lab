@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: চার চতুর্ভাগ ও ASTC চিহ্ন-চক্র — উচ্চতর গণিত অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fcd34d; background: #fff; color: #92400e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fef3c7; color: #78350f; border-color: #d97706; }
+
+  .ang-box {
+    background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+  }
+  .ang-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #92400e; margin-bottom: 4px; }
+  .ang-box input[type=range] { width: 100%; accent-color: #d97706; }
+
+  .sign-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 10px; }
+  .scard {
+    border-radius: 12px; padding: 9px 10px; text-align: center; font: 700 13.5px 'Fredoka', 'Hind Siliguri', sans-serif;
+    border: 1.5px solid #e2e8f0; background: #fff;
+  }
+  .scard.pos { background: #f0fdf4; border-color: #86efac; color: #166534; }
+  .scard.neg { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+  .scard.und { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b45309; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧭</div>
+      <div class="coach-txt">
+        <b>৯০°-এর চেয়ে বড় কোণেও ত্রিকোণমিতি!</b> সমকোণী ত্রিভুজের সূক্ষ্মকোণ ছেড়ে এবার আমরা স্থানাঙ্ক সমতলে <span class="m">P(x, y)</span> বিন্দু নিয়ে সংজ্ঞা দেব: <b><span class="m">sinθ = y/r</span></b>, <b><span class="m">cosθ = x/r</span></b>, <b><span class="m">tanθ = y/x</span></b> (যেখানে <span class="m">r = √(x²+y²) &gt; 0</span> সবসময় ধনাত্মক)! ফলে <span class="m">x</span> ও <span class="m">y</span>-এর চিহ্ন থেকেই জন্ম নেয় বিখ্যাত <b>ASTC চক্র!</b>
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>ধরো <span class="m">cosθ = −4/5</span> এবং <span class="m">π &lt; θ &lt; 3π/2</span> (অর্থাৎ ৩য় চতুর্ভাগ, অনু. ৮.২ নং ২)। এই চতুর্ভাগে <b><span class="m">tanθ</span></b> এবং <b><span class="m">sinθ</span></b>-এর চিহ্ন কেমন হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">tanθ ধনাত্মক (+), আর sinθ ঋণাত্মক (−)!</button>
+        <button class="pred-btn" data-ok="0">দুটিই ঋণাত্মক (−)</button>
+        <button class="pred-btn" data-ok="0">sinθ ধনাত্মক (+), tanθ ঋণাত্মক (−)</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. 360° Unit Circle & ASTC Sign Wheel -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ৩৬০° জীবন্ত একক বৃত্ত ও ASTC চিহ্ন-চক্র</h2>
+    <div id="mission2"></div>
+
+    <div class="ang-box">
+      <label><span>কোণ θ ঘোরাও (0° থেকে 360°):</span><b id="angRead">θ = 45° · ১ম চতুর্ভাগ (All +)</b></label>
+      <input id="angSl" type="range" min="0" max="360" step="5" value="45">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="astcSvg" viewBox="0 0 640 280" width="100%" aria-label="চার চতুর্ভাগ ও ASTC চিহ্ন চক্র">
+        <rect x="0" y="0" width="640" height="280" rx="16" fill="#fffdf5"/>
+        <g id="astcLayer"></g>
+        <g id="astcFx"></g>
+      </svg>
+    </div>
+
+    <div class="sign-grid" id="signGrid"></div>
+  </section>
+
+  <!-- 3. ASTC Rule, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ৪ চতুর্ভাগে ASTC নিয়ম ও অসংজ্ঞায়িত বিন্দু</h2>
+    <div class="card">
+      <p>• <b>১ম চতুর্ভাগ (<span class="m">0°–90°</span>):</b> <span class="m">x&gt;0, y&gt;0</span> ⇒ <b>All</b> (সব ৬টিই ধনাত্মক!)।</p>
+      <p>• <b>২য় চতুর্ভাগ (<span class="m">90°–180°</span>):</b> <span class="m">x&lt;0, y&gt;0</span> ⇒ <b>Sin &amp; Cosec</b> ধনাত্মক, বাকি ৪টি ঋণাত্মক।</p>
+      <p>• <b>৩য় চতুর্ভাগ (<span class="m">180°–270°</span>):</b> <span class="m">x&lt;0, y&lt;0</span> ⇒ <b>Tan &amp; Cot</b> ধনাত্মক (<span class="m">(−)/(−) = +</span>!), বাকি ৪টি ঋণাত্মক।</p>
+      <p>• <b>৪র্থ চতুর্ভাগ (<span class="m">270°–360°</span>):</b> <span class="m">x&gt;0, y&lt;0</span> ⇒ <b>Cos &amp; Sec</b> ধনাত্মক, বাকি ৪টি ঋণাত্মক।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ASTC মনে রাখার অমর ছন্দ:</b><br>
+      <i>"<b>A</b>ll <b>S</b>tudents <b>T</b>ake <b>C</b>alculus — চার ঘরে চার রাজা:<br>
+      ১মে <b>সবাই (+)</b>, ২য়ে <b>Sin (+)</b>, ৩য়ে <b>Tan (+)</b>, ৪র্থে <b>Cos (+)</b>-এর সাজা!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">কোন কোণগুলোতে tanθ ও secθ অসংজ্ঞায়িত? (পৃ. ১৬৩)</div>
+        <div class="f-a">প্রান্তিক বাহু Y-অক্ষের ওপর থাকলে <span class="m">x = 0</span> হয় (যেমন <span class="m">90°, 270°, ±π/2</span>)! হর <span class="m">x = 0</span> বলে <span class="m">tanθ = y/x</span> ও <span class="m">secθ = r/x</span> অসংজ্ঞায়িত!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">কোন কোণগুলোতে cotθ ও cosecθ অসংজ্ঞায়িত?</div>
+        <div class="f-a">প্রান্তিক বাহু X-অক্ষের ওপর থাকলে <span class="m">y = 0</span> হয় (যেমন <span class="m">0°, 180°, 360°, nπ</span>)! হর <span class="m">y = 0</span> বলে <span class="m">cotθ, cosecθ</span> অসংজ্ঞায়িত!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">sinθ ও cosθ কি কখনো অসংজ্ঞায়িত হতে পারে?</div>
+        <div class="f-a"><b>কখনোই না!</b> কারণ তাদের হরে থাকে ব্যাসার্ধ <span class="m">r = √(x² + y²) &gt; 0</span> যা কখনো শূন্য হয় না! এবং সর্বদা <span class="m">−1 ≤ sinθ, cosθ ≤ 1</span>।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: কোন অনুপাত কোন চতুর্ভাগে ধনাত্মক (+)?</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি ত্রিকোণমিতিক মানের চিহ্ন যাচাই করে <b>ধনাত্মক (+)</b> নাকি <b>ঋণাত্মক (−)</b> ঝুড়িতে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৮.২ নং ২–৫, উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: একক বৃত্ত থেকে সাইন-কোসাইন তরঙ্গ!</summary>
+      <div class="bridge-body">
+        <p>তুমি যখন এই একক বৃত্তের ওপর বিন্দু <span class="m">P(cosθ, sinθ)</span>-কে ঘোরো, তার উচ্চতা <span class="m">y = sinθ</span> সময়ের সাথে এঁকে নিলেই তৈরি হয় <b>সাইন ওয়েভ (Sine Wave)</b>—যা এসি বিদ্যুৎ, শব্দ তরঙ্গ, আলো ও মোবাইল সিগন্যালের মূল গণিত!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>কেন ৩য় চতুর্ভাগে <span class="m">sinθ</span> ও <span class="m">cosθ</span> দুটোই ঋণাত্মক হওয়া সত্ত্বেও <span class="m">tanθ</span> ধনাত্মক হয়—স্থানাঙ্ক <span class="m">(x, y)</span> ব্যবহার করে বন্ধুকে ২ লাইনে বোঝাও:</p>
+      <textarea id="teachTxt" placeholder="যেমন: ৩য় চতুর্ভাগে x < 0 এবং y < 0। তাই sinθ = y/r < 0 এবং cosθ = x/r < 0; কিন্তু tanθ = y/x = (−)/(−) = ধনাত্মক (+)..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'চার চতুর্ভাগ ও ASTC চিহ্ন-চক্র',
+  tag: 'উচ্চতর গণিত ৮.২',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-03-identities-quadrant-proofs.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> ৩য় চতুর্ভাগে <b>T (Tan, Cot)</b> ধনাত্মক (+3/4), আর <span class="m">sinθ = −3/5</span> ঋণাত্মক!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>ASTC মনে করো!</b> ৩য় চতুর্ভাগে <b>T</b> মানে <b>tan ও cot ধনাত্মক (+)</b>, বাকি সব (sin, cos সহ) ঋণাত্মক!';
+    }
+  });
+});
+
+/* 2. 360° Unit Circle & ASTC Sign Wheel */
+const miss2 = L.mission('#mission2', [
+  { id: 'q2', text: '২য় চতুর্ভাগে (90° < θ < 180°) ঘুরে শুধু Sin/Cosec ধনাত্মক দেখো' },
+  { id: 'q3', text: '৩য় চতুর্ভাগে (180° < θ < 270°) ঘুরে শুধু Tan/Cot ধনাত্মক দেখো' },
+  { id: 'q4', text: '৪র্থ চতুর্ভাগে (270° < θ < 360°) ঘুরে শুধু Cos/Sec ধনাত্মক দেখো' }
+], 'l2-mission', 'ASTC একক বৃত্ত মাস্টারি');
+
+const angSl = document.getElementById('angSl');
+const angRead = document.getElementById('angRead');
+const astcLayer = document.getElementById('astcLayer');
+const astcFx = document.getElementById('astcFx');
+const signGrid = document.getElementById('signGrid');
+
+function renderASTC() {
+  const deg = Number(angSl.value);
+  const rad = deg * Math.PI / 180;
+  const cx = 195, cy = 142, R = 105;
+  const cosV = Math.cos(rad), sinV = Math.sin(rad);
+  const px = cx + R * cosV, py = cy - R * sinV;
+
+  let qName = 'অক্ষরেখায়';
+  if (deg > 0 && deg < 90) qName = '১ম চতুর্ভাগ (A: All +)';
+  else if (deg > 90 && deg < 180) { qName = '২য় চতুর্ভাগ (S: Sin, Cosec +)'; miss2.hit('q2'); }
+  else if (deg > 180 && deg < 270) { qName = '৩য় চতুর্ভাগ (T: Tan, Cot +)'; miss2.hit('q3'); }
+  else if (deg > 270 && deg < 360) { qName = '৪র্থ চতুর্ভাগ (C: Cos, Sec +)'; miss2.hit('q4'); }
+
+  angRead.textContent = `θ = ${deg}° · ${qName}`;
+
+  const qCol = (q) => {
+    const active = (q===1 && deg>0 && deg<90) || (q===2 && deg>90 && deg<180) || (q===3 && deg>180 && deg<270) || (q===4 && deg>270 && deg<360);
+    return active ? 'rgba(217,119,6,0.16)' : 'rgba(148,163,184,0.05)';
+  };
+
+  let s = `
+    <rect x="${cx}" y="${cy-R}" width="${R}" height="${R}" fill="${qCol(1)}"/>
+    <rect x="${cx-R}" y="${cy-R}" width="${R}" height="${R}" fill="${qCol(2)}"/>
+    <rect x="${cx-R}" y="${cy}" width="${R}" height="${R}" fill="${qCol(3)}"/>
+    <rect x="${cx}" y="${cy}" width="${R}" height="${R}" fill="${qCol(4)}"/>
+
+    <line x1="${cx-R-18}" y1="${cy}" x2="${cx+R+18}" y2="${cy}" stroke="#64748b" stroke-width="1.6"/>
+    <line x1="${cx}" y1="${cy-R-16}" x2="${cx}" y2="${cy+R+16}" stroke="#64748b" stroke-width="1.6"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#94a3b8" stroke-width="2"/>
+
+    <text x="${cx+54}" y="${cy-54}" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a" font-family="Fredoka,sans-serif">Q1: ALL (+)</text>
+    <text x="${cx-54}" y="${cy-54}" text-anchor="middle" font-size="14" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">Q2: SIN (+)</text>
+    <text x="${cx-54}" y="${cy+64}" text-anchor="middle" font-size="14" font-weight="700" fill="#9333ea" font-family="Fredoka,sans-serif">Q3: TAN (+)</text>
+    <text x="${cx+54}" y="${cy+64}" text-anchor="middle" font-size="14" font-weight="700" fill="#ea580c" font-family="Fredoka,sans-serif">Q4: COS (+)</text>
+
+    <line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${cy}" stroke="#0284c7" stroke-width="3.2"/>
+    <line x1="${px.toFixed(1)}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#dc2626" stroke-width="3.2"/>
+    <line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#d97706" stroke-width="3.2"/>
+    <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#d97706" stroke="#fff" stroke-width="2"/>
+
+    <rect x="348" y="24" width="268" height="232" rx="16" fill="#fff" stroke="#fde68a" stroke-width="1.8"/>
+    <text x="482" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e" font-family="'Hind Siliguri',sans-serif">📍 P(x, y) স্থানাঙ্ক বিশ্লেষণ</text>
+    <text x="368" y="92" font-size="14.5" font-weight="700" fill="#0284c7" font-family="Fredoka,'Hind Siliguri',sans-serif">x = cos(${deg}°) = ${cosV.toFixed(3)}</text>
+    <text x="368" y="126" font-size="14.5" font-weight="700" fill="#dc2626" font-family="Fredoka,'Hind Siliguri',sans-serif">y = sin(${deg}°) = ${sinV.toFixed(3)}</text>
+    <text x="368" y="160" font-size="14.5" font-weight="700" fill="#0f766e" font-family="Fredoka,'Hind Siliguri',sans-serif">ব্যাসার্ধ r = 1 (সর্বদা +)</text>
+    <rect x="364" y="182" width="236" height="54" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="482" y="206" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f" font-family="'Hind Siliguri',sans-serif">বর্তমান অবস্থান:</text>
+    <text x="482" y="227" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309" font-family="'Hind Siliguri',sans-serif">${qName}</text>
+  `;
+  astcLayer.innerHTML = s;
+
+  const eps = 1e-6;
+  const tanUnd = Math.abs(cosV) < eps;
+  const cotUnd = Math.abs(sinV) < eps;
+  const ratios = [
+    { name:'sinθ = y/r', val:sinV, und:false },
+    { name:'cosθ = x/r', val:cosV, und:false },
+    { name:'tanθ = y/x', val:tanUnd?0:sinV/cosV, und:tanUnd },
+    { name:'cosecθ = r/y', val:cotUnd?0:1/sinV, und:cotUnd },
+    { name:'secθ = r/x', val:tanUnd?0:1/cosV, und:tanUnd },
+    { name:'cotθ = x/y', val:cotUnd?0:cosV/sinV, und:cotUnd }
+  ];
+  signGrid.innerHTML = ratios.map(item => {
+    if (item.und) return `<div class="scard und">${item.name}<br>⚠ অসংজ্ঞায়িত</div>`;
+    const z = Math.abs(item.val) < eps;
+    const cls = z ? '' : (item.val > 0 ? 'pos' : 'neg');
+    const txt = z ? '0' : `${item.val > 0 ? '+' : ''}${item.val.toFixed(2)} (${item.val > 0 ? 'ধনাত্মক' : 'ঋণাত্মক'})`;
+    return `<div class="scard ${cls}">${item.name}<br>${txt}</div>`;
+  }).join('');
+}
+
+angSl.addEventListener('input', renderASTC);
+renderASTC();
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'pos', title: '➕ ধনাত্মক (+)' },
+    { id: 'neg', title: '➖ ঋণাত্মক (−)' }
+  ],
+  items: [
+    { text: 'sin 120° (Q2)', bucket: 'pos' },
+    { text: 'cos 120° (Q2)', bucket: 'neg' },
+    { text: 'tan 210° (Q3)', bucket: 'pos' },
+    { text: 'sin 240° (Q3)', bucket: 'neg' },
+    { text: 'cos 300° (Q4)', bucket: 'pos' },
+    { text: 'tan 315° (Q4)', bucket: 'neg' }
+  ]
+}, 'l2-sort', 'ASTC চিহ্ন বাছাই');
+
+/* 5. Active Solve (Verified Ex 8.2 #2–5) */
+L.solve('#solveBox', [
+  {
+    q: '১। cosθ = −4/5 এবং π < θ < 3π/2 (৩য় চতুর্ভাগ) হলে tanθ-এর মান কত? (অনু. ৮.২ নং ২, যেমন 3/4)',
+    ans: '3/4',
+    accept: ['3/4', '0.75'],
+    hint: 'sinθ = −√(1 − 16/25) = −3/5 (৩য় চতুর্ভাগে ঋণাত্মক); এবার tanθ = sinθ/cosθ = (−3/5)/(−4/5)।',
+    exp: 'tanθ = 3/4 এবং sinθ = −3/5 (উত্তরমালা পৃ. ৩২২ যাচাইকৃত!)।'
+  },
+  {
+    q: '২। sinA = 2/√5 এবং π/2 < A < π (২য় চতুর্ভাগ) হলে tanA-এর মান কত? (অনু. ৮.২ নং ৩)',
+    ans: -2,
+    hint: 'cosA = −√(1 − 4/5) = −1/√5 (২য় চতুর্ভাগে ঋণাত্মক); tanA = (2/√5)/(−1/√5)।',
+    exp: 'tanA = −2 এবং cosA = −1/√5 (উত্তরমালা পৃ. ৩২২ যাচাইকৃত!)।'
+  },
+  {
+    q: '৩। tanA = −5/12 এবং A চতুর্থ চতুর্ভাগে (3π/2 < A < 2π) থাকলে sinA = −5/k; এখানে k কত? (অনু. ৮.২ নং ৫)',
+    ans: 13,
+    hint: '৫–১২–১৩ সমকোণী ত্রিভুজ! অতিভুজ r = √(5²+12²) = 13, আর ৪র্থ চতুর্ভাগে sinA ঋণাত্মক।',
+    exp: 'sinA = −5/13 এবং cosA = +12/13 ⇒ k = 13!'
+  },
+  {
+    q: '৪। sinθ = 4/5 এবং cosθ = 3/5 হলে cos²θ-এর মান 9/k; এখানে k কত? (নমুনা MCQ ২)',
+    ans: 25,
+    hint: '(3/5)² = 9/25।',
+    exp: 'k = 25।'
+  }
+], 'solve', 'চতুর্ভাগ অনুপাত সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'tanθ = 3/4 এবং sinθ ঋণাত্মক হলে θ কোন চতুর্ভাগে অবস্থিত? (অনু. ৮.৩ নং ৪ঙ)',
+    ['তৃতীয় চতুর্ভাগে (Q3)', 'প্রথম চতুর্ভাগে (Q1)', 'দ্বিতীয় চতুর্ভাগে (Q2)', 'চতুর্থ চতুর্ভাগে (Q4)'],
+    'tanθ > 0 (Q1 বা Q3) এবং sinθ < 0 (Q3 বা Q4) ⇒ একমাত্র সাধারণ চতুর্ভাগ Q3!',
+    'কোন চতুর্ভাগে tan ধনাত্মক কিন্তু sin ঋণাত্মক?'
+  ],
+  [
+    'নিচের কোন কোণটিতে tanθ অসংজ্ঞায়িত?',
+    ['90° (π/2)', '0°', '180° (π)', '45° (π/4)'],
+    '90° কোণে cos 90° = 0 (x = 0), তাই tan 90° = 1/0 অসংজ্ঞায়িত!',
+    'tanθ = sinθ / cosθ — কখন cosθ = 0 হয়?'
+  ],
+  [
+    'সমকোণী ΔABC-এ ∠B = 90°, AB = 4, BC = 3 এবং ∠C = θ হলে নিচের কোনগুলো সঠিক? (i) tanθ = 4/3  (ii) sinθ = 5/3  (iii) cos²θ = 9/25 (নমুনা MCQ ২)',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'অতিভুজ AC = 5; tanθ = 4/3 ✅, sinθ = 4/5 (5/3 কখনো সম্ভব নয় কারণ sinθ ≤ 1!) ❌, cos²θ = 9/25 ✅।',
+    'sinθ-এর মান কি কখনো 1-এর চেয়ে বড় (5/3) হতে পারে?'
+  ],
+  [
+    'চতুর্থ চতুর্ভাগে নিচের কোন দুটি অনুপাত ধনাত্মক?',
+    ['cosθ ও secθ', 'sinθ ও cosecθ', 'tanθ ও cotθ', 'sinθ ও cosθ'],
+    'ASTC অনুযায়ী ৪র্থ চতুর্ভাগে (C) শুধু cosθ ও তার বিপরীত secθ ধনাত্মক।',
+    'All Students Take Calculus — ৪র্থ অক্ষর C কী বোঝায়?'
+  ]
+], 'quiz', 'ASTC কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! ASTC-এর যুক্তিটি এখন পুরোপুরি তোমার আয়ত্তে।';
+});
+</script>
+</body>
+</html>

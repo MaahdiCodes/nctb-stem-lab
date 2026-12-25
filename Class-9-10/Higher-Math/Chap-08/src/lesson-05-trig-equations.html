@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: ত্রিকোণমিতিক সমীকরণ সমাধান (0 ≤ θ ≤ 2π) — উচ্চতর গণিত অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fcd34d; background: #fff; color: #92400e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fef3c7; color: #78350f; border-color: #d97706; }
+
+  .eq-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+  .ebtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Fredoka', 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .ebtn.on, .ebtn.on:hover:not(:disabled) { background: #fffbeb; color: #b45309; border-color: #d97706; }
+
+  .eq-panel {
+    background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .r-chip {
+    display: inline-block; margin: 4px 6px 0 0; padding: 4px 11px; border-radius: 999px;
+    background: #f0fdf4; border: 1px solid #86efac; color: #166534; font: 700 13.5px 'Fredoka', sans-serif;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b45309; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">
+        <b>একই মান, কিন্তু একাধিক কোণ!</b> <span class="m">0 &lt; θ &lt; 2π</span> ব্যবধিতে যখন বলা হয় <span class="m">cosθ = −1/2</span>, তখন শুধু একটা উত্তর নয়—২য় ও ৩য় দুই চতুর্ভাগেই কোসাইন ঋণাত্মক (<span class="m">2π/3</span> ও <span class="m">4π/3</span>)! আর বর্গ করলে অবান্তর মূলও আসতে পারে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox5">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p><span class="m">0 &lt; θ &lt; 2π</span> ব্যবধিতে <b><span class="m">tan²θ + cot²θ = 2</span></b> (অনু. ৮.৩ নং ৯ঘ) সমীকরণের কয়টি সমাধান আছে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">মাত্র ১টি (π/4)</button>
+        <button class="pred-btn" data-ok="0">২টি (π/4, 5π/4)</button>
+        <button class="pred-btn" data-ok="1">৪টি! (tanθ = ±1 ⇒ চার চতুর্ভাগেই ১টি করে: π/4, 3π/4, 5π/4, 7π/4!)</button>
+      </div>
+      <p id="predMsg5" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Unit Circle Multi-Root Finder Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: একক বৃত্তে মাল্টি-রুট রাডার (<span class="m">0 ≤ θ ≤ 2π</span>)</h2>
+    <div id="mission5"></div>
+
+    <div class="eq-bar" id="eqBar">
+      <button class="ebtn on" data-k="q1">অনু. ৮.৩ (৭খ): cosα = −½ (π/2 &lt; α &lt; 3π/2)</button>
+      <button class="ebtn" data-k="q2">উদা. ২৮: sin²θ − cos²θ = cosθ</button>
+      <button class="ebtn" data-k="q3">অনু. ৮.৩ (৯খ): 4(cos²θ + sinθ) = 5</button>
+      <button class="ebtn" data-k="q4">অনু. ৮.৩ (৯ঘ): tan²θ + cot²θ = 2</button>
+      <button class="ebtn" data-k="q5">নমুনা ৫গ: √3cosθ − sinθ = 2 (⚠️ অবান্তর মূল!)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="rootSvg" viewBox="0 0 640 280" width="100%" aria-label="একক বৃত্তে ত্রিকোণমিতিক মূল রাডার">
+        <rect x="0" y="0" width="640" height="280" rx="16" fill="#fffdf5"/>
+        <g id="rootLayer"></g>
+        <g id="rootFx"></g>
+      </svg>
+    </div>
+
+    <div class="eq-panel" id="eqPanel"></div>
+  </section>
+
+  <!-- 3. Golden 4-Step Recipe, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ত্রিকোণমিতিক সমীকরণ সমাধানের ৪ সোনালি ধাপ</h2>
+    <div class="card">
+      <p><b>ধাপ ১ (এক অনুপাতে আনো):</b> <span class="m">sin²θ = 1 − cos²θ</span> বা <span class="m">cos²θ = 1 − sin²θ</span> বসিয়ে পুরো সমীকরণকে একটিমাত্র অনুপাতে নিয়ে এসো।</p>
+      <p><b>ধাপ ২ (উৎপাদক ও অসম্ভব মান বাতিল):</b> <span class="m">|sinθ| &gt; 1</span> বা <span class="m">|cosθ| &gt; 1</span> এলে সাথে সাথেই বাতিল করো (যেমন <span class="m">cosθ = 2</span> অসম্ভব!)।</p>
+      <p><b>ধাপ ৩ (ব্যবধি দেখে সব চতুর্ভাগের কোণ):</b> Q1: <span class="m">α</span> · Q2: <span class="m">π − α</span> · Q3: <span class="m">π + α</span> · Q4: <span class="m">2π − α</span>!</p>
+      <p><b>ধাপ ৪ (⚠️ বর্গ করলে শুদ্ধি পরীক্ষা):</b> উভয় পক্ষে বর্গ করে সমাধান করলে প্রাপ্ত কোণগুলো মূল সমীকরণে বসিয়ে যাচাই করো—যেমন <span class="m">√3cosθ − sinθ = 2</span>-এ <span class="m">7π/6</span> অবান্তর, শুধু <span class="m">11π/6</span> বৈধ!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>৪-চতুর্ভাগ মূল-খোঁজা মন্ত্র:</b><br>
+      <i>"প্রথম ঘরে <b>α</b>, দ্বিতীয় ঘরে <b>π − α</b>,<br>
+      তৃতীয় ঘরে <b>π + α</b>, চতুর্থে <b>2π − α</b>!<br>
+      আর <b>বর্গ</b> যদি করো—<b>শুদ্ধি পরীক্ষা</b> ভুলো না কভু!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · ফাঁদ ১</div>
+        <div class="f-q">2sinx·cosx = sinx (0 ≤ x ≤ 2π)-এ উভয় পক্ষকে sinx দিয়ে ভাগ করা যাবে কি? (অনু. ৮.৩ নং ৯ছ)</div>
+        <div class="f-a"><b>কখনোই না!</b> ভাগ করলে <span class="m">sinx = 0</span> মূলগুলো (<span class="m">0, π, 2π</span>) হারিয়ে যাবে! বামে এনে কমন নাও: <span class="m">sinx(2cosx − 1) = 0 ⇒ 0, π/3, π, 5π/3, 2π</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · ফাঁদ ২</div>
+        <div class="f-q">2sin²θ + 3cosθ = 0 (0 &lt; θ &lt; 2π)-এ cosθ = 2 কেন বাদ পড়ে? (অনু. ৮.৩ নং ৯ক)</div>
+        <div class="f-a">কারণ সর্বদা <span class="m">−1 ≤ cosθ ≤ 1</span>! তাই <span class="m">cosθ = 2</span> অসম্ভব; শুধু <span class="m">cosθ = −1/2 ⇒ θ = 2π/3, 4π/3</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · ফাঁদ ৩</div>
+        <div class="f-q">sinθ + cosθ = √2 (0 &lt; θ &lt; π/2) এর সমাধান কত? (উদা. ২৭)</div>
+        <div class="f-a">বর্গ করে <span class="m">(√2 cosθ − 1)² = 0 ⇒ cosθ = 1/√2 ⇒ <b>θ = π/4</b></span> (যাচাই: <span class="m">1/√2 + 1/√2 = √2</span> ✅)!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: শর্তসহ কোণ α-এর সঠিক মান মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">অনুশীলনী ৮.৩ নং ৭ ও নমুনা ৭(ঘ)-এর চতুর্ভাগ-শর্ত দেখে ঠিক কোণটি মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৮.৩ নং ৭–৯, উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ত্রিকোণমিতিক সমীকরণের সাধারণ সমাধান!</summary>
+      <div class="bridge-body">
+        <p>এখানে আমরা কেবল <span class="m">0 ≤ θ ≤ 2π</span>-এর মধ্যে মূলগুলো বের করছি। একাদশ শ্রেণির উচ্চতর গণিতে তুমি অসীম সংখ্যক সব সমাধান এক লাইনে লেখার <b>সাধারণ সমাধান</b> শিখবে: <span class="m">sinθ = sinα ⇒ θ = nπ + (−1)ⁿα</span> এবং <span class="m">cosθ = cosα ⇒ θ = 2nπ ± α</span> (<span class="m">n ∈ ℤ</span>)!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">2sinx·cosx = sinx</span> সমাধান করতে গিয়ে বন্ধু দুপাশ থেকে <span class="m">sinx</span> কেটে দিয়ে শুধু <span class="m">π/3, 5π/3</span> লিখল! সে কী ভুল করল এবং কোন ৩টি মূল হারিয়ে ফেলল—২ লাইনে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: চলক sinx দিয়ে ভাগ করলে sinx = 0 সমাধানগুলো (x = 0, π, 2π) হারিয়ে যায়! তাই ভাগ না করে sinx(2cosx − 1) = 0 কমন নিতে হবে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'ত্রিকোণমিতিক সমীকরণ সমাধান',
+  tag: 'উচ্চতর গণিত ৮.৩',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-06-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox5');
+const predMsg = document.getElementById('predMsg5');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">(tanθ − 1/tanθ)² = 0 ⇒ tan²θ = 1 ⇒ tanθ = ±1</span>! তাই ৪ চতুর্ভাগে ৪টি সমাধান: <span class="m">π/4, 3π/4, 5π/4, 7π/4</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>ভালো করে দেখো:</b> <span class="m">tan²θ = 1</span> থেকে বর্গমূল করলে <b><span class="m">tanθ = +1</span> ও <span class="m">−1</span></b> দুটোই আসে—তাই চার চতুর্ভাগে মোট <b>৪টি</b> মূল!';
+    }
+  });
+});
+
+/* 2. Unit Circle Multi-Root Finder */
+const miss5 = L.mission('#mission5', [
+  { id: 'quad', text: 'সীমাবদ্ধ ব্যবধি (π/2 < α < 3π/2)-এ cosα = −½-এর মূল দেখো' },
+  { id: 'four', text: 'tan²θ + cot²θ = 2-এ চার চতুর্ভাগে ৪টি মূল দেখো' },
+  { id: 'ext',  text: '√3cosθ − sinθ = 2-এ অবান্তর মূল 7π/6 লাল চিহ্নে বাদ পড়া দেখো' }
+], 'l5-mission', 'মাল্টি-রুট রাডার মাস্টারি');
+
+const EQS = {
+  q1: { title:'cosα = −1/2 (π/2 < α < 3π/2)', guide:'x = −0.5', guideType:'v', guideVal:-0.5, roots:[{deg:120,lbl:'2π/3',ok:true},{deg:240,lbl:'4π/3',ok:true}], steps:'Q2 ও Q3-এ cos ঋণাত্মক: α = π − π/3 = 2π/3 এবং α = π + π/3 = 4π/3।', goal:'quad' },
+  q2: { title:'sin²θ − cos²θ = cosθ (0 < θ < 2π)', guide:'cosθ = 1/2 বা −1', guideType:'none', roots:[{deg:60,lbl:'π/3',ok:true},{deg:180,lbl:'π',ok:true},{deg:300,lbl:'5π/3',ok:true}], steps:'(2cosθ − 1)(cosθ + 1) = 0 ⇒ cosθ = 1/2 (π/3, 5π/3) এবং cosθ = −1 (π)!', goal:'quad' },
+  q3: { title:'4(cos²θ + sinθ) = 5 (0 < θ < 2π)', guide:'y = +0.5', guideType:'h', guideVal:0.5, roots:[{deg:30,lbl:'π/6',ok:true},{deg:150,lbl:'5π/6',ok:true}], steps:'4(1−sin²θ) + 4sinθ = 5 ⇒ (2sinθ − 1)² = 0 ⇒ sinθ = 1/2 ⇒ Q1: π/6, Q2: 5π/6!', goal:'quad' },
+  q4: { title:'tan²θ + cot²θ = 2 (0 < θ < 2π)', guide:'tanθ = ±1', guideType:'none', roots:[{deg:45,lbl:'π/4',ok:true},{deg:135,lbl:'3π/4',ok:true},{deg:225,lbl:'5π/4',ok:true},{deg:315,lbl:'7π/4',ok:true}], steps:'(tan²θ − 1)² = 0 ⇒ tanθ = ±1 ⇒ চার চতুর্ভাগে ৪টি সমাধান: π/4, 3π/4, 5π/4, 7π/4!', goal:'four' },
+  q5: { title:'√3cosθ − sinθ = 2 (0 < θ < 2π)', guide:'y = −0.5 (বর্গ করে!)', guideType:'h', guideVal:-0.5, roots:[{deg:210,lbl:'7π/6 ❌ অবান্তর',ok:false},{deg:330,lbl:'11π/6 ✅',ok:true}], steps:'বর্গ করে (2sinθ+1)²=0 ⇒ sinθ=−1/2 (7π/6, 11π/6)। শুদ্ধি পরীক্ষায় 7π/6-এ বামপক্ষ = −1 ≠ 2 (অবান্তর!) ⇒ একমাত্র সমাধান 11π/6!', goal:'ext' }
+};
+
+const rootLayer = document.getElementById('rootLayer');
+const rootFx = document.getElementById('rootFx');
+const eqPanel = document.getElementById('eqPanel');
+
+function renderRoots(key) {
+  const e = EQS[key];
+  const cx = 175, cy = 145, R = 100;
+  let s = `
+    <line x1="${cx-R-18}" y1="${cy}" x2="${cx+R+18}" y2="${cy}" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="${cx}" y1="${cy-R-16}" x2="${cx}" y2="${cy+R+16}" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#cbd5e1" stroke-width="2.2"/>
+  `;
+  if (e.guideType === 'v') {
+    const gx = cx + e.guideVal * R;
+    s += `<line x1="${gx}" y1="${cy-R-10}" x2="${gx}" y2="${cy+R+10}" stroke="#0284c7" stroke-dasharray="5 4" stroke-width="2"/>`;
+  } else if (e.guideType === 'h') {
+    const gy = cy - e.guideVal * R;
+    s += `<line x1="${cx-R-10}" y1="${gy}" x2="${cx+R+10}" y2="${gy}" stroke="#0284c7" stroke-dasharray="5 4" stroke-width="2"/>`;
+  }
+
+  e.roots.forEach(rt => {
+    const rad = rt.deg * Math.PI / 180;
+    const x = cx + R * Math.cos(rad), y = cy - R * Math.sin(rad);
+    const col = rt.ok ? '#16a34a' : '#dc2626';
+    s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="2.6" ${rt.ok?'':'stroke-dasharray="4 3"'}/>`;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+    const lx = cx + (R + 24) * Math.cos(rad), ly = cy - (R + 20) * Math.sin(rad);
+    s += `<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" font-family="Fredoka,'Hind Siliguri',sans-serif">${rt.lbl}</text>`;
+  });
+
+  // Info Card on right
+  s += `<rect x="330" y="26" width="286" height="228" rx="16" fill="#fff" stroke="#fde68a" stroke-width="1.8"/>`;
+  s += `<text x="473" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e" font-family="Fredoka,'Hind Siliguri',sans-serif">${e.title}</text>`;
+  s += `<text x="473" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7" font-family="Fredoka,'Hind Siliguri',sans-serif">লক্ষ্য রেখা: ${e.guide}</text>`;
+  e.roots.forEach((rt, i) => {
+    const ry = 114 + i * 32;
+    s += `<rect x="352" y="${ry-18}" width="242" height="26" rx="13" fill="${rt.ok?'#f0fdf4':'#fef2f2'}" stroke="${rt.ok?'#86efac':'#fca5a5'}"/>`;
+    s += `<text x="473" y="${ry}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${rt.ok?'#166534':'#991b1b'}" font-family="Fredoka,'Hind Siliguri',sans-serif">θ = ${rt.lbl} (${rt.deg}°)</text>`;
+  });
+
+  rootLayer.innerHTML = s;
+  const chips = e.roots.filter(r => r.ok).map(r => `<span class="r-chip">${r.lbl}</span>`).join('');
+  eqPanel.innerHTML = `<b>সমাধানের ধাপ:</b> ${e.steps}<br><b>বৈধ সমাধান:</b> ${chips}`;
+  M.spark(rootFx, cx, cy, '#16a34a');
+  miss5.hit(e.goal);
+}
+
+document.querySelectorAll('#eqBar .ebtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#eqBar .ebtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.pop();
+    renderRoots(btn.dataset.k);
+  });
+});
+renderRoots('q1');
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['cotα = −√3, 3π/2 < α < 2π', 'α = 11π / 6'],
+  ['cosα = −1/2, π/2 < α < 3π/2', 'α = 2π/3, 4π/3'],
+  ['sinα = −√3/2, π/2 < α < 3π/2', 'α = 4π / 3'],
+  ['cotα = −1, π < α < 2π', 'α = 7π / 4'],
+  ['sinα = −1/2, π/2 < α < 3π/2', 'α = 7π / 6']
+], 'l5-match', 'চতুর্ভাগ সমীকরণ ম্যাচিং');
+
+/* 5. Active Solve (Ex 8.3 #8–9) */
+L.solve('#solveBox', [
+  {
+    q: '১। 0 < θ < π/2 ব্যবধিতে 2cos²θ = 1 + 2sin²θ সমীকরণটির সমাধান θ কত ডিগ্রি? (অনু. ৮.৩ নং ৮ক)',
+    ans: 30,
+    hint: '2(1 − sin²θ) = 1 + 2sin²θ ⇒ 4sin²θ = 1 ⇒ sinθ = 1/2 ⇒ θ = π/6 = কত ডিগ্রি?',
+    exp: 'π/6 = 30°!'
+  },
+  {
+    q: '২। 0 < θ < π/2 ব্যবধিতে 2sin²θ − 3cosθ = 0 সমীকরণটির সমাধান θ কত ডিগ্রি? (অনু. ৮.৩ নং ৮খ)',
+    ans: 60,
+    hint: '2(1 − cos²θ) − 3cosθ = 0 ⇒ (2cosθ − 1)(cosθ + 2) = 0 ⇒ cosθ = 1/2 ⇒ π/3!',
+    exp: 'π/3 = 60°!'
+  },
+  {
+    q: '৩। 0 ≤ x ≤ 2π ব্যবধিতে 2sinx·cosx = sinx সমীকরণটির মোট কয়টি সমাধান আছে? (অনু. ৮.৩ নং ৯ছ)',
+    ans: 5,
+    hint: 'sinx = 0 থেকে 0, π, 2π (৩টি) এবং cosx = 1/2 থেকে π/3, 5π/3 (২টি) — মোট কয়টি?',
+    exp: 'মোট 5টি সমাধান: 0, π/3, π, 5π/3, 2π!'
+  },
+  {
+    q: '৪। 0 < θ < 2π ব্যবধিতে sec²θ + tan²θ = 5/3 সমীকরণের কয়টি সমাধান আছে? (অনু. ৮.৩ নং ৯ঙ)',
+    ans: 4,
+    hint: '1 + 2tan²θ = 5/3 ⇒ tan²θ = 1/3 ⇒ tanθ = ±1/√3 ⇒ চার চতুর্ভাগে ৪টি (π/6, 5π/6, 7π/6, 11π/6)!',
+    exp: 'মোট 4টি সমাধান!'
+  }
+], 'solve', 'ত্রিকোণমিতিক সমীকরণ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'sinA = 1/√2 হলে sin 2A এর মান কত? (অনু. ৮.৩ নং ১)',
+    ['1', '1/√2', '1/2', '√2'],
+    'sinA = 1/√2 ⇒ A = 45° ⇒ sin 2A = sin 90° = 1।',
+    'A = 45° হলে 2A = কত ডিগ্রি?'
+  ],
+  [
+    'sinθ + cosθ = 1 হলে θ এর মান হবে: (i) 0°  (ii) 30°  (iii) 90°। নিচের কোনটি সঠিক? (অনু. ৮.৩ নং ২)',
+    ['i ও iii', 'শুধু i', 'শুধু ii', 'i ও ii'],
+    '0°-এ 0+1=1 ✅ এবং 90°-এ 1+0=1 ✅; কিন্তু 30°-এ 1/2 + √3/2 ≠ 1 ❌।',
+    '0°, 30°, 90° বসিয়ে sinθ + cosθ যোগ করো!'
+  ],
+  [
+    'cot²θ + cosec²θ = 3 (0 < θ < 2π) সমীকরণের সমাধান সেট কোনটি? (অনু. ৮.৩ নং ৯গ)',
+    ['π/4, 3π/4, 5π/4, 7π/4', 'π/6, 5π/6', '2π/3, 4π/3', 'শুধু π/4'],
+    'cot²θ + (1 + cot²θ) = 3 ⇒ 2cot²θ = 2 ⇒ cotθ = ±1 ⇒ চার চতুর্ভাগে π/4, 3π/4, 5π/4, 7π/4!',
+    'cosec²θ = 1 + cot²θ বসিয়ে cot²θ-এর মান বের করো!'
+  ],
+  [
+    '0 < θ < 2π ব্যবধিতে √3 cosθ − sinθ = 2 সমীকরণটির বৈধ সমাধান কোনটি? (নমুনা সৃজনশীল ৫গ)',
+    ['11π / 6', '7π / 6', '7π/6 ও 11π/6 দুটিই', 'π / 6'],
+    'বর্গ করলে sinθ = −1/2 ⇒ 7π/6, 11π/6; কিন্তু 7π/6 বসালে বামপক্ষ = −1 ≠ 2 (অবান্তর), শুধু 11π/6 সিদ্ধ করে!',
+    '7π/6 (Q3) এ cosθ ঋণাত্মক, তাই √3cosθ − sinθ = −3/2 + 1/2 = −1 ≠ 2!'
+  ]
+], 'quiz', 'ত্রিকোণমিতিক সমীকরণ কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l5-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার! তুমি বোর্ড পরীক্ষার সবচেয়ে বড় ফাঁদটি ধরে ফেলেছ।';
+});
+</script>
+</body>
+</html>

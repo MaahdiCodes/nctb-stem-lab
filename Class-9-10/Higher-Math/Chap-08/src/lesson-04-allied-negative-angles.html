@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: ঋণাত্মক কোণ ও সংযুক্ত কোণ (n·π/2 ± θ) — উচ্চতর গণিত অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fcd34d; background: #fff; color: #92400e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fef3c7; color: #78350f; border-color: #d97706; }
+
+  .al-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+  .abtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Fredoka', 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .abtn.on, .abtn.on:hover:not(:disabled) { background: #fffbeb; color: #b45309; border-color: #d97706; }
+
+  .al-panel {
+    background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b45309; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔄</div>
+      <div class="coach-txt">
+        <b>৪৮টি সূত্র মুখস্থ করার দরকার নেই—মাত্র ২টি নিয়মই যথেষ্ট!</b> তোমাকে যদি বলা হয় <span class="m">sin(31π/6)</span> বা <span class="m">tan(−23π/6)</span> বের করো, ভয় পেয়ো না! যেকোনো বিশাল কোণকে <b><span class="m">n · (π/2) ± θ</span></b> আকারে ভেঙেই মাত্র ২ সেকেন্ডে নিখুঁত মান বের করা যায়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p><b>ঋণাত্মক কোণ (−θ)</b> ৪র্থ চতুর্ভাগে পড়ে! বলো তো, নিচের কোন দুটি অনুপাত মাইনাস চিহ্ন <b>খেয়ে ফেলে (ধনাত্মক রাখে)</b>?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">cos(−θ) = cosθ এবং sec(−θ) = secθ (৪র্থ চতুর্ভাগে Cos/Sec ধনাত্মক!)</button>
+        <button class="pred-btn" data-ok="0">sin(−θ) = sinθ এবং cosec(−θ) = cosecθ</button>
+        <button class="pred-btn" data-ok="0">tan(−θ) = tanθ এবং cot(−θ) = cotθ</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Allied Angle 2-Step Transformer Machine -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: সংযুক্ত কোণ (n·π/2 ± θ) ২-ধাপ রূপান্তর মেশিন</h2>
+    <div id="mission4"></div>
+
+    <div class="al-bar" id="alBar">
+      <button class="abtn on" data-k="a1">উদা. ২০: sin(4π/3)</button>
+      <button class="abtn" data-k="a2">অনু. ৮.৩ (৩ঘ): tan(−23π/6)</button>
+      <button class="abtn" data-k="a3">অনু. ৮.৩ (৩ছ): sin(31π/6)</button>
+      <button class="abtn" data-k="a4">অনু. ৮.৩ (৩জ): cos(−25π/6)</button>
+      <button class="abtn" data-k="a5">বিজোড় n: sin(3π/2 + θ)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="alSvg" viewBox="0 0 640 260" width="100%" aria-label="সংযুক্ত কোণ রূপান্তর মেশিন">
+        <rect x="0" y="0" width="640" height="260" rx="16" fill="#fffdf5"/>
+        <g id="alLayer"></g>
+        <g id="alFx"></g>
+      </svg>
+    </div>
+
+    <div class="al-panel" id="alPanel"></div>
+  </section>
+
+  <!-- 3. Golden 2-Step Rule, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ২-ধাপের সোনার নিয়ম: <span class="m">n · (π/2) ± θ</span></h2>
+    <div class="card">
+      <p><b>আগে মাইনাস সামলাও:</b> <span class="m">cos(−α) = cosα</span>, <span class="m">sec(−α) = secα</span>; বাকি ৪টির (<span class="m">sin, cosec, tan, cot</span>) মাইনাস সামনে নিয়ে এসো!</p>
+      <p><b>ধাপ ১ — অনুপাত কি বদলাবে? (<span class="m">n</span> দেখো!):</b><br>
+      • <span class="m">n</span> <b>জোড়</b> (<span class="m">π, 2π, 4π…</span>) ⇒ অনুপাত <b>অপরিবর্তিত</b>!<br>
+      • <span class="m">n</span> <b>বিজোড়</b> (<span class="m">π/2, 3π/2, 5π/2…</span>) ⇒ <b><span class="m">sin ↔ cos</span>, <span class="m">tan ↔ cot</span>, <span class="m">sec ↔ cosec</span></b>!</p>
+      <p><b>ধাপ ২ — চিহ্ন (+ না −)? (চতুর্ভাগ ও মূল অনুপাত দেখো!):</b><br>
+      <span class="m">θ</span>-কে সূক্ষ্মকোণ ধরে <span class="m">n·(π/2) ± θ</span> কোন চতুর্ভাগে পড়ে তা খুঁজে <b>মূল (আগের) অনুপাতটির</b> ASTC চিহ্ন বসাও!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>সংযুক্ত-কোণ মন্ত্র:</b><br>
+      <i>"<b>Cos আর Sec</b> খায় <b>মাইনাস</b> গিলে, বাকি চারজন বাইরে ফেলে!<br>
+      <b>জোড় π/2</b>-এ নাম থাকে <b>ঠিক</b>, <b>বিজোড় π/2</b>-এ <b>co-জোড়া</b> বদলে!<br>
+      আর <b>চিহ্ন</b> নিও <b>আসল নামের</b> চতুর্ভাগের ASTC মিলে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · শর্টকাট ১</div>
+        <div class="f-q">sin²(π/4) + sin²(3π/4) + sin²(5π/4) + sin²(7π/4) = কত? (অনু. ৮.৩ নং ৫গ)</div>
+        <div class="f-a">প্রতিটি কোণের সাইন <span class="m">±1/√2</span>, বর্গ করলে <span class="m">1/2</span>! তাই <span class="m">1/2 + 1/2 + 1/2 + 1/2 = <b>2</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · শর্টকাট ২</div>
+        <div class="f-q">cot(π/20)·cot(3π/20)·cot(5π/20)·cot(7π/20)·cot(9π/20) = কত? (অনু. ৮.৩ নং ৫খ)</div>
+        <div class="f-a"><span class="m">9π/20 = π/2 − π/20 ⇒ cot(9π/20) = tan(π/20)</span>! একইভাবে <span class="m">cot(7π/20) = tan(3π/20)</span> ও <span class="m">cot(π/4) = 1</span>! কাটাকাটি করে উত্তর <b><span class="m">1</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · শর্টকাট ৩</div>
+        <div class="f-q">cos(17π/10) + cos(13π/10) + cos(9π/10) + cos(π/10) = 0 কেন? (অনু. ৮.৩ নং ৪ক)</div>
+        <div class="f-a"><span class="m">17π/10 = 2π − 3π/10</span> এবং <span class="m">13π/10 = π + 3π/10</span> (এরা পরস্পর <span class="m">+</span> ও <span class="m">−</span> হয়ে কাটে!), আর <span class="m">9π/10 = π − π/10</span> এবং <span class="m">π/10</span>-ও কাটে ⇒ <b><span class="m">0</span></b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: বড় কোণের মান ঝটপট মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">অনুশীলনী ৮.৩ নং ৩-এর অফিশিয়াল ৫টি কোণের সাথে তাদের সঠিক মানগুলো মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৮.৩ নং ৩–৫, উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: জোড় ফাংশন (Even) বনাম বিজোড় ফাংশন (Odd)!</summary>
+      <div class="bridge-body">
+        <p><span class="m">f(−x) = f(x)</span> হলে তাকে বলে <b>জোড় ফাংশন (Even Function)</b> — তাই <b><span class="m">cos x</span> ও <span class="m">sec x</span></b> জোড় ফাংশন (গ্রাফ Y-অক্ষের সাপেক্ষে প্রতিসম!)। আর <span class="m">f(−x) = −f(x)</span> হলে <b>বিজোড় ফাংশন (Odd Function)</b> — তাই <b><span class="m">sin x, tan x, cot x, cosec x</span></b> বিজোড় ফাংশন!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একজন ছাত্র <span class="m">cos(3π/2 − θ)</span> করতে গিয়ে বিজোড় দেখে <span class="m">sinθ</span> লিখল, কিন্তু চিহ্ন দিল ভুল করে। তুমি তাকে ২ ধাপে কীভাবে শেখাবে যে চিহ্নটি <b><span class="m">−sinθ</span></b> হবে?</p>
+      <textarea id="teachTxt" placeholder="যেমন: ৩×(π/2) − θ পড়ে ৩য় চতুর্ভাগে, যেখানে মূল অনুপাত cos ঋণাত্মক (−)। আর n = 3 বিজোড় হওয়ায় cos বদলে sin হয়, তাই উত্তর −sinθ..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'ঋণাত্মক কোণ ও সংযুক্ত কোণ (n·π/2 ± θ)',
+  tag: 'উচ্চতর গণিত ৮.৩',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-05-trig-equations.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox4');
+const predMsg = document.getElementById('predMsg4');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> ৪র্থ চতুর্ভাগে <b>C (Cos, Sec)</b> ধনাত্মক বলেই <span class="m">cos(−θ) = cosθ</span> এবং <span class="m">sec(−θ) = secθ</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>ASTC মনে করো:</b> <span class="m">−θ</span> মানে ঘড়ির কাঁটার দিকে ৪র্থ চতুর্ভাগ, যেখানে কেবল <b>cos ও sec</b> ধনাত্মক!';
+    }
+  });
+});
+
+/* 2. Allied Angle 2-Step Transformer Machine */
+const miss4 = L.mission('#mission4', [
+  { id: 'even', text: 'জোড় n-এর রূপান্তর (sin(4π/3) বা sin(31π/6)) দেখো' },
+  { id: 'neg',  text: 'ঋণাত্মক কোণ (tan(−23π/6) বা cos(−25π/6)) রূপান্তর দেখো' },
+  { id: 'odd',  text: 'বিজোড় n-এ অনুপাত বদল (sin(3π/2 + θ) = −cosθ) দেখো' }
+], 'l4-mission', 'সংযুক্ত কোণ মেশিন মাস্টারি');
+
+const ALLIED = {
+  a1: { inp:'sin(4π/3)', split:'sin(π + π/3) = sin(2·π/2 + π/3)', quad:'Q3 (৩য় চতুর্ভাগ)', astc:'Q3-এ sin ঋণাত্মক (−)', parity:'n = 2 (জোড়) ⇒ sin অপরিবর্তিত', res:'−sin(π/3) = −√3 / 2', goal:'even' },
+  a2: { inp:'tan(−23π/6)', split:'−tan(4π − π/6) = −tan(8·π/2 − π/6)', quad:'Q4 (৪র্থ চতুর্ভাগ)', astc:'Q4-এ tan ঋণাত্মক ⇒ −(−tan) = +tan!', parity:'n = 8 (জোড়) ⇒ tan অপরিবর্তিত', res:'+tan(π/6) = 1 / √3', goal:'neg' },
+  a3: { inp:'sin(31π/6)', split:'sin(5π + π/6) = sin(10·π/2 + π/6)', quad:'Q3 (5π = 2.5 চক্কর + π/6)', astc:'Q3-এ sin ঋণাত্মক (−)', parity:'n = 10 (জোড়) ⇒ sin অপরিবর্তিত', res:'−sin(π/6) = −1 / 2', goal:'even' },
+  a4: { inp:'cos(−25π/6)', split:'cos(25π/6) = cos(4π + π/6)', quad:'Q1 (4π = ২ পূর্ণ চক্কর + π/6)', astc:'cos মাইনাস খায়, Q1-এ সব (+)', parity:'n = 8 (জোড়) ⇒ cos অপরিবর্তিত', res:'+cos(π/6) = √3 / 2', goal:'neg' },
+  a5: { inp:'sin(3π/2 + θ)', split:'sin(3·π/2 + θ)', quad:'Q4 (৪র্থ চতুর্ভাগ)', astc:'Q4-এ মূল অনুপাত sin ঋণাত্মক (−)', parity:'n = 3 (বিজোড়!) ⇒ sin → cos বদল!', res:'−cosθ', goal:'odd' }
+};
+
+const alLayer = document.getElementById('alLayer');
+const alFx = document.getElementById('alFx');
+const alPanel = document.getElementById('alPanel');
+
+function renderAllied(key) {
+  const d = ALLIED[key];
+  alLayer.innerHTML = `
+    <rect x="24" y="18" width="168" height="68" rx="14" fill="#fff" stroke="#d97706" stroke-width="2.4"/>
+    <text x="108" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b" font-family="'Hind Siliguri',sans-serif">ইনপুট কোণ</text>
+    <text x="108" y="70" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e" font-family="Fredoka,sans-serif">${d.inp}</text>
+
+    <text x="210" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#d97706">⇒</text>
+
+    <rect x="228" y="18" width="388" height="68" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.8"/>
+    <text x="422" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309" font-family="'Hind Siliguri',sans-serif">ধাপ ০: n·(π/2) ± θ আকারে ভাঙো</text>
+    <text x="422" y="69" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">${d.split}</text>
+
+    <rect x="24" y="108" width="286" height="68" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text x="167" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8" font-family="'Hind Siliguri',sans-serif">ধাপ ১: n জোড় না বিজোড়?</text>
+    <text x="167" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a" font-family="'Hind Siliguri',sans-serif">${d.parity}</text>
+
+    <rect x="330" y="108" width="286" height="68" rx="14" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.8"/>
+    <text x="473" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="#be185d" font-family="'Hind Siliguri',sans-serif">ধাপ ২: চতুর্ভাগ (${d.quad})</text>
+    <text x="473" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#831843" font-family="'Hind Siliguri',sans-serif">${d.astc}</text>
+
+    <rect x="130" y="194" width="380" height="48" rx="24" fill="#16a34a"/>
+    <text x="320" y="224" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Fredoka,'Hind Siliguri',sans-serif">✅ চূড়ান্ত মান = ${d.res}</text>
+  `;
+  alPanel.innerHTML = `<b>সারসংক্ষেপ:</b> <span class="m">${d.inp} = ${d.split}</span> → <b>${d.parity}</b> এবং <b>${d.astc}</b> ⇒ <b><span class="m">${d.res}</span></b>!`;
+  M.spark(alFx, 320, 218, '#16a34a');
+  miss4.hit(d.goal);
+}
+
+document.querySelectorAll('#alBar .abtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#alBar .abtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.pop();
+    renderAllied(btn.dataset.k);
+  });
+});
+renderAllied('a1');
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['sin 7π', '0'],
+  ['cos(11π/2)', '0'],
+  ['tan(−23π/6)', '1 / √3'],
+  ['sin(31π/6)', '−1 / 2'],
+  ['cos(−25π/6)', '√3 / 2']
+], 'l4-match', 'সংযুক্ত কোণ ম্যাচিং');
+
+/* 5. Active Solve (Verified Ex 8.3 #3 & #5) */
+L.solve('#solveBox', [
+  {
+    q: '১। sin²(π/4) + sin²(3π/4) + sin²(5π/4) + sin²(7π/4) এর মান কত? (অনু. ৮.৩ নং ৫গ)',
+    ans: 2,
+    hint: 'প্রতিটি পদ = (1/√2)² = 1/2; চারটি 1/2 যোগ করো!',
+    exp: '1/2 + 1/2 + 1/2 + 1/2 = 2!'
+  },
+  {
+    q: '২। cos²(π/8) + cos²(3π/8) + cos²(5π/8) + cos²(7π/8) এর মান কত? (অনু. ৮.৩ নং ৫ঘ)',
+    ans: 2,
+    hint: 'cos²(3π/8) = sin²(π/8) এবং cos²(5π/8) = sin²(π/8), cos²(7π/8) = cos²(π/8) ⇒ (sin²+cos²) + (sin²+cos²)!',
+    exp: '1 + 1 = 2!'
+  },
+  {
+    q: '৩। tan(π/12) · tan(5π/12) · tan(7π/12) · tan(11π/12) এর মান কত? (নমুনা প্রশ্ন ৭গ)',
+    ans: 1,
+    hint: 'tan(5π/12) = cot(π/12), tan(7π/12) = −cot(π/12), tan(11π/12) = −tan(π/12); গুণ করো!',
+    exp: '(tan·cot) × (−cot)(−tan) = 1 × 1 = 1!'
+  },
+  {
+    q: '৪। cos(9π/4) + cos(5π/4) + sin(31π/36) − sin(5π/36) এর মান কত? (অনু. ৮.৩ নং ৫ক)',
+    ans: 0,
+    hint: 'cos(9π/4) = +1/√2, cos(5π/4) = −1/√2 (কাটে!), এবং sin(31π/36) = sin(π − 5π/36) = +sin(5π/36) (কাটে!)।',
+    exp: '0 + 0 = 0!'
+  }
+], 'solve', 'সংযুক্ত কোণ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'sec(−21π/2) এর মান কোনটি? (নমুনা প্রশ্ন ৭খ ও অনু. ৮.৩ নং ৩চ)',
+    ['অসংজ্ঞায়িত', '1', '−1', '0'],
+    'sec(−21π/2) = sec(21π/2) = 1 / cos(21π/2) = 1 / 0 ⇒ অসংজ্ঞায়িত!',
+    'π/2-এর যেকোনো বিজোড় গুণিতকে cos-এর মান কত হয়?'
+  ],
+  [
+    'cosec(19π/3) এর মান কোনটি? (অনু. ৮.৩ নং ৩ঙ)',
+    ['2 / √3', '−2 / √3', '√3 / 2', '2'],
+    '19π/3 = 6π + π/3 (১ম চতুর্ভাগ!) ⇒ cosec(π/3) = 2 / √3।',
+    '19π/3 = 6π + π/3 — 6π হলো ৩টি পূর্ণ চক্কর!'
+  ],
+  [
+    'cot 11π এর মান কী হবে? (অনু. ৮.৩ নং ৩গ)',
+    ['অসংজ্ঞায়িত', '0', '1', '−1'],
+    'sin(11π) = 0 হওয়ায় cot(11π) = cos(11π)/sin(11π) = −1/0 ⇒ অসংজ্ঞায়িত!',
+    'π-এর যেকোনো পূর্ণ গুণিতকে sin(nπ) = 0!'
+  ],
+  [
+    'sin(π + θ) এর সমান কোনটি? (পৃ. ১৮০)',
+    ['−sinθ', 'sinθ', '−cosθ', 'cosθ'],
+    'n = 2 জোড় বলে sin ঠিক থাকবে, এবং π + θ পড়ে ৩য় চতুর্ভাগে যেখানে sin ঋণাত্মক ⇒ −sinθ।',
+    '৩য় চতুর্ভাগে (π + θ) sin-এর চিহ্ন কী?'
+  ]
+], 'quiz', 'সংযুক্ত কোণ কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l4-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! সংযুক্ত কোণের ২-ধাপ নিয়মটি তুমি নিখুঁতভাবে আয়ত্ত করেছ।';
+});
+</script>
+</body>
+</html>

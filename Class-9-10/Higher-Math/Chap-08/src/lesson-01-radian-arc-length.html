@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: রেডিয়ান পরিমাপ ও বৃত্তচাপ s = rθ — উচ্চতর গণিত অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fcd34d; background: #fff; color: #92400e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fef3c7; color: #78350f; border-color: #d97706; }
+
+  .pbar { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+  .pbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 6px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #fffbeb; color: #b45309; border-color: #d97706; }
+
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cbox {
+    background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 10px 13px;
+  }
+  .cbox label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #92400e; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #d97706; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b45309; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🎡</div>
+      <div class="coach-txt">
+        <b>৩৬০° কেন, রেডিয়ান কী?</b> ব্যাসার্ধ <span class="m">r</span>-এর সমান একটি সুতা নিয়ে বৃত্তের পরিধির ওপর বসালে সেটি কেন্দ্রে ঠিক যে কোণ তৈরি করে—তাকেই বলে <b>১ রেডিয়ান (<span class="m">1ᶜ</span>)</b>! বৃত্ত ছোট হোক বা পৃথিবীর মতো বিশাল, <span class="m">1</span> রেডিয়ান সবসময় একটি <b>ধ্রুবক কোণ</b> (<span class="m">≈ 57°17'44.8"</span>)!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি বৃত্তের ব্যাসার্ধ <span class="m">r = 7</span> সে.মি. এবং চাপের দৈর্ঘ্য <span class="m">s = 14</span> সে.মি. হলে কেন্দ্রস্থ কোণ <span class="m">θ</span>-এর মান কত রেডিয়ান হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">0.5 রেডিয়ান</button>
+        <button class="pred-btn" data-ok="1">2 রেডিয়ান (কারণ θ = s/r = 14/7 = 2!)</button>
+        <button class="pred-btn" data-ok="0">98 রেডিয়ান</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Radian & Arc Length Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: রেডিয়ান ও বৃত্তচাপ <span class="m">s = rθ</span> এক্সপ্লোরার</h2>
+    <div id="mission1"></div>
+
+    <div class="pbar" id="pbar">
+      <button class="pbtn on" data-deg="57.3" data-r="10">⭐ ১ রেডিয়ান (s = r!)</button>
+      <button class="pbtn" data-deg="90" data-r="10">π/2 রেডিয়ান (90°)</button>
+      <button class="pbtn" data-deg="180" data-r="10">π রেডিয়ান (180°)</button>
+      <button class="pbtn" data-deg="28" data-r="90">উদা. ৮: এহসানের সাইকেল (28°, r=90m)</button>
+      <button class="pbtn" data-deg="172.5" data-r="10">⏰ ৯:১৫ ঘড়ির কাঁটা (172.5°)</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="cbox">
+        <label><span>কোণ θ (ডিগ্রিতে):</span><b id="degVal">57.3°</b></label>
+        <input id="slDeg" type="range" min="10" max="360" step="0.5" value="57.3">
+      </div>
+      <div class="cbox">
+        <label><span>ব্যাসার্ধ r (একক):</span><b id="radVal">10</b></label>
+        <input id="slR" type="range" min="5" max="100" step="5" value="10">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="radSvg" viewBox="0 0 640 270" width="100%" aria-label="রেডিয়ান ও বৃত্তচাপ ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fffdf5"/>
+        <g id="radLayer"></g>
+        <g id="radFx"></g>
+      </svg>
+    </div>
+
+    <p id="radNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ডিগ্রি ↔ রেডিয়ান, বৃত্তচাপ ও ঘড়ির কাঁটার সূত্র</h2>
+    <div class="card">
+      <p>• <b>মূল সম্পর্ক:</b> <b><span class="m">π রেডিয়ান = 180°</span></b> ⇒ <span class="m">D / 180 = R / π</span> (ডিগ্রি → রেডিয়ান: <span class="m">× π/180</span>; রেডিয়ান → ডিগ্রি: <span class="m">× 180/π</span>)।</p>
+      <p>• <b>বৃত্তচাপ সূত্র:</b> <b><span class="m">s = rθ</span></b> — যেখানে <b><span class="m">θ</span> অবশ্যই রেডিয়ানে</b> বসাতে হবে! (যেমন উদা. ৬: পৃথিবীর ব্যাসার্ধ <span class="m">6440</span> কি.মি., <span class="m">2° = π/90 rad ⇒ s = 6440×π/90 ≈ 224.8</span> কি.মি.।)</p>
+      <p>• <b>ধনাত্মক বনাম ঋণাত্মক কোণ:</b> ঘড়ির কাঁটার <b>বিপরীত দিকে</b> ঘুরলে <b>ধনাত্মক (+)</b> কোণ, আর ঘড়ির কাঁটার <b>দিকে</b> ঘুরলে <b>ঋণাত্মক (−)</b> কোণ!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>রেডিয়ান-বৃত্তচাপ মন্ত্র:</b><br>
+      <i>"<b>ব্যাসার্ধের সমান চাপেই</b> জন্মায় <b>১ রেডিয়ান</b>,<br>
+      <b>π সমান ১৮০°</b>—মনে রেখো চিরকাল অম্লান!<br>
+      <b>s = rθ</b> বসাতে গেলে <b>θ নিও রেডিয়ানে</b>—<br>
+      নইলে অঙ্কের উত্তর যাবে ভুলেরই অভিযানে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">পাই (π) আসলে কী? (প্রতিজ্ঞা ১, পৃ. ১৫১)</div>
+        <div class="f-a">যেকোনো বৃত্তের <b>পরিধি ও ব্যাসের অনুপাত (<span class="m">P / 2r</span>)</b> সর্বদা সমান ও একটি অমূলদ ধ্রুবক সংখ্যা—এটিই <b><span class="m">π ≈ 3.1416</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">−300° কোণটি কোন চতুর্ভাগে থাকবে? (নমুনা MCQ ১)</div>
+        <div class="f-a">ঘড়ির কাঁটার দিকে ৩০০° ঘুরলে ১ম চতুর্ভাগে (+60° অবস্থানে) এসে থামে! (সহজ সূত্র: <span class="m">−300° + 360° = +60°</span> ⇒ <b>১ম চতুর্ভাগ</b>!)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">৯টা ১৫ মিনিটে ঘড়ির ঘণ্টা ও মিনিটের কাঁটার মধ্যবর্তী কোণ কত? (নমুনা ৬ক)</div>
+        <div class="f-a">সূত্র <span class="m">|30H − 5.5M| = |270 − 82.5| = 187.5°</span>। ১৮০°-এর বড় হওয়ায় ক্ষুদ্রতর কোণ = <span class="m">360° − 187.5° = <b>172.5°</b> = 172°30'</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ডিগ্রির সাথে রেডিয়ান জোড়া মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">বোর্ড পরীক্ষায় যে ৫টি কোণ বারবার আসে—সেগুলোর ডিগ্রি ও রেডিয়ান রূপ চোখের পলকে মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ ৫–৮ ও অনুশীলনী ৮.১)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ক্যালকুলাস কেন শুধু রেডিয়ানকে ভালোবাসে?</summary>
+      <div class="bridge-body">
+        <p>পদার্থবিজ্ঞানে কৌণিক বেগ <span class="m">ω = θ/t</span> থেকে রৈখিক বেগ <b><span class="m">v = ωr</span></b> কেবল তখনই সঠিক হয় যখন <span class="m">θ</span> রেডিয়ানে থাকে! আর ক্যালকুলাসে <span class="m">d/dx(sin x) = cos x</span> এবং <span class="m">lim(x→0) (sin x)/x = 1</span> সূত্রগুলোও কেবল রেডিয়ান এককেই নিখুঁত কাজ করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>তোমার বন্ধু <span class="m">r = 90</span> মিটার ও <span class="m">θ = 28°</span> দেখে সরাসরি <span class="m">s = 90 × 28 = 2520</span> মিটার লিখে ফেলল! তাকে ২ লাইনে বুঝিয়ে দাও কেন এটি ভুল এবং সঠিক উত্তর কীভাবে বের করতে হবে:</p>
+      <textarea id="teachTxt" placeholder="যেমন: s = rθ সূত্রে θ অবশ্যই রেডিয়ানে হতে হবে, ডিগ্রিতে নয়! আগে 28° কে π/180 দিয়ে গুণ করে রেডিয়ান বানিয়ে তারপর 90 দিয়ে গুণ করলে 14π ≈ 43.98 মিটার পাওয়া যাবে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'রেডিয়ান পরিমাপ ও বৃত্তচাপ s = rθ',
+  tag: 'উচ্চতর গণিত ৮.১',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-02-astc-quadrants.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox1');
+const predMsg = document.getElementById('predMsg1');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">θ = s / r = 14 / 7 = 2</span> রেডিয়ান! চাপ ব্যাসার্ধের যত গুণ, কোণ তত রেডিয়ান!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>সহজ সূত্র:</b> <span class="m">s = rθ ⇒ θ = s / r = 14 / 7 = 2</span> রেডিয়ান!';
+    }
+  });
+});
+
+/* 2. Interactive Radian & Arc Lab */
+const miss1 = L.mission('#mission1', [
+  { id: 'oneRad', text: 'ঠিক ১ রেডিয়ান (≈57.3°) সেট করে s = r সমতা দেখো' },
+  { id: 'half',   text: '১৮০° (π রেডিয়ান) অর্ধবৃত্ত তৈরি করো' },
+  { id: 'cycle',  text: 'উদা. ৮ এহসানের সাইকেল (28°, r=90) চালিয়ে s ≈ 43.98 মি. দেখো' }
+], 'l1-mission', 'রেডিয়ান ল্যাব মাস্টারি');
+
+const slDeg = document.getElementById('slDeg');
+const slR = document.getElementById('slR');
+const degVal = document.getElementById('degVal');
+const radVal = document.getElementById('radVal');
+const radLayer = document.getElementById('radLayer');
+const radFx = document.getElementById('radFx');
+const radNote = document.getElementById('radNote');
+
+function renderRad(spark) {
+  const deg = Number(slDeg.value);
+  const rReal = Number(slR.value);
+  const rad = deg * Math.PI / 180;
+  const sReal = rReal * rad;
+
+  degVal.textContent = `${deg}°`;
+  radVal.textContent = `${rReal}`;
+
+  const cx = 165, cy = 140, R = 95;
+  const endX = cx + R * Math.cos(-rad);
+  const endY = cy + R * Math.sin(-rad);
+  const large = deg > 180 ? 1 : 0;
+
+  let arcPath = deg >= 359.5
+    ? `M ${cx+R} ${cy} A ${R} ${R} 0 1 0 ${cx+R} ${cy+0.1}`
+    : `M ${cx+R} ${cy} A ${R} ${R} 0 ${large} 0 ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+  let sectorPath = deg >= 359.5
+    ? ''
+    : `M ${cx} ${cy} L ${cx+R} ${cy} A ${R} ${R} 0 ${large} 0 ${endX.toFixed(1)} ${endY.toFixed(1)} Z`;
+
+  let svg = `
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    ${sectorPath ? `<path d="${sectorPath}" fill="rgba(217,119,6,0.14)"/>` : `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(217,119,6,0.14)"/>`}
+    <line x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="#0284c7" stroke-width="3"/>
+    <line x1="${cx}" y1="${cy}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="#0284c7" stroke-width="3"/>
+    <path d="${arcPath}" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="#0f172a"/>
+    <circle cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+    <text x="${cx + R/2}" y="${cy + 18}" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">r = ${rReal}</text>
+    <text x="${cx}" y="258" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309" font-family="'Hind Siliguri',sans-serif">কমলা চাপ s = ${sReal.toFixed(2)}</text>
+
+    <rect x="305" y="24" width="310" height="222" rx="16" fill="#fff" stroke="#fde68a" stroke-width="1.8"/>
+    <text x="460" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e" font-family="'Hind Siliguri',sans-serif">📊 লাইভ রেডিয়ান ক্যালকুলেটর</text>
+    <text x="325" y="92" font-size="14.5" font-weight="700" fill="#334155" font-family="Fredoka,'Hind Siliguri',sans-serif">ডিগ্রি:  θ = ${deg}°</text>
+    <text x="325" y="126" font-size="14.5" font-weight="700" fill="#b45309" font-family="Fredoka,'Hind Siliguri',sans-serif">রেডিয়ান:  θ = ${rad.toFixed(4)} rad (${(deg/180).toFixed(2)}π)</text>
+    <text x="325" y="160" font-size="14.5" font-weight="700" fill="#0284c7" font-family="Fredoka,'Hind Siliguri',sans-serif">ব্যাসার্ধ:  r = ${rReal}</text>
+    <rect x="322" y="182" width="276" height="46" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <text x="460" y="211" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e" font-family="Fredoka,'Hind Siliguri',sans-serif">বৃত্তচাপ s = rθ = ${sReal.toFixed(2)}</text>
+  `;
+  radLayer.innerHTML = svg;
+
+  const isOne = Math.abs(rad - 1) < 0.03;
+  radNote.innerHTML = isOne
+    ? `🌟 <b>জাদুর মুহূর্ত!</b> এখন <span class="m">θ ≈ 1 rad (57.3°)</span> — লক্ষ্য করো, কমলা চাপ <b><span class="m">s = ${sReal.toFixed(1)}</span></b> ঠিক ব্যাসার্ধ <b><span class="m">r = ${rReal}</span></b>-এর সমান!`
+    : `দেখো: <span class="m">s / r = ${sReal.toFixed(2)} / ${rReal} = ${rad.toFixed(4)}</span> রেডিয়ান! ব্যাসার্ধ যতই বদলাও, একই কোণের রেডিয়ান মান বদলায় না।`;
+
+  if (isOne) { miss1.hit('oneRad'); if (spark) M.spark(radFx, endX, endY, '#d97706'); }
+  if (Math.abs(deg - 180) < 1) { miss1.hit('half'); if (spark) M.spark(radFx, endX, endY, '#d97706'); }
+  if (Math.abs(deg - 28) < 0.6 && rReal === 90) { miss1.hit('cycle'); if (spark) M.spark(radFx, endX, endY, '#16a34a'); }
+}
+
+document.querySelectorAll('#pbar .pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#pbar .pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    slDeg.value = btn.dataset.deg;
+    slR.value = btn.dataset.r;
+    L.pop();
+    renderRad(true);
+  });
+});
+[slDeg, slR].forEach(el => el.addEventListener('input', () => {
+  document.querySelectorAll('#pbar .pbtn').forEach(b => b.classList.remove('on'));
+  renderRad(false);
+}));
+renderRad(false);
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['30°', 'π / 6'],
+  ['45°', 'π / 4'],
+  ['60°', 'π / 3'],
+  ['90°', 'π / 2'],
+  ['180°', 'π']
+], 'l1-match', 'ডিগ্রি-রেডিয়ান ম্যাচিং');
+
+/* 5. Active Solve (Ex 8.1) */
+L.solve('#solveBox', [
+  {
+    q: '১। একটি বৃত্তের ব্যাসার্ধ 7 সে.মি. এবং চাপের দৈর্ঘ্য 14 সে.মি. হলে কেন্দ্রস্থ কোণ কত রেডিয়ান?',
+    ans: 2,
+    hint: 'θ = s / r = 14 / 7।',
+    exp: 'θ = 2 রেডিয়ান!'
+  },
+  {
+    q: '২। 9টা 15 মিনিটের সময় ঘড়ির ঘণ্টা ও মিনিটের কাঁটার মধ্যবর্তী ক্ষুদ্রতর কোণ কত ডিগ্রি? (নমুনা সৃজনশীল ৬ক)',
+    ans: 172.5,
+    hint: '|30(9) − 5.5(15)| = 187.5°; এবার 360° থেকে বিয়োগ করো!',
+    exp: '360° − 187.5° = 172.5° (বা 172°30\')!'
+  },
+  {
+    q: '৩। একটি সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয়ের অন্তর 2π/5 রেডিয়ান (72°) হলে ক্ষুদ্রতম কোণটি কত ডিগ্রি?',
+    ans: 9,
+    hint: 'A + B = 90° এবং A − B = 72°; বিয়োগ করে 2B = 18° ⇒ B কত?',
+    exp: 'ক্ষুদ্রতম কোণ B = 9° (এবং বৃহত্তরটি 81°)!'
+  },
+  {
+    q: '৪। একটি ত্রিভুজের কোণগুলো সমান্তর শ্রেণিভুক্ত এবং বৃহত্তম কোণটি ক্ষুদ্রতম কোণের দ্বিগুণ। ক্ষুদ্রতম কোণ কত ডিগ্রি? (অনু. ৮.১ নং ৬)',
+    ans: 40,
+    hint: 'কোণগুলো a, a+d, a+2d এবং a+2d = 2a ⇒ d = a ⇒ 3a + 3a = 180°? না, a + (a+d) + 2a = 180° যেখানে d = a/2 ⇒ 4.5a = 180°!',
+    exp: 'কোণগুলো 40°, 60°, 80° (রেডিয়ানে 2π/9, π/3, 4π/9 — উত্তরমালা পৃ. ৩২২ যাচাইকৃত!)।'
+  }
+], 'solve', 'রেডিয়ান ও বৃত্তচাপ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '−300° কোণটি কোন চতুর্ভাগে অবস্থিত? (নমুনা MCQ ১, পৃ. ১৯১)',
+    ['প্রথম চতুর্ভাগে', 'দ্বিতীয় চতুর্ভাগে', 'তৃতীয় চতুর্ভাগে', 'চতুর্থ চতুর্ভাগে'],
+    '−300° + 360° = +60°, যা 0° ও 90°-এর মধ্যে ⇒ প্রথম চতুর্ভাগ!',
+    'ঋণাত্মক কোণের সাথে 360° যোগ করে দেখো কোন চতুর্ভাগে পড়ে!'
+  ],
+  [
+    '১ রেডিয়ান কোণ প্রায় কত ডিগ্রির সমান?',
+    ['57°17\'44.8" (প্রায় 57.3°)', '90°', '45°', '180°'],
+    '180° / 3.14159 ≈ 57.2958° = 57°17\'44.8"।',
+    'π ≈ 3.14 রেডিয়ান = 180°; তাহলে 180 ÷ 3.14 প্রায় কত?'
+  ],
+  [
+    'পৃথিবীর ব্যাসার্ধ 6440 কি.মি. এবং ঢাকা ও জামালপুর কেন্দ্রে 2° কোণ উৎপন্ন করলে তাদের দূরত্ব প্রায় কত? (উদা. ৬)',
+    ['224.8 কি.মি.', '112.4 কি.মি.', '449.6 কি.মি.', '12880 কি.মি.'],
+    's = rθ = 6440 × (2π/180) = 644π/9 ≈ 224.8 কি.মি.।',
+    '2° কে π/180 দিয়ে গুণ করে রেডিয়ান বানাও, তারপর 6440 দিয়ে গুণ করো!'
+  ],
+  [
+    '0.9795 রেডিয়ানকে ষাটমূলক পদ্ধতিতে প্রকাশ করলে প্রায় কত হবে? (নমুনা ৭ক ও অনু. ৮.১ নং ১খ)',
+    ['56°07\'26" (প্রায় 56.12°)', '90°', '45°', '110°'],
+    '0.9795 × (180/3.1416) ≈ 56.12° (যেহেতু 1 rad ≈ 57.3°, তাই 0.98 rad সামান্য কম ≈ 56°)!',
+    '1 রেডিয়ান ≈ 57.3°; তাহলে 0.9795 রেডিয়ান ৫৭°-এর চেয়ে একটু কম হবে!'
+  ]
+], 'quiz', 'রেডিয়ান কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l1-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! রেডিয়ান ছাড়া s = rθ কখনো ভুল করবে না।';
+});
+</script>
+</body>
+</html>

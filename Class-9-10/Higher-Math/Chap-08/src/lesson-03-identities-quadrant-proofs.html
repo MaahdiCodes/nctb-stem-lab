@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: ত্রিকোণমিতিক অভেদ ও মান নির্ণয় — উচ্চতর গণিত অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fcd34d; background: #fff; color: #92400e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fef3c7; color: #78350f; border-color: #d97706; }
+
+  .id-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .ibtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .ibtn.on, .ibtn.on:hover:not(:disabled) { background: #fffbeb; color: #b45309; border-color: #d97706; }
+
+  .sl-card {
+    background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+  }
+  .sl-card label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #92400e; margin-bottom: 4px; }
+  .sl-card input[type=range] { width: 100%; accent-color: #d97706; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b45309; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">⚖️</div>
+      <div class="coach-txt">
+        <b>পিথাগোরাসের অভেদ যেকোনো চতুর্ভাগেই অটুট!</b> <span class="m">θ</span> যেকোনো কোণই হোক না কেন (ধনাত্মক, ঋণাত্মক বা ২০০°), <span class="m">x² + y² = r²</span> থেকে ভাগ করে সবসময় পাই <b><span class="m">sin²θ + cos²θ = 1</span></b>! আর এই এক সূত্র দিয়েই <span class="m">acosθ − bsinθ = p</span> ও <span class="m">tanθ + cotθ = 2</span>-এর মতো বোর্ড-কাঁপানো প্রমাণগুলো হয়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>ধরো <span class="m">tanθ + cotθ = 2</span> (নমুনা সৃজনশীল ৬খ)। তাহলে <span class="m">tan¹⁰⁰θ + cot¹⁰⁰θ</span>-এর মান কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">2 (কারণ tanθ = 1 ও cotθ = 1 ⇒ 1¹⁰⁰ + 1¹⁰⁰ = 2!)</button>
+        <button class="pred-btn" data-ok="0">200</button>
+        <button class="pred-btn" data-ok="0">2¹⁰⁰</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Pythagorean Identity Balance Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ৩ পিথাগোরিয়ান অভেদ ব্যালেন্স ও বোর্ড প্রমাণ মেশিন</h2>
+    <div id="mission3"></div>
+
+    <div class="id-bar" id="idBar">
+      <button class="ibtn on" data-m="pyth">⚖️ sin²θ + cos²θ = 1 (যে কোনো কোণে!)</button>
+      <button class="ibtn" data-m="sec">⚖️ sec²θ − tan²θ = 1</button>
+      <button class="ibtn" data-m="ab">🔥 বোর্ড প্রমাণ: (acosθ−bsinθ)² + (asinθ+bcosθ)² = a²+b²</button>
+    </div>
+
+    <div class="sl-card">
+      <label><span>কোণ θ ঘোরাও (0° থেকে 360°):</span><b id="idRead">θ = 35°</b></label>
+      <input id="idSl" type="range" min="10" max="350" step="5" value="35">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="idSvg" viewBox="0 0 640 250" width="100%" aria-label="ত্রিকোণমিতিক অভেদ ব্যালেন্স ল্যাব">
+        <rect x="0" y="0" width="640" height="250" rx="16" fill="#fffdf5"/>
+        <g id="idLayer"></g>
+        <g id="idFx"></g>
+      </svg>
+    </div>
+
+    <p id="idNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Key Higher Math Identities, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 অনুশীলনী ৮.২-এর ৪টি সুপার-হিট বোর্ড প্রমাণ</h2>
+    <div class="card">
+      <p><b>১. <span class="m">7sin²θ + 3cos²θ = 4</span> (পৃ. ১৭৩):</b> <span class="m">cos²θ = 1 − sin²θ</span> বসাও ⇒ <span class="m">4sin²θ = 1 ⇒ sin²θ = 1/4, cos²θ = 3/4 ⇒ <b>tanθ = ±1/√3</b></span>!</p>
+      <p><b>২. <span class="m">a cosθ − b sinθ = p</span> (নমুনা সৃজনশীল ৫খ):</b> ধরি <span class="m">a sinθ + b cosθ = q</span>। দুটি বর্গ করে যোগ করলে <span class="m">2ab sinθ cosθ</span> কেটে যায় ⇒ <span class="m">a² + b² = p² + q² ⇒ <b>q = ±√(a² + b² − p²)</b></span>!</p>
+      <p><b>৩. <span class="m">tanθ + cotθ = 2</span> (নমুনা ৬খ):</b> <span class="m">tanθ + 1/tanθ = 2 ⇒ (tanθ − 1)² = 0 ⇒ tanθ = 1, cotθ = 1 ⇒ <b>tanⁿθ + cotⁿθ = 1 + 1 = 2</b></span>!</p>
+      <p><b>৪. <span class="m">secθ + tanθ = x</span> (অনু. ৮.২ নং ৯):</b> যেহেতু <span class="m">sec²θ − tan²θ = 1</span>, তাই <span class="m">secθ − tanθ = 1/x</span>! যোগ-বিয়োগ করে <span class="m">secθ = (x²+1)/(2x), tanθ = (x²−1)/(2x) ⇒ <b>sinθ = (x² − 1)/(x² + 1)</b></span>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>অভেদ-সমাধান মন্ত্র:</b><br>
+      <i>"<b>sin² + cos²</b> সমান <b>১</b>, সাইন-কস এক করো আগে,<br>
+      <b>acos − bsin = p</b> হলে <b>বর্গ-যোগে</b> ক্রস-টার্ম ভাগে!<br>
+      আর <b>sec + tan = x</b> পেলে—<b>sec − tan = 1/x</b> ঝটপট জাগে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ১</div>
+        <div class="f-q">15cos²θ + 2sinθ = 7 এবং −π/2 &lt; θ &lt; π/2 হলে cosθ ধনাত্মক কেন? (উদা. ১৫)</div>
+        <div class="f-a"><span class="m">−π/2 &lt; θ &lt; π/2</span> মানে <b>৪র্থ ও ১ম চতুর্ভাগ</b>—উভয় চতুর্ভাগেই <b><span class="m">cosθ &gt; 0</span></b>! তাই শুধু <span class="m">+√(1−sin²θ)</span> নেওয়া হয়েছে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ২</div>
+        <div class="f-q">secθ + tanθ = x হলে sinθ কত?</div>
+        <div class="f-a"><span class="m">sinθ = tanθ / secθ = ((x²−1)/2x) / ((x²+1)/2x) = <b>(x² − 1) / (x² + 1)</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ৩</div>
+        <div class="f-q">সমকোণী ΔABC-এ ∠A=90°, AC=b, অতিভুজ BC=a হলে sinB + cosC কত? (নমুনা MCQ ৩)</div>
+        <div class="f-a"><span class="m">sinB = b/a</span> এবং <span class="m">cosC = b/a</span> ⇒ <b><span class="m">sinB + cosC = 2b/a</span></b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: শর্তের সাথে অভেদের ফলাফল মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">অনুশীলনী ৮.২ ও নমুনা প্রশ্নের বিখ্যাত ৫টি ত্রিকোণমিতিক শর্তের সাথে সঠিক ফলাফল জোড়া লাগাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৮.২ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ঘূর্ণন ম্যাট্রিক্স (Rotation Matrix)!</summary>
+      <div class="bridge-body">
+        <p>কম্পিউটার গ্রাফিক্স ও 3D গেম ইঞ্জিনে একটি বিন্দু <span class="m">(a, b)</span>-কে <span class="m">θ</span> কোণে ঘোরালে নতুন স্থানাঙ্ক হয় <b><span class="m">(a cosθ − b sinθ, a sinθ + b cosθ)</span></b>! আর মূলবিন্দু থেকে দূরত্বের বর্গ <span class="m">p² + q² = a² + b²</span> অপরিবর্তিত থাকে—ঠিক যেটি তুমি নমুনা সৃজনশীল ৫(খ)-তে প্রমাণ করলে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">a cosθ − b sinθ = p</span> থেকে কীভাবে <span class="m">a sinθ + b cosθ = ±√(a² + b² − p²)</span> পাওয়া যায়—মূল কৌশলটি বন্ধুকে ২ লাইনে লিখে বোঝাও:</p>
+      <textarea id="teachTxt" placeholder="যেমন: a sinθ + b cosθ = q ধরে দুটি সমীকরণ বর্গ করে যোগ করলে −2ab sinθ cosθ ও +2ab sinθ cosθ কেটে যায়, আর sin²θ + cos²θ = 1 হয়ে p² + q² = a² + b² থাকে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'ত্রিকোণমিতিক অভেদ ও মান নির্ণয়',
+  tag: 'উচ্চতর গণিত ৮.২',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-04-allied-negative-angles.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>শাবাশ!</b> <span class="m">tanθ + 1/tanθ = 2 ⇒ (tanθ − 1)² = 0 ⇒ tanθ = 1</span>! তাই যেকোনো <span class="m">n</span>-এর জন্য <span class="m">1ⁿ + 1ⁿ = 2</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মজার কৌশল:</b> <span class="m">tanθ + 1/tanθ = 2 ⇒ (tanθ − 1)² = 0 ⇒ tanθ = 1</span>! এবার <span class="m">1¹⁰⁰ + 1¹⁰⁰ = 2</span>!';
+    }
+  });
+});
+
+/* 2. Interactive Identity Balance Lab */
+const miss3 = L.mission('#mission3', [
+  { id: 'pyth', text: 'sin²θ + cos²θ = 1.000 স্লাইডার ঘুরিয়ে যেকোনো চতুর্ভাগে যাচাই করো' },
+  { id: 'sec',  text: 'sec²θ − tan²θ = 1.000 ব্যালেন্স পরীক্ষা করো' },
+  { id: 'ab',   text: 'a=3, b=4 নিয়ে (acosθ−bsinθ)² + (asinθ+bcosθ)² = 25 দেখো' }
+], 'l3-mission', 'অভেদ ব্যালেন্স মাস্টারি');
+
+let idMode = 'pyth';
+const idSl = document.getElementById('idSl');
+const idRead = document.getElementById('idRead');
+const idLayer = document.getElementById('idLayer');
+const idFx = document.getElementById('idFx');
+const idNote = document.getElementById('idNote');
+
+function renderId() {
+  let deg = Number(idSl.value);
+  if (idMode === 'sec' && (deg === 90 || deg === 270)) deg += 5;
+  const rad = deg * Math.PI / 180;
+  const sV = Math.sin(rad), cV = Math.cos(rad);
+  idRead.textContent = `θ = ${deg}°`;
+
+  let svg = '';
+  if (idMode === 'pyth') {
+    const s2 = sV * sV, c2 = cV * cV;
+    const w1 = s2 * 480, w2 = c2 * 480;
+    svg += `<rect x="30" y="22" width="580" height="44" rx="12" fill="#fff" stroke="#fde68a" stroke-width="1.6"/>`;
+    svg += `<text x="320" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e" font-family="Fredoka,sans-serif">sin²(${deg}°) + cos²(${deg}°) = ${s2.toFixed(3)} + ${c2.toFixed(3)} = 1.000 ✅</text>`;
+
+    svg += `<rect x="80" y="96" width="${w1.toFixed(1)}" height="54" rx="8" fill="#dc2626"/>`;
+    svg += `<rect x="${(80+w1).toFixed(1)}" y="96" width="${w2.toFixed(1)}" height="54" rx="8" fill="#0284c7"/>`;
+    svg += `<rect x="80" y="96" width="480" height="54" rx="8" fill="none" stroke="#0f172a" stroke-width="2"/>`;
+
+    svg += `<text x="80" y="176" font-size="13.5" font-weight="700" fill="#dc2626" font-family="Fredoka,sans-serif">■ sin²θ = ${s2.toFixed(3)} (sinθ = ${sV.toFixed(2)})</text>`;
+    svg += `<text x="560" y="176" text-anchor="end" font-size="13.5" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">■ cos²θ = ${c2.toFixed(3)} (cosθ = ${cV.toFixed(2)})</text>`;
+    svg += `<rect x="190" y="196" width="260" height="36" rx="18" fill="#16a34a"/>`;
+    svg += `<text x="320" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff" font-family="'Hind Siliguri',sans-serif">মোট দৈর্ঘ্য সর্বদা হুবহু ১.০০০!</text>`;
+    idNote.innerHTML = `লক্ষ্য করো: <span class="m">θ</span> যে চতুর্ভাগেই থাকুক (<span class="m">sinθ</span> বা <span class="m">cosθ</span> ঋণাত্মক হলেও), বর্গ করায় দুটোই অঋণাত্মক হয়ে যোগফল সবসময় <b>1.000</b> থাকে!`;
+    miss3.hit('pyth');
+  } else if (idMode === 'sec') {
+    const tV = sV / cV, scV = 1 / cV;
+    const t2 = Math.min(25, tV * tV), sc2 = Math.min(26, scV * scV);
+    const barS = Math.min(460, sc2 * 40), barT = Math.min(420, t2 * 40);
+    svg += `<rect x="30" y="22" width="580" height="44" rx="12" fill="#fff" stroke="#fde68a" stroke-width="1.6"/>`;
+    svg += `<text x="320" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e" font-family="Fredoka,sans-serif">sec²(${deg}°) − tan²(${deg}°) = ${(scV*scV).toFixed(2)} − ${(tV*tV).toFixed(2)} = 1.000 ✅</text>`;
+
+    svg += `<text x="45" y="106" font-size="13" font-weight="700" fill="#d97706" font-family="Fredoka,sans-serif">sec²θ</text>`;
+    svg += `<rect x="105" y="88" width="${Math.max(40, barS).toFixed(1)}" height="28" rx="8" fill="#d97706"/>`;
+    svg += `<text x="45" y="152" font-size="13" font-weight="700" fill="#9333ea" font-family="Fredoka,sans-serif">tan²θ</text>`;
+    svg += `<rect x="105" y="134" width="${Math.max(4, barT).toFixed(1)}" height="28" rx="8" fill="#9333ea"/>`;
+    svg += `<rect x="150" y="190" width="340" height="40" rx="14" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>`;
+    svg += `<text x="320" y="215" text-anchor="middle" font-size="14.5" font-weight="700" fill="#166534" font-family="Fredoka,'Hind Siliguri',sans-serif">(secθ + tanθ)(secθ − tanθ) = 1 সর্বদা!</text>`;
+    idNote.innerHTML = `<span class="m">sec²θ</span> সবসময় <span class="m">tan²θ</span>-এর চেয়ে ঠিক <b>1 একক</b> বড়! এখান থেকেই আসে <span class="m">secθ − tanθ = 1 / (secθ + tanθ)</span>।`;
+    miss3.hit('sec');
+  } else {
+    const a = 3, b = 4;
+    const p = a * cV - b * sV;
+    const q = a * sV + b * cV;
+    const p2 = p * p, q2 = q * q;
+    const w1 = (p2 / 25) * 480, w2 = (q2 / 25) * 480;
+    svg += `<rect x="30" y="20" width="580" height="46" rx="12" fill="#fff" stroke="#fde68a" stroke-width="1.6"/>`;
+    svg += `<text x="320" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e" font-family="Fredoka,'Hind Siliguri',sans-serif">a = 3, b = 4 ⇒ p² + q² = ${p2.toFixed(2)} + ${q2.toFixed(2)} = 25.00 (= 3² + 4²) ✅</text>`;
+
+    svg += `<rect x="80" y="96" width="${w1.toFixed(1)}" height="54" rx="8" fill="#ea580c"/>`;
+    svg += `<rect x="${(80+w1).toFixed(1)}" y="96" width="${w2.toFixed(1)}" height="54" rx="8" fill="#0f766e"/>`;
+    svg += `<rect x="80" y="96" width="480" height="54" rx="8" fill="none" stroke="#0f172a" stroke-width="2"/>`;
+
+    svg += `<text x="80" y="176" font-size="13.5" font-weight="700" fill="#ea580c" font-family="Fredoka,sans-serif">p = 3cosθ − 4sinθ = ${p.toFixed(2)} (p²=${p2.toFixed(1)})</text>`;
+    svg += `<text x="560" y="176" text-anchor="end" font-size="13.5" font-weight="700" fill="#0f766e" font-family="Fredoka,sans-serif">q = 3sinθ + 4cosθ = ${q.toFixed(2)} (q²=${q2.toFixed(1)})</text>`;
+    svg += `<rect x="145" y="196" width="350" height="36" rx="18" fill="#16a34a"/>`;
+    svg += `<text x="320" y="219" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Fredoka,'Hind Siliguri',sans-serif">যেকোনো θ-তে q = ±√(a² + b² − p²) অটুট!</text>`;
+    idNote.innerHTML = `নমুনা সৃজনশীল ৫(খ)-এর জীবন্ত প্রমাণ! <span class="m">θ</span> ঘোরালে <span class="m">p</span> ও <span class="m">q</span> বদলায়, কিন্তু <span class="m">p² + q² = a² + b² = 25</span> একচুলও নড়ে না!`;
+    miss3.hit('ab');
+  }
+  idLayer.innerHTML = svg;
+}
+
+document.querySelectorAll('#idBar .ibtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#idBar .ibtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    idMode = btn.dataset.m;
+    L.pop();
+    renderId();
+    M.spark(idFx, 320, 122, '#16a34a');
+  });
+});
+idSl.addEventListener('input', renderId);
+renderId();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['secθ + tanθ = x', 'secθ − tanθ = 1 / x'],
+  ['tanθ + cotθ = 2', 'tanⁿθ + cotⁿθ = 2'],
+  ['a cosθ − b sinθ = p', 'a sinθ + b cosθ = ±√(a² + b² − p²)'],
+  ['7sin²θ + 3cos²θ = 4', 'tanθ = ±1 / √3'],
+  ['x = a cosθ, y = b sinθ', '(x/a)² + (y/b)² = 1']
+], 'l3-match', 'অভেদ কৌশল ম্যাচিং');
+
+/* 5. Active Solve (Ex 8.2) */
+L.solve('#solveBox', [
+  {
+    q: '১। 3cosθ − 4sinθ = 5 হলে 3sinθ + 4cosθ এর মান কত?',
+    ans: 0,
+    hint: '±√(a² + b² − p²) = ±√(3² + 4² − 5²) = ±√(25 − 25)!',
+    exp: '√(9 + 16 − 25) = 0!'
+  },
+  {
+    q: '২। secθ + tanθ = 3 হলে secθ − tanθ এর মান 1/k; এখানে k কত?',
+    ans: 3,
+    hint: '(secθ + tanθ)(secθ − tanθ) = 1।',
+    exp: 'secθ − tanθ = 1/3 ⇒ k = 3!'
+  },
+  {
+    q: '৩। অনুশীলনী ৮.২ নং ১২: 2cos²θ + 3sinθ − 3 = 0 (θ সূক্ষ্মকোণ) হলে sinθ = 1/2 ⇒ 2/sinθ এর মান কত? (বা sinθ = 1 হলে 2! না: 1/sin(30°) = কত?)',
+    ans: 2,
+    hint: '2(1 − sin²θ) + 3sinθ − 3 = 0 ⇒ (2sinθ − 1)(sinθ − 1) = 0 ⇒ সূক্ষ্মকোণে sinθ = 1/2 ⇒ 1/sinθ = 2!',
+    exp: 'θ = 30° ⇒ 1/sin30° = 2 (অনু. ৮.২ নং ১২ উত্তরমালা: 2)!'
+  },
+  {
+    q: '৪। sin²(π/6) + cos²(π/6) + tan²(π/4) এর মান কত?',
+    ans: 2,
+    hint: 'sin²θ + cos²θ = 1 এবং tan(π/4) = 1!',
+    exp: '1 + 1² = 2!'
+  }
+], 'solve', 'অভেদ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'সমকোণী ΔABC-এ ∠A = 90°, AC = b এবং অতিভুজ BC = a হলে sinB + cosC কত? (নমুনা MCQ ৩, পৃ. ১৯২)',
+    ['2b / a', '2a / b', '(a² + b²) / ab', 'ab / (a² + b²)'],
+    'sinB = AC/BC = b/a এবং cosC = AC/BC = b/a ⇒ যোগফল 2b/a!',
+    '∠B-এর বিপরীত বাহু AC = b, এবং ∠C-এর সন্নিহিত বাহুও AC = b!'
+  ],
+  [
+    'ওপরের একই ত্রিভুজে (∠A = 90°, AC = b, BC = a) tanB এর মান কোনটি? (নমুনা MCQ ৪, পৃ. ১৯২)',
+    ['b / √(a² − b²)', 'a / √(a² − b²)', 'b / (a² − b²)', 'a / (a² − b²)'],
+    'পিথাগোরাস থেকে AB = √(a² − b²); তাই tanB = AC / AB = b / √(a² − b²)।',
+    'AB বাহুর দৈর্ঘ্য পিথাগোরাস দিয়ে বের করো!'
+  ],
+  [
+    'cosecθ − cotθ = 1/x হলে cosecθ + cotθ এর মান কত?',
+    ['x', '−x', '1/x', 'x²'],
+    'cosec²θ − cot²θ = 1 ⇒ (cosecθ + cotθ)(cosecθ − cotθ) = 1 ⇒ cosecθ + cotθ = x।',
+    'a² − b² = (a+b)(a−b) সূত্রটি cosec²θ − cot²θ = 1-এ বসাও!'
+  ],
+  [
+    'cosθ + sinθ = √2 cosθ হলে cosθ − sinθ-এর মান কোনটি?',
+    ['√2 sinθ', '√2 cosθ', '0', '1'],
+    '(cosθ+sinθ)² + (cosθ−sinθ)² = 2 ⇒ (cosθ−sinθ)² = 2 − 2cos²θ = 2sin²θ ⇒ √2 sinθ।',
+    '(cosθ+sinθ)² + (cosθ−sinθ)² = 2 অভেদটি ব্যবহার করো!'
+  ]
+], 'quiz', 'অভেদ কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ প্রমাণ! বোর্ড সৃজনশীল ৫(খ) এখন তোমার পকেটে।';
+});
+</script>
+</body>
+</html>
