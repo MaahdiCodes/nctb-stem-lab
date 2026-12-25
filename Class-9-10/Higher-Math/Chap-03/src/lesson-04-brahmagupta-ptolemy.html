@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: ব্রহ্মগুপ্ত ও টলেমির উপপাদ্য — উচ্চতর গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #e0f2fe; border-color: #0284c7; color: #0369a1;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 150px; accent-color: #0284c7; }
+  .out-bar {
+    background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #0369a1; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">⭕</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> আজকের পাঠে বৃত্তস্থ চতুর্ভুজের দুই অমর উপপাদ্য—ভারতীয় গণিতবিদ <b>ব্রহ্মগুপ্ত</b> এবং গ্রিক জ্যোতির্বিদ <b>টলেমি</b>! টলেমির উপপাদ্যে বৃত্তের ওপর যেকোনো ৪টি বিন্দু ঘোরো, কর্ণদ্বয়ের গুণফল সবসময় বিপরীত বাহুর গুণফলের যোগফলের হুবহু সমান হবে!</div>
+    </div>
+
+    <h2>১. ব্রহ্মগুপ্তের উপপাদ্য (উপ. ১১) ও টলেমির উপপাদ্য (উপ. ১২, পৃ. ৭৫–৭৭)</h2>
+    <div class="callout">
+      • <b>উপপাদ্য ১১ (ব্রহ্মগুপ্তের উপপাদ্য, পৃ. ৭৫):</b> বৃত্তে অন্তর্লিখিত চতুর্ভুজ <span class="m">ABCD</span>-এর কর্ণদ্বয় <span class="m">AC ⊥ BD</span> পরস্পর <span class="m">M</span> বিন্দুতে লম্বভাবে ছেদ করলে, <span class="m">M</span> থেকে <span class="m">BC</span>-এর ওপর লম্ব <span class="m">ME</span> বর্ধিত করলে তা বিপরীত বাহু <span class="m">AD</span>-কে সমদ্বিখণ্ডিত করে (<b><span class="m">AF = FD</span></b>)!<br>
+        <i>প্রমাণের মূল চাল:</i> <span class="m">∠MAF = ∠CBM = ∠CME = ∠FMA ⇒ AF = FM</span>; একইভাবে <span class="m">FD = FM ⇒ <b>AF = FD</b></span>!<br><br>
+      • <b>উপপাদ্য ১২ (টলেমির উপপাদ্য, পৃ. ৭৬–৭৭):</b> বৃত্তে অন্তর্লিখিত যেকোনো চতুর্ভুজ <span class="m">ABCD</span>-এর কর্ণদ্বয়ের গুণফল = বিপরীত বাহুদ্বয়ের গুণফলের সমষ্টি:<br>
+        <b><span class="m">AC · BD = AB · CD + BC · AD</span></b>!
+    </div>
+
+    <div class="callout" id="predBox4">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো:</b> একটি আয়তক্ষেত্র (যার বাহু <span class="m">a, b</span> এবং দুই কর্ণই <span class="m">d</span>) বৃত্তে অন্তর্লিখিত করে তাতে <b>টলেমির উপপাদ্য</b> বসালে কোন বিখ্যাত উপপাদ্যটি তৈরি হয়?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="1" type="button">পিথাগোরাসের উপপাদ্য (d² = a² + b²!)</button>
+        <button class="pred-btn" data-ok="0" type="button">হেরনের সূত্র</button>
+        <button class="pred-btn" data-ok="0" type="button">অয়লার রেখা</button>
+      </div>
+      <div id="predFb4" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: টলেমি ও ব্রহ্মগুপ্ত বৃত্তস্থ চতুর্ভুজ থিয়েটার</h2>
+    <p>টলেমি মোডে স্লাইডার ঘুরিয়ে শীর্ষ <span class="m">C</span>-কে বৃত্তের চারদিকে সরাও এবং দেখো <b><span class="m">AC·BD</span></b> বনাম <b><span class="m">AB·CD + BC·AD</span></b> প্রতিবার দশমিকের ঘর পর্যন্ত সমান থাকে! তারপর ব্রহ্মগুপ্ত ট্যাবে <span class="m">x, y</span> কোণ-খেলা দেখো!</p>
+
+    <div class="mode-bar" id="cycTabs">
+      <button class="mbtn on" data-m="ptol" type="button">✨ টলেমির উপপাদ্য (AC·BD = AB·CD + BC·AD)</button>
+      <button class="mbtn" data-m="brah" type="button">📐 ব্রহ্মগুপ্তের উপপাদ্য (AC ⊥ BD ⇒ AF = FD)</button>
+    </div>
+
+    <div class="ctrl-row" id="ptSlRow">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#0369a1">বৃত্তের ওপর শীর্ষ C-এর অবস্থান ঘোরো: <b id="vC">25°</b></label>
+      <input id="slC" type="range" min="-25" max="85" step="5" value="25">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="ptSvg" viewBox="0 0 680 268" width="100%" aria-label="টলেমি ও ব্রহ্মগুপ্তের উপপাদ্য ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="ptOut">AC · BD = 19.85 === AB · CD + BC · AD = 19.85 ✓</div>
+    <div id="mission4" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>টলেমি-ব্রহ্মগুপ্তের ছন্দ:</b> "কর্ণ দুটি গুণ করে রাখো, বিপরীত বাহু গুণের যোগ সমান (টলেমি);<br>কর্ণ দুটি লম্ব হলেই লম্ব বর্ধনে বিপরীত বাহু দ্বিখণ্ডিত (ব্রহ্মগুপ্ত)!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 অনু. ৩.২ প্র. ২ ও উদাহরণ ১(গ): সমকোণী ত্রিভুজের সমকোণ থেকে অতিভুজে লম্ব <span class="m">CD</span> হলে কী হয়?</div><div class="back"><b><span class="m">CD² = AD · BD</span>!</b> (কারণ <span class="m">ΔACD ~ ΔCBD ⇒ CD/BD = AD/CD</span>!)</div></div>
+      <div class="flip"><div class="front">🃏 অনু. ৩.২ প্র. ৫: সমদ্বিবাহু <span class="m">ΔABC</span> (<span class="m">AB=AC</span>), উচ্চতা <span class="m">AD</span>, পরিব্যাসার্ধ <span class="m">R</span> হলে <span class="m">AB²</span> কত?</div><div class="back"><b><span class="m">AB² = 2R · AD</span>!</b> (<span class="m">AD</span> বর্ধিত করে ব্যাস <span class="m">AE = 2R</span> নিলে <span class="m">ΔABD ~ ΔAEB</span>!)</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: টলেমির উপপাদ্য প্রমাণের ৪ ধাপ সাজাও! (পৃ. ৭৬–৭৭)</h2>
+    <div id="order4"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (টলেমি, ব্রহ্মগুপ্ত ও অনুশীলনী ৩.২)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: ব্রহ্মগুপ্ত ও টলেমি</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: টলেমি থেকেই জন্ম ত্রিকোণমিতির <span class="m">sin(A + B)</span> সূত্র!</summary>
+      <div class="bridge-body">
+        <p>১ ব্যাসবিশিষ্ট বৃত্তে <span class="m">AC</span>-কে ব্যাস (<span class="m">AC = 1</span>) নিয়ে বৃত্তস্থ চতুর্ভুজ আঁকলে এর বাহুগুলো হয় <span class="m">sin A, cos A, sin B, cos B</span> এবং কর্ণ <span class="m">BD = sin(A + B)</span>! তখন টলেমির উপপাদ্য <span class="m">AC·BD = AB·CD + BC·AD</span> সরাসরি পরিণত হয় <b><span class="m">sin(A + B) = sin A cos B + cos A sin B</span></b> সূত্রে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: ব্রহ্মগুপ্তের প্রমাণে <span class="m">AF = FD</span> হলো কীভাবে?</h3>
+      <p>ব্রহ্মগুপ্তের উপপাদ্যে আমরা সরাসরি <span class="m">AF = FD</span> না দেখিয়ে মাঝখানে কোন রেখাংশটিকে সেতু (bridge) হিসেবে ব্যবহার করি? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: দুটি সমদ্বিবাহু ত্রিভুজ ΔAFM ও ΔDFM প্রমাণ করে দেখাই AF = FM এবং FD = FM, ফলে AF = FD..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🏆</div>
+      <div><b>ফাইনাল মিশন:</b> পাঠ ৫-এ থাকছে ⚡ ৩-মিনিট বেসিক চেক, বোর্ডের ফাঁদ-শিকারি চ্যালেঞ্জ, সব বোর্ড MCQ ও ৩টি পূর্ণ সৃজনশীল প্রমাণ!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'ব্রহ্মগুপ্ত ও টলেমির উপপাদ্য (বৃত্তস্থ চতুর্ভুজ)',
+  tag: 'উচ্চতর গণিত · অধ্যায় ৩ · পাঠ ৪',
+  color: '#0284c7',
+  maxStars: 5,
+  prev: { href: 'lesson-03-euler-nine-point.html', label: 'পাঠ ৩: অয়লার রেখা ও নববিন্দু বৃত্ত' },
+  next: { href: 'lesson-05-practice.html', label: 'পাঠ ৫: অনুশীলনী ৩.১–৩.২ ও বোর্ড সৃজনশীল' }
+});
+
+L.$('#predBox4').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox4').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb4');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ অসাধারণ! আয়তের বিপরীত বাহু a, a ও b, b এবং দুই কর্ণই d ⇒ d·d = a·a + b·b ⇒ d² = a² + b² (পিথাগোরাস)!'
+      : '💡 আয়তে AC = BD = d, AB = CD = a, BC = AD = b ⇒ টলেমি দেয় d·d = a·a + b·b ⇒ পিথাগোরাসের উপপাদ্য!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#ptSvg'), slC = L.$('#slC'), vC = L.$('#vC'), ptSlRow = L.$('#ptSlRow'), out = L.$('#ptOut');
+const m4 = L.mission(L.$('#mission4'), {
+  title: '🎯 ল্যাব মিশন: টলেমি ও ব্রহ্মগুপ্ত দুটি উপপাদ্যই যাচাই করো',
+  key: 'l4-mission',
+  starLabel: 'ব্রহ্মগুপ্ত ও টলেমি উপপাদ্য আয়ত্ত!',
+  goals: [
+    { id: 'rot1', text: 'টলেমি মোডে শীর্ষ C-কে স্লাইড করে (≤ 0°) সমতা AC·BD যাচাই করো' },
+    { id: 'rot2', text: 'টলেমি মোডে শীর্ষ C-কে ≥ 65° ঘুরিয়ে পুনরায় সমতা যাচাই করো' },
+    { id: 'brah', text: 'ব্রহ্মগুপ্ত ট্যাবে গিয়ে লম্ব কর্ণ AC ⊥ BD ও সমদ্বিখণ্ডক AF = FM = FD দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let mode = 'ptol';
+function drawCyc(){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 268, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'ptol') {
+    ptSlRow.style.display = 'flex';
+    const cDeg = +slC.value;
+    vC.textContent = cDeg + '°';
+    if (cDeg <= 0) m4.done('rot1');
+    if (cDeg >= 65) m4.done('rot2');
+
+    const cx = 205, cy = 136, R = 98;
+    const pt = deg => ({ x: cx + R * Math.cos(deg * Math.PI / 180), y: cy + R * Math.sin(deg * Math.PI / 180) });
+    const A = pt(-110), B = pt(155), C = pt(cDeg), D = pt(-40);
+    const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y) / 20;
+    const ab = dist(A,B), bc = dist(B,C), cd = dist(C,D), ad = dist(A,D), ac = dist(A,C), bd = dist(B,D);
+    const lhs = ac * bd, rhs = ab * cd + bc * ad;
+
+    el('circle', { cx, cy, r: R, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 2 }, svg);
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`, fill: 'rgba(2,132,199,0.1)', stroke: '#0284c7', 'stroke-width': 2.5 }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: '#e11d48', 'stroke-width': 2.4 }, svg);
+    el('line', { x1: B.x, y1: B.y, x2: D.x, y2: D.y, stroke: '#e11d48', 'stroke-width': 2.4 }, svg);
+
+    [{p:A,l:'A',dx:-8,dy:-10},{p:B,l:'B',dx:-14,dy:8},{p:C,l:'C',dx:14,dy:6},{p:D,l:'D',dx:12,dy:-10}].forEach(o => {
+      el('circle', { cx: o.p.x, cy: o.p.y, r: 4.5, fill: '#0f172a' }, svg);
+      const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+
+    el('rect', { x: 356, y: 28, width: 300, height: 212, rx: 14, fill: '#fff', stroke: '#bae6fd', 'stroke-width': 2 }, svg);
+    [
+      { t: 'টলেমির উপপাদ্য (লাইভ যাচাই)', c: '#0369a1', b: true, y: 58 },
+      { t: `কর্ণ: AC = ${ac.toFixed(2)}, BD = ${bd.toFixed(2)}`, c: '#e11d48', y: 92 },
+      { t: `বামপক্ষ AC · BD = ${lhs.toFixed(2)}`, c: '#e11d48', b: true, y: 122 },
+      { t: `AB·CD = ${(ab*cd).toFixed(2)} | BC·AD = ${(bc*ad).toFixed(2)}`, c: '#334155', y: 158 },
+      { t: `ডানপক্ষ = ${rhs.toFixed(2)} ✓`, c: '#047857', b: true, y: 192 },
+      { t: 'দশমিক পর্যন্ত হুবহু সমান!', c: '#059669', b: true, y: 222 }
+    ].forEach(r => {
+      const tx = el('text', { x: 372, y: r.y, 'font-size': 13.5, 'font-weight': r.b ? 700 : 600, fill: r.c }, svg);
+      tx.textContent = r.t;
+    });
+    out.innerHTML = `<b>AC · BD = ${lhs.toFixed(2)} === AB · CD + BC · AD = ${rhs.toFixed(2)} ✓</b>`;
+  } else {
+    ptSlRow.style.display = 'none';
+    const cx = 205, cy = 136, R = 98;
+    // Perpendicular chords AC (horizontal y = cy+18) and BD (vertical x = cx+22)
+    const mx = cx + 22, my = cy + 18;
+    const dx = Math.sqrt(R*R - (my - cy)*(my - cy));
+    const dy = Math.sqrt(R*R - (mx - cx)*(mx - cx));
+    const A = { x: cx - dx, y: my }, C = { x: cx + dx, y: my };
+    const B = { x: mx, y: cy - dy }, D = { x: mx, y: cy + dy };
+    const M = { x: mx, y: my };
+    // Foot E of M on BC, and midpoint F of AD
+    const dxb = C.x - B.x, dyb = C.y - B.y;
+    const tE = ((M.x - B.x)*dxb + (M.y - B.y)*dyb) / (dxb*dxb + dyb*dyb);
+    const E = { x: B.x + tE*dxb, y: B.y + tE*dyb };
+    const F = { x: (A.x + D.x)/2, y: (A.y + D.y)/2 };
+
+    el('circle', { cx, cy, r: R, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 2 }, svg);
+    el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`, fill: 'rgba(2,132,199,0.08)', stroke: '#0284c7', 'stroke-width': 2.4 }, svg);
+    // Perpendicular diagonals AC & BD
+    el('line', { x1: A.x, y1: A.y, x2: C.x, y2: C.y, stroke: '#475569', 'stroke-width': 2 }, svg);
+    el('line', { x1: B.x, y1: B.y, x2: D.x, y2: D.y, stroke: '#475569', 'stroke-width': 2 }, svg);
+    // Right angle square at M
+    el('rect', { x: M.x, y: M.y - 10, width: 10, height: 10, fill: 'none', stroke: '#0f172a', 'stroke-width': 1.6 }, svg);
+    // Line F-M-E in crimson
+    el('line', { x1: F.x, y1: F.y, x2: E.x, y2: E.y, stroke: '#e11d48', 'stroke-width': 2.8 }, svg);
+    // Highlight AF and FD in green
+    el('line', { x1: A.x, y1: A.y, x2: F.x, y2: F.y, stroke: '#059669', 'stroke-width': 4 }, svg);
+    el('line', { x1: F.x, y1: F.y, x2: D.x, y2: D.y, stroke: '#059669', 'stroke-width': 4 }, svg);
+
+    [{p:A,l:'A',dx:-14,dy:4},{p:B,l:'B',dx:0,dy:-10},{p:C,l:'C',dx:14,dy:4},{p:D,l:'D',dx:0,dy:16},{p:M,l:'M',dx:-12,dy:-8},{p:E,l:'E',dx:12,dy:-4},{p:F,l:'F',dx:-12,dy:14}].forEach(o => {
+      el('circle', { cx: o.p.x, cy: o.p.y, r: 4, fill: '#0f172a' }, svg);
+      const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+
+    el('rect', { x: 356, y: 28, width: 300, height: 212, rx: 14, fill: '#fff', stroke: '#bae6fd', 'stroke-width': 2 }, svg);
+    [
+      { t: 'ব্রহ্মগুপ্তের উপপাদ্য (পৃ. ৭৫)', c: '#0369a1', b: true, y: 58 },
+      { t: '১. ∠CAD = ∠CBD (একই চাপ CD)', c: '#334155', y: 92 },
+      { t: '২. ∠CBM = ∠CME (একই ∠BME-এর পূরক)', c: '#334155', y: 122 },
+      { t: '৩. বিপ্রতীপ ∠CME = ∠FMA ⇒ AF = FM!', c: '#e11d48', b: true, y: 156 },
+      { t: '৪. একইভাবে FD = FM ⇒ AF = FD ✓', c: '#047857', b: true, y: 192 },
+      { t: 'সবুজ AF এবং FD ঠিক সমান!', c: '#059669', b: true, y: 222 }
+    ].forEach(r => {
+      const tx = el('text', { x: 372, y: r.y, 'font-size': 13, 'font-weight': r.b ? 700 : 600, fill: r.c }, svg);
+      tx.textContent = r.t;
+    });
+    out.innerHTML = '<b>ব্রহ্মগুপ্তের প্রমাণ:</b> AF = FM এবং FD = FM ⇒ <b>AF = FD</b> (F হলো AD-এর মধ্যবিন্দু ✓)!';
+  }
+}
+
+L.$('#cycTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#cycTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.m;
+  if (mode === 'brah') m4.done('brah');
+  L.pop(); drawCyc();
+});
+slC.addEventListener('input', drawCyc);
+drawCyc();
+
+L.order(L.$('#order4'), {
+  items: [
+    '১. BD কর্ণের ওপর P বিন্দু নিই যেন ∠DAP = ∠BAC হয় (অঙ্কন)',
+    '২. ΔABP ~ ΔACD দেখিয়ে পাই AC · BP = AB · CD',
+    '৩. ΔABC ~ ΔAPD দেখিয়ে পাই AC · PD = BC · AD',
+    '৪. দুটি সমীকরণ যোগ করে AC(BP + PD) = AC · BD = AB · CD + BC · AD প্রমাণ করি'
+  ],
+  key: 'l4-order',
+  starLabel: 'টলেমির প্রমাণ ধাপ সাজানো জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> বৃত্তস্থ চতুর্ভুজ <span class="m">ABCD</span>-এর বাহু <span class="m">AB = 6, BC = 8, CD = 6, AD = 8</span> এবং কর্ণ <span class="m">AC = 10</span>। টলেমির উপপাদ্যে অপর কর্ণ <span class="m">BD</span> কত?',
+    ans: 10,
+    hint: '10 · BD = (6 × 6) + (8 × 8) = 36 + 64 = 100!',
+    exp: 'BD = 100 / 10 = 10!'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ৩.২ প্রশ্ন ২: সমকোণী <span class="m">ΔABC</span> (<span class="m">∠C = 90°</span>)-এ অতিভুজের ওপর লম্ব <span class="m">CD</span>। <span class="m">AD = 4</span> ও <span class="m">BD = 9</span> হলে <span class="m">CD</span> কত?',
+    ans: 6,
+    hint: 'CD² = AD · BD = 4 × 9 = 36!',
+    exp: 'CD = √36 = 6!'
+  },
+  {
+    q: '<b>৩.</b> অনুশীলনী ৩.২ প্রশ্ন ৫: সমদ্বিবাহু <span class="m">ΔABC</span>-এ উচ্চতা <span class="m">AD = 8</span> ও পরিব্যাসার্ধ <span class="m">R = 9</span> হলে <span class="m">AB</span>-এর দৈর্ঘ্য কত?',
+    ans: 12,
+    hint: 'AB² = 2R · AD = 2 × 9 × 8 = 144!',
+    exp: 'AB = √144 = 12!'
+  }
+], 'solve', 'ব্রহ্মগুপ্ত ও টলেমি দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'বৃত্তে অন্তর্লিখিত চতুর্ভুজ <span class="m">ABCD</span>-এর ক্ষেত্রে টলেমির উপপাদ্য কোনটি? (উপপাদ্য ১২)',
+    ['AC · BD = AB · CD + BC · AD', 'AC · BD = AB · BC + CD · AD', 'AC + BD = AB + BC + CD + AD', 'AC² + BD² = AB² + CD²'],
+    'সঠিক! কর্ণদ্বয়ের গুণফল = এক জোড়া বিপরীত বাহুর গুণফল + অপর জোড়া বিপরীত বাহুর গুণফল!',
+    'বৃত্তস্থ চতুর্ভুজ ABCD-এ AB-এর বিপরীত বাহু CD এবং BC-এর বিপরীত বাহু AD!'
+  ],
+  [
+    'ব্রহ্মগুপ্তের উপপাদ্যে বৃত্তস্থ চতুর্ভুজের কর্ণদ্বয় পরস্পরের সাথে কত ডিগ্রি কোণে ছেদ করে? (উপপাদ্য ১১)',
+    ['90° (সমকোণে)', '60°', '45°', 'যেকোনো কোণে'],
+    'সঠিক! কর্ণদ্বয় পরস্পর লম্ব (90°) হলেই ছেদবিন্দু থেকে অঙ্কিত লম্ব বিপরীত বাহুকে সমদ্বিখণ্ডিত করে!',
+    'উপপাদ্য ১১-এর বিবৃতিটি মনে করো—কর্ণ দুটি পরস্পর লম্ব!'
+  ],
+  [
+    'অনুশীলনী ৩.২ প্রশ্ন ৩: <span class="m">ΔABC</span>-এর লম্বত্রয় <span class="m">AD, BE, CF</span> পরস্পর <span class="m">O</span> বিন্দুতে ছেদ করলে নিচের কোনটি সত্য?',
+    ['AO · OD = BO · OE = CO · OF', 'AO + OD = BO + OE', 'AO / OD = 2 / 1', 'AO · OB = OC · OD'],
+    'সঠিক! ΔBOF ~ ΔCOE ⇒ BO/CO = OF/OE ⇒ BO · OE = CO · OF = AO · OD!',
+    'পৃষ্ঠা ৭৯ অনুশীলনী ৩.২ প্রশ্ন ৩-এর সংকেতটি মনে করো!'
+  ]
+], 'quiz', 'ব্রহ্মগুপ্ত ও টলেমি কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'AF = FM এবং FD = FM দেখিয়ে AF = FD প্রমাণ করার বিষয়টি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! মধ্যবর্তী <span class="m">FM</span>-কে সেতু করে প্রথমে <span class="m">AF = FM</span> এবং তারপর <span class="m">FD = FM</span> প্রমাণ করলেই সরাসরি <span class="m">AF = FD</span> প্রমাণিত হয়!';
+  L.good();
+  L.win('l4-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

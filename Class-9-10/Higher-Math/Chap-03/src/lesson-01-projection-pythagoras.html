@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: লম্ব অভিক্ষেপ ও পিথাগোরাসের বিস্তৃতি — উচ্চতর গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 150px; accent-color: #0284c7; }
+  .out-bar {
+    background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #0369a1; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">☀️</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> সূর্য ঠিক মাথার ওপর থাকলে একটা বাঁকা লাঠির যে ছায়া মাটিতে পড়ে—জ্যামিতিতে তারই নাম <b>লম্ব অভিক্ষেপ (Orthogonal Projection)</b>! আর এই ছায়া দিয়েই পিথাগোরাসের উপপাদ্যকে আমরা যেকোনো ত্রিভুজে ছড়িয়ে দেব!</div>
+    </div>
+
+    <h2>১. লম্ব অভিক্ষেপ ও পিথাগোরাসের দুই বিস্তৃতি (উপপাদ্য ৩ ও ৪, পৃ. ৬৫–৬৮)</h2>
+    <div class="callout">
+      • <b>লম্ব অভিক্ষেপ (পৃ. ৬৫):</b> <span class="m">XY</span> রেখার ওপর <span class="m">AB</span> রেখাংশের প্রান্তবিন্দু থেকে লম্ব <span class="m">AA'</span> ও <span class="m">BB'</span> টানলে <span class="m">A'B'</span> হলো লম্ব অভিক্ষেপ!<br>
+        — রেখাংশটি <span class="m">XY</span>-এর <b>লম্ব</b> হলে অভিক্ষেপ একটি বিন্দু (দৈর্ঘ্য = <b>0</b>); <b>সমান্তরাল</b> হলে অভিক্ষেপ = <span class="m">AB</span>!<br><br>
+      • <b>উপপাদ্য ৩ (স্থূলকোণী ত্রিভুজ, <span class="m">∠ACB &gt; 90°</span>):</b><br>
+        <b><span class="m">AB² = AC² + BC² + 2 · BC · CD</span></b> (যেখানে <span class="m">CD</span> = বর্ধিত <span class="m">BC</span>-এর ওপর <span class="m">AC</span>-এর লম্ব অভিক্ষেপ) ⇒ <b><span class="m">AB² &gt; AC² + BC²</span></b>!<br>
+      • <b>উপপাদ্য ৪ (সূক্ষ্মকোণী ত্রিভুজ, <span class="m">∠ACB &lt; 90°</span>):</b><br>
+        <b><span class="m">AB² = AC² + BC² − 2 · BC · CD</span></b> ⇒ <b><span class="m">AB² &lt; AC² + BC²</span></b>!<br>
+      • <b>সমকোণ (<span class="m">∠ACB = 90°</span>):</b> অভিক্ষেপ <span class="m">CD = 0 ⇒ <b>AB² = AC² + BC²</b></span>!
+    </div>
+
+    <div class="callout" id="predBox1">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (পৃ. ৬৫ দ্রষ্টব্য ২):</b> <span class="m">XY</span> সরলরেখার ওপর লম্বভাবে দাঁড়ানো <span class="m">10</span> সে.মি. লম্বা একটি লাঠির লম্ব অভিক্ষেপের দৈর্ঘ্য কত হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">10 সে.মি.</button>
+        <button class="pred-btn" data-ok="0" type="button">5 সে.মি.</button>
+        <button class="pred-btn" data-ok="1" type="button">0 সে.মি. (শুধু একটি বিন্দু!)</button>
+      </div>
+      <div id="predFb1" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: কোণ-স্লাইডার পিথাগোরাস বিস্তৃতি (<span class="m">30° → 90° → 150°</span>)</h2>
+    <p><span class="m">ΔABC</span>-এ <span class="m">BC = 10, AC = 8</span> স্থির রেখে <span class="m">∠ACB</span> স্লাইডার ঘুরাও! দেখো সূক্ষ্মকোণে (<span class="m">&lt; 90°</span>) লাল অভিক্ষেপ <span class="m">CD</span> ভেতরে থাকে (<b>−2·BC·CD</b>), <span class="m">90°</span>-এ <span class="m">CD = 0</span> হয়, আর স্থূলকোণে (<span class="m">&gt; 90°</span>) <span class="m">CD</span> বাইরে চলে যায় (<b>+2·BC·CD</b>)!</p>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#0369a1">∠ACB কোণ বদলাও: <b id="vAng">120° (স্থূলকোণ!)</b></label>
+      <input id="slAng" type="range" min="30" max="150" step="5" value="120">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="projSvg" viewBox="0 0 680 260" width="100%" aria-label="লম্ব অভিক্ষেপ ও পিথাগোরাসের বিস্তৃতি ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="projOut">স্থূলকোণী: AB² = 8² + 10² + 2(10)(4.00) = 64 + 100 + 80 = 244 ✓</div>
+    <div id="mission1" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>বিস্তৃতির ছন্দ:</b> "স্থূলকোণে ছায়া বাইরে—চিহ্ন হবে যোগ <code>+2·BC·CD</code>;<br>সূক্ষ্মকোণে ছায়া ভেতরে—বিয়োগ হবে <code>−2·BC·CD</code>, আর সমকোণে শূন্য <code>CD</code>!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 অনু. ৩.১ প্র. ১–২: <span class="m">∠B = 60°</span> আর <span class="m">∠B = 120°</span> হলে <span class="m">AC²</span> কী হয়?</div><div class="back"><span class="m">60°</span> হলে <span class="m">CD = ½ AB ⇒ AC² = AB² + BC² − AB·BC</span>! আর <span class="m">120°</span> হলে <span class="m"><b>AC² = AB² + BC² + AB·BC</b></span>!</div></div>
+      <div class="flip"><div class="front">🃏 অনু. ৩.১ প্র. ৪: <span class="m">AD ⊥ BC, BE ⊥ AC</span> হলে <span class="m">BC·CD = AC·CE</span> কেন?</div><div class="back">সূক্ষ্মকোণী উপপাদ্য ৪ দু’ভাবে লেখো: <span class="m">AB² = AC²+BC²−2·BC·CD</span> এবং <span class="m">AB² = AC²+BC²−2·AC·CE</span> — সমান ধরলেই প্রমাণিত!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: বাহুর দৈর্ঘ্য দেখে ত্রিভুজের ধরন চেনো!</h2>
+    <div id="sort1"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (উপপাদ্য ৩–৪ ও অনুশীলনী ৩.১)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: লম্ব অভিক্ষেপ ও পিথাগোরাস বিস্তৃতি</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ত্রিকোণমিতির কোসাইন সূত্র (Law of Cosines)!</summary>
+      <div class="bridge-body">
+        <p>উপপাদ্য ৩ ও ৪ হলো একাদশ শ্রেণির বিখ্যাত <b>কোসাইন সূত্র: <span class="m">c² = a² + b² − 2ab cos C</span></b>-এর জ্যামিতিক রূপ! কারণ সূক্ষ্মকোণে <span class="m">CD = b cos C</span> (ধনাত্মক, তাই <span class="m">−2ab cos C</span>), সমকোণে <span class="m">cos 90° = 0</span>, আর স্থূলকোণে <span class="m">cos C &lt; 0</span> হওয়ায় মাইনাসে-মাইনাসে প্লাস (<span class="m">+2·BC·CD</span>) হয়ে যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: সমকোণী ত্রিভুজে <span class="m">2·BC·CD</span> অংশটি উধাও হয় কেন?</h3>
+      <p>উপপাদ্য ৩ ও ৪ থেকে কীভাবে সরাসরি পিথাগোরাসের মূল উপপাদ্য <span class="m">AB² = AC² + BC²</span> ফিরে আসে? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ∠ACB = 90° হলে AC বাহু BC-এর ওপর লম্ব হয়, ফলে লম্ব অভিক্ষেপ CD = 0 হয়ে 2·BC·CD শূন্য হয়ে যায়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🔺</div>
+      <div><b>পরবর্তী চমক:</b> উপপাদ্য ৩ আর ৪-কে পাশাপাশি যোগ করে দিলেই জন্ম নেয় জ্যামিতির সুপারস্টার—<b>অ্যাপোলোনিয়াসের উপপাদ্য</b>! চলো পাঠ ২-এ দেখি!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'লম্ব অভিক্ষেপ ও পিথাগোরাসের বিস্তৃতি',
+  tag: 'উচ্চতর গণিত · অধ্যায় ৩ · পাঠ ১',
+  color: '#0284c7',
+  maxStars: 5,
+  next: { href: 'lesson-02-apollonius-medians.html', label: 'পাঠ ২: অ্যাপোলোনিয়াস ও মধ্যমা' }
+});
+
+L.$('#predBox1').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox1').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb1');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! খাড়া লাঠির দুই প্রান্তের লম্ব পাদবিন্দু একই বিন্দুতে পড়ে—তাই লম্ব অভিক্ষেপের দৈর্ঘ্য 0!'
+      : '💡 সূর্য মাথার ওপর থাকলে খাড়া খুঁটির ছায়া শুধু তার গোড়ার একটি বিন্দু হয়—তাই লম্ব অভিক্ষেপের দৈর্ঘ্য 0!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#projSvg'), sl = L.$('#slAng'), vAng = L.$('#vAng'), out = L.$('#projOut');
+const m1 = L.mission(L.$('#mission1'), {
+  title: '🎯 ল্যাব মিশন: স্থূল, সমকোণ ও সূক্ষ্ম তিনটি কেস দেখো',
+  key: 'l1-mission',
+  starLabel: 'লম্ব অভিক্ষেপ ও পিথাগোরাস বিস্তৃতি আয়ত্ত!',
+  goals: [
+    { id: 'acute', text: '∠ACB = 60° (সূক্ষ্মকোণ) করে −2·BC·CD দেখো' },
+    { id: 'right', text: '∠ACB = 90° (সমকোণ) করে অভিক্ষেপ CD = 0 দেখো' },
+    { id: 'obtuse', text: '∠ACB = 135° (বা ≥ 125°) করে স্থূলকোণী +2·BC·CD দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+function drawProj(){
+  const deg = +sl.value;
+  if (deg === 60) m1.done('acute');
+  if (deg === 90) m1.done('right');
+  if (deg >= 125) m1.done('obtuse');
+
+  const kind = deg > 90 ? 'স্থূলকোণী' : (deg < 90 ? 'সূক্ষ্মকোণী' : 'সমকোণী');
+  vAng.textContent = `${deg}° (${kind}!)`;
+
+  const bc = 10, ac = 8, sc = 18;
+  const rad = deg * Math.PI / 180;
+  const C = { x: 370, y: 205 }, B = { x: C.x - bc * sc, y: 205 };
+  // Angle ACB: B is to the left (-180°), so ray CA goes at angle (180° - deg) from +x!
+  const aRad = (180 - deg) * Math.PI / 180;
+  const A = { x: C.x + ac * sc * Math.cos(aRad), y: C.y - ac * sc * Math.sin(aRad) };
+  const D = { x: A.x, y: C.y };
+  const cd = Math.abs(ac * Math.cos(rad));
+  const ab2 = ac*ac + bc*bc - 2*ac*bc*Math.cos(rad);
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 260, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Extended line BC
+  el('line', { x1: 110, y1: C.y, x2: 575, y2: C.y, stroke: '#94a3b8', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+  // Triangle fill
+  el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2.6 }, svg);
+  // Altitude AD
+  el('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: '#64748b', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, svg);
+  // Highlighted projection CD in crimson
+  if (cd > 0.05) {
+    el('line', { x1: C.x, y1: C.y, x2: D.x, y2: D.y, stroke: '#e11d48', 'stroke-width': 5.5, 'stroke-linecap': 'round' }, svg);
+    const tl = el('text', { x: (C.x + D.x)/2, y: C.y + 24, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#e11d48' }, svg);
+    tl.textContent = `CD = ${cd.toFixed(2)}`;
+  }
+
+  [{ p: A, l: 'A', dx: 0, dy: -12 }, { p: B, l: 'B', dx: -14, dy: 6 }, { p: C, l: 'C', dx: 0, dy: 22 }, { p: D, l: 'D', dx: 0, dy: -8 }].forEach(o => {
+    if (o.l === 'D' && deg === 90) return;
+    el('circle', { cx: o.p.x, cy: o.p.y, r: 4.5, fill: '#0f172a' }, svg);
+    const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+    t.textContent = o.l;
+  });
+
+  const cap = el('text', { x: 340, y: 26, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#0369a1' }, svg);
+  cap.textContent = `BC = 10, AC = 8, লাল ছায়া CD = ${cd.toFixed(2)} | AB = ${Math.sqrt(ab2).toFixed(2)}`;
+
+  const sign = deg > 90 ? '+' : (deg < 90 ? '−' : '+');
+  const term = (2 * bc * cd).toFixed(1);
+  out.innerHTML = `${kind}: AB² = 8² + 10² ${sign} 2(10)(${cd.toFixed(2)}) = 164 ${sign} ${term} = <b>${ab2.toFixed(1)}</b> ✓`;
+}
+
+sl.addEventListener('input', drawProj);
+drawProj();
+
+L.sort(L.$('#sort1'), {
+  buckets: [
+    { id: 'acute', label: '🔺 সূক্ষ্মকোণী (c² < a²+b²)' },
+    { id: 'right', label: '📐 সমকোণী (c² = a²+b²)' },
+    { id: 'obtuse', label: '📐 স্থূলকোণী (c² > a²+b²)' }
+  ],
+  items: [
+    ['বাহু: 6, 8, 10 (পৃ. ৬৫ উদাহরণ)', 'right', '6² + 8² = 36 + 64 = 100 = 10² ⇒ সমকোণী!', '6² + 8² বনাম 10² তুলনা করো!'],
+    ['বাহু: 5, 6, 9', 'obtuse', '9² = 81 > 5² + 6² = 61 ⇒ স্থূলকোণী!', 'সবচেয়ে বড় বাহু 9-এর বর্গ 81 বনাম 25 + 36!'],
+    ['বাহু: 5, 6, 7', 'acute', '7² = 49 < 5² + 6² = 61 ⇒ সূক্ষ্মকোণী!', '49 বনাম 25 + 36 = 61 তুলনা করো!'],
+    ['বাহু: 5, 12, 13', 'right', '25 + 144 = 169 = 13² ⇒ সমকোণী!', 'বিখ্যাত 5-12-13 পিথাগোরাস ত্রয়ী!'],
+    ['বাহু: 4, 5, 7', 'obtuse', '7² = 49 > 16 + 25 = 41 ⇒ স্থূলকোণী!', '49 বনাম 41 তুলনা করো!'],
+    ['বাহু: 6, 6, 6 (সমবাহু)', 'acute', '36 < 36 + 36 = 72 ⇒ প্রতিটি কোণ 60° (সূক্ষ্মকোণী)!', 'প্রতিটি কোণ 60° < 90°!']
+  ],
+  key: 'l1-sort',
+  starLabel: 'ত্রিভুজ ধরন শনাক্তকরণ জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> <span class="m">ΔABC</span>-এ <span class="m">AC = 8, BC = 10</span> এবং <span class="m">∠ACB = 120°</span> (স্থূলকোণ, অভিক্ষেপ <span class="m">CD = 4</span>)। <span class="m">AB²</span>-এর মান কত?',
+    ans: 244,
+    hint: 'AB² = 8² + 10² + 2 × 10 × 4 = 64 + 100 + 80!',
+    exp: 'AB² = 244 (স্লাইডারে 120° বসিয়েও মিলিয়ে নাও)!'
+  },
+  {
+    q: '<b>২.</b> <span class="m">ΔABC</span>-এ <span class="m">AB = 6, BC = 8</span> এবং <span class="m">∠B = 60°</span> হলে অনুশীলনী ৩.১ প্রশ্ন ১ অনুযায়ী <span class="m">AC²</span> কত?',
+    ans: 52,
+    hint: '∠B = 60° ⇒ AC² = AB² + BC² − AB·BC = 36 + 64 − 48!',
+    exp: '100 − 48 = 52!'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">XY</span> রেখার সমান্তরাল <span class="m">14</span> সে.মি. দৈর্ঘ্যের রেখাংশ <span class="m">AB</span>-এর লম্ব অভিক্ষেপ কত সে.মি.?',
+    ans: 14,
+    hint: 'সমান্তরাল রেখাংশের লম্ব অভিক্ষেপ নিজের দৈর্ঘ্যের সমান!',
+    exp: '14 সে.মি.!'
+  }
+], 'solve', 'লম্ব অভিক্ষেপ ও বিস্তৃতি দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ২ (পৃ. ৮০): <span class="m">ΔABC</span>-এ— (i) <span class="m">∠ACB</span> স্থূলকোণ হলে <span class="m">AB² &gt; AC²+BC²</span>, (ii) সমকোণ হলে <span class="m">AB² = AC²+BC²</span>, (iii) সূক্ষ্মকোণ হলে <span class="m">AB² &lt; AC²+BC²</span>। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'সঠিক! উপপাদ্য ৩, ১ ও ৪-এর তিনটি সিদ্ধান্তই শতভাগ সত্য (পৃ. ৬৮ বক্স)!',
+    'পৃষ্ঠা ৬৮-এর তিনটি সিদ্ধান্ত (ক, খ, গ) মনে করো!'
+  ],
+  [
+    'অনুশীলনী ৩.১ প্রশ্ন ২: <span class="m">ΔABC</span>-এর <span class="m">∠B = 120°</span> হলে নিচের কোনটি সঠিক?',
+    ['AC² = AB² + BC² + AB·BC', 'AC² = AB² + BC² − AB·BC', 'AC² = AB² + BC² + 2·AB·BC', 'AC² = AB² + BC²'],
+    'সঠিক! বহিঃস্থ কোণ 60° ⇒ অভিক্ষেপ BD = AB·cos 60° = ½ AB ⇒ 2·BC·(½AB) = +AB·BC!',
+    'বহিঃস্থ কোণ 60° হলে অভিক্ষেপ BD = ½ AB হয়, ফলে 2·BC·BD = কত?'
+  ],
+  [
+    'কোনো রেখার ওপর ওই রেখার লম্ব একটি রেখাংশের লম্ব অভিক্ষেপের দৈর্ঘ্য কত? (পৃ. ৬৫)',
+    ['0 (শূন্য)', 'রেখাংশের অর্ধেক', 'রেখাংশের সমান', 'অসীম'],
+    'সঠিক! লম্ব রেখাংশের অভিক্ষেপ একটি বিন্দু, যার দৈর্ঘ্য 0!',
+    'খাড়া খুঁটির লম্ব ছায়া শুধু একটি বিন্দু!'
+  ]
+], 'quiz', 'লম্ব অভিক্ষেপ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'সমকোণে AC লম্ব হওয়ায় অভিক্ষেপ CD = 0 হয়ে যাওয়ার কথাটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">∠ACB = 90°</span> হলে <span class="m">AC ⊥ BC</span>, ফলে <span class="m">BC</span>-এর ওপর <span class="m">AC</span>-এর লম্ব অভিক্ষেপ <span class="m">CD = 0 ⇒ 2·BC·CD = 0 ⇒ AB² = AC² + BC²</span>!';
+  L.good();
+  L.win('l1-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

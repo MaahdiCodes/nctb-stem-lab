@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: অ্যাপোলোনিয়াসের উপপাদ্য ও মধ্যমা-বাহুর সম্পর্ক — উচ্চতর গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .ctrl-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .cbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 12px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 13px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0284c7; }
+  .out-bar {
+    background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #0369a1; margin-top: 10px;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">🔺</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> ত্রিভুজের তিন বাহু জানা থাকলে কি তার মধ্যমাগুলোর দৈর্ঘ্য বের করা যায়? হ্যাঁ! গ্রিক গণিতবিদ <b>অ্যাপোলোনিয়াস</b> মাত্র উপপাদ্য ৩ আর ৪ যোগ করেই এমন একটা জাদুর সূত্র বানিয়েছেন যা বোর্ড পরীক্ষায় বারবার আসে!</div>
+    </div>
+
+    <h2>১. অ্যাপোলোনিয়াসের উপপাদ্য ও ৩-মধ্যমার সোনালি সম্পর্ক (উপপাদ্য ৫, পৃ. ৬৮–৭০)</h2>
+    <p><span class="m">ΔABC</span>-এ <span class="m">AD</span> মধ্যমা <span class="m">BC</span>-কে সমদ্বিখণ্ডিত (<span class="m">BD = CD</span>) করলে, বামের স্থূলকোণী ত্রিভুজে <span class="m">+2·BD·DE</span> আর ডানের সূক্ষ্মকোণী ত্রিভুজে <span class="m">−2·CD·DE</span> পরস্পর কাটাকাটি হয়ে জন্ম নেয়:</p>
+    <div class="callout">
+      ১. <b>অ্যাপোলোনিয়াসের উপপাদ্য (উপ. ৫):</b> <b><span class="m">AB² + AC² = 2(AD² + BD²)</span></b><br>
+      ২. <b>বাহু <span class="m">a, b, c</span> থেকে মধ্যমা <span class="m">d</span>:</b> <span class="m">d² = {2(b² + c²) − a²} / 4</span><br>
+      ৩. <b>তিন বাহু ও তিন মধ্যমার সম্পর্ক (পৃ. ৬৯):</b> <b><span class="m">3(a² + b² + c²) = 4(d² + e² + f²)</span></b>!<br>
+      ৪. <b>সমকোণী ত্রিভুজে (অতিভুজ <span class="m">c</span>, পৃ. ৭০):</b> <span class="m">a² + b² = c² ⇒ <b>2(d² + e² + f²) = 3c²</b></span>!<br>
+      ৫. <b>ভরকেন্দ্র <span class="m">G</span> (অনু. ৩.১ প্র. ৭, অনু. ৩.২ প্র. ৮-গ):</b> যেহেতু <span class="m">GA = ⅔ d</span>, তাই <b><span class="m">a² + b² + c² = 3(GA² + GB² + GC²)</span></b>!
+    </div>
+
+    <div class="callout" id="predBox2">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (নমুনা প্রশ্ন ৬-খ, পৃ. ৮১):</b> একটি সমকোণী ত্রিভুজের তিনটি মধ্যমার বর্গের সমষ্টি <span class="m">d² + e² + f² = 37.5</span> হলে এর অতিভুজ <span class="m">c</span> কত একক?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">10 একক</button>
+        <button class="pred-btn" data-ok="1" type="button">5 একক (কারণ 3c² = 2 × 37.5 = 75 ⇒ c² = 25!)</button>
+        <button class="pred-btn" data-ok="0" type="button">7.5 একক</button>
+      </div>
+      <div id="predFb2" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: অ্যাপোলোনিয়াস ও ৩-মধ্যমা ক্যালকুলেটর (পৃ. ৬৯, ৮১)</h2>
+    <p>ত্রিভুজের তিন বাহু <span class="m">a, b, c</span> বদলে দেখো—তিন মধ্যমা <span class="m">d, e, f</span> তাৎক্ষণিক হিসাব হবে এবং প্রতিবারই <b><span class="m">3(a²+b²+c²) === 4(d²+e²+f²)</span></b> শতভাগ মিলে যাবে!</p>
+
+    <div class="ctrl-grid">
+      <div class="cbox"><label><span>ভূমি a (BC)</span><b id="vA">6</b></label><input id="slA" type="range" min="3" max="12" step="1" value="6"></div>
+      <div class="cbox"><label><span>বাহু b (AC)</span><b id="vB">5</b></label><input id="slB" type="range" min="3" max="12" step="1" value="5"></div>
+      <div class="cbox"><label><span>বাহু c (AB)</span><b id="vC">4</b></label><input id="slC" type="range" min="3" max="12" step="1" value="4"></div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="apSvg" viewBox="0 0 680 260" width="100%" aria-label="অ্যাপোলোনিয়াস ও ৩-মধ্যমা ক্যালকুলেটর"></svg>
+    </div>
+
+    <div class="out-bar" id="apOut">a=6, b=5, c=4 ⇒ 3(77) = 231 এবং 4(57.75) = 231 ✓</div>
+    <div id="mission2" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>অ্যাপোলোনিয়াসের ছন্দ:</b> "দুই বাহু বর্গ যোগ = দ্বিগুণ (মধ্যমা² + অর্ধভূমি²);<br>বাহু বর্গের ৩ গুণ = মধ্যমা বর্গের ৪ গুণ—কখনোই ভুলবে না তুমি!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 সমবাহু ত্রিভুজের মধ্যমা <span class="m">3</span> সে.মি. হলে প্রতি বাহু কত? (নমুনা MCQ ১!)</div><div class="back">সমবাহুতে মধ্যমা = উচ্চতা <span class="m">(√3/2)a = 3 ⇒ a = 6/√3 = <b>2√3 ≈ 3.46</b></span> সে.মি.!</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">3(a²+b²+c²) = 4(d²+e²+f²)</span>-এ কোনটি বড়—<span class="m">a²+b²+c²</span> নাকি <span class="m">d²+e²+f²</span>?</div><div class="back"><b>বাহুর বর্গযোগ বড়!</b> কারণ <span class="m">d²+e²+f² = ¾(a²+b²+c²)</span> (অর্থাৎ মধ্যমা বর্গযোগ = বাহু বর্গযোগের ৭৫%)!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: অ্যাপোলোনিয়াসের ৪টি অনুসিদ্ধান্ত জোড়া মেলাও!</h2>
+    <div id="match2"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (নমুনা প্রশ্ন ৬-ক, খ এবং অনু. ৩.১)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: অ্যাপোলোনিয়াস ও মধ্যমা</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সামান্তরিকের কর্ণ সূত্র (Parallelogram Law)!</summary>
+      <div class="bridge-body">
+        <p>অ্যাপোলোনিয়াসের উপপাদ্যে <span class="m">AD</span> মধ্যমাকে <span class="m">D</span>-এর ওপারে সমান করে বাড়ালে তৈরি হয় একটি সামান্তরিক, যার কর্ণ দুটি <span class="m">2AD</span> ও <span class="m">2BD</span>! ফলে অ্যাপোলোনিয়াস পরিণত হয় ভেক্টর ও বিশ্লেষণ জ্যামিতির বিখ্যাত <b>সামান্তরিক সূত্রে: <span class="m">d₁² + d₂² = 2(a² + b²)</span></b> (দুই কর্ণের বর্গযোগ = চার বাহুর বর্গযোগ)!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: অ্যাপোলোনিয়াসের প্রমাণে লম্ব অভিক্ষেপ <span class="m">DE</span> কেটে যায় কেন?</h3>
+      <p>উপপাদ্য ৩ ও ৪ যোগ করলে কেন <span class="m">+2·BD·DE</span> আর <span class="m">−2·CD·DE</span> একেবারে শূন্য হয়ে যায়? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: AD মধ্যমা হওয়ায় BD = CD, তাই +2·BD·DE এবং −2·CD·DE সমান ও বিপরীত চিহ্নযুক্ত হয়ে কাটাকাটি যায়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">⭐</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৩-এ ত্রিভুজের ৩টি রহস্যময় কেন্দ্র (পরিকেন্দ্র, ভরকেন্দ্র, লম্ববিন্দু) অলৌকিকভাবে একই সরলরেখায় (<b>অয়লার রেখা</b>) দাঁড়িয়ে যাবে এবং তৈরি করবে <b>নববিন্দু বৃত্ত</b>!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'অ্যাপোলোনিয়াসের উপপাদ্য ও মধ্যমা-বাহুর সম্পর্ক',
+  tag: 'উচ্চতর গণিত · অধ্যায় ৩ · পাঠ ২',
+  color: '#0284c7',
+  maxStars: 5,
+  prev: { href: 'lesson-01-projection-pythagoras.html', label: 'পাঠ ১: লম্ব অভিক্ষেপ ও পিথাগোরাস' },
+  next: { href: 'lesson-03-euler-nine-point.html', label: 'পাঠ ৩: অয়লার রেখা ও নববিন্দু বৃত্ত' }
+});
+
+L.$('#predBox2').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox2').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb2');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ দারুণ! সমকোণী ত্রিভুজে 2(d²+e²+f²) = 3c² ⇒ 3c² = 2 × 37.5 = 75 ⇒ c² = 25 ⇒ c = 5 একক!'
+      : '💡 সমকোণী ত্রিভুজে 3c² = 2(d²+e²+f²) = 2 × 37.5 = 75 ⇒ c² = 25 ⇒ অতিভুজ c = 5 একক!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#apSvg'), slA = L.$('#slA'), slB = L.$('#slB'), slC = L.$('#slC');
+const vA = L.$('#vA'), vB = L.$('#vB'), vC = L.$('#vC'), out = L.$('#apOut');
+const m2 = L.mission(L.$('#mission2'), {
+  title: '🎯 ল্যাব মিশন: অ্যাপোলোনিয়াস ও সমকোণী মধ্যমা যাচাই করো',
+  key: 'l2-mission',
+  starLabel: 'অ্যাপোলোনিয়াস ও ৩-মধ্যমা ল্যাব আয়ত্ত!',
+  goals: [
+    { id: 'eq', text: 'সমবাহু ত্রিভুজ বানাও (যেমন a = b = c = 6) এবং ৩টি মধ্যমা সমান দেখো' },
+    { id: 'rt', text: 'সমকোণী ত্রিভুজ বানাও (a = 6, b = 8, c = 10 বা 3, 4, 5) এবং 2Σd² = 3c² দেখো' },
+    { id: 'any', text: 'যেকোনো অন্য বাহু বদলে 3Σa² === 4Σd² যাচাই করো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let moved2 = false;
+function drawAp(){
+  const a = +slA.value, b = +slB.value, c = +slC.value;
+  vA.textContent = a; vB.textContent = b; vC.textContent = c;
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 260, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (a + b <= c || b + c <= a || a + c <= b) {
+    const w = el('text', { x: 340, y: 130, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#dc2626' }, svg);
+    w.textContent = '⚠️ ত্রিভুজ অসমতা ভাঙছে (দুই বাহুর যোগফল তৃতীয়টির চেয়ে বড় হতে হবে)!';
+    out.textContent = 'স্লাইডার বদলে বৈধ ত্রিভুজ বানাও!';
+    return;
+  }
+
+  if (a === b && b === c) m2.done('eq');
+  const s3 = [a, b, c].sort((x, y) => x - y);
+  if (s3[0]*s3[0] + s3[1]*s3[1] === s3[2]*s3[2]) m2.done('rt');
+  if (moved2) m2.done('any');
+
+  const d2 = (2*(b*b + c*c) - a*a) / 4;
+  const e2 = (2*(c*c + a*a) - b*b) / 4;
+  const f2 = (2*(a*a + b*b) - c*c) / 4;
+  const sumS = a*a + b*b + c*c;
+  const sumM = d2 + e2 + f2;
+
+  // Draw triangle on left
+  const cosB = (a*a + c*c - b*b) / (2*a*c);
+  const sinB = Math.sqrt(Math.max(0, 1 - cosB*cosB));
+  const sc = Math.min(200 / a, 155 / Math.max(c * sinB, 1));
+  const B = { x: 85, y: 215 }, C = { x: 85 + a * sc, y: 215 };
+  const A = { x: B.x + c * cosB * sc, y: B.y - c * sinB * sc };
+  const D = { x: (B.x + C.x)/2, y: (B.y + C.y)/2 };
+  const E = { x: (A.x + C.x)/2, y: (A.y + C.y)/2 };
+  const F = { x: (A.x + B.x)/2, y: (A.y + B.y)/2 };
+  const G = { x: (A.x + B.x + C.x)/3, y: (A.y + B.y + C.y)/3 };
+
+  el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2.5 }, svg);
+  el('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: '#e11d48', 'stroke-width': 2.5 }, svg);
+  el('line', { x1: B.x, y1: B.y, x2: E.x, y2: E.y, stroke: '#059669', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+  el('line', { x1: C.x, y1: C.y, x2: F.x, y2: F.y, stroke: '#7c3aed', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+  el('circle', { cx: G.x, cy: G.y, r: 5, fill: '#0f172a' }, svg);
+  const tg = el('text', { x: G.x + 10, y: G.y - 6, 'font-size': 13, 'font-weight': 700, fill: '#0f172a' }, svg);
+  tg.textContent = 'G';
+
+  // Right data panel
+  const rx = 352;
+  el('rect', { x: rx, y: 22, width: 306, height: 216, rx: 14, fill: '#fff', stroke: '#bae6fd', 'stroke-width': 2 }, svg);
+  [
+    { t: `মধ্যমা: d=${Math.sqrt(d2).toFixed(2)}, e=${Math.sqrt(e2).toFixed(2)}, f=${Math.sqrt(f2).toFixed(2)}`, c: '#0369a1', b: true, y: 54 },
+    { t: `AB² + AC² = ${c*c + b*b}`, c: '#334155', y: 88 },
+    { t: `2(AD² + BD²) = 2(${d2.toFixed(2)} + ${(a*a/4).toFixed(2)}) = ${(2*(d2 + a*a/4)).toFixed(0)} ✓`, c: '#e11d48', b: true, y: 118 },
+    { t: `3(a² + b² + c²) = 3 × ${sumS} = ${3*sumS}`, c: '#0f172a', y: 158 },
+    { t: `4(d² + e² + f²) = 4 × ${sumM.toFixed(2)} = ${(4*sumM).toFixed(0)} ✓`, c: '#047857', b: true, y: 188 },
+    { t: `d² + e² + f² = ¾ × ${sumS} = ${sumM.toFixed(2)}`, c: '#475569', y: 220 }
+  ].forEach(o => {
+    const tx = el('text', { x: rx + 14, y: o.y, 'font-size': 13.5, 'font-weight': o.b ? 700 : 600, fill: o.c }, svg);
+    tx.textContent = o.t;
+  });
+
+  out.innerHTML = `<b>3(a²+b²+c²) = ${3*sumS} === 4(d²+e²+f²) = ${(4*sumM).toFixed(0)} ✓</b> (মধ্যমা বর্গযোগ = <b>${sumM.toFixed(2)}</b>)`;
+}
+
+[slA, slB, slC].forEach(s => s.addEventListener('input', () => { moved2 = true; drawAp(); }));
+drawAp();
+
+L.match(L.$('#match2'), {
+  pairs: [
+    ['অ্যাপোলোনিয়াসের মূল সূত্র (মধ্যমা AD)', 'AB² + AC² = 2(AD² + BD²)'],
+    ['তিন বাহু ও তিন মধ্যমার সম্পর্ক', '3(a² + b² + c²) = 4(d² + e² + f²)'],
+    ['সমকোণী ত্রিভুজে (অতিভুজ c)', '2(d² + e² + f²) = 3c²'],
+    ['ভরকেন্দ্র G থেকে শীর্ষের দূরত্ব', 'a² + b² + c² = 3(GA² + GB² + GC²)']
+  ],
+  key: 'l2-match',
+  starLabel: 'অ্যাপোলোনিয়াস সূত্র ম্যাচিং জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> নমুনা প্রশ্ন ৬(ক) (পৃ. ৮১): কোনো ত্রিভুজের তিন বাহু <span class="m">4, 5, 6</span> সে.মি. হলে এর মধ্যমাগুলোর বর্গের সমষ্টি কত? (দশমিকে লেখো)',
+    ans: 57.75,
+    tol: 0.05,
+    hint: 'd² + e² + f² = ¾(4² + 5² + 6²) = ¾(16 + 25 + 36) = ¾ × 77!',
+    exp: '¾ × 77 = 57.75 বর্গসে.মি.!'
+  },
+  {
+    q: '<b>২.</b> নমুনা প্রশ্ন ৬(খ) (পৃ. ৮১): সমকোণী ত্রিভুজের মধ্যমাগুলোর বর্গের সমষ্টি <span class="m">37.5</span> হলে অতিভুজের দৈর্ঘ্য কত একক?',
+    ans: 5,
+    hint: '2(37.5) = 3c² ⇒ 75 = 3c² ⇒ c² = 25!',
+    exp: 'c = √25 = 5 একক!'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">ΔABC</span>-এ <span class="m">AB = 6, AC = 8, BC = 10</span>। <span class="m">BC</span> বাহুর ওপর মধ্যমা <span class="m">AD</span>-এর দৈর্ঘ্য কত?',
+    ans: 5,
+    hint: '6² + 8² = 2(AD² + 5²) ⇒ 100 = 2(AD² + 25) ⇒ AD² = 25!',
+    exp: 'AD = 5 (সমকোণী ত্রিভুজের অতিভুজের মধ্যমা = অতিভুজের অর্ধেক)!'
+  }
+], 'solve', 'অ্যাপোলোনিয়াস গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ১ (পৃ. ৮০): একটি সমবাহু ত্রিভুজের প্রতিটি মধ্যমার দৈর্ঘ্য <span class="m">3</span> সে.মি. হলে প্রতিটি বাহুর দৈর্ঘ্য প্রায় কত সে.মি.?',
+    ['3.46 সে.মি.', '4.5 সে.মি.', '3.35 সে.মি.', '2.59 সে.মি.'],
+    'সঠিক! সমবাহু ত্রিভুজে 3(3a²) = 4(3×3²) ⇒ 9a² = 108 ⇒ a² = 12 ⇒ a = √12 = 2√3 ≈ 3.46 সে.মি.!',
+    '3(a²+a²+a²) = 4(3²+3²+3²) ⇒ 9a² = 108 থেকে a বের করো!'
+  ],
+  [
+    'নমুনা প্রশ্ন ৪ (পৃ. ৮১): <span class="m">ΔABC</span>-এর ক্ষেত্রে (<span class="m">AD</span> মধ্যমা) নিচের কোনটি অ্যাপোলোনিয়াসের উপপাদ্যকে সমর্থন করে?',
+    ['AB² + AC² = 2(AD² + BD²)', 'AB² + AC² = BC²', 'AB² + AC² = 2(AG² + GD²)', 'AB² + AC² = 2(BD² + CD²)'],
+    'সঠিক! AB² + AC² = 2(AD² + BD²) — এটাই উপপাদ্য ৫ (অ্যাপোলোনিয়াসের উপপাদ্য)!',
+    'দুই বাহুর বর্গের যোগফল = 2 × (মধ্যমা² + অর্ধভূমি²)!'
+  ],
+  [
+    'নমুনা প্রশ্ন ৩ (পৃ. ৮০): ত্রিভুজের তিনটি মধ্যমা যে বিন্দুতে ছেদ করে, সেই <span class="m">G</span> বিন্দুটির নাম কী?',
+    ['ভরকেন্দ্র (Centroid)', 'লম্ববিন্দু', 'অন্তঃকেন্দ্র', 'পরিকেন্দ্র'],
+    'সঠিক! মধ্যমাত্রয়ের ছেদবিন্দুকে ভরকেন্দ্র (Centroid) বলে এবং এটি প্রতিটি মধ্যমাকে 2 : 1 অনুপাতে বিভক্ত করে!',
+    'মধ্যমাগুলো যে বিন্দুতে মিলিত হয় সেখানে ত্রিভুজটি আঙুলের ওপর ভারসাম্যে থাকে!'
+  ]
+], 'quiz', 'অ্যাপোলোনিয়াস ও মধ্যমা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'BD = CD হওয়ায় +2·BD·DE ও −2·CD·DE কাটাকাটি যাওয়ার যুক্তিটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">D</span> মধ্যবিন্দু হওয়ায় <span class="m">BD = CD</span>, তাই স্থূলকোণী ত্রিভুজের <span class="m">+2·BD·DE</span> আর সূক্ষ্মকোণী ত্রিভুজের <span class="m">−2·CD·DE</span> পরস্পর কাটাকাটি হয়ে সরাসরি <span class="m">AB² + AC² = 2(AD² + BD²)</span> থাকে!';
+  L.good();
+  L.win('l2-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

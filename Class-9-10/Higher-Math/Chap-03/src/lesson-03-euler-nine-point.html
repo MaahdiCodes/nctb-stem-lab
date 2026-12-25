@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: পরিকেন্দ্র, ভরকেন্দ্র, লম্ববিন্দু ও নববিন্দু বৃত্ত — উচ্চতর গণিত অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 150px; accent-color: #0284c7; }
+  .tog-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .tbtn {
+    padding: 6px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .tbtn.on, .tbtn.on:hover:not(:disabled) {
+    background: #e0f2fe; border-color: #0284c7; color: #0369a1;
+  }
+  .out-bar {
+    background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #0369a1; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">⭐</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> আজকের পাঠে জ্যামিতির সবচেয়ে বিস্ময়কর জাদু—তুমি যেকোনো ত্রিভুজই আঁকো না কেন, তার <b>পরিকেন্দ্র (<span class="m">S</span>)</b>, <b>ভরকেন্দ্র (<span class="m">G</span>)</b> আর <b>লম্ববিন্দু (<span class="m">O</span>)</b> সবসময় একদম সোজা একই সরলরেখায় (অয়লার রেখা) দাঁড়াবে—এক মিলিমিটারও বাঁকা হবে না!</div>
+    </div>
+
+    <h2>১. ত্রিভুজের ৩ কেন্দ্র, অয়লার রেখা ও নববিন্দু বৃত্ত (উপপাদ্য ১০, পৃ. ৭৩–৭৫)</h2>
+    <div class="callout">
+      ১. <b>পরিকেন্দ্র (<span class="m">S</span> — Circumcenter):</b> বাহুগুলোর <b>লম্বদ্বিখণ্ডকত্রয়ের</b> ছেদবিন্দু (পরিবৃত্তের কেন্দ্র, ব্যাসার্ধ <span class="m">R</span>)।<br>
+      ২. <b>ভরকেন্দ্র (<span class="m">G</span> — Centroid):</b> <b>মধ্যমাত্রয়ের</b> ছেদবিন্দু (প্রতিটি মধ্যমাকে <b><span class="m">2 : 1</span></b> অনুপাতে বিভক্ত করে!)।<br>
+      ৩. <b>লম্ববিন্দু (<span class="m">O</span> — Orthocenter):</b> শীর্ষ থেকে বিপরীত বাহুর ওপর <b>লম্বত্রয়ের</b> ছেদবিন্দু।<br>
+      ৪. <b>উপপাদ্য ১০ (অয়লার রেখা, পৃ. ৭৪):</b> <b><span class="m">S, G, O</span> সমরেখ</b>! প্রমাণের চাবিকাঠি: <b><span class="m">OA = 2 · SP</span></b> ⇒ সদৃশ <span class="m">ΔAGO ~ ΔPGS ⇒ AG : GP = 2 : 1</span> এবং <b><span class="m">OG : GS = 2 : 1</span></b>!<br>
+      ৫. <b>নববিন্দু বৃত্ত (Nine-Point Circle, পৃ. ৭৫):</b> ৩ বাহুর মধ্যবিন্দু + ৩ লম্বের পাদবিন্দু + শীর্ষ ও লম্ববিন্দুর সংযোজক ৩ মধ্যবিন্দু = মোট <b>৯টি বিন্দু</b> একই বৃত্তে থাকে! এর কেন্দ্র = <b><span class="m">O</span> ও <span class="m">S</span>-এর মধ্যবিন্দু (<span class="m">N</span>)</b>, আর ব্যাসার্ধ = <b><span class="m">R / 2</span></b>!
+    </div>
+
+    <div class="callout" id="predBox3">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (পৃ. ৭৫ দ্রষ্টব্য গ):</b> একটি ত্রিভুজের পরিবৃত্তের ব্যাসার্ধ <span class="m">R = 10</span> সে.মি. হলে, ওই ত্রিভুজের <b>নববিন্দু বৃত্তের (Nine-Point Circle)</b> ব্যাসার্ধ কত সে.মি. হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">10 সে.মি. (সমান)</button>
+        <button class="pred-btn" data-ok="1" type="button">5 সে.মি. (পরিব্যাসার্ধের ঠিক অর্ধেক!)</button>
+        <button class="pred-btn" data-ok="0" type="button">20 সে.মি. (দ্বিগুণ)</button>
+      </div>
+      <div id="predFb3" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ডায়নামিক অয়লার রেখা (<span class="m">S–G–O</span>) ও নববিন্দু বৃত্ত</h2>
+    <p>শীর্ষবিন্দু <span class="m">A</span>-কে বাম-ডানে সরাও! দেখো <span class="m">S</span> (পরিকেন্দ্র), <span class="m">G</span> (ভরকেন্দ্র) আর <span class="m">O</span> (লম্ববিন্দু) সবসময় <b>সোনালি অয়লার রেখার</b> ওপর নিখুঁত <b><span class="m">OG : GS = 2 : 1</span></b> অনুপাতে থাকে এবং <b>৯টি বিন্দুই</b> সবুজ নববিন্দু বৃত্তের ওপর চমকে ওঠে!</p>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#0369a1">শীর্ষ A-কে সরাও (x): <b id="vAx">280</b></label>
+      <input id="slAx" type="range" min="175" max="425" step="5" value="270">
+    </div>
+
+    <div class="tog-bar">
+      <button class="tbtn on" id="btnEuler" type="button">✨ অয়লার রেখা (S–G–O)</button>
+      <button class="tbtn" id="btnNine" type="button">🟢 নববিন্দু বৃত্ত (৯ বিন্দু ও R/2)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="eulSvg" viewBox="0 0 680 280" width="100%" aria-label="অয়লার রেখা ও নববিন্দু বৃত্ত লাইভ ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="eulOut">OG / GS = 2.00 ✓ | পরিব্যাসার্ধ R বনাম নববিন্দু ব্যাসার্ধ R₉ = R/2 ✓</div>
+    <div id="mission3" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>অয়লার-নববিন্দুর ছন্দ:</b> "লম্বদ্বিখণ্ডকে পরিকেন্দ্র <code>S</code>, মধ্যমায় ভরকেন্দ্র <code>G</code>;<br>লম্বত্রয়ে <code>O</code> মিলে এক রেখায়, <code>OG : GS = 2 : 1</code>—নববিন্দু ব্যাসার্ধ <code>R/2</code>!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 সমবাহু ত্রিভুজের পরিবৃত্তের ব্যাসার্ধ <span class="m">R = 3</span> সে.মি. হলে বাহু <span class="m">a</span> কত? (নমুনা ৬-গ!)</div><div class="back">সমবাহুতে <span class="m">R = ⅔ h = ⅔ (√3/2)a = a/√3 ⇒ a = √3 R = <b>3√3 ≈ 5.20</b></span> সে.মি.!</div></div>
+      <div class="flip"><div class="front">🃏 নববিন্দু বৃত্তের ৯টি বিন্দু কী কী? (পৃ. ৭৫)</div><div class="back">৩ বাহুর মধ্যবিন্দু + ৩ লম্বের পাদবিন্দু + ৩ শীর্ষ ও লম্ববিন্দুর সংযোজক রেখাংশের মধ্যবিন্দু = <b>৩ + ৩ + ৩ = ৯ বিন্দু</b>!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: ত্রিভুজের ৪টি বিশেষ কেন্দ্র ও সংজ্ঞা মেলাও!</h2>
+    <div id="match3"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (অয়লার রেখা, নববিন্দু বৃত্ত ও নমুনা ৬-গ)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: ৩ কেন্দ্র, অয়লার রেখা ও নববিন্দু বৃত্ত</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: লিওনহার্ড অয়লার (১৭৬৫) ও কার্ল ফয়ারবাখ (১৮২২)!</summary>
+      <div class="bridge-body">
+        <p>সুইস গণিতবিদ লিওনহার্ড অয়লার ১৭৬৫ সালে প্রমাণ করেন যে যেকোনো ত্রিভুজের <span class="m">S, G, O</span> সর্বদা সমরেখ এবং <span class="m">OG = 2·GS</span>! আর ১৮২২ সালে কার্ল ফয়ারবাখ দেখান যে নববিন্দু বৃত্তটি ত্রিভুজের অন্তর্বৃত্ত ও তিনটি বহির্বৃত্তকেও স্পর্শ করে (Feuerbach's Theorem)—যা উচ্চতর জ্যামিতির অন্যতম রত্ন!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: উপপাদ্য ১০-এ <span class="m">ΔAGO ~ ΔPGS</span> প্রমাণ হলেই কী প্রমাণিত হয়?</h3>
+      <p><span class="m">OA = 2·SP</span> ব্যবহার করে <span class="m">ΔAGO</span> ও <span class="m">ΔPGS</span> সদৃশকোণী দেখালে কেন সরাসরি প্রমাণ হয়ে যায় যে <span class="m">G</span> বিন্দুটিই ভরকেন্দ্র? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: সদৃশ হওয়ায় AG/GP = OA/SP = 2/1, অর্থাৎ G বিন্দু AP মধ্যমাকে 2:1 অনুপাতে ভাগ করেছে—তাই G-ই ভরকেন্দ্র..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">⭕</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৪-এ বৃত্তের ভেতরে আঁকা চতুর্ভুজের দুই মহাজাদু—<b>ব্রহ্মগুপ্তের উপপাদ্য</b> আর <b>টলেমির উপপাদ্য (<span class="m">AC·BD = AB·CD + BC·AD</span>)</b> লাইভ চালাব!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পরিকেন্দ্র, ভরকেন্দ্র, লম্ববিন্দু ও নববিন্দু বৃত্ত',
+  tag: 'উচ্চতর গণিত · অধ্যায় ৩ · পাঠ ৩',
+  color: '#0284c7',
+  maxStars: 5,
+  prev: { href: 'lesson-02-apollonius-medians.html', label: 'পাঠ ২: অ্যাপোলোনিয়াস ও মধ্যমা' },
+  next: { href: 'lesson-04-brahmagupta-ptolemy.html', label: 'পাঠ ৪: ব্রহ্মগুপ্ত ও টলেমির উপপাদ্য' }
+});
+
+L.$('#predBox3').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox3').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb3');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! নববিন্দু বৃত্তের ব্যাসার্ধ সর্বদা পরিবৃত্তের ব্যাসার্ধের ঠিক অর্ধেক (R/2 = 5 সে.মি.)!'
+      : '💡 পৃষ্ঠা ৭৫-এর দ্রষ্টব্য (গ) অনুযায়ী নববিন্দু বৃত্তের ব্যাসার্ধ = পরিব্যাসার্ধের অর্ধেক = 10/2 = 5 সে.মি.!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#eulSvg'), slAx = L.$('#slAx'), vAx = L.$('#vAx'), out = L.$('#eulOut');
+const btnEuler = L.$('#btnEuler'), btnNine = L.$('#btnNine');
+const m3 = L.mission(L.$('#mission3'), {
+  title: '🎯 ল্যাব মিশন: অয়লার রেখা ও নববিন্দু বৃত্ত যাচাই করো',
+  key: 'l3-mission',
+  starLabel: 'অয়লার রেখা ও নববিন্দু বৃত্ত আয়ত্ত!',
+  goals: [
+    { id: 'move', text: 'শীর্ষ A-কে স্লাইড করে দেখো S, G, O সবসময় একই সরলরেখায় থাকে' },
+    { id: 'nine', text: '"নববিন্দু বৃত্ত" চালু করে ৯টি সবুজ বিন্দু ও R₉ = R/2 দেখো' },
+    { id: 'sym', text: 'শীর্ষ A-কে মাঝখানে (x = 340, সমদ্বিবাহু) নিয়ে অয়লার রেখা উল্লম্ব হতে দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let showEuler = true, showNine = false;
+function circumcenter(A, B, C){
+  const D = 2 * (A.x*(B.y - C.y) + B.x*(C.y - A.y) + C.x*(A.y - B.y));
+  const a2 = A.x*A.x + A.y*A.y, b2 = B.x*B.x + B.y*B.y, c2 = C.x*C.x + C.y*C.y;
+  return {
+    x: (a2*(B.y - C.y) + b2*(C.y - A.y) + c2*(A.y - B.y)) / D,
+    y: (a2*(C.x - B.x) + b2*(A.x - C.x) + c2*(B.x - A.x)) / D
+  };
+}
+function foot(P, Q, R){
+  const dx = Q.x - P.x, dy = Q.y - P.y;
+  const t = ((R.x - P.x)*dx + (R.y - P.y)*dy) / (dx*dx + dy*dy);
+  return { x: P.x + t*dx, y: P.y + t*dy };
+}
+
+function drawEul(){
+  const ax = +slAx.value;
+  vAx.textContent = ax;
+  if (ax === 340) m3.done('sym');
+
+  const B = { x: 190, y: 230 }, C = { x: 490, y: 230 }, A = { x: ax, y: 54 };
+  const S = circumcenter(A, B, C);
+  const R = Math.hypot(A.x - S.x, A.y - S.y);
+  const G = { x: (A.x + B.x + C.x)/3, y: (A.y + B.y + C.y)/3 };
+  // Vector identity: O = A + B + C - 2S (exact orthocenter!)
+  const O = { x: A.x + B.x + C.x - 2*S.x, y: A.y + B.y + C.y - 2*S.y };
+  const N = { x: (O.x + S.x)/2, y: (O.y + S.y)/2 };
+  const R9 = R / 2;
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 280, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Circumcircle (faint)
+  el('circle', { cx: S.x, cy: S.y, r: R, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, svg);
+
+  // Triangle
+  el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(2,132,199,0.08)', stroke: '#0284c7', 'stroke-width': 2.5 }, svg);
+
+  // Nine-point circle & 9 points!
+  if (showNine) {
+    el('circle', { cx: N.x, cy: N.y, r: R9, fill: 'rgba(16,185,129,0.08)', stroke: '#059669', 'stroke-width': 2.4 }, svg);
+    const mids = [
+      { x: (B.x+C.x)/2, y: (B.y+C.y)/2 },
+      { x: (C.x+A.x)/2, y: (C.y+A.y)/2 },
+      { x: (A.x+B.x)/2, y: (A.y+B.y)/2 }
+    ];
+    const feet = [foot(B, C, A), foot(C, A, B), foot(A, B, C)];
+    const eMids = [
+      { x: (A.x+O.x)/2, y: (A.y+O.y)/2 },
+      { x: (B.x+O.x)/2, y: (B.y+O.y)/2 },
+      { x: (C.x+O.x)/2, y: (C.y+O.y)/2 }
+    ];
+    [...mids, ...feet, ...eMids].forEach(p => {
+      el('circle', { cx: p.x, cy: p.y, r: 4, fill: '#059669', stroke: '#fff', 'stroke-width': 1.4 }, svg);
+    });
+    el('circle', { cx: N.x, cy: N.y, r: 4.5, fill: '#047857' }, svg);
+  }
+
+  // Euler line S-G-O
+  if (showEuler) {
+    el('line', { x1: S.x, y1: S.y, x2: O.x, y2: O.y, stroke: '#d97706', 'stroke-width': 3.2 }, svg);
+  }
+
+  // Plot S, G, O
+  [
+    { p: S, l: 'S (পরিকেন্দ্র)', c: '#0284c7', dx: 12, dy: 14 },
+    { p: G, l: 'G (ভরকেন্দ্র)', c: '#7c3aed', dx: 12, dy: -6 },
+    { p: O, l: 'O (লম্ববিন্দু)', c: '#dc2626', dx: 12, dy: -10 }
+  ].forEach(o => {
+    el('circle', { cx: o.p.x, cy: o.p.y, r: 5.5, fill: o.c, stroke: '#fff', 'stroke-width': 1.8 }, svg);
+    const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'font-size': 12.5, 'font-weight': 700, fill: o.c }, svg);
+    t.textContent = o.l;
+  });
+
+  // Vertices
+  [{ p: A, l: 'A', dx: 0, dy: -10 }, { p: B, l: 'B', dx: -14, dy: 8 }, { p: C, l: 'C', dx: 14, dy: 8 }].forEach(o => {
+    const t = el('text', { x: o.p.x + o.dx, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+    t.textContent = o.l;
+  });
+
+  const og = Math.hypot(O.x - G.x, O.y - G.y), gs = Math.hypot(G.x - S.x, G.y - S.y);
+  const ratio = gs > 0.5 ? (og / gs).toFixed(2) : '2.00';
+  out.innerHTML = `<b>S, G, O সমরেখ!</b> OG : GS = <b>${ratio} : 1</b> ✓  |  পরিব্যাসার্ধ R = ${R.toFixed(1)}, নববিন্দু ব্যাসার্ধ R₉ = <b>${R9.toFixed(1)} (= R/2)</b> ✓`;
+}
+
+slAx.addEventListener('input', () => { m3.done('move'); drawEul(); });
+btnEuler.addEventListener('click', () => { showEuler = !showEuler; btnEuler.classList.toggle('on', showEuler); L.pop(); drawEul(); });
+btnNine.addEventListener('click', () => { showNine = !showNine; btnNine.classList.toggle('on', showNine); if (showNine) m3.done('nine'); L.pop(); drawEul(); });
+drawEul();
+
+L.match(L.$('#match3'), {
+  pairs: [
+    ['পরিকেন্দ্র (S)', 'বাহুগুলোর লম্বদ্বিখণ্ডকত্রয়ের ছেদবিন্দু'],
+    ['ভরকেন্দ্র (G)', 'মধ্যমাত্রয়ের ছেদবিন্দু (2 : 1 বিভক্ত করে)'],
+    ['লম্ববিন্দু (O)', 'শীর্ষ থেকে বিপরীত বাহুতে লম্বত্রয়ের ছেদবিন্দু'],
+    ['নববিন্দু বৃত্তের কেন্দ্র (N)', 'লম্ববিন্দু O ও পরিকেন্দ্র S-এর মধ্যবিন্দু']
+  ],
+  key: 'l3-match',
+  starLabel: 'ত্রিভুজের ৪ কেন্দ্র ম্যাচিং জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> কোনো ত্রিভুজের অয়লার রেখায় পরিকেন্দ্র ও ভরকেন্দ্রের দূরত্ব <span class="m">GS = 4</span> সে.মি. হলে লম্ববিন্দু ও ভরকেন্দ্রের দূরত্ব <span class="m">OG</span> কত সে.মি.?',
+    ans: 8,
+    hint: 'অয়লার রেখায় সর্বদা OG : GS = 2 : 1!',
+    exp: 'OG = 2 × 4 = 8 সে.মি. (এবং মোট OS = 12 সে.মি.)!'
+  },
+  {
+    q: '<b>২.</b> ত্রিভুজের পরিবৃত্তের ব্যাসার্ধ <span class="m">R = 14</span> সে.মি. হলে নববিন্দু বৃত্তের ব্যাসার্ধ কত সে.মি.?',
+    ans: 7,
+    hint: 'নববিন্দু বৃত্তের ব্যাসার্ধ = R / 2!',
+    exp: '14 / 2 = 7 সে.মি.!'
+  },
+  {
+    q: '<b>৩.</b> উপপাদ্য ১০: <span class="m">ΔABC</span>-এর পরিকেন্দ্র <span class="m">S</span> থেকে <span class="m">BC</span> বাহুর লম্ব দূরত্ব <span class="m">SP = 4.5</span> সে.মি. হলে লম্ববিন্দু <span class="m">O</span> থেকে <span class="m">A</span> শীর্ষের দূরত্ব <span class="m">OA</span> কত সে.মি.?',
+    ans: 9,
+    hint: 'পৃষ্ঠা ৭৪-এর সোনালি সম্পর্ক: OA = 2 · SP!',
+    exp: 'OA = 2 × 4.5 = 9 সে.মি.!'
+  }
+], 'solve', 'অয়লার রেখা ও নববিন্দু দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ৬(গ) (পৃ. ৮১): কোনো সমবাহু ত্রিভুজের পরিবৃত্তের ব্যাসার্ধ <span class="m">3</span> সে.মি. হলে ওই ত্রিভুজের বাহুর দৈর্ঘ্য কত সে.মি.?',
+    ['3√3 (≈ 5.20 সে.মি.)', '6 সে.মি.', '3 সে.মি.', '3√2 সে.মি.'],
+    'সঠিক! সমবাহু ত্রিভুজে R = a / √3 ⇒ a = √3 R = 3√3 ≈ 5.196 সে.মি.!',
+    'সমবাহু ত্রিভুজে পরিকেন্দ্র ও ভরকেন্দ্র একই বিন্দু ⇒ R = ⅔ h = a / √3!'
+  ],
+  [
+    'নববিন্দু বৃত্তের কেন্দ্রটি নিচের কোন রেখাংশের মধ্যবিন্দু? (পৃ. ৭৫ দ্রষ্টব্য খ)',
+    ['লম্ববিন্দু O ও পরিকেন্দ্র S-এর সংযোজক রেখাংশের', 'ভরকেন্দ্র G ও পরিকেন্দ্র S-এর', 'যেকোনো বাহুর', 'শীর্ষ ও ভরকেন্দ্রের'],
+    'সঠিক! নববিন্দু বৃত্তের কেন্দ্র N হলো লম্ববিন্দু O ও পরিকেন্দ্র S-এর ঠিক মধ্যবিন্দু!',
+    'পৃষ্ঠা ৭৫-এর দ্রষ্টব্য (খ) মনে করো!'
+  ],
+  [
+    'উপপাদ্য ৯ (পৃ. ৭৩): দুটি সদৃশ ত্রিভুজের অনুরূপ বাহুর অনুপাত <span class="m">2 : 5</span> হলে তাদের ক্ষেত্রফলের অনুপাত কত?',
+    ['4 : 25', '2 : 5', '8 : 125', '√2 : √5'],
+    'সঠিক! সদৃশ ত্রিভুজের ক্ষেত্রফলের অনুপাত অনুরূপ বাহুর বর্গের অনুপাতের সমান ⇒ 2² : 5² = 4 : 25!',
+    'অনুরূপ বাহুর অনুপাতের বর্গ করো!'
+  ]
+], 'quiz', 'অয়লার রেখা ও নববিন্দু কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'AG : GP = 2 : 1 অনুপাতে বিভক্ত হওয়ায় G-ই ভরকেন্দ্র—তা লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">ΔAGO ~ ΔPGS</span> থেকে <span class="m">AG/GP = OA/SP = 2/1</span>; যেহেতু মধ্যমাকে <span class="m">2:1</span> অনুপাতে ভাগকারী একমাত্র বিন্দুই ভরকেন্দ্র, তাই <span class="m">G</span>-ই ভরকেন্দ্র এবং <span class="m">S, G, O</span> সমরেখ!';
+  L.good();
+  L.win('l3-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>
