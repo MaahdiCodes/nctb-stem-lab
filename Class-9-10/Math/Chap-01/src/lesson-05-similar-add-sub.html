@@ -7,7 +7,7 @@
 <!--#common-->
 <style>
   .ctrl-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
-  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 40px; }
   .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #14532d; }
   .col-math {
     background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 14px 16px;
@@ -17,6 +17,9 @@
   .bar-sep { color: #38bdf8; font-weight: 800; }
   .carry-hi { color: #fbbf24; font-weight: 800; }
   .res-hi { color: #4ade80; font-weight: 800; }
+  .pred-btn { flex: 1; min-width: 205px; text-align: left; }
+  .pred-btn.chosen-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .pred-btn.chosen-bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 </style>
 </head>
 <body>
@@ -25,6 +28,23 @@
 <section>
   <span class="step-badge">🧩 পাতা ১ · সদৃশ আবৃত্ত দশমিক ভগ্নাংশ (উদাহরণ ৮–৯, পৃ. ১০–১১)</span>
   <h2>অসদৃশ আবৃত্ত দশমিককে সদৃশ করার দুটি জাদুকরী নিয়ম!</h2>
+
+  <div class="coach">
+    <div class="coach-face">🧩</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> আলাদা দৈর্ঘ্যের আবৃত্ত দশমিক যোগ-বিয়োগ করতে হলে আগে সবাইকে একই লাইনে (সদৃশ) সাজাতে হয়! আজ আমরা <b>ল.সা.গু.</b> দিয়ে সদৃশ বানাব আর দেখব ডানপাশ থেকে হাতের অঙ্ক কীভাবে উড়ে এসে যোগ বা বিয়োগ হয়!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> একটি সংখ্যার আবৃত্ত অঙ্ক <b>২টি</b> ও আরেকটির <b>৩টি</b> — এদের সদৃশ করতে হলে প্রত্যেকের আবৃত্ত অঙ্ক কয়টি বানাতে হবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p5A">🎯 ৬টি! (২ এবং ৩-এর ল.সা.গু. = ৬)</button>
+      <button class="pred-btn" id="p5B">➕ ৫টি! (২ + ৩ = ৫)</button>
+    </div>
+    <div class="box" id="p5Out" hidden style="margin-top:8px"></div>
+  </div>
+
   <p>দুই বা ততোধিক আবৃত্ত দশমিকের <b>অনাবৃত্ত অঙ্ক সংখ্যা সমান</b> এবং <b>আবৃত্ত অঙ্ক সংখ্যা সমান</b> হলে এদের <b>সদৃশ আবৃত্ত দশমিক</b> বলে। অসদৃশকে সদৃশ করতে হলে:</p>
   <div class="box info">
     ১. <b>অনাবৃত্ত অঙ্ক সংখ্যা</b> = প্রদত্ত সংখ্যাগুলোর মধ্যে <b>সবচেয়ে বেশি</b> যে অনাবৃত্ত অঙ্ক আছে তার সমান।<br>
@@ -44,9 +64,11 @@
 </section>
 
 <section>
-  <span class="step-badge">➕➖ পাতা ২ · যোগ ও বিয়োগে হাতের অঙ্কের রহস্য (উদাহরণ ১০–১৩, পৃ. ১২–১৪)</span>
-  <h2>যোগে সর্বডানে "+হাতের অঙ্ক" এবং বিয়োগে "−1" কেন করতে হয়?</h2>
-  <p>আবৃত্ত দশমিক অনন্তকাল ধরে ডানে চলতে থাকে! তাই আবৃত্ত অংশের ডানে একটা <b>খাড়া রেখা (|)</b> দিয়ে আরও ২টি পুনরাবৃত্তি অঙ্ক লিখে দেখলেই চোখের সামনে ধরা পড়ে হাতের অঙ্কটা কোথা থেকে আসছে! নিচে উদাহরণ ১০–১৩ দেখো:</p>
+  <span class="step-badge">➕➖ পাতা ২ · অ্যানিমেটেড যোগ-বিয়োগ ল্যাব (উদাহরণ ১০–১৩, পৃ. ১২–১৪)</span>
+  <h2>যোগে সর্বডানে "+হাতের অঙ্ক" এবং বিয়োগে "−1" কোথা থেকে উড়ে আসে?</h2>
+  <p>আবৃত্ত অংশের ডানে খাড়া রেখা (<span class="m">|</span>) দিয়ে পরের ২টি অঙ্ক লিখলেই ধরা পড়ে হাতের অঙ্ক বা ধারটা কীভাবে ডান থেকে বামে আসে! নিচের উদাহরণগুলো চালিয়ে ৩টি মিশন পূরণ করো:</p>
+
+  <div id="opMission"></div>
 
   <div class="lab-stage">
     <div class="ctrl-row" id="opBtns">
@@ -54,15 +76,56 @@
       <button class="pill-btn" data-i="1">➕ উদাহরণ ১১ (সসীমসহ যোগ, হাতে +1)</button>
       <button class="pill-btn" data-i="2">➖ উদাহরণ ১২ (বিয়োগ, −1)</button>
       <button class="pill-btn" data-i="3">➖ উদাহরণ ১৩ (বিয়োগ, −1)</button>
+      <button class="pill-btn" id="slowOpBtn">🐢 ধীরগতিতে</button>
     </div>
-    <div id="opOut" class="col-math"></div>
+
+    <svg id="opSvg" viewBox="0 0 600 120" aria-label="হাতের অঙ্ক ও ধার অ্যানিমেশন">
+      <rect x="0" y="0" width="600" height="120" fill="#f0fdf4" rx="12"/>
+      <!-- Left block: Repeating Zone -->
+      <rect x="30" y="34" width="320" height="54" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="190" y="57" text-anchor="middle" fill="#14532d" font-size="13" font-weight="800">আবৃত্ত অংশ (সদৃশ কলাম)</text>
+      <text id="opLeftTxt" x="190" y="77" text-anchor="middle" fill="#15803d" font-size="12.5" font-weight="700">সর্বডানের অঙ্কে +2 যোগ হবে!</text>
+      <!-- Vertical separator bar -->
+      <line x1="372" y1="22" x2="372" y2="98" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 4"/>
+      <text x="372" y="112" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">খাড়া রেখা (|)</text>
+      <!-- Right block: Overflow zone -->
+      <rect x="394" y="34" width="176" height="54" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="482" y="57" text-anchor="middle" fill="#78350f" font-size="13" font-weight="800">ডানের পুনরাবৃত্তি অংশ</text>
+      <text id="opRightTxt" x="482" y="77" text-anchor="middle" fill="#b45309" font-size="12.5" font-weight="700">8+8+7+2 = 25 → হাতে +2</text>
+      <!-- Trail and Flying Carry Orb -->
+      <g id="opTrail"></g>
+      <g id="carryOrb" transform="translate(460,60)">
+        <circle r="17" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+        <text id="carryLbl" y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">+2</text>
+      </g>
+      <g id="opFx"></g>
+    </svg>
+
+    <div id="opOut" class="col-math" style="margin-top:8px"></div>
     <div id="opNote" class="box info" style="margin-top:10px"></div>
   </div>
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ৩ · হাতে-কলমে সমাধান (অনুশীলনী ১০, ১১ ও ১২)</span>
-  <h2>সদৃশকরণ, যোগ ও বিয়োগ যাচাই করো</h2>
+  <span class="step-badge">🎮 পাতা ৩ · সদৃশকরণ জোড়া খেলা + স্মৃতি-কার্ড + হাতে-কলমে সমাধান</span>
+  <h2>সদৃশকরণ নিয়ম জোড়া মেলাও!</h2>
+  <p>বামপাশের অসদৃশ আবৃত্ত দশমিকগুলোকে সদৃশ করলে ডানপাশের কোন <b>(অনাবৃত্ত, আবৃত্ত)</b> কাঠামো তৈরি হবে তা মেলাও:</p>
+  <div id="match5"></div>
+
+  <div class="mn" style="margin-top:14px">💡 ছড়া: “অনাবৃত্তে সবচেয়ে বড়, আবৃত্তে ল.সা.গু. — যোগে হাতের অঙ্ক যোগ, বিয়োগে ধারের −1!”</div>
+
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">0️⃣</span><b>সসীম দশমিক (যেমন 2.346) থাকলে কী করব?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">তার ডানে প্রয়োজনীয় সংখ্যক <b>0</b> বসিয়ে <span class="m">2.3460̇00000̇</span> বানিয়ে অন্যগুলোর সাথে সদৃশ করতে হয়!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">📏</span><b>খাড়া রেখার (|) ডানে কয়টি অঙ্ক লিখব?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">কমপক্ষে <b>২টি পুনরাবৃত্তি অঙ্ক</b> লিখলে হাতের অঙ্ক বা ধার নির্ভুলভাবে বোঝা যায়!</div>
+    </div>
+  </div>
+
+  <h3>✍️ সদৃশকরণ, যোগ ও বিয়োগ যাচাই করো (অনুশীলনী ১০–১২)</h3>
   <div id="solve5"></div>
 </section>
 
@@ -73,7 +136,9 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আবৃত্ত অংশের দৈর্ঘ্য কেন ল.সা.গু. হয়?</summary>
-    <p>ধরো একটি সংখ্যার অঙ্ক ২ ঘর পরপর পুনরাবৃত্তি হয় (<span class="m">A B A B A B...</span>) এবং আরেকটির ৩ ঘর পরপর (<span class="m">X Y Z X Y Z...</span>)। এদের যুগল <span class="m">(A,X), (B,Y), (A,Z), (B,X), (A,Y), (B,Z)</span> — ঠিক <b>ল.সা.গু.(2, 3) = 6</b> ঘর পর আবার ঠিক শুরুতে <span class="m">(A,X)</span>-এ ফিরে আসবে! তাই দুটি আবৃত্ত দশমিকের যোগফল বা বিয়োগফলের সর্বোচ্চ আবৃত্ত দৈর্ঘ্য এদের দৈর্ঘ্যের ল.সা.গু.!</p>
+    <div class="bridge-body">
+      <p>ধরো একটি সংখ্যার অঙ্ক ২ ঘর পরপর পুনরাবৃত্তি হয় (<span class="m">A B A B A B...</span>) এবং আরেকটির ৩ ঘর পরপর (<span class="m">X Y Z X Y Z...</span>)। এদের যুগল <span class="m">(A,X), (B,Y), (A,Z), (B,X), (A,Y), (B,Z)</span> — ঠিক <b>ল.সা.গু.(2, 3) = 6</b> ঘর পর আবার ঠিক শুরুতে <span class="m">(A,X)</span>-এ ফিরে আসবে! তাই দুটি আবৃত্ত দশমিকের যোগফল বা বিয়োগফলের সর্বোচ্চ আবৃত্ত দৈর্ঘ্য এদের দৈর্ঘ্যের ল.সা.গু.!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -84,11 +149,36 @@
       🌟 <b>আদর্শ উত্তর:</b> খাড়া রেখার ডানে পরের পুনরাবৃত্তি অঙ্কগুলোতে উপরে <span class="m">3</span> আর নিচে <span class="m">6</span> থাকায় <span class="m">3</span> থেকে <span class="m">6</span> বিয়োগ করতে বাম থেকে <span class="m">1</span> ধার (borrow) নিতে হয়! তাই আবৃত্ত অংশের সর্বডানের অঙ্ক <span class="m">1</span> থেকে সেই ধার করা <span class="m">1</span> বিয়োগ হয়ে <span class="m">0</span> হয়!
     </div>
   </div>
+
+  <div class="coach">
+    <div class="coach-face">✖️</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৬-এ আমরা দেখব আবৃত্ত দশমিকের গুণ-ভাগ সরাসরি না করে কীভাবে <b>৩-ধাপের পাইপলাইন</b> (ভগ্নাংশ → গুণ/ভাগ → আবৃত্ত) দিয়ে একদম নির্ভুল উত্তর বের করা যায়!
+    </div>
+  </div>
 </section>
 
 </main>
 <script>
-L.init({ id: 'l5', title: 'সদৃশ আবৃত্ত দশমিক, যোগ ও বিয়োগ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৫ (পৃ. ১০–১৪)', color: '#16a34a', maxStars: 4, next: 'lesson-06-mul-div-recurring.html' });
+L.init({ id: 'l5', title: 'সদৃশ আবৃত্ত দশমিক, যোগ ও বিয়োগ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৫ (পৃ. ১০–১৪)', color: '#16a34a', maxStars: 5, next: 'lesson-06-mul-div-recurring.html' });
+
+/* Page 1: Locked Prediction Gate */
+let p5Done = false;
+function ansP5(ok) {
+  if (p5Done) return;
+  p5Done = true;
+  const a = document.getElementById('p5A'), b = document.getElementById('p5B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p5Out'), '✅ একদম ঠিক! ২ ও ৩-এর ল.সা.গু. = <b>৬</b>, তাই ৬ ঘর পরপর উভয় চক্র একসাথে মিলে যাবে!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p5Out'), '❌ যোগ নয় — <b>ল.সা.গু. (LCM)</b> নিতে হয়! ল.সা.গু.(২, ৩) = <b>৬টি</b> আবৃত্ত অঙ্ক বানাতে হবে।', 'warn');
+  }
+}
+document.getElementById('p5A').onclick = () => ansP5(true);
+document.getElementById('p5B').onclick = () => ansP5(false);
 
 /* Page 1: Similar converter */
 const SIMS = [
@@ -136,9 +226,17 @@ document.querySelectorAll('#simBtns .pill-btn').forEach(b => {
 });
 showSim(0);
 
-/* Page 2: Add & Sub visualizer */
+/* Page 2: Animated Carry/Borrow Lab + L.mission + Slow-Mo */
+const opHud = L.mission(document.getElementById('opMission'), [
+  { id: 'add2', text: 'উদাহরণ ১০ চালিয়ে দেখো ডান থেকে +2 হাতের অঙ্ক বামে উড়ে আসে' },
+  { id: 'addfin', text: 'উদাহরণ ১১ চালিয়ে সসীম সংখ্যার ডানে 0̇00000̇ বসিয়ে যোগ দেখো' },
+  { id: 'sub1', text: 'উদাহরণ ১২ বা ১৩ চালিয়ে বিয়োগে −1 ধারের অ্যানিমেশন দেখো' }
+], 'mission5', 'যোগ-বিয়োগ ল্যাব জয়!');
+
 const OPS = [
   {
+    mid: 'add2', badge: '+2', color: '#f59e0b',
+    left: 'সর্বডানের অঙ্কে +2 যোগ → 4+2 = 6', right: '8+8+7+2 = 25 → হাতে +2',
     html:
 `  3.8̇9̇      =  3.89 8̇98989̇ <span class="bar-sep">|</span> 89
   2.17̇8̇     =  2.17 8̇78787̇ <span class="bar-sep">|</span> 87
@@ -149,6 +247,8 @@ const OPS = [
     note: 'খাড়া রেখার ডানে 8+8+7+2 = 25 → হাতে থাকে 2, যা বামের সর্বডানের 4-এর সাথে যোগ হয়ে 6 হয়েছে! আর 576576 মানেই 576 আবৃত্ত।'
   },
   {
+    mid: 'addfin', badge: '+1', color: '#16a34a',
+    left: 'সসীম 2.346-এ 0̇00000̇ · সর্বডানে +1', right: '8+0+1+1 = 10 → হাতে +1',
     html:
 `  8.94̇78̇    =  8.947 8̇47847̇ <span class="bar-sep">|</span> 84
   2.346     =  2.346 0̇00000̇ <span class="bar-sep">|</span> 00
@@ -158,6 +258,8 @@ const OPS = [
     note: 'সসীম দশমিক 2.346-এর ডানে 0̇00000̇ বসিয়ে সদৃশ করে যোগ করা হয়েছে (অনাবৃত্ত ৩, আবৃত্ত ল.সা.গু.(3,2)=6)।'
   },
   {
+    mid: 'sub1', badge: '−1', color: '#dc2626',
+    left: 'সর্বডানের 1 থেকে ধার −1 → 0', right: 'ডানে 3 − 6 করতে বাম থেকে ধার −1',
     html:
 `  8.24̇3̇     =  8.24 3̇43434̇ <span class="bar-sep">|</span> 34
 − 5.246̇73̇   =  5.24 6̇73673̇ <span class="bar-sep">|</span> 67
@@ -166,6 +268,8 @@ const OPS = [
     note: 'খাড়া রেখার ডানে 3 থেকে 6 বিয়োগ করতে 1 ধার নিতে হয় বলে সর্বডানের অঙ্ক 1 − 1 = 0 হয়েছে!'
   },
   {
+    mid: 'sub1', badge: '−1', color: '#dc2626',
+    left: 'সর্বডানের 2 থেকে ধার −1 → 1', right: 'ডানে 6 − 7 করতে বাম থেকে ধার −1',
     html:
 ` 24.456̇45̇   = 24.45 6̇45̇ <span class="bar-sep">|</span> 64
 −16.4̇37̇     = 16.43 7̇43̇ <span class="bar-sep">|</span> 74
@@ -174,24 +278,60 @@ const OPS = [
     note: 'দুটিতেই আবৃত্ত অঙ্ক ৩টি, অনাবৃত্ত সর্বোচ্চ ২টি। ডানে 6 < 7 হওয়ায় সর্বডানে 2 − 1 = 1 হয়েছে!'
   }
 ];
-let seenOp = new Set([0]);
-function showOp(i) {
-  document.getElementById('opOut').innerHTML = OPS[i].html;
-  document.getElementById('opNote').innerHTML = '💡 ' + OPS[i].note;
+
+let isSlowOp = false, cancelFly = null;
+const carryOrb = document.getElementById('carryOrb');
+const opTrail = document.getElementById('opTrail');
+const opFx = document.getElementById('opFx');
+
+function showOp(i, fromClick) {
+  const o = OPS[i];
+  document.getElementById('opOut').innerHTML = o.html;
+  document.getElementById('opNote').innerHTML = '💡 ' + o.note;
+  document.getElementById('opLeftTxt').textContent = o.left;
+  document.getElementById('opRightTxt').textContent = o.right;
+  document.getElementById('carryLbl').textContent = o.badge;
+  carryOrb.querySelector('circle').setAttribute('fill', o.color);
+  if (cancelFly) { cancelFly(); cancelFly = null; }
+  opTrail.innerHTML = '';
+  if (fromClick && L.M) {
+    cancelFly = L.M.flyArc(carryOrb, { x: 460, y: 60 }, { x: 322, y: 60 }, {
+      duration: 750, arc: -42, trail: opTrail, color: o.color, slow: isSlowOp,
+      onDone: () => { L.M.burst(opFx, 322, 60, o.color, 10); }
+    });
+    opHud.complete(o.mid);
+  } else {
+    carryOrb.setAttribute('transform', 'translate(322,60)');
+  }
 }
-document.querySelectorAll('#opBtns .pill-btn').forEach(b => {
+
+document.querySelectorAll('#opBtns .pill-btn[data-i]').forEach(b => {
   b.onclick = () => {
     L.pop();
-    document.querySelectorAll('#opBtns .pill-btn').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('#opBtns .pill-btn[data-i]').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
-    showOp(+b.dataset.i);
-    seenOp.add(+b.dataset.i);
-    if (seenOp.size === 3) L.star('oplab', 'আবৃত্ত যোগ-বিয়োগের কৌশল বুঝেছ!');
+    showOp(+b.dataset.i, true);
   };
 });
-showOp(0);
+document.getElementById('slowOpBtn').onclick = e => {
+  L.pop();
+  isSlowOp = !isSlowOp;
+  e.currentTarget.classList.toggle('on', isSlowOp);
+};
+showOp(0, false);
 
-/* Page 3: Solve */
+/* Page 3: L.match Similarization Game */
+L.match(document.getElementById('match5'), {
+  pairs: [
+    ['5.<span class="rep">6</span> ও 7.3<span class="rep">4</span><span class="rep">5</span>', 'অনাবৃত্ত ১টি · আবৃত্ত ২টি'],
+    ['5.<span class="rep">6</span>, 7.3<span class="rep">4</span><span class="rep">5</span> ও 10.78<span class="rep">4</span>2<span class="rep">3</span>', 'অনাবৃত্ত ২টি · আবৃত্ত ৬টি'],
+    ['1.7643, 3.<span class="rep">2</span><span class="rep">4</span> ও 2.78<span class="rep">3</span>4<span class="rep">6</span>', 'অনাবৃত্ত ৪টি · আবৃত্ত ৬টি'],
+    ['12.32, 2.1<span class="rep">9</span> ও 4.325<span class="rep">6</span>', 'অনাবৃত্ত ৩টি · আবৃত্ত ১টি']
+  ],
+  key: 'match5'
+});
+
+/* Page 3B: Solve */
 L.solve(document.getElementById('solve5'), [
   { q: 'অনুশীলনী ১০(গ): 5.<span class="rep">7</span>, 8.<span class="rep">3</span><span class="rep">4</span> এবং 6.<span class="rep">2</span>4<span class="rep">5</span>-কে সদৃশ করলে প্রত্যেকের আবৃত্ত অঙ্ক সংখ্যা কত হবে?', ans: 6, work: 'আবৃত্ত অঙ্ক সংখ্যা যথাক্রমে 1, 2 ও 3; এদের ল.সা.গু. = 6!', hint: '1, 2 এবং 3-এর ল.সা.গু. নির্ণয় করো।' },
   { q: 'অনুশীলনী ১০(ঘ): 12.32, 2.1<span class="rep">9</span> এবং 4.325<span class="rep">6</span>-কে সদৃশ করলে প্রত্যেকের অনাবৃত্ত অঙ্ক সংখ্যা কত হবে?', ans: 3, work: 'অনাবৃত্ত অঙ্ক যথাক্রমে 2, 1 ও 3 — সবচেয়ে বড় 3!', hint: 'তিনটি সংখ্যার মধ্যে দশমিকের পর সর্বোচ্চ কয়টি অনাবৃত্ত অঙ্ক আছে?' },

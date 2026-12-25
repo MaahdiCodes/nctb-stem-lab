@@ -7,16 +7,19 @@
 <!--#common-->
 <style>
   .ctrl-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
-  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 40px; }
   .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #ccfbf1; border-color: #0f766e; color: #115e59; }
   .div-log {
     font-family: "Fredoka", monospace; background: #0f172a; color: #e2e8f0;
     border-radius: 14px; padding: 13px 15px; line-height: 1.75; font-size: 0.94rem;
-    overflow-x: auto;
+    overflow-x: auto; margin-top: 8px;
   }
   .rem-hit { background: #f59e0b; color: #0f172a; padding: 1px 6px; border-radius: 6px; font-weight: 800; }
   .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
   .type-card { background: #f8fafc; border: 2px solid var(--line); border-radius: 14px; padding: 11px; }
+  .pred-btn { flex: 1; min-width: 205px; text-align: left; }
+  .pred-btn.chosen-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .pred-btn.chosen-bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 </style>
 </head>
 <body>
@@ -25,6 +28,23 @@
 <section>
   <span class="step-badge">🔎 পাতা ১ · দশমিক ভগ্নাংশের তিন ধরন (বই পৃ. ৫–৬)</span>
   <h2>সসীম, আবৃত্ত আর অসীম অনাবৃত্ত — চিনবে কীভাবে?</h2>
+
+  <div class="coach">
+    <div class="coach-face">➗</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> কোনো ভগ্নাংশকে ভাগ করলে ভাগটা কি থেমে যাবে, নাকি অনন্তকাল একই অঙ্ক ঘুরতে থাকবে? আজ আমরা <b>লাইভ ভাগযন্ত্র</b> আর <b>2-5 জাদু নিয়ম</b> দিয়ে ভাগ না করেই তা বলে দেওয়া শিখব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> ভাগ না করেই বলো তো — <span class="frac"><i>7</i><u>25</u></span> ভগ্নাংশটি কি <b>সসীম দশমিক</b> নাকি <b>আবৃত্ত দশমিক</b> হবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p3A">✅ সসীম দশমিক! (হরে কেবল 5 × 5 আছে)</button>
+      <button class="pred-btn" id="p3B">🔁 আবৃত্ত দশমিক! (25 তো বিজোড় সংখ্যা)</button>
+    </div>
+    <div class="box" id="p3Out" hidden style="margin-top:8px"></div>
+  </div>
+
   <p>প্রত্যেক বাস্তব সংখ্যাকে দশমিক ভগ্নাংশে প্রকাশ করা যায়। দশমিকের পরের অঙ্ক দেখে এরা ৩ প্রকার:</p>
 
   <div class="type-grid">
@@ -53,33 +73,60 @@
 <section>
   <span class="step-badge">➗ পাতা ২ · লাইভ দীর্ঘ ভাগ মেশিন (উদাহরণ ৩ ও অনুশীলনী ৮)</span>
   <h2>ভাগশেষ ফিরে এলেই পৌনঃপুনিক বিন্দু শুরু!</h2>
-  <p><b>সোনালি নিয়ম (পৃ. ৭):</b> লঘিষ্ঠ ভগ্নাংশের হরে <b>2 ও 5 ছাড়া অন্য কোনো মৌলিক গুণনীয়ক</b> থাকলে ভাগ কখনো শেষ হয় না — এক পর্যায়ে আগের ভাগশেষ ফিরে এসে আবৃত্ত দশমিক তৈরি করে! নিচের যেকোনো ভগ্নাংশে ক্লিক করে লাইভ ভাগ দেখো:</p>
+  <p><b>সোনালি নিয়ম (পৃ. ৭):</b> লঘিষ্ঠ ভগ্নাংশের হরে <b>2 ও 5 ছাড়া অন্য কোনো মৌলিক গুণনীয়ক</b> থাকলে ভাগ কখনো শেষ হয় না — এক পর্যায়ে আগের ভাগশেষ ফিরে এসে আবৃত্ত দশমিক তৈরি করে! নিচের ৩টি মিশন পূরণ করতে বিভিন্ন ভগ্নাংশ চালিয়ে দেখো:</p>
+
+  <div id="divMission"></div>
 
   <div class="lab-stage">
     <div class="ctrl-row" id="divBtns">
       <button class="pill-btn on" data-n="23" data-d="6">23 / 6 (পৃ. ৬)</button>
       <button class="pill-btn" data-n="3" data-d="11">3 / 11 (উদা. ৩)</button>
       <button class="pill-btn" data-n="95" data-d="37">95 / 37 (উদা. ৩)</button>
+      <button class="pill-btn" data-n="7" data-d="25">7 / 25 (সসীম!)</button>
       <button class="pill-btn" data-n="1" data-d="6">1 / 6 (অনু. ৮ক)</button>
       <button class="pill-btn" data-n="7" data-d="11">7 / 11 (অনু. ৮খ)</button>
       <button class="pill-btn" data-n="29" data-d="9">3 2/9 = 29/9 (অনু. ৮গ)</button>
       <button class="pill-btn" data-n="53" data-d="15">3 8/15 = 53/15 (অনু. ৮ঘ)</button>
     </div>
+
+    <svg id="divSvg" viewBox="0 0 600 128" aria-label="ভাগশেষ চক্র ভিজুয়ালাইজার">
+      <rect x="0" y="0" width="600" height="128" fill="#f0fdfa" rx="12"/>
+      <text id="divSvgTitle" x="300" y="22" text-anchor="middle" fill="#115e59" font-size="13" font-weight="800">ভাগশেষের যাত্রাপথ (আগের ভাগশেষ ফিরে এলেই চক্র তৈরি হয়!)</text>
+      <g id="remNodes"></g>
+      <g id="divFx"></g>
+      <text id="divSvgSub" x="300" y="116" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700"></text>
+    </svg>
+
     <div id="divOut" class="div-log"></div>
     <div id="divRes" class="box good" style="margin-top:10px"></div>
   </div>
 </section>
 
 <section>
-  <span class="step-badge">🧪 পাতা ৩ · 2 এবং 5 নিয়ম পরীক্ষাগার</span>
-  <h2>ভাগ না করেই বলে দাও সসীম নাকি আবৃত্ত!</h2>
-  <p>কোনো লঘিষ্ঠ ভগ্নাংশের হরকে মৌলিক উৎপাদকে বিশ্লেষণ করলে যদি কেবল <b>2 এবং/অথবা 5</b> থাকে, তবে তা <b>সসীম</b>; আর 3, 7, 11, 13, 37... থাকলে তা <b>আবৃত্ত</b> হবে!</p>
+  <span class="step-badge">🎮 পাতা ৩ · 2 এবং 5 নিয়ম বাছাই খেলা</span>
+  <h2>ভাগ না করেই বাছাই করো: সসীম নাকি আবৃত্ত?</h2>
+  <p>কোনো <b>লঘিষ্ঠ</b> ভগ্নাংশের হরকে মৌলিক উৎপাদকে বিশ্লেষণ করলে যদি কেবল <b>2 এবং/অথবা 5</b> থাকে, তবে তা <b>সসীম</b>; আর 3, 7, 11, 13, 37... থাকলে তা <b>আবৃত্ত</b>! (সাবধান: একটা ফাঁদ আছে — আগে কাটাকাটি করে দেখো!)</p>
   <div id="sortBox"></div>
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান</span>
-  <h2>ভগ্নাংশ থেকে আবৃত্ত দশমিক নির্ণয়</h2>
+  <span class="step-badge">🧮 পাতা ৪ · স্মৃতি-কার্ড + হাতে-কলমে সমাধান</span>
+  <h2>মনে রাখার ছড়া, ফ্লিপ-কার্ড ও অঙ্ক চর্চা</h2>
+
+  <div class="mn">💡 ছড়া: “হরে কেবল ২ আর ৫ থাকলে ভাগ থামে — অন্য কোনো মৌলিক এলে বিন্দু নামে!”</div>
+
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🕵️</span><b>6 / 15 কি আবৃত্ত দশমিক?</b><br><small>চাপ দিয়ে দেখো (ফাঁদ!)</small></div>
+      <div class="back"><b>না! আগে লঘিষ্ঠ করো:</b> <span class="m">6/15 = 2/5 = 0.4</span> — হরে শুধু 5 থাকায় এটি <b>সসীম দশমিক</b>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">🔴</span><b>কয়টি বিন্দু দিতে হয়?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">১টি অঙ্ক আবৃত্ত হলে ১টি বিন্দু (<span class="m">0.<span class="rep">3</span></span>); ৩ বা বেশি অঙ্ক আবৃত্ত হলে শুধু <b>প্রথম ও শেষ অঙ্কে</b> বিন্দু (<span class="m">2.<span class="rep">5</span>6<span class="rep">7</span></span>)!</div>
+    </div>
+  </div>
+
+  <h3>✍️ ভগ্নাংশ থেকে আবৃত্ত দশমিক নির্ণয়</h3>
   <div id="solve3"></div>
 </section>
 
@@ -90,7 +137,9 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আবৃত্তাংশের অঙ্ক সংখ্যা কেন সর্বদা হর q-এর চেয়ে ছোট?</summary>
-    <p>কোনো সংখ্যাকে <span class="m">q</span> দিয়ে ভাগ করলে অশূন্য ভাগশেষ কেবল <span class="m">1, 2, 3, ..., (q − 1)</span> — এই সর্বোচ্চ <span class="m">(q − 1)</span>টি মান হতে পারে! <b>কবুতর-খোপ নীতি (Pigeonhole Principle)</b> অনুযায়ী সর্বোচ্চ <span class="m">(q − 1)</span> ধাপ পর কোনো না কোনো ভাগশেষ অবশ্যই পুনরাবৃত্তি হবেই — তাই আবৃত্তাংশের দৈর্ঘ্য সর্বদা <span class="m">≤ q − 1</span> (যেমন <span class="m">1/7 = 0.<span class="rep">1</span>4285<span class="rep">7</span></span>-এ দৈর্ঘ্য 6 &lt; 7)!</p>
+    <div class="bridge-body">
+      <p>কোনো সংখ্যাকে <span class="m">q</span> দিয়ে ভাগ করলে অশূন্য ভাগশেষ কেবল <span class="m">1, 2, 3, ..., (q − 1)</span> — এই সর্বোচ্চ <span class="m">(q − 1)</span>টি মান হতে পারে! <b>কবুতর-খোপ নীতি (Pigeonhole Principle)</b> অনুযায়ী সর্বোচ্চ <span class="m">(q − 1)</span> ধাপ পর কোনো না কোনো ভাগশেষ অবশ্যই পুনরাবৃত্তি হবেই — তাই আবৃত্তাংশের দৈর্ঘ্য সর্বদা <span class="m">≤ q − 1</span> (যেমন <span class="m">1/7 = 0.<span class="rep">1</span>4285<span class="rep">7</span></span>-এ দৈর্ঘ্য 6 &lt; 7)!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -101,18 +150,54 @@
       🌟 <b>আদর্শ উত্তর:</b> না! একাধিক অঙ্ক আবৃত্ত হলে কেবল <b>প্রথম ও শেষ অঙ্কের</b> ওপর পৌনঃপুনিক বিন্দু দিতে হয়। তাই <span class="m">3.124124... = 3.<span class="rep">1</span>2<span class="rep">4</span></span> লিখতে হবে!
     </div>
   </div>
+
+  <div class="coach">
+    <div class="coach-face">🪄</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৪-এ আমরা উল্টো জাদু শিখব — অসীম আবৃত্ত দশমিকের লেজ কেটে আর <b>99..00..</b> হর-মেশিন বানিয়ে ৩ সেকেন্ডে সাধারণ ভগ্নাংশে ফিরিয়ে আনব!
+    </div>
+  </div>
 </section>
 
 </main>
 <script>
-L.init({ id: 'l3', title: 'দশমিক ভগ্নাংশ ও সাধারণ → আবৃত্ত', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৩ (পৃ. ৫–৭)', color: '#0f766e', maxStars: 4, next: 'lesson-04-recurring-to-fraction.html' });
+L.init({ id: 'l3', title: 'দশমিক ভগ্নাংশ ও সাধারণ → আবৃত্ত', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৩ (পৃ. ৫–৭)', color: '#0f766e', maxStars: 5, next: 'lesson-04-recurring-to-fraction.html' });
 
-/* Live Long Division Engine */
-function runDivision(num, den) {
+/* Page 1: Locked Prediction Gate */
+let p3Done = false;
+function ansP3(ok) {
+  if (p3Done) return;
+  p3Done = true;
+  const a = document.getElementById('p3A'), b = document.getElementById('p3B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p3Out'), '✅ দারুণ! 25 = 5² — হরে কেবল 5 থাকায় 7/25 = 28/100 = <b>0.28</b> (সসীম দশমিক)! পাতা ২-এ গিয়ে ভাগযন্ত্রে যাচাই করো।', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p3Out'), '❌ বিজোড় হলেও 25 = 5 × 5! হরে কেবল 2 বা 5 থাকায় 7/25 = <b>0.28</b> — ভাগ নিঃশেষে মিলে সসীম দশমিক হয়!', 'warn');
+  }
+}
+document.getElementById('p3A').onclick = () => ansP3(true);
+document.getElementById('p3B').onclick = () => ansP3(false);
+
+/* Page 2: Live Long Division Engine + SVG Remainder Cycle + L.mission */
+const divHud = L.mission(document.getElementById('divMission'), [
+  { id: 'mixed', text: 'মিশ্র পৌনঃপুনিক (যেমন 23/6 বা 1/6) চালিয়ে অনাবৃত্ত + আবৃত্ত দুই অংশ দেখো' },
+  { id: 'pure', text: 'বিশুদ্ধ পৌনঃপুনিক (যেমন 3/11 বা 95/37) চালিয়ে ভাগশেষের চক্র ধরো' },
+  { id: 'term', text: 'সসীম দশমিক (7/25) চালিয়ে দেখো ভাগশেষ 0 হয়ে ভাগ থেমে যায়' }
+], 'mission3', 'ভাগযন্ত্র জয়!');
+
+const svgNS = 'http://www.w3.org/2000/svg';
+const remNodes = document.getElementById('remNodes');
+const divFx = document.getElementById('divFx');
+
+function runDivision(num, den, fromClick) {
   const whole = Math.floor(num / den);
   let rem = num % den;
   const seen = new Map();
   const digits = [];
+  const rems = [rem];
   const lines = [`ভাগের শুরু: ${num} ÷ ${den} → পূর্ণ ভাগফল = ${whole}, প্রথম ভাগশেষ = ${rem}`];
   let repStart = -1;
   while (rem !== 0) {
@@ -126,10 +211,53 @@ function runDivision(num, den) {
     const q = Math.floor(cur / den);
     const nextRem = cur % den;
     digits.push(q);
+    rems.push(nextRem);
     lines.push(`ধাপ ${L.BN(digits.length)}: ${cur} ÷ ${den} = <b>${q}</b> (ভাগশেষ ${nextRem})`);
     rem = nextRem;
   }
   document.getElementById('divOut').innerHTML = lines.join('<br>');
+
+  /* Draw Remainder Cycle SVG */
+  remNodes.innerHTML = '';
+  const count = rems.length;
+  const stepX = Math.min(115, 500 / Math.max(count - 1, 1));
+  const startX = 300 - ((count - 1) * stepX) / 2;
+  rems.forEach((r, idx) => {
+    const x = startX + idx * stepX;
+    const isHit = repStart !== -1 && (idx === repStart || idx === count - 1);
+    const isZero = r === 0;
+    if (idx > 0) {
+      const px = startX + (idx - 1) * stepX;
+      const ln = document.createElementNS(svgNS, 'line');
+      ln.setAttribute('x1', px + 20); ln.setAttribute('y1', 64); ln.setAttribute('x2', x - 20); ln.setAttribute('y2', 64);
+      ln.setAttribute('stroke', '#64748b'); ln.setAttribute('stroke-width', '2.4');
+      remNodes.append(ln);
+    }
+    const c = document.createElementNS(svgNS, 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', 64); c.setAttribute('r', isHit || isZero ? 20 : 17);
+    c.setAttribute('fill', isZero ? '#16a34a' : (isHit ? '#f59e0b' : '#0f766e'));
+    c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '2.5');
+    const t = document.createElementNS(svgNS, 'text');
+    t.setAttribute('x', x); t.setAttribute('y', 69); t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', '#fff'); t.setAttribute('font-size', '13'); t.setAttribute('font-weight', '800');
+    t.textContent = String(r);
+    remNodes.append(c, t);
+  });
+  if (repStart !== -1) {
+    const x1 = startX + (count - 1) * stepX, x2 = startX + repStart * stepX;
+    const arc = document.createElementNS(svgNS, 'path');
+    arc.setAttribute('d', `M ${x1} 44 Q ${(x1 + x2) / 2} 14 ${x2} 44`);
+    arc.setAttribute('fill', 'none'); arc.setAttribute('stroke', '#d97706'); arc.setAttribute('stroke-width', '2.6');
+    arc.setAttribute('stroke-dasharray', '6 4');
+    remNodes.append(arc);
+    document.getElementById('divSvgSub').textContent = `🔁 ভাগশেষ ${rems[repStart]} ফিরে আসায় চক্র বন্ধ হলো — আবৃত্ত দৈর্ঘ্য = ${L.BN(digits.length - repStart)}`;
+    if (fromClick && L.M) L.M.burst(divFx, x1, 64, '#f59e0b', 10);
+  } else {
+    const lastX = startX + (count - 1) * stepX;
+    document.getElementById('divSvgSub').textContent = '✅ ভাগশেষ 0! ভাগ নিঃশেষে মিলে গেছে — এটি সসীম দশমিক!';
+    if (fromClick && L.M) L.M.burst(divFx, lastX, 64, '#16a34a', 12);
+  }
+
   let pretty = '';
   if (repStart === -1) {
     pretty = `${whole}.${digits.join('')}`;
@@ -144,47 +272,52 @@ function runDivision(num, den) {
   const kind = repStart === -1 ? 'সসীম দশমিক' : (repStart === 0 ? 'বিশুদ্ধ পৌনঃপুনিক ভগ্নাংশ' : 'মিশ্র পৌনঃপুনিক ভগ্নাংশ');
   document.getElementById('divRes').innerHTML =
     `✅ ফলাফল: <span class="m" style="font-size:1.15rem">${num}/${den} = ${pretty}</span> · ধরন: <b>${kind}</b> (আবৃত্ত অঙ্ক সংখ্যা = ${L.BN(repStart === -1 ? 0 : digits.length - repStart)} &lt; হর ${L.BN(den)})`;
+
+  if (fromClick) {
+    if (repStart === -1) divHud.complete('term');
+    else if (repStart === 0) divHud.complete('pure');
+    else divHud.complete('mixed');
+  }
 }
 
-let seenDiv = new Set(['23/6']);
 document.querySelectorAll('#divBtns .pill-btn').forEach(b => {
   b.onclick = () => {
     L.pop();
     document.querySelectorAll('#divBtns .pill-btn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
-    runDivision(+b.dataset.n, +b.dataset.d);
-    seenDiv.add(b.dataset.n + '/' + b.dataset.d);
-    if (seenDiv.size === 4) L.star('divlab', 'দীর্ঘ ভাগ মেশিন যাচাই করেছ!');
+    runDivision(+b.dataset.n, +b.dataset.d, true);
   };
 });
-runDivision(23, 6);
+runDivision(23, 6, false);
 
-/* Sort: Terminating vs Recurring */
+/* Page 3: Fixed & Upgraded L.sort (Terminating vs Recurring) */
 L.sort(document.getElementById('sortBox'), {
-  key: 'sort3',
-  label: 'সসীম বনাম আবৃত্ত বাছাই!',
-  bins: [
-    ['fin', '✅ সসীম দশমিক (হরে শুধু 2 বা 5)', '#16a34a'],
-    ['rec', '🔁 আবৃত্ত দশমিক (অন্য মৌলিক গুণনীয়ক)', '#0284c7']
+  buckets: [
+    ['fin', '✅ সসীম দশমিক<br><small>লঘিষ্ঠ হরে শুধু 2 বা 5</small>', '#16a34a'],
+    ['rec', '🔁 আবৃত্ত দশমিক<br><small>অন্য মৌলিক গুণনীয়ক আছে</small>', '#0284c7']
   ],
   items: [
-    ['3 / 8  (হর = 2³)', 'fin'],
-    ['7 / 25  (হর = 5²)', 'fin'],
-    ['11 / 20  (হর = 2²×5)', 'fin'],
-    ['1 / 6  (হর = 2×3)', 'rec'],
-    ['7 / 11  (হর = 11)', 'rec'],
-    ['95 / 37  (হর = 37)', 'rec']
-  ]
+    ['3 / 8  (হর = 2³)', 'fin', '8 = 2³ — হরে কেবল 2 আছে, তাই 3/8 = 0.375 (সসীম)!', '8-এর মৌলিক উৎপাদক শুধু 2!'],
+    ['7 / 25  (হর = 5²)', 'fin', '25 = 5² — হরে কেবল 5 আছে, তাই 7/25 = 0.28 (সসীম)!', '25 = 5 × 5, শুধু 5!'],
+    ['11 / 20  (হর = 2²×5)', 'fin', '20 = 2²×5 — কেবল 2 ও 5 থাকায় 11/20 = 0.55 (সসীম)!', '20-এ 2 ও 5 ছাড়া কিছু নেই।'],
+    ['6 / 15  (আগে লঘিষ্ঠ করো!)', 'fin', 'ফাঁদ জিতেছ! 6/15 = 2/5 = 0.4 — লঘিষ্ঠ হরে শুধু 5!', 'সাবধান! আগে 3 দিয়ে কাটাকাটি করে লঘিষ্ঠ আকারে নাও!'],
+    ['1 / 6  (হর = 2×3)', 'rec', 'হরে 3 থাকায় 1/6 = 0.16̇ (আবৃত্ত)!', '6 = 2 × 3 — হরে 3 রয়ে গেছে!'],
+    ['7 / 11  (হর = 11)', 'rec', 'হরে 11 থাকায় 7/11 = 0.6̇3̇ (আবৃত্ত)!', '11 মৌলিক সংখ্যা (2 বা 5 নয়)।'],
+    ['95 / 37  (হর = 37)', 'rec', 'হরে 37 থাকায় 95/37 = 2.5̇67̇ (আবৃত্ত)!', '37 তো 2 বা 5 নয়!'],
+    ['5 / 14  (হর = 2×7)', 'rec', 'হরে 7 থাকায় ভাগ শেষ হবে না — আবৃত্ত!', '14 = 2 × 7 — হরে 7 আছে!']
+  ],
+  key: 'sort3',
+  starLabel: 'সসীম-আবৃত্ত বাছাই জয়!'
 });
 
-/* Solve */
+/* Page 4: Solve */
 L.solve(document.getElementById('solve3'), [
   { q: '3 / 11-কে আবৃত্ত দশমিকে প্রকাশ করলে আবৃত্তাংশে কয়টি অঙ্ক থাকে? (0.2̇7̇)', ans: 2, work: '3/11 = 0.2727... = 0.2̇7̇; আবৃত্তাংশে ২টি অঙ্ক (2 ও 7)।', hint: '0.2727... বারবার কয়টি অঙ্ক আসছে?' },
   { q: '1 / 6 = 0.1666... — এখানে দশমিকের পর অনাবৃত্ত অঙ্ক কয়টি?', ans: 1, work: '0.16̇-এ দশমিকের পর 1 অনাবৃত্ত (১টি) এবং 6 আবৃত্ত (১টি)। তাই এটি মিশ্র পৌনঃপুনিক।', hint: '6-এর আগে দশমিকের পর কয়টি অঙ্ক পুনরাবৃত্তি হয়নি?' },
   { q: '3 2/9 = 29/9-কে দশমিকে লিখলে 3.222... হয় — এর প্রথম ২ দশমিক স্থান পর্যন্ত মান কত? (3.22)', ans: 3.22, tol: 0.005, work: '29 ÷ 9 = 3.222... = 3.2̇।', hint: '2 ÷ 9 = 0.222...' }
 ], 'solve3', 'দশমিক বিশ্লেষণ!');
 
-/* Quiz */
+/* Page 5: Quiz */
 L.quiz(document.getElementById('q3'), [
   [
     '4.2351̇12̇ — এটি কোন ধরনের আবৃত্ত দশমিক ভগ্নাংশ?',
