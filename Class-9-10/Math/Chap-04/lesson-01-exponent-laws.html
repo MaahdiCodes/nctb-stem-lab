@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1248,13 +1308,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1807,7 +1871,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1836,6 +1948,22 @@ const L = (() => {
 <section>
   <span class="step-badge">⚡ পাতা ১ · সূচকের ৫টি মূল বিধি, a⁰ = 1 ও ঋণাত্মক সূচক (পৃ. ৭৬–৭৮)</span>
   <h2>ভিত্তি এক হলে গুণ মানে ঘাতের যোগ, ভাগ মানে ঘাতের বিয়োগ!</h2>
+
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> অধ্যায় ৪-এ স্বাগতম! আজ আমরা সূচকের স্লাইডার ল্যাবে ঋণাত্মক ও শূন্য ঘাতের জাদু চোখে দেখব, <b>(2⁻¹ + 5⁻¹)⁻¹</b> ফাঁদটা ধরব, আর সূচক সূত্র জোড়া খেলা খেলব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (অনুশীলনী ৪.১-এর ৩ নং ফাঁদ!):</b> <span class="m">(2⁻¹ + 5⁻¹)⁻¹</span>-এর সঠিক মান কোনটি?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p1A">✅ 10/7 — আগে 1/2 + 1/5 = 7/10 করে তারপর উল্টাতে হবে!</button>
+      <button class="pred-btn" id="p1B">❌ 7 — মাইনাস মাইনাস কেটে 2 + 5 = 7 হবে</button>
+    </div>
+    <div class="box" id="p1Out" hidden style="margin-top:8px"></div>
+  </div>
   <p>একই সংখ্যা <span class="m">a</span>-কে <span class="m">n</span> বার গুণ করলে লিখি <b><span class="m">aⁿ</span></b> — এখানে <span class="m">a</span> হলো <b>ভিত্তি (base)</b> এবং <span class="m">n</span> হলো <b>সূচক বা ঘাত (exponent/index)</b>।</p>
 
   <div class="rule-box">
@@ -1847,6 +1975,8 @@ const L = (() => {
     • <b>ঋণাত্মক সূচক:</b> <b><span class="m">a⁻ⁿ = 1 / aⁿ</span></b> (<span class="m">a ≠ 0</span>) — মাইনাস ঘাত মানেই উল্টে নিচে চলে যাওয়া!<br>
     • <b>n-তম মূল (পৃ. ৭৯):</b> <b><span class="m">ⁿ√a = a^(1/n)</span></b> (যেমন <span class="m">√5 = 5^(1/2)</span>, <span class="m">∛5 = 5^(1/3)</span>)
   </div>
+
+  <div id="expMission"></div>
 
   <div class="lab-stage">
     <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#9d174d">🔬 সূচক স্লাইডার ল্যাব: ঘাত <span class="m">m</span> ও <span class="m">n</span> বদলে <span class="m">2ᵐ × 2ⁿ</span>, <span class="m">2ᵐ ÷ 2ⁿ</span> এবং <span class="m">2⁰</span> দেখো!</p>
@@ -1878,6 +2008,8 @@ const L = (() => {
   <h2>মৌলিক ভিত্তিতে ভাঙো — তারপর এক সেকেন্ডে সরল করো!</h2>
   <p>বড় সংখ্যা যেমন <span class="m">4, 8, 9, 16, 125</span> দেখলেই আগে <b>মৌলিক ভিত্তি</b> (<span class="m">2, 3, 5</span>)-এ ভেঙে ফেলো! অনুশীলনী ৪.১-এর প্রতিটি গুরুত্বপূর্ণ সরল ধাপে ধাপে দেখো:</p>
 
+  <div id="expMission"></div>
+
   <div class="lab-stage">
     <div class="erow" id="simRow">
       <button class="ebtn on" data-i="0">অনু. ১: (7³×7⁻³)/(3×3⁻⁴)</button>
@@ -1889,11 +2021,25 @@ const L = (() => {
     </div>
     <div class="step-out" id="simOut"></div>
   </div>
+
+  <h3 style="margin-top:18px">🎮 জোড়া খেলা: সূচকের ৫টি নিয়ম মেলাও!</h3>
+  <div id="match1"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
   <h2>সূচক সরলীকরণ ড্রিল (বইয়ের উত্তর যাচাইকৃত)</h2>
+  <div class="mn">💡 ছড়া: “ভিত্তি এক হলে গুণে ঘাত যোগ, ভাগে ঘাত বিয়োগ — ঋণাত্মক ঘাত মানেই নিচে গিয়ে বসুক!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">⚠️</span><b>a⁰ = 1 কখন সত্য?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">কেবল <b><span class="m">a ≠ 0</span></b> হলে! (যেমন <span class="m">(−5)⁰ = 1</span>, কিন্তু <span class="m">0⁰</span> অসংজ্ঞায়িত!)</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">🌱</span><b>n-তম মূল ⁿ√a-এর সূচক রূপ কী?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><b><span class="m">a^(1/n)</span></b>! যেমন <span class="m">√5 = 5^(1/2)</span> এবং <span class="m">∛5 = 5^(1/3)</span>।</div>
+    </div>
+  </div>
   <div id="solve1"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -1906,15 +2052,24 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভগ্নাংশ ও অমূলদ সূচক</summary>
-    <p>পৃষ্ঠা ৭৬-এ বলা আছে সূচক <span class="m">n</span> মূলদ সংখ্যা (<span class="m">ℚ</span>) হলে <span class="m">a^(p/q) = ᵠ√(aᵖ)</span>। উচ্চতর গণিত ও ক্যালকুলাসে সূচক <span class="m">2^π</span>-এর মতো অমূলদ সংখ্যাও হতে পারে — সেটি সংজ্ঞায়িত হয় <b><span class="m">e^(π ln 2)</span></b> দিয়ে!</p>
+    <div class="bridge-body">
+      <p>পৃষ্ঠা ৭৬-এ বলা আছে সূচক <span class="m">n</span> মূলদ সংখ্যা (<span class="m">ℚ</span>) হলে <span class="m">a^(p/q) = ᵠ√(aᵖ)</span>। উচ্চতর গণিত ও ক্যালকুলাসে সূচক <span class="m">2^π</span>-এর মতো অমূলদ সংখ্যাও হতে পারে — সেটি সংজ্ঞায়িত হয় <b><span class="m">e^(π ln 2)</span></b> দিয়ে!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>অনুশীলনী ৪.১-এর ৩ নং অঙ্কে <span class="m">(2⁻¹ + 5⁻¹)⁻¹</span>-এর মান অনেক শিক্ষার্থী তাড়াহুড়ো করে <span class="m">2 + 5 = 7</span> লিখে ফেলে! এটা কেন ভুল এবং সঠিক উত্তর <b><span class="m">10/7</span></b> কীভাবে আসে?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> সূচকের বণ্টন সূত্র শুধু <b>গুণ ও ভাগের</b> ক্ষেত্রে খাটে, যোগের ক্ষেত্রে নয় (<span class="m">(a+b)⁻¹ ≠ a⁻¹ + b⁻¹</span>)! তাই আগে ভেতরের ভগ্নাংশ দুটি যোগ করতে হবে: <span class="m">1/2 + 1/5 = (5 + 2)/10 = 7/10</span>। তারপর পুরোটিকে উল্টে দিলে <span class="m">(7/10)⁻¹ = <b>10/7</b></span>!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">⚖️</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ২-এ আমরা ভিত্তি সমান করে <b>সূচকীয় সমীকরণ</b> সমাধান করব আর চক্রাকার গুণফল = <b>1</b> প্রমাণগুলো চুটকিতে শিখব!
     </div>
   </div>
 </section>
@@ -1926,9 +2081,34 @@ L.init({
   title: 'সূচকের বিধি, শূন্য-ঋণাত্মক সূচক ও n-তম মূল',
   tag: 'সাধারণ গণিত অধ্যায় ৪ · পাঠ ১ (পৃ. ৭৫–৮০)',
   color: '#db2777',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-02-exponent-proofs-equations.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p1Done = false;
+function ansP1(ok) {
+  if (p1Done) return;
+  p1Done = true;
+  const a = document.getElementById('p1A'), b = document.getElementById('p1B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p1Out'), '✅ দারুণ! যোগের ওপর ঘাত বণ্টন হয় না — আগে 1/2 + 1/5 = 7/10 যোগ করে উল্টে দিলে <b>10/7</b>!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p1Out'), '❌ (a + b)⁻¹ ≠ a⁻¹ + b⁻¹! আগে ভেতরে 1/2 + 1/5 = 7/10 যোগ করে তারপর উল্টাতে হয় ⇒ <b>10/7</b>!', 'warn');
+  }
+}
+document.getElementById('p1A').onclick = () => ansP1(true);
+document.getElementById('p1B').onclick = () => ansP1(false);
+
+/* Page 1: Exponent Mission HUD */
+const expHud = L.mission(document.getElementById('expMission'), [
+  { id: 'zero', text: 'স্লাইডারে <b>m = n</b> বানিয়ে দেখো 2ᵐ ÷ 2ⁿ = 2⁰ = 1 হয়!' },
+  { id: 'neg', text: '<b>m</b> বা <b>n</b> ঋণাত্মক করে ভগ্নাংশ সূচক (1/2ᵏ) দেখো' },
+  { id: 'sim', text: 'পাতা ২-এ <b>অনু. ৭</b> বা <b>অনু. ৮</b> সরলীকরণ দেখে নাও' }
+], 'l1-mission', 'সূচক ল্যাব জয়!');
 
 const slM = document.getElementById('slM'), slN = document.getElementById('slN');
 let slMoves = 0;
@@ -1947,7 +2127,12 @@ function updExp() {
   document.getElementById('powL').textContent = `(2^(${m}))^(${n}) = 2^(${m*n})`;
   document.getElementById('powV').textContent = Math.abs(m * n) <= 10 ? `= ${fmtPow2(m * n)}` : `= 2^(${m*n})`;
 }
-[slM, slN].forEach(s => s.oninput = () => { updExp(); slMoves++; if (slMoves >= 3) L.star('l1-lab', 'সূচক স্লাইডার ল্যাব'); });
+[slM, slN].forEach(s => s.oninput = () => {
+  updExp();
+  const m = +slM.value, n = +slN.value;
+  if (m === n) expHud.complete('zero');
+  if (m < 0 || n < 0) expHud.complete('neg');
+});
 updExp();
 
 const SIMS = [
@@ -1962,8 +2147,26 @@ function showSim(i) {
   document.getElementById('simOut').innerHTML = SIMS[i];
   document.querySelectorAll('#simRow .ebtn').forEach((b, k) => b.classList.toggle('on', k === i));
 }
-document.querySelectorAll('#simRow .ebtn').forEach(b => { b.onclick = () => { showSim(+b.dataset.i); L.pop(); }; });
+document.querySelectorAll('#simRow .ebtn').forEach(b => {
+  b.onclick = () => {
+    const idx = +b.dataset.i;
+    showSim(idx); L.pop();
+    if (idx === 4 || idx === 5) expHud.complete('sim');
+  };
+});
 showSim(0);
+
+/* Page 2B: L.match Exponent Laws */
+L.match(document.getElementById('match1'), {
+  pairs: [
+    ['aᵐ × aⁿ', 'aᵐ⁺ⁿ'],
+    ['a⁰ (a ≠ 0)', '1'],
+    ['a⁻ⁿ (a ≠ 0)', '1 / aⁿ'],
+    ['(aᵐ)ⁿ', 'aᵐⁿ'],
+    ['ⁿ√a', 'a^(1/n)']
+  ],
+  key: 'l1-match'
+});
 
 L.solve(document.getElementById('solve1'), [
   {
@@ -2017,7 +2220,7 @@ L.quiz(document.getElementById('quiz1'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l1-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

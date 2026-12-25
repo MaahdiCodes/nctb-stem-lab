@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1248,13 +1308,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1807,7 +1871,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1834,6 +1946,24 @@ const L = (() => {
 <section>
   <span class="step-badge">🚀 পাতা ১ · সংখ্যার বৈজ্ঞানিক বা আদর্শ রূপ a × 10ⁿ (পৃ. ৮৭, ৯১–৯২)</span>
   <h2>বিশাল আলোর গতি কিংবা ক্ষুদ্র পরমাণু — সবই <span class="m">a × 10ⁿ</span>!</h2>
+
+  <div class="coach">
+    <div class="coach-face">🚀</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> পদার্থবিজ্ঞান ও রসায়নের বিশাল আর অতিক্ষুদ্র সংখ্যাগুলোকে ছোট করে লেখার নামই <b>বৈজ্ঞানিক রূপ (a × 10ⁿ)</b>! আজ আমরা দশমিক-লাফ কনভার্টার চালাব আর বৈধ-অবৈধ বাছাই খেলা খেলব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (বোর্ড নমুনা প্রশ্ন ৩!):</b> <span class="m">0.0225</span> সংখ্যাটির সঠিক বৈজ্ঞানিক রূপ কোনটি?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p5A">✅ 2.25 × 10⁻² (যেখানে 1 ≤ 2.25 &lt; 10!)</button>
+      <button class="pred-btn" id="p5B">❌ 22.5 × 10⁻³ (দশমিক ৩ ঘর ডানে সরালাম)</button>
+    </div>
+    <div class="box" id="p5Out" hidden style="margin-top:8px"></div>
+  </div>
+
+  <div id="sciMission"></div>
   <p>কোনো সংখ্যাকে <b><span class="m">a × 10ⁿ</span></b> আকারে প্রকাশ করলে যেখানে <b><span class="m">1 ≤ a &lt; 10</span></b> এবং <b><span class="m">n ∈ ℤ</span></b> (পূর্ণসংখ্যা), তখন তাকে সংখ্যাটির <b>বৈজ্ঞানিক বা আদর্শ রূপ (Scientific / Standard Form)</b> বলে।</p>
 
   <div class="lab-stage">
@@ -1886,11 +2016,25 @@ const L = (() => {
     </div>
   </div>
   <p><b>দ্রষ্টব্য (পৃ. ৮৭):</b> লগারিদমের ভিত্তি উল্লেখ না থাকলে <b>বীজগণিতীয় রাশির ক্ষেত্রে <span class="m">e</span></b> এবং <b>সংখ্যার ক্ষেত্রে <span class="m">10</span></b> ভিত্তি ধরা হয়।</p>
+
+  <h3 style="margin-top:18px">🎮 বাছাই খেলা: বৈধ বৈজ্ঞানিক রূপ (1 ≤ a &lt; 10) নাকি অবৈধ?</h3>
+  <div id="sort5"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
   <h2>বৈজ্ঞানিক রূপ কনভার্সন ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “বামে সরলে ঘাত ধনাত্মক (+), ডানে সরলে ঋণাত্মক (−) — আর সামনে a থাকবে ১ থেকে ১০-এর মাঝ!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🧪</span><b>নেপিয়ার (ln x) আর ব্রিগস (log x)-এর ভিত্তি কী?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">নেপিয়ারের স্বাভাবিক লগ <b><span class="m">ln x</span></b>-এর ভিত্তি <b><span class="m">e ≈ 2.71828</span></b>; ব্রিগসের সাধারণ লগ <b><span class="m">log x</span></b>-এর ভিত্তি <b>10</b>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">⚠️</span><b>1 × 10⁵ কি বৈধ বৈজ্ঞানিক রূপ?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><b>হ্যাঁ!</b> শর্ত হলো <b><span class="m">1 ≤ a &lt; 10</span></b> — অর্থাৎ <span class="m">a = 1</span> বৈধ, কিন্তু <span class="m">a = 10</span> অবৈধ!</div>
+    </div>
+  </div>
   <div id="solve5"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -1903,15 +2047,24 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: IEEE-754 এবং ক্যালকুলেটরের "E" নোটেশন</summary>
-    <p>সায়েন্টিফিক ক্যালকুলেটর বা Python-এ <code>3.7e-9</code> দেখলে ঘাবড়ে যেও না — ওটা আসলে <code>3.7 × 10⁻⁹</code>! কম্পিউটারের ভেতরে সব দশমিক সংখ্যা (IEEE-754 floating point) ঠিক এই <code>mantissa × base^exponent</code> কাঠামোতেই সংরক্ষিত থাকে!</p>
+    <div class="bridge-body">
+      <p>সায়েন্টিফিক ক্যালকুলেটর বা Python-এ <code>3.7e-9</code> দেখলে ঘাবড়ে যেও না — ওটা আসলে <code>3.7 × 10⁻⁹</code>! কম্পিউটারের ভেতরে সব দশমিক সংখ্যা (IEEE-754 floating point) ঠিক এই <code>mantissa × base^exponent</code> কাঠামোতেই সংরক্ষিত থাকে!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>নমুনা প্রশ্ন ৩-এ <span class="m">0.0225</span> সংখ্যাটিকে <span class="m">22.5 × 10⁻³</span> বা <span class="m">0.225 × 10⁻¹</span> লিখলে মান তো একই থাকে — তবুও সেগুলোকে <b>বৈজ্ঞানিক রূপ</b> বলা যাবে না কেন?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> বৈজ্ঞানিক বা আদর্শ রূপ <span class="m">a × 10ⁿ</span>-এর বাধ্যতামূলক শর্ত হলো <b><span class="m">1 ≤ a &lt; 10</span></b> (দশমিক বিন্দুর বামে ঠিক একটিমাত্র অশূন্য অঙ্ক থাকবে)! <span class="m">22.5</span> দশের চেয়ে বড় এবং <span class="m">0.225</span> একের চেয়ে ছোট — একমাত্র <b><span class="m">2.25 × 10⁻²</span></b> এই শর্ত মানে!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">🎯</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৬-এ আমরা ক্যালকুলেটর ছাড়াই ১ সেকেন্ডে সাধারণ লগের <b>পূর্ণক (Characteristic) ও অংশক (Mantissa)</b> বের করব!
     </div>
   </div>
 </section>
@@ -1923,9 +2076,34 @@ L.init({
   title: 'বৈজ্ঞানিক রূপ (a × 10ⁿ) ও সাধারণ বনাম স্বাভাবিক লগ',
   tag: 'সাধারণ গণিত অধ্যায় ৪ · পাঠ ৫ (পৃ. ৮৭, ৯১–৯২)',
   color: '#0284c7',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-06-characteristic-mantissa.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p5Done = false;
+function ansP5(ok) {
+  if (p5Done) return;
+  p5Done = true;
+  const a = document.getElementById('p5A'), b = document.getElementById('p5B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p5Out'), '✅ দারুণ! 1 ≤ a < 10 মানতে হলে দশমিকের বামে ঠিক ১টি অশূন্য অঙ্ক থাকবে ⇒ <b>2.25 × 10⁻²</b>!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p5Out'), '❌ 22.5 দশের চেয়ে বড়! বৈজ্ঞানিক রূপের শর্ত 1 ≤ a < 10 হওয়ায় সঠিক উত্তর <b>2.25 × 10⁻²</b>।', 'warn');
+  }
+}
+document.getElementById('p5A').onclick = () => ansP5(true);
+document.getElementById('p5B').onclick = () => ansP5(false);
+
+/* Page 1: Scientific Notation Mission HUD */
+const sciHud = L.mission(document.getElementById('sciMission'), [
+  { id: 'h', text: '<b>H-পরমাণু (0.0000000037)</b> দেখে ঋণাত্মক ঘাত −9 বোঝো' },
+  { id: 's2', text: '<b>নমুনা ৩ (0.0225)</b> বা <b>অনু. ৬(গ)</b> চালিয়ে দশমিক ডানে সরানো দেখো' },
+  { id: 's3', text: '<b>অনু. ৬(ক) (6530)</b> চালিয়ে দশমিক বামে সরিয়ে ধনাত্মক ঘাত দেখো' }
+], 'l5-mission', 'বৈজ্ঞানিক রূপ জয়!');
 
 const SCIS = [
   ['300000000', 'দশমিক বিন্দু ৮ ঘর বামে সরল ⇒ ঘাত +8', '3 × 10⁸ মি./সে.'],
@@ -1947,13 +2125,32 @@ document.querySelectorAll('#sciRow .sbtn').forEach(b => {
   b.onclick = () => {
     const i = +b.dataset.i;
     showSci(i);
-    M.spark(document.getElementById('scFx'), 280, 112, { color: '#0284c7', count: 10 });
+    M.burst(document.getElementById('scFx'), 280, 112, { count: 10, colors: ['#0284c7', '#16a34a', '#f59e0b'] });
     L.pop();
-    scTried.add(i);
-    if (scTried.size >= 4) L.star('l5-lab', 'বৈজ্ঞানিক রূপ কনভার্টার');
+    if (i === 1) sciHud.complete('h');
+    else if (i === 2 || i === 4) sciHud.complete('s2');
+    else if (i === 3) sciHud.complete('s3');
   };
 });
 showSci(0);
+
+/* Page 2B: L.sort Valid vs Invalid Scientific Notation */
+L.sort(document.getElementById('sort5'), {
+  buckets: [
+    ['ok', '✅ বৈধ বৈজ্ঞানিক রূপ<br><small>1 ≤ a &lt; 10</small>', '#16a34a'],
+    ['bad', '❌ অবৈধ রূপ<br><small>a &lt; 1 বা a ≥ 10</small>', '#dc2626']
+  ],
+  items: [
+    ['2.25 × 10⁻²', 'ok', '1 ≤ 2.25 < 10 — একদম বৈধ বৈজ্ঞানিক রূপ!', '2.25 কি 1 থেকে 10-এর মধ্যে?'],
+    ['22.5 × 10⁻³', 'bad', '22.5 ≥ 10 — তাই এটি বৈজ্ঞানিক রূপ নয়!', 'দশমিকের আগে ২টি অঙ্ক আছে!'],
+    ['1 × 10⁵', 'ok', 'a = 1 বৈধ (1 ≤ 1 < 10)!', 'শর্তে 1-এর সাথে ≤ আছে!'],
+    ['0.225 × 10⁻¹', 'bad', '0.225 < 1 — দশমিকের আগে অশূন্য অঙ্ক নেই!', '0.225 কি 1-এর চেয়ে ছোট?'],
+    ['6.53 × 10³', 'ok', '1 ≤ 6.53 < 10 — একদম বৈধ!', '6.53-এর মান 1 থেকে 10-এর মধ্যে!'],
+    ['10 × 10⁴', 'bad', 'a = 10 অবৈধ (10 হতে পারে না; 1 × 10⁵ লিখতে হবে)!', 'শর্ত a < 10 — তাই 10 হবে না!']
+  ],
+  key: 'l5-sort',
+  starLabel: 'বৈজ্ঞানিক রূপ বাছাই জয়!'
+});
 
 L.solve(document.getElementById('solve5'), [
   {
@@ -2007,7 +2204,7 @@ L.quiz(document.getElementById('quiz5'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l5-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>
