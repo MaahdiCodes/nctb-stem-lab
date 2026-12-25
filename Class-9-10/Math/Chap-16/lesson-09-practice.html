@@ -1953,8 +1953,18 @@ const L = (() => {
 <body>
 <main>
   <section class="card" id="rapid">
+    <div class="coach">
+      <div class="coach-av">🏆</div>
+      <div><b>পরিমিতি কোচ:</b> দারুণ! তুমি ত্রিভুজ, চতুর্ভুজ, বহুভুজ, বৃত্ত, ঘনবস্তু আর সিলিন্ডার—সবই জিতে পাঠ ৯-এ এসেছ। এবার ৩-মিনিট রিভিশন আর বোর্ডের ফাঁদ-শিকারি চ্যালেঞ্জ জিতে অধ্যায় ১৬-এর সার্টিফিকেট নিয়ে নাও!</div>
+    </div>
     <h2>⚡ ৩-মিনিট বেসিক চেক: পরীক্ষার আগে চটজলদি রিভিশন!</h2>
     <div id="rapidBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>🎯 বোর্ডের ফাঁদ-শিকারি: কোন ভুলে সবচেয়ে বেশি নম্বর কাটা যায়?</h2>
+    <p>পরীক্ষার হলের ৪টি বিখ্যাত পরিমিতি ফাঁদ ও তার সঠিক সমাধান জোড়া মেলাও:</p>
+    <div id="trapMatch"></div>
   </section>
 
   <section class="card">
@@ -2037,7 +2047,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অধ্যায় ১৬ → স্থাপত্য, প্রকৌশল ও ক্যালকুলাস</summary>
-      <p>বাড়ি-ব্রিজের ইট ও লোহার হিসাব, জ্বালানি ট্যাংকের আয়তন, প্যাকেজিং ডিজাইন—সবই অধ্যায় ১৬-এর পরিমিতি! আর যেকোনো অনিয়মিত ৩ডি আকৃতির পৃষ্ঠতল ও আয়তন নির্ণয়ের জন্য বিশ্ববিদ্যালয়ে এই সূত্রগুলোই ইন্টিগ্রাল ক্যালকুলাসে (<span class="m">∬ dA, ∭ dV</span>) পরিণত হয়!</p>
+      <div class="bridge-body">
+        <p>বাড়ি-ব্রিজের ইট ও লোহার হিসাব, জ্বালানি ট্যাংকের আয়তন, প্যাকেজিং ডিজাইন—সবই অধ্যায় ১৬-এর পরিমিতি! আর যেকোনো অনিয়মিত ৩ডি আকৃতির পৃষ্ঠতল ও আয়তন নির্ণয়ের জন্য বিশ্ববিদ্যালয়ে এই সূত্রগুলোই ইন্টিগ্রাল ক্যালকুলাসে (<span class="m">∬ dA, ∭ dV</span>) পরিণত হয়!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2045,9 +2057,14 @@ const L = (() => {
       <p>অধ্যায় ১৬-এর কোন ভিজ্যুয়াল ল্যাবটি (৫-ইন-১ ত্রিভুজ, পিজ্জা বৃত্তকলা, চাকার ঘূর্ণন, ঘনবস্তু আনফোল্ডার, নাকি সিলিন্ডার আনফোল্ডার) তোমার সবচেয়ে বেশি উপকারে এসেছে? এক লাইনে লেখো:</p>
       <textarea id="teachIn" rows="2" placeholder="যেমন: সিলিন্ডারের বক্রতল কেটে 2πrh আয়ত বানানো দেখার পর আর কখনো সূত্র গুলিয়ে যাবে না..."></textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn" id="teachBtn" type="button">✅ সম্পন্ন করো</button>
+        <button class="btn" id="teachBtn" type="button">✅ সম্পন্ন করো ও সার্টিফিকেট নাও</button>
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🎉</div>
+      <div><b>মিশন সম্পন্ন:</b> অধ্যায় ১৬ (পরিমিতি) জয় করেছ! এবার অধ্যায় ১৭ (পরিসংখ্যান)-এ ডেটা, গ্রাফ ও গড়-মধ্যক-প্রচুরক খেলতে যাও!</div>
     </div>
   </section>
 </main>
@@ -2058,7 +2075,7 @@ L.init({
   title: 'অনুশীলনী ১৬.১–১৬.৪ ও বোর্ড সৃজনশীল',
   tag: 'অধ্যায় ১৬ · পাঠ ৯',
   color: '#0d9488',
-  maxStars: 3,
+  maxStars: 4,
   prev: { href: 'lesson-08-cylinder-solids.html', label: 'পাঠ ৮: সিলিন্ডার ও অনু. ১৬.৪' }
 });
 
@@ -2072,6 +2089,17 @@ L.rapidCheck(L.$('#rapidBox'), [
   '<b>ঘনক:</b> সমগ্রতল <span class="m">6a²</span> · আয়তন <span class="m">a³</span> · পৃষ্ঠতলের কর্ণ <span class="m">√2 a</span> · ঘনকের কর্ণ <span class="m">√3 a</span>।',
   '<b>সিলিন্ডার:</b> বক্রতল <span class="m">2πrh</span> · সমগ্রতল <span class="m">2πr(r+h)</span> · আয়তন <span class="m">πr²h</span> · ফাঁপা পাইপ <span class="m">π(R²−r²)h</span>!'
 ], '⚡ অধ্যায় ১৬: ৩-মিনিট বেসিক চেক');
+
+L.match(L.$('#trapMatch'), {
+  pairs: [
+    ['বাগানের ভেতরে চারদিকে w চওড়া পাড়', 'দৈর্ঘ্য L − 2w (L − w নয়!)'],
+    ['বৃত্তের ব্যাস 12 সে.মি. দেওয়া থাকলে', 'আগে ব্যাসার্ধ r = 6 বের করো'],
+    ['ঘনকের মূল কর্ণ বনাম পৃষ্ঠ-কর্ণ', 'মূল কর্ণ √3 a (√2 a নয়!)'],
+    ['সিলিন্ডারের বক্রতল বনাম সমগ্রতল', 'বক্র 2πrh, সমগ্র 2πr(r + h)']
+  ],
+  key: 'l9-match',
+  starLabel: 'পরিমিতি ফাঁদ-শিকারি জয়!'
+});
 
 // Formula matching game
 const FM = [
@@ -2094,7 +2122,7 @@ function showF(){
     rb.className = 'clf-btn'; rb.textContent = '🔄 আবার খেলো';
     rb.onclick = () => { fi = 0; fs = 0; showF(); };
     cBtns.appendChild(rb);
-    if (fs >= 5) L.star('clf', 'পরিমিতি সূত্র চ্যালেঞ্জ জয়!');
+    if (fs >= 5) L.fanfare();
     return;
   }
   const it = FM[fi];
@@ -2197,7 +2225,7 @@ L.$('#teachBtn').addEventListener('click', () => {
     return;
   }
   out.textContent = '🎉 অভিনন্দন! অধ্যায় ১৬ (পরিমিতি) সম্পূর্ণ শেষ হয়েছে!';
-  L.fanfare();
+  L.win('l9-cert', 'অধ্যায় ১৬ পরিমিতি সার্টিফিকেট অর্জন!');
 });
 </script>
 </body>

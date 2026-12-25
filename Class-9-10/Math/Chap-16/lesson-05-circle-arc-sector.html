@@ -1935,12 +1935,27 @@ const L = (() => {
 <body>
 <main>
   <section class="card">
+    <div class="coach">
+      <div class="coach-av">🍕</div>
+      <div><b>পরিমিতি কোচ:</b> বৃত্তচাপ আর বৃত্তকলার সূত্র মুখস্থ করতে হয় না—একটা গোল পিজ্জাকে <span class="m">360°</span> ভাবো, তার থেকে <span class="m">θ°</span> স্লাইস কাটলে কত ভাগ পেলে? ঠিক <span class="m">θ / 360°</span> ভাগ!</div>
+    </div>
+
     <h2>১. পুরো পিজ্জার <span class="m">θ / 360°</span> অংশই হলো বৃত্তচাপ ও বৃত্তকলা! (পৃ. ৩১২–৩১৪)</h2>
     <p>একটি পুরো বৃত্তের কেন্দ্রে কোণ <b><span class="m">360°</span></b>, পুরো সীমানা (পরিধি) <b><span class="m">2πr</span></b>, আর পুরো ক্ষেত্রফল <b><span class="m">πr²</span></b> (যেখানে <span class="m">π ≈ 3.1416</span>)। এবার পিজ্জা থেকে <span class="m">θ°</span> কোণের এক স্লাইস কেটে নিলে:</p>
     <div class="callout">
       • <b>বৃত্তচাপের দৈর্ঘ্য (Arc Length):</b> <span class="m">s = (θ / 360°) × 2πr = <b>πrθ / 180°</b></span><br>
       • <b>বৃত্তকলার ক্ষেত্রফল (Sector Area):</b> <b><span class="m">Area = (θ / 360°) × πr²</span></b><br>
       • <b>মজার শর্টকাট:</b> বৃত্তকলার ক্ষেত্রফল = <b><span class="m">½ r · s</span></b> (ঠিক ত্রিভুজের <span class="m">½ × উচ্চতা × ভূমি</span>-এর মতো!)
+    </div>
+
+    <div class="callout" id="predBox5">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো:</b> একই ব্যাসার্ধের বৃত্তে কেন্দ্রস্থ কোণ <span class="m">60°</span> থেকে দ্বিগুণ করে <span class="m">120°</span> করলে বৃত্তচাপ <span class="m">s</span> ও বৃত্তকলার ক্ষেত্রফল কেমন বদলাবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="1" type="button">দুটোই ঠিক দ্বিগুণ হবে</button>
+        <button class="pred-btn" data-ok="0" type="button">চাপ ২ গুণ, ক্ষেত্রফল ৪ গুণ হবে</button>
+        <button class="pred-btn" data-ok="0" type="button">অপরিবর্তিত থাকবে</button>
+      </div>
+      <div id="predFb5" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
     </div>
   </section>
 
@@ -1962,16 +1977,26 @@ const L = (() => {
       <div class="st"><div class="lb">বৃত্তচাপ (s = πrθ/180)</div><div class="vl" id="oArc">7.82</div></div>
       <div class="st" style="border-color:#0d9488;background:#f0fdfa"><div class="lb">বৃত্তকলার ক্ষেত্রফল</div><div class="vl" id="oArea">31.28</div></div>
     </div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">r এবং θ দুটোই বদলে দেখো (বিশেষ করে ৯০°, ১৮০° ও ৫৬°) ★ পেতে!</p>
+    <div id="mission5" style="margin-top:12px"></div>
   </section>
 
   <section class="card">
-    <h2>৩. বইয়ের উদাহরণ ১৮–২২ (পৃ. ৩১২–৩১৫)</h2>
+    <h2>৩. বইয়ের উদাহরণ ১৮–২২ ও মনে রাখার ছন্দ (পৃ. ৩১২–৩১৫)</h2>
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> "পরিধি <code>2πr</code>, ক্ষেত্রফল <code>πr²</code>;<br>চাপে <code>πrθ/180°</code>, স্লাইসে <code>(θ/360°)πr²</code> বা <code>½rs</code> ভাই!"</div>
     <ul>
       <li><b>উদাহরণ ২০ (ব্যাস ও পরিধির পার্থক্য):</b> <span class="m">2πr − 2r = 90 ⇒ 2r(π − 1) = 90 ⇒ r = 45 / 2.1416 ≈ <b>21.01</b></span> সে.মি.!</li>
       <li><b>উদাহরণ ২২ (চাপ থেকে কোণ):</b> <span class="m">r = 12, s = 14 ⇒ θ = (180 × 14) / (3.1416 × 12) ≈ <b>66.84°</b></span>।</li>
       <li><b>উদাহরণ ২৭ ও অনু. ১৬.৪ প্রশ্ন ১১ (আয়ত/বর্গ + বৃত্তকলা):</b> <span class="m">12 × 10</span> আয়তের সাথে <span class="m">r = 12, θ = 30°</span> বৃত্তকলা জুড়লে মোট ক্ষেত্রফল <span class="m">= 120 + (30/360)π(12²) = 120 + 37.7 = <b>157.7</b></span> বর্গমি.!</li>
     </ul>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 প্রশ্নে ব্যাস <span class="m">d</span> দিলে শিক্ষার্থীরা কী ভুল করে?</div><div class="back"><b>ব্যাসকেই <span class="m">r</span> বসিয়ে দেয়!</b> আগে <span class="m">r = d / 2</span> করে নাও—তবেই পরিধি ও ক্ষেত্রফল সঠিক হবে!</div></div>
+      <div class="flip"><div class="front">🃏 অর্ধবৃত্তের পরিসীমা কি শুধু <span class="m">πr</span>?</div><div class="back"><b>না!</b> বক্রচাপের দৈর্ঘ্য <span class="m">πr</span>, আর পুরো অর্ধবৃত্তের পরিসীমায় ব্যাস <span class="m">2r</span> যোগ হয়ে হয় <span class="m">πr + 2r</span>!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: বৃত্ত, চাপ ও বৃত্তকলার সূত্র মেলাও!</h2>
+    <div id="match5"></div>
   </section>
 
   <section class="card">
@@ -1987,7 +2012,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: রেডিয়ান (Radian) কোণে সূত্র অর্ধেক ছোট!</summary>
-      <p>উচ্চতর গণিত ও পদার্থবিজ্ঞানে কোণকে ডিগ্রির বদলে <b>রেডিয়ান (<span class="m">180° = π</span> রেডিয়ান)</b> এককে মাপলে <span class="m">π / 180°</span> একদম উধাও হয়ে যায়! তখন বৃত্তচাপ হয় শুধু <b><span class="m">s = rθ</span></b>, আর বৃত্তকলার ক্ষেত্রফল হয় শুধু <b><span class="m">½ r²θ</span></b>!</p>
+      <div class="bridge-body">
+        <p>উচ্চতর গণিত ও পদার্থবিজ্ঞানে কোণকে ডিগ্রির বদলে <b>রেডিয়ান (<span class="m">180° = π</span> রেডিয়ান)</b> এককে মাপলে <span class="m">π / 180°</span> একদম উধাও হয়ে যায়! তখন বৃত্তচাপ হয় শুধু <b><span class="m">s = rθ</span></b>, আর বৃত্তকলার ক্ষেত্রফল হয় শুধু <b><span class="m">½ r²θ</span></b>!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -1999,6 +2026,11 @@ const L = (() => {
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
     </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🚲</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৬-এ চাকা গড়িয়ে রাস্তা মাপব, রিং-রোড বানাব আর বৃত্তের ভেতর বর্গ আঁকব!</div>
+    </div>
   </section>
 </main>
 
@@ -2008,14 +2040,38 @@ L.init({
   title: 'বৃত্তের পরিধি, বৃত্তচাপ ও বৃত্তকলা',
   tag: 'অধ্যায় ১৬ · পাঠ ৫',
   color: '#0d9488',
-  maxStars: 4,
+  maxStars: 5,
   prev: { href: 'lesson-04-regular-polygons.html', label: 'পাঠ ৪: সুষম বহুভুজ' },
   next: { href: 'lesson-06-wheels-rings-ex16-3.html', label: 'পাঠ ৬: চাকার ঘূর্ণন ও অনু. ১৬.৩' }
 });
 
+L.$('#predBox5').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox5').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb5');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ দারুণ! চাপ ও বৃত্তকলা দুটোই কোণ θ-এর সরল সমানুপাতিক (θ¹), তাই কোণ দ্বিগুণ হলে দুটোই দ্বিগুণ হয়!'
+      : '💡 ব্যাসার্ধ r স্থির রেখে কোণ θ দ্বিগুণ করলে পিজ্জার স্লাইস ঠিক ২ গুণ বড় হয়—চাপ ও ক্ষেত্রফল দুটোই দ্বিগুণ!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
 const svg = L.$('#secSvg'), slR = L.$('#slR'), slT = L.$('#slT');
 const vR = L.$('#vR'), vT = L.$('#vT');
-const oCirc = L.$('#oCirc'), oArc = L.$('#oArc'), oArea = L.$('#oArea'), hintEl = L.$('#labHint');
+const oCirc = L.$('#oCirc'), oArc = L.$('#oArc'), oArea = L.$('#oArea');
+const m5 = L.mission(L.$('#mission5'), {
+  title: '🎯 ল্যাব মিশন: পিজ্জা বৃত্তকলা স্লাইসার যাচাই করো',
+  key: 'l5-mission',
+  starLabel: 'বৃত্তচাপ ও বৃত্তকলা স্লাইসার আয়ত্ত!',
+  goals: [
+    { id: 'rad', text: 'ব্যাসার্ধ r স্লাইডার বদলে পরিধি ও ক্ষেত্রফলের পরিবর্তন দেখো' },
+    { id: 'half', text: 'কোণ θ বাড়িয়ে অর্ধবৃত্ত বা তার বড় (≥ 180°) স্লাইস বানাও' },
+    { id: 'small', text: 'কোণ θ কমিয়ে সরু স্লাইস (≤ 45°) বানিয়ে ½rs যাচাই করো' }
+  ]
+});
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2025,13 +2081,6 @@ function el(tag, attrs, parent){
 }
 
 const PI = 3.1416;
-let chR = false, chT = false;
-function checkStar(){
-  if (chR && chT) {
-    L.star('lab', 'বৃত্তচাপ ও বৃত্তকলা স্লাইসার আয়ত্ত!');
-    hintEl.textContent = '★ দারুণ! তুমি ব্যাসার্ধ ও কোণ বদলে বৃত্তচাপ ও বৃত্তকলার সম্পর্ক দেখেছ!';
-  }
-}
 
 function drawSec(){
   const r = +slR.value, th = +slT.value;
@@ -2089,9 +2138,25 @@ function drawSec(){
   });
 }
 
-slR.addEventListener('input', () => { chR = true; drawSec(); checkStar(); });
-slT.addEventListener('input', () => { chT = true; drawSec(); checkStar(); });
+slR.addEventListener('input', () => { m5.done('rad'); drawSec(); });
+slT.addEventListener('input', () => {
+  const th = +slT.value;
+  if (th >= 180) m5.done('half');
+  if (th <= 45) m5.done('small');
+  drawSec();
+});
 drawSec();
+
+L.match(L.$('#match5'), {
+  pairs: [
+    ['বৃত্তের পরিধি', '2πr'],
+    ['বৃত্তচাপের দৈর্ঘ্য (s)', 'πrθ / 180°'],
+    ['বৃত্তকলার ক্ষেত্রফল (কোণ θ)', '(θ / 360°) πr²'],
+    ['চাপ s জানলে বৃত্তকলার শর্টকাট', '½ r · s']
+  ],
+  key: 'l5-match',
+  starLabel: 'বৃত্ত ও বৃত্তকলা ম্যাচিং জয়!'
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2148,7 +2213,7 @@ L.$('#teachBtn').addEventListener('click', () => {
   }
   out.innerHTML = '🌟 নিখুঁত! পুরো বৃত্ত কেন্দ্রে <span class="m">360°</span> কোণ ধারণ করে; তাই <span class="m">θ°</span> কোণের বৃত্তকলা হলো পুরো বৃত্তের ঠিক <span class="m">θ / 360°</span> অংশ ⇒ ক্ষেত্রফল <span class="m">(θ/360°)πr²</span>!';
   L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l5-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>
