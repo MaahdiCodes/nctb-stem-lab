@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1245,13 +1305,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1804,7 +1868,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1886,7 +1998,7 @@ const L = (() => {
 
   <div class="stats">
     <div class="stat"><b id="stDone">০ / ৭</b><span>সম্পন্ন পাঠ</span></div>
-    <div class="stat"><b id="stStars">০ / ২৭ ★</b><span>অর্জিত তারা</span></div>
+    <div class="stat"><b id="stStars">০ / ৩৪ ★</b><span>অর্জিত তারা</span></div>
     <div class="stat"><b id="stPct">০%</b><span>অধ্যায়ের অগ্রগতি</span></div>
   </div>
 
@@ -1895,13 +2007,13 @@ const L = (() => {
 
 <script>
 const LESSONS = [
-  { id:'l1', n:'১', href:'lesson-01-ratio-proportion.html', title:'অনুপাত, সমানুপাত ও ক্রমিক সমানুপাত', desc:'পূর্ব-উত্তর রাশি, ad = bc, ক্রমিক সমানুপাত b² = ac ও অনুশীলনী ১১.১ (১–৫)।', tag:'পৃ. ২০৫–২০৭', max:4 },
-  { id:'l2', n:'২', href:'lesson-02-transformations.html', title:'সমানুপাতের ৬টি সোনালি রূপান্তর বিধি', desc:'ব্যস্তকরণ, একান্তরকরণ, যোজন, বিয়োজন, যোজন-বিয়োজন ও সংযোজন বিধির ভিজ্যুয়াল মেশিন।', tag:'পৃ. ২০৭–২০৮', max:4 },
-  { id:'l3', n:'৩', href:'lesson-03-componendo-dividendo.html', title:'যোজন-বিয়োজন দিয়ে সমীকরণ ও প্রমাণ', desc:'বর্গমূল ও ঘনমূলের অঙ্ক এবং x = 4ab/(a+b) ধরনের সেরা বোর্ড প্রমাণ (অনু. ১১.১)।', tag:'অনু. ১১.১ (৮, ১০–১২)', max:4 },
-  { id:'l4', n:'৪', href:'lesson-04-k-method.html', title:'k-পদ্ধতি ও ক্রমিক সমানুপাতের প্রমাণ', desc:'a=dk³, b=dk², c=dk এবং ax=by=cz=k দিয়ে জটিল প্রমাণকে ৩ লাইনে নামানোর ল্যাব।', tag:'উদা. ৪–১১ · অনু. ১১.১', max:4 },
-  { id:'l5', n:'৫', href:'lesson-05-continued-ratio.html', title:'ধারাবাহিক অনুপাত ও সমানুপাতিক ভাগ', desc:'ক:খ:গ:ঘ জোড়া লাগানো, সমানুপাতিক বার-বিভাজক ও অনুশীলনী ১১.২ (৭–১১)।', tag:'পৃ. ২১৭–২২২', max:4 },
-  { id:'l6', n:'৬', href:'lesson-06-word-problems.html', title:'বয়স, শতকরা ক্ষেত্রফল ও বাস্তব সমস্যা', desc:'ক্ষেত্রফলের শতকরা পরিবর্তন সিমুলেটর (+10%→+21%, +20%→+44%) ও অনু. ১১.২ (১২–১৭)।', tag:'উদা. ১৪–১৫ · অনু. ১১.২', max:4 },
-  { id:'l7', n:'৭', href:'lesson-07-practice.html', title:'অনুশীলনী ১১.১–১১.২ ও বোর্ড সৃজনশীল', desc:'⚡ ৩-মিনিট বেসিক চেক, বোর্ড MCQ, অনু. ১১.২ প্রশ্ন ১৮, নমুনা সৃজনশীল ৫ ও ১২ ফ্ল্যাশকার্ড।', tag:'বোর্ড প্রস্তুতি', max:3 }
+  { id:'l1', n:'১', href:'lesson-01-ratio-proportion.html', title:'অনুপাত, সমানুপাত ও ক্রমিক সমানুপাত', desc:'ক্রমিক সমানুপাত মিশন ল্যাব (b² = ac), অনুপাত ম্যাচ গেম ও অনুশীলনী ১১.১ (১–৫)।', tag:'পৃ. ২০৫–২০৭', max:5 },
+  { id:'l2', n:'২', href:'lesson-02-transformations.html', title:'সমানুপাতের ৬টি সোনালি রূপান্তর বিধি', desc:'৬-রূপান্তর মিশন মেশিন ও ব্যস্ত-একান্তর-যোজন-বিয়োজন ম্যাচ গেম।', tag:'পৃ. ২০৭–২০৮', max:5 },
+  { id:'l3', n:'৩', href:'lesson-03-componendo-dividendo.html', title:'যোজন-বিয়োজন দিয়ে সমীকরণ ও প্রমাণ', desc:'বর্গমূল-ঘনমূল স্টুডিও মিশন ও প্রমাণের ধাপ সাজানো গেম (অনু. ১১.১)।', tag:'অনু. ১১.১ (৮, ১০–১২)', max:5 },
+  { id:'l4', n:'৪', href:'lesson-04-k-method.html', title:'k-পদ্ধতি ও ক্রমিক সমানুপাতের প্রমাণ', desc:'k-চেইন ভিজ্যুয়ালাইজার মিশন, প্রমাণ থিয়েটার ও কৌশল ম্যাচ গেম।', tag:'উদা. ৪–১১ · অনু. ১১.১', max:5 },
+  { id:'l5', n:'৫', href:'lesson-05-continued-ratio.html', title:'ধারাবাহিক অনুপাত ও সমানুপাতিক ভাগ', desc:'অনুপাত জোড়া মেশিন মিশন, বার-বিভাজক ল্যাব ও অনুপাত ম্যাচ গেম।', tag:'পৃ. ২১৭–২২২', max:5 },
+  { id:'l6', n:'৬', href:'lesson-06-word-problems.html', title:'বয়স, শতকরা ক্ষেত্রফল ও বাস্তব সমস্যা', desc:'শতকরা ক্ষেত্রফল মিশন সিমুলেটর ও বৃদ্ধি-হ্রাস বাছাই চ্যালেঞ্জ গেম!', tag:'উদা. ১৪–১৫ · অনু. ১১.২', max:5 },
+  { id:'l7', n:'৭', href:'lesson-07-practice.html', title:'অনুশীলনী ১১.১–১১.২ ও বোর্ড সৃজনশীল', desc:'⚡ ৩-মিনিট বেসিক চেক, বোর্ড ফাঁদ ধরার গেম, MCQ, সৃজনশীল ও ১২ ফ্ল্যাশকার্ড।', tag:'বোর্ড প্রস্তুতি', max:4 }
 ];
 
 const pre = (window.NCTB_CHAPTER && window.NCTB_CHAPTER.storagePrefix) || 'nctb:c9-10:math:ch11:';
@@ -1911,17 +2023,20 @@ let doneCount = 0, starCount = 0, maxTotal = 0;
 const pathEl = document.getElementById('lessonPath');
 LESSONS.forEach(ls => {
   maxTotal += ls.max;
-  let earned = 0;
+  let earned = 0, done = false;
   try {
     const raw = localStorage.getItem(pre + ls.id);
     if (raw) {
-      const obj = JSON.parse(raw);
-      earned = Array.isArray(obj.stars) ? obj.stars.length : (obj.stars ? Object.keys(obj.stars).length : 0);
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        earned = arr.filter(x => x !== 'done').length;
+        done = arr.includes('done');
+      }
     }
   } catch (e) {}
   if (earned > ls.max) earned = ls.max;
   starCount += earned;
-  if (earned >= ls.max) doneCount++;
+  if (done || earned >= ls.max) doneCount++;
   const a = document.createElement('a');
   a.className = 'lesson-card';
   a.href = ls.href;
@@ -1933,7 +2048,7 @@ LESSONS.forEach(ls => {
     </div>
     <div class="lesson-right">
       <span class="tag-pill">${ls.tag}</span>
-      <span class="star-pill">${earned ? '★ ' + bn(earned) + ' / ' + bn(ls.max) : '☆ শুরু করো'}</span>
+      <span class="star-pill">${done ? '✅ ' : ''}${earned ? '★ ' + bn(earned) + ' / ' + bn(ls.max) : '☆ শুরু করো'}</span>
     </div>`;
   pathEl.appendChild(a);
 });

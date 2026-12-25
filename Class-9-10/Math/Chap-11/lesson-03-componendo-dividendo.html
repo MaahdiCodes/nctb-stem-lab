@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1245,13 +1305,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1804,7 +1868,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1826,20 +1938,25 @@ const L = (() => {
 <section>
   <span class="tag">পাঠ ৩ · পৃ. ২১০–২১৭ · অনুশীলনী ১১.১ (৮, ১০–১২)</span>
   <h1>যোজন-বিয়োজন দিয়ে সমীকরণ ও প্রমাণ</h1>
+  <div class="coach">
+    <div class="ico">✨</div>
+    <div><b>বর্গমূল-ঘনমূলের ভয়ের দিন শেষ!</b> “যোজন-বিয়োজন → বর্গ বা ঘন → আরেকবার যোজন-বিয়োজন”—এই তিন ধাপের স্যান্ডউইচ শিখলেই অনুশীলনী ১১.১-এর সবচেয়ে বড় প্রমাণগুলো ৩ লাইনে শেষ!</div>
+  </div>
   <p>বোর্ড পরীক্ষার সৃজনশীল (খ) বা (গ)-তে যখনই <span class="m">(A + B)/(A − B)</span> আকারের বিশাল বর্গমূল বা ঘনমূল দেখবে, ভয় পাওয়ার কিছু নেই—একবার <b>যোজন-বিয়োজন</b> চালালেই এক মুহূর্তে <span class="m">B</span> আর <span class="m">A</span> আলাদা হয়ে <span class="m">A / B</span> হয়ে যাবে!</p>
 
-  <div class="predict">
-    <b>🤔 জাদুর অনুমান:</b> <span class="m">(√(1+x) + √(1−x)) / (√(1+x) − √(1−x)) = p/1</span> সমীকরণে একবার যোজন-বিয়োজন প্রয়োগ করলে বামপক্ষের সরল রূপ কী হবে?
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="prSqrt">√(1+x) / √(1−x) (২ ও ২ কেটে!)</button>
-      <button class="btn ghost" id="prAdd">2 / (2x)</button>
+  <div class="callout" id="predBox3">
+    <b>🎯 জাদুর অনুমান (লক হবে!):</b> <span class="m">(√(1+x) + √(1−x)) / (√(1+x) − √(1−x)) = p/1</span> সমীকরণে একবার যোজন-বিয়োজন প্রয়োগ করলে বামপক্ষের সরল রূপ কী হবে?
+    <div class="pred-row">
+      <button class="pred-btn" data-ok="1">√(1+x) / √(1−x) (২ ও ২ কেটে!)</button>
+      <button class="pred-btn" data-ok="0">2 / (2x)</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#4338ca"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#4338ca"></p>
   </div>
 </section>
 
 <section>
   <h2>১. ধাপে ধাপে যোজন-বিয়োজন স্টুডিও (বোর্ডের ৪টি সেরা অঙ্ক)</h2>
+  <div id="l3Mission"></div>
   <div class="cd-tabs" id="cdTabs">
     <button class="c-tab on" data-k="ex6">উদা. ৬ / অনু. ১২: বর্গমূল প্রমাণ</button>
     <button class="c-tab" data-k="q10">উদা. ১১গ / অনু. ১০: x = 4ab/(a+b)</button>
@@ -1860,19 +1977,45 @@ const L = (() => {
 </section>
 
 <section>
-  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫১ উত্তর যাচাইকৃত)</h2>
+  <h2>২. মিনি-গেম: বর্গমূল প্রমাণের ৪ ধাপ সঠিক ক্রমে সাজাও!</h2>
+  <p>উদাহরণ ৬ / অনুশীলনী ১১.১ (প্রশ্ন ১২)-এর প্রমাণটির ৪টি ধাপ ওপর থেকে নিচে সাজিয়ে নাও!</p>
+  <div id="orderBox"></div>
+
+  <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “প্রথমে যোজন-বিয়োজন, পরে বর্গ বা ঘন—তারপর আবার যোজন-বিয়োজনে অঙ্ক একদম ডান!”</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ১: <span class="m">((1+x)/(1−x))⁴ = 81</span> হলে চতুর্থ মূলে কোন ফাঁদে সবাই পড়ে?</div>
+      <div class="back">শুধু <span class="m">+3</span> নয়, <b><span class="m">±3</span></b> দুটোই নিতে হয়! ফলে দুটি সমাধান আসে: <span class="m">x = 1/2</span> এবং <span class="m">x = 2</span>!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">x = 4ab/(a+b)</span> দেখলেই প্রথম কাজ কী?</div>
+      <div class="back">একবার <span class="m">2a</span> দিয়ে ভাগ করে <span class="m">x/(2a)</span>, আরেকবার <span class="m">2b</span> দিয়ে ভাগ করে <span class="m">x/(2b)</span> বানাও—তারপর দুবার যোজন-বিয়োজন করে যোগ = <b><span class="m">2</span></b>!</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ (পৃ. ৩৫১ উত্তর যাচাইকৃত)</h2>
   <div id="solveBox"></div>
   <div id="quizBox" style="margin-top:16px"></div>
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: x = 4ab/(a+b) আসলে হারমোনিক গড় (Harmonic Mean)!</summary>
-    <p>উদাহরণ ১১(গ) এবং অনুশীলনী ১১.১ (প্রশ্ন ১০)-এ যে <span class="m">x = 4ab/(a+b)</span> দেওয়া আছে, তা হলো <span class="m">2a</span> ও <span class="m">2b</span>-এর <b>বিপরীত গড় (Harmonic Mean)</b>! যেকোনো <span class="m">x = 2mn/(m+n)</span>-এর জন্য সর্বদা <b><span class="m">(x+m)/(x−m) + (x+n)/(x−n) = 2</span></b> হয় (যেখানে <span class="m">m ≠ n</span>)!</p>
+    <div class="bridge-body">
+      <p>উদাহরণ ১১(গ) এবং অনুশীলনী ১১.১ (প্রশ্ন ১০)-এ যে <span class="m">x = 4ab/(a+b)</span> দেওয়া আছে, তা হলো <span class="m">2a</span> ও <span class="m">2b</span>-এর <b>বিপরীত গড় (Harmonic Mean)</b>! যেকোনো <span class="m">x = 2mn/(m+n)</span>-এর জন্য সর্বদা <b><span class="m">(x+m)/(x−m) + (x+n)/(x−n) = 2</span></b> হয় (যেখানে <span class="m">m ≠ n</span>)!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে বলে দাও—অনুশীলনী ১১.১, প্রশ্ন ১০-এ <span class="m">x = 4ab/(a+b)</span> থেকে <span class="m">(x+2a)/(x−2a) + (x+2b)/(x−2b) = 2</span> দেখাতে প্রথম ধাপে কী ভাগ করতে হয়?
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">কৌশলটা মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">কৌশলটা মিলিয়ে নাও ও তারা জিতো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">🔗</div>
+    <div><b>যোজন-বিয়োজনের বস হয়ে গেলে!</b> এবার পাঠ ৪-এ সমানুপাতের আরেক জাদু অস্ত্র <b><span class="m">k</span>-পদ্ধতি</b> দিয়ে ৪টি চলককে এক নিমেষে ২টিতে নামিয়ে আনবে!</div>
   </div>
 </section>
 
@@ -1883,18 +2026,37 @@ L.init({
   title: 'যোজন-বিয়োজন দিয়ে সমীকরণ ও প্রমাণ',
   tag: 'অধ্যায় ১১ · পাঠ ৩',
   color: '#4f46e5',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-04-k-method.html'
 });
 
-L.$('#prSqrt').onclick = () => {
-  L.$('#prOut').textContent = 'একদম ঠিক! যোজন-বিয়োজন করলে (2√(1+x)) / (2√(1−x)) = √(1+x)/√(1−x) = (p+1)/(p−1) — তারপর বর্গ করলেই বর্গমূল উধাও!';
-  L.good();
-  L.star('pred', 'যোজন-বিয়োজন অনুমান');
-};
-L.$('#prAdd').onclick = () => {
-  L.$('#prOut').textContent = '2/(2x) আসে দ্বিতীয়বার যোজন-বিয়োজন করার পর (বর্গ করার পর)! প্রথমবারেই আসে √(1+x)/√(1−x)।';
-};
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox3 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম ঠিক! যোজন-বিয়োজন করলে (2√(1+x)) / (2√(1−x)) = √(1+x)/√(1−x) = (p+1)/(p−1) — তারপর বর্গ করলেই বর্গমূল উধাও!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 2/(2x) আসে দ্বিতীয়বার যোজন-বিয়োজন করার পর (বর্গ করার পর)! প্রথমবারেই আসে √(1+x)/√(1−x)।';
+      L.bad();
+    }
+  };
+});
+
+const m3 = L.mission(L.$('#l3Mission'), {
+  title: '🎯 স্টুডিও মিশন: বোর্ডের তিনটি যোজন-বিয়োজন অঙ্ক যাচাই করো',
+  key: 'l3-mission',
+  starLabel: 'যোজন-বিয়োজন স্টুডিও মিশন',
+  goals: [
+    'উদা. ৬ (বর্গমূল প্রমাণ) ধাপ ৪ পর্যন্ত চালিয়ে শেষ করো',
+    '“উদা. ১১গ / অনু. ১০ (x = 4ab/(a+b))” ট্যাব খোলো',
+    'অনু. ১১ (ঘনমূল) বা অনু. ৮(গ) ট্যাবে ধাপ ৪ পর্যন্ত দেখো'
+  ]
+});
 
 const CD = {
   ex6: {
@@ -1937,7 +2099,12 @@ const CD = {
 
 let ck = 'ex6', cs = 0, cSlow = false;
 const chC = M.choreo(() => cSlow);
-const seenC = new Set();
+
+function checkM3() {
+  if (ck === 'ex6' && cs === 3) m3.hit(0);
+  if (ck === 'q10') m3.hit(1);
+  if ((ck === 'q11' || ck === 'q8c') && cs === 3) m3.hit(2);
+}
 
 function renderCD() {
   const obj = CD[ck];
@@ -1953,6 +2120,7 @@ function renderCD() {
   L.$('#cdBox').innerHTML = obj.s.slice(0, cs + 1).map((ln, idx) =>
     `<div class="s-row ${idx === cs ? 'hi' : ''}"><b>ধাপ ${L.BN(idx+1)}:</b> ${ln}</div>`
   ).join('');
+  checkM3();
 }
 
 document.querySelectorAll('#cdTabs .c-tab').forEach(btn => {
@@ -1973,10 +2141,21 @@ L.$('#playC').onclick = () => {
   [1, 2, 3].forEach((k, i) => chC.at((i+1)*800, () => {
     cs = k; renderCD();
     if (k < 3) L.pop();
-    else { L.good(); seenC.add(ck); if (seenC.size >= 2) L.star('cdLab', 'যোজন-বিয়োজন স্টুডিও'); }
+    else L.good();
   }));
 };
 renderCD();
+
+L.order(L.$('#orderBox'), {
+  key: 'l3-order',
+  starLabel: 'যোজন-বিয়োজন প্রমাণ ক্রম',
+  items: [
+    'প্রথমবার যোজন-বিয়োজন: √(1+x) / √(1−x) = (p + 1) / (p − 1)',
+    'উভয় পক্ষকে বর্গ করে বর্গমূল সরানো: (1+x)/(1−x) = (p+1)²/(p−1)²',
+    'দ্বিতীয়বার যোজন-বিয়োজন: 1/x = (p² + 1) / (2p)',
+    'আড়গুণন ও পক্ষান্তর করে চূড়ান্ত প্রমাণ: p² − 2p/x + 1 = 0'
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'সমাধান করো: (1 − √(1 − x)) / (1 + √(1 − x)) = 1/3 হলে x-এর মান ভগ্নাংশে কত? (অনু. ১১.১, প্রশ্ন ৮ক)', ans: '3/4', accept: ['3/4', '0.75'], hint: 'যোজন-বিয়োজন করে পাই 1 / (−√(1−x)) = 4/(−2) ⇒ √(1−x) = 1/2 ⇒ 1 − x = 1/4 ⇒ x = 3/4!' },
@@ -2006,7 +2185,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>২ ধাপে কৌশল:</b> <span class="m">x = 4ab/(a+b)</span>-কে প্রথমে <span class="m">2a</span> দিয়ে ভাগ করে <span class="m">x/(2a) = 2b/(a+b)</span> বানিয়ে যোজন-বিয়োজন করো, এরপর <span class="m">2b</span> দিয়ে ভাগ করে <span class="m">x/(2b) = 2a/(a+b)</span> বানিয়ে যোজন-বিয়োজন করো—দুটো যোগ করলেই <span class="m">2(b−a)/(b−a) = <b>2</b></span>!';
-  L.good();
+  L.win('l3-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

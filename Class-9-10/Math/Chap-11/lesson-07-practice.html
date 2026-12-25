@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1245,13 +1305,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1804,7 +1868,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1822,10 +1934,10 @@ const L = (() => {
     transition: transform .15s, border-color .15s, background .15s;
   }
   .fc:hover { transform: translateY(-2px); border-color: #4f46e5; }
-  .fc.flip { background: #eef2ff; border-color: #4f46e5; }
+  .fc.flipped { background: #eef2ff; border-color: #4f46e5; }
   .fc .q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
   .fc .a { font-size: 14.5px; color: #312e81; display: none; margin-top: 6px; }
-  .fc.flip .a { display: block; }
+  .fc.flipped .a { display: block; }
   .fc .hint-tap { font-size: 12px; color: var(--muted); margin-top: 8px; }
   .clue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin: 12px 0; }
   .cl-btn {
@@ -1845,12 +1957,22 @@ const L = (() => {
 <section id="rapid">
   <span class="tag">পাঠ ৭ · পৃ. ২১৬–২২৩ · বোর্ড প্রস্তুতি</span>
   <h1>অনুশীলনী ১১.১–১১.২ ও বোর্ড সৃজনশীল</h1>
-  <p>এসএসসি বীজগণিত অংশে অধ্যায় ১১ থেকে প্রায় প্রতি বছরই একটি আকর্ষণীয় সৃজনশীল প্রশ্ন আসে! নিচে ৩-মিনিট বেসিক চেক, কৌশল বাছাইকারী, সব অফিসিয়াল MCQ, সৃজনশীল এবং ১২টি ফ্ল্যাশকার্ড দিয়ে চূড়ান্ত প্রস্তুতি নাও।</p>
+  <div class="coach">
+    <div class="ico">🏆</div>
+    <div><b>বোর্ড সৃজনশীল জয়ের চূড়ান্ত রাউন্ড!</b> ৩-মিনিট বেসিক চেক, ৫টি বোর্ড ফাঁদ ধরার গেম আর সব অফিসিয়াল MCQ ও সৃজনশীল শেষ করে অধ্যায় ১১ মাস্টার ব্যাজ জিতে নাও!</div>
+  </div>
+  <p>এসএসসি বীজগণিত অংশে অধ্যায় ১১ থেকে প্রায় প্রতি বছরই একটি আকর্ষণীয় সৃজনশীল প্রশ্ন আসে! নিচে ৩-মিনিট বেসিক চেক, বোর্ড ফাঁদ ধরার গেম, কৌশল বাছাইকারী, সব অফিসিয়াল MCQ, সৃজনশীল এবং ১২টি ফ্ল্যাশকার্ড দিয়ে চূড়ান্ত প্রস্তুতি নাও।</p>
   <div id="rapidBox"></div>
 </section>
 
 <section>
-  <h2>১. কোন অঙ্কে কোন কৌশল? (১-সেকেন্ড ক্লু বাছাইকারী)</h2>
+  <h2>১. বোর্ড পরীক্ষার ৫টি কমন ফাঁদ বনাম সঠিক সমাধান (মিনি-গেম!)</h2>
+  <p>পরীক্ষার হলে অধ্যায় ১১-এর যে ৫টি জায়গায় সবচেয়ে বেশি ভুল হয়, তার সঠিক সমাধান মিলিয়ে নাও!</p>
+  <div id="trapMatch"></div>
+</section>
+
+<section>
+  <h2>২. কোন অঙ্কে কোন কৌশল? (১-সেকেন্ড ক্লু বাছাইকারী)</h2>
   <div class="clue-grid" id="clGrid"></div>
   <div class="cl-out" id="clOut">যেকোনো একটি পরীক্ষার ধরনে ক্লিক করো...</div>
 </section>
@@ -1905,13 +2027,20 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 অধ্যায় ১১ বোর্ড পরীক্ষার গোল্ডেন টিপস</summary>
-    <p>১) যেকোনো রূপান্তর (ব্যস্তকরণ, একান্তরকরণ, যোজন-বিয়োজন) করার সময় ডান পাশে তৃতীয় বন্ধনীতে নাম লিখে দাও। ২) `কতগুণ বৃদ্ধি পাবে` বনাম `কতগুণ হবে`—MCQ-তে শব্দটা দুবার পড়ে উত্তর দাও! ৩) সমানুপাতিক ভাগে সব অংশের যোগফল মূল রাশির সমান কি না মিলিয়ে নাও।</p>
+    <div class="bridge-body">
+      <p>১) যেকোনো রূপান্তর (ব্যস্তকরণ, একান্তরকরণ, যোজন-বিয়োজন) করার সময় ডান পাশে তৃতীয় বন্ধনীতে নাম লিখে দাও। ২) <b>“কতগুণ বৃদ্ধি পাবে”</b> বনাম <b>“কতগুণ হবে”</b>—MCQ-তে শব্দটা দুবার পড়ে উত্তর দাও! ৩) সমানুপাতিক ভাগে সব অংশের যোগফল মূল রাশির সমান কি না মিলিয়ে নাও।</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> সমানুপাতের ৬টি রূপান্তর বিধির নাম ও সূত্র এক নিঃশ্বাসে বলে ফেলো!
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">৬টি বিধি মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">৬টি বিধি মিলিয়ে অধ্যায় ১১ সার্টিফিকেট নাও 🏆</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">🎉</div>
+    <div><b>অভিনন্দন, অধ্যায় ১১ মাস্টার!</b> যোজন-বিয়োজন, <span class="m">k</span>-পদ্ধতি, ধারাবাহিক অনুপাত আর শতকরা ক্ষেত্রফল—সব এখন তোমার হাতের মুঠোয়! হাবে ফিরে ৩৪ তারার স্কোর দেখে নাও।</div>
   </div>
 </section>
 
@@ -1922,7 +2051,7 @@ L.init({
   title: 'অনুশীলনী ১১.১–১১.২ ও বোর্ড সৃজনশীল',
   tag: 'অধ্যায় ১১ · অনুশীলন',
   color: '#4f46e5',
-  maxStars: 3,
+  maxStars: 4,
   next: 'index.html'
 });
 
@@ -1937,6 +2066,19 @@ L.rapidCheck(L.$('#rapidBox'), [
   '<b>সতর্কতা:</b> বর্গের বাহু দ্বিগুণ হলে মোট ক্ষেত্রফল <b>৪ গুণ</b> হয়, আর <b>বৃদ্ধি পায় ৩ গুণ</b> (<span class="m">4a² − a² = 3a²</span>)!'
 ], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ১১ (অনুপাত ও সমানুপাত)');
 
+/* Board Trap-Catcher Match */
+L.match(L.$('#trapMatch'), {
+  key: 'l7-match',
+  starLabel: 'বোর্ড ফাঁদ ধরার গেম',
+  pairs: [
+    ['বর্গের বাহু দ্বিগুণ হলে ক্ষেত্রফল “কতগুণ বৃদ্ধি”?', '3 গুণ বৃদ্ধি (মোট হয় 4 গুণ, বৃদ্ধি = 4 − 1 = 3)'],
+    ['b, a, c ক্রমিক সমানুপাতী (ক্রমের ফাঁদ!)', 'মাঝের রাশি a, তাই a² = bc (b² = ac নয়!)'],
+    ['আয়তের দৈর্ঘ্য +10% ও প্রস্থ −10%', '0% নয়, 1% হ্রাস পায় (1.1 × 0.9 = 0.99)'],
+    ['((1+x)/(1−x))⁴ = 81 এর বাস্তব মূল', 'শুধু +3 নয়, ±3 নিতে হয় ⇒ x = 1/2 ও 2'],
+    ['ভগ্নাংশ অনুপাত 2/3 : 4/5 : 5/6 সরলীকরণ', 'হরগুলোর লসাগু 30 দিয়ে গুণ ⇒ 20 : 24 : 25']
+  ]
+});
+
 /* Clue Picker */
 const CL = [
   ['লবে (A+B) ও হরে (A−B) বর্গমূল/ঘনমূল', '👉 <b>যোজন-বিয়োজন → বর্গ/ঘন → আবার যোজন-বিয়োজন!</b>'],
@@ -1946,8 +2088,8 @@ const CL = [
   ['দুটি জমির দৈর্ঘ্য p:q ও প্রস্থ r:s অনুপাতে', '👉 ক্ষেত্রফলের অনুপাত সরাসরি <b>(p×r) : (q×s)</b>!'],
   ['আয়তের দৈর্ঘ্য x% ও প্রস্থ y% পরিবর্তন', '👉 ক্ষেত্রফলের শতকরা পরিবর্তন = <b>(x + y + xy/100)%</b>!']
 ];
-const cg = L.$('#clGrid'), co = L.$('#clOut'), seenCl = new Set();
-CL.forEach(([q, a], i) => {
+const cg = L.$('#clGrid'), co = L.$('#clOut');
+CL.forEach(([q, a]) => {
   const b = document.createElement('button');
   b.className = 'cl-btn';
   b.textContent = q;
@@ -1955,8 +2097,7 @@ CL.forEach(([q, a], i) => {
     cg.querySelectorAll('.cl-btn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     co.innerHTML = a;
-    seenCl.add(i);
-    if (seenCl.size >= 4) L.star('clues', 'কৌশল বাছাইকারী ল্যাব');
+    L.pop();
   };
   cg.appendChild(b);
 });
@@ -2022,13 +2163,13 @@ CARDS.forEach(([q, a]) => {
   const d = document.createElement('div');
   d.className = 'fc';
   d.innerHTML = `<div class="q">${q}</div><div class="a">${a}</div><div class="hint-tap">👆 উত্তর দেখতে ক্লিক করো</div>`;
-  d.onclick = () => { d.classList.toggle('flip'); L.pop(); };
+  d.onclick = () => { d.classList.toggle('flipped'); L.pop(); };
   fcWrap.appendChild(d);
 });
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>৬টি বিধি:</b> (১) ব্যস্তকরণ <span class="m">b/a=d/c</span> · (২) একান্তরকরণ <span class="m">a/c=b/d</span> · (৩) যোজন <span class="m">(a+b)/b=(c+d)/d</span> · (৪) বিয়োজন <span class="m">(a−b)/b=(c−d)/d</span> · (৫) যোজন-বিয়োজন <span class="m">(a+b)/(a−b)=(c+d)/(c−d)</span> · (৬) সংযোজন <span class="m">(a+c+e)/(b+d+f)=k</span>!';
-  L.good();
+  L.win('l7-cert', 'অধ্যায় ১১ মাস্টার!');
 };
 </script>
 </body>
