@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: বৃত্ত অঙ্কন — সম্পাদ্য ৫–৮ ও স্পর্শকের দৈর্ঘ্য — উচ্চতর গণিত অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; align-items: center; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #dcfce7; border-color: #16a34a; color: #166534;
+  }
+  .step-bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+  .out-bar {
+    background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Hind Siliguri', sans-serif; color: #166534; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">⭕</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> বৃত্ত আঁকার সব সম্পাদ্যের পেছনে লুকিয়ে আছে মাত্র <b>একটিই রহস্য—বৃত্তের কেন্দ্র (<span class="m">O</span>) কোথায় থাকবে?</b> কেন্দ্র বের করে ফেললেই কম্পাসের কাঁটা বসিয়ে এক ঘূর্ণনে বৃত্ত শেষ!</div>
+    </div>
+
+    <h2>১. বৃত্তের কেন্দ্র খোঁজার ৪টি জ্যামিতিক নিয়ম (সম্পাদ্য ৫–৮, পৃ. ৮৯–৯৩)</h2>
+    <div class="callout">
+      • <b>সম্পাদ্য ৫ (২ বিন্দু <span class="m">A, B</span> + কেন্দ্র রেখা <span class="m">PQ</span>-এর ওপর):</b> <span class="m">AB</span>-এর <b>লম্বদ্বিখণ্ডক</b> ও <span class="m">PQ</span>-এর ছেদবিন্দুই কেন্দ্র <span class="m">O</span>!<br>
+      • <b>সম্পাদ্য ৬ (২ বিন্দু <span class="m">A, B</span> + নির্দিষ্ট ব্যাসার্ধ <span class="m">r</span>):</b> <span class="m">A</span> ও <span class="m">B</span>-কে কেন্দ্র করে <span class="m">r</span> ব্যাসার্ধে দুই পাশে বৃত্তচাপ কেটে কেন্দ্র <span class="m">P</span> ও <span class="m">Q</span> (মোট <b>২টি বৃত্ত</b>!) পাওয়া যায়!<br>
+      • <b>সম্পাদ্য ৭ (নির্দিষ্ট বৃত্তকে <span class="m">P</span> বিন্দুতে স্পর্শ + বহিঃস্থ বিন্দু <span class="m">Q</span> দিয়ে যায়):</b> বর্ধিত ব্যাসার্ধ <span class="m">CP</span> এবং <span class="m">PQ</span>-এর <b>লম্বদ্বিখণ্ডকের</b> ছেদবিন্দুই কেন্দ্র <span class="m">O</span>! (সৃজনশীল ৫-গ ও অনু. ৪ প্র. ১৩-গ!)<br>
+      • <b>সম্পাদ্য ৮ (রেখা <span class="m">AB</span>-কে <span class="m">A</span> বিন্দুতে স্পর্শ + বহিঃস্থ বিন্দু <span class="m">P</span> দিয়ে যায়):</b> <span class="m">A</span> বিন্দুতে অঙ্কিত লম্ব <span class="m">AC</span> এবং <span class="m">AP</span>-এর <b>লম্বদ্বিখণ্ডকের</b> ছেদবিন্দুই কেন্দ্র <span class="m">O</span>!<br>
+      • <b>উদাহরণ ৩ (বহিঃস্থ বিন্দু <span class="m">P</span> থেকে স্পর্শক):</b> <span class="m">OP</span>-এর মধ্যবিন্দু <span class="m">M</span>-কে কেন্দ্র করে বৃত্ত আঁকলে ছেদবিন্দু <span class="m">Q, R</span>; স্পর্শকের দৈর্ঘ্য <b><span class="m">PQ = PR = √(OP² − r²)</span></b>!
+    </div>
+
+    <div class="callout" id="predBox3">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (অনুশীলনী ৪ প্রশ্ন ১৪-গ, পৃ. ৯৪):</b> <span class="m">3</span> সে.মি. ব্যাসার্ধের বৃত্তের কেন্দ্র <span class="m">O</span> থেকে <span class="m">5</span> সে.মি. দূরে অবস্থিত বিন্দু <span class="m">T</span> থেকে বৃত্তে অঙ্কিত <b>স্পর্শকদ্বয়ের দৈর্ঘ্যের সমষ্টি</b> কত সে.মি.?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">4 সে.মি.</button>
+        <button class="pred-btn" data-ok="1" type="button">8 সে.মি. (প্রতিটি √(5²−3²) = 4, তাই দুটির সমষ্টি 4 + 4 = 8!)</button>
+        <button class="pred-btn" data-ok="0" type="button">10 সে.মি.</button>
+      </div>
+      <div id="predFb3" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ধীরগতির বৃত্ত অঙ্কন থিয়েটার (সম্পাদ্য ৫, ৭, ৮ ও উদাহরণ ৩)</h2>
+    <p>বৃত্ত সম্পাদ্য বেছে নিয়ে <b>▶ অ্যানিমেশন</b> চালিয়ে দেখো কীভাবে দুটি জ্যামিতিক রেখার ছেদবিন্দু ঠিক বৃত্তের কেন্দ্র <span class="m">O</span> (বা স্পর্শবিন্দু <span class="m">Q, R</span>) চিহ্নিত করে!</p>
+
+    <div class="mode-bar" id="cTabs">
+      <button class="mbtn on" data-c="c5" type="button">⭕ সম্পাদ্য ৫ (২ বিন্দু + কেন্দ্র PQ-এ)</button>
+      <button class="mbtn" data-c="c7" type="button">🎯 সম্পাদ্য ৭ (বৃত্ত স্পর্শ + Q বিন্দু)</button>
+      <button class="mbtn" data-c="c8" type="button">📏 সম্পাদ্য ৮ (রেখা স্পর্শ + P বিন্দু)</button>
+      <button class="mbtn" data-c="tan" type="button">⚡ উদাহরণ ৩ (বহিঃস্থ স্পর্শক)</button>
+      <button class="mbtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="cSvg" viewBox="0 0 680 272" width="100%" aria-label="বৃত্ত অঙ্কন ও স্পর্শক থিয়েটার"></svg>
+    </div>
+
+    <div class="step-bar">
+      <button class="btn" id="playBtn" type="button">▶ অ্যানিমেশন চালাও</button>
+      <button class="btn ghost" id="nextBtn" type="button">⏭️ পরের ধাপ</button>
+      <button class="btn ghost" id="rstBtn" type="button">🔄 প্রথম থেকে</button>
+    </div>
+
+    <div class="out-bar" id="cOut">ধাপ ১: প্রদত্ত দুই বিন্দু A ও B যোগ করি এবং প্রদত্ত সরলরেখা PQ আঁকি।</div>
+    <div id="mission3" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>বৃত্তের কেন্দ্র খোঁজার ছন্দ:</b> "দুই বিন্দুর লম্বদ্বিখণ্ডক, স্পর্শবিন্দুতে লম্ব/ব্যাসার্ধ টানো;<br>দুই রেখার ছেদবিন্দুতেই কেন্দ্র <code>O</code> নিশ্চিত জানো!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 ৩টি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে (<span class="m">r₁, r₂, r₃</span>) কেন্দ্রত্রয়ের ত্রিভুজের পরিসীমা কত? (নমুনা MCQ ১!)</div><div class="back">তিন বাহু <span class="m">(r₁+r₂), (r₂+r₃), (r₃+r₁)</span> ⇒ পরিসীমা = <b><span class="m">2(r₁ + r₂ + r₃)</span></b>! (যেমন <span class="m">2(3.5+4.5+5.5) = <b>27</b></span> সে.মি.!)</div></div>
+      <div class="flip"><div class="front">🃏 উদাহরণ ৩-এ <span class="m">OM</span> ব্যাসার্ধের বৃত্ত কেন স্পর্শবিন্দু <span class="m">Q, R</span> দেয়?</div><div class="back">কারণ <span class="m">OP</span> ব্যাসের ওপর অর্ধবৃত্তস্থ কোণ <b><span class="m">∠OQP = 90°</span></b> ⇒ ব্যাসার্ধ <span class="m">OQ ⊥ PQ</span> ⇒ <span class="m">PQ</span> নিখুঁত স্পর্শক!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: সম্পাদ্য ৫–৮-এর কেন্দ্রের অবস্থান মেলাও!</h2>
+    <div id="match3"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (নমুনা MCQ ১, উদাহরণ ৩ ও অনুশীলনী ৪ প্রশ্ন ১৪)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: বৃত্ত অঙ্কন ও স্পর্শক</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অ্যাপোলোনিয়াসের বৃত্ত অঙ্কন সমস্যা!</summary>
+      <div class="bridge-body">
+        <p>সম্পাদ্য ৫–৮ এবং অনুশীলনী ৪ প্রশ্ন ৮–১০ হলো বিখ্যাত গ্রিক গণিতবিদ অ্যাপোলোনিয়াসের (খ্রিষ্টপূর্ব ২০০) <b>“Problem of Apollonius”</b>-এর বিশেষ রূপ: প্রদত্ত বিন্দু, সরলরেখা এবং বৃত্তকে স্পর্শ করে এমন নতুন বৃত্ত অঙ্কন করা—যা আজও কম্পিউটার-এইডেড ডিজাইন (CAD) ও রোবট পাথ প্ল্যানিংয়ে ব্যবহৃত হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: সম্পাদ্য ৭-এ কেন্দ্র <span class="m">O</span> কেন বর্ধিত <span class="m">CP</span> রেখার ওপরই থাকে?</h3>
+      <p>দুটি বৃত্ত পরস্পরকে <span class="m">P</span> বিন্দুতে স্পর্শ করলে কেন তাদের কেন্দ্র <span class="m">C, O</span> এবং স্পর্শবিন্দু <span class="m">P</span> একই সরলরেখায় থাকে? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: দুটি বৃত্ত পরস্পরকে স্পর্শ করলে তাদের কেন্দ্রদ্বয় ও স্পর্শবিন্দু সমরেখ হয়, তাই নতুন বৃত্তের কেন্দ্র অবশ্যই CP রেখার ওপর থাকবে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🏆</div>
+      <div><b>ফাইনাল মিশন:</b> পাঠ ৪-এ থাকছে ⚡ ৩-মিনিট বেসিক চেক, বোর্ডের ফাঁদ-শিকারি চ্যালেঞ্জ, সব বোর্ড MCQ ও ৩টি পূর্ণ সৃজনশীল!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'বৃত্ত অঙ্কন: সম্পাদ্য ৫–৮ ও স্পর্শকের দৈর্ঘ্য',
+  tag: 'উচ্চতর গণিত · অধ্যায় ৪ · পাঠ ৩',
+  color: '#16a34a',
+  maxStars: 5,
+  prev: { href: 'lesson-02-triangle-const-3-4.html', label: 'পাঠ ২: সম্পাদ্য ৩ ও ৪' },
+  next: { href: 'lesson-04-practice.html', label: 'পাঠ ৪: অনুশীলনী ৪ ও বোর্ড সৃজনশীল' }
+});
+
+L.$('#predBox3').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox3').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb3');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! প্রতিটি স্পর্শকের দৈর্ঘ্য = √(5² − 3²) = 4 সে.মি. ⇒ দুটি স্পর্শকের সমষ্টি = 4 + 4 = 8 সে.মি.!'
+      : '💡 সাবধান! প্রশ্নে “স্পর্শকদ্বয়ের দৈর্ঘ্যের সমষ্টি” চেয়েছে: প্রতিটি 4 সে.মি. হওয়ায় সমষ্টি = 4 + 4 = 8 সে.মি.!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#cSvg'), out = L.$('#cOut'), slowBtn = L.$('#slowBtn');
+const m3 = L.mission(L.$('#mission3'), {
+  title: '🎯 ল্যাব মিশন: বৃত্ত অঙ্কন ও স্পর্শক থিয়েটার পরীক্ষা করো',
+  key: 'l3-mission',
+  starLabel: 'বৃত্ত অঙ্কন ও স্পর্শক থিয়েটার আয়ত্ত!',
+  goals: [
+    { id: 'c7', text: 'সম্পাদ্য ৭ (বৃত্ত স্পর্শ + Q বিন্দু) চালিয়ে কেন্দ্র O বের করো' },
+    { id: 'c8', text: 'সম্পাদ্য ৮ (রেখা স্পর্শ + P বিন্দু) চালিয়ে কেন্দ্র O বের করো' },
+    { id: 'tan', text: 'উদাহরণ ৩ (বহিঃস্থ স্পর্শক) চালিয়ে PQ ও PR স্পর্শক দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let cur = 'c5', step = 1, isSlow = false;
+const ch = M.choreo(() => isSlow);
+
+const STEPS = {
+  c5: [
+    'ধাপ ১: প্রদত্ত বিন্দু A, B যোগ করি এবং প্রদত্ত সরলরেখা PQ দেখি।',
+    'ধাপ ২: AB রেখাংশের লম্বদ্বিখণ্ডক CD আঁকি (যা PQ-কে O বিন্দুতে ছেদ করে)।',
+    'ধাপ ৩: O-কে কেন্দ্র করে OA (= OB) ব্যাসার্ধ নিয়ে বৃত্ত আঁকি ⇒ উদ্দিষ্ট বৃত্ত ✓'
+  ],
+  c7: [
+    'ধাপ ১: C কেন্দ্রিক বৃত্তের ওপর স্পর্শবিন্দু P ও বহিঃস্থ বিন্দু Q চিহ্নিত করে PQ যোগ করি।',
+    'ধাপ ২: CP যোগ করে বর্ধিত করি এবং PQ-এর লম্বদ্বিখণ্ডক আঁকি—তাদের ছেদবিন্দুই কেন্দ্র O!',
+    'ধাপ ৩: O-কে কেন্দ্র করে OP (= OQ) ব্যাসার্ধে বৃত্ত আঁকি ⇒ P-তে স্পর্শ ও Q-গামী বৃত্ত ✓'
+  ],
+  c8: [
+    'ধাপ ১: প্রদত্ত রেখা AB-এর A বিন্দুতে লম্ব AC আঁকি এবং প্রদত্ত বিন্দু P-এর সাথে AP যোগ করি।',
+    'ধাপ ২: AP-এর লম্বদ্বিখণ্ডক QR আঁকি যা লম্ব AC-কে O বিন্দুতে ছেদ করে (OA = OP)!',
+    'ধাপ ৩: O-কে কেন্দ্র করে OA ব্যাসার্ধে বৃত্ত আঁকি ⇒ AB-কে A-তে স্পর্শ ও P-গামী বৃত্ত ✓'
+  ],
+  tan: [
+    'ধাপ ১: O কেন্দ্রিক বৃত্ত (r) এবং বহিঃস্থ বিন্দু P যোগ করে OP-এর মধ্যবিন্দু M বের করি।',
+    'ধাপ ২: M-কে কেন্দ্র করে OM ব্যাসার্ধের বৃত্ত আঁকি যা মূল বৃত্তকে Q ও R বিন্দুতে কাটে!',
+    'ধাপ ৩: P, Q ও P, R যোগ করি ⇒ PQ ও PR নির্ণেয় স্পর্শক (∠OQP = 90°, PQ = √(OP²−r²)) ✓'
+  ]
+};
+
+function drawConst(){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 272, rx: 14, fill: '#f8fafc' }, svg);
+  if (cur === 'c7' && step === 3) m3.done('c7');
+  if (cur === 'c8' && step === 3) m3.done('c8');
+  if (cur === 'tan' && step === 3) m3.done('tan');
+
+  if (cur === 'c5') {
+    const A = { x: 265, y: 182 }, B = { x: 415, y: 182 }, O = { x: 340, y: 120 };
+    const R = Math.hypot(A.x - O.x, A.y - O.y);
+    el('line', { x1: 185, y1: 148, x2: 495, y2: 92, stroke: '#0284c7', 'stroke-width': 2.2 }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#0f172a', 'stroke-width': 2.2 }, svg);
+    if (step >= 2) {
+      el('line', { x1: 340, y1: 28, x2: 340, y2: 245, stroke: '#e11d48', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+      el('circle', { cx: O.x, cy: O.y, r: 5, fill: '#e11d48' }, svg);
+      const to = el('text', { x: O.x + 14, y: O.y - 6, 'font-size': 14, 'font-weight': 700, fill: '#e11d48' }, svg);
+      to.textContent = 'O (কেন্দ্র)';
+    }
+    if (step >= 3) {
+      el('circle', { cx: O.x, cy: O.y, r: R, fill: 'rgba(22,163,74,0.12)', stroke: '#15803d', 'stroke-width': 3 }, svg);
+    }
+    [{p:A,l:'A',dx:-14,dy:6},{p:B,l:'B',dx:14,dy:6}].forEach(o => {
+      el('circle', { cx: o.p.x, cy: o.p.y, r: 4.5, fill: '#0f172a' }, svg);
+      const t = el('text', { x: o.p.x+o.dx, y: o.p.y+o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+  } else if (cur === 'c7') {
+    const C = { x: 235, y: 138 }, r1 = 76, P = { x: C.x + r1, y: 138 }, O = { x: 386, y: 138 }, r2 = 75;
+    const Q = { x: O.x + r2*Math.cos(40*Math.PI/180), y: O.y + r2*Math.sin(40*Math.PI/180) };
+    el('circle', { cx: C.x, cy: C.y, r: r1, fill: '#fff', stroke: '#0284c7', 'stroke-width': 2.4 }, svg);
+    el('line', { x1: P.x, y1: P.y, x2: Q.x, y2: Q.y, stroke: '#475569', 'stroke-width': 1.8 }, svg);
+    if (step >= 2) {
+      el('line', { x1: C.x, y1: C.y, x2: 485, y2: 138, stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+      // Perpendicular bisector of PQ passes through O and midPQ
+      const mx = (P.x+Q.x)/2, my = (P.y+Q.y)/2;
+      el('line', { x1: mx - 60*(Q.y-P.y)/100, y1: my + 60*(Q.x-P.x)/100, x2: mx + 120*(Q.y-P.y)/100, y2: my - 120*(Q.x-P.x)/100, stroke: '#e11d48', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+      el('circle', { cx: O.x, cy: O.y, r: 5, fill: '#e11d48' }, svg);
+      const to = el('text', { x: O.x, y: O.y - 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#e11d48' }, svg);
+      to.textContent = 'O';
+    }
+    if (step >= 3) {
+      el('circle', { cx: O.x, cy: O.y, r: r2, fill: 'rgba(22,163,74,0.14)', stroke: '#15803d', 'stroke-width': 3 }, svg);
+    }
+    [{p:C,l:'C',dx:-12,dy:4},{p:P,l:'P',dx:-10,dy:-10},{p:Q,l:'Q',dx:14,dy:6}].forEach(o => {
+      el('circle', { cx: o.p.x, cy: o.p.y, r: 4.5, fill: '#0f172a' }, svg);
+      const t = el('text', { x: o.p.x+o.dx, y: o.p.y+o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+  } else if (cur === 'c8') {
+    const A = { x: 320, y: 222 }, O = { x: 320, y: 132 }, R = 90;
+    const P = { x: O.x + R*Math.cos(-25*Math.PI/180), y: O.y + R*Math.sin(-25*Math.PI/180) };
+    el('line', { x1: 180, y1: A.y, x2: 490, y2: A.y, stroke: '#0f172a', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: A.x, y2: 26, stroke: '#0284c7', 'stroke-width': 2.2 }, svg);
+    el('line', { x1: A.x, y1: A.y, x2: P.x, y2: P.y, stroke: '#475569', 'stroke-width': 1.8 }, svg);
+    if (step >= 2) {
+      const mx = (A.x+P.x)/2, my = (A.y+P.y)/2;
+      el('line', { x1: mx - 110, y1: my - 72, x2: mx + 100, y2: my + 65, stroke: '#e11d48', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+      el('circle', { cx: O.x, cy: O.y, r: 5, fill: '#e11d48' }, svg);
+      const to = el('text', { x: O.x - 16, y: O.y, 'font-size': 14, 'font-weight': 700, fill: '#e11d48' }, svg);
+      to.textContent = 'O';
+    }
+    if (step >= 3) {
+      el('circle', { cx: O.x, cy: O.y, r: R, fill: 'rgba(22,163,74,0.14)', stroke: '#15803d', 'stroke-width': 3 }, svg);
+    }
+    [{p:A,l:'A',dx:0,dy:20},{p:P,l:'P',dx:14,dy:-4}].forEach(o => {
+      el('circle', { cx: o.p.x, cy: o.p.y, r: 4.5, fill: '#0f172a' }, svg);
+      const t = el('text', { x: o.p.x+o.dx, y: o.p.y+o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+  } else {
+    // Example 3: Circle(O, r=60), P at dist 180 left, M midpoint (rM = 90)
+    const O = { x: 430, y: 138 }, r = 64, P = { x: 210, y: 138 }, Mpt = { x: 320, y: 138 }, rM = 110;
+    // Tangent points Q, R: cos(theta) = r / 220 -> x = O.x - r*r/220
+    const dx = (r * r) / 220, dy = Math.sqrt(r*r - dx*dx);
+    const Q = { x: O.x - dx, y: O.y - dy }, Rpt = { x: O.x - dx, y: O.y + dy };
+    el('circle', { cx: O.x, cy: O.y, r, fill: '#fff', stroke: '#0284c7', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: P.x, y1: P.y, x2: O.x, y2: O.y, stroke: '#475569', 'stroke-width': 2 }, svg);
+    el('circle', { cx: Mpt.x, cy: Mpt.y, r: 4.5, fill: '#7c3aed' }, svg);
+    if (step >= 2) {
+      el('circle', { cx: Mpt.x, cy: Mpt.y, r: rM, fill: 'none', stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+      [Q, Rpt].forEach(p => el('circle', { cx: p.x, cy: p.y, r: 5, fill: '#e11d48' }, svg));
+    }
+    if (step >= 3) {
+      el('line', { x1: P.x, y1: P.y, x2: Q.x, y2: Q.y, stroke: '#15803d', 'stroke-width': 3.2 }, svg);
+      el('line', { x1: P.x, y1: P.y, x2: Rpt.x, y2: Rpt.y, stroke: '#15803d', 'stroke-width': 3.2 }, svg);
+      el('line', { x1: O.x, y1: O.y, x2: Q.x, y2: Q.y, stroke: '#e11d48', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }, svg);
+    }
+    [{p:P,l:'P',dx:-14,dy:4},{p:Mpt,l:'M',dx:0,dy:20},{p:O,l:'O',dx:14,dy:4},{p:Q,l:'Q',dx:-6,dy:-12},{p:Rpt,l:'R',dx:-6,dy:18}].forEach(o => {
+      if ((o.l === 'Q' || o.l === 'R') && step < 2) return;
+      const t = el('text', { x: o.p.x+o.dx, y: o.p.y+o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+  }
+  out.textContent = STEPS[cur][step - 1];
+}
+
+function playAnim(){
+  ch.clear();
+  step = 1; drawConst();
+  ch.at(1000, () => { step = 2; drawConst(); L.pop(); });
+  ch.at(2000, () => { step = 3; drawConst(); L.good(); });
+}
+
+L.$('#cTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b || b.id === 'slowBtn') return;
+  L.$('#cTabs').querySelectorAll('.mbtn[data-c]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  ch.clear(); cur = b.dataset.c; step = 1;
+  L.pop(); drawConst();
+});
+slowBtn.addEventListener('click', () => {
+  isSlow = !isSlow;
+  slowBtn.classList.toggle('on', isSlow);
+  slowBtn.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+  L.pop();
+});
+L.$('#playBtn').addEventListener('click', playAnim);
+L.$('#nextBtn').addEventListener('click', () => { ch.clear(); step = step < 3 ? step + 1 : 1; L.pop(); drawConst(); });
+L.$('#rstBtn').addEventListener('click', () => { ch.clear(); step = 1; L.pop(); drawConst(); });
+drawConst();
+
+L.match(L.$('#match3'), {
+  pairs: [
+    ['সম্পাদ্য ৫ (২ বিন্দু + রেখা PQ)', 'AB-এর লম্বদ্বিখণ্ডক ∩ PQ'],
+    ['সম্পাদ্য ৬ (২ বিন্দু + ব্যাসার্ধ r)', 'A ও B হতে r চাপে ২টি কেন্দ্র P, Q'],
+    ['সম্পাদ্য ৭ (বৃত্ত স্পর্শ P + বিন্দু Q)', 'বর্ধিত ব্যাসার্ধ CP ∩ PQ-এর লম্বদ্বিখণ্ডক'],
+    ['সম্পাদ্য ৮ (রেখা স্পর্শ A + বিন্দু P)', 'A বিন্দুতে লম্ব ∩ AP-এর লম্বদ্বিখণ্ডক']
+  ],
+  key: 'l3-match',
+  starLabel: 'বৃত্তের কেন্দ্র-সন্ধান ম্যাচিং জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> নমুনা প্রশ্ন ১ (পৃ. ৯৪): <span class="m">3.5, 4.5</span> ও <span class="m">5.5</span> সে.মি. ব্যাসার্ধের তিনটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে কেন্দ্রত্রয় দ্বারা উৎপন্ন ত্রিভুজের পরিসীমা কত সে.মি.?',
+    ans: 27,
+    hint: 'পরিসীমা = (3.5+4.5) + (4.5+5.5) + (5.5+3.5) = 2(3.5 + 4.5 + 5.5) = 2 × 13.5!',
+    exp: '2 × 13.5 = 27 সে.মি.!'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ৪ প্রশ্ন ১৪(গ): <span class="m">3</span> সে.মি. ব্যাসার্ধের বৃত্তের কেন্দ্র থেকে <span class="m">5</span> সে.মি. দূরের বিন্দু <span class="m">T</span> থেকে অঙ্কিত দুটি স্পর্শকের দৈর্ঘ্যের সমষ্টি কত সে.মি.?',
+    ans: 8,
+    hint: 'একটি স্পর্শক = √(5² − 3²) = 4 সে.মি. ⇒ দুটি স্পর্শকের সমষ্টি = 4 + 4!',
+    exp: '4 + 4 = 8 সে.মি.!'
+  },
+  {
+    q: '<b>৩.</b> পৃষ্ঠা ৯৩ কাজ (ক): <span class="m">5, 12, 13</span> সে.মি. বাহুবিশিষ্ট সমকোণী ত্রিভুজের অন্তর্বৃত্তের ব্যাসার্ধ <span class="m">r</span> কত সে.মি.?',
+    ans: 2,
+    hint: 'সমকোণী ত্রিভুজে অন্তর্ব্যাসার্ধ r = (a + b − c)/2 = (5 + 12 − 13)/2 (অথবা ক্ষেত্রফল/অর্ধপরিসীমা = 30/15)!',
+    exp: 'r = 30 / 15 = 2 সে.মি.!'
+  }
+], 'solve', 'বৃত্ত অঙ্কন ও স্পর্শক দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'উদাহরণ ৩ (পৃ. ৯২–৯৩): <span class="m">2</span> সে.মি. ব্যাসার্ধবিশিষ্ট বৃত্তের কেন্দ্র থেকে <span class="m">5</span> সে.মি. দূরে কোনো বিন্দু হতে অঙ্কিত প্রতিটি স্পর্শকের দৈর্ঘ্য প্রায় কত সে.মি.?',
+    ['4.6 সে.মি. (√21 ≈ 4.58)', '3.0 সে.মি.', '7.0 সে.মি.', '5.4 সে.মি.'],
+    'সঠিক! PQ = √(5² − 2²) = √(25 − 4) = √21 ≈ 4.58 ≈ 4.6 সে.মি. (পৃ. ৯৩ যাচাইকৃত)!',
+    'পিথাগোরাস প্রয়োগ করো: √(5² − 2²) = √21!'
+  ],
+  [
+    'সম্পাদ্য ৬: দুটি নির্দিষ্ট বিন্দু <span class="m">A, B</span> (<span class="m">AB = 6</span> সে.মি.) দিয়ে যায় এমন <span class="m">5</span> সে.মি. ব্যাসার্ধের সর্বোচ্চ কয়টি বৃত্ত আঁকা যাবে?',
+    ['2টি', '1টি', 'অসংখ্য', '0টি'],
+    'সঠিক! AB-এর দুই পাশে ২টি কেন্দ্র P ও Q পাওয়া যায়—তাই মোট ২টি বৃত্ত আঁকা যাবে!',
+    'পৃষ্ঠা ৯০-এর চিত্রটি মনে করো—AB-এর ওপরে একটি এবং নিচে একটি!'
+  ],
+  [
+    'অনুশীলনী ৪ প্রশ্ন ১২: বৃত্তের জ্যা <span class="m">AB</span>-এর বিন্দু <span class="m">P</span> দিয়ে অপর জ্যা <span class="m">CD</span> আঁকতে হবে যেন <span class="m">CP² = AP · PB</span> হয়। <span class="m">P</span> বিন্দুটি জ্যা <span class="m">CD</span>-এর কী হবে?',
+    ['মধ্যবিন্দু (CP = PD)', 'প্রান্তবিন্দু', 'কেন্দ্র', 'ত্রিখণ্ডক বিন্দু'],
+    'সঠিক! ছেদকারী দুটি জ্যার উপপাদ্যে CP · PD = AP · PB ⇒ CP² = AP · PB হতে হলে CP = PD অর্থাৎ P মধ্যবিন্দু হতে হবে!',
+    'বৃত্তের ভেতরে দুটি জ্যা ছেদ করলে CP · PD = AP · PB হয়!'
+  ]
+], 'quiz', 'বৃত্ত অঙ্কন ও স্পর্শক কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'দুটি স্পর্শী বৃত্তের কেন্দ্রদ্বয় ও স্পর্শবিন্দু সমরেখ হওয়ার বিষয়টি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! দুটি বৃত্ত পরস্পরকে <span class="m">P</span> বিন্দুতে স্পর্শ করলে তাদের কেন্দ্রদ্বয় <span class="m">C, O</span> এবং স্পর্শবিন্দু <span class="m">P</span> সর্বদা সমরেখ হয়—তাই <span class="m">O</span> অবশ্যই বর্ধিত <span class="m">CP</span> রেখায় থাকে!';
+  L.good();
+  L.win('l3-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

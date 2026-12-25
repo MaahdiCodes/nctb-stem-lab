@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ত্রিভুজ অঙ্কন — সম্পাদ্য ৩ ও ৪ — উচ্চতর গণিত অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; align-items: center; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #dcfce7; border-color: #16a34a; color: #166534;
+  }
+  .step-bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+  .out-bar {
+    background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Hind Siliguri', sans-serif; color: #166534; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">📐</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> সম্পাদ্য ২-এ সমষ্টি <span class="m">s</span> থাকলে এঁকেছিলাম <span class="m">½∠x</span>; আর আজ সম্পাদ্য ৩-এ <b>অন্তর <span class="m">d</span></b> থাকলে আঁকব <span class="m">∠x</span>-এর <b>সম্পূরকের অর্ধেক <span class="m">½(180° − ∠x)</span></b>! আর সম্পাদ্য ৪-এ মধ্যমা <span class="m">d</span> কখনই উচ্চতা <span class="m">h</span>-এর চেয়ে ছোট হতে পারবে না!</div>
+    </div>
+
+    <h2>১. সম্পাদ্য ৩ (অন্তর ও শিরঃকোণ) ও সম্পাদ্য ৪ (উচ্চতা, মধ্যমা ও কোণ) (পৃ. ৮৪–৮৭)</h2>
+    <div class="callout">
+      • <b>সম্পাদ্য ৩ (ভূমি <span class="m">a</span>, শিরঃকোণ <span class="m">x</span>, অপর দুই বাহুর অন্তর <span class="m">d</span>):</b><br>
+        <span class="m">BP = d</span> নাও ⇒ <span class="m">P</span> বিন্দুতে <b><span class="m">∠DPM = ½(180° − ∠x)</span></b> (সম্পূরকের অর্ধেক!) আঁকো ⇒ <span class="m">B</span>-কে কেন্দ্র করে <span class="m">a</span> ব্যাসার্ধে বৃত্তচাপ <span class="m">PM</span>-কে <span class="m">C</span>-তে কাটে ⇒ <span class="m">C</span> বিন্দুতে <span class="m">∠PCA = ∠DPC</span> আঁকলে <span class="m">CA</span> রেখা <span class="m">BD</span>-কে <span class="m">A</span>-তে কাটে! তখন <b><span class="m">AP = AC ⇒ AB − AC = BP = d</span></b> এবং <span class="m">∠CAB = ∠x</span>!<br><br>
+      • <b>সম্পাদ্য ৪ (উচ্চতা <span class="m">h</span>, ভূমির ওপর মধ্যমা <span class="m">d</span>, ভূমিসংলগ্ন কোণ <span class="m">x</span>):</b><br>
+        <span class="m">B</span>-তে <span class="m">∠x</span> এবং <span class="m">BM = h</span> উচ্চতায় <span class="m">MN ∥ BE</span> এঁকে শীর্ষ <span class="m">A</span> পাও ⇒ <span class="m">A</span>-কে কেন্দ্র করে মধ্যমা <span class="m">d</span> ব্যাসার্ধে বৃত্তচাপ <span class="m">BE</span>-কে <span class="m">D</span> বিন্দুতে কাটে ⇒ <span class="m">DC = BD</span> কেটে <span class="m">A, C</span> যোগ করো!<br>
+        <b>⚠️ গুরুত্বপূর্ণ শর্ত (পৃ. ৮৬ মন্তব্য):</b> মধ্যমা <span class="m">d</span> যদি উচ্চতা <span class="m">h</span>-এর চেয়ে ছোট (<span class="m">d &lt; h</span>) হয়, তবে বৃত্তচাপ <span class="m">BE</span>-কে ছুঁতেই পারবে না—তাই <b>ত্রিভুজ আঁকা অসম্ভব!</b>
+    </div>
+
+    <div class="callout" id="predBox2">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (পৃ. ৮৬ মন্তব্য):</b> একটি ত্রিভুজের উচ্চতা <span class="m">h = 6</span> সে.মি. এবং ভূমির ওপর মধ্যমা <span class="m">d = 5</span> সে.মি. দেওয়া আছে। ত্রিভুজটি কি আঁকা সম্ভব?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">হ্যাঁ, সবসময় আঁকা যাবে</button>
+        <button class="pred-btn" data-ok="1" type="button">না! মধ্যমা (অতিভুজ) কখনো লম্ব উচ্চতার চেয়ে ছোট হতে পারে না (d ≥ h)</button>
+        <button class="pred-btn" data-ok="0" type="button">শুধু ৬০° কোণে আঁকা যাবে</button>
+      </div>
+      <div id="predFb2" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ধীরগতির কম্পাস থিয়েটার (সম্পাদ্য ৩ ও ৪)</h2>
+    <p>সম্পাদ্য ৩ ও ৪ ট্যাব বদলে এবং <b>🐢 ধীরগতিতে</b> অ্যানিমেশন চালিয়ে দেখো কীভাবে <span class="m">∠DPM = 90° − ½∠x</span> এবং <span class="m">DC = BD</span> ত্রিভুজগুলো তৈরি করে!</p>
+
+    <div class="mode-bar" id="cTabs">
+      <button class="mbtn on" data-c="c3" type="button">📐 সম্পাদ্য ৩ (ভূমি, শিরঃকোণ, অন্তর d)</button>
+      <button class="mbtn" data-c="c4" type="button">🧭 সম্পাদ্য ৪ (উচ্চতা h, মধ্যমা d, কোণ x)</button>
+      <button class="mbtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="cSvg" viewBox="0 0 680 270" width="100%" aria-label="সম্পাদ্য ৩ ও ৪ ধীরগতির অঙ্কন থিয়েটার"></svg>
+    </div>
+
+    <div class="step-bar">
+      <button class="btn" id="playBtn" type="button">▶ ধাপে ধাপে অ্যানিমেশন চালাও</button>
+      <button class="btn ghost" id="nextBtn" type="button">⏭️ পরের ধাপ</button>
+      <button class="btn ghost" id="rstBtn" type="button">🔄 প্রথম থেকে</button>
+    </div>
+
+    <div class="out-bar" id="cOut">ধাপ ১: যেকোনো রশ্মি BD থেকে অপর দুই বাহুর অন্তর BP = d কেটে নিই।</div>
+    <div id="mission2" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>সম্পাদ্য ৩–৪-এর ছন্দ:</b> "অন্তর <code>d</code>-এ সম্পূরকের অর্ধেক <code>90° − ½∠x</code> আঁকবে;<br>উচ্চতা-মধ্যমায় <code>A</code> থেকে <code>d</code> চাপে <code>D</code> নিয়ে <code>DC = BD</code> রাখবে!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 সম্পাদ্য ৩-এ <span class="m">∠x = 60°</span> হলে <span class="m">P</span> বিন্দুতে কত ডিগ্রি কোণ আঁকবে?</div><div class="back"><b><span class="m">60°</span>!</b> কারণ সম্পূরক <span class="m">180° − 60° = 120°</span>, তার অর্ধেক <span class="m">120° / 2 = 60°</span>!</div></div>
+      <div class="flip"><div class="front">🃏 সম্পাদ্য ৪-এ মধ্যমা <span class="m">d</span> আর উচ্চতা <span class="m">h</span> সমান হলে ত্রিভুজটি কেমন হয়?</div><div class="back"><b>সমদ্বিবাহু ত্রিভুজ!</b> কারণ তখন <span class="m">AD</span> একইসাথে মধ্যমা ও উচ্চতা (<span class="m">AD ⊥ BC</span> এবং <span class="m">BD = DC</span>)!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: প্রদত্ত তথ্য দেখে সম্পাদ্যের মূল কৌশল মেলাও!</h2>
+    <div id="match2"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (সম্পাদ্য ৩–৪ ও নমুনা প্রশ্ন ৩–৪)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: সম্পাদ্য ৩ ও ৪</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: তিনটি মধ্যমা থেকে ত্রিভুজ অঙ্কন (অনু. ৪ প্রশ্ন ৭-খ)!</summary>
+      <div class="bridge-body">
+        <p>অনুশীলনী ৪ প্রশ্ন ৭(খ)-এ শুধু তিনটি মধ্যমা (<span class="m">d, e, f</span>) দিয়ে ত্রিভুজ আঁকতে বলেছে—অথচ কোনো বাহুই দেওয়া নেই! এর জাদুকরী সমাধান: প্রতিটি মধ্যমার <b><span class="m">⅔</span> অংশ</b> (<span class="m">⅔d, ⅔e, ⅔f</span>) নিয়ে আগে ছোট একটি ত্রিভুজ আঁকো, কারণ ভরকেন্দ্র <span class="m">G</span> প্রতিটি মধ্যমাকে <span class="m">2:1</span> অনুপাতে বিভক্ত করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: সম্পাদ্য ৩-এ কেন <span class="m">∠x</span>-এর সম্পূরকের অর্ধেক আঁকি?</h3>
+      <p>সম্পাদ্য ৩-এ <span class="m">∠APC = ∠ACP = ½(180° − ∠x)</span> আঁকলে কীভাবে <span class="m">∠CAB = ∠x</span> প্রমাণ হয়? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ΔAPC-এর তিন কোণের সমষ্টি ১৮০°, তাই ∠PAC = ১৮০° − ২×½(১৮০°−∠x) = ∠x হয়ে যায়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">⭕</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৩-এ বৃত্তের ৪টি সম্পাদ্য (৫–৮) আর স্পর্শকের দৈর্ঘ্য—দেখব কীভাবে লম্বদ্বিখণ্ডক আর স্পর্শবিন্দুর লম্ব বৃত্তের ঠিক কেন্দ্রটি ধরে ফেলে!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'ত্রিভুজ অঙ্কন: সম্পাদ্য ৩ ও ৪ (অন্তর-শিরঃকোণ ও মধ্যমা)',
+  tag: 'উচ্চতর গণিত · অধ্যায় ৪ · পাঠ ২',
+  color: '#16a34a',
+  maxStars: 5,
+  prev: { href: 'lesson-01-triangle-const-1-2.html', label: 'পাঠ ১: সম্পাদ্য ১ ও ২' },
+  next: { href: 'lesson-03-circle-const-5-8.html', label: 'পাঠ ৩: বৃত্ত অঙ্কন (সম্পাদ্য ৫–৮)' }
+});
+
+L.$('#predBox2').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox2').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb2');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! লম্ব দূরত্ব h হলো শীর্ষ থেকে ভূমির সর্বনিম্ন দূরত্ব; তাই মধ্যমা d সবসময় ≥ h হতেই হবে!'
+      : '💡 শীর্ষ থেকে ভূমির ওপর লম্ব উচ্চতা h সর্বনিম্ন দূরত্ব—তাই d < h হলে A-কে কেন্দ্র করে d ব্যাসার্ধের চাপ ভূমিকে ছুঁতেই পারবে না!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#cSvg'), out = L.$('#cOut'), slowBtn = L.$('#slowBtn');
+const m2 = L.mission(L.$('#mission2'), {
+  title: '🎯 ল্যাব মিশন: সম্পাদ্য ৩ ও ৪-এর অ্যানিমেশন দেখো',
+  key: 'l2-mission',
+  starLabel: 'সম্পাদ্য ৩ ও ৪ কম্পাস থিয়েটার আয়ত্ত!',
+  goals: [
+    { id: 'c3', text: 'সম্পাদ্য ৩-এর সম্পূর্ণ ৪টি ধাপ চালিয়ে ΔABC দেখো' },
+    { id: 'c4', text: 'সম্পাদ্য ৪ ট্যাবে গিয়ে উচ্চতা h, মধ্যমা d ও DC = BD দেখো' },
+    { id: 'slow', text: '🐢 ধীরগতিতে (Slow-Mo) চালু করো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let cur = 'c3', step = 1, isSlow = false;
+const ch = M.choreo(() => isSlow);
+
+const STEPS = {
+  c3: [
+    'ধাপ ১: যেকোনো রশ্মি BD থেকে অপর দুই বাহুর অন্তর BP = d কেটে নিই।',
+    'ধাপ ২: P বিন্দুতে ∠x-এর সম্পূরকের অর্ধেক ∠DPM = 90° − ½∠x আঁকি।',
+    'ধাপ ৩: B-কে কেন্দ্র করে ভূমি a ব্যাসার্ধের বৃত্তচাপ আঁকি যা PM-কে C বিন্দুতে কাটে; B, C যোগ করি।',
+    'ধাপ ৪: C বিন্দুতে ∠PCA = ∠DPC আঁকি যা BD-কে A-তে কাটে ⇒ AP = AC, AB − AC = d ✓'
+  ],
+  c4: [
+    'ধাপ ১: রশ্মি BE-এর B বিন্দুতে ভূমিসংলগ্ন ∠EBP = ∠x আঁকি।',
+    'ধাপ ২: B বিন্দুতে লম্ব BM = h কেটে MN ∥ BE আঁকি যা BP-কে A বিন্দুতে কাটে।',
+    'ধাপ ৩: A-কে কেন্দ্র করে মধ্যমা d ব্যাসার্ধের বৃত্তচাপ আঁকি যা BE-কে D বিন্দুতে কাটে (শর্ত d ≥ h!)।',
+    'ধাপ ৪: BE থেকে DC = BD কেটে A, C যোগ করি ⇒ D মধ্যবিন্দু ও AD = d মধ্যমা ✓'
+  ]
+};
+
+function drawConst(){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 270, rx: 14, fill: '#f8fafc' }, svg);
+  if (cur === 'c3' && step === 4) m2.done('c3');
+  if (cur === 'c4' && step === 4) m2.done('c4');
+
+  if (cur === 'c3') {
+    const B = { x: 150, y: 215 }, P = { x: 250, y: 215 };
+    // Angle DPM = 68° => ray PM up-right at 68°
+    const ang = 68 * Math.PI / 180;
+    const Mpt = { x: P.x + 200*Math.cos(ang), y: P.y - 200*Math.sin(ang) };
+    // C on PM at distance 155 from P -> check B to C
+    const C = { x: P.x + 145*Math.cos(ang), y: P.y - 145*Math.sin(ang) };
+    // Isosceles APC => AP = AC => A on BD at P.x + 145 / (2 cos 68°)
+    const A = { x: P.x + 145 / (2 * Math.cos(ang)), y: P.y };
+
+    el('line', { x1: 120, y1: B.y, x2: 560, y2: B.y, stroke: '#94a3b8', 'stroke-width': 2 }, svg);
+    el('line', { x1: B.x, y1: B.y, x2: P.x, y2: P.y, stroke: '#16a34a', 'stroke-width': 3.4 }, svg);
+    [{p:B,l:'B',dy:20},{p:P,l:'P',dy:20}].forEach(o => {
+      el('circle', { cx: o.p.x, cy: o.p.y, r: 4, fill: '#0f172a' }, svg);
+      const t = el('text', { x: o.p.x, y: o.p.y + o.dy, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+      t.textContent = o.l;
+    });
+    const td = el('text', { x: (B.x+P.x)/2, y: B.y + 18, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#16a34a' }, svg);
+    td.textContent = 'd';
+
+    if (step >= 2) {
+      el('line', { x1: P.x, y1: P.y, x2: Mpt.x, y2: Mpt.y, stroke: '#0284c7', 'stroke-width': 2.4 }, svg);
+      const tm = el('text', { x: Mpt.x + 12, y: Mpt.y, 'font-size': 13.5, 'font-weight': 700, fill: '#0284c7' }, svg);
+      tm.textContent = 'M';
+    }
+    if (step >= 3) {
+      el('line', { x1: B.x, y1: B.y, x2: C.x, y2: C.y, stroke: '#e11d48', 'stroke-width': 2.6 }, svg);
+      el('circle', { cx: C.x, cy: C.y, r: 4.5, fill: '#e11d48' }, svg);
+      const tc = el('text', { x: C.x - 14, y: C.y - 8, 'font-size': 14, 'font-weight': 700, fill: '#e11d48' }, svg);
+      tc.textContent = 'C';
+    }
+    if (step >= 4) {
+      el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(22,163,74,0.16)', stroke: '#15803d', 'stroke-width': 3 }, svg);
+      el('circle', { cx: A.x, cy: A.y, r: 5, fill: '#15803d' }, svg);
+      const ta = el('text', { x: A.x, y: A.y + 20, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#15803d' }, svg);
+      ta.textContent = 'A';
+    }
+  } else {
+    const B = { x: 165, y: 215 }, Mpt = { x: 165, y: 90 }, A = { x: 268, y: 90 }, D = { x: 345, y: 215 }, C = { x: 525, y: 215 };
+    el('line', { x1: 130, y1: B.y, x2: 585, y2: B.y, stroke: '#94a3b8', 'stroke-width': 2 }, svg);
+    el('line', { x1: B.x, y1: B.y, x2: 315, y2: 35, stroke: '#0284c7', 'stroke-width': 2.4 }, svg);
+    el('circle', { cx: B.x, cy: B.y, r: 4, fill: '#0f172a' }, svg);
+    const tb = el('text', { x: B.x, y: B.y + 20, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#0f172a' }, svg);
+    tb.textContent = 'B';
+    if (step >= 2) {
+      el('line', { x1: B.x, y1: B.y, x2: B.x, y2: 45, stroke: '#7c3aed', 'stroke-width': 2 }, svg);
+      el('line', { x1: 140, y1: Mpt.y, x2: 390, y2: Mpt.y, stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+      el('circle', { cx: A.x, cy: A.y, r: 4.5, fill: '#7c3aed' }, svg);
+      const ta = el('text', { x: A.x, y: A.y - 12, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#7c3aed' }, svg);
+      ta.textContent = 'A';
+      const th = el('text', { x: B.x - 16, y: (B.y+Mpt.y)/2, 'font-size': 13.5, 'font-weight': 700, fill: '#7c3aed' }, svg);
+      th.textContent = 'h';
+    }
+    if (step >= 3) {
+      el('line', { x1: A.x, y1: A.y, x2: D.x, y2: D.y, stroke: '#e11d48', 'stroke-width': 2.5 }, svg);
+      el('circle', { cx: D.x, cy: D.y, r: 4.5, fill: '#e11d48' }, svg);
+      const td = el('text', { x: D.x, y: D.y + 20, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#e11d48' }, svg);
+      td.textContent = 'D (মধ্যবিন্দু)';
+      const tl = el('text', { x: (A.x+D.x)/2 + 12, y: (A.y+D.y)/2, 'font-size': 13.5, 'font-weight': 700, fill: '#e11d48' }, svg);
+      tl.textContent = 'd';
+    }
+    if (step >= 4) {
+      el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(22,163,74,0.16)', stroke: '#15803d', 'stroke-width': 3 }, svg);
+      el('circle', { cx: C.x, cy: C.y, r: 5, fill: '#15803d' }, svg);
+      const tc = el('text', { x: C.x, y: C.y + 20, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: '#15803d' }, svg);
+      tc.textContent = 'C (DC = BD)';
+    }
+  }
+  out.textContent = STEPS[cur][step - 1];
+}
+
+function playAnim(){
+  ch.clear();
+  step = 1; drawConst();
+  ch.at(900, () => { step = 2; drawConst(); L.pop(); });
+  ch.at(1800, () => { step = 3; drawConst(); L.pop(); });
+  ch.at(2700, () => { step = 4; drawConst(); L.good(); });
+}
+
+L.$('#cTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b || b.id === 'slowBtn') return;
+  L.$('#cTabs').querySelectorAll('.mbtn[data-c]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  ch.clear(); cur = b.dataset.c; step = 1;
+  L.pop(); drawConst();
+});
+slowBtn.addEventListener('click', () => {
+  isSlow = !isSlow;
+  slowBtn.classList.toggle('on', isSlow);
+  slowBtn.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+  if (isSlow) m2.done('slow');
+  L.pop();
+});
+L.$('#playBtn').addEventListener('click', playAnim);
+L.$('#nextBtn').addEventListener('click', () => { ch.clear(); step = step < 4 ? step + 1 : 1; L.pop(); drawConst(); });
+L.$('#rstBtn').addEventListener('click', () => { ch.clear(); step = 1; L.pop(); drawConst(); });
+drawConst();
+
+L.match(L.$('#match2'), {
+  pairs: [
+    ['ভূমি, ভূমিসংলগ্ন কোণ ও উচ্চতা h (স. ১)', 'h উচ্চতায় MN ∥ BC সমান্তরাল রেখা'],
+    ['ভূমি, শিরঃকোণ x ও সমষ্টি s (স. ২)', 's রেখাংশে অর্ধেক কোণ ½∠x'],
+    ['ভূমি, শিরঃকোণ x ও অন্তর d (স. ৩)', 'সম্পূরকের অর্ধেক ½(180° − ∠x)'],
+    ['উচ্চতা h, মধ্যমা d ও কোণ x (স. ৪)', 'd চাপে D পেয়ে DC = BD কাটা']
+  ],
+  key: 'l2-match',
+  starLabel: 'ত্রিভুজ সম্পাদ্য কৌশল ম্যাচিং জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> সম্পাদ্য ৩-এ শিরঃকোণ <span class="m">∠x = 50°</span> দেওয়া থাকলে <span class="m">P</span> বিন্দুতে কত ডিগ্রি কোণ <span class="m">∠DPM</span> আঁকবে?',
+    ans: 65,
+    hint: '½(180° − 50°) = ½ × 130°!',
+    exp: '65°!'
+  },
+  {
+    q: '<b>২.</b> নমুনা প্রশ্ন ৩ (পৃ. ৯৫): চিত্রে <span class="m">AC = AE = 6, CE = 6√2</span> (অতএব <span class="m">∠CAE = 90°</span>) এবং <span class="m">AC = AD</span>। <span class="m">∠ADC</span> কত ডিগ্রি?',
+    ans: 45,
+    hint: '∠CAE = 90° ⇒ সম্পূরক ∠CAD = 90° এবং AC = AD (সমদ্বিবাহু সমকোণী ΔACD) ⇒ (180°−90°)/2!',
+    exp: '∠ADC = 45°!'
+  },
+  {
+    q: '<b>৩.</b> নমুনা সৃজনশীল ৫(ক) (পৃ. ৯৫): সমদ্বিবাহু ত্রিভুজের ভূমি <span class="m">6</span> সে.মি. ও সমান বাহু <span class="m">5</span> সে.মি. হলে এর উচ্চতা কত সে.মি.?',
+    ans: 4,
+    hint: 'অর্ধভূমি = 3, অতিভুজ = 5 ⇒ উচ্চতা = √(5² − 3²)!',
+    exp: '√(25 − 9) = √16 = 4 সে.মি.!'
+  }
+], 'solve', 'সম্পাদ্য ৩ ও ৪ দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ৪ (পৃ. ৯৫): চিত্রে <span class="m">AD = AE = 6</span> এবং <span class="m">C</span> হলো সাধারণ শীর্ষবিন্দু। <span class="m">ΔADC</span> ও <span class="m">ΔAEC</span>-এর ক্ষেত্রফলের অনুপাত কত?',
+    ['1 : 1', '2 : 1', '1 : 2', '1 : √2'],
+    'সঠিক! সমান ভূমি AD = AE = 6 এবং একই উচ্চতা থাকায় দুই ত্রিভুজের ক্ষেত্রফল সমান ⇒ অনুপাত 1 : 1!',
+    'দুই ত্রিভুজের ভূমি (AD ও AE) সমান এবং শীর্ষ C একই—তাই উচ্চতাও সমান!'
+  ],
+  [
+    'সম্পাদ্য ৪-এ উচ্চতা <span class="m">h</span> এবং ভূমির ওপর মধ্যমা <span class="m">d</span> দেওয়া থাকলে ত্রিভুজ আঁকার আবশ্যক শর্ত কী? (পৃ. ৮৬)',
+    ['d ≥ h', 'd < h', 'd = 2h', 'কোনো শর্ত নেই'],
+    'সঠিক! মধ্যমা d কখনোই লম্ব উচ্চতা h-এর চেয়ে ছোট হতে পারে না—তাই d ≥ h হতে হবে!',
+    'পৃষ্ঠা ৮৬-এর মন্তব্যটি মনে করো!'
+  ],
+  [
+    'উদাহরণ ২ (পৃ. ৮৮): ভূমি <span class="m">BC = 7.5</span>, <span class="m">∠B = 45°</span> এবং <span class="m">AB − AC = 2.5</span> দেওয়া আছে। <span class="m">BD = 2.5</span> কেটে <span class="m">CD</span> যোগ করার পর <span class="m">A</span> বিন্দু পেতে <span class="m">CD</span>-এর কী আঁকতে হয়?',
+    ['লম্বদ্বিখণ্ডক RS', 'সমান্তরাল রেখা', 'মধ্যমা', 'অন্তর্বৃত্ত'],
+    'সঠিক! CD-এর লম্বদ্বিখণ্ডকের ওপর A থাকায় AD = AC ⇒ AB − AC = AB − AD = BD = 2.5!',
+    'A বিন্দুটি C ও D থেকে সমদূরবর্তী (AD = AC) করতে কোন রেখা আঁকতে হয়?'
+  ]
+], 'quiz', 'সম্পাদ্য ৩ ও ৪ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = '১৮০° থেকে দুটি কোণের যোগফল (১৮০°−∠x) বিয়োগ করে ∠x পাওয়ার যুক্তি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">∠APC + ∠ACP = 2 × ½(180° − ∠x) = 180° − ∠x</span> ⇒ তৃতীয় কোণ <span class="m">∠PAC = 180° − (180° − ∠x) = <b>∠x</b></span>!';
+  L.good();
+  L.win('l2-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>
