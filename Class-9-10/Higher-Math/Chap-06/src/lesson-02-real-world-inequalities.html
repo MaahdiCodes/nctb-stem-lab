@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: বাস্তব সমস্যায় অসমতার ব্যবহার — উচ্চতর গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+    border: 1.5px solid #f9a8d4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #831843; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #f9a8d4; background: #fff; color: #9d174d;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fce7f3; color: #831843; border-color: #db2777; }
+
+  .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .mbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) { background: #fdf2f8; color: #be185d; border-color: #db2777; }
+
+  .ctrl-card {
+    background: #fff; border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 12px 15px; margin-top: 10px;
+  }
+  .ctrl-card label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #831843; margin-bottom: 5px; }
+  .ctrl-card input[type=range] { width: 100%; accent-color: #db2777; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #f9a8d4; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #be185d; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fbcfe8; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">✈️</div>
+      <div class="coach-txt">
+        <b>বাস্তব জীবনে সবকিছু "=" নয়!</b> দোকানে তোমার পকেটে ৯৭ টাকা আছে—খরচ হতে হবে <b>অনূর্ধ্ব ৯৭ টাকা (<span class="m">≤ 97</span>)</b>। আবার ঢাকা থেকে সিঙ্গাপুর ২৯০০ কি.মি. পথে বিমানের সর্বোচ্চ বেগ ৯০০ কি.মি./ঘণ্টা হলে, সময় কখনোই ন্যূনতম সময়ের <b>কম</b> হতে পারবে না (অর্থাৎ <b><span class="m">t ≥ ন্যূনতম সময়</span></b>)!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি জেট বিমানের সর্বোচ্চ গতিবেগ ঘণ্টায় <span class="m">900</span> কি.মি.। ঢাকা থেকে সিঙ্গাপুর (<span class="m">2900</span> কি.মি.) যাবার পথে <b>প্রতিকূল দিকে</b> ঘণ্টায় <span class="m">100</span> কি.মি. বেগে বাতাস বইলে বিমানটির প্রকৃত সর্বোচ্চ বেগ কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">900 + 100 = 1000 কি.মি./ঘণ্টা</button>
+        <button class="pred-btn" data-ok="1">900 − 100 = 800 কি.মি./ঘণ্টা (প্রতিকূল বাতাস বেগ কমায়!)</button>
+        <button class="pred-btn" data-ok="0">900 কি.মি./ঘণ্টাই থাকবে</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Real-World Simulator -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ঢাকা–সিঙ্গাপুর ফ্লাইট ও পেন্সিল-খাতা বাজেট সিমুলেটর</h2>
+    <div id="mission2"></div>
+
+    <div class="mode-bar" id="modeBar">
+      <button class="mbtn on" data-m="head">✈️ ঢাকা → সিঙ্গাপুর (প্রতিকূল বায়ু, অনু. ৬.২ নং ৯)</button>
+      <button class="mbtn" data-m="tail">✈️ সিঙ্গাপুর → ঢাকা (অনুকূল বায়ু, অনু. ৬.২ নং ১০)</button>
+      <button class="mbtn" data-m="shop">✏️ পেন্সিল-খাতা বাজেট (উদা. ৭: ≤ ৯৭ টাকা)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="simSvg" viewBox="0 0 640 250" width="100%" aria-label="বাস্তব অসমতা সিমুলেটর">
+        <rect x="0" y="0" width="640" height="250" rx="16" fill="#fff5f9"/>
+        <g id="simLayer"></g>
+        <g id="simFx"></g>
+      </svg>
+    </div>
+
+    <div class="ctrl-card">
+      <label><span id="slLabel">বিমানের প্রকৃত বেগ (সর্বোচ্চ ৮০০ কি.মি./ঘণ্টা):</span><b id="slVal">800 কি.মি./ঘণ্টা</b></label>
+      <input id="simRange" type="range" min="400" max="800" step="20" value="800">
+      <p id="simRead" style="margin:8px 0 0;font-size:15px;color:#334155"></p>
+    </div>
+  </section>
+
+  <!-- 3. Word-to-Symbol Dictionary, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 বাংলা বাক্য → অসমতা চিহ্ন অনুবাদ অভিধান</h2>
+    <div class="card">
+      <p>• <b>"অনূর্ধ্ব / সর্বোচ্চ / বেশি নয় / বেশি লাগে না"</b> ⇒ <b><span class="m">≤</span></b> (যেমন: <span class="m">5x + 8(x+4) ≤ 97 ⇒ x ≤ 5</span>)।</p>
+      <p>• <b>"কমপক্ষে / ন্যূনতম / নিচে পায়নি"</b> ⇒ <b><span class="m">≥</span></b> (যেমন: <span class="m">4x ≥ 40 ⇒ x ≥ 10</span>, উদা. ৬!)।</p>
+      <p>• <b>"বাস্তব নিম্নসীমা ভুলো না!"</b> দৈর্ঘ্য, ওজন, সংখ্যা বা দূরত্ব কখনো শূন্য/ঋণাত্মক হয় না—তাই প্রায়ই লিখতে হয় <b><span class="m">0 &lt; x &lt; 8</span></b> (অনু. ৬.২ নং ১) বা <b><span class="m">5 &lt; x &lt; 8</span></b> (অনু. ৬.২ নং ৫, কারণ দৈর্ঘ্য &gt; প্রস্থ <span class="m">5</span>)!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>বাস্তব-অসমতা মন্ত্র:</b><br>
+      <i>"<b>অনূর্ধ্ব</b> মানে ছাদের নিচে <b>(≤)</b>, <b>ন্যূনতম</b> মেঝের ওপরে <b>(≥)</b>,<br>
+      বেগ যত <b>বেশি</b> (সর্বোচ্চ), সময় তত <b>কম</b> (সর্বনিম্ন)—<br>
+      তাই বেগে <b>≤</b> বসলে, সময়ে বসে <b>≥</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">বেগ ≤ 800 হলে সময় t ≥ 2900/800 কেন হয়?</div>
+        <div class="f-a">কারণ <span class="m">সময় = দূরত্ব / বেগ</span>! হরের মান (বেগ) সর্বোচ্চ <span class="m">800</span> হলে ভগ্নাংশটির মান হয় <b>সর্বনিম্ন</b> <span class="m">2900/800 = 3⅝</span> ঘণ্টা। এর চেয়ে কম সময়ে পৌঁছানো অসম্ভব!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">উদা. ৬-এ 10 ≤ x &lt; 12 কীভাবে এল?</div>
+        <div class="f-a">রমার মোট নম্বর (<span class="m">11x</span>) কুমকুমের (<span class="m">4x+84</span>)-এর কম ⇒ <span class="m">7x &lt; 84 ⇒ x &lt; 12</span>। আবার কেউ ৪০-এর নিচে পায়নি ⇒ সর্বনিম্ন পত্র <span class="m">4x ≥ 40 ⇒ x ≥ 10</span>। একত্রে <b><span class="m">10 ≤ x &lt; 12</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">অনু. ৬.২ (৫): ক্ষেত্রফল ৪০ বর্গসেমি কাগজ থেকে x সেমি দৈর্ঘ্য ও ৫ সেমি প্রস্থ কাটলে 5 &lt; x &lt; 8 কেন?</div>
+        <div class="f-a">ক্ষেত্রফল <span class="m">5x &lt; 40 ⇒ x &lt; 8</span>, আর যেহেতু আয়তক্ষেত্রে দৈর্ঘ্য &gt; প্রস্থ (<span class="m">5</span>), তাই <span class="m">x &gt; 5</span>! একত্রে <b><span class="m">5 &lt; x &lt; 8</span></b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: বাংলা শর্তের সাথে সঠিক অসমতা মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">অনুশীলনী ৬.২-এর প্রতিটি বাস্তব শর্ত পড়ে তার গাণিতিক অসমতা চিহ্ন বা সমাধানটি খুঁজে মেলাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৬.২ — উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: লিনিয়ার প্রোগ্রামিং ও অপ্টিমাইজেশন!</summary>
+      <div class="bridge-body">
+        <p>কারখানায় সীমিত কাঁচামাল ও বাজেট (<span class="m">≤ B</span>) নিয়ে কীভাবে সর্বোচ্চ মুনাফা করা যায়—অর্থনীতি, এয়ারলাইন রুট প্ল্যানিং ও AI-তে এই বাস্তব অসমতাগুলোকেই বলে <b>লিনিয়ার প্রোগ্রামিং (Linear Programming)</b>! উচ্চতর গণিত একাদশ–দ্বাদশ শ্রেণিতে তুমি এগুলো দিয়েই অপ্টিমাল সলিউশন বের করবে।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একজন ছাত্র বিমানের বেগ সর্বোচ্চ <span class="m">800</span> কি.মি./ঘণ্টা দেখে লিখল <span class="m">t ≤ 3⅝</span> ঘণ্টা। তার ভুলটি কী এবং সঠিক অসমতা <span class="m">t ≥ 3⅝</span> কেন—২ লাইনে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: বেগ ৮০০ কি.মি./ঘণ্টা বা তার কম হলে ২৯০০ কি.মি. যেতে সময় ৩⅝ ঘণ্টা বা তার বেশি লাগবে; তাই সময় কখনো এর কম হতে পারে না, t ≥ 3⅝ হবে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'বাস্তব সমস্যায় অসমতার ব্যবহার',
+  tag: 'উচ্চতর গণিত ৬.২',
+  color: '#db2777',
+  maxStars: 5,
+  next: 'lesson-03-two-var-halfplane.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>একদম ঠিক!</b> প্রতিকূল বাতাস বিমানকে ধাক্কা দিয়ে পেছনে টানে, তাই সর্বোচ্চ বেগ <span class="m">900 − 100 = 800</span> কি.মি./ঘণ্টা এবং সময় <span class="m">t ≥ 2900/800 = 3⅝</span> ঘণ্টা!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> প্রতিকূল (বিপরীতমুখী) বাতাস বেগ কমিয়ে দেয় (<span class="m">900 − 100 = 800</span>), আর ফেরার পথে অনুকূল বাতাস বেগ বাড়িয়ে দেয় (<span class="m">900 + 100 = 1000</span>)!';
+    }
+  });
+});
+
+/* 2. Interactive Flight & Budget Simulator */
+const miss2 = L.mission('#mission2', [
+  { id: 'head', text: 'ঢাকা → সিঙ্গাপুর প্রতিকূল বায়ুতে t ≥ 3⅝ ঘণ্টা দেখো' },
+  { id: 'tail', text: 'সিঙ্গাপুর → ঢাকা অনুকূল বায়ুতে t ≥ 2⁹⁄₁₀ ঘণ্টা দেখো' },
+  { id: 'shop', text: 'পেন্সিল-খাতা বাজেট সিমুলেটরে সর্বোচ্চ x = 5 পেন্সিল যাচাই করো' }
+], 'l2-mission', 'বাস্তব অসমতা সিমুলেটর');
+
+let simMode = 'head';
+const simLayer = document.getElementById('simLayer');
+const simFx = document.getElementById('simFx');
+const simRange = document.getElementById('simRange');
+const slLabel = document.getElementById('slLabel');
+const slVal = document.getElementById('slVal');
+const simRead = document.getElementById('simRead');
+
+function renderSim() {
+  const v = Number(simRange.value);
+  let s = '';
+  if (simMode === 'head' || simMode === 'tail') {
+    const isHead = simMode === 'head';
+    const maxV = isHead ? 800 : 1000;
+    const minT = isHead ? '3⅝ ঘণ্টা (3.625 ঘ.)' : '2⁹⁄₁₀ ঘণ্টা (2.90 ঘ.)';
+    const t = 2900 / v;
+    const planeX = isHead ? 160 + ((v - 400) / 400) * 320 : 480 - ((v - 500) / 500) * 320;
+    slVal.textContent = `${v} কি.মি./ঘণ্টা`;
+
+    s += `<rect x="24" y="16" width="592" height="44" rx="12" fill="#fff" stroke="#f9a8d4" stroke-width="1.5"/>`;
+    s += `<text x="320" y="43" text-anchor="middle" font-size="14.5" font-weight="700" fill="#831843" font-family="'Hind Siliguri',sans-serif">${isHead ? 'ঢাকা → সিঙ্গাপুর (২৯০০ কি.মি.) · প্রতিকূল বায়ু −১০০ কি.মি./ঘণ্টা' : 'সিঙ্গাপুর → ঢাকা (২৯০০ কি.মি.) · অনুকূল বায়ু +১০০ কি.মি./ঘণ্টা'}</text>`;
+
+    // Sky track
+    s += `<line x1="70" y1="125" x2="570" y2="125" stroke="#db2777" stroke-dasharray="6 5" stroke-width="2.5"/>`;
+    s += `<circle cx="70" cy="125" r="10" fill="#16a34a"/><text x="70" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" font-family="'Hind Siliguri',sans-serif">ঢাকা</text>`;
+    s += `<circle cx="570" cy="125" r="10" fill="#0284c7"/><text x="570" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1" font-family="'Hind Siliguri',sans-serif">সিঙ্গাপুর</text>`;
+
+    // Wind arrow
+    s += `<text x="320" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#be185d" font-family="'Hind Siliguri',sans-serif">${isHead ? '💨 ←← বাতাস ১০০ কি.মি./ঘণ্টা (প্রতিকূল!)' : '💨 ←← বাতাস ১০০ কি.মি./ঘণ্টা (অনুকূল!)'}</text>`;
+    // Plane icon
+    s += `<text x="${planeX.toFixed(0)}" y="128" text-anchor="middle" font-size="28">${isHead ? '✈️' : '🛫'}</text>`;
+
+    // Result badge
+    s += `<rect x="85" y="176" width="470" height="54" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>`;
+    s += `<text x="320" y="200" text-anchor="middle" font-size="15.5" font-weight="700" fill="#831843" font-family="Fredoka,'Hind Siliguri',sans-serif">এই বেগে সময় t = 2900 / ${v} = ${t.toFixed(2)} ঘণ্টা</text>`;
+    s += `<text x="320" y="221" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534" font-family="'Hind Siliguri',sans-serif">সর্বোচ্চ বেগ ${maxV} কি.মি./ঘণ্টা ⇒ অসমতা: t ≥ ${minT}</text>`;
+
+    simRead.innerHTML = `লক্ষ্য করো: বেগ <b>কমালে</b> সময় আরও বেড়ে যায় (${t.toFixed(2)} ঘ.), কিন্তু সর্বোচ্চ বেগ ${maxV} কি.মি./ঘণ্টাতেও সময়ের মান <b>${minT}</b>-এর কম হয় না!`;
+    miss2.hit(isHead ? 'head' : 'tail');
+  } else {
+    // Pencil budget: 5x + 8(x+4) = 13x + 32 <= 97 => x <= 5
+    const cost = 13 * v + 32;
+    const ok = cost <= 97;
+    const pct = Math.min(100, (cost / 120) * 100);
+    slVal.textContent = `x = ${v}টি পেন্সিল ও ${v+4}টি খাতা`;
+
+    s += `<rect x="24" y="16" width="592" height="44" rx="12" fill="#fff" stroke="#f9a8d4" stroke-width="1.5"/>`;
+    s += `<text x="320" y="43" text-anchor="middle" font-size="15" font-weight="700" fill="#831843" font-family="Fredoka,'Hind Siliguri',sans-serif">উদা. ৭: 5x + 8(x + 4) ≤ 97  ⇒  13x + 32 ≤ 97  ⇒  x ≤ 5</text>`;
+
+    // Budget bar
+    s += `<rect x="60" y="100" width="520" height="36" rx="18" fill="#e2e8f0"/>`;
+    s += `<rect x="60" y="100" width="${(520 * pct / 100).toFixed(1)}" height="36" rx="18" fill="${ok ? '#16a34a' : '#dc2626'}"/>`;
+    // 97 Tk limit marker
+    const limX = 60 + 520 * (97 / 120);
+    s += `<line x1="${limX.toFixed(1)}" y1="86" x2="${limX.toFixed(1)}" y2="152" stroke="#9d174d" stroke-width="3" stroke-dasharray="4 3"/>`;
+    s += `<text x="${limX.toFixed(1)}" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9d174d" font-family="'Hind Siliguri',sans-serif">বাজেট সীমা ৯৭ টাকা</text>`;
+
+    s += `<rect x="110" y="168" width="420" height="60" rx="14" fill="${ok ? '#f0fdf4' : '#fef2f2'}" stroke="${ok ? '#16a34a' : '#dc2626'}" stroke-width="2"/>`;
+    s += `<text x="320" y="195" text-anchor="middle" font-size="16" font-weight="700" fill="${ok ? '#166534' : '#991b1b'}" font-family="Fredoka,'Hind Siliguri',sans-serif">মোট খরচ = 5(${v}) + 8(${v+4}) = ${cost} টাকা</text>`;
+    s += `<text x="320" y="218" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155" font-family="'Hind Siliguri',sans-serif">${ok ? (v===5 ? '🎯 ঠিক ৯৭ টাকা! সর্বাধিক ৫টি পেন্সিল কেনা যাবে!' : '✅ বাজেটের ভেতর আছে!') : '❌ বাজেট ৯৭ টাকা ছাড়িয়ে গেছে!'}</text>`;
+
+    simRead.innerHTML = ok
+      ? `✅ <b>${v}টি পেন্সিল</b> (${5*v} টাকা) + <b>${v+4}টি খাতা</b> (${8*(v+4)} টাকা) = <b>${cost} টাকা ≤ ৯৭ টাকা</b>!`
+      : `❌ <b>${v}টি পেন্সিল</b> কিনলে খরচ হয় <b>${cost} টাকা &gt; ৯৭ টাকা</b>—তাই অসম্ভব! সর্বাধিক ৫টি।`;
+    if (v === 5) { M.spark(simFx, limX, 118, '#16a34a'); miss2.hit('shop'); }
+  }
+  simLayer.innerHTML = s;
+}
+
+document.querySelectorAll('#modeBar .mbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#modeBar .mbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    simMode = btn.dataset.m;
+    if (simMode === 'head') {
+      slLabel.textContent = 'বিমানের বেগ (সর্বোচ্চ ৮০০ কি.মি./ঘণ্টা):';
+      simRange.min = 400; simRange.max = 800; simRange.step = 20; simRange.value = 800;
+    } else if (simMode === 'tail') {
+      slLabel.textContent = 'বিমানের বেগ (সর্বোচ্চ ১০০০ কি.মি./ঘণ্টা):';
+      simRange.min = 500; simRange.max = 1000; simRange.step = 25; simRange.value = 1000;
+    } else {
+      slLabel.textContent = 'পেন্সিলের সংখ্যা x (১ থেকে ৭):';
+      simRange.min = 1; simRange.max = 7; simRange.step = 1; simRange.value = 5;
+    }
+    L.pop();
+    renderSim();
+  });
+});
+simRange.addEventListener('input', renderSim);
+renderSim();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['খরচ অনূর্ধ্ব ৯৭ টাকা', '5x + 8(x + 4) ≤ 97'],
+  ['জেনির বয়স ১৪-এর বেশি, ১৭-এর কম', '14 < x < 17'],
+  ['প্লেনের বেগ ≤ ৩০০ মি./সে., দূরত্ব ১৫ কি.মি.', 't ≥ 50 সেকেন্ড'],
+  ['সংখ্যার ৫ গুণ < দ্বিগুণ + ১৫', '0 < x < 5'],
+  ['গড় গতিবেগ ১০০ কি.মি./ঘণ্টার বেশি নয়', '(2x + 120) / 9 ≤ 100']
+], 'l2-match', 'বাস্তব অসমতা ম্যাচিং');
+
+/* 5. Active Solve (Verified Ex 6.2) */
+L.solve('#solveBox', [
+  {
+    q: '১। পুত্রের বয়স মাতার বয়সের এক-তৃতীয়াংশ, পিতা মাতার চেয়ে ৬ বছরের বড় এবং তিনজনের বয়সের সমষ্টি অনূর্ধ্ব ৯০ বছর। পিতার সর্বোচ্চ সম্ভাব্য বয়স কত বছর? (অনু. ৬.২ নং ৬)',
+    ans: 42,
+    hint: 'পিতা F হলে মাতা F−6 এবং পুত্র (F−6)/3। সমষ্টি F + (F−6) + (F−6)/3 ≤ 90 সমাধান করো!',
+    exp: '7F − 24 ≤ 270 ⇒ 7F ≤ 294 ⇒ F ≤ 42 বছর!'
+  },
+  {
+    q: '২। একটি জেট প্লেনের গতি প্রতি সেকেন্ডে সর্বাধিক 300 মিটার। প্লেনটি 15 কি.মি. (15000 মি.) যাওয়ার জন্য ন্যূনতম কত সেকেন্ড সময় লাগবে? (অনু. ৬.২ নং ৮)',
+    ans: 50,
+    hint: 't ≥ দূরত্ব / সর্বোচ্চ বেগ = 15000 / 300।',
+    exp: 't ≥ 50 সেকেন্ড!'
+  },
+  {
+    q: '৩। রিতা, মিতা ও বীথির বয়স যথাক্রমে x, 2x ও 3x বছর এবং তিনজনের বয়সের সমষ্টি অনূর্ধ্ব 54 বছর হলে, মিতার সর্বোচ্চ বয়স কত বছর? (নমুনা ৬খ)',
+    ans: 18,
+    hint: 'x + 2x + 3x ≤ 54 ⇒ 6x ≤ 54 ⇒ x ≤ 9। মিতার বয়স 2x!',
+    exp: 'মিতার বয়স 2x ≤ 18 বছর!'
+  },
+  {
+    q: '৪। একটি গাড়ি ৪ ঘণ্টায় x কি.মি. ও ৫ ঘণ্টায় (x + 120) কি.মি. যায়। গড় বেগ ১০০ কি.মি./ঘণ্টার বেশি না হলে x-এর সর্বোচ্চ মান কত? (অনু. ৬.২ নং ৪)',
+    ans: 390,
+    hint: 'মোট সময় ৯ ঘণ্টা, মোট দূরত্ব 2x + 120। (2x + 120)/9 ≤ 100 সমাধান করো!',
+    exp: '2x + 120 ≤ 900 ⇒ 2x ≤ 780 ⇒ x ≤ 390 কি.মি.।'
+  }
+], 'solve', 'অনুশীলনী ৬.২ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'জেনি ১৪ বছর বয়সে জুনিয়র বৃত্তি পরীক্ষা দিয়েছিল এবং ১৭ বছর বয়সে এসএসসি দেবে। তার বর্তমান বয়স x হলে কোন অসমতা সঠিক? (অনু. ৬.২ নং ৭)',
+    ['14 < x < 17', '14 ≤ x ≤ 17', 'x > 17', 'x < 14'],
+    '১৪ পেরিয়ে এসেছে (x > 14) এবং ১৭-তে এখনো পৌঁছায়নি (x < 17) ⇒ 14 < x < 17।',
+    'দিয়েছিল (অতীত) আর দেবে (ভবিষ্যৎ) — প্রান্তবিন্দু দুটি বাদ!'
+  ],
+  [
+    'সোহরাব সাহেব ৭০ টাকা কেজি দরে x কেজি আম কিনে ৫০০ টাকা দিলেন; বিক্রেতা ২০ টাকার x খানা নোটসহ বাকি টাকা ফেরত দিলেন। x-এর পূর্ণসংখ্যা সীমা কোনটি? (অনু. ৬.২ নং ৩)',
+    ['0 < x ≤ 5', '0 < x < 7', 'x ≥ 5', 'x ≤ 10'],
+    '70x + 20x < 500 ⇒ 90x < 500 ⇒ x < 5.56 ⇒ পূর্ণসংখ্যা হলে 0 < x ≤ 5।',
+    'আমের দাম 70x ও ফেরত নোট 20x মিলে 500 টাকার কম হবে!'
+  ],
+  [
+    '৪৮ বর্গসেমি কাগজ থেকে x সেমি দৈর্ঘ্য ও ৬ সেমি প্রস্থের আয়তাকার কাগজ কাটলে x-এর সম্ভাব্য মান কোনটি? (নমুনা ৬গ)',
+    ['6 < x < 8', '0 < x < 8', 'x ≤ 8', 'x > 6'],
+    'ক্ষেত্রফল 6x < 48 ⇒ x < 8 এবং দৈর্ঘ্য > প্রস্থ ⇒ x > 6; একত্রে 6 < x < 8!',
+    'দৈর্ঘ্য প্রস্থের চেয়ে বড় (x > 6) এবং ক্ষেত্রফল মূল কাগজের চেয়ে কম (6x < 48)!'
+  ],
+  [
+    'কোনো স্বাভাবিক সংখ্যার ৫ গুণ, সংখ্যাটির তিনগুণ ও ১২-এর সমষ্টি অপেক্ষা ছোট হলে সংখ্যাটি কী কী হতে পারে? (নমুনা ৬ঘ)',
+    ['1, 2, 3, 4, 5', '1, 2, 3, 4', '1, 2, 3, 4, 5, 6', 'শুধু 5'],
+    '5x < 3x + 12 ⇒ 2x < 12 ⇒ x < 6। স্বাভাবিক সংখ্যা হলে 1, 2, 3, 4, 5!',
+    '5x < 3x + 12 সমাধান করে ৬-এর ছোট স্বাভাবিক সংখ্যাগুলো লেখো।'
+  ]
+], 'quiz', 'বাস্তব অসমতা কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! বেগ আর সময়ের ব্যস্তানুপাতিক সম্পর্কটি তুমি দারুণ বুঝিয়েছ।';
+});
+</script>
+</body>
+</html>

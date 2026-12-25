@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: অসমতার বিধি ও সংখ্যারেখা — উচ্চতর গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+    border: 1.5px solid #f9a8d4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #831843; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #f9a8d4; background: #fff; color: #9d174d;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fce7f3; color: #831843; border-color: #db2777; }
+
+  .op-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .obtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .obtn.on, .obtn.on:hover:not(:disabled) { background: #fdf2f8; color: #be185d; border-color: #db2777; }
+
+  .nl-info {
+    background: #fff; border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #f9a8d4; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #be185d; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fbcfe8; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">
+        <b>সমান চিহ্ন (=) ছেড়ে অসীম পরিসরের জগতে স্বাগতম!</b> সমীকরণের সমাধান হয় ১ বা ২টি নির্দিষ্ট সংখ্যা (যেমন <span class="m">x = 3</span>), কিন্তু অসমতা <span class="m">x &gt; 3</span>-এর সমাধান হলো ৩-এর চেয়ে বড় <b>অসীম সংখ্যক বাস্তব সংখ্যা</b>! তবে একটা মারাত্মক ফাঁদ আছে—<b>ঋণাত্মক সংখ্যা দিয়ে গুণ বা ভাগ করলেই অসমতার তীর ১৮০° উল্টে যায়!</b>
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>ধরো <span class="m">−2x &gt; 10</span> (পাঠ্যবই উদা. ৪)। এবার উভয় পক্ষকে <b><span class="m">−2</span></b> দিয়ে ভাগ করলে সঠিক সমাধান কোনটি হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">x &gt; −5 (চিহ্ন একই থাকবে)</button>
+        <button class="pred-btn" data-ok="1">x &lt; −5 (ঋণাত্মক ভাগে অসমতার দিক উল্টে যাবে!)</button>
+        <button class="pred-btn" data-ok="0">x &lt; 5</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Flip-Sign & Number Line Interactive Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: চিহ্ন-উল্টানো দাঁড়িপাল্লা ও সংখ্যারেখা প্লটার</h2>
+    <div id="mission1"></div>
+
+    <div class="op-bar" id="opBar">
+      <button class="obtn on" data-k="ex3">উদা. ৩: 4x + 4 &gt; 16 (খোলা ○)</button>
+      <button class="obtn" data-k="ex4">উদা. ৪: x − 9 &gt; 3x + 1 (⚠️ ঋণাত্মক উল্টানো!)</button>
+      <button class="obtn" data-k="ex61_4">অনু. ৬.১ (৪): z ≤ z/2 + 3 (ভরাট ●)</button>
+      <button class="obtn" data-k="ex61_5">অনু. ৬.১ (৫): 8 ≥ 2 − 2x (ভরাট ● + উল্টানো)</button>
+      <button class="obtn" data-k="ex61_7">অনু. ৬.১ (৭): 5(3−2t) ≤ 3(4−3t)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="nlSvg" viewBox="0 0 640 240" width="100%" aria-label="সংখ্যারেখা অসমতা প্লটার">
+        <rect x="0" y="0" width="640" height="240" rx="16" fill="#fff5f9"/>
+        <g id="nlLayer"></g>
+        <g id="nlFx"></g>
+      </svg>
+    </div>
+
+    <div class="nl-info" id="nlInfo"></div>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 অসমতার ৪ বিধি ও খোলা/ভরাট বৃত্তের নিয়ম</h2>
+    <div class="card">
+      <p><b>বিধি ১–৩:</b> <span class="m">a &gt; b</span> হলে উভয় পক্ষে যেকোনো সংখ্যা যোগ/বিয়োগ করলে বা <b>ধনাত্মক</b> সংখ্যা দিয়ে গুণ/ভাগ করলে চিহ্ন ঠিক থাকে।</p>
+      <p><b>বিধি ৪ (⚠️ সবচেয়ে গুরুত্বপূর্ণ):</b> <span class="m">a &gt; b</span> এবং <b><span class="m">c &lt; 0</span></b> হলে <b><span class="m">ac &lt; bc</span></b> এবং <b><span class="m">a/c &lt; b/c</span></b>! যেমন <span class="m">2 &lt; 5</span> কে <span class="m">−1</span> দিয়ে গুণ করলে <span class="m">−2 &gt; −5</span>!</p>
+      <p><b>প্যারামিটার অসমতা (উদা. ৫, পৃ. ১২৫):</b> <span class="m">a(x + b) &lt; c</span> (<span class="m">a ≠ 0</span>) হলে— <span class="m">a &gt; 0</span> হলে <span class="m">x &lt; c/a − b</span>; কিন্তু <span class="m">a &lt; 0</span> হলে <b><span class="m">x &gt; c/a − b</span></b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>অসমতা-মন্ত্র:</b><br>
+      <i>"যোগ-বিয়োগে তীরটি সোজা, ধনাত্মক গুণেও হাসে,<br>
+      <b>মাইনাস দিয়ে গুণ-ভাগ</b> করলেই <b>তীর উল্টে যায় ত্রাসে</b>!<br>
+      সমান থাকলে <b>ভরাট বৃত্ত (●)</b>, না থাকলে <b>খোলা (○)</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">3 ≥ 1 কি সত্য? সমান তো নয়!</div>
+        <div class="f-a"><b>হ্যাঁ, সত্য!</b> (উদা. ২, পৃ. ১২৪) কারণ <span class="m">a ≥ b</span> মানে "<span class="m">a &gt; b</span> <b>অথবা</b> <span class="m">a = b</span>"—যেকোনো একটি সত্য হলেই চলে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">a = 0 হলে a(x + b) &lt; c অসমতাটির কী হয়? (পৃ. ১২৬ দ্রষ্টব্য)</div>
+        <div class="f-a"><span class="m">0 &lt; c</span> হয়! তাই <span class="m">c &gt; 0</span> হলে <b>সকল বাস্তব x-এর জন্য সত্য</b>, আর <span class="m">c ≤ 0</span> হলে <b>কোনো সমাধান নেই</b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">সংখ্যারেখায় x &gt; 3 এবং x ≥ 3-এর পার্থক্য কী?</div>
+        <div class="f-a"><span class="m">x &gt; 3</span>-এ ৩-এর ওপর <b>খোলা বৃত্ত (○)</b> (৩ বাদ); <span class="m">x ≥ 3</span>-এ ৩-এর ওপর <b>ভরাট বৃত্ত (●)</b> (৩-ও অন্তর্ভুক্ত)!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: চিহ্ন উল্টাবে, নাকি ঠিক থাকবে?</h2>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">প্রতিটি ধাপে অসমতার তীর উল্টে যাবে কি না এবং সংখ্যারেখায় কোন বৃত্ত বসবে তা দ্রুত বাছাই করো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৬.১ — উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ব্যবধি প্রতীক (Interval Notation) ও পরম মান!</summary>
+      <div class="bridge-body">
+        <p>কলেজ ও বিশ্ববিদ্যালয়ে <span class="m">{x ∈ ℝ : x &gt; 3}</span>-কে সংক্ষেপে লেখা হয় <b><span class="m">(3, ∞)</span></b> (খোলা বন্ধনী মানে খোলা বৃত্ত ○), আর <span class="m">x ≤ 6</span>-কে লেখা হয় <b><span class="m">(−∞, 6]</span></b> (তৃতীয় বন্ধনী মানে ভরাট বৃত্ত ●)! ক্যালকুলাসে ফাংশনের ডোমেইন আর ক্রমবর্ধমান অঞ্চল বের করতে এটি প্রতি মুহূর্তে কাজে লাগে।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>তোমার ছোট ভাই জানতে চাইল: <i>"−2x &gt; 10 থেকে −2 দিয়ে ভাগ করলে চিহ্নটা কেন &gt; থেকে &lt; হয়ে যায়?"</i> — তুমি তাকে সংখ্যারেখার একটি উদাহরণ (যেমন 2 &lt; 5) দিয়ে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: আমরা জানি 2 < 5, কিন্তু মাইনাস দিয়ে গুণ করলে −2 > −5 হয় কারণ সংখ্যারেখায় −2 আছে −5-এর ডানে! তাই ঋণাত্মক ভাগ করলেই দিক উল্টে যায়..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'অসমতার বিধি ও সংখ্যারেখা',
+  tag: 'উচ্চতর গণিত ৬.১',
+  color: '#db2777',
+  maxStars: 5,
+  next: 'lesson-02-real-world-inequalities.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox1');
+const predMsg = document.getElementById('predMsg1');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">−2</span> ঋণাত্মক হওয়ায় ভাগ করার সাথে সাথে <span class="m">&gt;</span> উল্টে <span class="m">&lt;</span> হয়ে <span class="m">x &lt; −5</span> হয় (যাচাই: <span class="m">x = −6</span> বসালে <span class="m">−2(−6) = 12 &gt; 10</span> ✅)!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>ফাঁদটি ধরো!</b> <span class="m">x = 0</span> বসালে <span class="m">0 &gt; 10</span> মিথ্যা; কিন্তু <span class="m">x = −6</span> বসালে <span class="m">12 &gt; 10</span> সত্য! তাই উত্তর হবে <b><span class="m">x &lt; −5</span></b>!';
+    }
+  });
+});
+
+/* 2. Interactive Number Line & Flip-Sign Lab */
+const miss1 = L.mission('#mission1', [
+  { id: 'open',  text: 'খোলা বৃত্ত (○) বিশিষ্ট অসমতা (উদা. ৩) পর্যবেক্ষণ করো' },
+  { id: 'flip',  text: 'ঋণাত্মক ভাগে চিহ্ন উল্টানো (উদা. ৪) পর্যবেক্ষণ করো' },
+  { id: 'solid', text: 'ভরাট বৃত্ত (●) বিশিষ্ট অসমতা (অনু. ৬.১ নং ৪ বা ৫) দেখো' }
+], 'l1-mission', 'সংখ্যারেখা প্লটার মাস্টারি');
+
+const CASES = {
+  ex3:    { q:'4x + 4 > 16', sol:'x > 3', set:'S = {x ∈ R : x > 3}', bound:3, dir:1, closed:false, flipped:false, goal:'open', steps:'4x > 12 ⇒ উভয় পক্ষে ধনাত্মক 4 দিয়ে ভাগ করে x > 3 (চিহ্ন অপরিবর্তিত; খোলা বৃত্ত ○)।' },
+  ex4:    { q:'x − 9 > 3x + 1', sol:'x < −5', set:'S = {x ∈ R : x < −5}', bound:-5, dir:-1, closed:false, flipped:true, goal:'flip', steps:'−2x > 10 ⇒ উভয় পক্ষে ঋণাত্মক (−2) দিয়ে ভাগ করে চিহ্ন উল্টে গেল: x < −5!' },
+  ex61_4: { q:'z ≤ z/2 + 3', sol:'z ≤ 6', set:'S = {z ∈ R : z ≤ 6}', bound:6, dir:-1, closed:true, flipped:false, goal:'solid', steps:'z/2 ≤ 3 ⇒ উভয় পক্ষে 2 গুণ করে z ≤ 6 (ভরাট বৃত্ত ● — 6-ও সমাধান সেটে আছে!)।' },
+  ex61_5: { q:'8 ≥ 2 − 2x', sol:'x ≥ −3', set:'S = {x ∈ R : x ≥ −3}', bound:-3, dir:1, closed:true, flipped:true, goal:'solid', steps:'2x ≥ 2 − 8 ⇒ 2x ≥ −6 ⇒ x ≥ −3 (অথবা −2x ≤ 6 কে −2 দিয়ে ভাগ করে চিহ্ন উল্টে x ≥ −3!)।' },
+  ex61_7: { q:'5(3 − 2t) ≤ 3(4 − 3t)', sol:'t ≥ 3', set:'S = {t ∈ R : t ≥ 3}', bound:3, dir:1, closed:true, flipped:true, goal:'flip', steps:'15 − 10t ≤ 12 − 9t ⇒ −t ≤ −3 ⇒ ঋণাত্মক (−1) দিয়ে গুণ করে চিহ্ন উল্টে t ≥ 3!' }
+};
+
+const nlLayer = document.getElementById('nlLayer');
+const nlFx = document.getElementById('nlFx');
+const nlInfo = document.getElementById('nlInfo');
+
+function drawNL(key) {
+  const c = CASES[key];
+  const minN = c.bound - 4, maxN = c.bound + 4;
+  const xOf = v => 70 + ((v - minN) / (maxN - minN)) * 500;
+  const bx = xOf(c.bound);
+  const Y = 160;
+
+  let s = `
+    <rect x="24" y="16" width="592" height="62" rx="14" fill="#fff" stroke="#f9a8d4" stroke-width="1.6"/>
+    <text x="320" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#831843" font-family="Fredoka,'Hind Siliguri',sans-serif">${c.q}   ⇒   ${c.sol}</text>
+    <text x="320" y="65" text-anchor="middle" font-size="13.5" font-weight="700" fill="${c.flipped?'#dc2626':'#0f766e'}" font-family="'Hind Siliguri',sans-serif">${c.flipped ? '🔄 ঋণাত্মক গুণ/ভাগে অসমতার দিক উল্টেছে!' : '✅ ধনাত্মক প্রক্রিয়া — অসমতার দিক ঠিক আছে'}</text>
+  `;
+
+  // Base number line
+  s += `<line x1="36" y1="${Y}" x2="604" y2="${Y}" stroke="#94a3b8" stroke-width="2.5"/>`;
+  s += `<polygon points="30,${Y} 42,${Y-6} 42,${Y+6}" fill="#94a3b8"/>`;
+  s += `<polygon points="610,${Y} 598,${Y-6} 598,${Y+6}" fill="#94a3b8"/>`;
+
+  // Highlighted ray
+  const rayEnd = c.dir > 0 ? 598 : 42;
+  s += `<line x1="${bx}" y1="${Y}" x2="${rayEnd}" y2="${Y}" stroke="#db2777" stroke-width="6" stroke-linecap="round"/>`;
+  if (c.dir > 0) s += `<polygon points="612,${Y} 594,${Y-9} 594,${Y+9}" fill="#db2777"/>`;
+  else s += `<polygon points="28,${Y} 46,${Y-9} 46,${Y+9}" fill="#db2777"/>`;
+
+  // Ticks
+  for (let v = minN; v <= maxN; v++) {
+    const X = xOf(v);
+    s += `<line x1="${X}" y1="${Y-9}" x2="${X}" y2="${Y+9}" stroke="#475569" stroke-width="1.6"/>`;
+    s += `<text x="${X}" y="${Y+30}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${v===c.bound?'#be185d':'#475569'}" font-family="Fredoka,sans-serif">${v}</text>`;
+  }
+
+  // Endpoint dot (open vs solid)
+  s += `<circle cx="${bx}" cy="${Y}" r="10" fill="${c.closed ? '#db2777' : '#fff'}" stroke="#db2777" stroke-width="3.5"/>`;
+  s += `<rect x="${Math.max(40, Math.min(430, bx - 85))}" y="${Y-54}" width="170" height="30" rx="15" fill="#db2777"/>`;
+  s += `<text x="${Math.max(125, Math.min(515, bx))}" y="${Y-34}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="'Hind Siliguri',sans-serif">${c.closed ? '● ভরাট বৃত্ত (অন্তর্ভুক্ত)' : '○ খোলা বৃত্ত (বহির্ভূত)'}</text>`;
+
+  nlLayer.innerHTML = s;
+  nlInfo.innerHTML = `<b>সমাধান সেট:</b> <span class="m">${c.set}</span><br>${c.steps}`;
+  M.spark(nlFx, bx, Y, '#db2777');
+  miss1.hit(c.goal);
+}
+
+document.querySelectorAll('#opBar .obtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#opBar .obtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.pop();
+    drawNL(btn.dataset.k);
+  });
+});
+drawNL('ex3');
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'flip', title: '🔄 চিহ্ন উল্টে যাবে (ঋণাত্মক গুণ/ভাগ)' },
+    { id: 'same', title: '✅ চিহ্ন একই থাকবে (যোগ/বিয়োগ/ধনাত্মক)' }
+  ],
+  items: [
+    { text: '−3x > 12 কে (−3) দিয়ে ভাগ', bucket: 'flip' },
+    { text: 'x − 5 < 7 এ উভয় পক্ষে +5 যোগ', bucket: 'same' },
+    { text: '−t ≤ −3 কে (−1) দিয়ে গুণ', bucket: 'flip' },
+    { text: '4x > 12 কে (+4) দিয়ে ভাগ', bucket: 'same' },
+    { text: 'x < 2 কে (−5) দিয়ে গুণ', bucket: 'flip' },
+    { text: 'z/2 ≤ 3 কে (+2) দিয়ে গুণ', bucket: 'same' }
+  ]
+}, 'l1-sort', 'অসমতা বিধি বাছাই');
+
+/* 5. Active Solve (Verified Ex 6.1) */
+L.solve('#solveBox', [
+  {
+    q: '১। y − 3 < 5 অসমতাটির সমাধান y < k হলে, k এর মান কত? (অনু. ৬.১ নং ১)',
+    ans: 8,
+    hint: 'উভয় পক্ষে 3 যোগ করো: y < 5 + 3।',
+    exp: 'সমাধান y < 8 (খোলা বৃত্ত 8-এ, বামদিকে তীর)।'
+  },
+  {
+    q: '২। 3(x − 2) < 6 অসমতাটির সমাধান x < k হলে, k কত? (অনু. ৬.১ নং ২)',
+    ans: 4,
+    hint: '3 দিয়ে ভাগ করে x − 2 < 2 ⇒ x < 4।',
+    exp: 'সমাধান x < 4।'
+  },
+  {
+    q: '৩। x ≤ x/3 + 4 অসমতাটির সর্বোচ্চ সমাধান মান x কত? (অনু. ৬.১ নং ৬)',
+    ans: 6,
+    hint: 'x − x/3 ≤ 4 ⇒ 2x/3 ≤ 4 ⇒ x ≤ 6।',
+    exp: 'সমাধান x ≤ 6, তাই সর্বোচ্চ মান 6।'
+  },
+  {
+    q: '৪। x/3 + x/4 + x/5 > 47/60 অসমতার সমাধান x > k হলে, k কত? (অনু. ৬.১ নং ৮)',
+    ans: 1,
+    hint: 'বামে ল.সা.গু ৬০ নিলে (20+15+12)x/60 = 47x/60 > 47/60।',
+    exp: '47x > 47 ⇒ x > 1!'
+  }
+], 'solve', 'অনুশীলনী ৬.১ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'x ≤ x/4 + 3 অসমতাটির সমাধান সেট কোনটি? (নমুনা MCQ ৩, পৃ. ১৩৪)',
+    ['S = {x ∈ R : x ≤ 4}', 'S = {x ∈ R : x > 4}', 'S = {x ∈ R : x < 4}', 'S = {x ∈ R : x ≥ 4}'],
+    'x − x/4 ≤ 3 ⇒ 3x/4 ≤ 3 ⇒ x ≤ 4 ⇒ S = {x ∈ R : x ≤ 4}।',
+    'x/4 কে বামে এনে বিয়োগ করো!'
+  ],
+  [
+    'x ≤ 4 সমাধান সেটটি সংখ্যারেখায় কীভাবে দেখানো হয়? (নমুনা MCQ ৪, পৃ. ১৩৫)',
+    ['4 বিন্দুতে ভরাট বৃত্ত (●) এবং বামদিকে মোটা তীর', '4 বিন্দুতে খোলা বৃত্ত (○) এবং বামদিকে তীর', '4 বিন্দুতে ভরাট বৃত্ত (●) এবং ডানদিকে তীর', '4 বিন্দুতে খোলা বৃত্ত (○) এবং ডানদিকে তীর'],
+    '≤ থাকায় 4 অন্তর্ভুক্ত (ভরাট বৃত্ত ●) এবং 4-এর ছোট মানগুলো বামদিকে!',
+    'সমান চিহ্ন আছে কি না এবং মানগুলো ৪-এর ছোট না বড় দেখো।'
+  ],
+  [
+    'a > b এবং c ≠ 0 হলে নিচের কোনগুলো সঠিক? (i) ac > bc যখন c > 0  (ii) ac < bc যখন c < 0  (iii) a/c > b/c যখন c > 0 (নমুনা MCQ ২)',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'তিনটিই অসমতার মৌলিক বিধি—ধনাত্মক c-এ চিহ্ন ঠিক থাকে এবং ঋণাত্মক c-এ চিহ্ন উল্টে যায়!',
+    'পাঠ্যবইয়ের পৃষ্ঠা ১২৪-এর (গ) বিধিটি মিলিয়ে দেখো!'
+  ],
+  [
+    '5(3 − 2t) ≤ 3(4 − 3t) এর সমাধান কোনটি? (অনু. ৬.১ নং ৭)',
+    ['t ≥ 3', 't ≤ 3', 't ≥ −3', 't ≤ −3'],
+    '15 − 10t ≤ 12 − 9t ⇒ −t ≤ −3 ⇒ ঋণাত্মক (−1) দিয়ে গুণ করে t ≥ 3।',
+    '−t ≤ −3 থেকে মাইনাস সরালে চিহ্ন উল্টাতে ভুলো না!'
+  ]
+], 'quiz', 'অসমতা বিধি কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l1-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! ঋণাত্মক গুণের ফাঁদে তুমি আর কখনো পড়বে না।';
+});
+</script>
+</body>
+</html>

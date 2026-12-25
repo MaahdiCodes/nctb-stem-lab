@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: দুই চলকের অসমতা ও অর্ধতল ছায়াচিত্র — উচ্চতর গণিত অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+    border: 1.5px solid #f9a8d4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #831843; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #f9a8d4; background: #fff; color: #9d174d;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fce7f3; color: #831843; border-color: #db2777; }
+
+  .hp-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .hbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .hbtn.on, .hbtn.on:hover:not(:disabled) { background: #fdf2f8; color: #be185d; border-color: #db2777; }
+
+  .hp-panel {
+    background: #fff; border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #f9a8d4; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #be185d; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fbcfe8; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🗺️</div>
+      <div class="coach-txt">
+        <b>একটি সরলরেখা গোটা XY-সমতলকে দুই দেশে ভাগ করে দেয়!</b> <span class="m">x + y − 3 = 0</span> রেখাটির একপাশে সব বিন্দুতে <span class="m">x + y − 3 &gt; 0</span>, আর অন্য পাশে <span class="m">x + y − 3 &lt; 0</span>! কোন পাশে ছায়া (shading) দেবে—তা বোঝার সবচেয়ে সহজ গোয়েন্দা হলো <b>মূলবিন্দু <span class="m">(0, 0)</span> টেস্ট!</b>
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>উদাহরণ ১২-এর অসমতা <b><span class="m">y ≤ 2x</span></b>-এর সীমানারেখা <span class="m">y = 2x</span> নিজেই মূলবিন্দু <span class="m">(0, 0)</span> দিয়ে যায়! সেক্ষেত্রে কোন পাশে ছায়া দেবে তা পরীক্ষা করতে কোন বিন্দু ব্যবহার করবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">তবুও (0, 0) বসাব</button>
+        <button class="pred-btn" data-ok="1">রেখার বাইরের যেকোনো বিন্দু যেমন (1, 0) বসিয়ে দেখব!</button>
+        <button class="pred-btn" data-ok="0">ছায়া দেওয়া সম্ভব নয়</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Half-Plane Shader & Test-Point Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: অর্ধতল ছায়াচিত্র ও টেস্ট-পয়েন্ট ডিটেক্টর</h2>
+    <div id="mission3"></div>
+
+    <div class="hp-bar" id="hpBar">
+      <button class="hbtn on" data-k="gt">উদা. ৯ক: x + y − 3 &gt; 0 (ড্যাশ)</button>
+      <button class="hbtn" data-k="lt">উদা. ৯খ: x + y − 3 &lt; 0 (ড্যাশ)</button>
+      <button class="hbtn" data-k="ge">উদা. ১০: 2x − 3y + 6 ≥ 0 (টানা রেখা)</button>
+      <button class="hbtn" data-k="vert">উদা. ১১: −2x &lt; 5 (x &gt; −2.5)</button>
+      <button class="hbtn" data-k="orig">উদা. ১২: y ≤ 2x (মূলবিন্দুগামী!)</button>
+    </div>
+
+    <div class="hp-bar" id="ptBar">
+      <span style="font:700 13.5px 'Hind Siliguri',sans-serif;color:#475569;align-self:center">📍 টেস্ট বিন্দু বসাও:</span>
+      <button class="hbtn on" data-px="0" data-py="0">(0, 0) মূলবিন্দু</button>
+      <button class="hbtn" data-px="3" data-py="3">(3, 3)</button>
+      <button class="hbtn" data-px="1" data-py="0">(1, 0)</button>
+      <button class="hbtn" data-px="-3" data-py="2">(−3, 2)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="hpSvg" viewBox="0 0 640 310" width="100%" aria-label="দুই চলকের অসমতা অর্ধতল ছায়াচিত্র">
+        <rect x="0" y="0" width="640" height="310" rx="16" fill="#fff5f9"/>
+        <g id="hpShade"></g>
+        <g id="hpGrid"></g>
+        <g id="hpLine"></g>
+        <g id="hpFx"></g>
+      </svg>
+    </div>
+
+    <div class="hp-panel" id="hpPanel"></div>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 অর্ধতল ছায়াচিত্র আঁকার ৩ নির্ভুল নিয়ম</h2>
+    <div class="card">
+      <p><b>ধাপ ১ (সীমানারেখা):</b> অসমতা চিহ্ন বদলে <span class="m">=</span> লিখে <span class="m">ax + by + c = 0</span> সরলরেখা আঁকো।</p>
+      <p><b>ধাপ ২ (ড্যাশ না টানা?):</b> <span class="m">&lt;</span> বা <span class="m">&gt;</span> হলে রেখাটি সমাধানের অংশ <b>নয়</b> (ড্যাশ রেখা); <span class="m">≤</span> বা <span class="m">≥</span> হলে রেখাটিও সমাধানের অংশ (টানা গাঢ় রেখা)!</p>
+      <p><b>ধাপ ৩ (টেস্ট বিন্দু):</b> রেখার বাইরের একটি বিন্দু (সাধারণত <span class="m">(0, 0)</span>, আর মূলবিন্দুগামী হলে <span class="m">(1, 0)</span>) বসাও। অসমতা <b>সত্য</b> হলে সেই পাশে, <b>মিথ্যা</b> হলে বিপরীত পাশে ছায়া দাও!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>অর্ধতল-মন্ত্র:</b><br>
+      <i>"আগে আঁকো <b>সীমানা রেখা</b>, <span class="m">(0, 0)</span> দাও ফেলে,<br>
+      <b>সত্য</b> হলে নিজের পাশে, <b>মিথ্যা</b> হলে ওপারে চলে!<br>
+      রেখা নিজেই <span class="m">(0, 0)</span> ছুঁলে—<b><span class="m">(1, 0)</span></b> দিয়ে নাও মেলে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রশ্ন ১</div>
+        <div class="f-q">−2x &lt; 5-এর সীমানারেখা কোন অক্ষের সমান্তরাল? (উদা. ১১)</div>
+        <div class="f-a"><span class="m">x &gt; −5/2 = −2.5</span>। এর সীমানারেখা <span class="m">x = −2.5</span> যা <b>Y-অক্ষের সমান্তরাল</b>, এবং এর ডানপাশের অর্ধতল ছায়া হবে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রশ্ন ২</div>
+        <div class="f-q">y &lt; 3-এর লেখচিত্র দেখতে কেমন? (নমুনা প্রশ্ন ৬ক)</div>
+        <div class="f-a"><span class="m">y = 3</span> রেখাটি <b>X-অক্ষের সমান্তরাল</b> (ড্যাশ রেখা) এবং <span class="m">(0,0)</span> বসালে <span class="m">0 &lt; 3</span> সত্য—তাই রেখাটির <b>নিচের অর্ধতল</b> ছায়া হবে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রশ্ন ৩</div>
+        <div class="f-q">2x − 3y + 6 ≥ 0-এ (0, 0) বসালে কী পাই? (উদা. ১০)</div>
+        <div class="f-a"><span class="m">2(0) − 3(0) + 6 = +6 ≥ 0</span> (সত্য!)। তাই টানা রেখাটিসহ মূলবিন্দুর দিকের অর্ধতলই সমাধান সেট!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: (0, 0) কি ছায়াযুক্ত অঞ্চলে থাকবে?</h2>
+    <div class="coach">
+      <div class="coach-av">🕵️</div>
+      <div class="coach-txt">প্রতিটি অসমতায় মনে মনে <span class="m">x = 0, y = 0</span> বসাও—সত্য হলে মূলবিন্দুর দিকে, মিথ্যা হলে বিপরীত দিকে, আর ০ = ০ হলে মূলবিন্দুগামী!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৬.৩ ও মূলবিন্দু পরীক্ষা)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: একাধিক অসমতার সাধারণ অঞ্চল (Feasible Region)!</summary>
+      <div class="bridge-body">
+        <p>অনুশীলনী ৬.৩ নং ৪(গ)-এ দুটি অসমতা একসাথে আঁকলে দুই ছায়ার <b>সাধারণ (কমন) এলাকা</b> পাওয়া যায়। উচ্চতর গণিত ২য় পত্রে ৪–৫টি অর্ধতলের কমন বহুভুজকে বলে <b>সম্ভাব্য এলাকা (Feasible Region)</b>—এবং তার কৌণিক বিন্দুগুলোতেই সর্বোচ্চ লাভ বা সর্বনিম্ন খরচ লুকিয়ে থাকে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে বুঝিয়ে লেখো: কেন <span class="m">x + y − 3 &gt; 0</span>-এর জন্য <span class="m">(0, 0)</span> টেস্ট করলে রেখার বিপরীত দিকে ছায়া দিতে হয়, কিন্তু <span class="m">y ≤ 2x</span>-এর জন্য <span class="m">(0, 0)</span> টেস্ট করা যায় না?</p>
+      <textarea id="teachTxt" placeholder="যেমন: x + y − 3 > 0-এ (0,0) বসালে −3 > 0 যা মিথ্যা, তাই মূলবিন্দুর বিপরীত দিকে ছায়া হবে। কিন্তু y = 2x রেখাটি নিজেই (0,0) দিয়ে যায় বলে (1,0) নিয়ে পরীক্ষা করতে হয়..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'দুই চলকের অসমতা ও অর্ধতল ছায়াচিত্র',
+  tag: 'উচ্চতর গণিত ৬.৩',
+  color: '#db2777',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>শাবাশ!</b> <span class="m">(1, 0)</span> বসালে <span class="m">0 ≤ 2(1)</span> সত্য! তাই <span class="m">(1, 0)</span> যে পাশে (ডান-নিচে), সেই অর্ধতল ছায়া হবে!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> <span class="m">(0, 0)</span> রেখার ওপর বসে আছে, কোনো পাশে নয়! তাই রেখার বাইরের বিন্দু <b><span class="m">(1, 0)</span></b> বসাতে হবে।';
+    }
+  });
+});
+
+/* 2. Interactive Half-Plane Shader */
+const miss3 = L.mission('#mission3', [
+  { id: 'dash',  text: 'ড্যাশ সীমানারেখা (< বা >) বিশিষ্ট অর্ধতল দেখো' },
+  { id: 'solid', text: 'টানা সীমানারেখা (≥ বা ≤) বিশিষ্ট উদা. ১০ দেখো' },
+  { id: 'orig',  text: 'মূলবিন্দুগামী y ≤ 2x-এ (1, 0) টেস্ট বিন্দু বসিয়ে পরীক্ষা করো' }
+], 'l3-mission', 'অর্ধতল ছায়াচিত্র ল্যাব');
+
+const HPS = {
+  gt:   { name:'x + y − 3 > 0', solid:false, fn:(x,y)=> x+y-3, cmp:v=> v>0, line:[[-2,5],[6,-3]], desc:'(0,0) বসালে −3 > 0 (মিথ্যা) ⇒ মূলবিন্দুর বিপরীত (ওপর-ডান) অর্ধতল ছায়া! রেখাটি ড্যাশ (বহির্ভূত)।', goal:'dash' },
+  lt:   { name:'x + y − 3 < 0', solid:false, fn:(x,y)=> x+y-3, cmp:v=> v<0, line:[[-2,5],[6,-3]], desc:'(0,0) বসালে −3 < 0 (সত্য!) ⇒ মূলবিন্দুর দিকের (নিচ-বাম) অর্ধতল ছায়া! রেখাটি ড্যাশ।', goal:'dash' },
+  ge:   { name:'2x − 3y + 6 ≥ 0', solid:true, fn:(x,y)=> 2*x-3*y+6, cmp:v=> v>=0, line:[[-6,-2],[6,6]], desc:'(0,0) বসালে +6 ≥ 0 (সত্য!) ⇒ টানা রেখাটিসহ মূলবিন্দুর দিকের (নিচ-ডান) অর্ধতল ছায়া!', goal:'solid' },
+  vert: { name:'−2x < 5 (অর্থাৎ x > −2.5)', solid:false, fn:(x,y)=> 2*x+5, cmp:v=> v>0, line:[[-2.5,-4],[-2.5,5]], desc:'x = −2.5 (Y-অক্ষের সমান্তরাল ড্যাশ রেখা)। (0,0) বসালে 0 > −2.5 সত্য ⇒ ডানপাশের অর্ধতল ছায়া!', goal:'dash' },
+  orig: { name:'y ≤ 2x (অর্থাৎ y − 2x ≤ 0)', solid:true, fn:(x,y)=> y-2*x, cmp:v=> v<=0, line:[[-2.5,-5],[2.5,5]], desc:'রেখাটি (0,0) দিয়ে যায়! তাই (1,0) বসিয়ে: 0 − 2 = −2 ≤ 0 সত্য ⇒ ডান-নিচের অর্ধতল ও টানা রেখা ছায়া!', goal:'orig' }
+};
+
+let curHP = 'gt', testX = 0, testY = 0;
+const hpShade = document.getElementById('hpShade');
+const hpGrid = document.getElementById('hpGrid');
+const hpLine = document.getElementById('hpLine');
+const hpFx = document.getElementById('hpFx');
+const hpPanel = document.getElementById('hpPanel');
+
+const W = 640, H = 310, OX = 320, OY = 165, S = 38;
+const gx = x => OX + x * S;
+const gy = y => OY - y * S;
+
+function drawGrid() {
+  let s = '';
+  for (let x = -7; x <= 7; x++) {
+    s += `<line x1="${gx(x)}" y1="14" x2="${gx(x)}" y2="${H-14}" stroke="${x===0?'#475569':'#f3d6e4'}" stroke-width="${x===0?1.8:1}"/>`;
+    if (x !== 0 && x % 2 === 0) s += `<text x="${gx(x)}" y="${OY+15}" text-anchor="middle" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${x}</text>`;
+  }
+  for (let y = -3; y <= 4; y++) {
+    s += `<line x1="20" y1="${gy(y)}" x2="${W-20}" y2="${gy(y)}" stroke="${y===0?'#475569':'#f3d6e4'}" stroke-width="${y===0?1.8:1}"/>`;
+    if (y !== 0) s += `<text x="${OX-10}" y="${gy(y)+4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${y}</text>`;
+  }
+  s += `<text x="${W-26}" y="${OY-8}" font-size="12" font-weight="700" fill="#475569" font-family="Fredoka,sans-serif">X</text>`;
+  s += `<text x="${OX+8}" y="26" font-size="12" font-weight="700" fill="#475569" font-family="Fredoka,sans-serif">Y</text>`;
+  hpGrid.innerHTML = s;
+}
+drawGrid();
+
+function renderHP() {
+  const hp = HPS[curHP];
+  // Shade grid cells inside region
+  let cells = '';
+  const step = 0.5;
+  for (let x = -7.5; x < 7.5; x += step) {
+    for (let y = -3.8; y < 4.2; y += step) {
+      const cx = x + step / 2, cy = y + step / 2;
+      if (hp.cmp(hp.fn(cx, cy))) {
+        cells += `<rect x="${gx(x).toFixed(1)}" y="${gy(y+step).toFixed(1)}" width="${(step*S+0.5).toFixed(1)}" height="${(step*S+0.5).toFixed(1)}" fill="rgba(219,39,119,0.16)"/>`;
+      }
+    }
+  }
+  hpShade.innerHTML = cells;
+
+  const [[x1,y1],[x2,y2]] = hp.line;
+  const val = hp.fn(testX, testY);
+  const onLine = Math.abs(val) < 1e-9;
+  const ok = hp.cmp(val);
+  const ptCol = onLine ? '#d97706' : ok ? '#16a34a' : '#dc2626';
+
+  let ln = `<line x1="${gx(x1)}" y1="${gy(y1)}" x2="${gx(x2)}" y2="${gy(y2)}" stroke="#be185d" stroke-width="3.2" ${hp.solid ? '' : 'stroke-dasharray="9 6"'}/>`;
+  // Test point
+  ln += `<circle cx="${gx(testX)}" cy="${gy(testY)}" r="9" fill="${ptCol}" stroke="#fff" stroke-width="2.2"/>`;
+  ln += `<text x="${gx(testX)+12}" y="${gy(testY)-8}" font-size="12.5" font-weight="700" fill="${ptCol}" font-family="Fredoka,'Hind Siliguri',sans-serif">P(${testX}, ${testY}) ${onLine ? '⚠ রেখার ওপর' : ok ? '✅ সত্য' : '❌ মিথ্যা'}</text>`;
+
+  // Banner
+  ln += `<rect x="20" y="14" width="235" height="32" rx="10" fill="#fff" stroke="#f9a8d4" stroke-width="1.5"/>`;
+  ln += `<text x="137" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#831843" font-family="Fredoka,sans-serif">${hp.name}</text>`;
+  hpLine.innerHTML = ln;
+
+  hpPanel.innerHTML = `<b>বিন্দু P(${testX}, ${testY}) পরীক্ষা:</b> রাশির মান = <b>${val}</b> → ${onLine ? '<b>⚠️ বিন্দুটি সীমানারেখার ওপর অবস্থিত!</b> পাশ নির্ণয়ের জন্য রেখার বাইরের বিন্দু বেছে নাও।' : ok ? '<b>✅ অসমতা সত্য!</b> তাই এই বিন্দুটি ছায়াযুক্ত সমাধান অঞ্চলে আছে।' : '<b>❌ অসমতা মিথ্যা!</b> তাই এই বিন্দুটি সমাধান অঞ্চলের বাইরে।'}<br><span style="font-size:14px;color:#475569">${hp.desc}</span>`;
+
+  if (curHP === 'gt' || curHP === 'lt' || curHP === 'vert') miss3.hit('dash');
+  if (curHP === 'ge') miss3.hit('solid');
+  if (curHP === 'orig' && testX === 1 && testY === 0) {
+    M.spark(hpFx, gx(1), gy(0), '#16a34a');
+    miss3.hit('orig');
+  }
+}
+
+document.querySelectorAll('#hpBar .hbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#hpBar .hbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curHP = btn.dataset.k;
+    L.pop();
+    renderHP();
+  });
+});
+document.querySelectorAll('#ptBar .hbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#ptBar .hbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    testX = Number(btn.dataset.px);
+    testY = Number(btn.dataset.py);
+    L.pop();
+    renderHP();
+  });
+});
+renderHP();
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'in',   title: '✅ (0, 0) ছায়া অঞ্চলে আছে' },
+    { id: 'out',  title: '❌ (0, 0) ছায়া অঞ্চলের বাইরে' },
+    { id: 'on',   title: '⚠️ (0, 0) নিজেই সীমানারেখায়!' }
+  ],
+  items: [
+    { text: 'x + y − 3 < 0', bucket: 'in' },
+    { text: 'x + y − 3 > 0', bucket: 'out' },
+    { text: 'y ≤ 2x', bucket: 'on' },
+    { text: '2x − 3y + 6 ≥ 0', bucket: 'in' },
+    { text: 'x ≥ 4', bucket: 'out' },
+    { text: '3x − y ≥ 0', bucket: 'on' }
+  ]
+}, 'l3-sort', 'মূলবিন্দু টেস্ট বাছাই');
+
+/* 5. Active Solve (Ex 6.3) */
+L.solve('#solveBox', [
+  {
+    q: '১। x + y = −2 সমীকরণটিতে x-এর কোন মানের জন্য y = 0 হবে? (অনু. ৬.৩ নং ২)',
+    ans: -2,
+    hint: 'y = 0 বসিয়ে x + 0 = −2 সমাধান করো।',
+    exp: 'x = −2 (X-অক্ষ ছেদবিন্দু (−2, 0))।'
+  },
+  {
+    q: '২। f(x, y) = 2x − 3y + 6 হলে মূলবিন্দু (0, 0)-এ f(0, 0)-এর মান কত? (উদা. ১০)',
+    ans: 6,
+    hint: 'x = 0 ও y = 0 বসাও।',
+    exp: 'f(0, 0) = 6 > 0, তাই 2x − 3y + 6 ≥ 0-এর ছায়া মূলবিন্দুর দিকে!'
+  },
+  {
+    q: '৩। তিনটি পূর্ণসংখ্যার গুণফল 720 হলে সবচেয়ে ছোট সংখ্যাটি বড়জোর কত হতে পারে? (অনু. ৬.৩ নং ৬)',
+    ans: 8,
+    hint: 'সবচেয়ে ছোট সংখ্যা k হলে k³ ≤ 720 হতে হবে! 8³ = 512 ≤ 720 কিন্তু 9³ = 729 > 720!',
+    exp: '8 × 9 × 10 = 720; তাই সবচেয়ে ছোট সংখ্যাটি বড়জোর 8!'
+  },
+  {
+    q: '৪। 2xy + y = 3 সমীকরণে x = −1 হলে y এর মান কত? (নমুনা MCQ ১)',
+    ans: -3,
+    hint: 'x = −1 বসিয়ে −2y + y = 3 ⇒ −y = 3 সমাধান করো।',
+    exp: 'y = −3! তাই (−1, −3) বিন্দুটি লেখচিত্রের ওপর অবস্থিত।'
+  }
+], 'solve', 'অনুশীলনী ৬.৩ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '5x + 5 > 25 অসমতার সমাধান সেট কোনটি? (অনু. ৬.৩ নং ১)',
+    ['S = {x ∈ R : x > 4}', 'S = {x ∈ R : x < 4}', 'S = {x ∈ R : x ≤ 4}', 'S = {x ∈ R : x ≥ 4}'],
+    '5x > 20 ⇒ x > 4 ⇒ S = {x ∈ R : x > 4}।',
+    'উভয় পক্ষ থেকে ৫ বিয়োগ করে ৫ দিয়ে ভাগ করো!'
+  ],
+  [
+    '2xy + y = 3 সমীকরণটির সঠিক স্থানাঙ্ক জোড়া কোনটি? (নমুনা MCQ ১, পৃ. ১৩৪)',
+    ['(1, 1), (−1, −3)', '(1, −1), (2, −1)', '(1, 1), (−2, 1)', '(−1, 1), (2, −1)'],
+    '(1,1) বসালে 2+1=3 ✅ এবং (−1,−3) বসালে 6−3=3 ✅!',
+    'বিন্দুগুলো 2xy + y = 3-এ বসিয়ে যাচাই করো!'
+  ],
+  [
+    'x + y − 3 > 0 অসমতার লেখচিত্র আঁকতে হলে (0, 0) বসালে কী পাওয়া যায় এবং ছায়া কোন পাশে হবে?',
+    ['−3 > 0 মিথ্যা, তাই মূলবিন্দুর বিপরীত পাশে', '−3 > 0 সত্য, তাই মূলবিন্দুর পাশে', '0 = 0, তাই (1,0) নিতে হবে', 'শুধু সরলরেখাটি'],
+    '−3 > 0 মিথ্যা হওয়ায় মূলবিন্দু সমাধান সেটে নেই; তাই বিপরীত অর্ধতল ছায়া হবে।',
+    '0 + 0 − 3 = −3 কি 0-এর চেয়ে বড়?'
+  ],
+  [
+    'y < −2 অসমতার সমাধান অঞ্চল কোনটি? (অনু. ৬.৩ নং ৩ঙ)',
+    ['y = −2 ড্যাশ রেখার নিচের অর্ধতল', 'y = −2 টানা রেখার নিচের অর্ধতল', 'y = −2 ড্যাশ রেখার ওপরের অর্ধতল', 'x = −2 রেখার বামের অর্ধতল'],
+    'কঠোর অসমতা (<) হওয়ায় y = −2 ড্যাশ রেখা এবং y ছোট হওয়ায় নিচের অর্ধতল!',
+    '< চিহ্ন থাকলে রেখাটি টানা না ড্যাশ হয়?'
+  ]
+], 'quiz', 'অর্ধতল কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! অর্ধতল ছায়াচিত্রের মূল রহস্য তোমার আয়ত্তে।';
+});
+</script>
+</body>
+</html>
