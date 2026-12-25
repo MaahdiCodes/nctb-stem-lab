@@ -109,17 +109,20 @@ let doneCount = 0, starCount = 0, maxTotal = 0;
 const pathEl = document.getElementById('lessonPath');
 LESSONS.forEach(ls => {
   maxTotal += ls.max;
-  let earned = 0;
+  let earned = 0, isDone = false;
   try {
     const raw = localStorage.getItem(pre + ls.id);
     if (raw) {
-      const obj = JSON.parse(raw);
-      earned = Array.isArray(obj.stars) ? obj.stars.length : (obj.stars ? Object.keys(obj.stars).length : 0);
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        earned = arr.filter(x => x !== 'done').length;
+        if (arr.includes('done')) isDone = true;
+      }
     }
   } catch (e) {}
   if (earned > ls.max) earned = ls.max;
   starCount += earned;
-  if (earned >= ls.max) doneCount++;
+  if (isDone || earned >= ls.max) doneCount++;
   const a = document.createElement('a');
   a.className = 'lesson-card';
   a.href = ls.href;
