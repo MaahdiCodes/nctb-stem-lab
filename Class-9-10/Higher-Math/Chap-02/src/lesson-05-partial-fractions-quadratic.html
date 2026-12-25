@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: আংশিক ভগ্নাংশ — দ্বিঘাত উৎপাদক (কেস ঘ ও ঙ) — উচ্চতর গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0f766e; color: #115e59;
+  }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">🔬</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> আংশিক ভগ্নাংশের সবচেয়ে মজার কিন্তু সাবধানী নিয়মটা আজ শিখব! হরে যদি <span class="m">(x² + 4)</span> বা <span class="m">(x² + 1)</span>-এর মতো অ-উৎপাদকীয় দ্বিঘাত থাকে, তখন লবে শুধু <span class="m">B</span> নয়—লিখতে হয় একঘাত <b><span class="m">(Bx + C)</span></b>!</div>
+    </div>
+
+    <h2>১. দ্বিঘাত উৎপাদকের জন্য আংশিক ভগ্নাংশ: কেস (ঘ) ও কেস (ঙ) (পৃ. ৫৯–৬১)</h2>
+    <div class="callout">
+      • <b>মূল নিয়ম:</b> হরের কোনো উৎপাদক বাস্তব সংখ্যায় আর ভাঙা না গেলে এবং তার মাত্রা <span class="m">2</span> (যেমন <span class="m">x² + 4</span> বা <span class="m">x² + 1</span>) হলে তার লবে মাত্রা <span class="m">1</span>-এর সাধারণ রূপ <b><span class="m">Bx + C</span></b> ধরতে হয়!<br><br>
+      • <b>কেস (ঘ) — অ-পুনরাবৃত্ত দ্বিঘাত (উদা. ২৮, পৃ. ৫৯):</b><br>
+        <span class="m">x / {(x − 1)(x² + 4)} ≡ A/(x − 1) + <b>(Bx + C)/(x² + 4)</b></span><br>
+      • <b>কেস (ঙ) — পুনরাবৃত্ত দ্বিঘাত (উদা. ২৯, পৃ. ৫৯–৬০):</b><br>
+        <span class="m">1 / {x(x² + 1)²} ≡ A/x + <b>(Bx + C)/(x² + 1)</b> + <b>(Dx + E)/(x² + 1)²</b></span><br>
+      • <b>⚠️ সতর্কতা ফাঁদ:</b> হরে <span class="m">(x² − 4)</span> থাকলে ওটা কিন্তু অ-উৎপাদকীয় নয়—আগে <span class="m">(x − 2)(x + 2)</span> ভেঙে একঘাত বানাতে হবে!
+    </div>
+
+    <div class="callout" id="predBox5">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (অনুশীলনী ২ প্রশ্ন ৬-ঘ):</b> <span class="m">(x² − 4x − 7) / {(x + 1)(x² + 4)}</span>-এর আংশিক ভগ্নাংশের সঠিক কাঠামো কোনটি?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">A/(x + 1) + B/(x² + 4)</button>
+        <button class="pred-btn" data-ok="1" type="button">A/(x + 1) + (Bx + C)/(x² + 4)</button>
+        <button class="pred-btn" data-ok="0" type="button">1 + A/(x + 1) + B/(x² + 4)</button>
+      </div>
+      <div id="predFb5" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: দ্বিঘাত আংশিক ভগ্নাংশ ও সহগ-সমীকরণ মেশিন (উদা. ২৮–২৯, অনু. ৬-ঘ/ঙ)</h2>
+    <p>বইয়ের তিনটি জটিল বোর্ড উদাহরণ ধাপে ধাপে দেখো—কীভাবে <span class="m">x²</span>, <span class="m">x</span> আর ধ্রুবপদের সহগ সমীকৃত করে অজানা <span class="m">A, B, C, D, E</span> নিখুঁতভাবে বের হয়!</p>
+
+    <div class="mode-bar" id="qTabs">
+      <button class="mbtn on" data-k="ex28" type="button">কেস (ঘ): উদা. ২৮ · x/{(x−1)(x²+4)}</button>
+      <button class="mbtn" data-k="q6gh" type="button">অনু. ৬(ঘ): (x²−4x−7)/{(x+1)(x²+4)}</button>
+      <button class="mbtn" data-k="ex29" type="button">কেস (ঙ): উদা. ২৯ · 1/{x(x²+1)²}</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="qSvg" viewBox="0 0 680 256" width="100%" aria-label="দ্বিঘাত আংশিক ভগ্নাংশ ও সহগ সমীকরণ ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="qOut">x / {(x−1)(x²+4)} ≡ 1/{5(x−1)} − (x−4)/{5(x²+4)} ✓</div>
+    <div id="mission5" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>দ্বিঘাত হরের ছন্দ:</b> "ভাঙা যায় না এমন দ্বিঘাত <code>(x²+k)</code> পেলে হরে;<br>লবে দিও <code>Bx + C</code>—সহগ মিলিয়ে নাও পরে!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 হরে <span class="m">(x² − 9)</span> থাকলে কি <span class="m">(Bx + C)/(x² − 9)</span> ধরব?</div><div class="back"><b>না!</b> <span class="m">x² − 9 = (x − 3)(x + 3)</span> ভাঙা যায়—তাই <span class="m">A/(x − 3) + B/(x + 3)</span> ধরবে!</div></div>
+      <div class="flip"><div class="front">🃏 অনু. ২ প্র. ৬(ঙ): <span class="m">x² / {(2x+1)(x+3)²}</span>-এ মোট কয়টি অজানা ধ্রুবক?</div><div class="back"><b>৩টি (<span class="m">A, B, C</span>)!</b> <span class="m">A/(2x+1) + B/(x+3) + C/(x+3)²</span> ⇒ উত্তর: <span class="m">1/{25(2x+1)} + 12/{25(x+3)} − 9/{5(x+3)²}</span>!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: ৫টি হরের প্যাটার্নের সঠিক আংশিক কাঠামো মেলাও!</h2>
+    <div id="match5"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (উদাহরণ ২৮, ২৯ ও অনুশীলনী ২ প্রশ্ন ৬-ঘ)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: ৫ ধরনের আংশিক ভগ্নাংশ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বীজগণিতের মৌলিক উপপাদ্য (Fundamental Theorem of Algebra)!</summary>
+      <div class="bridge-body">
+        <p>কেন আংশিক ভগ্নাংশে কেবল একঘাত <span class="m">(ax + b)</span> এবং অ-উৎপাদকীয় দ্বিঘাত <span class="m">(ax² + bx + c)</span>—এই দুটি রূপই যথেষ্ট, কখনো ত্রিঘাত হর লাগে না? কারণ <b>বীজগণিতের মৌলিক উপপাদ্য</b> প্রমাণ করে যে বাস্তব সহগবিশিষ্ট যেকোনো মাত্রার (এমনকি ১০০ মাত্রার!) বহুপদীকে সর্বদা একঘাত ও দ্বিঘাত উৎপাদকের গুণফলে ভেঙে ফেলা যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">x² + 4</span> অ-উৎপাদকীয়, কিন্তু <span class="m">x² − 4</span> নয় কেন?</h3>
+      <p>আংশিক ভগ্নাংশ করার সময় কেন <span class="m">(x² + 4)</span>-এর লবে <span class="m">Bx + C</span> ধরি কিন্তু <span class="m">(x² − 4)</span>-কে আগে ভেঙে নিই? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: বাস্তব সংখ্যায় x² − 4 = (x−2)(x+2) দুটি একঘাত উৎপাদকে ভাঙে, কিন্তু x² + 4 = 0-এর কোনো বাস্তব মূল নেই..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🏆</div>
+      <div><b>ফাইনাল মিশন:</b> পাঠ ৬-এ আছে ⚡ ৩-মিনিট বেসিক চেক, বোর্ডের ফাঁদ-শিকারি চ্যালেঞ্জ, অনুশীলনী ২-এর সব বোর্ড MCQ ও ৩টি পূর্ণ সৃজনশীল!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'আংশিক ভগ্নাংশ: দ্বিঘাত উৎপাদক (কেস ঘ ও ঙ)',
+  tag: 'উচ্চতর গণিত · অধ্যায় ২ · পাঠ ৫',
+  color: '#0f766e',
+  maxStars: 5,
+  prev: { href: 'lesson-04-rational-fractions-pf1.html', label: 'পাঠ ৪: আংশিক ভগ্নাংশ (কেস ক–গ)' },
+  next: { href: 'lesson-06-practice.html', label: 'পাঠ ৬: অনুশীলনী ২ ও বোর্ড সৃজনশীল' }
+});
+
+L.$('#predBox5').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox5').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb5');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! লব ২ মাত্রা < হর ৩ মাত্রা (প্রকৃত) এবং (x²+4) অ-উৎপাদকীয় দ্বিঘাত, তাই লবে (Bx + C)!'
+      : '💡 (x² + 4) বাস্তবে ভাঙা যায় না এমন দ্বিঘাত উৎপাদক, তাই এর লবে একঘাত (Bx + C) ধরতে হবে!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#qSvg'), out = L.$('#qOut');
+const m5 = L.mission(L.$('#mission5'), {
+  title: '🎯 ল্যাব মিশন: দ্বিঘাত আংশিক ভগ্নাংশের ৩টি উদাহরণ দেখো',
+  key: 'l5-mission',
+  starLabel: 'দ্বিঘাত আংশিক ভগ্নাংশ আয়ত্ত!',
+  goals: [
+    { id: 'q6gh', text: 'অনুশীলনী ২ প্রশ্ন ৬(ঘ) দেখে A = −2/5, B = 7/5, C = −27/5 যাচাই করো' },
+    { id: 'ex29', text: 'কেস (ঙ) পুনরাবৃত্ত দ্বিঘাত উদাহরণ ২৯-এর ৫ ধ্রুবক দেখো' },
+    { id: 'ex28', text: 'আবার উদাহরণ ২৮-এ ফিরে A + B = 0 সহগ-সমতা যাচাই করো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const DATA = {
+  ex28: {
+    tag: 'কেস (ঘ): উদাহরণ ২৮ (পৃ. ৫৯) — অ-পুনরাবৃত্ত দ্বিঘাত (x² + 4)',
+    tmpl: 'A/(x − 1)  +  (Bx + C)/(x² + 4)',
+    eq: 'x ≡ A(x² + 4) + (Bx + C)(x − 1)',
+    solve: 'x=1 ⇒ 5A=1 (A=1/5) | x² সহগ: A+B=0 (B=−1/5) | x সহগ: C−B=1 (C=4/5)',
+    res: '1/{5(x − 1)}  −  (x − 4)/{5(x² + 4)}'
+  },
+  q6gh: {
+    tag: 'অনুশীলনী ২ প্রশ্ন ৬(ঘ) (পৃ. ৬১, উত্তরমালা পৃ. ৩১৭)',
+    tmpl: 'A/(x + 1)  +  (Bx + C)/(x² + 4)',
+    eq: 'x² − 4x − 7 ≡ A(x² + 4) + (Bx + C)(x + 1)',
+    solve: 'x=−1 ⇒ 1+4−7=5A (A=−2/5) | x²: A+B=1 (B=7/5) | ধ্রুবক: 4A+C=−7 (C=−27/5)',
+    res: '(1/5) { (7x − 27)/(x² + 4)  −  2/(x + 1) }'
+  },
+  ex29: {
+    tag: 'কেস (ঙ): উদাহরণ ২৯ (পৃ. ৫৯–৬০) — পুনরাবৃত্ত দ্বিঘাত (x² + 1)²',
+    tmpl: 'A/x  +  (Bx + C)/(x² + 1)  +  (Dx + E)/(x² + 1)²',
+    eq: '1 ≡ A(x²+1)² + (Bx+C)x(x²+1) + (Dx+E)x',
+    solve: 'ধ্রুবক: A=1 | x⁴: A+B=0 (B=−1) | x³: C=0 | x²: 2A+B+D=0 (D=−1) | x: C+E=0 (E=0)',
+    res: '1/x  −  x/(x² + 1)  −  x/(x² + 1)²'
+  }
+};
+
+let switched5 = false;
+function drawQ(k){
+  if (k === 'q6gh') { m5.done('q6gh'); switched5 = true; }
+  if (k === 'ex29') { m5.done('ex29'); switched5 = true; }
+  if (k === 'ex28' && switched5) m5.done('ex28');
+  const d = DATA[k];
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 256, rx: 14, fill: '#f8fafc' }, svg);
+  el('rect', { x: 22, y: 14, width: 636, height: 34, rx: 10, fill: '#ccfbf1' }, svg);
+  const t0 = el('text', { x: 340, y: 36, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#115e59' }, svg);
+  t0.textContent = d.tag;
+
+  const box = (y, lbl, val, bg, bd, c) => {
+    el('rect', { x: 22, y, width: 636, height: 44, rx: 11, fill: bg, stroke: bd, 'stroke-width': 1.8 }, svg);
+    const l = el('text', { x: 36, y: y + 27, 'font-size': 12.5, 'font-weight': 700, fill: c }, svg);
+    l.textContent = lbl;
+    const v = el('text', { x: 148, y: y + 27, 'font-size': 13.5, 'font-weight': 700, fill: '#0f172a' }, svg);
+    v.textContent = val;
+  };
+  box(58, '১. কাঠামো:', d.tmpl, '#fff', '#cbd5e1', '#0f766e');
+  box(108, '২. অভেদ:', d.eq, '#f0f9ff', '#bae6fd', '#0369a1');
+  box(158, '৩. সহগ তুলনা:', d.solve, '#fefce8', '#fde047', '#854d0e');
+  box(208, '✅ উত্তর:', d.res, '#dcfce7', '#86efac', '#166534');
+
+  out.innerHTML = `<b>চূড়ান্ত আংশিক ভগ্নাংশ: ${d.res} ✓</b>`;
+}
+
+L.$('#qTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#qTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  drawQ(b.dataset.k);
+});
+drawQ('ex28');
+
+L.match(L.$('#match5'), {
+  pairs: [
+    ['হরে (x − 1)(x − 2)', 'A/(x − 1) + B/(x − 2)'],
+    ['হরে (x − 1)²(x − 2)', 'A/(x − 1) + B/(x − 1)² + C/(x − 2)'],
+    ['হরে (x − 1)(x² + 4)', 'A/(x − 1) + (Bx + C)/(x² + 4)'],
+    ['হরে x(x² + 1)²', 'A/x + (Bx+C)/(x²+1) + (Dx+E)/(x²+1)²']
+  ],
+  key: 'l5-match',
+  starLabel: 'আংশিক ভগ্নাংশ টেমপ্লেট ম্যাচিং জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> উদাহরণ ২৯: <span class="m">1 / {x(x² + 1)²} ≡ A/x + (Bx+C)/(x²+1) + (Dx+E)/(x²+1)²</span> হলে <span class="m">A + B + D</span>-এর মান কত?',
+    ans: -1,
+    hint: 'A = 1, B = −1, D = −1 (এবং C = 0, E = 0)! যোগ করো: 1 + (−1) + (−1)!',
+    exp: '1 − 1 − 1 = −1!'
+  },
+  {
+    q: '<b>২.</b> উদাহরণ ২৮: <span class="m">x / {(x − 1)(x² + 4)} ≡ A/(x − 1) + (Bx + C)/(x² + 4)</span> হলে <span class="m">5A</span>-এর মান কত?',
+    ans: 1,
+    hint: 'অভেদ x ≡ A(x²+4) + (Bx+C)(x−1)-এ x = 1 বসাও!',
+    exp: '1 = 5A ⇒ 5A = 1 (অর্থাৎ A = 1/5)!'
+  },
+  {
+    q: '<b>৩.</b> অনুশীলনী ২ প্রশ্ন ৬(ঘ): <span class="m">x² − 4x − 7 ≡ A(x² + 4) + (Bx + C)(x + 1)</span>-এ <span class="m">x = −1</span> বসালে <span class="m">5A</span>-এর মান কত?',
+    ans: -2,
+    hint: '(−1)² − 4(−1) − 7 = 1 + 4 − 7!',
+    exp: '5A = −2 ⇒ A = −2/5!'
+  }
+], 'solve', 'দ্বিঘাত আংশিক ভগ্নাংশ দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    '<span class="m">1 / (1 − x³)</span> ভগ্নাংশটিকে আংশিক ভগ্নাংশে ভাঙতে আগে হর <span class="m">(1 − x³)</span>-কে কীভাবে লিখবে? (পৃ. ৬০ কাজ ঙ)',
+    ['(1 − x)(1 + x + x²)', '(1 − x)³', '(1 + x)(1 − x + x²)', '(1 − x)(1 + x)²'],
+    'সঠিক! a³ − b³ = (a − b)(a² + ab + b²) ⇒ 1 − x³ = (1 − x)(1 + x + x²), তারপর A/(1−x) + (Bx+C)/(1+x+x²)!',
+    '1³ − x³-এর ঘনফলের বিয়োগ সূত্র প্রয়োগ করো!'
+  ],
+  [
+    '<span class="m">2x / {(x + 1)(x² + 1)²}</span>-কে আংশিক ভগ্নাংশে প্রকাশ করতে মোট কয়টি অজানা ধ্রুবক (<span class="m">A, B, ...</span>) ধরতে হবে? (পৃ. ৬০ কাজ চ)',
+    ['5টি (A, B, C, D, E)', '3টি (A, B, C)', '4টি (A, B, C, D)', '2টি (A, B)'],
+    'সঠিক! হরের মোট মাত্রা 1 + 2×2 = 5 ⇒ A/(x+1) + (Bx+C)/(x²+1) + (Dx+E)/(x²+1)² — মোট ৫টি ধ্রুবক!',
+    'অজানা ধ্রুবকের সংখ্যা সর্বদা প্রকৃত ভগ্নাংশের হরের মাত্রার সমান!'
+  ],
+  [
+    'প্রকৃত মূলদ ভগ্নাংশে অজানা ধ্রুবকের সংখ্যা (<span class="m">A, B, C, ...</span>) সর্বদা কিসের সমান?',
+    ['হরের মাত্রার সমান', 'লবের মাত্রার সমান', 'হরের উৎপাদক সংখ্যার সমান', 'সর্বদা ৩টি'],
+    'সঠিক! প্রকৃত ভগ্নাংশের হরের মাত্রা যত, আংশিক ভগ্নাংশে ঠিক ততটিই অজানা ধ্রুবক থাকে!',
+    'উদাহরণ ২৩ (মাত্রা ২ → ২টি), উদাহরণ ২৭ (মাত্রা ৩ → ৩টি), উদাহরণ ২৯ (মাত্রা ৫ → ৫টি)!'
+  ]
+], 'quiz', 'দ্বিঘাত আংশিক ভগ্নাংশ কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'x²−4 দুটি বাস্তব একঘাত উৎপাদকে ভাঙে কিন্তু x²+4 ভাঙে না—তা লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">x² − 4 = (x−2)(x+2)</span> বাস্তবে ভেঙে যায়, কিন্তু <span class="m">x² + 4</span> অ-উৎপাদকীয় দ্বিঘাত—তাই এর লবে <span class="m">Bx + C</span> ধরতে হয়!';
+  L.good();
+  L.win('l5-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

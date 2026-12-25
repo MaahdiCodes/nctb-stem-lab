@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: বহুপদী, মাত্রা, মুখ্যসহগ ও ভাগ সূত্র — উচ্চতর গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .ctrl-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 10px 0; }
+  .cbox { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 9px 12px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0f766e; }
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0f766e; color: #115e59;
+  }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> স্বাগতম অধ্যায় ২-এ! সব বীজগাণিতিক রাশিই কিন্তু “বহুপদী” নয়—একটা ছোট্ট ঋণাত্মক ঘাত (<span class="m">x⁻¹</span>) বা বর্গমূল (<span class="m">√x</span>) থাকলেই রাশিটি বহুপদীর ক্লাব থেকে বাদ পড়ে!</div>
+    </div>
+
+    <h2>১. বহুপদী, আদর্শরূপ, মাত্রা, মুখ্যসহগ ও ভাগ সূত্র (পৃ. ৩৮–৪১)</h2>
+    <div class="callout">
+      • <b>বহুপদী (Polynomial):</b> যে বীজগাণিতিক রাশির প্রতিটি পদে চলকের ঘাত সর্বদা <b>অঋণাত্মক পূর্ণসংখ্যা</b> (<span class="m">0, 1, 2, 3, ...</span>)! (তাই <span class="m">√x = x^(1/2)</span> বা <span class="m">1/x = x⁻¹</span> বহুপদী <b>নয়</b>!)<br>
+      • <b>আদর্শরূপ (Standard Form):</b> চলকের ঘাত বড় থেকে ছোট (অবক্রমে) সাজানো; সর্বোচ্চ ঘাতটি হলো <b>মাত্রা (Degree)</b>, সর্বোচ্চ ঘাতের পদের সহগ হলো <b>মুখ্যসহগ (Leading Coefficient)</b>, আর <span class="m">x⁰</span> পদটি হলো <b>ধ্রুবপদ</b>।<br>
+      • <b>গুণফল ও ভাগফলের মাত্রা (পৃ. ৪১):</b><br>
+        ১. গুণফল <span class="m">P(x)·Q(x)</span>-এর মাত্রা = <b><span class="m">deg(P) + deg(Q)</span></b>, মুখ্যসহগ = <span class="m">a · b</span><br>
+        ২. ভাগফল <span class="m">P(x) / Q(x)</span>-এর মাত্রা = <b><span class="m">deg(P) − deg(Q)</span></b>, মুখ্যসহগ = <span class="m">a / b</span><br>
+      • <b>ভাগ সূত্র:</b> <span class="m">P(x) = F(x)Q(x) + R(x)</span>, যেখানে <span class="m">R(x) = 0</span> অথবা <b><span class="m">deg(R) &lt; deg(Q)</span></b>!
+    </div>
+
+    <div class="callout" id="predBox1">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (নমুনা প্রশ্ন ৬-ক, পৃ. ৬২):</b> <span class="m">P(x) = 18x³ + bx² − x − 2</span> এবং <span class="m">Q(x) = 4x⁴ + 12x³ + 7x² − 3x − 2</span> হলে <span class="m">Q(x) / P(x)</span> ভাগফলটির মাত্রা কত হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="1" type="button">1 (কারণ 4 − 3 = 1)</button>
+        <button class="pred-btn" data-ok="0" type="button">7 (কারণ 4 + 3 = 7)</button>
+        <button class="pred-btn" data-ok="0" type="button">4/3</button>
+      </div>
+      <div id="predFb1" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: বহুপদী মাত্রা ও মুখ্যসহগ ক্যালকুলেটর (উদা. ২–৩, পৃ. ৪১)</h2>
+    <p>দুটি বহুপদী <span class="m">P(x)</span> ও <span class="m">Q(x)</span>-এর মাত্রা ও মুখ্যসহগ বদলে দেখো তাদের <b>গুণফল (<span class="m">P·Q</span>)</b> ও <b>ভাগফল (<span class="m">P ÷ Q</span>)</b>-এর মাত্রা, মুখ্যসহগ এবং ভাগশেষের সর্বোচ্চ সম্ভাব্য মাত্রা কীভাবে নির্ধারিত হয়!</p>
+
+    <div class="mode-bar" id="opTabs">
+      <button class="mbtn on" data-op="mul" type="button">✖️ গুণফল: P(x) · Q(x)</button>
+      <button class="mbtn" data-op="div" type="button">➗ ভাগফল: P(x) ÷ Q(x)</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="cbox"><label><span>P(x)-এর মাত্রা (m)</span><b id="vM">4</b></label><input id="slM" type="range" min="2" max="7" value="4"></div>
+      <div class="cbox"><label><span>Q(x)-এর মাত্রা (n)</span><b id="vN">2</b></label><input id="slN" type="range" min="1" max="4" value="2"></div>
+      <div class="cbox"><label><span>P-এর মুখ্যসহগ (a)</span><b id="vA">6</b></label><input id="slA" type="range" min="1" max="12" value="6"></div>
+      <div class="cbox"><label><span>Q-এর মুখ্যসহগ (b)</span><b id="vB">2</b></label><input id="slB" type="range" min="1" max="6" value="2"></div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="degSvg" viewBox="0 0 680 220" width="100%" aria-label="বহুপদী মাত্রা ও মুখ্যসহগ ক্যালকুলেটর"></svg>
+    </div>
+
+    <div class="out-bar" id="degOut">P(x)·Q(x)-এর মাত্রা = 4 + 2 = 6, মুখ্যসহগ = 6 × 2 = 12</div>
+    <div id="mission1" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>বহুপদীর ছন্দ:</b> "গুণে মাত্রা যোগ হয়, ভাগে মাত্রা বিয়োগ;<br>ভাগশেষের মাত্রা সর্বদা ভাজকের চেয়ে ছোট—এটাই ভাগ-সূত্রের প্রয়োগ!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 ধ্রুবক <span class="m">7</span> এবং শূন্য <span class="m">0</span>-এর মাত্রা কত?</div><div class="back">অশূন্য ধ্রুবক <span class="m">7 = 7x⁰</span>-এর মাত্রা <b><span class="m">0</span></b>; কিন্তু শূন্য বহুপদী <span class="m">0</span>-এর মাত্রা <b>অসংজ্ঞায়িত</b> ধরা হয়!</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">P(x) = 7x² − 3x + 4x⁴ − a + 12x³</span>-এর মুখ্যসহগ কত? (অনু. ২ প্র. ৮-ক)</div><div class="back">আগে আদর্শরূপে সাজাও: <span class="m">4x⁴ + 12x³ + 7x² − 3x − a</span> ⇒ সর্বোচ্চ ঘাত <span class="m">4</span>, তাই মুখ্যসহগ <b><span class="m">4</span></b> (৭ নয়!)!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: কোন রাশিটি বহুপদী, আর কোনটি নয়?</h2>
+    <div id="sort1"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (মাত্রা, মুখ্যসহগ ও ভাগ সূত্র)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: বহুপদী ও ভাগ সূত্র</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কম্পিউটার গ্রাফিক্স ও বেজিয়ার কার্ভ (Bézier Curves)!</summary>
+      <div class="bridge-body">
+        <p>তুমি স্ক্রিনে যে মসৃণ বাংলা ও ইংরেজি ফন্টের অক্ষরগুলো দেখছ, প্রতিটি অক্ষরের বাঁকা রেখা তৈরি করা হয় ৩-মাত্রার বহুপদী (<b>কিউবিক বেজিয়ার কার্ভ</b>) দিয়ে! বহুপদীর সরল যোগ-গুণ কম্পিউটার দ্রুত করতে পারে বলেই পুরো ডিজিটাল ডিজাইন জগৎ বহুপদীর ওপর চলে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">7x² + 4x⁴ − 3</span>-এর মুখ্যসহগ ৭ নয় কেন?</h3>
+      <p>প্রথম পদের সহগ ৭ থাকা সত্ত্বেও কেন <span class="m">7x² + 4x⁴ − 3</span> বহুপদীটির মুখ্যসহগ <span class="m">4</span> হয়? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: আদর্শরূপে সর্বোচ্চ ঘাত x⁴-এর পদটি হলো মুখ্যপদ, তাই তার সহগ 4-ই মুখ্যসহগ..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">⚡</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ২-এ দীর্ঘ ভাগ না করেই মাত্র ১ লাইনে ভাগশেষ ও উৎপাদক বের করার সুপারপাওয়ার—<b>ভাগশেষ ও উৎপাদক উপপাদ্য</b> শিখব!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'বহুপদী, মাত্রা, মুখ্যসহগ ও ভাগ সূত্র',
+  tag: 'উচ্চতর গণিত · অধ্যায় ২ · পাঠ ১',
+  color: '#0f766e',
+  maxStars: 5,
+  next: { href: 'lesson-02-remainder-factor-theorem.html', label: 'পাঠ ২: ভাগশেষ ও উৎপাদক উপপাদ্য' }
+});
+
+L.$('#predBox1').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox1').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb1');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! Q(x)-এর মাত্রা 4 এবং P(x)-এর মাত্রা 3 ⇒ ভাগফল Q(x)/P(x)-এর মাত্রা = 4 − 3 = 1!'
+      : '💡 ভাগের ক্ষেত্রে মাত্রা বিয়োগ হয়: deg(Q) − deg(P) = 4 − 3 = 1!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#degSvg'), out = L.$('#degOut');
+const slM = L.$('#slM'), slN = L.$('#slN'), slA = L.$('#slA'), slB = L.$('#slB');
+const vM = L.$('#vM'), vN = L.$('#vN'), vA = L.$('#vA'), vB = L.$('#vB');
+const m1 = L.mission(L.$('#mission1'), {
+  title: '🎯 ল্যাব মিশন: বহুপদীর গুণ ও ভাগ মাত্রা পরীক্ষা করো',
+  key: 'l1-mission',
+  starLabel: 'বহুপদী মাত্রা ক্যালকুলেটর আয়ত্ত!',
+  goals: [
+    { id: 'mul', text: 'গুণের মোডে মাত্রা বদলে deg(P·Q) = m + n দেখো' },
+    { id: 'div', text: 'ভাগের মোডে গিয়ে deg(P ÷ Q) = m − n ও ভাগশেষ সীমা দেখো' },
+    { id: 'ex3', text: 'ভাগের মোডে m = 3, n = 2, a = 1, b = 2 (উদাহরণ ৩) বসাও' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let op = 'mul';
+function drawDeg(){
+  let m = +slM.value, n = +slN.value, a = +slA.value, b = +slB.value;
+  if (op === 'div' && n > m) { n = m; slN.value = n; }
+  vM.textContent = m; vN.textContent = n; vA.textContent = a; vB.textContent = b;
+
+  if (op === 'div') m1.done('div');
+  if (op === 'div' && m === 3 && n === 2 && a === 1 && b === 2) m1.done('ex3');
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 220, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Cards for P, Q, Result
+  const box = (x, title, expr, sub, col, bg) => {
+    el('rect', { x, y: 34, width: 188, height: 148, rx: 16, fill: bg, stroke: col, 'stroke-width': 2.2 }, svg);
+    const t1 = el('text', { x: x + 94, y: 64, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: col }, svg);
+    t1.textContent = title;
+    const t2 = el('text', { x: x + 94, y: 108, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 700, fill: '#0f172a' }, svg);
+    t2.textContent = expr;
+    const t3 = el('text', { x: x + 94, y: 152, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#475569' }, svg);
+    t3.textContent = sub;
+  };
+
+  box(26, 'ভাজ্য / ১ম বহুপদী P(x)', `${a}x^${m} + ...`, `মাত্রা = ${m}, মুখ্যসহগ = ${a}`, '#0f766e', '#f0fdfa');
+  const sym = el('text', { x: 235, y: 114, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: '#0f766e' }, svg);
+  sym.textContent = op === 'mul' ? '×' : '÷';
+  box(256, 'ভাজক / ২য় বহুপদী Q(x)', `${b}x^${n} + ...`, `মাত্রা = ${n}, মুখ্যসহগ = ${b}`, '#0284c7', '#f0f9ff');
+  const eq = el('text', { x: 462, y: 114, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: '#0f766e' }, svg);
+  eq.textContent = '=';
+
+  if (op === 'mul') {
+    const rd = m + n, rc = a * b;
+    box(480, 'গুণফল P(x)·Q(x)', `${rc}x^${rd} + ...`, `মাত্রা ${m}+${n} = ${rd}`, '#047857', '#ecfdf5');
+    out.innerHTML = `গুণফল: মাত্রা = <b>${m} + ${n} = ${rd}</b> | মুখ্যসহগ = <b>${a} × ${b} = ${rc}</b>`;
+  } else {
+    const rd = m - n, rc = (a % b === 0) ? (a / b) : `${a}/${b}`;
+    box(480, 'ভাগফল F(x)', `${rc}x^${rd} + ...`, `ভাগশেষ মাত্রা < ${n}`, '#7c3aed', '#f5f3ff');
+    out.innerHTML = `ভাগফল: মাত্রা = <b>${m} − ${n} = ${rd}</b> | মুখ্যসহগ = <b>${rc}</b> | ভাগশেষ R(x)-এর মাত্রা <b>≤ ${n - 1}</b> (অথবা R = 0)`;
+  }
+}
+
+L.$('#opTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#opTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  op = b.dataset.op;
+  L.pop();
+  drawDeg();
+});
+[slM, slN, slA, slB].forEach(s => s.addEventListener('input', () => {
+  if (op === 'mul') m1.done('mul');
+  drawDeg();
+}));
+drawDeg();
+
+L.sort(L.$('#sort1'), {
+  buckets: [
+    { id: 'poly', label: '✅ বহুপদী (Polynomial)' },
+    { id: 'not', label: '❌ বহুপদী নয়' }
+  ],
+  items: [
+    ['4x⁴ + 12x³ + 7x² − 3x − 5', 'poly', 'সব ঘাত অঋণাত্মক পূর্ণসংখ্যা (4, 3, 2, 1, 0) ⇒ বহুপদী!', 'চলক x-এর সব ঘাত দেখো!'],
+    ['6x + 4y² + √z (পৃ. ৩৮)', 'not', '√z = z^(1/2) — ভগ্নাংশ ঘাত থাকায় এটি বহুপদী নয়!', '√z মানে z-এর ঘাত কত?'],
+    ['x³ + 2/x − 5', 'not', '2/x = 2x⁻¹ — ঋণাত্মক ঘাত থাকায় বহুপদী নয়!', 'হরে চলক x থাকলে ঘাত ঋণাত্মক হয়!'],
+    ['√2 · x² − 5x + 1', 'poly', 'সহগ √2 হতেই পারে—চলক x-এর ঘাত 2, 1, 0 পূর্ণসংখ্যা ⇒ বহুপদী!', 'রুটটি কি চলকের ওপর, নাকি ধ্রুবক সংখ্যার ওপর?'],
+    ['15 (একটি ধ্রুব সংখ্যা)', 'poly', '15 = 15x⁰ — এটি 0 মাত্রার ধ্রুব বহুপদী!', 'x⁰-এর ঘাত 0 কি অঋণাত্মক পূর্ণসংখ্যা?'],
+    ['x⁻² + 3x + 1', 'not', 'x⁻²-এ ঘাত −2 ঋণাত্মক ⇒ বহুপদী নয়!', 'ঘাত −2 কি অঋণাত্মক?']
+  ],
+  key: 'l1-sort',
+  starLabel: 'বহুপদী শনাক্তকরণ জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনুশীলনী ২ প্রশ্ন ৮(ক): <span class="m">P(x) = 7x² − 3x + 4x⁴ − a + 12x³</span> বহুপদীটিকে আদর্শরূপে সাজালে এর মুখ্যসহগ কত?',
+    ans: 4,
+    hint: 'সর্বোচ্চ ঘাত x⁴-এর সহগ দেখো!',
+    exp: 'আদর্শরূপ: 4x⁴ + 12x³ + 7x² − 3x − a ⇒ মুখ্যসহগ = 4!'
+  },
+  {
+    q: '<b>২.</b> উদাহরণ ২: <span class="m">(x² + 2)</span> এবং <span class="m">(x + 1)</span>-এর গুণফলের মাত্রা কত?',
+    ans: 3,
+    hint: 'deg(P·Q) = 2 + 1।',
+    exp: '2 + 1 = 3!'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">P(x)</span>-এর মাত্রা <span class="m">5</span> এবং ভাজক <span class="m">Q(x)</span>-এর মাত্রা <span class="m">3</span> হলে অশূন্য ভাগশেষ <span class="m">R(x)</span>-এর সর্বোচ্চ সম্ভাব্য মাত্রা কত?',
+    ans: 2,
+    hint: 'ভাগ সূত্র অনুযায়ী deg(R) < deg(Q) = 3!',
+    exp: 'deg(R) < 3 ⇒ সর্বোচ্চ মাত্রা 2!'
+  }
+], 'solve', 'বহুপদী ও মাত্রা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'উদাহরণ ৩ (পৃ. ৪১): <span class="m">(x² + 1)(x − 6)</span>-কে <span class="m">2x² + 3</span> দ্বারা ভাগ করলে ভাগফলের মুখ্যসহগ কত?',
+    ['1/2', '2', '1', '−3'],
+    'সঠিক! ভাজ্যের মুখ্যসহগ 1 এবং ভাজকের মুখ্যসহগ 2 ⇒ ভাগফলের মুখ্যসহগ = 1 / 2 (এবং মাত্রা 3 − 2 = 1)!',
+    'ভাজ্যের মুখ্যসহগ ÷ ভাজকের মুখ্যসহগ!'
+  ],
+  [
+    'বহুপদী <span class="m">3x²y³ − 5xy² + 7y⁴</span>-এর মাত্রা (দুই চলকের বহুপদী হিসেবে) কত?',
+    ['5', '4', '3', '2'],
+    'সঠিক! প্রথম পদ x²y³-এর মোট মাত্রা 2 + 3 = 5, যা সর্বোচ্চ ⇒ বহুপদীটির মাত্রা 5!',
+    'একাধিক চলকের পদের মাত্রা = ওই পদের সব চলকের ঘাতের যোগফল!'
+  ],
+  [
+    'দুটি বহুপদীর যোগফল, বিয়োগফল, গুণফল ও ভাগফলের মধ্যে কোনটি সর্বদা বহুপদী <b>নাও হতে পারে</b>? (পৃ. ৪১)',
+    ['ভাগফল', 'যোগফল', 'বিয়োগফল', 'গুণফল'],
+    'সঠিক! দুটি বহুপদীর যোগফল, বিয়োগফল ও গুণফল সর্বদা বহুপদী, কিন্তু ভাগফল বহুপদী নাও হতে পারে (যেমন x / x³ = x⁻²)!',
+    'x-কে x³ দিয়ে ভাগ করলে কী হয়?'
+  ]
+], 'quiz', 'বহুপদী ও ভাগ সূত্র কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'সর্বোচ্চ ঘাতের পদটিকে মুখ্যপদ বলার বিষয়টি স্পষ্ট করে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! আগে লেখা থাকলেই মুখ্যপদ হয় না—সর্বোচ্চ ঘাতের পদ (<span class="m">4x⁴</span>)-ই মুখ্যপদ, তাই তার সহগ <b><span class="m">4</span></b> হলো মুখ্যসহগ!';
+  L.good();
+  L.win('l1-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

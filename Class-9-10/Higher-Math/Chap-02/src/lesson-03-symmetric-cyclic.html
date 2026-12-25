@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সমমাত্রিক, প্রতিসম ও চক্রক্রমিক রাশি — উচ্চতর গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0f766e; color: #115e59;
+  }
+  .act-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">🔄</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> বোর্ড পরীক্ষায় সবচেয়ে প্রিয় প্রশ্ন—“প্রতিটি প্রতিসম রাশি চক্রক্রমিক, কিন্তু প্রতিটি চক্রক্রমিক রাশি প্রতিসম নয়!” চলো আজ লাইভ <span class="m">a → b → c → a</span> ঘূর্ণি চাকা ঘুরিয়ে আর দুটি চলক অদলবদল করে নিজেই প্রমাণ দেখো!</div>
+    </div>
+
+    <h2>১. সমমাত্রিক, প্রতিসম ও চক্রক্রমিক রাশি এবং উৎপাদক কৌশল (পৃ. ৪৮–৫২)</h2>
+    <div class="callout">
+      ১. <b>সমমাত্রিক বহুপদী (Homogeneous):</b> প্রতিটি পদের মোট মাত্রা সমান! যেমন <span class="m">x² + 2xy + 5y²</span> (সব পদের মাত্রা ২)।<br>
+      ২. <b>প্রতিসম রাশি (Symmetric):</b> যেকোনো <b>২টি চলক অদলবদল (<span class="m">a ↔ b</span>)</b> করলে রাশি হুবহু অপরিবর্তিত থাকে! (যেমন <span class="m">a + b + c</span>, <span class="m">ab + bc + ca</span>, <span class="m">x³ + y³ + z³ − 3xyz</span>)।<br>
+      ৩. <b>চক্রক্রমিক রাশি (Cyclic):</b> <b><span class="m">a → b → c → a</span></b> চক্রাকারে বসালে অপরিবর্তিত থাকে! যেমন <span class="m">x²(y−z) + y²(z−x) + z²(x−y)</span> বা <span class="m">x/y + y/z + z/x</span> — এরা <b>চক্রক্রমিক কিন্তু প্রতিসম নয়</b>!<br>
+      ৪. <b>চক্রক্রমিক উৎপাদক জাদু (উদা. ১৫–১৬, পৃ. ৫০):</b><br>
+         • যদি <span class="m">a = b</span> বসালে রাশিটি <span class="m">0</span> হয়, তবে <span class="m">(a − b)</span> একটি উৎপাদক ⇒ চক্রক্রমিক হওয়ায় <b><span class="m">(a − b)(b − c)(c − a)</span></b> তিনটিই উৎপাদক!<br>
+         • মাত্রা ৩ হলে: <span class="m">k(a − b)(b − c)(c − a)</span>; মাত্রা ৪ হলে: <span class="m">k(a − b)(b − c)(c − a)(a + b + c)</span>! (<span class="m">a=0, b=1, c=2</span> বসিয়ে <span class="m">k</span> বের করো!)
+    </div>
+
+    <div class="callout" id="predBox3">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (পৃ. ৪৯ কাজ):</b> <span class="m">x/y + y/z + z/x</span> রাশিটি কেমন?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">প্রতিসম এবং চক্রক্রমিক উভয়ই</button>
+        <button class="pred-btn" data-ok="1" type="button">চক্রক্রমিক, কিন্তু প্রতিসম নয়!</button>
+        <button class="pred-btn" data-ok="0" type="button">কোনোটিই নয়</button>
+      </div>
+      <div id="predFb3" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: <span class="m">x → y → z → x</span> চক্র-চাকা ও প্রতিসম পরীক্ষক (পৃ. ৪৮–৪৯)</h2>
+    <p>নিচের রাশিগুলো বেছে নিয়ে <b>“🔄 চক্রাকারে ঘোরাও (x→y→z→x)”</b> এবং <b>“🔀 অদলবদল করো (x ↔ y)”</b> বাটন দুটি চেপে যাচাই করো কোনটি অপরিবর্তিত থাকে আর কোনটি বদলে যায়!</p>
+
+    <div class="mode-bar" id="exTabs">
+      <button class="mbtn on" data-k="sym" type="button">✨ x³ + y³ + z³ − 3xyz (নমুনা MCQ ২)</button>
+      <button class="mbtn" data-k="cyc" type="button">🔄 x²(y−z) + y²(z−x) + z²(x−y) (পৃ. ৪৯)</button>
+      <button class="mbtn" data-k="none" type="button">❌ x² − y² + z² (পৃ. ৪৯, নমুনা MCQ ১)</button>
+    </div>
+
+    <div class="act-bar">
+      <button class="btn" id="spinBtn" type="button">🔄 চক্রাকারে ঘোরাও (x→y→z→x)</button>
+      <button class="btn ghost" id="swapBtn" type="button">🔀 ২ চলক অদলবদল করো (x ↔ y)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="cycSvg" viewBox="0 0 680 245" width="100%" aria-label="চক্রক্রমিক ঘূর্ণি চাকা ও প্রতিসম পরীক্ষক"></svg>
+    </div>
+
+    <div class="out-bar" id="cycOut">যেকোনো বাটনে চাপ দিয়ে প্রতিসমতা ও চক্রক্রমিকতা পরীক্ষা করো!</div>
+    <div id="mission3" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>চক্র-প্রতিসমের ছন্দ:</b> "সব প্রতিসম চক্র ঘোরে, চক্র হলেই প্রতিসম নয়;<br><code>a=b</code>-এ শূন্য হলেই <code>(a−b)(b−c)(c−a)</code> উৎপাদক হয়!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 <span class="m">bc(b−c) + ca(c−a) + ab(a−b)</span>-এর উৎপাদক কত? (উদাহরণ ১৫)</div><div class="back"><b><span class="m">−(a − b)(b − c)(c − a)</span>!</b> (<span class="m">a=0, b=1, c=2</span> বসিয়ে <span class="m">k = −1</span>!)</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">x³ + y³ + z³ − 3xyz = 0</span> ও <span class="m">x+y+z ≠ 0</span> হলে কী প্রমাণিত হয়? (অনু. ২ প্র. ৭-খ)</div><div class="back"><b><span class="m">x² + y² + z² = xy + yz + zx</span></b> (এবং তার মানে <span class="m">(x−y)²+(y−z)²+(z−x)² = 0 ⇒ x = y = z</span>)!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: রাশি দেখে শ্রেণি বাছাই করো!</h2>
+    <div id="sort3"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (উদাহরণ ১৫–১৬ ও অনুশীলনী ২ প্রশ্ন ৪, ৭)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: প্রতিসম ও চক্রক্রমিক রাশি</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভ্যান্ডারমন্ড নির্ণায়ক (Vandermonde Determinant)!</summary>
+      <div class="bridge-body">
+        <p>উচ্চ মাধ্যমিকের ম্যাট্রিক্স ও নির্ণায়ক অধ্যায়ে তুমি যে বিখ্যাত <span class="m">3×3</span> ভ্যান্ডারমন্ড নির্ণায়ক শিখবে (সারি: <span class="m">[1, a, a²], [1, b, b²], [1, c, c²]</span>), তার মান হলো হুবহু আমাদের উদাহরণ ১৫-এর চক্রক্রমিক রাশি <b><span class="m">(a − b)(b − c)(c − a)</span></b>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: কেন প্রতিটি প্রতিসম রাশিই চক্রক্রমিক?</h3>
+      <p>একটি রাশি যদি যেকোনো দুটি চলক অদলবদল (<span class="m">a ↔ b</span>) করলে অপরিবর্তিত থাকে (প্রতিসম), তবে সেটি অবশ্যই চক্রক্রমিক (<span class="m">a→b→c→a</span>) হবে কেন? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: চক্রাকার পরিবর্তন (a→b→c→a) আসলে পরপর দুটি অদলবদল (আগে a↔b, তারপর a↔c) করেই পাওয়া যায়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">✂️</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৪-এ বিশাল ভগ্নাংশকে ছোট ছোট সহজ টুকরোয় ভাঙার দারুণ শিল্প—<b>আংশিক ভগ্নাংশ (Partial Fractions)</b> শিখব!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সমমাত্রিক, প্রতিসম ও চক্রক্রমিক রাশি',
+  tag: 'উচ্চতর গণিত · অধ্যায় ২ · পাঠ ৩',
+  color: '#0f766e',
+  maxStars: 5,
+  prev: { href: 'lesson-02-remainder-factor-theorem.html', label: 'পাঠ ২: ভাগশেষ ও উৎপাদক উপপাদ্য' },
+  next: { href: 'lesson-04-rational-fractions-pf1.html', label: 'পাঠ ৪: মূলদ ও আংশিক ভগ্নাংশ (কেস ক–গ)' }
+});
+
+L.$('#predBox3').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox3').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb3');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! x→y→z→x বসালে y/z + z/x + x/y (একই!), কিন্তু x↔y অদলবদল করলে y/x + x/z + z/y (ভিন্ন!)—তাই শুধু চক্রক্রমিক!'
+      : '💡 x→y→z→x বসালে একই থাকে (চক্রক্রমিক ✓), কিন্তু x↔y করলে y/x + x/z + z/y বদলে যায় (প্রতিসম ✗)!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#cycSvg'), out = L.$('#cycOut');
+const m3 = L.mission(L.$('#mission3'), {
+  title: '🎯 ল্যাব মিশন: চক্র-চাকা ও অদলবদল পরীক্ষা করো',
+  key: 'l3-mission',
+  starLabel: 'চক্রক্রমিক ও প্রতিসম ল্যাব আয়ত্ত!',
+  goals: [
+    { id: 'spin', text: '"চক্রাকারে ঘোরাও" চেপে x→y→z→x ঘূর্ণন দেখো' },
+    { id: 'cycSwap', text: '২য় রাশিতে (x²(y−z)+...) "অদলবদল" চেপে চিহ্ন উল্টে (−F) যাওয়া দেখো' },
+    { id: 'none', text: '৩য় রাশিতে (x² − y² + z²) চক্রাকারে ঘুরিয়ে ব্যর্থতা দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const EXS = {
+  sym: {
+    orig: 'x³ + y³ + z³ − 3xyz',
+    afterSpin: 'y³ + z³ + x³ − 3yzx  =  মূল রাশি ✓',
+    afterSwap: 'y³ + x³ + z³ − 3yxz  =  মূল রাশি ✓',
+    spinOk: true, swapOk: true,
+    note: 'প্রতিসম ✓ এবং চক্রক্রমিক ✓ উভয়ই!'
+  },
+  cyc: {
+    orig: 'x²(y−z) + y²(z−x) + z²(x−y)',
+    afterSpin: 'y²(z−x) + z²(x−y) + x²(y−z)  =  মূল রাশি ✓',
+    afterSwap: 'y²(x−z) + x²(z−y) + z²(y−x)  =  −(মূল রাশি) ✗',
+    spinOk: true, swapOk: false,
+    note: 'চক্রক্রমিক ✓, কিন্তু প্রতিসম নয় ✗ (অদলবদলে চিহ্ন উল্টে যায়)!'
+  },
+  none: {
+    orig: 'x² − y² + z²',
+    afterSpin: 'y² − z² + x²  ≠  মূল রাশি ✗',
+    afterSwap: 'y² − x² + z²  ≠  মূল রাশি ✗',
+    spinOk: false, swapOk: false,
+    note: 'চক্রক্রমিকও নয় ✗, প্রতিসমও নয় ✗!'
+  }
+};
+
+let curK = 'sym', angle = 0, lastAct = 'init';
+function drawCyc(){
+  const ex = EXS[curK];
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 245, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Left: cyclic triangle wheel
+  const cx = 148, cy = 126, R = 68;
+  el('circle', { cx, cy, r: R, fill: '#f0fdfa', stroke: '#0f766e', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, svg);
+  const vars = ['x', 'y', 'z'];
+  vars.forEach((v, i) => {
+    const a = (-90 + angle + i * 120) * Math.PI / 180;
+    const vx = cx + R * Math.cos(a), vy = cy + R * Math.sin(a);
+    el('circle', { cx: vx, cy: vy, r: 22, fill: i === 0 ? '#0f766e' : (i === 1 ? '#0284c7' : '#7c3aed'), stroke: '#fff', 'stroke-width': 2.5 }, svg);
+    const t = el('text', { x: vx, y: vy + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#fff' }, svg);
+    t.textContent = v;
+  });
+  const cap = el('text', { x: cx, y: 226, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#0f766e' }, svg);
+  cap.textContent = 'চক্র: x → y → z → x';
+
+  // Right: status card
+  el('rect', { x: 266, y: 26, width: 392, height: 192, rx: 15, fill: '#fff', stroke: '#99f6e4', 'stroke-width': 2 }, svg);
+  const t0 = el('text', { x: 286, y: 56, 'font-size': 13.5, 'font-weight': 700, fill: '#64748b' }, svg);
+  t0.textContent = 'মূল রাশি F(x, y, z):';
+  const t1 = el('text', { x: 286, y: 86, 'font-size': 16.5, 'font-weight': 700, fill: '#0f172a' }, svg);
+  t1.textContent = ex.orig;
+
+  if (lastAct === 'spin' || lastAct === 'swap') {
+    const ok = lastAct === 'spin' ? ex.spinOk : ex.swapOk;
+    const resTxt = lastAct === 'spin' ? ex.afterSpin : ex.afterSwap;
+    const t2 = el('text', { x: 286, y: 124, 'font-size': 13.5, 'font-weight': 700, fill: ok ? '#047857' : '#dc2626' }, svg);
+    t2.textContent = lastAct === 'spin' ? 'চক্রাকারে ঘুরিয়ে (x→y→z→x):' : 'দুটি চলক অদলবদল করে (x ↔ y):';
+    const t3 = el('text', { x: 286, y: 154, 'font-size': 14.5, 'font-weight': 700, fill: ok ? '#047857' : '#dc2626' }, svg);
+    t3.textContent = resTxt;
+    const t4 = el('text', { x: 286, y: 194, 'font-size': 14, 'font-weight': 700, fill: '#0f766e' }, svg);
+    t4.textContent = ex.note;
+    out.innerHTML = `<b>${ex.note}</b>`;
+  } else {
+    const t2 = el('text', { x: 286, y: 138, 'font-size': 14.5, 'font-weight': 600, fill: '#475569' }, svg);
+    t2.textContent = 'ওপরের 🔄 ঘোরাও বা 🔀 অদলবদল বাটন চেপে পরীক্ষা করো!';
+    out.textContent = `নির্বাচিত রাশি: ${ex.orig}`;
+  }
+}
+
+L.$('#exTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#exTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curK = b.dataset.k; lastAct = 'init';
+  L.pop(); drawCyc();
+});
+L.$('#spinBtn').addEventListener('click', () => {
+  angle = (angle + 120) % 360; lastAct = 'spin';
+  m3.done('spin');
+  if (curK === 'none') m3.done('none');
+  L.pop(); drawCyc();
+});
+L.$('#swapBtn').addEventListener('click', () => {
+  lastAct = 'swap';
+  if (curK === 'cyc') m3.done('cycSwap');
+  L.pop(); drawCyc();
+});
+drawCyc();
+
+L.sort(L.$('#sort3'), {
+  buckets: [
+    { id: 'both', label: '✨ প্রতিসম ও চক্রক্রমিক' },
+    { id: 'cyc', label: '🔄 শুধু চক্রক্রমিক (প্রতিসম নয়)' },
+    { id: 'none', label: '❌ কোনটিই নয়' }
+  ],
+  items: [
+    ['a + b + c (নমুনা MCQ ১)', 'both', 'যেকোনো দুটি চলক বদলালেও একই থাকে ⇒ প্রতিসম ও চক্রক্রমিক!', 'a↔b করলে কি কোনো পরিবর্তন হয়?'],
+    ['x/y + y/z + z/x (পৃ. ৪৯ কাজ)', 'cyc', 'চক্রাকারে বদলালে এক, কিন্তু x↔y করলে ভিন্ন ⇒ শুধু চক্রক্রমিক!', 'x এবং y অদলবদল করে দেখো!'],
+    ['x² − y² + z² (নমুনা MCQ ১)', 'none', 'একটি পদ (−) হওয়ায় ঘুরলেও বদলে যায় ⇒ কোনোটিই নয়!', 'y²-এর আগে মাইনাস চিহ্নটি দেখো!'],
+    ['ab + bc + ca', 'both', 'সব জোড়ার গুণফল সমানভাবে যোগ ⇒ প্রতিসম ও চক্রক্রমিক!', 'a↔b করলে ba + ac + cb = মূল রাশি!'],
+    ['a²(b−c) + b²(c−a) + c²(a−b)', 'cyc', 'চক্রাকারে অপরিবর্তিত, কিন্তু a↔b করলে চিহ্ন মাইনাস হয় ⇒ শুধু চক্রক্রমিক!', 'বিয়োগ চিহ্ন (b−c) থাকায় অদলবদলে চিহ্ন উল্টে যায়!'],
+    ['2a² − 5bc − c²', 'none', 'সহগ ও চিহ্ন অসম ⇒ কোনোটিই নয়!', 'a, b, c-এর সহগগুলো কি সমান?']
+  ],
+  key: 'l3-sort',
+  starLabel: 'প্রতিসম ও চক্রক্রমিক বাছাই জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> উদাহরণ ১৫: <span class="m">bc(b−c) + ca(c−a) + ab(a−b) ≡ k(a−b)(b−c)(c−a)</span> হলে ধ্রুবক <span class="m">k</span>-এর মান কত?',
+    ans: -1,
+    hint: 'a = 0, b = 1, c = 2 বসাও: বামপক্ষ = 2(−1) + 0 + 0 = −2; ডানপক্ষ = k(−1)(−1)(2) = 2k ⇒ 2k = −2!',
+    exp: 'k = −1 ⇒ −(a−b)(b−c)(c−a)!'
+  },
+  {
+    q: '<b>২.</b> নমুনা MCQ ২(iii): <span class="m">P(x, y, z) = x³ + y³ + z³ − 3xyz</span> হলে <span class="m">P(1, −2, 1)</span>-এর মান কত?',
+    ans: 0,
+    hint: 'লক্ষ্য করো x + y + z = 1 + (−2) + 1 = 0! আর x+y+z = 0 হলে x³+y³+z³−3xyz = 0!',
+    exp: '1 − 8 + 1 − 3(−2) = −6 + 6 = 0!'
+  },
+  {
+    q: '<b>৩.</b> অনুশীলনী ২ প্রশ্ন ৪: <span class="m">x = b+c−a, y = c+a−b, z = a+b−c</span> হলে <span class="m">(x³+y³+z³−3xyz) / (a³+b³+c³−3abc)</span>-এর মান কত?',
+    ans: 4,
+    hint: 'x+y+z = a+b+c এবং (x−y) = 2(b−a) ⇒ প্রতিটি বর্গে 4 গুণ হয়!',
+    exp: 'ঠিক 4 গুণ (অর্থাৎ অনুপাত 1 : 4 — প্রশ্ন ৭-গ)!'
+  }
+], 'solve', 'চক্রক্রমিক গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ১ (পৃ. ৬১): নিচের কোন রাশিটি <b>প্রতিসম</b>?',
+    ['a + b + c', 'xy − yz + zx', 'x² − y² + z²', '2a² − 5bc − c²'],
+    'সঠিক! একমাত্র a + b + c-এ যেকোনো দুটি চলক অদলবদল করলে রাশিটি অপরিবর্তিত থাকে!',
+    'কোন রাশিটিতে সব পদের চিহ্ন ও সহগ সমান?'
+  ],
+  [
+    'নমুনা প্রশ্ন ২ (পৃ. ৬২): <span class="m">P(x, y, z) = x³ + y³ + z³ − 3xyz</span> হলে— (i) চক্রক্রমিক, (ii) প্রতিসম, (iii) <span class="m">P(1, −2, 1) = 0</span>। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'সঠিক! এটি প্রতিসম (তাই চক্রক্রমিকও) এবং 1 + (−2) + 1 = 0 হওয়ায় P(1, −2, 1) = 0 — তিনটিই সত্য!',
+    '1 + (−2) + 1 = কত হয়?'
+  ],
+  [
+    'অনুশীলনী ২ প্রশ্ন ২(ঙ): <span class="m">b²c²(b² − c²) + c²a²(c² − a²) + a²b²(a² − b²)</span>-এর মাত্রা কত?',
+    ['6 মাত্রার সমমাত্রিক চক্রক্রমিক', '4 মাত্রার সমমাত্রিক', '3 মাত্রার সমমাত্রিক', 'সমমাত্রিক নয়'],
+    'সঠিক! প্রতিটি পদের মাত্রা 2 + 2 + 2 = 6 এবং এর উৎপাদক −(a−b)(b−c)(c−a)(a+b)(b+c)(c+a)!',
+    'b²c² · b² = b⁴c² — মোট ঘাত 4 + 2 = কত?'
+  ]
+], 'quiz', 'প্রতিসম ও চক্রক্রমিক কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'দুইবার চলক অদলবদল করে চক্রাকার পরিবর্তন পাওয়ার যুক্তিটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! প্রতিসম রাশিতে যেকোনো ২টি চলক বদলালে মান বদলায় না; আর <span class="m">(a→b→c→a)</span> চক্রটি পরপর ২টি অদলবদলের সমষ্টি—তাই প্রতিটি প্রতিসম রাশিই চক্রক্রমিক!';
+  L.good();
+  L.win('l3-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

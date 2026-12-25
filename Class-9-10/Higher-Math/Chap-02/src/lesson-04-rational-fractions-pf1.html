@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: মূলদ ভগ্নাংশ ও আংশিক ভগ্নাংশ (কেস ক–গ) — উচ্চতর গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0f766e; color: #115e59;
+  }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">✂️</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> ছোটবেলায় আমরা দুটি ভগ্নাংশ যোগ করে একটা বড় ভগ্নাংশ বানাতাম—আজ ঠিক তার উল্টো জাদু! একটা বড় মূলদ ভগ্নাংশকে কাঁচি দিয়ে ভেঙে ২–৩টি ছোট ছোট সহজ ভগ্নাংশে পরিণত করব, যার নাম <b>আংশিক ভগ্নাংশ (Partial Fractions)</b>!</div>
+    </div>
+
+    <h2>১. প্রকৃত বনাম অপ্রকৃত মূলদ ভগ্নাংশ এবং আংশিক ভগ্নাংশের প্রথম ৩ কেস (পৃ. ৫৩–৫৮)</h2>
+    <div class="callout">
+      • <b>প্রকৃত ভগ্নাংশ:</b> লবের মাত্রা &lt; হরের মাত্রা (যেমন <span class="m">(5x − 7) / {(x−1)(x−2)}</span>)।<br>
+      • <b>অপ্রকৃত ভগ্নাংশ:</b> লবের মাত্রা ≥ হরের মাত্রা (যেমন <span class="m">2x³ / {(x−1)(x−2)(x−3)}</span> — লব ৩ মাত্রা, হরও ৩ মাত্রা!)।<br><br>
+      <b>✂️ প্রথম ৩ ধরনের আংশিক ভগ্নাংশ (পৃ. ৫৬–৫৮):</b><br>
+      • <b>কেস (ক) — হরে ভিন্ন একঘাত উৎপাদক:</b> <span class="m">(5x−7)/{(x−1)(x−2)} ≡ A/(x−1) + B/(x−2)</span><br>
+      • <b>কেস (খ) — অপ্রকৃত ভগ্নাংশ (লব ≥ হর):</b> আগে লব ÷ হর করে ভাগফল (যেমন <span class="m">1</span> বা <span class="m">2</span>) সামনে যোগ করো! যেমন <span class="m">2x³/{(x−1)(x−2)(x−3)} ≡ <b>2</b> + A/(x−1) + B/(x−2) + C/(x−3)</span> (উদা. ২৬!)<br>
+      • <b>কেস (গ) — হরে পুনরাবৃত্ত একঘাত উৎপাদক <span class="m">(x−a)²</span>:</b> <span class="m">x / {(x−1)²(x−2)} ≡ A/(x−1) + B/(x−1)² + C/(x−2)</span> (উদা. ২৭!)
+    </div>
+
+    <div class="callout" id="predBox4">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (উদাহরণ ২৬, পৃ. ৫৮):</b> <span class="m">2x³ / {(x−1)(x−2)(x−3)}</span> ভগ্নাংশটিকে আংশিক ভগ্নাংশে ধরার সময় সামনে কত যোগ করতে হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">কিছুই নয় (সরাসরি A/(x−1) + ...)</button>
+        <button class="pred-btn" data-ok="0" type="button">1 + ...</button>
+        <button class="pred-btn" data-ok="1" type="button">2 + ... (কারণ লব 2x³ ও হর x³ — মাত্রা সমান, মুখ্যসহগ 2/1 = 2!)</button>
+      </div>
+      <div id="predFb4" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: আংশিক ভগ্নাংশ স্প্লিটার (উদা. ২৩, ২৫, ২৬, ২৭)</h2>
+    <p>নিচের ৪টি বইয়ের উদাহরণ একে একে ক্লিক করে দেখো কীভাবে প্রতিটি অভেদে <span class="m">x</span>-এর শূন্যকারী মান বসিয়ে <span class="m">A, B, C</span> ঝটপট বের হয়ে আসে!</p>
+
+    <div class="mode-bar" id="pfTabs">
+      <button class="mbtn on" data-k="ex23" type="button">কেস (ক): (5x−7)/{(x−1)(x−2)}</button>
+      <button class="mbtn" data-k="ex24" type="button">কেস (ক): (x+5)/{(x−1)(x−2)(x−3)}</button>
+      <button class="mbtn" data-k="ex26" type="button">কেস (খ): 2x³/{(x−1)(x−2)(x−3)}</button>
+      <button class="mbtn" data-k="ex27" type="button">কেস (গ): x/{(x−1)²(x−2)}</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="pfSvg" viewBox="0 0 680 250" width="100%" aria-label="আংশিক ভগ্নাংশ স্প্লিটার ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="pfOut">(5x−7)/{(x−1)(x−2)} ≡ 2/(x−1) + 3/(x−2) ✓</div>
+    <div id="mission4" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>আংশিক ভগ্নাংশের ছন্দ:</b> "লবের মাত্রা বড় বা সমান? আগে ভাগফল নাও;<br>পুনরাবৃত্ত <code>(x−a)²</code> দেখলে <code>(x−a)</code> আর <code>(x−a)²</code> দুটিই বসাও!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 কভার-আপ (Cover-Up) শর্টকাটে <span class="m">A</span> বের করব কীভাবে?</div><div class="back"><span class="m">(5x−7)/{(x−1)(x−2)}</span>-এ <span class="m">A</span> পেতে <span class="m">(x−1)</span> হাত দিয়ে ঢেকে বাকি অংশে <span class="m">x = 1</span> বসাও: <span class="m">(5−7)/(1−2) = −2/−1 = <b>2</b></span>!</div></div>
+      <div class="flip"><div class="front">🃏 অভেদ চিহ্ন <span class="m">≡</span> বনাম সমীকরণ চিহ্ন <span class="m">=</span> কেন দিই?</div><div class="back">কারণ আংশিক ভগ্নাংশটি চলক <span class="m">x</span>-এর <b>সকল মানের জন্যই সত্য</b> (অভেদ / Identity), শুধু নির্দিষ্ট মূলের জন্য নয়!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: আংশিক ভগ্নাংশ করার ৪টি ধাপ সাজাও!</h2>
+    <div id="order4"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (অনুশীলনী ২ প্রশ্ন ৫-ক ও প্রশ্ন ৬-ক, খ, গ)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: আংশিক ভগ্নাংশ (কেস ক–গ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ক্যালকুলাসের ইন্টিগ্রেশন ও ল্যাপ্লাস ট্রান্সফর্ম!</summary>
+      <div class="bridge-body">
+        <p>বিশ্ববিদ্যালয় ও একাদশ–দ্বাদশ শ্রেণির ইন্টিগ্রাল ক্যালকুলাসে <span class="m">∫ (5x−7)/{(x−1)(x−2)} dx</span> সরাসরি করা অসম্ভব, কিন্তু আংশিক ভগ্নাংশে ভেঙে <span class="m">∫ 2/(x−1) dx + ∫ 3/(x−2) dx = 2 ln|x−1| + 3 ln|x−2| + C</span> মাত্র ১ লাইনেই হয়ে যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">(x−1)²</span> থাকলে শুধু <span class="m">B/(x−1)²</span> ধরলে ভুল হয় কেন?</h3>
+      <p>হরে <span class="m">(x−1)²(x−2)</span> থাকলে কেন <span class="m">A/(x−1)</span> এবং <span class="m">B/(x−1)²</span> দুটি পদই ধরতে হয়? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: ল.সা.গু. (x−1)²(x−2)-এর ভেতরে (x−1) হরের ভগ্নাংশও মিশে থাকতে পারে, তাই A/(x−1) বাদ দিলে অনেক ভগ্নাংশই প্রকাশ করা যাবে না..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🔬</div>
+      <div><b>পরবর্তী চমক:</b> হরে যদি <span class="m">(x² + 4)</span>-এর মতো অ-উৎপাদকীয় দ্বিঘাত থাকে তখন লবে কী বসাবে? চলো পাঠ ৫-এ কেস (ঘ) ও (ঙ) শিখি!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'মূলদ ভগ্নাংশ ও আংশিক ভগ্নাংশ (কেস ক–গ)',
+  tag: 'উচ্চতর গণিত · অধ্যায় ২ · পাঠ ৪',
+  color: '#0f766e',
+  maxStars: 5,
+  prev: { href: 'lesson-03-symmetric-cyclic.html', label: 'পাঠ ৩: প্রতিসম ও চক্রক্রমিক রাশি' },
+  next: { href: 'lesson-05-partial-fractions-quadratic.html', label: 'পাঠ ৫: দ্বিঘাত আংশিক ভগ্নাংশ (কেস ঘ–ঙ)' }
+});
+
+L.$('#predBox4').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox4').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb4');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! লব 2x³ ও হর x³−6x²+11x−6 উভয়ের মাত্রা ৩ ⇒ ভাগফল 2/1 = 2 সামনে যোগ হবে!'
+      : '💡 লব ও হর উভয়ের মাত্রাই ৩ (অপ্রকৃত ভগ্নাংশ)! মুখ্যপদ 2x³ ÷ x³ = 2, তাই সামনে 2 + ... ধরতে হবে!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#pfSvg'), out = L.$('#pfOut');
+const m4 = L.mission(L.$('#mission4'), {
+  title: '🎯 ল্যাব মিশন: আংশিক ভগ্নাংশের ক, খ ও গ কেস যাচাই করো',
+  key: 'l4-mission',
+  starLabel: 'আংশিক ভগ্নাংশ (কেস ক–গ) আয়ত্ত!',
+  goals: [
+    { id: 'ex24', text: 'কেস (ক) ৩-উৎপাদক উদাহরণ ২৪ দেখে A=3, B=−7, C=4 যাচাই করো' },
+    { id: 'ex26', text: 'কেস (খ) অপ্রকৃত ভগ্নাংশ উদাহরণ ২৬-এ ভাগফল 2 দেখো' },
+    { id: 'ex27', text: 'কেস (গ) পুনরাবৃত্ত (x−1)² উদাহরণ ২৭-এ সহগ সমীকৃত করা দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const CASES = {
+  ex23: {
+    tag: 'কেস (ক): ভিন্ন একঘাত উৎপাদক (উদাহরণ ২৩, পৃ. ৫৬)',
+    orig: '(5x − 7) / {(x − 1)(x − 2)}',
+    tmpl: 'A/(x − 1)  +  B/(x − 2)',
+    step1: 'x = 1 বসিয়ে: 5(1) − 7 = A(1 − 2) ⇒ −2 = −A ⇒ A = 2',
+    step2: 'x = 2 বসিয়ে: 5(2) − 7 = B(2 − 1) ⇒ 3 = B ⇒ B = 3',
+    final: '2/(x − 1)  +  3/(x − 2)'
+  },
+  ex24: {
+    tag: 'কেস (ক): ৩টি ভিন্ন একঘাত উৎপাদক (উদাহরণ ২৪, পৃ. ৫৭)',
+    orig: '(x + 5) / {(x − 1)(x − 2)(x − 3)}',
+    tmpl: 'A/(x − 1)  +  B/(x − 2)  +  C/(x − 3)',
+    step1: 'x = 1 ⇒ 6 = 2A (A = 3)  |  x = 2 ⇒ 7 = −B (B = −7)',
+    step2: 'x = 3 ⇒ 8 = 2C (C = 4)',
+    final: '3/(x − 1)  −  7/(x − 2)  +  4/(x − 3)'
+  },
+  ex26: {
+    tag: 'কেস (খ): অপ্রকৃত ভগ্নাংশ — লব মাত্রা = হর মাত্রা = 3 (উদা. ২৬)',
+    orig: '2x³ / {(x − 1)(x − 2)(x − 3)}',
+    tmpl: '2  +  A/(x − 1)  +  B/(x − 2)  +  C/(x − 3)',
+    step1: 'x = 1 ⇒ 2 = 2A (A = 1)  |  x = 2 ⇒ 16 = −B (B = −16)',
+    step2: 'x = 3 ⇒ 54 = 2C (C = 27)',
+    final: '2  +  1/(x − 1)  −  16/(x − 2)  +  27/(x − 3)'
+  },
+  ex27: {
+    tag: 'কেস (গ): পুনরাবৃত্ত একঘাত উৎপাদক (x − 1)² (উদাহরণ ২৭, পৃ. ৫৮)',
+    orig: 'x / {(x − 1)²(x − 2)}',
+    tmpl: 'A/(x − 1)  +  B/(x − 1)²  +  C/(x − 2)',
+    step1: 'x = 1 ⇒ 1 = −B (B = −1)  |  x = 2 ⇒ 2 = C (C = 2)',
+    step2: 'x²-এর সহগ সমীকৃত করে: 0 = A + C ⇒ A = −C = −2!',
+    final: '−2/(x − 1)  −  1/(x − 1)²  +  2/(x − 2)'
+  }
+};
+
+function drawPF(k){
+  if (k === 'ex24') m4.done('ex24');
+  if (k === 'ex26') m4.done('ex26');
+  if (k === 'ex27') m4.done('ex27');
+  const c = CASES[k];
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 250, rx: 14, fill: '#f8fafc' }, svg);
+  el('rect', { x: 24, y: 16, width: 632, height: 34, rx: 10, fill: '#ccfbf1' }, svg);
+  const t0 = el('text', { x: 340, y: 38, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#115e59' }, svg);
+  t0.textContent = c.tag;
+
+  const row = (y, lbl, txt, bg, bd, col) => {
+    el('rect', { x: 24, y, width: 632, height: 42, rx: 11, fill: bg, stroke: bd, 'stroke-width': 1.8 }, svg);
+    const l = el('text', { x: 40, y: y + 26, 'font-size': 13, 'font-weight': 700, fill: col }, svg);
+    l.textContent = lbl;
+    const v = el('text', { x: 175, y: y + 26, 'font-size': 14.5, 'font-weight': 700, fill: '#0f172a' }, svg);
+    v.textContent = txt;
+  };
+
+  row(60, '১. কাঠামো ধরি:', c.tmpl, '#fff', '#cbd5e1', '#0f766e');
+  row(110, '২. মান বসাই:', c.step1, '#f0f9ff', '#bae6fd', '#0369a1');
+  row(158, '৩. বাকি সহগ:', c.step2, '#f0f9ff', '#bae6fd', '#0369a1');
+  row(204, '✅ চূড়ান্ত ফল:', c.final, '#dcfce7', '#86efac', '#166534');
+
+  out.innerHTML = `<b>${c.orig} ≡ ${c.final} ✓</b>`;
+}
+
+L.$('#pfTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#pfTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  drawPF(b.dataset.k);
+});
+drawPF('ex23');
+
+L.order(L.$('#order4'), {
+  items: [
+    '১. যাচাই করি ভগ্নাংশটি প্রকৃত (লব মাত্রা < হর মাত্রা) নাকি অপ্রকৃত (প্রয়োজনে আগে ভাগ করি)',
+    '২. হরকে সম্পূর্ণ উৎপাদকে বিশ্লেষণ করে উপযুক্ত A, B, C... কাঠামো (≡) ধরি',
+    '৩. উভয়পক্ষকে মূল হর দিয়ে গুণ করে ভগ্নাংশমুক্ত বহুপদী অভেদ বানাই',
+    '৪. x-এর সুবিধাজনক মান বসিয়ে বা সহগ সমীকৃত করে A, B, C-এর মান বসাই'
+  ],
+  key: 'l4-order',
+  starLabel: 'আংশিক ভগ্নাংশ ধাপ সাজানো জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনুশীলনী ২ প্রশ্ন ৬(ক): <span class="m">(5x + 4) / {x(x + 2)} ≡ A/x + B/(x + 2)</span> হলে <span class="m">A + B</span>-এর মান কত?',
+    ans: 5,
+    hint: 'x = 0 বসালে 4 = 2A ⇒ A = 2; x = −2 বসালে −6 = −2B ⇒ B = 3 (পৃ. ৩১৭ উত্তরমালা: 2/x + 3/(x+2)!)।',
+    exp: 'A = 2, B = 3 ⇒ A + B = 5!'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ২ প্রশ্ন ৬(খ): <span class="m">(x + 2) / (x² − 7x + 12) ≡ A/(x − 4) + B/(x − 3)</span> হলে <span class="m">A</span>-এর মান কত?',
+    ans: 6,
+    hint: 'হরের উৎপাদক (x − 4)(x − 3)। x = 4 বসালে: 4 + 2 = A(4 − 3) ⇒ A = 6 (আর B = −5)!',
+    exp: 'A = 6 (পূর্ণ ফল: 6/(x − 4) − 5/(x − 3), পৃ. ৩১৭ যাচাইকৃত)!'
+  },
+  {
+    q: '<b>৩.</b> উদাহরণ ১৯ (পৃ. ৫৩): <span class="m">a/{(a−b)(a−c)} + b/{(b−c)(b−a)} + c/{(c−a)(c−b)}</span>-এর সরল মান কত?',
+    ans: 0,
+    hint: 'হরকে চক্রাকারে সাজালে লব হয় a(b−c) + b(c−a) + c(a−b) = 0!',
+    exp: 'সরল মান = 0 (একইভাবে অনুশীলনী ২ প্রশ্ন ৫-ক এর উত্তরও 0)!'
+  }
+], 'solve', 'আংশিক ভগ্নাংশ (ক–গ) দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনুশীলনী ২ প্রশ্ন ৬(গ): <span class="m">(x² − 9x − 6) / {x(x − 2)(x + 3)}</span>-এর আংশিক ভগ্নাংশ কোনটি? (পৃ. ৩১৭ উত্তরমালা)',
+    ['1/x − 2/(x − 2) + 2/(x + 3)', '1/x + 2/(x − 2) − 2/(x + 3)', '2/x − 1/(x − 2) + 2/(x + 3)', '1/x − 3/(x − 2) + 2/(x + 3)'],
+    'সঠিক! x = 0 ⇒ −6 = −6A (A = 1); x = 2 ⇒ −20 = 10B (B = −2); x = −3 ⇒ 30 = 15C (C = 2)!',
+    'x = 0 বসালে −6 / (−2 × 3) = 1 (তাই A = 1), আর x = 2 বসালে (4 − 18 − 6) / (2 × 5) = −20/10 = −2!'
+  ],
+  [
+    'নিচের কোনটি একটি <b>অপ্রকৃত মূলদ ভগ্নাংশ</b>? (পৃ. ৫৬)',
+    ['(x − 1)(x − 5) / {(x − 2)(x − 4)}', '(5x − 7) / {(x − 1)(x − 2)}', 'x / {(x − 1)²(x − 2)}', '(x² + 1) / {(x + 1)(x + 2)(x − 3)}'],
+    'সঠিক! (x−1)(x−5) এবং (x−2)(x−4) উভয়েরই মাত্রা ২ (সমান!), তাই এটি অপ্রকৃত মূলদ ভগ্নাংশ!',
+    'কোন ভগ্নাংশে লবের মাত্রা হরের মাত্রার সমান বা বড়?'
+  ],
+  [
+    'উদাহরণ ২৫: <span class="m">(x − 1)(x − 5) / {(x − 2)(x − 4)} ≡ 1 + A/(x − 2) + B/(x − 4)</span>-এ <span class="m">A</span>-এর মান কত?',
+    ['3/2', '−3/2', '2/3', '1'],
+    'সঠিক! x = 2 বসালে (2 − 1)(2 − 5) = A(2 − 4) ⇒ −3 = −2A ⇒ A = 3/2 (এবং B = −3/2)!',
+    'x = 2 বসিয়ে (2−1)(2−5) = A(2−4) সমাধান করো!'
+  ]
+], 'quiz', 'আংশিক ভগ্নাংশ (ক–গ) কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'ল.সা.গু.-র মধ্যে (x−1) হরের অংশটি লুকিয়ে থাকার যুক্তিটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! <span class="m">A/(x−1) + B/(x−1)²</span> যোগ করলেও হর <span class="m">(x−1)²</span>-ই হয়; তাই <span class="m">A/(x−1)</span> পদটি না ধরলে অসংখ্য ভগ্নাংশই আর ভেঙে প্রকাশ করা যাবে না!';
+  L.good();
+  L.win('l4-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

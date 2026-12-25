@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ভাগশেষ ও উৎপাদক উপপাদ্য — উচ্চতর গণিত অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ccfbf1; border-color: #0f766e; color: #115e59;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #0f766e; }
+  .out-bar {
+    background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #115e59; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> একটা ৪-মাত্রার বিশাল বহুপদীকে <span class="m">(x − 2)</span> দিয়ে ভাগ করতে পুরো এক পাতা লাগবে? মোটেও না! ভাগশেষ উপপাদ্যে শুধু <span class="m">x = 2</span> বসিয়ে দিলেই ভাগশেষ ঝটপট হাতে চলে আসে—আর ভাগশেষ শূন্য হলেই জিতে গেলে একটা উৎপাদক!</div>
+    </div>
+
+    <h2>১. ভাগশেষ উপপাদ্য ও উৎপাদক উপপাদ্য (পৃ. ৪৩–৪৭)</h2>
+    <div class="callout">
+      • <b>ভাগশেষ উপপাদ্য (Remainder Theorem):</b><br>
+        ১. <span class="m">P(x)</span>-কে <span class="m">(x − a)</span> দ্বারা ভাগ করলে ভাগশেষ = <b><span class="m">P(a)</span></b>!<br>
+        ২. <span class="m">P(x)</span>-কে <span class="m">(ax − b)</span> (<span class="m">a ≠ 0</span>) দ্বারা ভাগ করলে ভাগশেষ = <b><span class="m">P(b / a)</span></b>! (যেমন <span class="m">3x + 2</span> হলে বসাবে <span class="m">x = −2/3</span>!)<br><br>
+      • <b>উৎপাদক উপপাদ্য (Factor Theorem — প্রতিজ্ঞা ৩ ও ৪, পৃ. ৪৪):</b><br>
+        <b><span class="m">P(a) = 0 ⇔ (x − a)</span> হলো <span class="m">P(x)</span>-এর একটি উৎপাদক!</b><br>
+        <i>বিশেষ শর্টকাট (উদাহরণ ১০):</i> সহগগুলোর যোগফল <span class="m">a + b + c + d = 0 ⇔ (x − 1)</span> একটি উৎপাদক!
+    </div>
+
+    <div class="callout" id="predBox2">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (নমুনা MCQ ৩, পৃ. ৬২):</b> <span class="m">P(x) = x⁵ − x⁴ + x³ − x² + x − 1</span> বহুপদীটির একটি উৎপাদক নিচের কোনটি?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">x + 1</button>
+        <button class="pred-btn" data-ok="1" type="button">x − 1 (কারণ P(1) = 1−1+1−1+1−1 = 0!)</button>
+        <button class="pred-btn" data-ok="0" type="button">x − 2</button>
+      </div>
+      <div id="predFb2" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ভাগশেষ ও উৎপাদক গোয়েন্দা মেশিন (পৃ. ৪৪–৪৮)</h2>
+    <p>বহুপদী বেছে নিয়ে স্লাইডারে <span class="m">a</span>-এর মান বদলাও! যখনই <b>ভাগশেষ <span class="m">P(a) = 0</span></b> হবে, সবুজ বাতি জ্বলে উৎপাদক <span class="m">(x − a)</span> ধরা পড়বে!</p>
+
+    <div class="mode-bar" id="pTabs">
+      <button class="mbtn on" data-p="p1" type="button">x³ + 2x² − 5x − 6 (পৃ. ৪৮ জ-১)</button>
+      <button class="mbtn" data-p="p2" type="button">x³ − 4x² + 4x − 3 (পৃ. ৪৮ ঙ)</button>
+      <button class="mbtn" data-p="p3" type="button">x⁵ − x⁴ + x³ − x² + x − 1 (নমুনা ৩–৪)</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#115e59">ভাজক (x − a)-এ a = <b id="vA">1</b></label>
+      <input id="slA" type="range" min="-3" max="4" step="1" value="1">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="remSvg" viewBox="0 0 680 230" width="100%" aria-label="ভাগশেষ ও উৎপাদক উপপাদ্য মেশিন"></svg>
+    </div>
+
+    <div class="out-bar" id="remOut">P(1) = −8 ≠ 0 ⇒ (x − 1) উৎপাদক নয়!</div>
+    <div id="mission2" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>উৎপাদক খোঁজার ছন্দ:</b> "ভাজক সমান শূন্য ধরে <code>x</code>-এর মানটা নাও;<br><code>P(x)</code>-এ বসালেই ভাগশেষ—শূন্য হলেই উৎপাদক পাও!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 <span class="m">P(x)</span>-এর সম্ভাব্য মূলদ মূল <span class="m">p/q</span> কোথায় খুঁজব? (উদা. ১৩, পৃ. ৪৬–৪৭)</div><div class="back"><b><span class="m">p</span></b> হবে ধ্রুবপদের গুণনীয়ক এবং <b><span class="m">q</span></b> হবে মুখ্যসহগের গুণনীয়ক! যেমন <span class="m">18x³+15x²−x−2</span>-এ <span class="m">x = −1/2</span>!</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">P(x) = ax⁵+bx⁴+cx³+cx²+bx+a</span> (প্রতিসম সহগ) ও <span class="m">(x−r)</span> উৎপাদক হলে আরেকটি উৎপাদক কী? (অনু. ২ প্র. ১)</div><div class="back"><b><span class="m">(rx − 1)</span>!</b> কারণ <span class="m">P(1/r) = P(r) / r⁵ = 0</span>!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: ভাজক দেখে সঠিক ভাগশেষের মান মেলাও!</h2>
+    <div id="match2"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (উদাহরণ ৮, নমুনা ৪, ৬-খ ও ৭-ক)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: ভাগশেষ ও উৎপাদক উপপাদ্য</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: দ্বি-চলক সমীকরণের উৎপাদকে বিশ্লেষণ (উদাহরণ ১৪, পৃ. ৪৭)</summary>
+      <div class="bridge-body">
+        <p>উদাহরণ ১৪ (<span class="m">−3x² − 2xy + 8y² + 11x − 8y − 6</span>) বা অনুশীলনী ২ প্রশ্ন ২(চ)-এর মতো দুটি চলকের দ্বিঘাত রাশি ভাঙার জাদুকরী কৌশল: আগে শুধু <span class="m">x</span>-এর অংশ ও ধ্রুবককে উৎপাদকে ভাঙো, তারপর শুধু <span class="m">y</span>-এর অংশ ও ধ্রুবককে ভাঙো—ধ্রুবক দুটো মিলিয়ে জুড়ে দিয়ে <span class="m">xy</span>-এর সহগ যাচাই করলেই কাজ শেষ!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">(2x + 1)</span> দিয়ে ভাগ করলে <span class="m">x = −1/2</span> বসাই কেন?</h3>
+      <p>ভাজক <span class="m">(2x + 1)</span>-এর ক্ষেত্রে ভাগশেষ বের করতে আমরা <span class="m">P(1)</span> বা <span class="m">P(−1)</span> না বসিয়ে কেন <span class="m">P(−1/2)</span> বসাই? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: P(x) = (2x+1)Q(x) + R সমীকরণে 2x+1 = 0 হতে হলে x = −1/2 বসাতে হয়, তখনই Q(x) অংশটি শূন্য হয়ে শুধু R থাকে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🔄</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৩-এ ঘুরবে <span class="m">a → b → c → a</span> চক্র-চাকা! সমমাত্রিক, প্রতিসম আর চক্রক্রমিক রাশির উৎপাদক হবে চোখের পলকে!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'ভাগশেষ ও উৎপাদক উপপাদ্য',
+  tag: 'উচ্চতর গণিত · অধ্যায় ২ · পাঠ ২',
+  color: '#0f766e',
+  maxStars: 5,
+  prev: { href: 'lesson-01-polynomials-division.html', label: 'পাঠ ১: বহুপদী ও ভাগ সূত্র' },
+  next: { href: 'lesson-03-symmetric-cyclic.html', label: 'পাঠ ৩: প্রতিসম ও চক্রক্রমিক রাশি' }
+});
+
+L.$('#predBox2').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox2').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb2');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! P(1) = 1 − 1 + 1 − 1 + 1 − 1 = 0 ⇒ (x − 1) অবশ্যই একটি উৎপাদক!'
+      : '💡 x = 1 বসাও: P(1) = 1 − 1 + 1 − 1 + 1 − 1 = 0 ⇒ (x − 1) হলো উৎপাদক!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#remSvg'), slA = L.$('#slA'), vA = L.$('#vA'), out = L.$('#remOut');
+const m2 = L.mission(L.$('#mission2'), {
+  title: '🎯 ল্যাব মিশন: ভাগশেষ = 0 খুঁজে উৎপাদক ধরো!',
+  key: 'l2-mission',
+  starLabel: 'ভাগশেষ ও উৎপাদক মেশিন আয়ত্ত!',
+  goals: [
+    { id: 'r1', text: 'প্রথম বহুপদীতে a = 2 (বা −1 বা −3) বসিয়ে উৎপাদক ধরো' },
+    { id: 'r2', text: 'দ্বিতীয় বহুপদীতে a = 3 বসিয়ে (x − 3) উৎপাদক প্রমাণ করো' },
+    { id: 'r3', text: 'তৃতীয় বহুপদীতে a = −2 বসিয়ে নমুনা MCQ ৪ (P(−2) = −63) দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const POLYS = {
+  p1: { name: 'P(x) = x³ + 2x² − 5x − 6', fn: x => x**3 + 2*x**2 - 5*x - 6, roots: [-3, -1, 2] },
+  p2: { name: 'P(x) = x³ − 4x² + 4x − 3', fn: x => x**3 - 4*x**2 + 4*x - 3, roots: [3] },
+  p3: { name: 'P(x) = x⁵ − x⁴ + x³ − x² + x − 1', fn: x => x**5 - x**4 + x**3 - x**2 + x - 1, roots: [1] }
+};
+
+let curP = 'p1';
+function drawRem(){
+  const a = +slA.value;
+  vA.textContent = a;
+  const p = POLYS[curP];
+  const val = p.fn(a);
+  const isFac = val === 0;
+  if (curP === 'p1' && isFac) m2.done('r1');
+  if (curP === 'p2' && a === 3) m2.done('r2');
+  if (curP === 'p3' && a === -2) m2.done('r3');
+
+  const divStr = a === 0 ? 'x' : (a > 0 ? `(x − ${a})` : `(x + ${-a})`);
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 230, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Poly banner
+  el('rect', { x: 40, y: 20, width: 600, height: 48, rx: 12, fill: '#fff', stroke: '#99f6e4', 'stroke-width': 2 }, svg);
+  const tp = el('text', { x: 340, y: 50, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#0f766e' }, svg);
+  tp.textContent = p.name;
+
+  // Divisor box -> Evaluation -> Remainder box
+  el('rect', { x: 42, y: 92, width: 172, height: 108, rx: 15, fill: '#f0f9ff', stroke: '#0284c7', 'stroke-width': 2.2 }, svg);
+  const t1 = el('text', { x: 128, y: 124, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#0369a1' }, svg);
+  t1.textContent = 'ভাজক';
+  const t2 = el('text', { x: 128, y: 158, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#0f172a' }, svg);
+  t2.textContent = divStr;
+  const t3 = el('text', { x: 128, y: 184, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#475569' }, svg);
+  t3.textContent = `⇒ বসাই x = ${a}`;
+
+  el('line', { x1: 218, y1: 146, x2: 266, y2: 146, stroke: '#475569', 'stroke-width': 3 }, svg);
+  el('polygon', { points: '266,139 280,146 266,153', fill: '#475569' }, svg);
+
+  el('rect', { x: 282, y: 92, width: 356, height: 108, rx: 15, fill: isFac ? '#dcfce7' : '#fef2f2', stroke: isFac ? '#16a34a' : '#dc2626', 'stroke-width': 2.6 }, svg);
+  const r1 = el('text', { x: 460, y: 126, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: isFac ? '#166534' : '#991b1b' }, svg);
+  r1.textContent = `ভাগশেষ P(${a}) = ${val}`;
+  const r2 = el('text', { x: 460, y: 162, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 700, fill: isFac ? '#047857' : '#dc2626' }, svg);
+  r2.textContent = isFac ? `✅ হ্যাঁ! ${divStr} একটি উৎপাদক!` : `❌ উৎপাদক নয় (ভাগশেষ ≠ 0)`;
+  const r3 = el('text', { x: 460, y: 188, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, fill: '#475569' }, svg);
+  r3.textContent = isFac ? 'উৎপাদক উপপাদ্য অনুযায়ী P(a) = 0!' : 'স্লাইডার ঘুরিয়ে P(a) = 0 খোঁজো!';
+
+  out.innerHTML = isFac
+    ? `🌟 <b>P(${a}) = 0</b> ⇒ <b>${divStr}</b> হলো <span class="m">${p.name}</span>-এর একটি উৎপাদক!`
+    : `<b>P(${a}) = ${val}</b> ⇒ ${divStr} দিয়ে ভাগ করলে ভাগশেষ <b>${val}</b> (উৎপাদক নয়)।`;
+}
+
+L.$('#pTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#pTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curP = b.dataset.p;
+  L.pop();
+  drawRem();
+});
+slA.addEventListener('input', drawRem);
+drawRem();
+
+L.match(L.$('#match2'), {
+  pairs: [
+    ['ভাজক (x − 2)', 'ভাগশেষ = P(2)'],
+    ['ভাজক (x + 3)', 'ভাগশেষ = P(−3)'],
+    ['ভাজক (2x − 1)', 'ভাগশেষ = P(1/2)'],
+    ['ভাজক (3x + 2)', 'ভাগশেষ = P(−2/3)']
+  ],
+  key: 'l2-match',
+  starLabel: 'ভাগশেষ ভাজক ম্যাচিং জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> উদাহরণ ৮ (পৃ. ৪৪): <span class="m">P(x) = 5x³ + 6x² − ax + 6</span>-কে <span class="m">(x − 2)</span> দ্বারা ভাগ করলে ভাগশেষ <span class="m">6</span> হয়। <span class="m">a</span>-এর মান কত?',
+    ans: 32,
+    hint: 'P(2) = 5(8) + 6(4) − 2a + 6 = 70 − 2a = 6 ⇒ 2a = 64!',
+    exp: '70 − 2a = 6 ⇒ 2a = 64 ⇒ a = 32!'
+  },
+  {
+    q: '<b>২.</b> নমুনা প্রশ্ন ৭(ক) (পৃ. ৬২): <span class="m">x⁴ − 5x³ + 7x² − a</span> বহুপদীর একটি উৎপাদক <span class="m">(x − 2)</span> হলে <span class="m">a</span>-এর মান কত?',
+    ans: 4,
+    hint: 'P(2) = 16 − 40 + 28 − a = 0 ⇒ 4 − a = 0।',
+    exp: 'a = 4!'
+  },
+  {
+    q: '<b>৩.</b> নমুনা সৃজনশীল ৬(খ) (পৃ. ৬২): <span class="m">(3x + 2)</span> যদি <span class="m">P(x) = 18x³ + bx² − x − 2</span>-এর একটি উৎপাদক হয়, তবে <span class="m">b</span>-এর মান কত?',
+    ans: 15,
+    hint: 'x = −2/3 বসাও: 18(−8/27) + b(4/9) + 2/3 − 2 = 0 ⇒ −16/3 + 4b/9 − 4/3 = 0 ⇒ 4b/9 = 20/3 ⇒ b = 15!',
+    exp: 'b = 15 (এবং এটি উদাহরণ ১৩-এর বহুপদী 18x³ + 15x² − x − 2)!'
+  }
+], 'solve', 'ভাগশেষ ও উৎপাদক দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ৪ (পৃ. ৬২): <span class="m">P(x) = x⁵ − x⁴ + x³ − x² + x − 1</span> হলে <span class="m">P(−2)</span>-এর মান কত?',
+    ['−63', '−55', '−47', '−31'],
+    'সঠিক! P(−2) = (−32) − 16 + (−8) − 4 + (−2) − 1 = −63!',
+    'প্রতিটি পদ ঋণাত্মক হবে: −32 − 16 − 8 − 4 − 2 − 1 যোগ করো!'
+  ],
+  [
+    'পৃষ্ঠা ৪৮ কাজ (ঘ): <span class="m">2x³ + x² + ax − 9</span> বহুপদীর একটি উৎপাদক <span class="m">(x + 3)</span> হলে <span class="m">a</span>-এর মান কত?',
+    ['−18', '18', '−12', '12'],
+    'সঠিক! P(−3) = 2(−27) + 9 − 3a − 9 = −54 − 3a = 0 ⇒ 3a = −54 ⇒ a = −18!',
+    'x = −3 বসিয়ে সমান 0 ধরো!'
+  ],
+  [
+    '<span class="m">P(x) = ax³ + bx² + cx + d</span>-এর একটি উৎপাদক <span class="m">(x − 1)</span> হবে যদি ও কেবল যদি— (উদাহরণ ১০)',
+    ['a + b + c + d = 0', 'a − b + c − d = 0', 'd = 0', 'a = 1'],
+    'সঠিক! P(1) = a + b + c + d = 0 ⇔ (x − 1) একটি উৎপাদক!',
+    'P(1) বের করে সমান 0 বসাও!'
+  ]
+], 'quiz', 'ভাগশেষ ও উৎপাদক কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'ভাজক 2x + 1 = 0 করে Q(x)-কে শূন্য করার যুক্তিটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">P(x) = (2x + 1)Q(x) + R</span>-এ <span class="m">2x + 1 = 0 ⇒ x = −1/2</span> বসালেই <span class="m">(2x+1)Q(x)</span> শূন্য হয়ে সরাসরি ভাগশেষ <span class="m">R = P(−1/2)</span> বের হয়!';
+  L.good();
+  L.win('l2-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>
