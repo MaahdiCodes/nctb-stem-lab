@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1245,13 +1305,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1804,7 +1868,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1832,6 +1944,10 @@ const L = (() => {
 
 <section>
   <span class="tag">পাঠ ১ · পৃ. ১৭৪–১৭৮</span>
+  <div class="coach">
+    <div class="coach-av">🔺</div>
+    <div><b>কোচ ত্রিকোণ বলছে:</b> ত্রিকোণমিতি মানে ভয় নয় — সমকোণী ত্রিভুজের ৩টি বাহুর মাত্র ৬টি ভাগফল! ত্রিভুজ ছোট-বড় যতই করো, কোণ স্থির থাকলে এই অনুপাতগুলো জাদুর মতো ধ্রুবক থাকে। চলো অনুমান করে দেখি!</div>
+  </div>
   <h1>সমকোণী ত্রিভুজ ও ৬টি ত্রিকোণমিতিক অনুপাত</h1>
   <p><b>Trigonometry</b> শব্দটি এসেছে গ্রিক <i>trigonon</i> (ত্রিভুজ) ও <i>metron</i> (পরিমাপ) থেকে। গাছে না উঠেই গাছের ছায়া মেপে উচ্চতা বের করা বা নদীর এপারে দাঁড়িয়ে নদীর প্রস্থ মাপাই এর আসল জাদু! এর প্রথম ধাপ হলো—একটি প্রদত্ত সূক্ষ্মকোণ <span class="m">θ</span>-এর সাপেক্ষে সমকোণী ত্রিভুজের তিন বাহু চেনা:</p>
   <ul>
@@ -1840,13 +1956,13 @@ const L = (() => {
     <li><b>সন্নিহিত বাহু (Adjacent / ভূমি):</b> কোণ <span class="m">θ</span>-এর গা ঘেঁষে থাকা বাহু।</li>
   </ul>
 
-  <div class="predict">
-    <b>🤔 আগে অনুমান করো:</b> একই সূক্ষ্মকোণ <span class="m">θ = 30°</span> ঠিক রেখে সমকোণী ত্রিভুজটিকে যদি দ্বিগুণ বড় করে আঁকা হয়, তবে <span class="m">sin 30°</span> (বিপরীত / অতিভুজ)-এর মান কী হবে?
+  <div class="callout" id="predBox1">
+    <b>🔮 আগে অনুমান করো:</b> একই সূক্ষ্মকোণ <span class="m">θ = 30°</span> ঠিক রেখে সমকোণী ত্রিভুজটিকে যদি দ্বিগুণ বড় করে আঁকা হয়, তবে <span class="m">sin 30°</span> (বিপরীত / অতিভুজ)-এর মান কী হবে?
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="prSame">একই থাকবে (ধ্রুবক!)</button>
-      <button class="btn ghost" id="pr2x">দ্বিগুণ হয়ে যাবে</button>
+      <button class="pred-btn" data-ok="1">একই থাকবে (ধ্রুবক!)</button>
+      <button class="pred-btn" data-ok="0">দ্বিগুণ হয়ে যাবে</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b45309"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700" hidden></p>
   </div>
 </section>
 
@@ -1866,12 +1982,29 @@ const L = (() => {
     <svg id="triSvg" viewBox="0 0 600 265" width="100%" aria-label="সমকোণী ত্রিভুজের ৬টি ত্রিকোণমিতিক অনুপাত ল্যাব"></svg>
   </div>
   <div class="ratio-grid" id="ratioGrid"></div>
+  <div id="m1"></div>
 </section>
 
 <section>
   <h2>২. ৬টি অনুপাত মনে রাখার সহজ ছন্দ ও গুরুত্বপূর্ণ সতর্কতা</h2>
   <p><b>মনে রাখার চাবি:</b> <span class="m">sin θ = বিপরীত / অতিভুজ</span> · <span class="m">cos θ = সন্নিহিত / অতিভুজ</span> · <span class="m">tan θ = বিপরীত / সন্নিহিত</span>। আর এদের উল্টে দিলেই বাকি ৩টি: <span class="m">cosec θ = 1/sin θ</span>, <span class="m">sec θ = 1/cos θ</span>, <span class="m">cot θ = 1/tan θ</span>।</p>
   <p><b>সতর্কতা (অনু. ৯.১, প্রশ্ন ১):</b> <span class="m">sin θ</span> বা <span class="m">cot A</span> কখনো <span class="m">sin × θ</span> বা <span class="m">cot × A</span> গুণফল <b>নয়</b>! কোণ <span class="m">θ</span> ছাড়া শুধু <span class="m">sin</span>-এর কোনো অর্থ নেই। আর <span class="m">tan A</span>-এর মান <span class="m">1</span>-এর চেয়ে বড়ও হতে পারে (যেমন <span class="m">tan 60° = √3 ≈ 1.732 &gt; 1</span>)!</p>
+
+  <h3 style="margin-top:16px">🧩 অনুপাত ও বাহুর ভাগফল মেলাও:</h3>
+  <div id="match1"></div>
+
+  <div class="mn">🎵 <b>চিরন্তন ছন্দে মনে রাখো:</b> "<b>সা</b>গরে <b>ল</b>বণ <b>অ</b>নেক (sin = লম্ব/অতিভুজ) · <b>ক</b>বরে <b>ভূ</b>ত <b>অ</b>নেক (cos = ভূমি/অতিভুজ) · <b>ট্যা</b>রা <b>ল</b>ম্বা <b>ভূ</b>ত (tan = লম্ব/ভূমি)!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 <span class="m">sec A = 12/5</span> কি সম্ভব? কিন্তু <span class="m">sin A = 12/5</span>?</div>
+      <div class="back"><b>sec A = 12/5 সম্ভব</b> (কারণ অতিভুজ ≥ সন্নিহিত ⇒ <span class="m">sec A ≥ 1</span>)! কিন্তু <b>sin A ≤ 1</b> হওয়ায় <span class="m">12/5</span> অসম্ভব!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 সূক্ষ্মকোণ বদলালে কোন বাহু কখনোই বদলায় না?</div>
+      <div class="back"><b>অতিভুজ!</b> সমকোণের বিপরীত বাহু সর্বদা স্থির থাকে; কেবল বিপরীত ও সন্নিহিত বাহু অদলবদল হয়।</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -1881,13 +2014,20 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সূক্ষ্মকোণ থেকে যেকোনো কোণে একক বৃত্ত (Unit Circle)</summary>
-    <p>নবম-দশম শ্রেণিতে আমরা সমকোণী ত্রিভুজের <span class="m">0°</span> থেকে <span class="m">90°</span> কোণ শিখছি। একাদশ-দ্বাদশ শ্রেণিতে মূলবিন্দুকেন্দ্রিক <span class="m">r = 1</span> ব্যাসার্ধের বৃত্তে <span class="m">(x, y) = (cos θ, sin θ)</span> ধরে <span class="m">0°</span> থেকে <span class="m">360°</span> বা ঋণাত্মক যেকোনো কোণের ত্রিকোণমিতি সংজ্ঞায়িত করা হয়!</p>
+    <div class="bridge-body">
+      <p>নবম-দশম শ্রেণিতে আমরা সমকোণী ত্রিভুজের <span class="m">0°</span> থেকে <span class="m">90°</span> কোণ শিখছি। একাদশ-দ্বাদশ শ্রেণিতে মূলবিন্দুকেন্দ্রিক <span class="m">r = 1</span> ব্যাসার্ধের বৃত্তে <span class="m">(x, y) = (cos θ, sin θ)</span> ধরে <span class="m">0°</span> থেকে <span class="m">360°</span> বা ঋণাত্মক যেকোনো কোণের ত্রিকোণমিতি সংজ্ঞায়িত করা হয়!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে বুঝিয়ে দাও—উদাহরণ ২-এ একটি <span class="m">7-24-25</span> সমকোণী ত্রিভুজে <span class="m">α</span> কোণের জন্য বিপরীত বাহু <span class="m">24</span> হলেও, অপর সূক্ষ্মকোণ <span class="m">β</span>-এর জন্য কেন বিপরীত বাহু <span class="m">7</span> হয়ে যায়?
     <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">⚖️</div>
+    <div><b>৬টি অনুপাত পাকা!</b> পরের পাঠে আমরা পিথাগোরাসের উপপাদ্য থেকে জাদুর মতো জন্ম নেওয়া <b>৩টি পিথাগোরীয় অভেদাবলি</b> লাইভ বার-চার্টে দেখব!</div>
   </div>
 </section>
 
@@ -1898,21 +2038,37 @@ L.init({
   title: 'সমকোণী ত্রিভুজ ও ৬টি ত্রিকোণমিতিক অনুপাত',
   tag: 'অধ্যায় ৯ · পাঠ ১',
   color: '#d97706',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-02-reciprocal-identities.html'
 });
 
-L.$('#prSame').onclick = () => {
-  L.$('#prOut').textContent = 'একদম ঠিক! সদৃশ সমকোণী ত্রিভুজের অনুরূপ বাহুগুলোর অনুপাত সর্বদা ধ্রুবক (পৃ. ১৭৭)—তাই ত্রিভুজ যত বড় বা ছোটই হোক, sin 30° সর্বদা ½!';
-  L.good();
-  L.star('pred', 'অনুপাতের ধ্রুবতা অনুমান');
-};
-L.$('#pr2x').onclick = () => {
-  L.$('#prOut').textContent = 'বিপরীত বাহু ২ গুণ হলে অতিভুজও ২ গুণ হবে—ভাগ করলে ২ ও ২ কেটে গিয়ে অনুপাত ঠিক একই থাকবে!';
-};
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = L.$('#prOut');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.textContent = ok
+      ? '✅ একদম ঠিক! সদৃশ সমকোণী ত্রিভুজের অনুরূপ বাহুগুলোর অনুপাত সর্বদা ধ্রুবক (পৃ. ১৭৭)—তাই ত্রিভুজ যত বড় বা ছোটই হোক, sin 30° সর্বদা ½!'
+      : '💡 বিপরীত বাহু ২ গুণ হলে অতিভুজও ২ গুণ হবে—ভাগ করলে ২ ও ২ কেটে গিয়ে অনুপাত ঠিক একই থাকবে!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m1 = L.mission(L.$('#m1'), {
+  key: 'l1-mission',
+  starLabel: 'ত্রিকোণমিতিক অনুপাত মিশন',
+  goals: [
+    'স্কেল k স্লাইডার বদলে দেখো বাহু বদলালেও ৬টি অনুপাত স্থির থাকে!',
+    'উপরের কোণ φ বাটনে চাপ দিয়ে বিপরীত ও সন্নিহিত বাহু অদলবদল দেখো',
+    'কোণ θ = 45° সেট করে দেখো sin 45° = cos 45° এবং tan 45° = 1!'
+  ]
+});
 
 const triSvg = L.$('#triSvg'), slTh = L.$('#slTh'), slSc = L.$('#slSc'), rGrid = L.$('#ratioGrid');
-let useTop = false, moves = 0;
+let useTop = false;
 
 function drawTri() {
   const th = +slTh.value, sc = +slSc.value / 10;
@@ -1972,9 +2128,20 @@ function drawTri() {
 }
 
 L.$('#btnBottom').onclick = () => { useTop = false; L.$('#btnBottom').classList.add('on'); L.$('#btnTop').classList.remove('on'); drawTri(); };
-L.$('#btnTop').onclick = () => { useTop = true; L.$('#btnTop').classList.add('on'); L.$('#btnBottom').classList.remove('on'); drawTri(); L.star('lab', 'ত্রিকোণমিতিক অনুপাত ল্যাব'); };
-[slTh, slSc].forEach(el => el.addEventListener('input', () => { drawTri(); moves++; if (moves >= 4) L.star('lab', 'ত্রিকোণমিতিক অনুপাত ল্যাব'); }));
+L.$('#btnTop').onclick = () => { useTop = true; L.$('#btnTop').classList.add('on'); L.$('#btnBottom').classList.remove('on'); drawTri(); m1.hit(1); };
+slSc.addEventListener('input', () => { drawTri(); m1.hit(0); });
+slTh.addEventListener('input', () => { drawTri(); if (+slTh.value === 45) m1.hit(2); });
 drawTri();
+
+L.match(L.$('#match1'), {
+  pairs: [
+    ['sin θ', 'বিপরীত বাহু / অতিভুজ'],
+    ['cos θ', 'সন্নিহিত বাহু / অতিভুজ'],
+    ['tan θ', 'বিপরীত বাহু / সন্নিহিত বাহু'],
+    ['sec θ', 'অতিভুজ / সন্নিহিত বাহু (1 / cos θ)']
+  ],
+  key: 'l1-match'
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'ABC সমকোণী ত্রিভুজের ∠C সমকোণ, AB = 13 সে.মি., BC = 12 সে.মি. এবং ∠ABC = θ হলে sin θ-এর মান ভগ্নাংশে কত? (অনু. ৯.১, প্রশ্ন ৪)', ans: '5/13', accept: ['5/13'], hint: 'পিথাগোরাসে AC = √(13² − 12²) = 5 সে.মি. (বিপরীত বাহু); sin θ = AC/AB = 5/13!' },
@@ -2004,7 +2171,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সঠিক ব্যাখ্যা:</b> সমকোণী ত্রিভুজে <b>অতিভুজ (25)</b> কখনো বদলায় না—কিন্তু <b>বিপরীত ও সন্নিহিত বাহু</b> নির্ভর করে আমরা কোন কোণ থেকে তাকাচ্ছি তার ওপর! <span class="m">α</span> কোণের ঠিক সামনের বাহু <span class="m">24</span>, আর <span class="m">β</span> কোণের ঠিক সামনের বাহু <span class="m">7</span>!';
-  L.good();
+  L.win('l1-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

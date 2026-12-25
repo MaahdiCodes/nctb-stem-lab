@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1245,13 +1305,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1804,7 +1868,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1824,16 +1936,20 @@ const L = (() => {
 
 <section>
   <span class="tag">পাঠ ২ · পৃ. ১৭৮–১৮০</span>
+  <div class="coach">
+    <div class="coach-av">⚖️</div>
+    <div><b>কোচ পিথাগোরাস বলছে:</b> ত্রিকোণমিতির সবচেয়ে শক্তিশালী ৩টি সূত্র মুখস্থ করার কিছু নেই — তিনটাই এসেছে পিথাগোরাসের একটাই সমীকরণ থেকে! চলো অনুমান করে লাইভ বার-গ্রাফে জাদুটা দেখি!</div>
+  </div>
   <h1>বিপরীত সম্পর্ক ও ৩টি পিথাগোরীয় অভেদাবলি</h1>
   <p>সমকোণী ত্রিভুজে পিথাগোরাসের উপপাদ্য <span class="m">PM² + OM² = OP²</span>-কে পালাক্রমে <span class="m">OP²</span>, <span class="m">OM²</span> এবং <span class="m">PM²</span> দিয়ে ভাগ করলেই ত্রিকোণমিতির সবচেয়ে শক্তিশালী <b>৩টি অভেদাবলি (Identities)</b> জন্ম নেয়!</p>
 
-  <div class="predict">
-    <b>🤔 আগে অনুমান করো:</b> <span class="m">θ</span>-এর মান যদি <span class="m">17°</span> থেকে বাড়িয়ে <span class="m">73°</span> করা হয়, তবে <span class="m">sin²θ + cos²θ</span>-এর মান বাড়বে, কমবে, নাকি একই থাকবে?
+  <div class="callout" id="predBox2">
+    <b>🔮 আগে অনুমান করো:</b> <span class="m">θ</span>-এর মান যদি <span class="m">17°</span> থেকে বাড়িয়ে <span class="m">73°</span> করা হয়, তবে <span class="m">sin²θ + cos²θ</span>-এর মান বাড়বে, কমবে, নাকি একই থাকবে?
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="prOne">সর্বদা ঠিক 1 থাকবে!</button>
-      <button class="btn ghost" id="prChg">কোণ বাড়ার সাথে সাথে বাড়বে</button>
+      <button class="pred-btn" data-ok="1">সর্বদা ঠিক 1 থাকবে!</button>
+      <button class="pred-btn" data-ok="0">কোণ বাড়ার সাথে সাথে বাড়বে</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b45309"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700" hidden></p>
   </div>
 </section>
 
@@ -1866,6 +1982,23 @@ const L = (() => {
     <svg id="idSvg" viewBox="0 0 600 220" width="100%" aria-label="তিনটি পিথাগোরীয় অভেদের লাইভ বার গ্রাফ"></svg>
   </div>
   <div class="live-eq" id="liveEq"></div>
+  <div id="m2"></div>
+
+  <h3 style="margin-top:18px">🧩 অভেদের রূপান্তর জোড়া মেলাও:</h3>
+  <div id="match2"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "<b>সাইন² + কস² = ১</b> (যোগ), আর <b>সেক² − ট্যান² = ১</b>, <b>কোসেক² − কট² = ১</b> (দুটোই বিয়োগ)!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 <span class="m">cos⁴θ − sin⁴θ</span> এক লাইনে কীভাবে সরল করবে?</div>
+      <div class="back"><span class="m">(cos²θ + sin²θ)(cos²θ − sin²θ) = 1 · (cos²θ − sin²θ) = <b>cos²θ − sin²θ</b></span>!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 <span class="m">sec²θ + cosec²θ</span> কীভাবে গুণফল হয়ে যায়?</div>
+      <div class="back"><span class="m">1/cos²θ + 1/sin²θ = (sin²θ + cos²θ)/(cos²θ sin²θ) = <b>sec²θ · cosec²θ</b></span>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -1875,13 +2008,20 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: একটিমাত্র অনুপাত জানলে বাকি ৫টি বের করা</summary>
-    <p>৩টি পিথাগোরীয় অভেদ ও বিপরীত সম্পর্কের কারণে তুমি যেকোনো <b>১টি</b> ত্রিকোণমিতিক অনুপাত জানলেই (যেমন <span class="m">sin θ = x</span>) বাকি ৫টি অনুপাত সরাসরি <span class="m">x</span>-এর মাধ্যমে প্রকাশ করতে পারো: <span class="m">cos θ = √(1−x²)</span>, <span class="m">tan θ = x/√(1−x²)</span> ইত্যাদি!</p>
+    <div class="bridge-body">
+      <p>৩টি পিথাগোরীয় অভেদ ও বিপরীত সম্পর্কের কারণে তুমি যেকোনো <b>১টি</b> ত্রিকোণমিতিক অনুপাত জানলেই (যেমন <span class="m">sin θ = x</span>) বাকি ৫টি অনুপাত সরাসরি <span class="m">x</span>-এর মাধ্যমে প্রকাশ করতে পারো: <span class="m">cos θ = √(1−x²)</span>, <span class="m">tan θ = x/√(1−x²)</span> ইত্যাদি!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ২ লাইনে দেখিয়ে দাও—পৃষ্ঠা ১৮০-এর কাজে <span class="m">AB = 29, BC = 21, ∠C = 90°, ∠B = θ</span> হলে <span class="m">cos²θ − sin²θ</span>-এর মান কীভাবে বের করতে হয়?
     <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমাধান দেখো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🧩</div>
+    <div><b>৩টি পিথাগোরীয় অভেদ এখন পকেটে!</b> পরের পাঠে আমরা এই ৩টি অভেদ দিয়ে <b>অনুশীলনী ৯.১-এর সব "প্রমাণ করো"</b> অঙ্কের ৪টি মাস্টার কৌশল শিখব!</div>
   </div>
 </section>
 
@@ -1892,21 +2032,36 @@ L.init({
   title: 'বিপরীত সম্পর্ক ও ৩টি পিথাগোরীয় অভেদাবলি',
   tag: 'অধ্যায় ৯ · পাঠ ২',
   color: '#d97706',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-03-identity-proofs.html'
 });
 
-L.$('#prOne').onclick = () => {
-  L.$('#prOut').textContent = 'একদম সঠিক! এটি একটি অভেদ (Identity)—অর্থাৎ যেকোনো কোণ θ-এর জন্য sin²θ + cos²θ সর্বদা ঠিক 1!';
-  L.good();
-  L.star('pred', 'অভেদ অনুমান');
-};
-L.$('#prChg').onclick = () => {
-  L.$('#prOut').textContent = 'কোণ বাড়লে sin²θ বাড়ে ঠিকই, কিন্তু cos²θ ঠিক ততটাই কমে—ফলে যোগফল সর্বদা 1 থাকে!';
-};
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = L.$('#prOut');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.textContent = ok
+      ? '✅ একদম সঠিক! এটি একটি অভেদ (Identity)—অর্থাৎ যেকোনো কোণ θ-এর জন্য sin²θ + cos²θ সর্বদা ঠিক 1!'
+      : '💡 কোণ বাড়লে sin²θ বাড়ে ঠিকই, কিন্তু cos²θ ঠিক ততটাই কমে—ফলে যোগফল সর্বদা 1 থাকে!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m2 = L.mission(L.$('#m2'), {
+  key: 'l2-mission',
+  starLabel: 'পিথাগোরীয় অভেদ মিশন',
+  goals: [
+    'θ = 45° সেট করে দেখো লাল (sin²θ) ও নীল (cos²θ) ঠিক সমান 0.500 হয়',
+    'θ ≤ 20° করে দেখো cos²θ বড় হলেও যোগফল ঠিক 1.000 থাকে',
+    'θ ≥ 70° করে দেখো sin²θ বড় হলেও তিনটি অভেদই 1.000 থাকে'
+  ]
+});
 
 const idSvg = L.$('#idSvg'), slTh = L.$('#slTh');
-let mCnt = 0;
 
 function drawId() {
   const th = +slTh.value, r = th * Math.PI / 180;
@@ -1933,8 +2088,24 @@ function drawId() {
   idSvg.innerHTML = g;
   L.$('#liveEq').innerHTML = `<b>θ = ${L.BN(th)}° এর জন্য:</b> <span class="m">sin²θ + cos²θ = ${L.BN(s2.toFixed(3))} + ${L.BN(c2.toFixed(3))} = <b>1</b></span> · <span class="m">tan θ = sin θ / cos θ = <b>${L.BN(Math.tan(r).toFixed(3))}</b></span>`;
 }
-slTh.addEventListener('input', () => { drawId(); mCnt++; if (mCnt >= 4) L.star('idLab', 'অভেদ যাচাইকারী ল্যাব'); });
+slTh.addEventListener('input', () => {
+  drawId();
+  const th = +slTh.value;
+  if (th === 45) m2.hit(0);
+  if (th <= 20) m2.hit(1);
+  if (th >= 70) m2.hit(2);
+});
 drawId();
+
+L.match(L.$('#match2'), {
+  pairs: [
+    ['1 − sin²θ', 'cos²θ'],
+    ['1 + tan²θ', 'sec²θ'],
+    ['1 + cot²θ', 'cosec²θ'],
+    ['1/sec²A + 1/cosec²A', 'cos²A + sin²A = 1']
+  ],
+  key: 'l2-match'
+});
 
 L.solve(L.$('#solveBox'), [
   { q: '1/sec²A + 1/cosec²A এর সরল মান কত? (অনু. ৯.১, প্রশ্ন ৬ক)', ans: 1, hint: '1/sec²A = cos²A এবং 1/cosec²A = sin²A; যোগফল = cos²A + sin²A = 1!' },
@@ -1964,7 +2135,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সমাধান (পৃ. ১৮০ কাজ):</b> অতিভুজ <span class="m">AB = 29</span>, সন্নিহিত <span class="m">BC = 21</span> ⇒ বিপরীত বাহু <span class="m">AC = √(29² − 21²) = √(841 − 441) = √400 = 20</span>। অতএব <span class="m">cos θ = 21/29</span>, <span class="m">sin θ = 20/29</span> ⇒ <span class="m">cos²θ − sin²θ = (441 − 400)/841 = <b>41/841</b></span>!';
-  L.good();
+  L.win('l2-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

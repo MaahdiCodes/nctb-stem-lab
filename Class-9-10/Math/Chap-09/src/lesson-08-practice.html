@@ -20,10 +20,10 @@
     transition: transform .15s, border-color .15s, background .15s;
   }
   .fc:hover { transform: translateY(-2px); border-color: #d97706; }
-  .fc.flip { background: #fffbeb; border-color: #d97706; }
+  .fc.flipped { background: #fffbeb; border-color: #d97706; }
   .fc .q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
   .fc .a { font-size: 14.5px; color: #78350f; display: none; margin-top: 6px; }
-  .fc.flip .a { display: block; }
+  .fc.flipped .a { display: block; }
   .fc .hint-tap { font-size: 12px; color: var(--muted); margin-top: 8px; }
   .drill-box { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
   .drill-opts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -39,9 +39,16 @@
 
 <section id="rapid">
   <span class="tag">পাঠ ৮ · পৃ. ১৮৪–১৯৬ · বোর্ড প্রস্তুতি</span>
+  <div class="coach">
+    <div class="coach-av">🏆</div>
+    <div><b>বোর্ড কোচ বলছে:</b> ত্রিকোণমিতির সব ৭টি পাঠ শেষ করে তুমি এখন বোর্ড প্রস্তুতির চূড়ান্ত মঞ্চে! আগে ⚡ ৩-মিনিট বেসিক চেক আর বোর্ড ফাঁদ ক্যাচার সেরে নাও, তারপর স্পিড ড্রিল ও সব সরকারি MCQ জয় করো!</div>
+  </div>
   <h1>অনুশীলনী ৯.১–৯.২ ও বোর্ড সৃজনশীল</h1>
   <p>এসএসসি পরীক্ষায় <b>ত্রিকোণমিতি (অধ্যায় ৯)</b> থেকে প্রতি বছর ১০০% নিশ্চিত ১টি পূর্ণ সৃজনশীল ও ৩–৪টি MCQ আসে! চলো ৩-মিনিট বেসিক চেক, স্পিড মান-ড্রিল, সব অফিসিয়াল MCQ, সৃজনশীল এবং ১২টি ফ্ল্যাশকার্ড দিয়ে চূড়ান্ত প্রস্তুতি সেরে নিই!</p>
   <div id="rapidBox"></div>
+
+  <h3 style="margin-top:18px">🎯 বোর্ড ফাঁদ ক্যাচার (জোড়া মেলাও)</h3>
+  <div id="trapMatch"></div>
 </section>
 
 <section>
@@ -124,13 +131,20 @@
 
   <details class="bridge">
     <summary>🎓 অধ্যায় ৯ পরীক্ষায় ১০/১০ পাওয়ার সিক্রেট</summary>
-    <p>১) মানের সারণি খাতার রাফ পাতায় প্রথম ৩০ সেকেন্ডে লিখে নাও (`√(0/4)..√(4/4)`)। ২) সমীকরণের উত্তরে সর্বদা প্রশ্নের শর্ত (“সূক্ষ্মকোণ” বনাম `<span class="m">0° ≤ θ ≤ 90°</span>`) চেক করো। ৩) প্রমাণে আটকে গেলে সব অনুপাতকে <span class="m">sin</span> ও <span class="m">cos</span>-এ ভেঙে দাও!</p>
+    <div class="bridge-body">
+      <p>১) মানের সারণি খাতার রাফ পাতায় প্রথম ৩০ সেকেন্ডে লিখে নাও (`√(0/4)..√(4/4)`)। ২) সমীকরণের উত্তরে সর্বদা প্রশ্নের শর্ত (“সূক্ষ্মকোণ” বনাম `<span class="m">0° ≤ θ ≤ 90°</span>`) চেক করো। ৩) প্রমাণে আটকে গেলে সব অনুপাতকে <span class="m">sin</span> ও <span class="m">cos</span>-এ ভেঙে দাও!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> অধ্যায় ৯-এর ৩টি পিথাগোরীয় অভেদ ও <span class="m">0°, 30°, 45°, 60°, 90°</span>-এর <span class="m">sin</span> মান এক নিঃশ্বাসে বলে ফেলো!
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সব সূত্র মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">🏆 সব সূত্র মিলিয়ে অধ্যায় ৯ ব্যাজ নাও</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🎉</div>
+    <div><b>সাবাশ ত্রিকোণমিতি মাস্টার!</b> এখন এই একই <span class="m">sin, cos, tan</span> দিয়ে বাস্তব জীবনে মিনার, গাছ আর নদীর প্রস্থ মাপার পালা — পরের অধ্যায় <b>অধ্যায় ১০: দূরত্ব ও উচ্চতা</b>!</div>
   </div>
 </section>
 
@@ -141,7 +155,7 @@ L.init({
   title: 'অনুশীলনী ৯.১–৯.২ ও বোর্ড সৃজনশীল',
   tag: 'অধ্যায় ৯ · অনুশীলন',
   color: '#d97706',
-  maxStars: 3,
+  maxStars: 4,
   next: 'index.html'
 });
 
@@ -155,6 +169,17 @@ L.rapidCheck(L.$('#rapidBox'), [
   '<b>পূরক কোণ:</b> <span class="m">sin(90°−θ) = cos θ</span>, <span class="m">tan(90°−θ) = cot θ</span>, <span class="m">sec(90°−θ) = cosec θ</span>।',
   '<b>সমীকরণ শর্ত:</b> সূক্ষ্মকোণ বললে <span class="m">0° &lt; θ &lt; 90°</span> (<span class="m">0°, 90°</span> বাদ!); দ্বিঘাতে বর্গযুক্ত পদটাকে পরিবর্তন করো!'
 ], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ৯ (ত্রিকোণমিতিক অনুপাত)');
+
+L.match(L.$('#trapMatch'), {
+  pairs: [
+    ['sec A + tan A = 5/2 ⇒ sec A − tan A', '2/5 (গুণাত্মক বিপরীত!)'],
+    ['0° কোণে অসংজ্ঞায়িত অনুপাত', 'cosec 0° এবং cot 0°'],
+    ['90° কোণে অসংজ্ঞায়িত অনুপাত', 'tan 90° এবং sec 90°'],
+    ['θ সূক্ষ্মকোণ শর্তে 0° ও 90°', 'গ্রহণযোগ্য নয় (বাদ যাবে!)'],
+    ['cos⁴θ − sin⁴θ সরল রূপ', 'cos²θ − sin²θ']
+  ],
+  key: 'l8-match'
+});
 
 /* Speed Drill */
 const DRILLS = [
@@ -170,7 +195,7 @@ function loadDrill() {
     L.$('#drQ').textContent = '🎉 স্পিড ড্রিল সম্পন্ন!';
     L.$('#drOpts').innerHTML = '';
     L.$('#drMsg').textContent = `তুমি ৫টির মধ্যে ${L.BN(dRight)}টি সঠিক করেছ!`;
-    L.star('drill', 'স্পিড মান-ড্রিল');
+    L.good();
     return;
   }
   const [q, ans, opts] = DRILLS[dIdx];
@@ -255,13 +280,13 @@ CARDS.forEach(([q, a]) => {
   const d = document.createElement('div');
   d.className = 'fc';
   d.innerHTML = `<div class="q">${q}</div><div class="a">${a}</div><div class="hint-tap">👆 উত্তর দেখতে ক্লিক করো</div>`;
-  d.onclick = () => { d.classList.toggle('flip'); L.pop(); };
+  d.onclick = () => { d.classList.toggle('flipped'); L.pop(); };
   fcWrap.appendChild(d);
 });
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>চমৎকার!</b> ৩টি অভেদ: <span class="m">sin²θ + cos²θ = 1</span>, <span class="m">sec²θ − tan²θ = 1</span>, <span class="m">cosec²θ − cot²θ = 1</span>। এবং <span class="m">sin (0°, 30°, 45°, 60°, 90°) = 0, 1/2, 1/√2, √3/2, 1</span>!';
-  L.good();
+  L.win('l8-cert', 'অধ্যায় ৯ মাস্টার!');
 };
 </script>
 </body>

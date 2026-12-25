@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1245,13 +1305,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1804,7 +1868,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1886,7 +1998,7 @@ const L = (() => {
 
   <div class="stats">
     <div class="stat"><b id="stDone">০ / ৮</b><span>সম্পন্ন পাঠ</span></div>
-    <div class="stat"><b id="stStars">০ / ৩১ ★</b><span>অর্জিত তারা</span></div>
+    <div class="stat"><b id="stStars">০ / ৩৯ ★</b><span>অর্জিত তারা</span></div>
     <div class="stat"><b id="stPct">০%</b><span>অধ্যায়ের অগ্রগতি</span></div>
   </div>
 
@@ -1895,14 +2007,14 @@ const L = (() => {
 
 <script>
 const LESSONS = [
-  { id:'l1', n:'১', href:'lesson-01-right-triangle-ratios.html', title:'সমকোণী ত্রিভুজ ও ৬টি ত্রিকোণমিতিক অনুপাত', desc:'অতিভুজ-বিপরীত-সন্নিহিত বাহু চেনা, sin-cos-tan ও বিপরীত অনুপাত লাইভ এক্সপ্লোরার।', tag:'পৃ. ১৭৪–১৭৮', max:4 },
-  { id:'l2', n:'২', href:'lesson-02-reciprocal-identities.html', title:'বিপরীত সম্পর্ক ও ৩টি পিথাগোরীয় অভেদাবলি', desc:'sin²θ+cos²θ=1, sec²θ−tan²θ=1 ও cosec²θ−cot²θ=1 প্রমাণের ভিজ্যুয়াল মেশিন।', tag:'পৃ. ১৭৮–১৮০', max:4 },
-  { id:'l3', n:'৩', href:'lesson-03-identity-proofs.html', title:'অভেদ প্রমাণ কৌশল (অনুশীলনী ৯.১)', desc:'বর্গমূল, অনুবন্ধী গুণ, sec±tan বিপরীত ট্রিক ও অনুশীলনী ৯.১-এর সেরা প্রমাণ।', tag:'অনুশীলনী ৯.১', max:4 },
-  { id:'l4', n:'৪', href:'lesson-04-special-angles.html', title:'জ্যামিতিক পদ্ধতিতে 30°, 45°, 60° ও পূরক কোণ', desc:'সমবাহু ও সমদ্বিবাহু ত্রিভুজ থেকে মান নির্ণয় এবং 90°−θ পূরক কোণের সম্পর্ক।', tag:'পৃ. ১৮৬–১৮৮', max:4 },
-  { id:'l5', n:'৫', href:'lesson-05-zero-ninety-table.html', title:'0° ও 90° এবং জাদুর মানের সারণি ট্রেনার', desc:'ত্রিভুজ চ্যাপ্টা করে 0°–90° বোঝা, অসংজ্ঞায়িত কেন হয়, ও √(0/4..4/4) সারণি।', tag:'পৃ. ১৮৯–১৯১', max:4 },
-  { id:'l6', n:'৬', href:'lesson-06-value-finding.html', title:'মান নির্ণয় ও সত্যতা যাচাই (অনুশীলনী ৯.২)', desc:'উদাহরণ ১৩ এবং অনুশীলনী ৯.২ (প্রশ্ন ৫–১৪ ও ২৪)-এর দ্রুত মান নির্ণয় ল্যাব।', tag:'অনু. ৯.২ (মান)', max:4 },
-  { id:'l7', n:'৭', href:'lesson-07-trig-equations.html', title:'ত্রিকোণমিতিক সমীকরণ সমাধান', desc:'A±B যুগপৎ সমীকরণ, যোজন-বিয়োজন ও দ্বিঘাত ত্রিকোণমিতিক সমীকরণ সলভার।', tag:'উদা. ১৪ · অনু. ৯.২', max:4 },
-  { id:'l8', n:'৮', href:'lesson-08-practice.html', title:'অনুশীলনী ৯.১–৯.২ ও বোর্ড সৃজনশীল', desc:'⚡ ৩-মিনিট বেসিক চেক, বোর্ড MCQ, অনু. ৯.১–৯.২ ও নমুনা সৃজনশীল এবং ১২ ফ্ল্যাশকার্ড।', tag:'বোর্ড প্রস্তুতি', max:3 }
+  { id:'l1', n:'১', href:'lesson-01-right-triangle-ratios.html', title:'সমকোণী ত্রিভুজ ও ৬টি ত্রিকোণমিতিক অনুপাত', desc:'অনুমান গেট, অনুপাত মিশন ল্যাব, বাহু-ভাগফল ম্যাচ ও ছন্দে মনে রাখার কৌশল।', tag:'পৃ. ১৭৪–১৭৮', max:5 },
+  { id:'l2', n:'২', href:'lesson-02-reciprocal-identities.html', title:'বিপরীত সম্পর্ক ও ৩টি পিথাগোরীয় অভেদাবলি', desc:'৩ পিথাগোরীয় অভেদ মিশন বার-চার্ট, রূপান্তর ম্যাচ ও ফ্লিপ কার্ড।', tag:'পৃ. ১৭৮–১৮০', max:5 },
+  { id:'l3', n:'৩', href:'lesson-03-identity-proofs.html', title:'অভেদ প্রমাণ কৌশল (অনুশীলনী ৯.১)', desc:'৪ মাস্টার কৌশল মিশন থিয়েটার, বর্গমূল প্রমাণ ধাপ সাজানো ও অনু. ৯.১।', tag:'অনুশীলনী ৯.১', max:5 },
+  { id:'l4', n:'৪', href:'lesson-04-special-angles.html', title:'জ্যামিতিক পদ্ধতিতে 30°, 45°, 60° ও পূরক কোণ', desc:'30°-45°-60° মিশন ল্যাব, পূরক কোণ কনভার্টার ও মান ম্যাচ খেলা।', tag:'পৃ. ১৮৬–১৮৮', max:5 },
+  { id:'l5', n:'৫', href:'lesson-05-zero-ninety-table.html', title:'0° ও 90° এবং জাদুর মানের সারণি ট্রেনার', desc:'চ্যাপ্টা ত্রিভুজ মিশন, জাদুর সারণি ট্রেনার ও সংজ্ঞায়িত-অসংজ্ঞায়িত বাছাই।', tag:'পৃ. ১৮৯–১৯১', max:5 },
+  { id:'l6', n:'৬', href:'lesson-06-value-finding.html', title:'মান নির্ণয় ও সত্যতা যাচাই (অনুশীলনী ৯.২)', desc:'মান নির্ণয় মিশন মেশিন, বর্গ-মান ম্যাচ ও অনু. ৯.২ (প্রশ্ন ৫–১৪, ২৪)।', tag:'অনু. ৯.২ (মান)', max:5 },
+  { id:'l7', n:'৭', href:'lesson-07-trig-equations.html', title:'ত্রিকোণমিতিক সমীকরণ সমাধান', desc:'সমীকরণ সলভার মিশন, দ্বিঘাত ধাপ সাজানো ও সূক্ষ্মকোণ শর্ত যাচাই।', tag:'উদা. ১৪ · অনু. ৯.২', max:5 },
+  { id:'l8', n:'৮', href:'lesson-08-practice.html', title:'অনুশীলনী ৯.১–৯.২ ও বোর্ড সৃজনশীল', desc:'⚡ ৩-মিনিট বেসিক চেক, ফাঁদ ক্যাচার ম্যাচ, স্পিড ড্রিল, বোর্ড MCQ, সৃজনশীল ও ফ্ল্যাশকার্ড।', tag:'বোর্ড প্রস্তুতি', max:4 }
 ];
 
 const pre = (window.NCTB_CHAPTER && window.NCTB_CHAPTER.storagePrefix) || 'nctb:c9-10:math:ch09:';
@@ -1912,17 +2024,20 @@ let doneCount = 0, starCount = 0, maxTotal = 0;
 const pathEl = document.getElementById('lessonPath');
 LESSONS.forEach(ls => {
   maxTotal += ls.max;
-  let earned = 0;
+  let earned = 0, done = false;
   try {
     const raw = localStorage.getItem(pre + ls.id);
     if (raw) {
-      const obj = JSON.parse(raw);
-      earned = Array.isArray(obj.stars) ? obj.stars.length : (obj.stars ? Object.keys(obj.stars).length : 0);
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        earned = arr.filter(x => x !== 'done').length;
+        done = arr.includes('done');
+      }
     }
   } catch (e) {}
   if (earned > ls.max) earned = ls.max;
   starCount += earned;
-  if (earned >= ls.max) doneCount++;
+  if (done) doneCount++;
   const a = document.createElement('a');
   a.className = 'lesson-card';
   a.href = ls.href;
@@ -1934,7 +2049,7 @@ LESSONS.forEach(ls => {
     </div>
     <div class="lesson-right">
       <span class="tag-pill">${ls.tag}</span>
-      <span class="star-pill">${earned ? '★ ' + bn(earned) + ' / ' + bn(ls.max) : '☆ শুরু করো'}</span>
+      <span class="star-pill">${done ? '✅ ' : ''}${earned ? '★ ' + bn(earned) + ' / ' + bn(ls.max) : '☆ শুরু করো'}</span>
     </div>`;
   pathEl.appendChild(a);
 });

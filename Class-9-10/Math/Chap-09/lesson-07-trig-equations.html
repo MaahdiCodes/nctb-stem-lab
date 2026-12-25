@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1245,13 +1305,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1804,7 +1868,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1828,6 +1940,10 @@ const L = (() => {
 
 <section>
   <span class="tag">পাঠ ৭ · পৃ. ১৯২–১৯৫ · উদা. ১৪ ও অনু. ৯.২</span>
+  <div class="coach">
+    <div class="coach-av">⚡</div>
+    <div><b>কোচ সলভার বলছে:</b> ত্রিকোণমিতিক সমীকরণ সমাধানে সবচেয়ে বড় ফাঁদ হলো কোণের শর্ত! "θ সূক্ষ্মকোণ" বললেই 0° ও 90° বাদ দিতে হয় — চলো আগে সেটাই পরীক্ষা করি!</div>
+  </div>
   <h1>ত্রিকোণমিতিক সমীকরণ সমাধান</h1>
   <p>ত্রিকোণমিতিক <b>অভেদ</b> যেকোনো কোণের জন্য সত্য, কিন্তু ত্রিকোণমিতিক <b>সমীকরণ</b> কেবল বিশেষ কিছু কোণের (<span class="m">θ</span> বা <span class="m">A, B</span>) জন্য সত্য হয়! অনুশীলনী ৯.২-এ ঠিক <b>৩ ধরনের সমীকরণ</b> বারবার আসে:</p>
   <ul>
@@ -1836,13 +1952,13 @@ const L = (() => {
     <li><b>ধরন ৩ (দ্বিঘাত ত্রিকোণমিতিক সমীকরণ):</b> <span class="m">sin²θ = 1 − cos²θ</span> বা <span class="m">cos²θ = 1 − sin²θ</span> বসিয়ে উৎপাদকে বিশ্লেষণ — উদা. ১৪(ঘ), অনু. ২০–২৩!</li>
   </ul>
 
-  <div class="predict">
-    <b>🤔 সতর্কতা পরীক্ষা:</b> উদাহরণ ১৪(ঘ)-এ <span class="m">2cos²θ + 3sin θ − 3 = 0</span> সমাধান করে দুটি মান এলো: <span class="m">θ = 90°</span> এবং <span class="m">θ = 30°</span>। প্রশ্নে বলা আছে <b>“θ সূক্ষ্মকোণ”</b>—তাহলে কোন মানটি গ্রহণযোগ্য হবে?
+  <div class="callout" id="predBox7">
+    <b>🔮 সতর্কতা পরীক্ষা:</b> উদাহরণ ১৪(ঘ)-এ <span class="m">2cos²θ + 3sin θ − 3 = 0</span> সমাধান করে দুটি মান এলো: <span class="m">θ = 90°</span> এবং <span class="m">θ = 30°</span>। প্রশ্নে বলা আছে <b>“θ সূক্ষ্মকোণ”</b>—তাহলে কোন মানটি গ্রহণযোগ্য হবে?
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="pr30">কেবল θ = 30° (কারণ 90° সূক্ষ্মকোণ নয়!)</button>
-      <button class="btn ghost" id="prBoth">30° ও 90° উভয়েই</button>
+      <button class="pred-btn" data-ok="1">কেবল θ = 30° (কারণ 90° সূক্ষ্মকোণ নয়!)</button>
+      <button class="pred-btn" data-ok="0">30° ও 90° উভয়েই</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#b45309"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700" hidden></p>
   </div>
 </section>
 
@@ -1869,6 +1985,23 @@ const L = (() => {
   <div class="warn-card">
     <b>⚠️ বোর্ড পরীক্ষার রেড-অ্যালার্ট:</b> প্রশ্নে <b>“θ সূক্ষ্মকোণ”</b> (<span class="m">0° &lt; θ &lt; 90°</span>) বললে <span class="m">0°</span> ও <span class="m">90°</span> বাদ যাবে! আর যদি বলে <b><span class="m">0° ≤ θ ≤ 90°</span></b> (অনু. ২০: <span class="m">sin θ + cos θ = 1</span>), তবে <span class="m">0°</span> ও <span class="m">90°</span> দুটোই বৈধ! (তবে অনু. ২০-এর মূল বর্গ করার পর সমীকরণে বসিয়ে যাচাই করা ভালো।)
   </div>
+  <div id="m7"></div>
+
+  <h3 style="margin-top:18px">🧩 ধাপ সাজাও: অনু. ২২ (<span class="m">2sin²θ + 3cos θ − 3 = 0</span>) সমাধানের ৪ ধাপ!</h3>
+  <div id="order7"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "বর্গযুক্ত পদটাকেই <b>1 − অণুপাত²</b> বানাও — সূক্ষ্মকোণ বললে <b>0° ও 90°</b> সযত্নে বাদ দাও!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 <span class="m">cos(A+B) = ½</span> ও <span class="m">sin(A−B) = ½</span> হলে A ও B কত?</div>
+      <div class="back"><span class="m">A + B = 60°</span>, <span class="m">A − B = 30°</span> ⇒ যোগে <b><span class="m">A = 45°</span></b> ও বিয়োগে <b><span class="m">B = 15°</span></b>!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 <span class="m">(cos A − sin A)/(cos A + sin A)</span>-এ কী প্রয়োগ করবে?</div>
+      <div class="back"><b>যোজন-বিয়োজন!</b> মুহূর্তেই বামপক্ষ হয়ে যাবে <span class="m">−cot A</span>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -1878,13 +2011,20 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ত্রিকোণমিতিক সমীকরণের সাধারণ সমাধান</summary>
-    <p>নবম-দশম শ্রেণিতে আমরা শুধু প্রথম চতুর্ভাগের (<span class="m">0°–90°</span>) সমাধান খুঁজি। একাদশ-দ্বাদশ শ্রেণিতে <span class="m">sin θ = sin α</span>-এর অসীম সংখ্যক সাধারণ সমাধান শিখবে: <b><span class="m">θ = nπ + (−1)ⁿα</span></b>!</p>
+    <div class="bridge-body">
+      <p>নবম-দশম শ্রেণিতে আমরা শুধু প্রথম চতুর্ভাগের (<span class="m">0°–90°</span>) সমাধান খুঁজি। একাদশ-দ্বাদশ শ্রেণিতে <span class="m">sin θ = sin α</span>-এর অসীম সংখ্যক সাধারণ সমাধান শিখবে: <b><span class="m">θ = nπ + (−1)ⁿα</span></b>!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে বুঝিয়ে দাও—<span class="m">2sin²θ + 3cos θ − 3 = 0</span> সমীকরণে আমরা কেন <span class="m">cos θ</span>-কে <span class="m">sin θ</span>-তে না বদলে, <span class="m">sin²θ</span>-কে <span class="m">1 − cos²θ</span>-তে বদলাই?
     <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সঠিক যুক্তি দেখো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🏆</div>
+    <div><b>ত্রিকোণমিতির সব ৭টি পাঠ সম্পন্ন!</b> এবার চলো <b>পাঠ ৮: বোর্ড সৃজনশীল প্রস্তুতিতে</b> গিয়ে স্পিড মান-ড্রিল, সব সরকারি MCQ আর সৃজনশীল জয় করি!</div>
   </div>
 </section>
 
@@ -1895,18 +2035,34 @@ L.init({
   title: 'ত্রিকোণমিতিক সমীকরণ সমাধান',
   tag: 'অধ্যায় ৯ · পাঠ ৭',
   color: '#d97706',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-08-practice.html'
 });
 
-L.$('#pr30').onclick = () => {
-  L.$('#prOut').textContent = 'একদম ঠিক! 90° হলো সমকোণ (সূক্ষ্মকোণ নয়), তাই সূক্ষ্মকোণ শর্তে একমাত্র উত্তর θ = 30°!';
-  L.good();
-  L.star('pred', 'সূক্ষ্মকোণ শর্ত অনুমান');
-};
-L.$('#prBoth').onclick = () => {
-  L.$('#prOut').textContent = 'সাবধান! সূক্ষ্মকোণ মানে 0° < θ < 90°; তাই 90° গ্রহণযোগ্য নয়!';
-};
+document.querySelectorAll('#predBox7 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox7 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = L.$('#prOut');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.textContent = ok
+      ? '✅ একদম ঠিক! 90° হলো সমকোণ (সূক্ষ্মকোণ নয়), তাই সূক্ষ্মকোণ শর্তে একমাত্র উত্তর θ = 30°!'
+      : '💡 সাবধান! সূক্ষ্মকোণ মানে 0° < θ < 90°; তাই 90° গ্রহণযোগ্য নয়!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m7 = L.mission(L.$('#m7'), {
+  key: 'l7-mission',
+  starLabel: 'সমীকরণ সলভার মিশন',
+  goals: [
+    'যুগপৎ সমীকরণ (অনু. ১৬) সম্পূর্ণ চালিয়ে A = 30°, B = 30° দেখো',
+    'যোজন-বিয়োজন (উদা. ১৪খ) সম্পূর্ণ চালিয়ে A = 60° দেখো',
+    'দ্বিঘাত সমীকরণ (অনু. ২২ অথবা ২৩) সম্পূর্ণ চালিয়ে দেখো'
+  ]
+});
 
 const EQS = {
   sim: {
@@ -1949,7 +2105,6 @@ const EQS = {
 
 let qk = 'sim', qs = 0, qSlow = false;
 const chQ = M.choreo(() => qSlow);
-const seenQ = new Set();
 
 function renderEq() {
   const obj = EQS[qk];
@@ -1982,13 +2137,29 @@ L.$('#nextQ').onclick = () => { chQ.clear(); qs = Math.min(3, qs + 1); renderEq(
 L.$('#slowQ').onclick = () => { qSlow = !qSlow; L.$('#slowQ').textContent = qSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; };
 L.$('#playQ').onclick = () => {
   chQ.clear(); qs = 0; renderEq();
+  const runQk = qk;
   [1, 2, 3].forEach((k, i) => chQ.at((i+1)*750, () => {
     qs = k; renderEq();
     if (k < 3) L.pop();
-    else { L.good(); seenQ.add(qk); if (seenQ.size >= 2) L.star('eqLab', 'সমীকরণ সলভার স্টুডিও'); }
+    else {
+      L.good();
+      if (runQk === 'sim') m7.hit(0);
+      if (runQk === 'cd') m7.hit(1);
+      if (runQk === 'quad' || runQk === 'tanq') m7.hit(2);
+    }
   }));
 };
 renderEq();
+
+L.order(L.$('#order7'), {
+  items: [
+    'বর্গযুক্ত পদ sin²θ = 1 − cos²θ বসাই: 2(1 − cos²θ) + 3cos θ − 3 = 0',
+    'পক্ষ গুছিয়ে দ্বিঘাত বানাই: 2cos²θ − 3cos θ + 1 = 0',
+    'মিডল টার্ম উৎপাদক: (2cos θ − 1)(cos θ − 1) = 0',
+    'সূক্ষ্মকোণ হওয়ায় θ = 0° বাদ দিয়ে cos θ = 1/2 ⇒ θ = 60° ✓'
+  ],
+  key: 'l7-order'
+});
 
 L.solve(L.$('#solveBox'), [
   { q: '2cos(A + B) = 1 = 2sin(A − B) এবং A, B সূক্ষ্মকোণ হলে A-এর মান কত ডিগ্রি? (অনু. ৯.২, প্রশ্ন ১৫)', ans: 45, unit: '°', hint: 'cos(A+B) = 1/2 ⇒ A+B = 60°; sin(A−B) = 1/2 ⇒ A−B = 30°; যোগ করে 2A = 90° ⇒ A = 45°!' },
@@ -2018,7 +2189,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সঠিক যুক্তি:</b> বর্গবিহীন পদটি হলো <span class="m">3cos θ</span>—একে <span class="m">sin θ</span> বানাতে গেলে বর্গমূল <span class="m">√(1 − sin²θ)</span> এসে অঙ্ক জটিল হয়ে যাবে! কিন্তু বর্গযুক্ত পদ <span class="m">sin²θ</span>-কে সহজেই <span class="m">1 − cos²θ</span> বসালে বর্গমূল ছাড়াই পুরো সমীকরণটি <span class="m">cos θ</span>-এর সহজ দ্বিঘাত সমীকরণ হয়ে যায়!';
-  L.good();
+  L.win('l7-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>
