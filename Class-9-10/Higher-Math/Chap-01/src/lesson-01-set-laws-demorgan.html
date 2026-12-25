@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: সেট প্রক্রিয়া, শক্তি সেট ও ডি মর্গ্যানের সূত্র — উচ্চতর গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .op-bar { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
+  .obtn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Fredoka', 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .obtn.on, .obtn.on:hover:not(:disabled) {
+    background: #ede9fe; border-color: #7c3aed; color: #5b21b6;
+  }
+  .res-box {
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #4c1d95; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">🔵</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> স্বাগতম উচ্চতর গণিতের প্রথম অধ্যায়ে! সাধারণ গণিতে সেট ছিল শুধু শুরু—এখানে আমরা সেটের বীজগণিতিক প্রমাণ, ডি মর্গ্যানের সূত্র আর শক্তি সেটের দারুণ সূক্ষ্মতা হাতে-কলমে ভেনচিত্রে দেখব!</div>
+    </div>
+
+    <h2>১. সেট সমতা, প্রকৃত উপসেট, অন্তর ও ডি মর্গ্যানের সূত্র (পৃ. ১–১০)</h2>
+    <p>সার্বিক সেট <span class="m">U</span>-এর অধীনে যেকোনো দুটি সেট <span class="m">A</span> ও <span class="m">B</span>-এর জন্য নিচের চারটি ভিত্তি সূত্রই উচ্চতর গণিতের সব প্রমাণের চাবিকাঠি:</p>
+    <div class="callout">
+      ১. <b>সেট সমতা:</b> <span class="m">A = B</span> ⇔ <b><span class="m">A ⊆ B</span> এবং <span class="m">B ⊆ A</span></b> (দুই দিক থেকেই উপসেট প্রমাণ করতে হয়!)<br>
+      ২. <b>শক্তি সেট <span class="m">P(A)</span>:</b> <span class="m">A</span>-এর উপাদান <span class="m">k</span>টি হলে <span class="m">P(A)</span>-এর উপাদান <b><span class="m">2ᵏ</span>টি</b>। (সাবধান: <span class="m">P(A) ∩ P(B) = P(A ∩ B)</span> সর্বদা সত্য, কিন্তু <b><span class="m">P(A) ∪ P(B) ≠ P(A ∪ B)</span></b> — পৃ. ৫ কাজ!)<br>
+      ৩. <b>ডি মর্গ্যানের সূত্র (প্রতিজ্ঞা ১, পৃ. ৮):</b><br>
+         • <b><span class="m">(A ∪ B)' = A' ∩ B'</span></b> &nbsp;&nbsp;|&nbsp;&nbsp; <b><span class="m">(A ∩ B)' = A' ∪ B'</span></b><br>
+      ৪. <b>অন্তর সেটের রূপান্তর (প্রতিজ্ঞা ২, পৃ. ৮):</b> <b><span class="m">A \ B = A ∩ B'</span></b> (যা <span class="m">A</span>-তে আছে কিন্তু <span class="m">B</span>-তে নেই!)
+    </div>
+
+    <div class="callout" id="predBox1">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো:</b> কোনো সেটের সদস্য সংখ্যা <span class="m">2n</span> হলে, এর উপসেটের সংখ্যা কত হবে? (অনুশীলনী ১.১, প্রশ্ন ১)
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">2n²</button>
+        <button class="pred-btn" data-ok="1" type="button">4ⁿ (কারণ 2²ⁿ = (2²)ⁿ)</button>
+        <button class="pred-btn" data-ok="0" type="button">2n</button>
+      </div>
+      <div id="predFb1" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ডি মর্গ্যান ও সেট প্রক্রিয়া ভেনচিত্র মেশিন (উদাহরণ ৮, পৃ. ৫)</h2>
+    <p>বইয়ের উদাহরণ ৮ এখানে লোড করা আছে: <span class="m">U = {0,1,2,3,4,5,6,7,8,9}</span>, <span class="m">A = {2,3,5,7}</span> (মৌলিক), <span class="m">B = {1,3,5,7,9}</span> (বিজোড়)। নিচের বাটনগুলোতে চাপ দিয়ে ছায়াযুক্ত অঞ্চল ও উপাদান তালিকা সরাসরি মিলিয়ে নাও!</p>
+
+    <div class="op-bar" id="opBar">
+      <button class="obtn on" data-op="union" type="button">A ∪ B</button>
+      <button class="obtn" data-op="inter" type="button">A ∩ B</button>
+      <button class="obtn" data-op="dm1L" type="button">(A ∪ B)'</button>
+      <button class="obtn" data-op="dm1R" type="button">A' ∩ B'</button>
+      <button class="obtn" data-op="dm2L" type="button">(A ∩ B)'</button>
+      <button class="obtn" data-op="dm2R" type="button">A' ∪ B'</button>
+      <button class="obtn" data-op="diff" type="button">A \ B = A ∩ B'</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="vennSvg" viewBox="0 0 680 265" width="100%" aria-label="ডি মর্গ্যান ও সেট প্রক্রিয়া ভেনচিত্র ল্যাব"></svg>
+    </div>
+
+    <div class="res-box" id="vennOut">A ∪ B = {1, 2, 3, 5, 7, 9}</div>
+    <div id="mission1" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>ডি মর্গ্যানের ছন্দ:</b> "পূরকের ড্যাশ <code>'</code> ভেতরে ঢুকলে চিহ্ন উল্টে যায়—<br><code>∪</code> হয়ে যায় <code>∩</code>, আর <code>∩</code> বদলে <code>∪</code> পায়!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 <span class="m">Aₙ = {n, 2n, 3n, ...}</span> হলে <span class="m">A₂ ∩ A₃</span> কত? (অনু. ১.১ প্র. ৪)</div><div class="back"><b><span class="m">A₆</span>!</b> কারণ ২ এবং ৩ উভয়েরই সাধারণ গুণিতক হলো তাদের ল.সা.গু. <b>৬</b>-এর গুণিতক!</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">A = {1, 2}, B = {2, 5}</span> হলে <span class="m">P(A) ∪ P(B)</span> কি <span class="m">P(A ∪ B)</span>-এর সমান?</div><div class="back"><b>না!</b> <span class="m">{1, 5} ∈ P(A ∪ B)</span>, কিন্তু <span class="m">{1, 5}</span> একা <span class="m">A</span> বা <span class="m">B</span> কোনোটিরই উপসেট নয়!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: সেটের বীজগণিতিক সূত্র জোড়া মেলাও!</h2>
+    <div id="match1"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (অনুশীলনী ১.১ প্রশ্ন ৭, ৮ ও ১৬)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: অনুশীলনী ১.১ বোর্ড MCQ (প্রশ্ন ১–৪)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কম্পিউটারের লজিক গেটে ডি মর্গ্যানের সূত্র!</summary>
+      <div class="bridge-body">
+        <p>তোমার ফোন বা কম্পিউটারের প্রসেসর কোটি কোটি লজিক গেট দিয়ে তৈরি! ডিজিটাল লজিক ও প্রোগ্রামিংয়ে <span class="m">!(A || B) === (!A && !B)</span> হলো হুবহু ডি মর্গ্যানের ১ম সূত্র <span class="m">(A ∪ B)' = A' ∩ B'</span>—এটি ব্যবহার করেই চিপ ডিজাইনাররা সার্কিটের খরচ অর্ধেক কমিয়ে আনেন!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">x ∈ (A ∪ B)'</span> মানে কী?</h3>
+      <p>ডি মর্গ্যানের প্রমাণ শুরু করতে গিয়ে লেখা হয়: <span class="m">x ∈ (A ∪ B)' ⇒ x ∉ A</span> <b>এবং</b> <span class="m">x ∉ B</span>। এখানে “অথবা” না হয়ে কেন “এবং” হলো? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: (A ∪ B)-এর বাইরে থাকতে হলে x-কে A-তেও থাকা যাবে না এবং B-তেও থাকা যাবে না..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">♾️</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ২-এ দেখব অদ্ভুত এক জাদু—জোড় সংখ্যার সেট কি সব স্বাভাবিক সংখ্যার সেটের সমান বড়? চলো সমতুল ও অনন্ত সেট আর বাস্তব ব্যবধি শিখি!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'সেট প্রক্রিয়া, শক্তি সেট ও ডি মর্গ্যানের সূত্র',
+  tag: 'উচ্চতর গণিত · অধ্যায় ১ · পাঠ ১',
+  color: '#7c3aed',
+  maxStars: 5,
+  next: { href: 'lesson-02-equivalent-infinite-intervals.html', label: 'পাঠ ২: সমতুল, অনন্ত সেট ও ব্যবধি' }
+});
+
+L.$('#predBox1').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox1').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb1');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! উপাদান k = 2n হলে উপসেট সংখ্যা 2^(2n) = (2²)^n = 4ⁿ!'
+      : '💡 উপাদান k হলে উপসেট 2ᵏ; তাই k = 2n হলে উপসেট সংখ্যা 2^(2n) = 4ⁿ!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#vennSvg'), out = L.$('#vennOut');
+const m1 = L.mission(L.$('#mission1'), {
+  title: '🎯 ল্যাব মিশন: ভেনচিত্রে ডি মর্গ্যান ও অন্তর সেট প্রমাণ করো',
+  key: 'l1-mission',
+  starLabel: 'ডি মর্গ্যান ভেনচিত্র ল্যাব আয়ত্ত!',
+  goals: [
+    { id: 'dm1', text: '(A ∪ B)\' এবং A\' ∩ B\' দুটিই চেপে হুবহু একই অঞ্চল দেখো' },
+    { id: 'dm2', text: '(A ∩ B)\' এবং A\' ∪ B\' দুটিই চেপে ২য় সূত্র যাচাই করো' },
+    { id: 'diff', text: 'A \\ B = A ∩ B\' চেপে শুধু A-এর উপাদান {2} চিহ্নিত করো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+// Regions for Example 8: U={0..9}, A={2,3,5,7}, B={1,3,5,7,9}
+// onlyA = {2}, both = {3,5,7}, onlyB = {1,9}, out = {0,4,6,8}
+const OPS = {
+  union: { name: 'A ∪ B', reg: ['onlyA','both','onlyB'], els: [1,2,3,5,7,9], note: 'A অথবা B-এর যেকোনোটিতে থাকা উপাদান' },
+  inter: { name: 'A ∩ B', reg: ['both'], els: [3,5,7], note: 'A এবং B উভয়ের সাধারণ উপাদান' },
+  dm1L:  { name: "(A ∪ B)'", reg: ['out'], els: [0,4,6,8], note: 'দুটি বৃত্তেরই বাইরের অঞ্চল (ডি মর্গ্যান বামপক্ষ)' },
+  dm1R:  { name: "A' ∩ B'", reg: ['out'], els: [0,4,6,8], note: "A'-এর বাইরে এবং B'-এর বাইরে = ঠিক (A ∪ B)'!" },
+  dm2L:  { name: "(A ∩ B)'", reg: ['onlyA','onlyB','out'], els: [0,1,2,4,6,8,9], note: 'মাঝের ছেদ {3,5,7} বাদে বাকি সব (ডি মর্গ্যান ২ বামপক্ষ)' },
+  dm2R:  { name: "A' ∪ B'", reg: ['onlyA','onlyB','out'], els: [0,1,2,4,6,8,9], note: "A' অথবা B' — মাঝের ছেদ বাদে বাকি সব = (A ∩ B)'!" },
+  diff:  { name: "A \\ B = A ∩ B'", reg: ['onlyA'], els: [2], note: 'A-তে আছে কিন্তু B-তে নেই — একমাত্র জোড় মৌলিক {2}!' }
+};
+
+const saw = new Set(['union']);
+function drawVenn(op){
+  const cfg = OPS[op];
+  saw.add(op);
+  if (saw.has('dm1L') && saw.has('dm1R')) m1.done('dm1');
+  if (saw.has('dm2L') && saw.has('dm2R')) m1.done('dm2');
+  if (op === 'diff') m1.done('diff');
+
+  const has = r => cfg.reg.includes(r);
+  svg.innerHTML = '';
+  const defs = el('defs', {}, svg);
+  const clipA = el('clipPath', { id: 'cpA' }, defs);
+  el('circle', { cx: 280, cy: 138, r: 84 }, clipA);
+  const clipB = el('clipPath', { id: 'cpB' }, defs);
+  el('circle', { cx: 400, cy: 138, r: 84 }, clipB);
+
+  // Universal box U
+  el('rect', { x: 40, y: 18, width: 600, height: 230, rx: 16, fill: has('out') ? '#ddd6fe' : '#f8fafc', stroke: '#4c1d95', 'stroke-width': 2.2 }, svg);
+  const uLbl = el('text', { x: 616, y: 42, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 700, fill: '#4c1d95' }, svg);
+  uLbl.textContent = 'U';
+
+  // Circle A fill
+  el('circle', { cx: 280, cy: 138, r: 84, fill: has('onlyA') ? '#c4b5fd' : '#ffffff' }, svg);
+  // Circle B fill
+  el('circle', { cx: 400, cy: 138, r: 84, fill: has('onlyB') ? '#c4b5fd' : '#ffffff' }, svg);
+  // Intersection fill (clipped A inside B)
+  el('circle', { cx: 280, cy: 138, r: 84, 'clip-path': 'url(#cpB)', fill: has('both') ? '#a78bfa' : '#ffffff' }, svg);
+
+  // Clean strokes on top
+  el('circle', { cx: 280, cy: 138, r: 84, fill: 'none', stroke: '#6d28d9', 'stroke-width': 2.8 }, svg);
+  el('circle', { cx: 400, cy: 138, r: 84, fill: 'none', stroke: '#0284c7', 'stroke-width': 2.8 }, svg);
+
+  // Labels & elements
+  [
+    { x: 222, y: 46, t: 'A (মৌলিক)', c: '#6d28d9', s: 14 },
+    { x: 458, y: 46, t: 'B (বিজোড়)', c: '#0284c7', s: 14 },
+    { x: 235, y: 144, t: '2', c: '#1e293b', s: 19 },
+    { x: 340, y: 144, t: '3, 5, 7', c: '#1e293b', s: 17 },
+    { x: 444, y: 144, t: '1, 9', c: '#1e293b', s: 18 },
+    { x: 118, y: 222, t: 'বাইরে: 0, 4, 6, 8', c: '#4c1d95', s: 14 }
+  ].forEach(o => {
+    const t = el('text', { x: o.x, y: o.y, 'text-anchor': 'middle', 'font-size': o.s, 'font-weight': 700, fill: o.c }, svg);
+    t.textContent = o.t;
+  });
+
+  out.innerHTML = `<b>${cfg.name} = {${cfg.els.join(', ')}}</b> — ${cfg.note}`;
+}
+
+L.$('#opBar').addEventListener('click', e => {
+  const b = e.target.closest('.obtn');
+  if (!b) return;
+  L.$('#opBar').querySelectorAll('.obtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  drawVenn(b.dataset.op);
+});
+drawVenn('union');
+
+L.match(L.$('#match1'), {
+  pairs: [
+    ["(A ∪ B)' (ডি মর্গ্যান ১)", "A' ∩ B'"],
+    ["(A ∩ B)' (ডি মর্গ্যান ২)", "A' ∪ B'"],
+    ['A \\ B (সেটের অন্তর)', "A ∩ B'"],
+    ['(A ∩ B) ∪ (A ∩ B\') (বণ্টনবিধি)', 'A']
+  ],
+  key: 'l1-match',
+  starLabel: 'সেট সূত্র ম্যাচিং জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনুশীলনী ১.১ প্রশ্ন ৭: <span class="m">U = {x : x ধনাত্মক পূর্ণসংখ্যা}</span>, <span class="m">A = {x : x ≥ 5}</span> এবং <span class="m">B = {x : 5x &lt; 12}</span>। <span class="m">n(A\' ∪ B)</span> কত?',
+    ans: 4,
+    hint: 'A\' = {1, 2, 3, 4} এবং B = {1, 2} (যেহেতু 5×2=10 < 12, 5×3=15)। তাই A\' ∪ B = {1, 2, 3, 4}!',
+    exp: 'A\' ∪ B = {1, 2, 3, 4} ⇒ n(A\' ∪ B) = 4 (এবং n(A ∩ B) = 0)!'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ১.১ প্রশ্ন ৮: <span class="m">U = {x : x জোড় ধনাত্মক পূর্ণসংখ্যা}</span>, <span class="m">A = {x : 3x ≥ 25}</span> এবং <span class="m">B = {x : 5x &lt; 12}</span>। <span class="m">n(A\' ∩ B\')</span> কত?',
+    ans: 3,
+    hint: 'A = {10, 12, 14, ...} ⇒ A\' = {2, 4, 6, 8}; B = {2} ⇒ B\' = {4, 6, 8, 10, ...}। সাধারণ উপাদান {4, 6, 8}!',
+    exp: 'A\' ∩ B\' = {4, 6, 8} ⇒ উপাদান সংখ্যা 3 (এবং n(A ∩ B) = 0)!'
+  },
+  {
+    q: '<b>৩.</b> কোনো সেট <span class="m">A</span>-এর প্রকৃত উপসেট সংখ্যা <span class="m">31</span>টি হলে <span class="m">n(A)</span> কত?',
+    ans: 5,
+    hint: 'প্রকৃত উপসেট সংখ্যা = 2ⁿ − 1 = 31 ⇒ 2ⁿ = 32।',
+    exp: '2⁵ = 32 ⇒ n(A) = 5!'
+  }
+], 'solve', 'সেট প্রক্রিয়া দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনুশীলনী ১.১ প্রশ্ন ১: (i) সদস্য সংখ্যা <span class="m">2n</span> হলে উপসেট <span class="m">4ⁿ</span>, (ii) মূলদ সংখ্যা <span class="m">Q = {p/q : p, q ∈ Z}</span>, (iii) <span class="m">(a,b) = {x ∈ R : a &lt; x &lt; b}</span>। কোনটি সঠিক?',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'সঠিক! (ii)-এ q ≠ 0 শর্তটি দেওয়া নেই (শূন্য দিয়ে ভাগ অসংজ্ঞায়িত!), তাই (i) ও (iii) সঠিক!',
+    'লক্ষ্য করো (ii)-এ কি q ≠ 0 শর্তটি লেখা আছে?'
+  ],
+  [
+    'অনুশীলনী ১.১ প্রশ্ন ৩: প্রত্যেক <span class="m">n ∈ N</span>-এর জন্য <span class="m">Aₙ = {n, 2n, 3n, ...}</span> হলে <span class="m">A₃ ∩ A₆</span> কোনটির সমান?',
+    ['A₆', 'A₃', 'A₂', 'A₄'],
+    'সঠিক! ৬-এর প্রতিটি গুণিতক ৩ দিয়েও বিভাজ্য (A₆ ⊂ A₃), তাই A₃ ∩ A₆ = A₆!',
+    '৩ এবং ৬ উভয় দিয়ে বিভাজ্য সংখ্যার সেট কোনটি (ল.সা.গু. = 6)?'
+  ],
+  [
+    'অনুশীলনী ১.১ প্রশ্ন ৪: <span class="m">A₂ ∩ A₃</span>-এর পরিবর্তে নিচের কোনটি লেখা যায়?',
+    ['A₆', 'A₅', 'A₄', 'A₃'],
+    'সঠিক! ২ ও ৩ উভয়ের গুণিতক = ৬-এর গুণিতক ⇒ A₂ ∩ A₃ = A₆!',
+    '২ এবং ৩-এর ল.সা.গু. কত?'
+  ]
+], 'quiz', 'সেট ও ডি মর্গ্যান কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'সংযোগ সেটের বাইরে থাকতে গেলে দুটি সেটেরই বাইরে থাকার যুক্তিটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 চমৎকার! <span class="m">A ∪ B</span>-এর বাইরে থাকতে হলে <span class="m">x</span>-কে <span class="m">A</span>-তেও থাকা চলবে না <b>এবং</b> <span class="m">B</span>-তেও থাকা চলবে না ⇒ <span class="m">x ∈ A\' ∩ B\'</span>!';
+  L.good();
+  L.win('l1-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

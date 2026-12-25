@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: সমতুল সেট, অনন্ত সেট ও বাস্তব ব্যবধি — উচ্চতর গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ede9fe; border-color: #7c3aed; color: #5b21b6;
+  }
+  .out-bar {
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #4c1d95; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">♾️</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> আজকের পাঠে গণিতের সবচেয়ে মজার ধাঁধা: সব স্বাভাবিক সংখ্যার সেট <span class="m">{1, 2, 3, ...}</span> আর শুধু জোড় সংখ্যার সেট <span class="m">{2, 4, 6, ...}</span>—কোনটিতে বেশি সংখ্যা আছে? উত্তর শুনে তুমি চমকে উঠবে!</div>
+    </div>
+
+    <h2>১. সমতুল সেট (Equivalent Sets) ও অনন্ত সেটের বিস্ময় (পৃ. ১১–১৪)</h2>
+    <div class="callout">
+      • <b>সমতুল সেট (<span class="m">A ~ B</span>):</b> যদি <span class="m">A</span> ও <span class="m">B</span>-এর উপাদানগুলোর মধ্যে একটি <b>এক-এক মিল (One-to-One Correspondence)</b> স্থাপন করা যায়, তবে <span class="m">A</span> ও <span class="m">B</span> সমতুল সেট! (সান্ত সেটে <span class="m">A ~ B ⇔ n(A) = n(B)</span>।)<br>
+      • <b>অনন্ত সেটের জাদুকরী বৈশিষ্ট্য (প্রতিজ্ঞা ৭, পৃ. ১৩):</b> কোনো সেট <span class="m">A</span> অনন্ত হবে যদি ও কেবল যদি <b><span class="m">A</span> তার নিজের একটি প্রকৃত উপসেটের সাথে সমতুল হয়!</b><br>
+      যেমন: <span class="m">N = {1, 2, 3, ..., n, ...}</span> এবং তার প্রকৃত উপসেট <span class="m">2N = {2, 4, 6, ..., 2n, ...}</span>-এর মাঝে <span class="m">n ↔ 2n</span> এক-এক মিল আছে ⇒ <b><span class="m">N ~ 2N</span></b>! (একইভাবে বর্গসংখ্যার সেট <span class="m">{1, 4, 9, 16, ...}</span>-ও অনন্ত — অনু. ১.১ প্র. ১৩!)
+    </div>
+
+    <h2>২. বাস্তব সংখ্যার ৪ ধরনের ব্যবধি (Intervals — পৃ. ১২–১৩)</h2>
+    <ul>
+      <li><b>খোলা ব্যবধি <span class="m">(a, b) = {x ∈ R : a &lt; x &lt; b}</span></b> — প্রান্তবিন্দু <span class="m">a, b</span> <b>বাদ</b> (ফাঁকা গোল বৃত্ত ○)!</li>
+      <li><b>বদ্ধ ব্যবধি <span class="m">[a, b] = {x ∈ R : a ≤ x ≤ b}</span></b> — প্রান্তবিন্দু <span class="m">a, b</span> <b>অন্তর্ভুক্ত</b> (ভরাট গোল বৃত্ত ●)!</li>
+      <li><b>খোলা-বদ্ধ <span class="m">(a, b]</span></b> (<span class="m">a &lt; x ≤ b</span>) এবং <b>বদ্ধ-খোলা <span class="m">[a, b)</span></b> (<span class="m">a ≤ x &lt; b</span>)।</li>
+    </ul>
+
+    <div class="callout" id="predBox2">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো:</b> সান্ত সেট <span class="m">A = {1, 2, 3}</span> কি তার কোনো প্রকৃত উপসেটের (যেমন <span class="m">{1, 2}</span>) সাথে সমতুল হতে পারে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">হ্যাঁ, সব সেটই পারে</button>
+        <button class="pred-btn" data-ok="1" type="button">না! একমাত্র অনন্ত সেটই নিজের প্রকৃত উপসেটের সমতুল হতে পারে</button>
+        <button class="pred-btn" data-ok="0" type="button">শুধু জোড় সংখ্যার সেট পারে</button>
+      </div>
+      <div id="predFb2" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>৩. লাইভ ল্যাব: এক-এক মিল (<span class="m">N ~ 2N</span>) ও সংখ্যারেখা ব্যবধি ল্যাব (অনু. ১.১ প্র. ২১–২২)</h2>
+    <p>ট্যাব বদলে দেখো কীভাবে অনন্ত সেট <span class="m">N</span> তার প্রকৃত উপসেট <span class="m">2N</span>-এর সাথে নিখুঁত এক-এক মিল গড়ে এবং অনুশীলনী ১.১ প্রশ্ন ২১-এর ব্যবধি <span class="m">A = (2, 5]</span> ও <span class="m">B = [1, 3)</span>-এর ছেদ ও পূরক সংখ্যারেখায় কেমন দেখায়!</p>
+
+    <div class="mode-bar" id="labTabs">
+      <button class="mbtn on" data-m="bij" type="button">♾️ অনন্ত এক-এক মিল (N ↔ 2N)</button>
+      <button class="mbtn" data-m="intA" type="button">📏 A ∩ B = (2, 3) (প্র. ২১-ক)</button>
+      <button class="mbtn" data-m="intC" type="button">⚡ A' ∩ B' (প্র. ২১-খ)</button>
+      <button class="mbtn" data-m="intU" type="button">🧩 A' ∪ B (প্র. ২১-গ)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="intSvg" viewBox="0 0 680 245" width="100%" aria-label="সমতুল অনন্ত সেট ও সংখ্যারেখা ব্যবধি ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="intOut">N ↔ 2N: প্রতিটি n ∈ N-এর জন্য অনন্য 2n ∈ 2N আছে ⇒ N ~ 2N ⇒ N অনন্ত সেট!</div>
+    <div id="mission2" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>ব্যবধির ছন্দ:</b> "প্রথম বন্ধনী <code>( )</code> মানে খোলা—প্রান্তে ফাঁকা গোল <code>○</code>;<br>তৃতীয় বন্ধনী <code>[ ]</code> মানে বদ্ধ—প্রান্তসহ ভরাট <code>●</code>!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 <span class="m">A = {1,2,...,n}</span> ও <span class="m">B = {1,2,2²,...,2ⁿ⁻¹}</span> সমতুল কেন? (প্র. ১২)</div><div class="back">কারণ <span class="m">k ↔ 2ᵏ⁻¹</span> (<span class="m">k = 1..n</span>) একটি নিখুঁত এক-এক মিল, উভয়ের উপাদান সংখ্যা <span class="m">n</span>!</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">A = (2, 5]</span>-এর পূরক <span class="m">A'</span> কী হবে?</div><div class="back"><b><span class="m">{x ∈ R : x ≤ 2 অথবা x &gt; 5}</span></b> — লক্ষ করো <span class="m">2</span> ছিল না বলে <span class="m">A'</span>-এ ঢুকেছে (<span class="m">≤ 2</span>), আর <span class="m">5</span> ছিল বলে বাদ গেছে (<span class="m">&gt; 5</span>)!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: সান্ত, অনন্ত ও ব্যবধি চিহ্নিত করো!</h2>
+    <div id="sort2"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (সমতুল সেট ও ব্যবধি)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: সমতুল, অনন্ত সেট ও ব্যবধি</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: হিলবার্টের অনন্ত হোটেল ও ক্যান্টরের অসীমতা!</summary>
+      <div class="bridge-body">
+        <p>জার্মান গণিতবিদ ডেভিড হিলবার্টের বিখ্যাত ধাঁধা: একটি হোটেলে অনন্ত সংখ্যক কামরা (<span class="m">1, 2, 3, ...</span>) এবং সব কামরাই ভর্তি! হঠাৎ অনন্ত সংখ্যক নতুন অতিথি এলে ম্যানেজার কী করবেন? প্রত্যেক পুরনো অতিথিকে <span class="m">n</span> নম্বর কামরা থেকে <span class="m">2n</span> নম্বর কামরায় পাঠিয়ে দেবেন! তখন সব বিজোড় কামরা (<span class="m">1, 3, 5, ...</span>) খালি হয়ে যাবে—এটাই আমাদের <span class="m">N ~ 2N</span> এক-এক মিলের বাস্তব রূপ!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">[3, 5]</span> বনাম <span class="m">(3, 5)</span>-এর পার্থক্য কী?</h3>
+      <p>বন্ধুকে এক লাইনে বোঝাও—বাস্তব সংখ্যার ব্যবধি <span class="m">[3, 5]</span> এবং <span class="m">(3, 5)</span>-এর মধ্যে ঠিক কোন দুটি সংখ্যার পার্থক্য আছে?</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: [3, 5]-এ প্রান্তবিন্দু 3 ও 5 অন্তর্ভুক্ত আছে, কিন্তু (3, 5)-এ 3 ও 5 বাদ দিয়ে শুধু মাঝের সংখ্যাগুলো আছে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🎯</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৩-এ থাকছে ২-বৃত্ত ও ৩-বৃত্ত ভেনচিত্র সিমুলেটর—যা দিয়ে পত্রিকা, খেলাধুলা আর পরীক্ষার বোর্ড সৃজনশীলগুলো চোখের পলকে সমাধান করব!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'সমতুল সেট, অনন্ত সেট ও বাস্তব ব্যবধি',
+  tag: 'উচ্চতর গণিত · অধ্যায় ১ · পাঠ ২',
+  color: '#7c3aed',
+  maxStars: 5,
+  prev: { href: 'lesson-01-set-laws-demorgan.html', label: 'পাঠ ১: ডি মর্গ্যান ও সেট প্রক্রিয়া' },
+  next: { href: 'lesson-03-venn-cardinality.html', label: 'পাঠ ৩: ভেনচিত্র ও বাস্তব সমস্যা' }
+});
+
+L.$('#predBox2').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox2').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb2');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! সান্ত সেটে প্রকৃত উপসেটের সদস্য সংখ্যা সর্বদা কম (n(B) < n(A)), তাই কেবল অনন্ত সেটই নিজের প্রকৃত উপসেটের সমতুল হয়!'
+      : '💡 সান্ত সেটে {1,2,3}-এর সাথে {1,2}-এর এক-এক মিল অসম্ভব (৩-এর জোড়া নেই)! কেবল অনন্ত সেটই নিজের প্রকৃত উপসেটের সমতুল হতে পারে!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#intSvg'), out = L.$('#intOut');
+const m2 = L.mission(L.$('#mission2'), {
+  title: '🎯 ল্যাব মিশন: অনন্ত এক-এক মিল ও ৩টি ব্যবধি যাচাই করো',
+  key: 'l2-mission',
+  starLabel: 'সমতুল সেট ও ব্যবধি ল্যাব আয়ত্ত!',
+  goals: [
+    { id: 'intA', text: 'A ∩ B = (2, 3) সংখ্যারেখায় খোলা প্রান্তবিন্দু ○ দেখো' },
+    { id: 'intC', text: 'A\' ∩ B\' (x < 1 অথবা x > 5) বাইরের রশ্মি দুটি দেখো' },
+    { id: 'intU', text: 'A\' ∪ B = R \\ [3, 5] বাদ পড়া বদ্ধ অংশ দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+function drawLab(mode){
+  if (mode === 'intA') m2.done('intA');
+  if (mode === 'intC') m2.done('intC');
+  if (mode === 'intU') m2.done('intU');
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 245, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'bij') {
+    el('ellipse', { cx: 195, cy: 128, rx: 72, ry: 95, fill: '#ede9fe', stroke: '#7c3aed', 'stroke-width': 2.5 }, svg);
+    el('ellipse', { cx: 485, cy: 128, rx: 72, ry: 95, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2.5 }, svg);
+    const tL = el('text', { x: 195, y: 24, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#6d28d9' }, svg);
+    tL.textContent = 'স্বাভাবিক সংখ্যা N';
+    const tR = el('text', { x: 485, y: 24, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#0369a1' }, svg);
+    tR.textContent = 'প্রকৃত উপসেট 2N';
+
+    const pairs = [['1','2'],['2','4'],['3','6'],['n','2n'],['...','...']];
+    pairs.forEach((p, i) => {
+      const y = 66 + i * 32;
+      const a = el('text', { x: 195, y: y + 5, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#1e293b' }, svg);
+      a.textContent = p[0];
+      const b = el('text', { x: 485, y: y + 5, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#1e293b' }, svg);
+      b.textContent = p[1];
+      if (i < 4) {
+        el('line', { x1: 230, y1: y, x2: 450, y2: y, stroke: '#7c3aed', 'stroke-width': 2.2 }, svg);
+        el('circle', { cx: 230, cy: y, r: 3.5, fill: '#7c3aed' }, svg);
+        el('circle', { cx: 450, cy: y, r: 3.5, fill: '#0284c7' }, svg);
+      }
+    });
+    const mid = el('text', { x: 340, y: 54, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#7c3aed' }, svg);
+    mid.textContent = 'এক-এক মিল: n ↔ 2n';
+    out.innerHTML = '<b>N ~ 2N:</b> 2N হলো N-এর প্রকৃত উপসেট, তবু নিখুঁত এক-এক মিল আছে ⇒ <b>N একটি অনন্ত সেট!</b>';
+    return;
+  }
+
+  // Number line from 0 to 7
+  const xOf = v => 75 + v * 76;
+  const drawAxis = (y, label) => {
+    el('line', { x1: 48, y1: y, x2: 632, y2: y, stroke: '#64748b', 'stroke-width': 2 }, svg);
+    for (let i = 0; i <= 7; i++) {
+      const xx = xOf(i);
+      el('line', { x1: xx, y1: y - 5, x2: xx, y2: y + 5, stroke: '#64748b', 'stroke-width': 1.6 }, svg);
+      const t = el('text', { x: xx, y: y + 20, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#475569' }, svg);
+      t.textContent = i;
+    }
+    const lb = el('text', { x: 46, y: y - 14, 'font-size': 13, 'font-weight': 700, fill: '#334155' }, svg);
+    lb.textContent = label;
+  };
+  const seg = (y, a, b, closedA, closedB, col) => {
+    el('line', { x1: xOf(a), y1: y, x2: xOf(b), y2: y, stroke: col, 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
+    el('circle', { cx: xOf(a), cy: y, r: 6.5, fill: closedA ? col : '#fff', stroke: col, 'stroke-width': 2.6 }, svg);
+    el('circle', { cx: xOf(b), cy: y, r: 6.5, fill: closedB ? col : '#fff', stroke: col, 'stroke-width': 2.6 }, svg);
+  };
+
+  // Row 1: A = (2, 5] & B = [1, 3)
+  drawAxis(74, 'দেওয়া আছে: A = (2, 5] (বেগুনি) এবং B = [1, 3) (নীল)');
+  seg(66, 2, 5, false, true, '#7c3aed');
+  seg(82, 1, 3, true, false, '#0284c7');
+
+  // Row 2: Result
+  if (mode === 'intA') {
+    drawAxis(184, 'ফলাফল: A ∩ B = {x ∈ R : 2 < x < 3} = (2, 3)');
+    seg(184, 2, 3, false, false, '#059669');
+    out.innerHTML = '<b>A ∩ B = {x ∈ R : 2 &lt; x &lt; 3}</b> — 2 ও 3 কোনোটিই উভয় সেটে নেই বলে দুটি প্রান্তই খোলা (○)!';
+  } else if (mode === 'intC') {
+    drawAxis(184, "ফলাফল: A' ∩ B' = (A ∪ B)' = {x ∈ R : x < 1 অথবা x > 5}");
+    el('line', { x1: 52, y1: 184, x2: xOf(1), y2: 184, stroke: '#dc2626', 'stroke-width': 6 }, svg);
+    el('circle', { cx: xOf(1), cy: 184, r: 6.5, fill: '#fff', stroke: '#dc2626', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: xOf(5), y1: 184, x2: 628, y2: 184, stroke: '#dc2626', 'stroke-width': 6 }, svg);
+    el('circle', { cx: xOf(5), cy: 184, r: 6.5, fill: '#fff', stroke: '#dc2626', 'stroke-width': 2.6 }, svg);
+    out.innerHTML = "<b>A' ∩ B' = {x ∈ R : x &lt; 1 অথবা x &gt; 5}</b> — কারণ A ∪ B = [1, 5], তার বাইরের অংশ!";
+  } else {
+    drawAxis(184, "ফলাফল: A' ∪ B = R \\ {x ∈ R : 3 ≤ x ≤ 5}");
+    el('line', { x1: 52, y1: 184, x2: xOf(3), y2: 184, stroke: '#059669', 'stroke-width': 6 }, svg);
+    el('circle', { cx: xOf(3), cy: 184, r: 6.5, fill: '#fff', stroke: '#059669', 'stroke-width': 2.6 }, svg);
+    el('line', { x1: xOf(5), y1: 184, x2: 628, y2: 184, stroke: '#059669', 'stroke-width': 6 }, svg);
+    el('circle', { cx: xOf(5), cy: 184, r: 6.5, fill: '#fff', stroke: '#059669', 'stroke-width': 2.6 }, svg);
+    out.innerHTML = "<b>A' ∪ B = R \\ {3 ≤ x ≤ 5}</b> — (অনুশীলনী ১.১ প্রশ্ন ২১-গ, পৃ. ৩১৬ উত্তরমালা যাচাইকৃত!)";
+  }
+}
+
+L.$('#labTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#labTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  drawLab(b.dataset.m);
+});
+drawLab('bij');
+
+L.sort(L.$('#sort2'), {
+  buckets: [
+    { id: 'fin', label: '🔢 সান্ত সেট (Finite)' },
+    { id: 'inf', label: '♾️ অনন্ত সেট (Infinite)' }
+  ],
+  items: [
+    ['ফাঁকা সেট ∅', 'fin', '∅-এর সদস্য সংখ্যা 0 (গণনাযোগ্য নির্দিষ্ট সংখ্যা) ⇒ সান্ত সেট!', 'ফাঁকা সেটের উপাদান সংখ্যা 0 — সংজ্ঞা ৩(ক)!'],
+    ['বর্গসংখ্যার সেট {1, 4, 9, 16, ...}', 'inf', 'n ↔ (n+1)² মিল থাকায় প্রকৃত উপসেটের সমতুল ⇒ অনন্ত সেট!', 'এই সেট কি কখনো শেষ হয়?'],
+    ['{x ∈ Z : 1 ≤ x ≤ 20}', 'fin', '১ থেকে ২০ পর্যন্ত মাত্র ২০টি পূর্ণসংখ্যা ⇒ সান্ত সেট!', 'এতে মোট কতটি পূর্ণসংখ্যা আছে?'],
+    ['খোলা ব্যবধি (2, 3) বাস্তব সংখ্যায়', 'inf', '২ ও ৩-এর মাঝে অসংখ্য বাস্তব সংখ্যা (2.1, 2.01, ...) আছে ⇒ অনন্ত সেট!', 'বাস্তব সংখ্যা R-এ ২ ও ৩-এর মাঝে কয়টি সংখ্যা?'],
+    ['{1, 2, 2², ..., 2ⁿ⁻¹} (নির্দিষ্ট n)', 'fin', 'ঠিক nটি উপাদান আছে ⇒ সান্ত সেট!', 'এখানে নির্দিষ্ট n-এ গিয়ে সেট শেষ হচ্ছে!'],
+    ['সকল বিজোড় স্বাভাবিক সংখ্যার সেট {1, 3, 5, ...}', 'inf', 'নিজের প্রকৃত উপসেট {3, 5, 7, ...}-এর সমতুল ⇒ অনন্ত সেট!', 'বিজোড় সংখ্যা কি কখনো শেষ হয়?']
+  ],
+  key: 'l2-sort',
+  starLabel: 'সান্ত বনাম অনন্ত সেট জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> <span class="m">A = {15, 16, 17, 18, 19, 20, 21, 22}</span> এবং <span class="m">J_m = {1, 2, ..., m}</span> সমতুল সেট হলে <span class="m">m</span>-এর মান কত? (পৃ. ১৩)',
+    ans: 8,
+    hint: 'A-এর মোট উপাদান সংখ্যা গুনে দেখো (22 − 15) + 1!',
+    exp: 'n(A) = 8 ⇒ A ~ J₈ ⇒ m = 8!'
+  },
+  {
+    q: '<b>২.</b> <span class="m">A = {x ∈ R : 1 &lt; x ≤ 4}</span> এবং <span class="m">B = {x ∈ R : 3 ≤ x &lt; 6}</span>। <span class="m">A ∩ B</span> ব্যবধিটির দৈর্ঘ্য (বড় প্রান্ত − ছোট প্রান্ত) কত? (অনু. ১.১ প্র. ২২-ক)',
+    ans: 1,
+    hint: 'A ∩ B = {3 ≤ x ≤ 4} = [3, 4]। দৈর্ঘ্য = 4 − 3।',
+    exp: 'A ∩ B = [3, 4] ⇒ দৈর্ঘ্য = 4 − 3 = 1!'
+  },
+  {
+    q: '<b>৩.</b> এক-এক মিল <span class="m">k ↔ 2k − 1</span>-এ <span class="m">k = 10</span>-এর সাথে কোন বিজোড় সংখ্যাটি যুক্ত হবে? (পৃ. ১২)',
+    ans: 19,
+    hint: '2(10) − 1 হিসাব করো!',
+    exp: '2 × 10 − 1 = 19!'
+  }
+], 'solve', 'সমতুল ও ব্যবধি দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'কোনো সেট <span class="m">A</span> অনন্ত সেট হওয়ার আবশ্যক ও পর্যাপ্ত শর্ত কোনটি? (প্রতিজ্ঞা ৭, পৃ. ১৩)',
+    ['A তার একটি প্রকৃত উপসেটের সাথে সমতুল', 'A-এর সদস্য সংখ্যা জোড়', 'A = ∅', 'A ⊂ N'],
+    'সঠিক! কোনো সেট অনন্ত ⇔ সেটটি তার নিজের কোনো প্রকৃত উপসেটের সাথে সমতুল!',
+    'প্রতিজ্ঞা ৭ মনে করো—সান্ত সেট কখনো নিজের প্রকৃত উপসেটের সমতুল হতে পারে না!'
+  ],
+  [
+    'অনুশীলনী ১.১ প্রশ্ন ২২(ক): <span class="m">A = (1, 4]</span> এবং <span class="m">B = [3, 6)</span> হলে <span class="m">A ∩ B</span> কোনটি?',
+    ['{x ∈ R : 3 ≤ x ≤ 4}', '{x ∈ R : 3 < x < 4}', '{x ∈ R : 1 < x < 6}', '{x ∈ R : 3 ≤ x < 4}'],
+    'সঠিক! 3 ও 4 উভয়ই A এবং B দুই সেটেই আছে, তাই বদ্ধ ব্যবধি [3, 4] = {x ∈ R : 3 ≤ x ≤ 4}!',
+    '3 কি A-তে আছে? (হ্যাঁ, 1<3≤4)। 4 কি B-তে আছে? (হ্যাঁ, 3≤4<6)। তাই দুটো প্রান্তই বদ্ধ!'
+  ],
+  [
+    'খোলা-বদ্ধ ব্যবধি <span class="m">(a, b]</span> বলতে কোন সেটটি বোঝায়? (পৃ. ১৩)',
+    ['{x ∈ R : a < x ≤ b}', '{x ∈ R : a ≤ x < b}', '{x ∈ R : a < x < b}', '{x ∈ R : a ≤ x ≤ b}'],
+    'সঠিক! বামে ( খোলা মানে a < x, আর ডানে ] বদ্ধ মানে x ≤ b!',
+    '( মানে শুধু < (বাদ), আর ] মানে ≤ (অন্তর্ভুক্ত)!'
+  ]
+], 'quiz', 'সমতুল ও ব্যবধি কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'প্রান্তবিন্দু ৩ এবং ৫ অন্তর্ভুক্ত থাকা না-থাকার পার্থক্যটি স্পষ্ট করে লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 দারুণ! <span class="m">[3, 5]</span> বদ্ধ ব্যবধিতে <span class="m">3</span> ও <span class="m">5</span> দুটি প্রান্তবিন্দুই অন্তর্ভুক্ত, কিন্তু <span class="m">(3, 5)</span> খোলা ব্যবধিতে <span class="m">3</span> ও <span class="m">5</span> বাদে শুধু তাদের মধ্যবর্তী বাস্তব সংখ্যাগুলো থাকে!';
+  L.good();
+  L.win('l2-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

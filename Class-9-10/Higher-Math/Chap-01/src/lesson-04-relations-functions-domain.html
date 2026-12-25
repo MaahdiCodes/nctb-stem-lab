@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: অন্বয়, ফাংশন, ডোমেন ও রেঞ্জ — উচ্চতর গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ede9fe; border-color: #7c3aed; color: #5b21b6;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #7c3aed; }
+  .out-bar {
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #4c1d95; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">🔀</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> ফাংশন হলো একটা সৎ ভেন্ডিং মেশিন—একই বাটন <span class="m">x</span> চাপলে প্রতিবার ঠিক <b>একটাই</b> নির্দিষ্ট আউটপুট <span class="m">y</span> দেবে! একটা <span class="m">x</span> থেকে দুই দিকে তীর বেরোলেই সেটা আর ফাংশন নয়!</div>
+    </div>
+
+    <h2>১. অন্বয় বনাম ফাংশন এবং ডোমেন-রেঞ্জের ২টি নিষিদ্ধ নিয়ম (পৃ. ২২–২৭)</h2>
+    <div class="callout">
+      • <b>ফাংশন হওয়ার শর্ত:</b> <span class="m">S</span> ক্রমজোড়ের সেট ফাংশন হবে যদি ও কেবল যদি <b>ভিন্ন ভিন্ন ক্রমজোড়ের প্রথম উপাদান ভিন্ন হয়</b> (অর্থাৎ একই <span class="m">x</span>-এর দুটি ভিন্ন প্রতিবিম্ব <span class="m">y</span> না থাকে!)।<br>
+      • <b>ডোমেন (Domain):</b> ইনপুট <span class="m">x</span>-এর বৈধ বাস্তব মানের সেট; <b>রেঞ্জ (Range):</b> প্রাপ্ত আউটপুট <span class="m">y</span>-এর সেট।<br>
+      • <b>বাস্তব ফাংশনের ডোমেন বের করার ২টি গোল্ডেন রুল:</b><br>
+        ১. <b>বর্গমূলের ভেতর ঋণাত্মক হতে পারবে না:</b> <span class="m">F(x) = √(x − 1) ⇒ x − 1 ≥ 0 ⇒ <b>ডোম = {x ∈ R : x ≥ 1}</b></span>! (নমুনা MCQ ১!)<br>
+        ২. <b>ভগ্নাংশের হর শূন্য হতে পারবে না:</b> <span class="m">f(x) = x / (x − 2) ⇒ x − 2 ≠ 0 ⇒ <b>ডোম = R \ {2}</b></span>!
+    </div>
+
+    <div class="callout" id="predBox4">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (পৃ. ২৭):</b> <span class="m">F(x) = √(1 − x)</span> ফাংশনটিতে <span class="m">x = 2</span> বসালে বাস্তব সংখ্যায় মান কী হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">−1</button>
+        <button class="pred-btn" data-ok="0" type="button">1</button>
+        <button class="pred-btn" data-ok="1" type="button">অসংজ্ঞায়িত! (2 ∉ ডোম F, কারণ √(−1) বাস্তব নয়)</button>
+      </div>
+      <div id="predFb4" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ডোমেন মাইক্রোস্কোপ ও নিষিদ্ধ-x ডিটেক্টর (পৃ. ২৬–২৭, অনু. ১.২)</h2>
+    <p>ফাংশন বেছে নিয়ে <span class="m">x</span>-এর স্লাইডার সরাও! দেখো কখন মেশিনটি সবুজ বাতি জ্বালিয়ে বাস্তব আউটপুট দেয়, আর কখন <b>লাল বিপদ-সংকেত (∉ ডোমেন!)</b> বাজিয়ে আটকে দেয়!</p>
+
+    <div class="mode-bar" id="fnTabs">
+      <button class="mbtn on" data-f="sqrt1" type="button">√(x − 1) (অনু. ১.২ প্র. ১, ৫)</button>
+      <button class="mbtn" data-f="sqrt2" type="button">√(1 − x) (পৃ. ২৭ উদাহরণ)</button>
+      <button class="mbtn" data-f="frac" type="button">x / (x − 2) (উদাহরণ ৩২)</button>
+      <button class="mbtn" data-f="neg" type="button">−√(x − 4) (নমুনা MCQ ৩–৪)</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#4c1d95">ইনপুট x বেছে নাও: <b id="vX">5</b></label>
+      <input id="slX" type="range" min="-3" max="10" step="1" value="5">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="domSvg" viewBox="0 0 680 235" width="100%" aria-label="ডোমেন মাইক্রোস্কোপ ও ফাংশন মেশিন"></svg>
+    </div>
+
+    <div class="out-bar" id="domOut">F(5) = √(5 − 1) = √4 = 2 ✓ (ডোমেন: x ≥ 1)</div>
+    <div id="mission4" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>ফাংশন ও ডোমেনের ছন্দ:</b> "একই <code>x</code>-এ দুই <code>y</code> এলে ফাংশন ভেঙে যায়;<br>রুটে ঋণাত্মক আর হরে শূন্য—ডোমেনে ঠাঁই না পায়!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 <span class="m">F(x) = −√(x − 4)</span> হলে <span class="m">F(a² + 4)</span> কত? (নমুনা MCQ ৪!)</div><div class="back"><b><span class="m">−|a|</span></b> (<span class="m">−a</span> নয়!) কারণ <span class="m">√(a²) = |a|</span>, তাই <span class="m">−√(a² + 4 − 4) = −|a|</span>!</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">S = {(−3,8), (3,8), (−2,3), (2,3)}</span> কি ফাংশন? (অনু. ১.২ প্র. ৪-খ)</div><div class="back"><b>হ্যাঁ!</b> ভিন্ন <span class="m">x</span> (<span class="m">−3</span> ও <span class="m">3</span>) একই <span class="m">y</span> (<span class="m">8</span>)-এ যেতে পারে—কিন্তু এর বিপরীত <span class="m">S⁻¹</span> ফাংশন নয়!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: কোন অন্বয়টি ফাংশন, কোনটি নয়? (অনু. ১.২ প্র. ৪ ও পৃ. ২৭)</h2>
+    <div id="sort4"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (অনুশীলনী ১.২ প্রশ্ন ১, ৩, ৫ ও নমুনা ৩)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: অন্বয়, ফাংশন ও ডোমেন</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: জটিল সংখ্যা <span class="m">i = √(−1)</span> ও ডোমেন বিস্তার!</summary>
+      <div class="bridge-body">
+        <p>নবম–দশম শ্রেণিতে আমরা বাস্তব সংখ্যায় (<span class="m">R</span>) কাজ করি বলে <span class="m">√(−1)</span> অসংজ্ঞায়িত বলি। কিন্তু একাদশ–দ্বাদশ শ্রেণির উচ্চতর গণিতে তুমি নতুন এক সংখ্যাজগত শিখবে—<b>জটিল সংখ্যা (<span class="m">i = √(−1)</span>)</b>, যেখানে ঋণাত্মক সংখ্যারও বর্গমূল আছে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">y = x²</span> ফাংশন, কিন্তু <span class="m">y² = x</span> ফাংশন নয় কেন?</h3>
+      <p>বাস্তব সংখ্যায় <span class="m">y = x²</span> একটি বৈধ ফাংশন, কিন্তু <span class="m">y² = x</span> ফাংশন নয়—মাত্র একটি উদাহরণ (<span class="m">x = 4</span>) দিয়ে এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: y² = x-এ x = 4 বসালে y = +2 এবং y = −2 দুটি ভিন্ন মান পাওয়া যায়, তাই এটি ফাংশন নয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🪞</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৫-এ দেখব কোন ফাংশনগুলোকে উল্টানো (<span class="m">f⁻¹</span>) যায়—চলো এক-এক, সার্বিক আর বিপরীত ফাংশন আয়না মেশিন চালাই!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'অন্বয়, ফাংশন, ডোমেন ও রেঞ্জ',
+  tag: 'উচ্চতর গণিত · অধ্যায় ১ · পাঠ ৪',
+  color: '#7c3aed',
+  maxStars: 5,
+  prev: { href: 'lesson-03-venn-cardinality.html', label: 'পাঠ ৩: ভেনচিত্র ও বাস্তব সমস্যা' },
+  next: { href: 'lesson-05-one-one-onto-inverse.html', label: 'পাঠ ৫: এক-এক, সার্বিক ও বিপরীত ফাংশন' }
+});
+
+L.$('#predBox4').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox4').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb4');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ দারুণ! 1 − 2 = −1 < 0; ঋণাত্মক সংখ্যার বাস্তব বর্গমূল নেই, তাই 2 ∉ ডোম F!'
+      : '💡 √(1 − 2) = √(−1) বাস্তব সংখ্যা নয়! তাই x = 2 এই ফাংশনের ডোমেনের বাইরে (অসংজ্ঞায়িত)!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#domSvg'), slX = L.$('#slX'), vX = L.$('#vX'), out = L.$('#domOut');
+const m4 = L.mission(L.$('#mission4'), {
+  title: '🎯 ল্যাব মিশন: ডোমেন মাইক্রোস্কোপে নিষিদ্ধ-x ধরো',
+  key: 'l4-mission',
+  starLabel: 'ডোমেন মাইক্রোস্কোপ আয়ত্ত!',
+  goals: [
+    { id: 'badSqrt', text: '√(x − 1)-এ x ≤ 0 বসিয়ে লাল নিষিদ্ধ-সংকেত (∉ ডোমেন) দেখো' },
+    { id: 'badFrac', text: 'x / (x − 2) ট্যাবে x = 2 বসিয়ে হর = 0 বিস্ফোরণ দেখো' },
+    { id: 'negFn', text: '−√(x − 4) ট্যাবে x = 8 বসিয়ে F(8) = −2 (নমুনা ৩) যাচাই করো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const FNS = {
+  sqrt1: { lbl: 'F(x) = √(x − 1)', dom: 'x ≥ 1', test: x => x >= 1, eval: x => Math.sqrt(x - 1), why: 'রুটের ভেতর x − 1 < 0!' },
+  sqrt2: { lbl: 'F(x) = √(1 − x)', dom: 'x ≤ 1', test: x => x <= 1, eval: x => Math.sqrt(1 - x), why: 'রুটের ভেতর 1 − x < 0!' },
+  frac:  { lbl: 'f(x) = x / (x − 2)', dom: 'x ≠ 2', test: x => x !== 2, eval: x => x / (x - 2), why: 'হর x − 2 = 0 (শূন্য দিয়ে ভাগ নিষিদ্ধ!)' },
+  neg:   { lbl: 'F(x) = −√(x − 4)', dom: 'x ≥ 4', test: x => x >= 4, eval: x => -Math.sqrt(x - 4), why: 'রুটের ভেতর x − 4 < 0!' }
+};
+
+let curFn = 'sqrt1';
+function drawDom(){
+  const x = +slX.value;
+  vX.textContent = x;
+  const f = FNS[curFn];
+  const ok = f.test(x);
+  if (curFn === 'sqrt1' && !ok) m4.done('badSqrt');
+  if (curFn === 'frac' && !ok) m4.done('badFrac');
+  if (curFn === 'neg' && x === 8) m4.done('negFn');
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 235, rx: 14, fill: '#f8fafc' }, svg);
+
+  // Input box
+  el('rect', { x: 46, y: 74, width: 135, height: 86, rx: 16, fill: '#ede9fe', stroke: '#7c3aed', 'stroke-width': 2.4 }, svg);
+  const ti = el('text', { x: 113, y: 106, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#6d28d9' }, svg);
+  ti.textContent = 'ইনপুট (x)';
+  const tv = el('text', { x: 113, y: 139, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: '#1e293b' }, svg);
+  tv.textContent = x;
+
+  // Arrow 1
+  el('line', { x1: 185, y1: 117, x2: 242, y2: 117, stroke: '#475569', 'stroke-width': 3 }, svg);
+  el('polygon', { points: '242,110 256,117 242,124', fill: '#475569' }, svg);
+
+  // Machine box
+  el('rect', { x: 258, y: 54, width: 175, height: 126, rx: 18, fill: ok ? '#f0fdf4' : '#fef2f2', stroke: ok ? '#16a34a' : '#dc2626', 'stroke-width': 2.8 }, svg);
+  const tm = el('text', { x: 345, y: 98, 'text-anchor': 'middle', 'font-size': 16.5, 'font-weight': 700, fill: ok ? '#166534' : '#991b1b' }, svg);
+  tm.textContent = f.lbl;
+  const td = el('text', { x: 345, y: 130, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: '#475569' }, svg);
+  td.textContent = `ডোমেন: ${f.dom}`;
+  const ts = el('text', { x: 345, y: 160, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: ok ? '#15803d' : '#dc2626' }, svg);
+  ts.textContent = ok ? '🟢 বৈধ ইনপুট!' : '🔴 ∉ ডোমেন!';
+
+  // Arrow 2
+  el('line', { x1: 436, y1: 117, x2: 492, y2: 117, stroke: ok ? '#16a34a' : '#dc2626', 'stroke-width': 3 }, svg);
+  el('polygon', { points: '492,110 506,117 492,124', fill: ok ? '#16a34a' : '#dc2626' }, svg);
+
+  // Output box
+  el('rect', { x: 508, y: 74, width: 132, height: 86, rx: 16, fill: ok ? '#dcfce7' : '#fee2e2', stroke: ok ? '#16a34a' : '#dc2626', 'stroke-width': 2.4 }, svg);
+  const to = el('text', { x: 574, y: 106, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: ok ? '#166534' : '#991b1b' }, svg);
+  to.textContent = 'আউটপুট y';
+  const tr = el('text', { x: 574, y: 138, 'text-anchor': 'middle', 'font-size': ok ? 22 : 15, 'font-weight': 700, fill: ok ? '#065f46' : '#dc2626' }, svg);
+  if (ok) {
+    const val = f.eval(x);
+    tr.textContent = Number.isInteger(val) ? val : val.toFixed(2);
+    out.innerHTML = `${f.lbl} ⇒ x = ${x} হলে আউটপুট = <b>${Number.isInteger(val) ? val : val.toFixed(3)}</b> ✓ (ডোমেন: ${f.dom})`;
+  } else {
+    tr.textContent = 'অসংজ্ঞায়িত!';
+    out.innerHTML = `⚠️ <b>${x} ∉ ডোমেন!</b> কারণ: ${f.why}`;
+  }
+}
+
+L.$('#fnTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#fnTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curFn = b.dataset.f;
+  L.pop();
+  drawDom();
+});
+slX.addEventListener('input', drawDom);
+drawDom();
+
+L.sort(L.$('#sort4'), {
+  buckets: [
+    { id: 'fn', label: '✅ ফাংশন' },
+    { id: 'nofn', label: '❌ ফাংশন নয়' }
+  ],
+  items: [
+    ['S = {(1, 5), (2, 10), (3, 15), (4, 20)}', 'fn', 'প্রতিটি প্রথম উপাদান (1,2,3,4) ভিন্ন ⇒ ফাংশন!', 'কোনো প্রথম উপাদান কি দুইবার আছে?'],
+    ['S = {(2, 1), (2, 2), (2, 3)}', 'nofn', 'একই x = 2-এর তিনটি প্রতিবিম্ব (1, 2, 3) ⇒ ফাংশন নয়!', 'একই প্রথম উপাদান 2 কয়বার আছে?'],
+    ['S = {(−3, 8), (3, 8), (−1, 0), (1, 0)}', 'fn', 'ভিন্ন x-এর একই y হতে পারে! সব প্রথম উপাদান ভিন্ন ⇒ ফাংশন!', 'প্রথম উপাদানগুলো (−3, 3, −1, 1) কি সব ভিন্ন?'],
+    ['S = {(1/2, 0), (1, 1), (1, −1)}', 'nofn', '(1, 1) এবং (1, −1)-এ একই x = 1-এর দুটি ভিন্ন প্রতিবিম্ব ⇒ ফাংশন নয়!', '(1, 1) ও (1, −1) লক্ষ্য করো!'],
+    ['F = {(x, y) : y = x²}', 'fn', 'প্রতিটি x-এর ঠিক একটিই বর্গ y = x² আছে ⇒ ফাংশন!', 'একই x-এর কি দুটি ভিন্ন x² হতে পারে?'],
+    ['F = {(x, y) : y² = x}', 'nofn', 'x = 4 হলে y = +2 এবং −2 দুটি মান ⇒ ফাংশন নয়!', 'x = 4 বসালে y-এর কয়টি মান আসে?']
+  ],
+  key: 'l4-sort',
+  starLabel: 'অন্বয় বনাম ফাংশন বাছাই জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনুশীলনী ১.২ প্রশ্ন ১: <span class="m">F(x) = √(x − 1)</span> হলে <span class="m">F(10)</span> কত?',
+    ans: 3,
+    hint: '√(10 − 1) = √9 (ধনাত্মক বর্গমূল!)।',
+    exp: 'F(10) = √9 = 3 (সাবধান: −3 নয়, √ চিহ্ন সর্বদা ধনাত্মক মূল বোঝায়)!'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ১.২ প্রশ্ন ৩: <span class="m">F(x) = √(x − 1) = 2</span> হলে <span class="m">x</span>-এর মান কত?',
+    ans: 5,
+    hint: 'উভয় পাশে বর্গ করো: x − 1 = 4!',
+    exp: 'x = 4 + 1 = 5!'
+  },
+  {
+    q: '<b>৩.</b> অনুশীলনী ১.২ প্রশ্ন ৫(গ): <span class="m">F(x) = √(x − 1) = 5</span> হলে <span class="m">x</span> কত?',
+    ans: 26,
+    hint: 'x − 1 = 5² = 25 ⇒ x = 25 + 1।',
+    exp: 'x = 26 (পৃ. ৩১৭ উত্তরমালা যাচাইকৃত)!'
+  }
+], 'solve', 'ফাংশন ও ডোমেন দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'নমুনা প্রশ্ন ১ (পৃ. ৩৭): <span class="m">F(x) = √(x − 1)</span> ফাংশনটির ডোমেন নিচের কোনটি?',
+    ['ডোম F = {x ∈ R : x ≥ 1}', 'ডোম F = {x ∈ R : x ≠ 1}', 'ডোম F = {x ∈ R : x ≤ 1}', 'ডোম F = {x ∈ R : x > 1}'],
+    'সঠিক! বর্গমূলের ভেতর x − 1 ≥ 0 হতে হবে (x = 1 হলে √0 = 0 বৈধ!), তাই x ≥ 1!',
+    'x = 1 বসালে √(1−1) = 0 — এটি কি বৈধ নাকি বাদ যাবে?'
+  ],
+  [
+    'নমুনা প্রশ্ন ৪ (পৃ. ৩৭): <span class="m">F(x) = −√(x − 4)</span> হলে <span class="m">F(a² + 4)</span> কত?',
+    ['−|a|', 'a', '−a', 'a²'],
+    'সঠিক! F(a² + 4) = −√(a² + 4 − 4) = −√(a²) = −|a| (কারণ যেকোনো বাস্তব a-এর জন্য √(a²) = |a|)!',
+    'a ঋণাত্মক (যেমন a = −3) হলে √(a²) = 3 = |a|, −3 নয়!'
+  ],
+  [
+    'নমুনা প্রশ্ন ২ (পৃ. ৩৭): <span class="m">S = {(1,4), (2,1), (3,0), (4,1), (5,4)}</span> হলে: (i) রেঞ্জ <span class="m">{4, 1, 0}</span>, (ii) <span class="m">S⁻¹ = {(4,1), (1,2), (0,3), (1,4), (4,5)}</span>, (iii) <span class="m">S</span> একটি ফাংশন। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'ii ও iii', 'i ও iii'],
+    'সঠিক! রেঞ্জ {0,1,4}, ক্রমজোড় উল্টে S⁻¹, আর সব প্রথম উপাদান 1,2,3,4,5 ভিন্ন হওয়ায় S ফাংশন — তিনটিই সঠিক!',
+    'প্রতিটি তথ্য একে একে যাচাই করো—কোনোটিতে কি ভুল আছে?'
+  ]
+], 'quiz', 'ফাংশন ও ডোমেন কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'একই x = 4-এর জন্য y-এর দুটি ভিন্ন মান (+2 ও −2) আসার বিষয়টি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">y² = x</span>-এ <span class="m">x = 4</span> দিলে <span class="m">y = +2</span> এবং <span class="m">y = −2</span> দুটি প্রতিবিম্ব আসে, কিন্তু ফাংশনে প্রতিটি ইনপুটের ঠিক একটিই আউটপুট থাকতে হয়!';
+  L.good();
+  L.win('l4-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

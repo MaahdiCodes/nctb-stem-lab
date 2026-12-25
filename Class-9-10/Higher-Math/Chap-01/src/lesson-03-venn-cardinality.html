@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: ভেনচিত্র ও বাস্তব সমস্যা — n(A∪B) ও n(A∪B∪C) — উচ্চতর গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ede9fe; border-color: #7c3aed; color: #5b21b6;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #7c3aed; }
+  .out-bar {
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #4c1d95; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> “৬০% ছাত্রী বিচিত্রা পড়ে, ৫০% সন্ধানী পড়ে, ৫০% পূর্বাণী পড়ে...” — যোগ করলে তো ১৬০% হয়ে গেল! ভয় পেয়ো না, ২-বৃত্ত আর ৩-বৃত্ত ভেনচিত্রে <b>একদম মাঝখান থেকে ভরলেই</b> অঙ্কগুলো জলের মতো সোজা!</div>
+    </div>
+
+    <h2>১. ২-সেট ও ৩-সেট সদস্য সংখ্যার সোনালি সূত্র (পৃ. ১৪–২০)</h2>
+    <div class="callout">
+      • <b>২টি সেট (প্রতিজ্ঞা ৮, পৃ. ১৪–১৫):</b><br>
+        <b><span class="m">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</span></b> (নিস্ছেদ <span class="m">A ∩ B = ∅</span> হলে শুধু <span class="m">n(A) + n(B)</span>)<br><br>
+      • <b>৩টি সেট (অনুশীলনী ১.১ প্রশ্ন ১৫, পৃ. ২০):</b><br>
+        <b><span class="m">n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A∩B) − n(B∩C) − n(C∩A) + n(A∩B∩C)</span></b><br>
+      • <b>কোনোটিই না:</b> <b><span class="m">n((A ∪ B ∪ C)') = n(U) − n(A ∪ B ∪ C)</span></b>
+    </div>
+
+    <div class="callout" id="predBox3">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (উদাহরণ ১৭, পৃ. ১৭):</b> ২৪ জন ছাত্রের ১৮ জন বাস্কেটবল (<span class="m">B</span>) এবং ১২ জন ভলিবল (<span class="m">V</span>) পছন্দ করে। দুটোই পছন্দ করে <span class="m">x = n(B ∩ V)</span> হলে <span class="m">x</span>-এর সর্বনিম্ন ও সর্বোচ্চ মান কত হতে পারে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">সর্বনিম্ন 0, সর্বোচ্চ 24</button>
+        <button class="pred-btn" data-ok="1" type="button">সর্বনিম্ন 6, সর্বোচ্চ 12</button>
+        <button class="pred-btn" data-ok="0" type="button">সর্বনিম্ন 6, সর্বোচ্চ 18</button>
+      </div>
+      <div id="predFb3" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: ২-বৃত্ত ন্যূনতম/সর্বোচ্চ ছেদ ও ৩-বৃত্ত ভেনচিত্র সিমুলেটর</h2>
+    <p>বইয়ের তিনটি বিখ্যাত বোর্ড সমস্যা লাইভ ভেনচিত্রে পরীক্ষা করো! উদাহরণ ১৭-এ স্লাইডার টেনে দেখো <span class="m">x</span> কেন ৬-এর নিচে বা ১২-এর ওপরে যেতে পারে না!</p>
+
+    <div class="mode-bar" id="vTabs">
+      <button class="mbtn on" data-m="ex17" type="button">🏀 উদাহরণ ১৭ (ন্যূনতম/সর্বোচ্চ x)</button>
+      <button class="mbtn" data-m="q17" type="button">📚 অনু. ১.১ প্র. ১৭ (৩ বিষয়, n=30)</button>
+      <button class="mbtn" data-m="q25" type="button">📰 অনু. ১.১ প্র. ২৫ (৩ পত্রিকা, ১০০%)</button>
+    </div>
+
+    <div class="ctrl-row" id="slRow">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#4c1d95">উভয় খেলা পছন্দ করে x = n(B ∩ V): <b id="vX">6</b></label>
+      <input id="slX" type="range" min="6" max="12" step="1" value="6">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="cardSvg" viewBox="0 0 680 280" width="100%" aria-label="২-বৃত্ত ও ৩-বৃত্ত ভেনচিত্র সিমুলেটর"></svg>
+    </div>
+
+    <div class="out-bar" id="cardOut">x = 6 ⇒ শুধু বাস্কেটবল 12, শুধু ভলিবল 6, বাইরে 0 ⇒ n(B∪V) = 24 ✓</div>
+    <div id="mission3" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>ভেনচিত্র ভরার সোনালি নিয়ম:</b> "৩-বৃত্ত ভেনচিত্র সবসময় <b>ভেতর থেকে বাইরে</b> ভরো—<br>আগে ৩টির ছেদ, তারপর ২টির ছেদ বিয়োগ করে, শেষে শুধু-একটি ধরো!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 "দুটি পত্রিকা পড়ে" বনাম "কেবল দুটি পত্রিকা পড়ে"—পার্থক্য কী?</div><div class="back"><b>বিশাল পার্থক্য!</b> “বিচিত্রা ও সন্ধানী পড়ে (৩০%)”-এর ভেতরে তিনটিই পড়া ১০% লুকিয়ে থাকে; তাই <b>কেবল ওই দুটি</b> পড়ে = <span class="m">30% − 10% = 20%</span>!</div></div>
+      <div class="flip"><div class="front">🃏 অনু. ১.১ প্র. ৬: ভেনচিত্রে <span class="m">3x, x, 2x+8</span> এবং <span class="m">n(A) = n(B)</span> হলে <span class="m">x</span> কত?</div><div class="back"><span class="m">n(A) = 3x + x = 4x</span>, <span class="m">n(B) = x + 2x + 8 = 3x + 8 ⇒ 4x = 3x + 8 ⇒ <b>x = 8</b></span>!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: ৩-বৃত্ত ভেনচিত্র পূরণের সঠিক ক্রম সাজাও!</h2>
+    <div id="order3"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (অনুশীলনী ১.১ প্রশ্ন ৬, ১৭, ১৯ ও ২৫)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: ভেনচিত্র ও বাস্তব সমস্যা</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ইনক্লুশন-এক্সক্লুশন প্রিন্সিপাল (Inclusion-Exclusion Principle)</summary>
+      <div class="bridge-body">
+        <p><span class="m">n(A∪B∪C)</span>-এর সূত্রটি হলো গণিতের বিখ্যাত <b>অন্তর্ভুক্তি-বর্জন নীতি (Inclusion-Exclusion Principle)</b>: ১টি করে যোগ (+), ২টি করে ছেদ বিয়োগ (−), ৩টির ছেদ যোগ (+), ৪টির ছেদ বিয়োগ (−)...! কম্পিউটার সায়েন্স, কম্বিনেটরিক্স ও প্রোবাবিলিটিতে এই এক সূত্র দিয়ে হাজারো জটিল গণনা করা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: ৩-সেট সূত্রে শেষে <span class="m">+ n(A ∩ B ∩ C)</span> যোগ করি কেন?</h3>
+      <p><span class="m">n(A)+n(B)+n(C)</span> থেকে ২টি করে ছেদ বিয়োগ করার পর কেন আবার শেষে <span class="m">n(A ∩ B ∩ C)</span> যোগ করে দিতে হয়? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: মাঝখানের অংশটি শুরুতে ৩ বার যোগ হয়েছিল, তারপর ২টি করে ছেদ বিয়োগ করতে গিয়ে ৩ বারই বাদ পড়ে ০ হয়ে যায়—তাই ১ বার ফেরত যোগ করতে হয়..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🔀</div>
+      <div><b>পরবর্তী চমক:</b> সেট শেষ—এবার অনুশীলনী ১.২! পাঠ ৪-এ তীরচিত্র দিয়ে অন্বয় বনাম ফাংশন আর ডোমেন মাইক্রোস্কোপে প্রবেশ করব!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'ভেনচিত্র ও বাস্তব সমস্যা: n(A∪B) ও n(A∪B∪C)',
+  tag: 'উচ্চতর গণিত · অধ্যায় ১ · পাঠ ৩',
+  color: '#7c3aed',
+  maxStars: 5,
+  prev: { href: 'lesson-02-equivalent-infinite-intervals.html', label: 'পাঠ ২: সমতুল, অনন্ত সেট ও ব্যবধি' },
+  next: { href: 'lesson-04-relations-functions-domain.html', label: 'পাঠ ৪: অন্বয়, ফাংশন, ডোমেন ও রেঞ্জ' }
+});
+
+L.$('#predBox3').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox3').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb3');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! 18 + 12 − x ≤ 24 ⇒ x ≥ 6 (সর্বনিম্ন 6), আর V-এ মোট 12 জন তাই x ≤ 12 (সর্বোচ্চ 12)!'
+      : '💡 n(B∪V) = 30 − x ≤ 24 ⇒ x ≥ 6, এবং ছোট সেটে মোট 12 জন তাই x ≤ 12 ⇒ সর্বনিম্ন 6, সর্বোচ্চ 12!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#cardSvg'), slRow = L.$('#slRow'), slX = L.$('#slX'), vX = L.$('#vX'), out = L.$('#cardOut');
+const m3 = L.mission(L.$('#mission3'), {
+  title: '🎯 ল্যাব মিশন: ২-বৃত্ত ও ৩-বৃত্ত ভেনচিত্র যাচাই করো',
+  key: 'l3-mission',
+  starLabel: 'ভেনচিত্র বাস্তব সমস্যা আয়ত্ত!',
+  goals: [
+    { id: 'maxX', text: 'উদাহরণ ১৭-এ স্লাইডার x = 12 (সর্বোচ্চ ছেদ) করে শুধু-ভলিবল 0 দেখো' },
+    { id: 'q17', text: 'অনু. ১.১ প্র. ১৭ (৩ বিষয়) ট্যাবে ৩ জন কোনটিই নেয়নি তা দেখো' },
+    { id: 'q25', text: 'অনু. ১.১ প্র. ২৫ (৩ পত্রিকা) ট্যাবে কেবল দুটি পত্রিকা ৫০% দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let mode = 'ex17';
+function drawCard(){
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 280, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'ex17') {
+    slRow.style.display = 'flex';
+    const x = +slX.value;
+    vX.textContent = x;
+    if (x === 12) m3.done('maxX');
+    const onlyB = 18 - x, onlyV = 12 - x, union = 30 - x, none = 24 - union;
+
+    el('rect', { x: 60, y: 20, width: 560, height: 240, rx: 16, fill: '#fff', stroke: '#4c1d95', 'stroke-width': 2.2 }, svg);
+    el('circle', { cx: 280, cy: 142, r: 86, fill: 'rgba(124,58,237,0.16)', stroke: '#7c3aed', 'stroke-width': 2.6 }, svg);
+    el('circle', { cx: 400, cy: 142, r: 86, fill: 'rgba(2,132,199,0.16)', stroke: '#0284c7', 'stroke-width': 2.6 }, svg);
+
+    [
+      { x: 598, y: 42, t: 'U (n = 24)', c: '#4c1d95', s: 14 },
+      { x: 222, y: 46, t: 'বাস্কেটবল B (18)', c: '#6d28d9', s: 14 },
+      { x: 462, y: 46, t: 'ভলিবল V (12)', c: '#0284c7', s: 14 },
+      { x: 232, y: 146, t: `18−x = ${onlyB}`, c: '#4c1d95', s: 15 },
+      { x: 340, y: 146, t: `x = ${x}`, c: '#dc2626', s: 17 },
+      { x: 448, y: 146, t: `12−x = ${onlyV}`, c: '#0369a1', s: 15 },
+      { x: 142, y: 242, t: `বাইরে (কোনোটিই না) = ${none}`, c: '#475569', s: 14 }
+    ].forEach(o => {
+      const t = el('text', { x: o.x, y: o.y, 'text-anchor': 'middle', 'font-size': o.s, 'font-weight': 700, fill: o.c }, svg);
+      t.textContent = o.t;
+    });
+    out.innerHTML = `n(B ∪ V) = 30 − ${x} = <b>${union}</b>, বাইরে = <b>${none}</b>` + (x === 6 ? ' (ন্যূনতম x = 6!)' : (x === 12 ? ' (সর্বোচ্চ x = 12, সব ভলিবল খেলোয়াড় বাস্কেটবলও খেলে!)' : ''));
+  } else {
+    slRow.style.display = 'none';
+    const isQ17 = mode === 'q17';
+    // Q17 (n=30): E=19, G=17, C=11; E∩G=12(9+3), C∩G=4(1+3), E∩C=7(4+3), all3=3 -> onlyE=3, onlyG=4, onlyC=3; sum=27, none=3!
+    // Q25 (100%): B=60, S=50, P=50; B∩S=30(20+10), B∩P=30(20+10), S∩P=20(10+10), all3=10 -> onlyB=10, onlyS=10, onlyP=10; sum=90%, none=10%, exact2=50%!
+    const d = isQ17
+      ? { U:'U (30 জন)', A:'অর্থনীতি (19)', B:'ভূগোল (17)', C:'পৌরনীতি (11)', oA:'3', oB:'4', oC:'3', ab:'9', ac:'4', bc:'1', mid:'3', out:'বাইরে: 3 জন', msg:'n(E∪G∪C) = 19+17+11 − 12−4−7 + 3 = 27 ⇒ তিনটি বিষয়ের কোনটিই নেয়নি = 30 − 27 = <b>3 জন</b>!' }
+      : { U:'U (100%)', A:'বিচিত্রা (60%)', B:'সন্ধানী (50%)', C:'পূর্বাণী (50%)', oA:'10%', oB:'10%', oC:'10%', ab:'20%', ac:'20%', bc:'10%', mid:'10%', out:'বাইরে: 10%', msg:'কোনটিই পড়ে না = 100% − 90% = <b>10%</b> | কেবল দুটি পত্রিকা পড়ে = 20% + 20% + 10% = <b>50%</b>!' };
+
+    el('rect', { x: 40, y: 16, width: 600, height: 248, rx: 16, fill: '#fff', stroke: '#4c1d95', 'stroke-width': 2.2 }, svg);
+    // 3 circles: A (top-left), B (top-right), C (bottom)
+    el('circle', { cx: 292, cy: 112, r: 72, fill: 'rgba(124,58,237,0.14)', stroke: '#7c3aed', 'stroke-width': 2.4 }, svg);
+    el('circle', { cx: 388, cy: 112, r: 72, fill: 'rgba(2,132,199,0.14)', stroke: '#0284c7', 'stroke-width': 2.4 }, svg);
+    el('circle', { cx: 340, cy: 180, r: 72, fill: 'rgba(5,150,105,0.14)', stroke: '#059669', 'stroke-width': 2.4 }, svg);
+
+    [
+      { x: 615, y: 38, t: d.U, c: '#4c1d95', s: 14 },
+      { x: 155, y: 66, t: d.A, c: '#6d28d9', s: 13.5 },
+      { x: 525, y: 66, t: d.B, c: '#0284c7', s: 13.5 },
+      { x: 515, y: 238, t: d.C, c: '#047857', s: 13.5 },
+      { x: 256, y: 98, t: d.oA, c: '#4c1d95', s: 15 },
+      { x: 424, y: 98, t: d.oB, c: '#0369a1', s: 15 },
+      { x: 340, y: 222, t: d.oC, c: '#047857', s: 15 },
+      { x: 340, y: 92, t: d.ab, c: '#dc2626', s: 15 },
+      { x: 296, y: 158, t: d.ac, c: '#dc2626', s: 15 },
+      { x: 384, y: 158, t: d.bc, c: '#dc2626', s: 15 },
+      { x: 340, y: 138, t: d.mid, c: '#0f172a', s: 16 },
+      { x: 122, y: 242, t: d.out, c: '#b45309', s: 14.5 }
+    ].forEach(o => {
+      const t = el('text', { x: o.x, y: o.y, 'text-anchor': 'middle', 'font-size': o.s, 'font-weight': 700, fill: o.c }, svg);
+      t.textContent = o.t;
+    });
+    out.innerHTML = d.msg;
+  }
+}
+
+L.$('#vTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#vTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mode = b.dataset.m;
+  if (mode === 'q17') m3.done('q17');
+  if (mode === 'q25') m3.done('q25');
+  L.pop();
+  drawCard();
+});
+slX.addEventListener('input', drawCard);
+drawCard();
+
+L.order(L.$('#order3'), {
+  items: [
+    '১. সবার আগে তিনটি বৃত্তের সাধারণ কেন্দ্রে n(A ∩ B ∩ C) বসাই',
+    '২. প্রতিটি জোড়ার ছেদ থেকে মাঝখানের মান বিয়োগ করে কেবল-দুটি অংশ ভরি',
+    '৩. প্রতিটি বৃত্তের মোট মান থেকে ভেতরের ৩টি অংশ বিয়োগ করে কেবল-একটি অংশ ভরি',
+    '৪. সব অংশের যোগফলকে n(U) থেকে বিয়োগ করে বাইরের “কোনোটিই না” অংশ বের করি'
+  ],
+  key: 'l3-order',
+  starLabel: '৩-বৃত্ত ভেনচিত্র ক্রম সাজানো জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> অনুশীলনী ১.১ প্রশ্ন ৬: ভেনচিত্রে শুধু <span class="m">A = 3x</span>, <span class="m">A∩B = x</span>, শুধু <span class="m">B = 2x + 8</span> এবং <span class="m">n(A) = n(B)</span> হলে <span class="m">n(A ∪ B)</span> কত?',
+    ans: 56,
+    hint: '4x = 3x + 8 ⇒ x = 8। এবার n(A∪B) = 3x + x + (2x + 8) = 6x + 8!',
+    exp: 'x = 8 ⇒ n(A ∪ B) = 6(8) + 8 = 56 (এবং n(B \\ A) = 24)!'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ১.১ প্রশ্ন ১৯ (পৃ. ২১): ভেনচিত্রের ৭টি অঞ্চল হলো <span class="m">2x, x+1, x−1, 2, 3, 0, x+5</span> এবং <span class="m">n(U) = 50</span> হলে <span class="m">x</span>-এর মান কত?',
+    ans: 8,
+    hint: 'সবগুলো যোগ করো: (2x + x + x + x) + (1 − 1 + 2 + 3 + 0 + 5) = 5x + 10 = 50!',
+    exp: '5x + 10 = 50 ⇒ 5x = 40 ⇒ x = 8!'
+  },
+  {
+    q: '<b>৩.</b> উদাহরণ ১৫ (পৃ. ১৫): ৫০ জন লোকের মধ্যে ৩৫ জন ইংরেজি, ২৫ জন উভয় ভাষা এবং প্রত্যেকে অন্তত একটি ভাষা বলতে পারে। কেবলমাত্র বাংলা বলতে পারে কতজন?',
+    ans: 15,
+    hint: 'কেবল বাংলা = মোট (৫০) − ইংরেজি বলতে পারে (৩৫)!',
+    exp: '50 − 35 = 15 জন (আর মোট বাংলা বলতে পারে 15 + 25 = 40 জন)!'
+  }
+], 'solve', 'ভেনচিত্র গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনুশীলনী ১.১ প্রশ্ন ১৭: ৩০ জন শিক্ষার্থীর ১৯ অর্থনীতি, ১৭ ভূগোল, ১১ পৌরনীতি, ১২ অর্থ+ভূ, ৪ পৌ+ভূ, ৭ অর্থ+পৌ এবং ৩ জন তিনটিই নিয়েছে। কতজন তিনটি বিষয়ের কোনটিই নেয়নি?',
+    ['3 জন', '5 জন', '2 জন', '0 জন'],
+    'সঠিক! n(E∪G∪C) = 19+17+11 − 12−4−7 + 3 = 27 ⇒ কোনটিই নেয়নি = 30 − 27 = 3 জন!',
+    'আগে ৩-সেট সূত্রে n(E∪G∪C) বের করে 30 থেকে বিয়োগ করো!'
+  ],
+  [
+    'অনুশীলনী ১.১ প্রশ্ন ২৫(খ): বিচিত্রা ৬০%, সন্ধানী ৫০%, পূর্বাণী ৫০%, বি∩স ৩০%, বি∩পূ ৩০%, স∩পূ ২০% এবং তিনটিই ১০%। শতকরা কতজন <b>কেবল দুটি</b> পত্রিকা পড়ে?',
+    ['50%', '80%', '10%', '30%'],
+    'সঠিক! কেবল বি-স = 30−10 = 20%, কেবল বি-পূ = 30−10 = 20%, কেবল স-পূ = 20−10 = 10% ⇒ মোট 50%!',
+    'প্রতিটি জোড়া থেকে তিনটিই পড়া 10% বিয়োগ করে তারপর তিনটি যোগ করো!'
+  ],
+  [
+    'যদি <span class="m">A ∩ B = ∅</span> (নিস্ছেদ সেট), <span class="m">n(A) = p</span> এবং <span class="m">n(B) = q</span> হয়, তবে <span class="m">n(A ∪ B)</span> কত? (প্রশ্ন ১৪)',
+    ['p + q', 'p + q − 1', 'p × q', '|p − q|'],
+    'সঠিক! A ∩ B = ∅ ⇒ n(A ∩ B) = 0 ⇒ n(A ∪ B) = p + q!',
+    'n(A∪B) = n(A) + n(B) − n(A∩B)-এ n(A∩B) = 0 বসাও!'
+  ]
+], 'quiz', 'ভেনচিত্র বাস্তব সমস্যা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'মাঝখানের অংশটি ৩ বার যোগ হয়ে আবার ৩ বার বিয়োগ হয়ে যাওয়ায় ১ বার ফেরত যোগ করার কথা লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">A ∩ B ∩ C</span> শুরুতে ৩ বার যোগ হয়, তারপর ২-সেট ছেদগুলো বিয়োগ করতে গিয়ে ৩ বারই বাদ পড়ে যায় (<span class="m">3 − 3 = 0</span>)—তাই শেষে ১ বার যোগ করতে হয়!';
+  L.good();
+  L.win('l3-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

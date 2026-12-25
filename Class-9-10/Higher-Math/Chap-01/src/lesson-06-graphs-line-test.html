@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: ফাংশন ও বৃত্তের লেখচিত্র এবং উল্লম্ব রেখা পরীক্ষা — উচ্চতর গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ede9fe; border-color: #7c3aed; color: #5b21b6;
+  }
+  .ctrl-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px; padding: 10px 15px; margin: 10px 0;
+  }
+  .ctrl-row input[type=range] { flex: 1; min-width: 140px; accent-color: #7c3aed; }
+  .out-bar {
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #4c1d95; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">📉</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> একটা গ্রাফ দেখেই মাত্র ১ সেকেন্ডে বলা যায় ওটা ফাংশন কিনা! স্কেলটাকে খাড়া করে বাম থেকে ডানে সরাও—যদি স্কেলটি কোথাও গ্রাফকে <b>দুই বা ততোধিক বিন্দুতে</b> কেটে ফেলে, ব্যস ওটা ফাংশন নয়!</div>
+    </div>
+
+    <h2>১. সরলরেখা, পরাবৃত্ত, বৃত্ত ও উল্লম্ব রেখা পরীক্ষা (পৃ. ৩১–৩৬)</h2>
+    <div class="callout">
+      • <b>সরলরৈখিক ফাংশন:</b> <span class="m">y = mx + b</span> (যেমন <span class="m">y = 3x + 2</span>) — ঢাল <span class="m">m</span>, Y-ছেদক <span class="m">b</span>। (<b>ব্যতিক্রম:</b> খাড়া রেখা <span class="m">x = −2</span> ফাংশন নয় — অনু. ১.২ প্র. ৯-ঘ!)<br>
+      • <b>দ্বিঘাত ফাংশন (পরাবৃত্ত / Parabola):</b> <span class="m">y = ax² + bx + c</span> (<span class="m">a ≠ 0</span>, যেমন <span class="m">y = x² − 4x − 1</span>, শীর্ষবিন্দু <span class="m">(2, −5)</span>) — এটি ফাংশন, কিন্তু এক-এক নয়!<br>
+      • <b>বৃত্তের লেখচিত্র:</b> <b><span class="m">(x − p)² + (y − q)² = r²</span></b> (কেন্দ্র <span class="m">(p, q)</span>, ব্যাসার্ধ <span class="m">r</span>; উদাহরণ ৩৫: <span class="m">x² + y² = 16</span>, কেন্দ্র <span class="m">(0, 0), r = 4</span>) — <b>ফাংশন নয়!</b><br>
+      • <b>উল্লম্ব রেখা পরীক্ষা (Vertical Line Test):</b> Y-অক্ষের সমান্তরাল যেকোনো রেখা (<span class="m">x = k</span>) লেখচিত্রকে <b>সর্বাধিক ১টি বিন্দুতে</b> ছেদ করলে অন্বয়টি ফাংশন! ২টি বিন্দুতে ছেদ করলেই ফাংশন নয়!
+    </div>
+
+    <div class="callout" id="predBox6">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো (অনু. ১.২ MCQ ২!):</b> <span class="m">S = {(x, y) : x² + y² − 25 = 0 এবং x ≥ 0}</span> অর্ধবৃত্তটি কি একটি ফাংশন হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">হ্যাঁ, কারণ x ≥ 0 শর্ত দেওয়া আছে</button>
+        <button class="pred-btn" data-ok="1" type="button">না! ডানদিকের অর্ধবৃত্তে x = 3-এর জন্য y = +4 ও −4 দুটি মান থাকে</button>
+        <button class="pred-btn" data-ok="0" type="button">এটি সরলরেখা</button>
+      </div>
+      <div id="predFb6" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: উল্লম্ব রেখা পরীক্ষা (Vertical Line Test) স্ক্যানার</h2>
+    <p>লেখচিত্র বেছে নিয়ে <b>লাল উল্লম্ব রেখা (<span class="m">x = k</span>) স্লাইডার</b> বাম থেকে ডানে সরাও এবং ছেদবিন্দুর সংখ্যা চোখে দেখো!</p>
+
+    <div class="mode-bar" id="grTabs">
+      <button class="mbtn on" data-g="line" type="button">📏 সরলরেখা y = 3x + 2 (পৃ. ৩১)</button>
+      <button class="mbtn" data-g="para" type="button">🧲 পরাবৃত্ত y = x² − 4x − 1 (পৃ. ৩২)</button>
+      <button class="mbtn" data-g="circ" type="button">⭕ বৃত্ত x² + y² = 16 (উদা. ৩৫)</button>
+      <button class="mbtn" data-g="semi" type="button">🌗 অর্ধবৃত্ত x² + y² = 25, x ≥ 0 (MCQ ২)</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#4c1d95">উল্লম্ব রেখা x = <b id="vK">1</b></label>
+      <input id="slK" type="range" min="-5" max="5" step="0.5" value="1">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="grSvg" viewBox="0 0 680 280" width="100%" aria-label="উল্লম্ব রেখা পরীক্ষা ও লেখচিত্র ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="grOut">x = 1-এ ছেদবিন্দু ১টি: (1, 5) ⇒ সর্বদা ≤ ১ বিন্দু ⇒ ফাংশন ✓</div>
+    <div id="mission6" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট রিভিশন কার্ড</h2>
+    <div class="mn">🎵 <b>উল্লম্ব রেখার ছন্দ:</b> "খাড়া রেখা কাটলে ১ বার—ফাংশন সে তো খাঁটি;<br>২ বিন্দুতে কাটলে ও ভাই, ফাংশন নয়কো মোটেই সাথী!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 <span class="m">x² + y² = 25, x ≥ 0</span> অর্ধবৃত্তটি কোন অর্ধতলে থাকে? (অনু. ১.২ MCQ ২!)</div><div class="back"><b>Y-অক্ষের ডান অর্ধতলে!</b> (X-অক্ষের ওপরের অর্ধতলে নয়—ওটা হয় <span class="m">y ≥ 0</span> হলে!) তাই MCQ ২-এ শুধু (i) ও (ii) সঠিক!</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">x² + y = 9</span> (অনু. ১.২ প্র. ১০-খ) কি বৃত্ত নাকি ফাংশন?</div><div class="back"><b>পরাবৃত্ত ফাংশন!</b> কারণ <span class="m">y = 9 − x²</span> — এখানে <span class="m">y</span>-এর ঘাত ১, তাই প্রতিটি <span class="m">x</span>-এর জন্য ঠিক একটিই <span class="m">y</span>!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: লেখচিত্রের সমীকরণ দেখে ফাংশন বাছো! (অনু. ১.২ প্র. ৯–১০)</h2>
+    <div id="sort6"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. হাতে-কলমে সমাধান (বৃত্ত, পরাবৃত্ত ও লেখচিত্র)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. দ্রুত কুইজ: লেখচিত্র ও উল্লম্ব রেখা পরীক্ষা</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আনুভূমিক রেখা পরীক্ষা (Horizontal Line Test)!</summary>
+      <div class="bridge-body">
+        <p><b>উল্লম্ব রেখা (<span class="m">x = k</span>)</b> যাচাই করে লেখচিত্রটি <b>ফাংশন কিনা</b>, আর ঠিক একইভাবে <b>আনুভূমিক রেখা (<span class="m">y = k</span>)</b> যাচাই করে ফাংশনটি <b>এক-এক (One-One) কিনা</b>! পরাবৃত্ত <span class="m">y = x² − 4x − 1</span> উল্লম্ব পরীক্ষায় পাশ করে (ফাংশন ✓), কিন্তু আনুভূমিক রেখা একে ২ বিন্দুতে কাটে বলে এটি এক-এক নয় (✗)!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">y ≥ 0</span> অর্ধবৃত্ত ফাংশন, কিন্তু <span class="m">x ≥ 0</span> অর্ধবৃত্ত ফাংশন নয় কেন?</h3>
+      <p>একই বৃত্ত <span class="m">x² + y² = 25</span>-কে ওপরের অর্ধেক (<span class="m">y ≥ 0</span>) কাটলে ফাংশন হয়, কিন্তু ডানের অর্ধেক (<span class="m">x ≥ 0</span>) কাটলে ফাংশন হয় না কেন? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: y ≥ 0 অর্ধবৃত্তে উল্লম্ব রেখা সর্বোচ্চ ১ বিন্দুতে কাটে, কিন্তু x ≥ 0 অর্ধবৃত্তে ডানদিকে উল্লম্ব রেখা ২ বিন্দুতে (+y ও −y) কাটে..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🏆</div>
+      <div><b>ফাইনাল মিশন:</b> পাঠ ৭-এ থাকছে ⚡ ৩-মিনিট বেসিক চেক, বোর্ডের ফাঁদ-শিকারি ম্যাচিং, অনুশীলনী ১.১ ও ১.২-এর সব বোর্ড MCQ ও সৃজনশীল!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l6',
+  title: 'ফাংশন ও বৃত্তের লেখচিত্র এবং উল্লম্ব রেখা পরীক্ষা',
+  tag: 'উচ্চতর গণিত · অধ্যায় ১ · পাঠ ৬',
+  color: '#7c3aed',
+  maxStars: 5,
+  prev: { href: 'lesson-05-one-one-onto-inverse.html', label: 'পাঠ ৫: এক-এক, সার্বিক ও বিপরীত ফাংশন' },
+  next: { href: 'lesson-07-practice.html', label: 'পাঠ ৭: অনুশীলনী ১.১–১.২ ও বোর্ড সৃজনশীল' }
+});
+
+L.$('#predBox6').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox6').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb6');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! x = 3 (≥ 0) বসালে y² = 16 ⇒ y = +4 ও −4 দুটি মান! তাই এটি ফাংশন নয়!'
+      : '💡 x ≥ 0 অর্ধবৃত্তটি Y-অক্ষের ডানে থাকে; ফলে x = 3-এ উল্লম্ব রেখা (3, 4) ও (3, −4) দুই বিন্দুতে কাটে—তাই ফাংশন নয়!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#grSvg'), slK = L.$('#slK'), vK = L.$('#vK'), out = L.$('#grOut');
+const m6 = L.mission(L.$('#mission6'), {
+  title: '🎯 ল্যাব মিশন: উল্লম্ব রেখা স্ক্যানার দিয়ে ৪ গ্রাফ পরীক্ষা করো',
+  key: 'l6-mission',
+  starLabel: 'উল্লম্ব রেখা পরীক্ষা আয়ত্ত!',
+  goals: [
+    { id: 'para', text: 'পরাবৃত্ত y = x² − 4x − 1-এ শীর্ষবিন্দু (x = 2) স্ক্যান করো' },
+    { id: 'circ', text: 'বৃত্ত x² + y² = 16-এ ২টি লাল ছেদবিন্দু (ফাংশন নয়!) ধরো' },
+    { id: 'semi', text: 'অর্ধবৃত্ত x² + y² = 25 (x ≥ 0)-এ x = 3 বসিয়ে (3, ±4) দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+let curG = 'line';
+function drawGr(){
+  const k = +slK.value;
+  vK.textContent = k;
+  if (curG === 'para' && k === 2) m6.done('para');
+  if (curG === 'circ' && Math.abs(k) < 4) m6.done('circ');
+  if (curG === 'semi' && k === 3) m6.done('semi');
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 280, rx: 14, fill: '#f8fafc' }, svg);
+
+  const cx = 260, cy = 145, sc = 20;
+  // Grid
+  for (let i = -7; i <= 7; i++) {
+    el('line', { x1: cx + i*sc, y1: 16, x2: cx + i*sc, y2: 268, stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+    if (Math.abs(i) <= 6) el('line', { x1: 100, y1: cy - i*sc, x2: 420, y2: cy - i*sc, stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+  }
+  // Axes
+  el('line', { x1: 100, y1: cy, x2: 424, y2: cy, stroke: '#0f172a', 'stroke-width': 2 }, svg);
+  el('line', { x1: cx, y1: 16, x2: cx, y2: 268, stroke: '#0f172a', 'stroke-width': 2 }, svg);
+
+  const X = x => cx + x * sc, Y = y => cy - y * sc;
+
+  // Draw graph curve
+  const hits = [];
+  if (curG === 'line') {
+    el('line', { x1: X(-2.6), y1: Y(3*(-2.6)+2), x2: X(1.4), y2: Y(3*1.4+2), stroke: '#7c3aed', 'stroke-width': 3 }, svg);
+    const y = 3 * k + 2;
+    if (y >= -6.2 && y <= 6.2) hits.push(y);
+  } else if (curG === 'para') {
+    const pts = [];
+    for (let x = -1.3; x <= 5.3; x += 0.1) {
+      const y = x*x - 4*x - 1;
+      if (y <= 6.2 && y >= -6) pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+    }
+    el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#7c3aed', 'stroke-width': 3 }, svg);
+    const y = k*k - 4*k - 1;
+    if (y <= 6.2 && y >= -6) hits.push(y);
+  } else if (curG === 'circ') {
+    el('circle', { cx, cy, r: 4 * sc, fill: 'rgba(124,58,237,0.08)', stroke: '#7c3aed', 'stroke-width': 3 }, svg);
+    if (Math.abs(k) < 4) {
+      const r = Math.sqrt(16 - k*k);
+      hits.push(r, -r);
+    } else if (Math.abs(k) === 4) hits.push(0);
+  } else {
+    // Right semicircle x^2 + y^2 = 25, x >= 0
+    const R = 5 * sc;
+    el('path', { d: `M ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${cx} ${cy + R}`, fill: 'rgba(124,58,237,0.08)', stroke: '#7c3aed', 'stroke-width': 3 }, svg);
+    if (k >= 0 && k < 5) {
+      const r = Math.sqrt(25 - k*k);
+      hits.push(r, -r);
+    } else if (k === 5) hits.push(0);
+  }
+
+  // Vertical scan line x = k
+  const bad = hits.length >= 2;
+  el('line', { x1: X(k), y1: 18, x2: X(k), y2: 266, stroke: bad ? '#dc2626' : '#059669', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, svg);
+  hits.forEach(hy => {
+    el('circle', { cx: X(k), cy: Y(hy), r: 6, fill: bad ? '#dc2626' : '#059669', stroke: '#fff', 'stroke-width': 2 }, svg);
+  });
+
+  // Right status card
+  el('rect', { x: 444, y: 36, width: 216, height: 204, rx: 14, fill: '#fff', stroke: bad ? '#fca5a5' : '#86efac', 'stroke-width': 2 }, svg);
+  const verdict = (curG === 'line' || curG === 'para') ? '✅ ফাংশন (সর্বোচ্চ ১ ছেদ)' : '❌ ফাংশন নয় (২ ছেদ!)';
+  const rows = [
+    { t: `উল্লম্ব রেখা: x = ${k}`, c: '#334155', b: true, y: 68 },
+    { t: `বর্তমান ছেদবিন্দু: ${hits.length}টি`, c: bad ? '#dc2626' : '#059669', b: true, y: 102 },
+    { t: hits.length ? hits.map(v => `(${k}, ${v.toFixed(1)})`).join(', ') : '(কোনো ছেদ নেই)', c: '#475569', y: 132 },
+    { t: verdict, c: (curG === 'line' || curG === 'para') ? '#047857' : '#dc2626', b: true, y: 182 }
+  ];
+  rows.forEach(r => {
+    const t = el('text', { x: 458, y: r.y, 'font-size': 13.5, 'font-weight': r.b ? 700 : 600, fill: r.c }, svg);
+    t.textContent = r.t;
+  });
+
+  out.innerHTML = hits.length >= 2
+    ? `⚠️ <b>x = ${k}-এ ২টি ছেদবিন্দু:</b> ${hits.map(v => `(${k}, ${v.toFixed(2)})`).join(' ও ')} ⇒ <b>ফাংশন নয়!</b>`
+    : `x = ${k}-এ ছেদবিন্দু ${hits.length}টি ${hits.length ? `(${k}, ${hits[0].toFixed(2)})` : ''} — ${verdict}`;
+}
+
+L.$('#grTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#grTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curG = b.dataset.g;
+  L.pop();
+  drawGr();
+});
+slK.addEventListener('input', drawGr);
+drawGr();
+
+L.sort(L.$('#sort6'), {
+  buckets: [
+    { id: 'fn', label: '✅ ফাংশন (≤ ১ ছেদ)' },
+    { id: 'nofn', label: '❌ ফাংশন নয় (≥ ২ ছেদ)' }
+  ],
+  items: [
+    ['S = {(x, y) : 2x − y + 5 = 0} (প্র. ৯-ক)', 'fn', 'y = 2x + 5 ঢালু সরলরেখা ⇒ ফাংশন!', 'y-কে x-এর মাধ্যমে এককভাবে প্রকাশ করা যায়!'],
+    ['S = {(x, y) : x = −2} (প্র. ৯-ঘ)', 'nofn', 'x = −2 নিজেই একটি উল্লম্ব রেখা—অসংখ্য y মান ⇒ ফাংশন নয়!', 'x = −2-এ y যেকোনো মান হতে পারে!'],
+    ['S = {(x, y) : x² + y² = 25} (প্র. ১০-ক)', 'nofn', 'কেন্দ্র (0,0), ব্যাসার্ধ 5 বৃত্ত—উল্লম্ব রেখা ২ বিন্দুতে কাটে ⇒ ফাংশন নয়!', 'বৃত্তের প্রতিটি x ∈ (−5, 5)-এর জন্য ২টি y!'],
+    ['S = {(x, y) : x² + y = 9} (প্র. ১০-খ)', 'fn', 'y = 9 − x² পরাবৃত্ত ⇒ প্রতিটি x-এর একটিই y ⇒ ফাংশন!', 'y = 9 − x² লিখে দেখো—একই x-এর কি দুটি y আছে?'],
+    ['S = {(x, y) : 3x + y = 4} (প্র. ৯-গ)', 'fn', 'y = −3x + 4 সরলরেখা ⇒ ফাংশন!', 'সরলরৈখিক সমীকরণে y-এর সহগ অশূন্য!'],
+    ['S = {(x, y) : x² + y² = 25, x ≥ 0} (MCQ ২)', 'nofn', 'Y-অক্ষের ডানের অর্ধবৃত্তে (3,4) ও (3,−4) আছে ⇒ ফাংশন নয়!', 'x = 3-এ y-এর দুটি মান (+4 ও −4)!']
+  ],
+  key: 'l6-sort',
+  starLabel: 'লেখচিত্র ফাংশন বাছাই জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> উদাহরণ ৩৫: <span class="m">x² + y² = 16</span> বৃত্তের ব্যাসার্ধ কত একক?',
+    ans: 4,
+    hint: 'r² = 16 ⇒ r = √16।',
+    exp: 'ব্যাসার্ধ r = 4 একক (কেন্দ্র (0, 0))!'
+  },
+  {
+    q: '<b>২.</b> নমুনা প্রশ্ন ৩ (পৃ. ৩৭): <span class="m">F(x) = −√(x − 4) = −2</span> হলে <span class="m">x</span>-এর মান কত?',
+    ans: 8,
+    hint: '√(x − 4) = 2 ⇒ x − 4 = 4 ⇒ x = 8!',
+    exp: 'x = 8!'
+  },
+  {
+    q: '<b>৩.</b> <span class="m">y = x² − 4x − 1</span> পরাবৃত্তের সর্বনিম্ন মান (<span class="m">x = 2</span>-এ <span class="m">y</span>-এর মান) কত? (পৃ. ৩২)',
+    ans: -5,
+    hint: '2² − 4(2) − 1 = 4 − 8 − 1।',
+    exp: 'সর্বনিম্ন মান y = −5 (শীর্ষবিন্দু (2, −5))!'
+  }
+], 'solve', 'লেখচিত্র ও বৃত্ত দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'অনুশীলনী ১.২ প্রশ্ন ২ (পৃ. ৩৫): <span class="m">S = {(x, y) : x² + y² − 25 = 0 এবং x ≥ 0}</span> হলে— (i) অন্বয়টি ফাংশন নয়, (ii) লেখচিত্রটি একটি অর্ধবৃত্ত, (iii) লেখচিত্রটি X-অক্ষের ওপরের অর্ধতলে থাকবে। কোনটি সঠিক?',
+    ['i ও ii', 'i ও iii', 'ii ও iii', 'i, ii ও iii'],
+    'সঠিক! x ≥ 0 থাকায় অর্ধবৃত্তটি Y-অক্ষের ডান অর্ধতলে (X-অক্ষের ওপর নয়!), তাই (i) ও (ii) সঠিক!',
+    'x ≥ 0 মানে কি X-অক্ষের ওপরে, নাকি Y-অক্ষের ডানে?'
+  ],
+  [
+    '<span class="m">(x − 3)² + (y + 2)² = 25</span> বৃত্তের কেন্দ্র ও ব্যাসার্ধ কত? (পৃ. ৩২)',
+    ['কেন্দ্র (3, −2), ব্যাসার্ধ 5', 'কেন্দ্র (−3, 2), ব্যাসার্ধ 5', 'কেন্দ্র (3, −2), ব্যাসার্ধ 25', 'কেন্দ্র (0, 0), ব্যাসার্ধ 5'],
+    'সঠিক! (x − p)² + (y − q)² = r²-এর সাথে তুলনা করে p = 3, q = −2, r = √25 = 5!',
+    '(y + 2)² = (y − (−2))² এবং r² = 25!'
+  ],
+  [
+    'অনুশীলনী ১.২ প্রশ্ন ৯: নিচের কোন সরলরেখাটি <b>ফাংশন নয়</b>?',
+    ['x = −2', '2x − y + 5 = 0', 'x + y = 1', '3x + y = 4'],
+    'সঠিক! x = −2 একটি উল্লম্ব (Y-অক্ষের সমান্তরাল) রেখা—এখানে x = −2-এর জন্য y-এর অসংখ্য মান আছে!',
+    'কোন সমীকরণটিতে y-ই নেই (খাড়া উল্লম্ব রেখা)?'
+  ]
+], 'quiz', 'লেখচিত্র ও উল্লম্ব পরীক্ষা কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'উল্লম্ব রেখা ১ বিন্দু বনাম ২ বিন্দুতে ছেদ করার বিষয়টি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! <span class="m">y ≥ 0</span> অর্ধবৃত্তে প্রতিটি <span class="m">x</span>-এর জন্য শুধু ধনাত্মক <span class="m">+y</span> (১টি ছেদ ⇒ ফাংশন ✓), কিন্তু <span class="m">x ≥ 0</span> অর্ধবৃত্তে একই <span class="m">x</span>-এ <span class="m">+y</span> ও <span class="m">−y</span> (২টি ছেদ ⇒ ফাংশন নয় ✗)!';
+  L.good();
+  L.win('l6-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>

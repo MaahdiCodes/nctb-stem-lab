@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: এক-এক, সার্বিক ও বিপরীত ফাংশন (f⁻¹) — উচ্চতর গণিত অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .mbtn {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #334155; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) {
+    background: #ede9fe; border-color: #7c3aed; color: #5b21b6;
+  }
+  .out-bar {
+    background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 14px;
+    padding: 12px 15px; text-align: center; font: 700 15px/1.6 'Fredoka', 'Hind Siliguri', sans-serif; color: #4c1d95; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="coach">
+      <div class="coach-av">🪞</div>
+      <div><b>উচ্চতর গণিত কোচ:</b> বোর্ড পরীক্ষার সৃজনশীল (খ) ও (গ)-তে সবচেয়ে বেশি আসে তিনটি প্রশ্ন: “এক-এক কিনা দেখাও”, “সার্বিক কিনা যাচাই করো” আর “বিপরীত ফাংশন <span class="m">f⁻¹(x)</span> নির্ণয় করো”! আজ তীরচিত্র আর <span class="m">y = x</span> আয়নায় সব একদম পরিষ্কার করে নেব!</div>
+    </div>
+
+    <h2>১. এক-এক (One-One), সার্বিক (Onto) ও বিপরীত ফাংশন (পৃ. ২৪, ২৮–৩০, ৩৪)</h2>
+    <div class="callout">
+      ১. <b>এক-এক ফাংশন (One-One / Injective):</b> ডোমেনের ভিন্ন উপাদানের প্রতিবিম্ব সর্বদা ভিন্ন! প্রমাণের কৌশল: <b><span class="m">f(x₁) = f(x₂)</span> ধরে প্রমাণ করো <span class="m">x₁ = x₂</span></b>! (যেমন <span class="m">f(x) = 3x + 5</span> এক-এক; কিন্তু <span class="m">F(x) = x²</span> এক-এক নয় কারণ <span class="m">F(−1) = F(1) = 1</span>!)<br>
+      ২. <b>সার্বিক ফাংশন (Onto / Surjective):</b> কোডোমেন <span class="m">B</span>-এর কোনো উপাদান খালি থাকবে না—অর্থাৎ <b>কোডোমেন = রেঞ্জ</b> (<span class="m">∀ y ∈ B, ∃ x ∈ A</span> যেন <span class="m">f(x) = y</span>)!<br>
+      ৩. <b>বিপরীত ফাংশন (<span class="m">f⁻¹</span>):</b> কোনো ফাংশন <b>এক-এক এবং সার্বিক উভয়ই (Bijective)</b> হলেই কেবল তার বিপরীত অন্বয় <span class="m">f⁻¹</span> একটি ফাংশন হয়! আর <span class="m">f</span> ও <span class="m">f⁻¹</span>-এর লেখচিত্র সর্বদা <b><span class="m">y = x</span> রেখার সাপেক্ষে আয়নার প্রতিবিম্ব</b>!
+    </div>
+
+    <div class="callout" id="predBox5">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো:</b> <span class="m">f : R → R, f(x) = x²</span> ফাংশনটির বিপরীত অন্বয় <span class="m">f⁻¹</span> কি একটি ফাংশন হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">হ্যাঁ, সব ফাংশনেরই বিপরীত ফাংশন আছে</button>
+        <button class="pred-btn" data-ok="1" type="button">না! কারণ f(−1) = f(1) = 1 হওয়ায় f এক-এক নয়</button>
+        <button class="pred-btn" data-ok="0" type="button">হ্যাঁ, f⁻¹(x) = x</button>
+      </div>
+      <div id="predFb5" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. লাইভ ল্যাব: এক-এক / সার্বিক ক্লাসিফায়ার ও <span class="m">f⁻¹</span> আয়না (পৃ. ২৪, ২৯)</h2>
+    <p>পৃষ্ঠা ২৪-এর তিনটি তীরচিত্র ও পৃষ্ঠা ২৯-এর <span class="m">f(x) = 3x + 1</span> বনাম <span class="m">f⁻¹(x) = (x − 1)/3</span> আয়না-লেখচিত্র ট্যাব বদলে পরীক্ষা করো!</p>
+
+    <div class="mode-bar" id="biTabs">
+      <button class="mbtn on" data-m="oneonly" type="button">🎯 শুধু এক-এক (সার্বিক নয়)</button>
+      <button class="mbtn" data-m="ontoonly" type="button">🌊 শুধু সার্বিক (এক-এক নয়)</button>
+      <button class="mbtn" data-m="bij" type="button">🏆 এক-এক ও সার্বিক (f⁻¹ আছে!)</button>
+      <button class="mbtn" data-m="mirror" type="button">🪞 y = x আয়নায় f ও f⁻¹ (উদা. ৩৩)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="biSvg" viewBox="0 0 680 260" width="100%" aria-label="এক-এক, সার্বিক ও বিপরীত ফাংশন ল্যাব"></svg>
+    </div>
+
+    <div class="out-bar" id="biOut">a→1, b→2, c→4: ভিন্ন ইনপুট ⇒ ভিন্ন আউটপুট (এক-এক ✓), কিন্তু 3 খালি থাকায় সার্বিক নয় (✗)!</div>
+    <div id="mission5" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>৩. ভগ্নাংশ ফাংশনের <span class="m">f⁻¹(x)</span> বের করার ৩-ধাপ ও ছন্দ (উদা. ৩৬, পৃ. ৩৪)</h2>
+    <div class="mn">🎵 <b>বিপরীত ফাংশনের ছন্দ:</b> "ধরো <code>y = f(x)</code>, পক্ষান্তরে <code>x</code>-কে একা করো;<br>শেষে <code>y</code>-এর ঘরে <code>x</code> বসালেই <code>f⁻¹(x)</code> ধরো!"</div>
+    <ul>
+      <li><b>উদাহরণ ৩৬ (পৃ. ৩৩–৩৪):</b> <span class="m">f(x) = (2x − 1)/(2x + 3)</span> ⇒ <span class="m">y(2x + 3) = 2x − 1 ⇒ 2x(y − 1) = −(1 + 3y) ⇒ x = (1 + 3y) / {2(1 − y)} ⇒ <b>f⁻¹(x) = (1 + 3x) / {2(1 − x)}</b></span>!</li>
+      <li><b>অংশ (গ):</b> <span class="m">2f⁻¹(x) = x ⇒ (1 + 3x)/(1 − x) = x ⇒ x² + 2x + 1 = 0 ⇒ (x + 1)² = 0 ⇒ <b>x = −1</b></span>!</li>
+    </ul>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 <span class="m">f⁻¹(2)</span> বের করতে কি সবসময় পুরো <span class="m">f⁻¹(x)</span> বের করতে হয়? (উদা. ৩২)</div><div class="back"><b>না! শর্টকাট:</b> ধরি <span class="m">f⁻¹(2) = a ⇔ f(a) = 2</span>! সরাসরি <span class="m">a/(a−2) = 2 ⇒ a = 4</span> — ২ লাইনেই শেষ!</div></div>
+      <div class="flip"><div class="front">🃏 <span class="m">f(x) = ax + b</span> (<span class="m">a ≠ 0</span>)-এর বিপরীত ফাংশন কী?</div><div class="back"><b><span class="m">f⁻¹(x) = (x − b) / a</span></b> — যেমন <span class="m">f(x) = 3x + 3 ⇒ f⁻¹(x) = (x − 3)/3</span> (অনু. ১.২ প্র. ১২)!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: ফাংশন ও তার বিপরীত <span class="m">f⁻¹(x)</span> জোড়া মেলাও!</h2>
+    <div id="match5"></div>
+  </section>
+
+  <section class="card">
+    <h2>৪. হাতে-কলমে সমাধান (উদাহরণ ৩২, ৩৬ ও অনুশীলনী ১.২ প্রশ্ন ৮, ১২)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>৫. দ্রুত কুইজ: এক-এক, সার্বিক ও বিপরীত ফাংশন</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="card">
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: এনক্রিপশন (Encryption) ও ডিক্রিপশন = <span class="m">f</span> ও <span class="m">f⁻¹</span>!</summary>
+      <div class="bridge-body">
+        <p>তুমি হোয়াটসঅ্যাপে যে মেসেজ পাঠাও, তা এনক্রিপশন ফাংশন <span class="m">f(message)</span> দিয়ে গোপন কোডে রূপান্তরিত হয়, আর বন্ধুর ফোনে তার বিপরীত ফাংশন <span class="m">f⁻¹(code)</span> দিয়ে আসল মেসেজ ফিরে আসে! ফাংশনটি <b>এক-এক (bijective)</b> না হলে দুটি ভিন্ন মেসেজের একই কোড তৈরি হয়ে ডিক্রিপশন অসম্ভব হয়ে যেত!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান চ্যালেঞ্জ: <span class="m">f⁻¹</span> ফাংশন হতে হলে <span class="m">f</span>-কে কেন এক-এক হতেই হবে?</h3>
+      <p>এক-এক না এমন কোনো ফাংশনের (যেমন <span class="m">a → 1, b → 1</span>) তীরগুলো উল্টে দিলে কী সমস্যা হয়? এক লাইনে বোঝাও:</p>
+      <textarea id="teachIn" rows="2" placeholder="যেমন: তীর উল্টে দিলে 1 থেকে a এবং b দুই দিকে দুটি তীর বের হবে, ফলে বিপরীত অন্বয়টি আর ফাংশন থাকবে না..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+      </div>
+      <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">📉</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৬-এ সরলরেখা, পরাবৃত্ত আর বৃত্তের গ্রাফে <b>উল্লম্ব রেখা (Vertical Line Test)</b> চালিয়ে চোখ দেখেই চিনে নেব কোন লেখচিত্র ফাংশন আর কোনটি নয়!</div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'এক-এক, সার্বিক ও বিপরীত ফাংশন (f⁻¹)',
+  tag: 'উচ্চতর গণিত · অধ্যায় ১ · পাঠ ৫',
+  color: '#7c3aed',
+  maxStars: 5,
+  prev: { href: 'lesson-04-relations-functions-domain.html', label: 'পাঠ ৪: অন্বয়, ফাংশন ও ডোমেন' },
+  next: { href: 'lesson-06-graphs-line-test.html', label: 'পাঠ ৬: লেখচিত্র ও উল্লম্ব রেখা পরীক্ষা' }
+});
+
+L.$('#predBox5').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox5').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb5');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! f(−1) = 1 এবং f(1) = 1, তাই উল্টে দিলে 1-এর দুটি প্রতিবিম্ব (−1 ও +1) হয়ে যায়—f⁻¹ ফাংশন নয়!'
+      : '💡 f(−1) = f(1) = 1 হওয়ায় f এক-এক নয়; ফলে বিপরীত অন্বয়ে (1, −1) ও (1, 1) থাকায় f⁻¹ ফাংশন হবে না!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#biSvg'), out = L.$('#biOut');
+const m5 = L.mission(L.$('#mission5'), {
+  title: '🎯 ল্যাব মিশন: এক-এক, সার্বিক ও আয়না প্রতিবিম্ব যাচাই করো',
+  key: 'l5-mission',
+  starLabel: 'এক-এক, সার্বিক ও বিপরীত ফাংশন আয়ত্ত!',
+  goals: [
+    { id: 'ontoonly', text: '"শুধু সার্বিক" ট্যাবে দুটি তীর একই বিন্দুতে মিলে যাওয়া দেখো' },
+    { id: 'bij', text: '"এক-এক ও সার্বিক" ট্যাবে বিপরীত ফাংশন f⁻¹-এর অস্তিত্ব দেখো' },
+    { id: 'mirror', text: '"y = x আয়না" ট্যাবে f(x)=3x+1 ও f⁻¹(x)=(x−1)/3 প্রতিসমতা দেখো' }
+  ]
+});
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+function drawBi(mode){
+  if (mode === 'ontoonly') m5.done('ontoonly');
+  if (mode === 'bij') m5.done('bij');
+  if (mode === 'mirror') m5.done('mirror');
+
+  svg.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 680, height: 260, rx: 14, fill: '#f8fafc' }, svg);
+
+  if (mode === 'mirror') {
+    const ox = 155, oy = 216, sc = 24;
+    // Grid & axes
+    for (let i = 0; i <= 7; i++) {
+      el('line', { x1: ox + i*sc, y1: oy - 7*sc, x2: ox + i*sc, y2: oy, stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+      el('line', { x1: ox, y1: oy - i*sc, x2: ox + 7*sc, y2: oy - i*sc, stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+    }
+    el('line', { x1: ox, y1: oy - 7.5*sc, x2: ox, y2: oy + 12, stroke: '#0f172a', 'stroke-width': 2 }, svg);
+    el('line', { x1: ox - 12, y1: oy, x2: ox + 7.5*sc, y2: oy, stroke: '#0f172a', 'stroke-width': 2 }, svg);
+    // y = x mirror line
+    el('line', { x1: ox, y1: oy, x2: ox + 7*sc, y2: oy - 7*sc, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+    const tm = el('text', { x: ox + 7*sc + 14, y: oy - 7*sc + 4, 'font-size': 13, 'font-weight': 700, fill: '#64748b' }, svg);
+    tm.textContent = 'আয়না y = x';
+
+    // f(x) = 3x + 1 on [0, 2]: (0,1) -> (2,7)
+    el('line', { x1: ox + 0*sc, y1: oy - 1*sc, x2: ox + 2*sc, y2: oy - 7*sc, stroke: '#7c3aed', 'stroke-width': 3.2 }, svg);
+    el('circle', { cx: ox, cy: oy - sc, r: 4.5, fill: '#7c3aed' }, svg);
+    el('circle', { cx: ox + 2*sc, cy: oy - 7*sc, r: 4.5, fill: '#7c3aed' }, svg);
+
+    // f^-1(x) = (x-1)/3 on [1, 7]: (1,0) -> (7,2)
+    el('line', { x1: ox + 1*sc, y1: oy - 0*sc, x2: ox + 7*sc, y2: oy - 2*sc, stroke: '#059669', 'stroke-width': 3.2 }, svg);
+    el('circle', { cx: ox + sc, cy: oy, r: 4.5, fill: '#059669' }, svg);
+    el('circle', { cx: ox + 7*sc, cy: oy - 2*sc, r: 4.5, fill: '#059669' }, svg);
+
+    // Info card on right
+    el('rect', { x: 405, y: 34, width: 252, height: 190, rx: 14, fill: '#fff', stroke: '#c4b5fd', 'stroke-width': 1.8 }, svg);
+    [
+      { t: 'উদাহরণ ৩৩ (পৃ. ২৯)', c: '#4c1d95', b: true, y: 64 },
+      { t: 'বেগুনি: f(x) = 3x + 1', c: '#7c3aed', b: true, y: 98 },
+      { t: 'বিন্দু: (0, 1) → (2, 7)', c: '#334155', y: 124 },
+      { t: 'সবুজ: f⁻¹(x) = (x − 1)/3', c: '#059669', b: true, y: 158 },
+      { t: 'বিন্দু উল্টে: (1, 0) → (7, 2)!', c: '#047857', y: 184 }
+    ].forEach(o => {
+      const tx = el('text', { x: 422, y: o.y, 'font-size': 13.5, 'font-weight': o.b ? 700 : 600, fill: o.c }, svg);
+      tx.textContent = o.t;
+    });
+    out.innerHTML = '<b>y = x আয়না প্রতিসমতা:</b> f-এর প্রতিটি (x, y) বিন্দু উল্টে গিয়ে f⁻¹-এ (y, x) হয়ে যায়!';
+    return;
+  }
+
+  // Arrow diagrams matching p.24
+  const cfg = {
+    oneonly: { left: ['a','b','c'], right: ['1','2','3','4'], arrows: [[0,0],[1,1],[2,3]], tag: 'এক-এক ✓ | সার্বিক ✗ (3 খালি!) ⇒ f⁻¹ নেই', c: '#d97706' },
+    ontoonly: { left: ['a','b','c'], right: ['1','2'], arrows: [[0,0],[1,1],[2,1]], tag: 'এক-এক ✗ (b ও c → 2!) | সার্বিক ✓ ⇒ f⁻¹ নেই', c: '#dc2626' },
+    bij: { left: ['a','b','c'], right: ['1','2','3'], arrows: [[0,1],[1,0],[2,2]], tag: 'এক-এক ✓ ও সার্বিক ✓ (Bijection!) ⇒ বিপরীত ফাংশন f⁻¹ বিদ্যমান!', c: '#059669' }
+  }[mode];
+
+  el('ellipse', { cx: 215, cy: 132, rx: 66, ry: 94, fill: '#ede9fe', stroke: '#7c3aed', 'stroke-width': 2.5 }, svg);
+  el('ellipse', { cx: 465, cy: 132, rx: 66, ry: 94, fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2.5 }, svg);
+  const tA = el('text', { x: 215, y: 26, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#6d28d9' }, svg);
+  tA.textContent = 'ডোমেন A';
+  const tB = el('text', { x: 465, y: 26, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#0369a1' }, svg);
+  tB.textContent = 'কোডোমেন B';
+
+  const posL = cfg.left.map((_, i) => 82 + i * 50);
+  const posR = cfg.right.map((_, i) => (cfg.right.length === 2 ? 105 + i * 56 : (cfg.right.length === 4 ? 72 + i * 40 : 82 + i * 50)));
+
+  cfg.arrows.forEach(([li, ri]) => {
+    el('line', { x1: 236, y1: posL[li], x2: 438, y2: posR[ri], stroke: cfg.c, 'stroke-width': 2.6 }, svg);
+    el('circle', { cx: 440, cy: posR[ri], r: 4.5, fill: cfg.c }, svg);
+  });
+  cfg.left.forEach((txt, i) => {
+    const t = el('text', { x: 215, y: posL[i] + 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#1e293b' }, svg);
+    t.textContent = txt;
+  });
+  cfg.right.forEach((txt, i) => {
+    const t = el('text', { x: 465, y: posR[i] + 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#1e293b' }, svg);
+    t.textContent = txt;
+  });
+
+  out.innerHTML = `<b style="color:${cfg.c}">${cfg.tag}</b>`;
+}
+
+L.$('#biTabs').addEventListener('click', e => {
+  const b = e.target.closest('.mbtn');
+  if (!b) return;
+  L.$('#biTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  drawBi(b.dataset.m);
+});
+drawBi('oneonly');
+
+L.match(L.$('#match5'), {
+  pairs: [
+    ['f(x) = x + 5 (উদাহরণ ৩৪)', 'f⁻¹(x) = x − 5'],
+    ['f(x) = 3x + 3 (অনু. ১.২ প্র. ১২)', 'f⁻¹(x) = (x − 3) / 3'],
+    ['f(x) = x³ (অনু. ১.২ প্র. ৬)', 'f⁻¹(x) = ∛x'],
+    ['f(x) = 5x − 4 (অনু. ১.২ প্র. ৮-খ)', 'f⁻¹(x) = (x + 4) / 5']
+  ],
+  key: 'l5-match',
+  starLabel: 'বিপরীত ফাংশন ম্যাচিং জয়!'
+});
+
+L.solve(L.$('#solveBox'), [
+  {
+    q: '<b>১.</b> উদাহরণ ৩২(খ): <span class="m">f(x) = x / (x − 2)</span> (<span class="m">x ≠ 2</span>) হলে <span class="m">f⁻¹(2)</span>-এর মান কত?',
+    ans: 4,
+    hint: 'ধরি f⁻¹(2) = a ⇒ f(a) = 2 ⇒ a / (a − 2) = 2 ⇒ a = 2a − 4।',
+    exp: 'a = 4 ⇒ f⁻¹(2) = 4!'
+  },
+  {
+    q: '<b>২.</b> অনুশীলনী ১.২ প্রশ্ন ১২(ক): <span class="m">g(x) = (x − 3) / 3</span> হলে <span class="m">g⁻¹(−3)</span>-এর মান কত?',
+    ans: -6,
+    hint: 'ধরি g⁻¹(−3) = a ⇒ (a − 3) / 3 = −3 ⇒ a − 3 = −9।',
+    exp: 'a = −9 + 3 = −6 (অথবা g⁻¹(x) = f(x) = 3x + 3 ⇒ 3(−3) + 3 = −6)!'
+  },
+  {
+    q: '<b>৩.</b> উদাহরণ ৩৬(গ): <span class="m">f(x) = (2x − 1)/(2x + 3)</span> এবং <span class="m">2f⁻¹(x) = x</span> হলে <span class="m">x</span>-এর মান কত?',
+    ans: -1,
+    hint: 'f⁻¹(x) = (1 + 3x)/{2(1 − x)} ⇒ 2f⁻¹(x) = (1+3x)/(1−x) = x ⇒ x² + 2x + 1 = 0।',
+    exp: '(x + 1)² = 0 ⇒ x = −1!'
+  }
+], 'solve', 'বিপরীত ফাংশন গণনা দক্ষতা!');
+
+L.quiz(L.$('#quizBox'), [
+  [
+    'কোনো ফাংশন <span class="m">f : A → B</span>-কে <b>সার্বিক ফাংশন (Onto)</b> বলা হয় যখন— (পৃ. ২৯)',
+    ['কোডোমেন B = রেঞ্জ f', 'ডোমেন A = কোডোমেন B', 'f(x₁) = f(x₂)', 'রেঞ্জ f = ∅'],
+    'সঠিক! কোডোমেন B-এর প্রতিটি উপাদানেরই প্রাক-প্রতিবিম্ব থাকলে (B = রেঞ্জ f) তাকে সার্বিক ফাংশন বলে!',
+    'সংজ্ঞা ১১ মনে করো—কোডোমেনে কোনো খালি উপাদান না থাকার অর্থ কী?'
+  ],
+  [
+    '<span class="m">f : {1, 2, 3, 4} → R</span> যেখানে <span class="m">f(x) = 2x + 1</span>। এই ফাংশনটি কেমন? (পৃ. ৩০ কাজ চ)',
+    ['এক-এক কিন্তু সার্বিক নয়', 'এক-এক এবং সার্বিক উভয়ই', 'সার্বিক কিন্তু এক-এক নয়', 'এক-এক বা সার্বিক কোনোটিই নয়'],
+    'সঠিক! এর রেঞ্জ মাত্র {3, 5, 7, 9} যা বিশাল কোডোমেন R-এর সমান নয়—তাই এক-এক কিন্তু সার্বিক নয়!',
+    'কোডোমেন হলো সকল বাস্তব সংখ্যা R, আর রেঞ্জে মাত্র ৪টি সংখ্যা—তাই কি সার্বিক হবে?'
+  ],
+  [
+    '<span class="m">f : R → R, f(x) = x³ + 5</span>-এর বিপরীত ফাংশন <span class="m">f⁻¹(x)</span> কোনটি? (অনু. ১.২ প্র. ৮-ক)',
+    ['(x − 5)^(1/3)', '(x + 5)^(1/3)', 'x³ − 5', '(x − 5)³'],
+    'সঠিক! y = x³ + 5 ⇒ x³ = y − 5 ⇒ x = (y − 5)^(1/3) ⇒ f⁻¹(x) = (x − 5)^(1/3)!',
+    'y = x³ + 5 থেকে x বের করে চলক বদলে দাও!'
+  ]
+], 'quiz', 'এক-এক ও বিপরীত ফাংশন কুইজ!');
+
+L.$('#teachBtn').addEventListener('click', () => {
+  const txt = L.$('#teachIn').value.trim();
+  const out = L.$('#teachOut');
+  if (txt.length < 15) {
+    out.textContent = 'তীর উল্টে দিলে একই উপাদানের দুটি প্রতিবিম্ব তৈরি হওয়ার কথাটি লেখো!';
+    L.bad();
+    return;
+  }
+  out.innerHTML = '🌟 নিখুঁত! এক-এক না হলে দুটি ভিন্ন ইনপুট একই আউটপুটে যায়; তখন তীর উল্টে দিলে সেই আউটপুট থেকে দুটি ভিন্ন তীর বের হয়—যা ফাংশনের সংজ্ঞা ভঙ্গ করে!';
+  L.good();
+  L.win('l5-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+});
+</script>
+</body>
+</html>
