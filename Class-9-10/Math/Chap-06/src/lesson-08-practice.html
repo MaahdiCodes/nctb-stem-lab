@@ -18,7 +18,7 @@
     transition: transform 0.15s, border-color 0.15s, background 0.15s;
   }
   .fcard:hover { transform: translateY(-2px); border-color: #0284c7; }
-  .fcard.flip { background: #f0f9ff; border-color: #0284c7; }
+  .fcard.flipped { background: #f0f9ff; border-color: #0284c7; }
   .fcard b { font-size: 0.94rem; color: var(--ink); }
   .fcard small { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 </style>
@@ -27,10 +27,17 @@
 <main>
 
 <section>
-  <span class="step-badge">⚡ পাতা ১ · পরীক্ষার আগে ৩-মিনিট বেসিক চেক</span>
+  <span class="step-badge">⚡ পাতা ১ · পরীক্ষার আগে ৩-মিনিট বেসিক চেক ও বোর্ড ফাঁদ ওয়ার্ম-আপ</span>
+  <div class="coach">
+    <div class="coach-av">🏆</div>
+    <div><b>বোর্ড কোচ বলছে:</b> উপপাদ্য ১ থেকে ১৫ আর ইউক্লিডের স্বীকার্য — সব ৭টি পাঠ তুমি দারুণভাবে শেষ করেছ! এবার ⚡ ৩-মিনিট বেসিক চেক ও বোর্ড ফাঁদ ক্যাচার দিয়ে ঝালাই সেরে নাও, তারপর সব সরকারি MCQ ও সৃজনশীল জয় করো!</div>
+  </div>
   <h2>অধ্যায় ৬-এর ১০টি মাস্টার পয়েন্ট ঝালাই করো!</h2>
   <p>বোর্ড পরীক্ষার আগে রেখা, কোণ ও ত্রিভুজের প্রতিটি উপপাদ্য নিজের মনে যাচাই করে টিক দাও:</p>
   <div id="rapidBox"></div>
+
+  <h3 style="margin-top:18px">🎯 বোর্ড ফাঁদ ক্যাচার (জোড়া মেলাও)</h3>
+  <div id="trapMatch"></div>
 </section>
 
 <section>
@@ -98,6 +105,20 @@
 
   <h3 style="margin-top:20px">🃏 ১২টি রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h3>
   <div class="flash-grid" id="flashGrid"></div>
+
+  <div class="teach" style="margin-top:18px">
+    <h3>🏅 অধ্যায় ৬ মাস্টারি শপথ</h3>
+    <p>সব বেসিক চেক, সরকারি MCQ, সৃজনশীল প্রমাণ আর ফ্ল্যাশকার্ড ঝালাই শেষ? নিচের বোতামে চাপ দিয়ে অধ্যায় ৬-এর চূড়ান্ত তারা জিতে নাও!</p>
+    <button id="certBtn">🏆 অধ্যায় ৬ মাস্টার ব্যাজ আনলক করো</button>
+    <div id="certOut" hidden>
+      <p><b>অভিনন্দন!</b> রেখা, কোণ ও ত্রিভুজ (উপপাদ্য ১–১৫)-এ তোমার জ্যামিতিক যুক্তি এখন ১০০% অপ্রতিরোধ্য!</p>
+    </div>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🎉</div>
+    <div><b>সাবাশ জ্যামিতিবিদ!</b> সমান্তরাল কোণ, সর্বসমতা, অসমতা ও মধ্যবিন্দু উপপাদ্য এখন তোমার হাতের মুঠোয়। অধ্যায় তালিকায় ফিরে পরের অধ্যায় বেছে নাও!</div>
+  </div>
 </section>
 
 </main>
@@ -107,7 +128,7 @@ L.init({
   title: 'অনুশীলনী ৬.৩ ও বোর্ড সৃজনশীল প্রস্তুতি',
   tag: 'সাধারণ গণিত অধ্যায় ৬ · বোর্ড প্রস্তুতি (পৃ. ১৩২–১৩৫)',
   color: '#ea580c',
-  maxStars: 3,
+  maxStars: 4,
   next: 'index.html'
 });
 
@@ -123,6 +144,17 @@ L.rapidCheck(document.getElementById('rapidBox'), [
   '<b>মধ্যবিন্দু ও পিথাগোরাস (উপ. ১৪–১৫):</b> DE || BC ও DE = ½BC; সমকোণী ত্রিভুজে অতিভুজ² = লম্ব² + ভূমি²।',
   '<b>বোর্ড স্পেশাল:</b> সমকোণী অতিভুজের মধ্যমা AD = ½BC; অন্তঃসমদ্বিখণ্ডক কোণ ∠BOC = 90° + ½∠A; AB + AC > 2AD।'
 ], '⚡ পরীক্ষার আগে ৩-মিনিট ফাউন্ডেশন চেক (অধ্যায় ৬: রেখা, কোণ ও ত্রিভুজ)');
+
+L.match(document.getElementById('trapMatch'), {
+  pairs: [
+    ['125° কোণটি কী ধরনের কোণ?', 'স্থূলকোণ (প্রবৃদ্ধ হতে > 180°)'],
+    ['3, 4, 7 বাহু দিয়ে ত্রিভুজ', 'অসম্ভব (3 + 4 = 7, বড় নয়)'],
+    ['তিন কোণ সমান (AAA)', 'সদৃশ — সর্বসম নয়!'],
+    ['অন্তঃসমদ্বিখণ্ডক কোণ ∠BOC', '90° + ½∠A'],
+    ['সমকোণী অতিভুজের মধ্যমা AD', '½BC (অতিভুজের অর্ধেক)']
+  ],
+  key: 'l8-match'
+});
 
 /* All 7 Official MCQs (Ex 6.3 Q1-3 + Sample Q1-4) + 3 Bonus */
 L.quiz(document.getElementById('mcqBox'), [
@@ -233,7 +265,7 @@ CARDS.forEach(([front, back]) => {
   let flipped = false;
   d.onclick = () => {
     flipped = !flipped;
-    d.classList.toggle('flip', flipped);
+    d.classList.toggle('flipped', flipped);
     d.innerHTML = flipped
       ? `<b class="m" style="color:#0369a1">${back}</b><small>আবার ক্লিক করো</small>`
       : `<b>${front}</b><small>ক্লিক করে উত্তর দেখো</small>`;
@@ -241,6 +273,11 @@ CARDS.forEach(([front, back]) => {
   };
   fg.append(d);
 });
+
+document.getElementById('certBtn').onclick = () => {
+  document.getElementById('certOut').hidden = false;
+  L.win('l8-cert', 'অধ্যায় ৬ মাস্টার!');
+};
 </script>
 </body>
 </html>

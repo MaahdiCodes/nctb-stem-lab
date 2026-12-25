@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1246,13 +1306,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1805,7 +1869,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1822,6 +1934,20 @@ const L = (() => {
 
 <section>
   <span class="step-badge">🔺 পাতা ১ · উপপাদ্য ৪: ত্রিভুজের তিন কোণের সমষ্টি 180° ও বহিঃস্থ কোণ ল্যাব (পৃ. ১২৪–১২৫)</span>
+  <div class="coach">
+    <div class="coach-av">🔺</div>
+    <div><b>কোচ ত্রিভুজ বলছে:</b> জ্যামিতির সবচেয়ে বিখ্যাত উপপাদ্য — ত্রিভুজের তিন কোণের সমষ্টি ঠিক <span class="m">180°</span>! চলো আগে সমবাহু ত্রিভুজের বহিঃস্থ কোণ নিয়ে একটা দারুণ বোর্ড প্রশ্ন অনুমান করি, তারপর স্লাইডারে প্রমাণটি লাইভ দেখি!</div>
+  </div>
+
+  <div class="callout" id="predBox4">
+    <b>🔮 শুরুর অনুমান:</b> একটি সমবাহু ত্রিভুজের একটি বাহুকে উভয়দিকে বর্ধিত করলে উৎপন্ন বহিঃস্থ কোণদ্বয়ের <b>বিয়োগফল</b> কত?
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="pred-btn" data-ok="1">0°</button>
+      <button class="pred-btn" data-ok="0">120°</button>
+    </div>
+    <p id="predOut4" style="margin:8px 0 0;font-weight:700" hidden></p>
+  </div>
+
   <h2>একটি সমান্তরাল রেখা <span class="m">CE || BA</span> আঁকলেই প্রমাণ শেষ!</h2>
   <p><span class="m">△ABC</span>-এর <span class="m">BC</span> বাহুকে <span class="m">D</span> পর্যন্ত বর্ধিত করে <span class="m">C</span> বিন্দু দিয়ে <b><span class="m">CE || BA</span></b> আঁকো:<br>
   • <span class="m">∠BAC = ∠ACE</span> (একান্তর কোণ) এবং <span class="m">∠ABC = ∠ECD</span> (অনুরূপ কোণ)<br>
@@ -1852,6 +1978,7 @@ const L = (() => {
 
     <div class="read-box" id="triRead"></div>
   </div>
+  <div id="m4"></div>
 </section>
 
 <section>
@@ -1872,6 +1999,22 @@ const L = (() => {
     • <b>অনুসিদ্ধান্ত ৪:</b> সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয় পরস্পর <b>পূরক</b> (<span class="m">∠A + ∠B = 90°</span>)।<br>
     • <b>অনুশীলনী ৬.৩-এর ৬:</b> ত্রিভুজের যেকোনো দুটি বহিঃস্থ কোণের সমষ্টি সর্বদা <span class="m">180°</span>-এর বেশি! (কারণ <span class="m">(180°−B) + (180°−C) = 360° − (180°−A) = 180° + A &gt; 180°</span>!)
   </div>
+
+  <h3 style="margin-top:16px">🧩 ধাপ সাজাও: সৃজনশীল ৬(গ) <span class="m">∠BOC = 90° + ½∠A</span> প্রমাণ!</h3>
+  <div id="order4"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "বহিঃস্থ কোণ = দূরের দুটির যোগ, তিন কোণে ঠিক <b>১৮০°</b>! অন্তঃসমদ্বিখণ্ডক মিললে <b>৯০° + ½∠A</b>!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 একটি ত্রিভুজে সর্বাধিক কয়টি সমকোণ বা স্থূলকোণ থাকে?</div>
+      <div class="back"><b>সর্বাধিক ১টি!</b> কারণ দুটি কোণ ≥ 90° হলেই যোগফল ≥ 180° হয়ে তৃতীয় কোণের জায়গা থাকত না।</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 <span class="m">∠A = 80°</span> হলে অন্তঃসমদ্বিখণ্ডক কোণ <span class="m">∠BOC</span> কত?</div>
+      <div class="back"><span class="m">90° + ½(80°) = 90° + 40° = <b>130°</b></span>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -1889,7 +2032,9 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ত্রিভুজ থেকেই সব বহুভুজের কোণ-সমষ্টি!</summary>
-    <p>যেকোনো <span class="m">n</span>-বাহুবিশিষ্ট বহুভুজকে একটি শীর্ষ থেকে কর্ণ টেনে <span class="m">(n − 2)</span>টি ত্রিভুজে ভাগ করা যায়! তাই চতুর্ভুজে <span class="m">2 × 180° = 360°</span>, পঞ্চভুজে <span class="m">3 × 180° = 540°</span>, আর যেকোনো উত্তল বহুভুজের সব বহিঃস্থ কোণের সমষ্টি সর্বদা <b><span class="m">360°</span></b>!</p>
+    <div class="bridge-body">
+      <p>যেকোনো <span class="m">n</span>-বাহুবিশিষ্ট বহুভুজকে একটি শীর্ষ থেকে কর্ণ টেনে <span class="m">(n − 2)</span>টি ত্রিভুজে ভাগ করা যায়! তাই চতুর্ভুজে <span class="m">2 × 180° = 360°</span>, পঞ্চভুজে <span class="m">3 × 180° = 540°</span>, আর যেকোনো উত্তল বহুভুজের সব বহিঃস্থ কোণের সমষ্টি সর্বদা <b><span class="m">360°</span></b>!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -1900,6 +2045,11 @@ const L = (() => {
       <p><b>আদর্শ ব্যাখ্যা:</b> সমবাহু ত্রিভুজের প্রতিটি অন্তঃস্থ কোণ <span class="m">60°</span>। তাই প্রতিটি বহিঃস্থ কোণ = <span class="m">180° − 60° = 120°</span>! দুটি বহিঃস্থ কোণই সমান (<span class="m">120°</span> ও <span class="m">120°</span>) হওয়ায় এদের <b>বিয়োগফল = <span class="m">120° − 120° = 0°</span></b> এবং যোগফল = <span class="m">240°</span>!</p>
     </div>
   </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🪞</div>
+    <div><b>দারুণ!</b> ত্রিভুজের কোণের সব রহস্য এখন হাতের মুঠোয়। পরের পাঠে আমরা দেখব দুটি ত্রিভুজ কখন হুবহু জমজ বা <b>সর্বসম (SAS, SSS, ASA, RHS)</b> হয়!</div>
+  </div>
 </section>
 
 </main>
@@ -1909,13 +2059,37 @@ L.init({
   title: 'ত্রিভুজের তিন কোণের সমষ্টি 180° ও বহিঃস্থ কোণ',
   tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ৪ (পৃ. ১২৩–১২৫, ১৩২–১৩৫)',
   color: '#16a34a',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-05-triangle-congruence.html'
 });
 
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = document.getElementById('predOut4');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.innerHTML = ok
+      ? '✅ একদম ঠিক! দুটি বহিঃস্থ কোণই 120° করে ⇒ বিয়োগফল 120° − 120° = 0°!'
+      : '💡 দারুণ ফাঁদে পড়েছ! সমবাহু ত্রিভুজের প্রতিটি বহিঃস্থ কোণ 120° — কিন্তু প্রশ্ন চেয়েছে এদের বিয়োগফল: 120° − 120° = 0°!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m4 = L.mission(document.getElementById('m4'), {
+  key: 'l4-mission',
+  starLabel: 'উপপাদ্য ৪ মিশন',
+  goals: [
+    '∠A = 60° ও ∠B = 60° সেট করে সমবাহু ত্রিভুজ (∠C = 60°, বহিঃস্থ 120°) বানাও',
+    '∠A + ∠B = 90° করে সমকোণী ত্রিভুজ (∠C = 90°) তৈরি করো',
+    '∠A + ∠B ≥ 130° করে দেখো বহিঃস্থ কোণ ∠ACD আরও বড় হয়'
+  ]
+});
+
 const slA = document.getElementById('slA'), slB = document.getElementById('slB');
-let tMoves = 0;
-function updTri() {
+function updTri(fromUser) {
   let a = +slA.value, b = +slB.value;
   if (a + b >= 165) { b = 165 - a; slB.value = b; }
   const c = 180 - a - b, ext = a + b;
@@ -1927,9 +2101,24 @@ function updTri() {
   document.getElementById('tE1').textContent = `x=${a}°`;
   document.getElementById('tE2').textContent = `y=${b}°`;
   document.getElementById('triRead').textContent = `বহিঃস্থ ∠ACD = x + y = ${a}° + ${b}° = ${ext}°  ·  ∠A + ∠B + ∠C = ${a}° + ${b}° + ${c}° = 180° ✓`;
+  if (fromUser) {
+    if (a === 60 && b === 60) m4.hit(0);
+    if (c === 90) m4.hit(1);
+    if (ext >= 130) m4.hit(2);
+  }
 }
-[slA, slB].forEach(s => s.oninput = () => { updTri(); tMoves++; if (tMoves >= 3) L.star('l4-lab', 'উপপাদ্য ৪ ল্যাব'); });
-updTri();
+[slA, slB].forEach(s => s.oninput = () => updTri(true));
+updTri(false);
+
+L.order(document.getElementById('order4'), {
+  items: [
+    '△ABC-এ তিন কোণের সমষ্টি: ∠A + ∠B + ∠C = 180°',
+    'উভয় পক্ষকে 2 দিয়ে ভাগ করে: ½∠B + ½∠C = 90° − ½∠A',
+    '△BOC-এ তিন কোণের সমষ্টি: ∠BOC + ½∠B + ½∠C = 180°',
+    'মান বসিয়ে: ∠BOC = 180° − (90° − ½∠A) = 90° + ½∠A ✓'
+  ],
+  key: 'l4-order'
+});
 
 L.solve(document.getElementById('solve4'), [
   {
@@ -1977,7 +2166,7 @@ L.quiz(document.getElementById('quiz4'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l4-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

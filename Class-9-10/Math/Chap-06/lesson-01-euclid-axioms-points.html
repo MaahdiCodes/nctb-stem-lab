@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1246,13 +1306,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1805,7 +1869,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1825,6 +1937,20 @@ const L = (() => {
 
 <section>
   <span class="step-badge">🌐 পাতা ১ · মাত্রা-হ্রাস ল্যাব: 3D ঘনবস্তু → 2D তল → 1D রেখা → 0D বিন্দু (পৃ. ১১১–১১৩)</span>
+  <div class="coach">
+    <div class="coach-av">🌐</div>
+    <div><b>কোচ ইউক্লিড বলছে:</b> জ্যামিতি শুরু হয় মাত্র ৪টি উপাদান দিয়ে — ঘনবস্তু, তল, রেখা আর বিন্দু! আগে সমতল নিয়ে একটা মজার অনুমান করে নাও, তারপর মাত্রা-হ্রাস মেশিনে 3D থেকে 0D-তে নেমে আসো!</div>
+  </div>
+
+  <div class="callout" id="predBox1">
+    <b>🔮 শুরুর অনুমান:</b> একই সরলরেখায় অবস্থিত নয় এমন <b>তিনটি ভিন্ন বিন্দু</b> দিয়ে কয়টি সমতল আঁকা যায়?
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="pred-btn" data-ok="1">একটি ও কেবল একটি</button>
+      <button class="pred-btn" data-ok="0">অসংখ্য সমতল</button>
+    </div>
+    <p id="predOut1" style="margin:8px 0 0;font-weight:700" hidden></p>
+  </div>
+
   <h2>একটি ইটকে চেপ্টা করতে করতে শূন্য মাত্রার বিন্দুতে পৌঁছে যাও!</h2>
   <p><b>জ্যামিতি (Geometry)</b> এসেছে গ্রিক <i>geo</i> (ভূমি) + <i>metron</i> (পরিমাপ) থেকে। গ্রিক গণিতবিদ <b>থেলিস</b> প্রথম জ্যামিতিক প্রমাণ দেন, আর খ্রিস্টপূর্ব ৩০০ অব্দে <b>ইউক্লিড</b> তাঁর ১৩ খণ্ডের কালজয়ী গ্রন্থ <b>‘Elements’</b>-এ ৪৬৫টি প্রতিজ্ঞা সাজিয়ে আধুনিক জ্যামিতির ভিত্তি গড়েন।</p>
 
@@ -1838,6 +1964,7 @@ const L = (() => {
     <svg id="dimSvg" viewBox="0 0 540 165" style="width:100%;max-width:540px;display:block;margin:0 auto"></svg>
     <p id="dimRead" style="text-align:center;font-weight:800;color:#0369a1;margin:8px 0 0"></p>
   </div>
+  <div id="m1"></div>
 </section>
 
 <section>
@@ -1859,6 +1986,22 @@ const L = (() => {
     • <b>দূরত্ব ও রুলার স্বীকার্য (৬–৮):</b> <span class="m">PQ = QP ≥ 0</span>; সংখ্যারেখায় <span class="m">P(a)</span> ও <span class="m">Q(b)</span>-এর দূরত্ব <b><span class="m">PQ = |a − b|</span></b>।<br>
     • <b>উপপাদ্যের ৪ ধাপ:</b> (১) সাধারণ নির্বচন, (২) চিত্র ও বিশেষ নির্বচন, (৩) অঙ্কন, (৪) যুক্তিনির্ভর প্রমাণ।
   </div>
+
+  <h3 style="margin-top:16px">🧩 জ্যামিতিক উপাদানের সাথে বৈশিষ্ট্য মেলাও:</h3>
+  <div id="match1"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "ইট হলো ৩ডি, তল হলো ২ডি, রেখা শুধু লম্বা ১ডি — আর বিন্দুর মাত্রা <b>০ডি</b>, কেবল অবস্থানটাই সত্যি!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 রেখা, রশ্মি ও রেখাংশের প্রান্তবিন্দু কয়টি করে?</div>
+      <div class="back"><b>রেখা:</b> ০টি (দুদিকে অসীম) · <b>রশ্মি:</b> ১টি · <b>রেখাংশ:</b> ২টি (নির্দিষ্ট দৈর্ঘ্য আছে)!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 প্রথম জ্যামিতিক প্রমাণ ও বিরোধ পদ্ধতির জনক কারা?</div>
+      <div class="back">প্রথম জ্যামিতিক প্রমাণ: <b>থেলিস</b> · বিরোধ পদ্ধতি: <b>অ্যারিস্টটল</b> · ‘Elements’ (১৩ খণ্ড, ৪৬৫ প্রতিজ্ঞা): <b>ইউক্লিড</b>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -1876,7 +2019,9 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অ-ইউক্লিডীয় জ্যামিতি ও আইনস্টাইনের আপেক্ষিকতা</summary>
-    <p>সমতল কাগজে ত্রিভুজের তিন কোণের সমষ্টি ঠিক <span class="m">180°</span>। কিন্তু পৃথিবীর মতো <b>গোলকের পৃষ্ঠে</b> (Spherical Geometry) উত্তর মেরু থেকে নিরক্ষরেখায় দুটি লম্ব টানলে ত্রিভুজের তিন কোণের সমষ্টি <b><span class="m">180°</span>-এর বেশি</b> হয়! আইনস্টাইনের সাধারণ আপেক্ষিকতা তত্ত্ব বক্র স্থানের এই অ-ইউক্লিডীয় জ্যামিতির ওপরই দাঁড়িয়ে আছে!</p>
+    <div class="bridge-body">
+      <p>সমতল কাগজে ত্রিভুজের তিন কোণের সমষ্টি ঠিক <span class="m">180°</span>। কিন্তু পৃথিবীর মতো <b>গোলকের পৃষ্ঠে</b> (Spherical Geometry) উত্তর মেরু থেকে নিরক্ষরেখায় দুটি লম্ব টানলে ত্রিভুজের তিন কোণের সমষ্টি <b><span class="m">180°</span>-এর বেশি</b> হয়! আইনস্টাইনের সাধারণ আপেক্ষিকতা তত্ত্ব বক্র স্থানের এই অ-ইউক্লিডীয় জ্যামিতির ওপরই দাঁড়িয়ে আছে!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -1887,6 +2032,11 @@ const L = (() => {
       <p><b>আদর্শ ব্যাখ্যা:</b> <b>রেখার</b> কোনো প্রান্তবিন্দু নেই (দুই দিকেই অসীম); <b>রশ্মির</b> ঠিক ১টি প্রান্তবিন্দু আছে (এক দিকে অসীম); আর <b>রেখাংশের</b> ২টি প্রান্তবিন্দু আছে (তাই কেবল রেখাংশেরই নির্দিষ্ট দৈর্ঘ্য মাপা যায়)!</p>
     </div>
   </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">📐</div>
+    <div><b>চমৎকার ভিত্তি!</b> ইউক্লিডের স্বীকার্য আর মাত্রার ধারণা এখন পরিষ্কার। পরের পাঠে আমরা লাইভ ঘূর্ণায়মান চাঁদায় সূক্ষ্ম, স্থূল, প্রবৃদ্ধ, পূরক-সম্পূরক ও বিপ্রতীপ কোণ নিয়ে খেলব!</div>
+  </div>
 </section>
 
 </main>
@@ -1896,8 +2046,33 @@ L.init({
   title: 'স্থান, তল, রেখা, বিন্দু ও ইউক্লিডের স্বীকার্য',
   tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ১ (পৃ. ১১১–১১৮)',
   color: '#0284c7',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-02-angles-protractor.html'
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = document.getElementById('predOut1');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.innerHTML = ok
+      ? '✅ একদম ঠিক! আপতন স্বীকার্য ৩: অসমরেখ ৩টি বিন্দু ঠিক একটিই সমতল নির্ধারণ করে (তাই তিনপায়া টুল কখনো নড়ে না)!'
+      : '💡 চমৎকার অনুমান, তবে সঠিক উত্তর: একটি ও কেবল একটি! তাই ৩-পায়ের ক্যামেরা ট্রাইপড কখনো টলে না!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m1 = L.mission(document.getElementById('m1'), {
+  key: 'l1-mission',
+  starLabel: 'মাত্রা-হ্রাস মিশন',
+  goals: [
+    '২ মাত্রার তল (2D Surface) বেছে দেখো উচ্চতা শূন্য হলে কী হয়',
+    '১ মাত্রার রেখা (1D Line) বেছে দেখো শুধু দৈর্ঘ্য থাকে',
+    '০ মাত্রার বিন্দু (0D Point) বেছে শূন্য মাত্রার অবস্থান দেখো'
+  ]
 });
 
 const DIMS = {
@@ -1926,7 +2101,6 @@ const DIMS = {
     txt: 'বিন্দু শূন্য মাত্রার (0D) জ্যামিতিক উপাদান!'
   }
 };
-let dimTried = new Set([3]);
 function showDim(d) {
   document.querySelectorAll('#dimRow .dbtn').forEach(b => b.classList.toggle('on', +b.dataset.d === d));
   document.getElementById('dimSvg').innerHTML = DIMS[d].svg;
@@ -1936,11 +2110,22 @@ document.querySelectorAll('#dimRow .dbtn').forEach(b => {
   b.onclick = () => {
     const d = +b.dataset.d;
     showDim(d); L.pop();
-    dimTried.add(d);
-    if (dimTried.size >= 4) L.star('l1-lab', 'মাত্রা-হ্রাস ল্যাব');
+    if (d === 2) m1.hit(0);
+    if (d === 1) m1.hit(1);
+    if (d === 0) m1.hit(2);
   };
 });
 showDim(3);
+
+L.match(document.getElementById('match1'), {
+  pairs: [
+    ['ঘনবস্তু (Solid)', 'ত্রিমাত্রিক (3D: দৈর্ঘ্য, প্রস্থ, উচ্চতা)'],
+    ['তল (Surface)', 'দ্বিমাত্রিক (2D: শুধু দৈর্ঘ্য ও প্রস্থ)'],
+    ['রশ্মি (Ray)', 'ঠিক ১টি প্রান্তবিন্দু (একদিকে অসীম)'],
+    ['বিন্দু (Point)', 'শূন্য মাত্রা (0D: শুধু অবস্থান আছে)']
+  ],
+  key: 'l1-match'
+});
 
 L.solve(document.getElementById('solve1'), [
   {
@@ -1989,7 +2174,7 @@ L.quiz(document.getElementById('quiz1'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l1-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

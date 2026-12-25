@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1246,13 +1306,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1805,7 +1869,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1824,6 +1936,20 @@ const L = (() => {
 
 <section>
   <span class="step-badge">⚖️ পাতা ১ · ত্রিভুজ অসমতা ল্যাব: a + b &gt; c (উপপাদ্য ১৩ ও অনুশীলনী ৬.৩-এর ১)</span>
+  <div class="coach">
+    <div class="coach-av">⚖️</div>
+    <div><b>কোচ অসমতা বলছে:</b> হাতে যেকোনো ৩টি কাঠি পেলেই ত্রিভুজ বানানো যায় না! ছোট কাঠি দুটি মিলে বড় কাঠির চেয়ে লম্বা না হলে শীর্ষে ছুঁতেই পারবে না। চলো অনুমান করে পরীক্ষা করি!</div>
+  </div>
+
+  <div class="callout" id="predBox6">
+    <b>🔮 শুরুর অনুমান:</b> <span class="m">3</span> সে.মি., <span class="m">4</span> সে.মি. ও <span class="m">7</span> সে.মি. বাহু তিনটি দিয়ে কি ত্রিভুজ আঁকা সম্ভব?
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="pred-btn" data-ok="1">না (3 + 4 = 7, বড় নয়!)</button>
+      <button class="pred-btn" data-ok="0">হ্যাঁ, সম্ভব!</button>
+    </div>
+    <p id="predOut6" style="margin:8px 0 0;font-weight:700" hidden></p>
+  </div>
+
   <h2>ছোট দুই বাহুর যোগফল বড় বাহুর চেয়ে বড় না হলে ত্রিভুজ আঁকাই যাবে না!</h2>
   <p>• <b>উপপাদ্য ১১–১২:</b> ত্রিভুজের বৃহত্তর বাহুর বিপরীত কোণ বৃহত্তর, এবং বৃহত্তর কোণের বিপরীত বাহু বৃহত্তর।<br>
   • <b>উপপাদ্য ১৩:</b> ত্রিভুজের যেকোনো দুই বাহুর দৈর্ঘ্যের সমষ্টি তৃতীয় বাহু অপেক্ষা বৃহত্তর (<b><span class="m">a + b &gt; c</span></b>) এবং অন্তর তৃতীয় বাহু অপেক্ষা ক্ষুদ্রতর (<b><span class="m">|a − b| &lt; c</span></b>)।</p>
@@ -1838,6 +1964,7 @@ const L = (() => {
     <svg id="ineqSvg" viewBox="0 0 480 185" style="width:100%;max-width:480px;display:block;margin:0 auto"></svg>
     <div id="ineqRead" class="read-box ok"></div>
   </div>
+  <div id="m6"></div>
 </section>
 
 <section>
@@ -1859,6 +1986,22 @@ const L = (() => {
     • <span class="m">△BCD</span>-এ <span class="m">BC + CD &gt; BD = AB + AD = 2AC</span>।<br>
     • এবং <span class="m">∠B = ∠ACB</span>, <span class="m">∠D = ∠ACD</span> ⇒ <span class="m">2∠BCD = 180° ⇒ <b>∠BCD = 90°</b></span>!
   </div>
+
+  <h3 style="margin-top:16px">🗂️ কোন ৩টি বাহু দিয়ে ত্রিভুজ আঁকা যাবে? বাছাই করো:</h3>
+  <div id="sort6"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "ছোট দুটি যোগ করে বড়টির চেয়ে <b>বেশি</b>, নইলে ত্রিভুজ ভেঙে পড়ে, আঁকা যাবে না কিছুই! বড় বাহুর বিপরীতে <b>বড় কোণটি</b> বসে!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 দুই বাহু 5 ও 8 হলে তৃতীয় বাহুর সীমা কত?</div>
+      <div class="back"><span class="m">|8 − 5| &lt; c &lt; 8 + 5 ⇒ <b>3 &lt; c &lt; 13</b></span> (পূর্ণসংখ্যায় 4 থেকে 12 পর্যন্ত)!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 <span class="m">AB + AC &gt; 2AD</span> প্রমাণের জাদুকরী অঙ্কন কী?</div>
+      <div class="back">মধ্যমা <span class="m">AD</span>-কে সমান দৈর্ঘ্যে <span class="m">E</span> পর্যন্ত বাড়ানো (<span class="m">AD = DE</span>), যাতে <span class="m">△ABD ≅ △ECD</span> হয়!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -1876,7 +2019,9 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভেক্টর ও মেট্রিক স্পেসে Triangle Inequality</summary>
-    <p>ত্রিভুজ অসমতা <span class="m">d(A, C) ≤ d(A, B) + d(B, C)</span> শুধু জ্যামিতিতেই নয়, মেশিন লার্নিং, জিপিএস রাউটিং (Dijkstra অ্যালগরিদম) এবং উচ্চতর গণিতের Metric Space-এর অন্যতম মৌলিক স্বতঃসিদ্ধ!</p>
+    <div class="bridge-body">
+      <p>ত্রিভুজ অসমতা <span class="m">d(A, C) ≤ d(A, B) + d(B, C)</span> শুধু জ্যামিতিতেই নয়, মেশিন লার্নিং, জিপিএস রাউটিং (Dijkstra অ্যালগরিদম) এবং উচ্চতর গণিতের Metric Space-এর অন্যতম মৌলিক স্বতঃসিদ্ধ!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -1887,6 +2032,11 @@ const L = (() => {
       <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">7</span> এককের ভূমির ওপর <span class="m">3</span> আর <span class="m">4</span> এককের বাহু দুটি মিলতে গেলে তারা একদম মাটির সাথে মিশে একটি <b>সরলরেখা</b> হয়ে যাবে — কোনো উচ্চতা বা ক্ষেত্রফলই থাকবে না! ত্রিভুজ তৈরি হতে হলে দুই বাহুর যোগফলকে অবশ্যই তৃতীয় বাহুর চেয়ে <b>বড় (&gt;)</b> হতে হয়, সমান (=) হলে চলবে না!</p>
     </div>
   </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🧩</div>
+    <div><b>চমৎকার যুক্তি!</b> পরের পাঠে আমরা স্লো-মো প্রমাণ থিয়েটারে <b>মধ্যবিন্দু উপপাদ্য (<span class="m">DE = ½BC</span>)</b>, <b>পিথাগোরাস</b> আর <b>অতিভুজের মধ্যমা (<span class="m">AD = ½BC</span>)</b> শিখব!</div>
+  </div>
 </section>
 
 </main>
@@ -1896,14 +2046,38 @@ L.init({
   title: 'ত্রিভুজ অসমতা (a+b>c), বাহু-কোণ ও মধ্যমা প্রমাণ',
   tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ৬ (পৃ. ১২৮–১৩৩)',
   color: '#db2777',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-07-midpoint-pythagoras.html'
 });
 
-const slA = document.getElementById('slA'), slB = document.getElementById('slB'), slC = document.getElementById('slC');
-let iqMoves = 0;
+document.querySelectorAll('#predBox6 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox6 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = document.getElementById('predOut6');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.innerHTML = ok
+      ? '✅ একদম ঠিক! 3 + 4 = 7 হলে বাহু দুটি মাটিতে মিশে সরলরেখা হয়ে যায় — ত্রিভুজ হয় না!'
+      : '💡 সতর্কতা! ত্রিভুজ হতে হলে দুই বাহুর যোগফল তৃতীয় বাহুর চেয়ে অবশ্যই বড় (>) হতে হবে — সমান (=) হলে চলবে না!';
+    ok ? L.good() : L.pop();
+  };
+});
 
-function updIneq() {
+const m6 = L.mission(document.getElementById('m6'), {
+  key: 'l6-mission',
+  starLabel: 'ত্রিভুজ অসমতা মিশন',
+  goals: [
+    'ছোট বাহু দুটির যোগফল c-এর সমান বা কম করে দেখো ত্রিভুজ ভেঙে পড়ে!',
+    'বড় ভূমি c ≥ 10 রেখে বৈধ ত্রিভুজ তৈরি করো',
+    'a = b = c সেট করে একটি খাঁটি সমবাহু ত্রিভুজ বানাও'
+  ]
+});
+
+const slA = document.getElementById('slA'), slB = document.getElementById('slB'), slC = document.getElementById('slC');
+
+function updIneq(fromUser) {
   const a = +slA.value, b = +slB.value, c = +slC.value;
   document.getElementById('vA').textContent = a;
   document.getElementById('vB').textContent = b;
@@ -1936,9 +2110,31 @@ function updIneq() {
     rd.className = 'read-box bad';
     rd.textContent = `❌ ত্রিভুজ আঁকা অসম্ভব! ছোট দুই বাহুর যোগফল বড় বাহুর চেয়ে বেশি নয়!`;
   }
+  if (fromUser) {
+    if (!ok) m6.hit(0);
+    if (ok && c >= 10) m6.hit(1);
+    if (ok && a === b && b === c) m6.hit(2);
+  }
 }
-[slA, slB, slC].forEach(s => s.oninput = () => { updIneq(); iqMoves++; if (iqMoves >= 4) L.star('l6-lab', 'ত্রিভুজ অসমতা ল্যাব'); });
-updIneq();
+[slA, slB, slC].forEach(s => s.oninput = () => updIneq(true));
+updIneq(false);
+
+L.sort(document.getElementById('sort6'), {
+  buckets: [
+    ['yes', '✅ ত্রিভুজ সম্ভব', '#16a34a'],
+    ['no', '❌ ত্রিভুজ অসম্ভব', '#dc2626']
+  ],
+  items: [
+    ['5, 6, 7', 'yes', '5 + 6 = 11 > 7 ⇒ ত্রিভুজ আঁকা সম্ভব!', 'ছোট দুটি 5 + 6 বড়টি 7-এর চেয়ে বেশি!'],
+    ['3, 4, 7', 'no', '3 + 4 = 7 (বড় নয়!) ⇒ সরলরেখা হয়ে যাবে!', '3 + 4 কি 7-এর চেয়ে বড়?'],
+    ['5, 7, 14', 'no', '5 + 7 = 12 < 14 ⇒ বাহু দুটি পৌঁছাবেই না!', '5 + 7 কত হয়? 14-এর চেয়ে কম!'],
+    ['6, 8, 10', 'yes', '6 + 8 = 14 > 10 (বিখ্যাত সমকোণী ত্রিভুজ)!', '6 + 8 = 14 > 10!'],
+    ['2, 4, 8', 'no', '2 + 4 = 6 < 8 ⇒ ত্রিভুজ অসম্ভব!', '2 + 4 কি 8-এর চেয়ে বড়?'],
+    ['4, 4, 7', 'yes', '4 + 4 = 8 > 7 ⇒ সমদ্বিবাহু ত্রিভুজ সম্ভব!', '4 + 4 = 8 > 7!']
+  ],
+  key: 'l6-sort',
+  starLabel: 'ত্রিভুজ অসমতা বাছাই'
+});
 
 L.solve(document.getElementById('solve6'), [
   {
@@ -1981,7 +2177,7 @@ L.quiz(document.getElementById('quiz6'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l6-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

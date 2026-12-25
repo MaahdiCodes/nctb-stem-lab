@@ -25,6 +25,20 @@
 
 <section>
   <span class="step-badge">🛤️ পাতা ১ · লাইভ সমান্তরাল সরলরেখা ও ছেদক ল্যাব (পৃ. ১২১–১২২)</span>
+  <div class="coach">
+    <div class="coach-av">🛤️</div>
+    <div><b>কোচ রেলপথ বলছে:</b> দুটি সমান্তরাল সরলরেখাকে একটা ছেদক কাটলেই ৮টি কোণ তৈরি হয় — কিন্তু মাত্র <b>F, Z, C</b> তিনটি ইংরেজি অক্ষর মনে রাখলেই ১ সেকেন্ডে সবগুলো কোণ বলে দেওয়া যায়!</div>
+  </div>
+
+  <div class="callout" id="predBox3">
+    <b>🔮 শুরুর অনুমান:</b> <span class="m">AB || EF</span> এবং ছেদক <span class="m">AE</span>-এর একই পাশের অন্তঃস্থ কোণ <span class="m">∠BAE = 120°</span> হলে <span class="m">∠AEF</span> কত?
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="pred-btn" data-ok="1">60° (সম্পূরক)</button>
+      <button class="pred-btn" data-ok="0">120° (সমান)</button>
+    </div>
+    <p id="predOut3" style="margin:8px 0 0;font-weight:700" hidden></p>
+  </div>
+
   <h2>F-আকৃতিতে অনুরূপ, Z-আকৃতিতে একান্তর, আর C-আকৃতিতে যোগফল 180°!</h2>
   <p>দুটি সমান্তরাল সরলরেখা <span class="m">AB || CD</span>-কে একটি ছেদক <span class="m">EF</span> ছেদ করলে ৮টি কোণ তৈরি হয় — কিন্তু মাত্র <b>১টি কোণ জানলেই বাকি ৭টি বের করা যায়!</b></p>
 
@@ -43,6 +57,7 @@
     <svg id="parSvg" viewBox="0 0 520 220" style="width:100%;max-width:520px;display:block;margin:0 auto"></svg>
     <p id="parRead" style="text-align:center;font-weight:800;color:#0f766e;margin:8px 0 0"></p>
   </div>
+  <div id="m3"></div>
 </section>
 
 <section>
@@ -54,6 +69,22 @@
     1. <span class="m">AB || EF</span> এবং <span class="m">AE</span> ছেদক ⇒ একই পাশের অন্তঃস্থ কোণ: <span class="m">∠BAE + ∠AEF = 180° ⇒ <b>∠AEF = 180° − 120° = 60°</b></span>! (নমুনা ৩ ✓)<br>
     2. <span class="m">EF || CD</span> এবং <span class="m">CE</span> ছেদক ⇒ <span class="m">∠CEF = 180° − 150° = 30°</span> ⇒ মোট <span class="m">∠AEC = 60° + 30° = 90°</span>!<br>
     3. যেহেতু <span class="m">BD ⊥ CD</span> এবং <span class="m">EF || CD</span>, তাই <span class="m">BD ⊥ EF</span> ⇒ <b><span class="m">∠BFE = 90°</span></b>! (নমুনা ৪ ✓)
+  </div>
+
+  <h3 style="margin-top:16px">🧩 অক্ষর-সংকেত (F, Z, C) দিয়ে কোণের সম্পর্ক মেলাও:</h3>
+  <div id="match3"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "<b>F</b> মানে অনুরূপ, <b>Z</b> মানে একান্তর — দুজনেই সমান হয়! আর <b>C</b> মানে একই পাশের অন্তঃস্থ — যোগফল <b>১৮০°</b> নিশ্চয়!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 দুটি সমান্তরাল রেখার একটির ওপর লম্ব হলে অপরটির ওপর কী হবে?</div>
+      <div class="back">অপর রেখার ওপরও <b>লম্ব (90°)</b> হবে! (অনুরূপ কোণ সমান ⇒ <span class="m">90° = 90°</span>)।</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 বাইরের একটি বিন্দু দিয়ে কয়টি সমান্তরাল রেখা আঁকা যায়?</div>
+      <div class="back"><b>একটি ও কেবল একটি!</b> (প্লেফেয়ারের সমান্তরাল স্বীকার্য)।</div>
+    </div>
   </div>
 </section>
 
@@ -72,7 +103,9 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: স্থানাঙ্ক জ্যামিতিতে সমান্তরাল রেখার ঢাল (m₁ = m₂)</summary>
-    <p>পৃ. ১২২-এর সংজ্ঞা (গ) হলো ইউক্লিডের ৫ম স্বীকার্যের সমতুল্য: ছেদকের সাথে অনুরূপ কোণ সমান হলে রেখা দুটি সমান্তরাল! উচ্চতর গণিতে এই একই কথা লেখা হয়: দুটি সরলরেখার x-অক্ষের সাথে উৎপন্ন কোণ সমান (<span class="m">θ₁ = θ₂</span>) অর্থাৎ তাদের ঢাল সমান (<span class="m">m₁ = m₂</span>)!</p>
+    <div class="bridge-body">
+      <p>পৃ. ১২২-এর সংজ্ঞা (গ) হলো ইউক্লিডের ৫ম স্বীকার্যের সমতুল্য: ছেদকের সাথে অনুরূপ কোণ সমান হলে রেখা দুটি সমান্তরাল! উচ্চতর গণিতে এই একই কথা লেখা হয়: দুটি সরলরেখার x-অক্ষের সাথে উৎপন্ন কোণ সমান (<span class="m">θ₁ = θ₂</span>) অর্থাৎ তাদের ঢাল সমান (<span class="m">m₁ = m₂</span>)!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -83,6 +116,11 @@
       <p><b>আদর্শ ব্যাখ্যা:</b> ইউক্লিডের সমান্তরাল স্বীকার্য (প্লেফেয়ারের স্বীকার্য) অনুসারে নির্দিষ্ট সরলরেখার বাইরের একটি বিন্দু দিয়ে ঐ রেখার সমান্তরাল করে <b>একটি ও কেবল একটি</b> সরলরেখা আঁকা যায়! আর সমান্তরাল সরলরেখা দুটির মধ্যবর্তী লম্ব দূরত্ব সর্বদা <b>সমান (ধ্রুবক)</b> থাকে!</p>
     </div>
   </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🔺</div>
+    <div><b>ধাপ ১ সম্পূর্ণ!</b> সমান্তরাল রেখার একান্তর ও অনুরূপ কোণ দিয়েই পরের পাঠে আমরা মাত্র ৩ লাইনে প্রমাণ করব — ত্রিভুজের তিন কোণের সমষ্টি ঠিক <span class="m">180°</span>!</div>
+  </div>
 </section>
 
 </main>
@@ -92,15 +130,40 @@ L.init({
   title: 'সমান্তরাল সরলরেখা, ছেদক ও একান্তর-অনুরূপ কোণ',
   tag: 'সাধারণ গণিত অধ্যায় ৬ · পাঠ ৩ (পৃ. ১২১–১২৩, ১৩৪–১৩৫)',
   color: '#0f766e',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-04-triangle-angles-exterior.html'
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = document.getElementById('predOut3');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.innerHTML = ok
+      ? '✅ একদম ঠিক! C-আকৃতির একই পাশের অন্তঃস্থ কোণদ্বয় সম্পূরক ⇒ 180° − 120° = 60°!'
+      : '💡 খেয়াল রেখো: একান্তর বা অনুরূপ সমান হয়, কিন্তু একই পাশের অন্তঃস্থ কোণ (C) পরস্পর সম্পূরক ⇒ 180° − 120° = 60°!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m3 = L.mission(document.getElementById('m3'), {
+  key: 'l3-mission',
+  starLabel: 'সমান্তরাল ছেদক মিশন',
+  goals: [
+    'Z: একান্তর কোণ (∠3 = ∠6) বাটনে চাপ দিয়ে Z-আকৃতি দেখো',
+    'C: একই পাশের অন্তঃস্থ (∠4 + ∠6 = 180°) বাটনে চাপ দাও',
+    'স্লাইডার ঠিক 90°-এ নিয়ে দেখো লম্ব ছেদকে সব কোণ সমকোণ হয়!'
+  ]
 });
 
 const slAng = document.getElementById('slAng');
 const parSvg = document.getElementById('parSvg');
-let curPair = 'corr', triedPairs = new Set(['corr']);
+let curPair = 'corr';
 
-function drawPar() {
+function drawPar(fromUser) {
   const th = +slAng.value, sup = 180 - th;
   document.getElementById('vAng').textContent = th + '°';
   const y1 = 68, y2 = 152, midX = 260;
@@ -140,19 +203,30 @@ function drawPar() {
     <text x="${(px2+22).toFixed(1)}" y="${y2-10}" font-size="12" font-weight="800" fill="#1e293b">∠6=${th}°</text>
   `;
   document.getElementById('parRead').textContent = msg;
+  if (fromUser && th === 90) m3.hit(2);
 }
 document.querySelectorAll('#pairRow .pbtn').forEach(b => {
   b.onclick = () => {
     curPair = b.dataset.k;
     document.querySelectorAll('#pairRow .pbtn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
-    drawPar(); L.pop();
-    triedPairs.add(curPair);
-    if (triedPairs.size >= 3) L.star('l3-lab', 'সমান্তরাল ছেদক ল্যাব');
+    drawPar(true); L.pop();
+    if (curPair === 'alt') m3.hit(0);
+    if (curPair === 'coint') m3.hit(1);
   };
 });
-slAng.oninput = drawPar;
-drawPar();
+slAng.oninput = () => drawPar(true);
+drawPar(false);
+
+L.match(document.getElementById('match3'), {
+  pairs: [
+    ['F-আকৃতি (অনুরূপ কোণ)', '∠2 = ∠6 (পরস্পর সমান)'],
+    ['Z-আকৃতি (একান্তর কোণ)', '∠3 = ∠6 (পরস্পর সমান)'],
+    ['C-আকৃতি (একই পাশের অন্তঃস্থ)', '∠4 + ∠6 = 180° (সম্পূরক)'],
+    ['দুটি ভিন্ন পরস্পরচ্ছেদী রেখা', 'সর্বাধিক ১টি সাধারণ বিন্দু']
+  ],
+  key: 'l3-match'
+});
 
 L.solve(document.getElementById('solve3'), [
   {
@@ -195,7 +269,7 @@ L.quiz(document.getElementById('quiz3'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l3-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>
