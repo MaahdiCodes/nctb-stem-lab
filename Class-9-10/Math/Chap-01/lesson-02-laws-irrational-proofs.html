@@ -876,6 +876,11 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
   transform: scale(1.01);
 }
 .mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1305,7 +1310,7 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const nextHref = typeof o.next === 'string' ? o.next : (o.next && o.next.href) || 'index.html';
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
     const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
       ? `🏁 পাঠ শেষ! ${o.next.label} →`
       : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
@@ -1885,8 +1890,8 @@ const L = (() => {
     fmtTree(box);
     const pill = head.querySelector('[data-mcount]');
     const syncPill = () => {
-      pill.textContent = `${BN(doneSet.size)} / ${BN(missions.length)}`;
-      pill.classList.toggle('done', doneSet.size === missions.length);
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
     };
     return {
       complete(mid) {
@@ -1896,7 +1901,7 @@ const L = (() => {
         item.classList.add('done');
         item.firstElementChild.textContent = '✅';
         syncPill();
-        if (doneSet.size === missions.length) {
+        if (doneSet.size === rowMap.size) {
           win(key, starLabel || 'ল্যাব মিশন জয়!');
         } else {
           good();
@@ -2159,7 +2164,7 @@ function setIneq(c, fromClick) {
     cap.textContent = `⚠️ c = ${fmtSigned(c)} (< 0): ${fmtSigned(ac)} > ${fmtSigned(bc)} — চিহ্ন উল্টে গেল!`;
     cap.setAttribute('fill', '#dc2626');
     if (fromClick) {
-      if (L.M) L.M.burst(ineqFx, 300, 30, '#dc2626', 12);
+      if (L.M) L.M.burst(ineqFx, 300, 30, { count: 12, colors: ['#dc2626', '#f59e0b', '#fb7185'] });
       ineqHud.complete('neg');
     }
   } else {
@@ -2168,7 +2173,7 @@ function setIneq(c, fromClick) {
     cap.textContent = 'c = 0: উভয় বিন্দুই 0-এ এসে মিলে গেল — অসমতা আর থাকে না!';
     cap.setAttribute('fill', '#b45309');
     if (fromClick) {
-      if (L.M) L.M.burst(ineqFx, 300, 104, '#f59e0b', 10);
+      if (L.M) L.M.burst(ineqFx, 300, 104, { count: 10, colors: ['#f59e0b', '#fbbf24', '#38bdf8'] });
       ineqHud.complete('zero');
     }
   }

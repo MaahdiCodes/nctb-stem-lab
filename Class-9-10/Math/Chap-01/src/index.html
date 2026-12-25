@@ -165,6 +165,7 @@ let total = 0, maxTotal = 0, doneLessons = 0, firstOpen = null;
 LESSONS.forEach(([g, id, href, emo, name, desc, col, maxS], i) => {
   let got = [];
   try { got = JSON.parse(localStorage.getItem(PREFIX + id) || '[]'); } catch (e) {}
+  if (!Array.isArray(got)) got = [];
   const done = got.includes('done'), stars = got.filter(x => x !== 'done').length;
   total += stars;
   maxTotal += maxS;

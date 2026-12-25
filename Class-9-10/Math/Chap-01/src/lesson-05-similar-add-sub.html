@@ -296,8 +296,8 @@ function showOp(i, fromClick) {
   opTrail.innerHTML = '';
   if (fromClick && L.M) {
     cancelFly = L.M.flyArc(carryOrb, { x: 460, y: 60 }, { x: 322, y: 60 }, {
-      duration: 750, arc: -42, trail: opTrail, color: o.color, slow: isSlowOp,
-      onDone: () => { L.M.burst(opFx, 322, 60, o.color, 10); }
+      duration: 750, arc: 42, trail: opTrail, color: o.color, slow: isSlowOp,
+      onDone: () => { L.M.burst(opFx, 322, 60, { count: 10, colors: [o.color, '#fbbf24', '#38bdf8'] }); }
     });
     opHud.complete(o.mid);
   } else {

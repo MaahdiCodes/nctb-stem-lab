@@ -211,16 +211,16 @@ function showPipe(i, fromClick) {
   if (fromClick && L.M && pipeChoreo) {
     document.getElementById('card1').classList.add('lit');
     const c1 = L.M.flyArc(pipeOrb, { x: 97, y: 62 }, { x: 300, y: 62 }, {
-      duration: 520, arc: -32, trail: pipeTrail, color: '#d97706', slow: isSlowPipe
+      duration: 520, arc: 32, trail: pipeTrail, color: '#d97706', slow: isSlowPipe
     });
     pipeChoreo.track(c1);
     pipeChoreo.at(560, () => {
       document.getElementById('card2').classList.add('lit');
       const c2 = L.M.flyArc(pipeOrb, { x: 300, y: 62 }, { x: 502, y: 62 }, {
-        duration: 520, arc: -32, trail: pipeTrail, color: '#16a34a', slow: isSlowPipe,
+        duration: 520, arc: 32, trail: pipeTrail, color: '#16a34a', slow: isSlowPipe,
         onDone: () => {
           document.getElementById('card3').classList.add('lit');
-          L.M.burst(pipeFx, 502, 62, '#16a34a', 12);
+          L.M.burst(pipeFx, 502, 62, { count: 12, colors: ['#16a34a', '#f59e0b', '#38bdf8'] });
         }
       });
       pipeChoreo.track(c2);

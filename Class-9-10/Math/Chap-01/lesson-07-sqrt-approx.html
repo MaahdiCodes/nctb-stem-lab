@@ -876,6 +876,11 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
   transform: scale(1.01);
 }
 .mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1305,7 +1310,7 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const nextHref = typeof o.next === 'string' ? o.next : (o.next && o.next.href) || 'index.html';
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
     const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
       ? `🏁 পাঠ শেষ! ${o.next.label} →`
       : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
@@ -1885,8 +1890,8 @@ const L = (() => {
     fmtTree(box);
     const pill = head.querySelector('[data-mcount]');
     const syncPill = () => {
-      pill.textContent = `${BN(doneSet.size)} / ${BN(missions.length)}`;
-      pill.classList.toggle('done', doneSet.size === missions.length);
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
     };
     return {
       complete(mid) {
@@ -1896,7 +1901,7 @@ const L = (() => {
         item.classList.add('done');
         item.firstElementChild.textContent = '✅';
         syncPill();
-        if (doneSet.size === missions.length) {
+        if (doneSet.size === rowMap.size) {
           win(key, starLabel || 'ল্যাব মিশন জয়!');
         } else {
           good();
@@ -2238,7 +2243,7 @@ function checkTrap() {
     addSqPin(activeTrap);
     const btn = document.querySelector(`#trapBtns .pill-btn[data-id="${activeTrap}"]`);
     if (btn) btn.classList.add('done');
-    if (L.M) L.M.burst(sqFx, sx, 90, t.color, 14);
+    if (L.M) L.M.burst(sqFx, sx, 90, { count: 14, colors: [t.color, '#f59e0b', '#38bdf8'] });
     const newly = sqHud.complete(activeTrap);
     L.say(sqFb, `✅ দারুণ! <b>${t.label} ≈ ${t.target.toFixed(2)}</b> একদম নিখুঁত জায়গায় ধরা পড়েছে!`, 'good');
     if (newly) {
@@ -2316,7 +2321,7 @@ L.sort(document.getElementById('sort7'), {
 L.solve(document.getElementById('solve7'), [
   { q: 'উদাহরণ ২১: 4.4623845...-এর ৪ দশমিক স্থান পর্যন্ত আসন্ন মান কত?', ans: 4.4624, tol: 0.00005, work: '৫ম অঙ্কটি 8 (≥5) হওয়ায় ৪র্থ অঙ্ক 3-এর সাথে 1 যোগ হয়ে 4.4624 হয়েছে।', hint: '৪র্থ অঙ্ক 3-এর পরের অঙ্ক 8 দেখো!' },
   { q: 'পৃ. ১৮ কাজ: √29 = 5.38516...-এর ২ দশমিক স্থান পর্যন্ত আসন্ন মান কত?', ans: 5.39, tol: 0.005, work: '৩য় অঙ্ক 5 হওয়ায় ২য় অঙ্ক 8-এর সাথে 1 যোগ হয়ে 5.39।', hint: '5.385... এর ৩য় অঙ্ক 5!' },
-  { q: 'অনুশীলনী ১৫(গ): √(1.34̇) = 1.15950...-এর ৩ দশমিক স্থান পর্যন্ত আসন্ন মান কত?', ans: 1.16, tol: 0.001, accept: ['1.160', '1.159'], work: '1.34̇ = 1.34444... ⇒ √1.34444 = 1.15950...; ৪র্থ অঙ্ক 5 (≥5) হওয়ায় 3 স্থান আসন্ন মান = 1.160!', hint: '1.15950...-এর ৪র্থ অঙ্ক 5 হওয়ায় 1.159-এর সাথে +0.001 যোগ করে দেখো!' }
+  { q: 'অনুশীলনী ১৫(গ): √(1.34̇) = 1.15950...-এর ৩ দশমিক স্থান পর্যন্ত আসন্ন মান কত?', ans: 1.16, tol: 0.0004, work: '1.34̇ = 1.34444... ⇒ √1.34444 = 1.15950...; ৪র্থ অঙ্ক 5 (≥5) হওয়ায় 3 স্থান আসন্ন মান = 1.160!', hint: '1.15950...-এর ৪র্থ অঙ্ক 5 হওয়ায় 1.159-এর সাথে +0.001 যোগ করে দেখো!' }
 ], 'solve7', 'বর্গমূল ও আসন্ন মান জয়!');
 
 /* Page 4: Quiz */

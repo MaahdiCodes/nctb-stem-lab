@@ -254,7 +254,7 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const nextHref = typeof o.next === 'string' ? o.next : (o.next && o.next.href) || 'index.html';
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
     const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
       ? `🏁 পাঠ শেষ! ${o.next.label} →`
       : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
@@ -834,8 +834,8 @@ const L = (() => {
     fmtTree(box);
     const pill = head.querySelector('[data-mcount]');
     const syncPill = () => {
-      pill.textContent = `${BN(doneSet.size)} / ${BN(missions.length)}`;
-      pill.classList.toggle('done', doneSet.size === missions.length);
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
     };
     return {
       complete(mid) {
@@ -845,7 +845,7 @@ const L = (() => {
         item.classList.add('done');
         item.firstElementChild.textContent = '✅';
         syncPill();
-        if (doneSet.size === missions.length) {
+        if (doneSet.size === rowMap.size) {
           win(key, starLabel || 'ল্যাব মিশন জয়!');
         } else {
           good();
