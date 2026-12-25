@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1249,13 +1309,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1808,7 +1872,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1836,6 +1948,24 @@ const L = (() => {
 <section>
   <span class="step-badge">⚡ পাতা ১ · করণী অনুবন্ধী (Conjugate) কৌশল: a = √m + √n ⇒ 1/a = √m − √n!</span>
   <h2>বর্গের পার্থক্য 1 হলে উল্টোটা শুধু চিহ্ন বদল!</h2>
+
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> এসএসসি বোর্ড সৃজনশীলের সবচেয়ে ফেভারিট দুটি কৌশল আজ একসাথে! করণীর অনুবন্ধী দিয়ে ১ সেকেন্ডে <b>1/a</b> বের করব, আর <b>x⁵ + 1/x⁵ = 123</b>-এর সিঁড়ি নিজে সাজাব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> যদি <span class="m">a = √6 + √5</span> হয়, তবে <span class="m">1/a</span>-এর মান কত?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p4A">🔄 √6 − √5 (কারণ (√6)² − (√5)² = 6 − 5 = 1!)</button>
+      <button class="pred-btn" id="p4B">➖ −√6 − √5 (দুটোর চিহ্নই বদলাবে)</button>
+    </div>
+    <div class="box" id="p4Out" hidden style="margin-top:8px"></div>
+  </div>
+
+  <div id="sdMission"></div>
   <p>বোর্ড পরীক্ষার সৃজনশীলে প্রতি বছরই <span class="m">a = √3 + √2</span> (উদাহরণ ১৬), <span class="m">a = √6 + √5</span> (অনুশীলনী ৩.২-এর ১৬), বা <span class="m">x = 2 − √3</span> (অনুশীলনী ৩.৫-এর ৪) আসে! রহস্যটা দেখো:<br>
   যখন <span class="m">(√m)² − (√n)² = m − n = <b>1</b></span>, তখন <span class="m">1/(√m + √n)</span>-এর লব ও হরকে <span class="m">(√m − √n)</span> দিয়ে গুণ করলে হর হয়ে যায় <span class="m">1</span>!</p>
 
@@ -1889,11 +2019,25 @@ const L = (() => {
     <div class="p5-grid" id="p5Grid"></div>
     <p id="p5Eq" style="text-align:center;font-weight:800;color:#831843;margin:10px 0 0" class="m"></p>
   </div>
+
+  <h3 style="margin-top:18px">🧩 ধাপ সাজানো পাজল: সৃজনশীল ৫(গ) p² + 1/p² = 7 ⇒ p⁵ + 1/p⁵ = 123 সাজাও!</h3>
+  <div id="order4"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
   <h2>করণী ও উচ্চঘাত মাস্টার ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “বর্গের বিয়োগ ১ হলেই অনুবন্ধীতে উল্টো মেলে — ঘাত-৫ পেতে বর্গ×ঘন থেকে মূলটা বাদ দিলে!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🚀</span><b>x⁵ + 1/x⁵-এর গোল্ডেন সূত্র কী?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><b><span class="m">(x² + 1/x²)(x³ + 1/x³) − (x + 1/x)</span></b>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">🔍</span><b>(a⁶ − 1)/a³-কে কীভাবে ভাঙবে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">আলাদা ভাগ করো: <span class="m">a⁶/a³ − 1/a³ = <b>a³ − 1/a³</b></span>!</div>
+    </div>
+  </div>
   <div id="solve4"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -1906,15 +2050,24 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সৃজনশীল ৫-এর 3, 7, 18, 47, 123 সংখ্যাগুলোর গোপন ছন্দ!</summary>
-    <p>খেয়াল করেছ? <span class="m">k = 3</span> হলে <span class="m">pⁿ + 1/pⁿ</span>-এর মানগুলো হয়: <span class="m">3, 7, 18, 47, 123, …</span>! এখানে প্রতিটি সংখ্যা = <code>3 × (আগেরটি) − (তার আগেরটি)</code>: যেমন <span class="m">3×7 − 3 = 18</span>, <span class="m">3×18 − 7 = 47</span>, <span class="m">3×47 − 18 = <b>123</b></span>! গণিতে একে <b>Lucas Sequence</b> বলে!</p>
+    <div class="bridge-body">
+      <p>খেয়াল করেছ? <span class="m">k = 3</span> হলে <span class="m">pⁿ + 1/pⁿ</span>-এর মানগুলো হয়: <span class="m">3, 7, 18, 47, 123, …</span>! এখানে প্রতিটি সংখ্যা = <code>3 × (আগেরটি) − (তার আগেরটি)</code>: যেমন <span class="m">3×7 − 3 = 18</span>, <span class="m">3×18 − 7 = 47</span>, <span class="m">3×47 − 18 = <b>123</b></span>! গণিতে একে <b>Lucas Sequence</b> বলে!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>অনুশীলনী ৩.২-এর ১৬ নং প্রশ্নে <span class="m">a = √6 + √5</span> দিয়ে <b><span class="m">(a⁶ − 1)/a³</span></b>-এর মান চেয়েছে। ভগ্নাংশটি ভেঙে কীভাবে <span class="m">a³ − 1/a³</span> বানাবে এবং কেন এখানে <span class="m">a − 1/a</span> লাগবে (<span class="m">a + 1/a</span> নয়)?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">(a⁶ − 1)/a³ = a⁶/a³ − 1/a³ = <b>a³ − 1/a³</b></span>! এর অনুসিদ্ধান্ত <span class="m">(a − 1/a)³ + 3(a − 1/a)</span> হওয়ায় আমাদের <span class="m">a − 1/a</span> দরকার। যেহেতু <span class="m">1/a = √6 − √5</span>, তাই <span class="m">a − 1/a = (√6 + √5) − (√6 − √5) = 2√5</span> ⇒ <span class="m">(2√5)³ + 3(2√5) = 40√5 + 6√5 = <b>46√5</b></span>!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">🧩</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৫-এ আমরা মধ্যপদ বিভক্তিকরণ ল্যাব খেলব আর শিখব <b>a⁴ + 64b⁴</b> বা <b>p⁴ + p² + 1</b>-এর মতো বোর্ডের স্পেশাল উৎপাদক!
     </div>
   </div>
 </section>
@@ -1926,9 +2079,34 @@ L.init({
   title: 'করণী (√3+√2), x³±1/x³ ও x⁵±1/x⁵ মাস্টার চেইন',
   tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৪ (পৃ. ৫২–৫৪, ৭৪)',
   color: '#db2777',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-05-factorization-middle-term.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p4Done = false;
+function ansP4(ok) {
+  if (p4Done) return;
+  p4Done = true;
+  const a = document.getElementById('p4A'), b = document.getElementById('p4B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p4Out'), '✅ দারুণ! লব-হরকে (√6 − √5) দিয়ে গুণ করলে হর 6 − 5 = 1 হয়ে যায় ⇒ <b>1/a = √6 − √5</b>!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p4Out'), '❌ শুধু মাঝের চিহ্ন বদলায়! (√6 + √5)(√6 − √5) = 6 − 5 = 1, তাই <b>1/a = √6 − √5</b>!', 'warn');
+  }
+}
+document.getElementById('p4A').onclick = () => ansP4(true);
+document.getElementById('p4B').onclick = () => ansP4(false);
+
+/* Page 1: Surd Mission HUD */
+const sdHud = L.mission(document.getElementById('sdMission'), [
+  { id: 's1', text: '<b>অনু. ১৬ (√6 + √5)</b> চালিয়ে a − 1/a = 2√5 কৌশল দেখো' },
+  { id: 's2', text: '<b>পৃ. ৫৩ কাজ (√5 + √3)</b> চালিয়ে দেখো বর্গের পার্থক্য 2 হলে 2/x = √5 − √3' },
+  { id: 's3', text: '<b>অনু. ৩.৫-এর ৪ (2 − √3)</b> চালিয়ে x + 1/x = 4 যাচাই করো' }
+], 'l4-mission', 'করণী অনুবন্ধী জয়!');
 
 /* Page 1: Surd Lab */
 const SURDS = [
@@ -1950,10 +2128,11 @@ document.querySelectorAll('#surdRow .pbtn').forEach(b => {
   b.onclick = () => {
     const i = +b.dataset.s;
     showSurd(i);
-    M.spark(document.getElementById('sdFx'), 290, 110, { color: '#db2777', count: 10 });
+    M.burst(document.getElementById('sdFx'), 290, 110, { count: 10, colors: ['#db2777', '#f59e0b', '#38bdf8'] });
     L.pop();
-    surdTried.add(i);
-    if (surdTried.size >= 3) L.star('l4-surd', 'করণী অনুবন্ধী ল্যাব');
+    if (i === 1) sdHud.complete('s1');
+    else if (i === 2) sdHud.complete('s2');
+    else if (i === 3) sdHud.complete('s3');
   };
 });
 showSurd(0);
@@ -1978,6 +2157,17 @@ document.querySelectorAll('#kRow .pbtn').forEach(b => {
   b.onclick = () => { showP5(+b.dataset.k); L.pop(); };
 });
 showP5(3);
+
+/* Page 2B: L.order Power-5 Ladder */
+L.order(document.getElementById('order4'), {
+  items: [
+    'p² + 1/p² = 7 থেকে (p + 1/p)² = 7 + 2 = 9 ⇒ p + 1/p = 3 বের করো',
+    'ঘন সূত্র বসাও: p³ + 1/p³ = 3³ − 3(3) = 27 − 9 = 18',
+    'ঘাত-৫ সূত্র লেখো: p⁵ + 1/p⁵ = (p² + 1/p²)(p³ + 1/p³) − (p + 1/p)',
+    'মান বসাও: 7 × 18 − 3 = 126 − 3 = 123 (প্রমাণিত!)'
+  ],
+  key: 'l4-order'
+});
 
 /* Page 3: Solve & Quiz */
 L.solve(document.getElementById('solve4'), [
@@ -2032,7 +2222,7 @@ L.quiz(document.getElementById('quiz4'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l4-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

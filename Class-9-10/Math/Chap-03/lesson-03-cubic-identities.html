@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1249,13 +1309,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1808,7 +1872,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1839,6 +1951,22 @@ const L = (() => {
   <span class="step-badge">🧊 পাতা ১ · ঘনের ৪টি সোনালি সূত্র ও অনুসিদ্ধান্ত (পৃ. ৫০–৫১)</span>
   <h2>একটি ঘনক ভেঙে ৪টি টুকরো, আর উল্টো দিকে জাদুর সরলীকরণ!</h2>
 
+  <div class="coach">
+    <div class="coach-face">🧊</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> ঘনের বড় বড় রাশি দেখে ভয় পাওয়ার কিছু নেই! আজ আমরা <b>ঘন-সংকোচন অ্যানিমেটর</b> চালিয়ে বিশাল রাশিকে ১ লাইনে ছোট করব আর ঘন সূত্র জোড়া খেলা খেলব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (বোর্ড নমুনা প্রশ্ন ৪!):</b> যদি <span class="m">x + 1/x = √3</span> হয়, তবে <span class="m">x³ + 1/x³</span>-এর মান কত?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p3A">0️⃣ ঠিক 0! (কারণ (√3)³ − 3√3 = 3√3 − 3√3)</button>
+      <button class="pred-btn" id="p3B">3️⃣ 3√3 হবে</button>
+    </div>
+    <div class="box" id="p3Out" hidden style="margin-top:8px"></div>
+  </div>
+
   <div class="rule-box">
     <b>📌 অনুশীলনী ৩.২-এর সব ঘন সূত্র এক নজরে:</b><br>
     • <b>সূত্র ৬:</b> <span class="m">(a + b)³ = a³ + 3a²b + 3ab² + b³ = a³ + b³ + 3ab(a + b)</span><br>
@@ -1847,6 +1975,8 @@ const L = (() => {
     • <b>অনুসিদ্ধান্ত ১০ (মান নির্ণয়):</b> <b><span class="m">a³ − b³ = (a − b)³ + 3ab(a − b)</span></b><br>
     • <b>সূত্র ৮ ও ৯ (উৎপাদক):</b> <span class="m">a³ + b³ = (a + b)(a² − ab + b²)</span> · <span class="m">a³ − b³ = (a − b)(a² + ab + b²)</span>
   </div>
+
+  <div id="cbMission"></div>
 
   <div class="lab-stage">
     <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#5b21b6">🔬 ঘন-সংকোচন (Cube-Collapse) অ্যানিমেটর — বিশাল রাশিকে ১ সেকেন্ডে ছোট করো!</p>
@@ -1883,11 +2013,25 @@ const L = (() => {
     <b>৩. অনুশীলনী ৩.২-এর ১৫ নং:</b> <span class="m">2x − 2/x = 3</span> হলে দেখাও যে, <span class="m">8(x³ − 1/x³) = 63</span>।<br>
     <b>সমাধান:</b> <span class="m">x − 1/x = 3/2</span> ⇒ <span class="m">8[(x−1/x)³ + 3(x−1/x)] = 8[(27/8) + 9/2] = 27 + 36 = <b>63</b></span>!
   </div>
+
+  <h3 style="margin-top:18px">🎮 জোড়া খেলা: ঘন সূত্র ও অনুসিদ্ধান্ত মেলাও!</h3>
+  <div id="match3"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (অনুশীলনী ৩.২)</span>
   <h2>ঘন সূত্রাবলি মান নির্ণয় ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “যোগের ঘনে মাঝে বিয়োগ (−3ab), বিয়োগের ঘনে মাঝে যোগ (+3ab) — আর a+b+c = 0 হলেই 3abc!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">⚠️</span><b>x + 2/x = 3 হলে x³ + 8/x³ বের করতে 3ab কত?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><b>6</b> (3 নয়!) — কারণ <span class="m">3 · x · (2/x) = 6</span>! তাই <span class="m">3³ − 6(3) = 9</span>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">✨</span><b>a + b + c = 0 হলে a³ + b³ + c³ = কত?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">সর্বদা <b><span class="m">3abc</span></b> — তাই <span class="m">(a³+b³+c³)/(3abc) = 1</span>!</div>
+    </div>
+  </div>
   <div id="solve3"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -1900,15 +2044,24 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: এই সূত্রের সাধারণ রূপ</summary>
-    <p>আসলে সর্বদাই সত্য যে: <span class="m">a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca)</span>। তাই যখনই <span class="m">a + b + c = 0</span> (অথবা <span class="m">a = b = c</span>), ডানপক্ষ শূন্য হয়ে যায় এবং সাথে সাথে <span class="m">a³ + b³ + c³ = 3abc</span> পাওয়া যায়!</p>
+    <div class="bridge-body">
+      <p>আসলে সর্বদাই সত্য যে: <span class="m">a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca)</span>। তাই যখনই <span class="m">a + b + c = 0</span> (অথবা <span class="m">a = b = c</span>), ডানপক্ষ শূন্য হয়ে যায় এবং সাথে সাথে <span class="m">a³ + b³ + c³ = 3abc</span> পাওয়া যায়!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>অনুশীলনী ৩.২-এর ৬ নং প্রশ্নে <span class="m">a = 15</span> হলে <span class="m">8a³ + 60a² + 150a + 130</span>-এর মান বের করতে <span class="m">130</span>-কে ভেঙে <b><span class="m">125 + 5</span></b> লেখা হলো কেন?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> প্রথম পদ <span class="m">8a³ = (2a)³</span> এবং দ্বিতীয় পদ <span class="m">60a² = 3·(2a)²·5</span>! তার মানে পূর্ণঘন <span class="m">(2a + 5)³</span> বানানোর জন্য ধ্রুবক পদ হিসেবে দরকার <span class="m">5³ = 125</span>। তাই <span class="m">130 = 125 + 5</span> ভাঙলেই রাশিটি হয় <span class="m">(2a + 5)³ + 5 = (35)³ + 5 = 42875 + 5 = <b>42880</b></span>!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৪-এ আমরা <b>a = √3 + √2</b> অনুবন্ধী কৌশল আর <b>x⁵ + 1/x⁵ = 123</b>-এর বোর্ড সুপার-চেইন জিতে নেব!
     </div>
   </div>
 </section>
@@ -1920,9 +2073,34 @@ L.init({
   title: 'ঘন সূত্রাবলি ও a³ ± b³ মান নির্ণয়',
   tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৩ (পৃ. ৫০–৫৪)',
   color: '#7c3aed',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-04-radical-power5-chain.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p3Done = false;
+function ansP3(ok) {
+  if (p3Done) return;
+  p3Done = true;
+  const a = document.getElementById('p3A'), b = document.getElementById('p3B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p3Out'), '✅ দারুণ! (√3)³ = 3√3, তাই 3√3 − 3√3 = <b>0</b> — বোর্ড পরীক্ষার দারুণ এক শর্টকাট!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p3Out'), '❌ খেয়াল করো: k³ − 3k সূত্রে k = √3 বসালে (√3)³ − 3√3 = 3√3 − 3√3 = <b>0</b>!', 'warn');
+  }
+}
+document.getElementById('p3A').onclick = () => ansP3(true);
+document.getElementById('p3B').onclick = () => ansP3(false);
+
+/* Page 1: Cube-Collapse Mission HUD */
+const cbHud = L.mission(document.getElementById('cbMission'), [
+  { id: 'c0', text: '<b>উদা. ১৪</b> বা <b>অনু. ৫</b> অ্যানিমেট করে পূর্ণঘন সংকোচন দেখো' },
+  { id: 'c2', text: '<b>অনু. ৬ (130 = 125 + 5)</b> অ্যানিমেট করে অতিরিক্ত +5 কৌশল দেখো' },
+  { id: 'c4', text: '<b>অনু. ১৩ (a+b+c = 0)</b> চালিয়ে a³+b³+c³ = 3abc প্রমাণ দেখো' }
+], 'l3-mission', 'ঘন-সংকোচন জয়!');
 
 const CBS = [
   [
@@ -1978,11 +2156,23 @@ document.getElementById('playCb').onclick = () => {
   });
   cbCh.at(CBS[curCb].length * 550 + 100, () => {
     L.good();
-    cbPlays++;
-    if (cbPlays >= 2) L.star('l3-lab', 'ঘন-সংকোচন ল্যাব');
+    if (curCb === 0 || curCb === 1) cbHud.complete('c0');
+    else if (curCb === 2) cbHud.complete('c2');
+    else if (curCb === 4) cbHud.complete('c4');
   });
 };
 resetCb(0);
+
+/* Page 2B: L.match Cubic Identities */
+L.match(document.getElementById('match3'), {
+  pairs: [
+    ['a³ + b³ (মান নির্ণয়)', '(a + b)³ − 3ab(a + b)'],
+    ['a³ − b³ (মান নির্ণয়)', '(a − b)³ + 3ab(a − b)'],
+    ['a³ − b³ (উৎপাদক)', '(a − b)(a² + ab + b²)'],
+    ['a + b + c = 0 হলে a³+b³+c³', '3abc']
+  ],
+  key: 'l3-match'
+});
 
 L.solve(document.getElementById('solve3'), [
   {
@@ -2036,7 +2226,7 @@ L.quiz(document.getElementById('quiz3'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l3-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

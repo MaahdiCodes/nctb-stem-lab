@@ -36,6 +36,24 @@
 <section>
   <span class="step-badge">🧩 পাতা ১ · ইন্টারঅ্যাকটিভ মধ্যপদ বিভক্তিকরণ ল্যাব (পৃ. ৫৬, অনুশীলনী ৩.৩)</span>
   <h2>গুণফল = <span class="m">ac</span>, আর যোগফল = <span class="m">b</span> — সঠিক জোড়াটি ধরো!</h2>
+
+  <div class="coach">
+    <div class="coach-face">🧩</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> উৎপাদকে বিশ্লেষণ হলো বীজগণিতের জিগস পাজল! আজ আমরা লাইভ মধ্যপদ ফ্যাক্টরাইজার ল্যাবে সঠিক (p, q) জোড়া ধরব আর বাছাই খেলায় চিনব কোন অঙ্কে কোন কৌশল খাটবে!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চিহ্ন চেনার শর্টকাট!):</b> <span class="m">x² + x − 20</span>-এ ধ্রুবক পদ <b>−20 (ঋণাত্মক)</b>। তাহলে যে দুটি সংখ্যায় মধ্যপদ ভাঙবে তাদের চিহ্ন কেমন হবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p5A">⚖️ বিপরীত চিহ্ন (+5 এবং −4, যাতে গুণফল ঋণাত্মক হয়!)</button>
+      <button class="pred-btn" id="p5B">➕ একই চিহ্ন (দুটোই ধনাত্মক)</button>
+    </div>
+    <div class="box" id="p5Out" hidden style="margin-top:8px"></div>
+  </div>
+
+  <div id="mtMission"></div>
   <p><span class="m">ax² + bx + c</span> আকারের দ্বিঘাত বহুপদীকে উৎপাদকে বিশ্লেষণ করতে হলে প্রথমে <b>প্রান্তদ্বয়ের গুণফল <span class="m">a × c</span></b> বের করতে হয়, তারপর এমন দুটি সংখ্যা <span class="m">p, q</span> খুঁজতে হয় যেন <b><span class="m">p × q = ac</span></b> এবং <b><span class="m">p + q = b</span></b> হয়!</p>
 
   <div class="lab-stage">
@@ -79,11 +97,25 @@
     <span class="m">(x+2)(x+3)(x+4)(x+5) − 48</span>: এখানে প্রথম-চতুর্থ ও দ্বিতীয়-তৃতীয় জোড়া বাঁধো (<span class="m">2+5 = 3+4 = 7</span>)!<br>
     <span class="m">= (x²+7x+10)(x²+7x+12) − 48</span>; ধরি <span class="m">x²+7x = p</span> ⇒ <span class="m">(p+10)(p+12)−48 = p²+22p+72 = (p+4)(p+18) = <b>(x²+7x+4)(x²+7x+18)</b></span>!
   </div>
+
+  <h3 style="margin-top:18px">🎮 বাছাই খেলা: কোন রাশিতে কোন উৎপাদক কৌশল খাটবে?</h3>
+  <div id="sort5"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
   <h2>উৎপাদকে বিশ্লেষণ ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “গুণফল ac, যোগফল b — জোড়া মিলে গেলেই উৎপাদক ফ্রি!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">⚡</span><b>p⁴ + p² + 1-কে কীভাবে উৎপাদকে ভাঙবে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">পূর্ণবর্গ বানিয়ে বিয়োগ: <span class="m">(p² + 1)² − p² = <b>(p² + p + 1)(p² − p + 1)</b></span>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">🎯</span><b>x⁴ + x² − 20-এ (x² − 4) পেলে কি অঙ্ক শেষ?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><b>না!</b> <span class="m">x² − 4</span>-কে আরও ভেঙে <b><span class="m">(x + 2)(x − 2)</span></b> লিখতে হবে!</div>
+    </div>
+  </div>
   <div id="solve5"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -96,15 +128,24 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভগ্নাংশ কমন নেওয়ার কৌশল (পৃ. ৫৮, কাজ ক–খ)</summary>
-    <p><span class="m">a³ + 1/27 = (1/27)(27a³ + 1) = (1/27)(3a + 1)(9a² − 3a + 1)</span> — এখানে চলক-সম্বলিত উৎপাদকগুলোর সহগ পূর্ণসংখ্যা হয়ে গেল! একইভাবে <span class="m">(1/2)x² + (7/6)x + 1/3 = (1/6)(3x² + 7x + 2) = (1/6)(3x + 1)(x + 2)</span>।</p>
+    <div class="bridge-body">
+      <p><span class="m">a³ + 1/27 = (1/27)(27a³ + 1) = (1/27)(3a + 1)(9a² − 3a + 1)</span> — এখানে চলক-সম্বলিত উৎপাদকগুলোর সহগ পূর্ণসংখ্যা হয়ে গেল! একইভাবে <span class="m">(1/2)x² + (7/6)x + 1/3 = (1/6)(3x² + 7x + 2) = (1/6)(3x + 1)(x + 2)</span>।</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p><span class="m">x² + px + q</span>-এ যখন ধ্রুবক পদ <span class="m">q</span> <b>ধনাত্মক</b> হয় (যেমন <span class="m">+36</span>) আর যখন <b>ঋণাত্মক</b> হয় (যেমন <span class="m">−20</span>), তখন দুটি মধ্যপদের চিহ্ন কেমন হয়?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">q &gt; 0</span> হলে দুটি উৎপাদক সংখ্যার চিহ্ন <b>একই</b> হবে (উভয়ই <span class="m">+</span> অথবা উভয়ই <span class="m">−</span>, মাঝের <span class="m">p</span>-এর চিহ্ন অনুযায়ী) এবং তাদের যোগফল <span class="m">|p|</span> হবে। আর <span class="m">q &lt; 0</span> হলে সংখ্যা দুটির চিহ্ন <b>বিপরীত</b> হবে (একটি <span class="m">+</span>, অন্যটি <span class="m">−</span>; বড়টির চিহ্ন <span class="m">p</span>-এর মতো) এবং তাদের বিয়োগফল <span class="m">|p|</span> হবে!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">🎯</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৬-এ আমরা ভাগ না করেই <b>ভাগশেষ উপপাদ্য</b> দিয়ে ভাগশেষ বের করব আর <b>শূন্যায়ন রুট স্ক্যানারে</b> ত্রিঘাত বহুপদী ভাঙব!
     </div>
   </div>
 </section>
@@ -116,9 +157,34 @@ L.init({
   title: 'উৎপাদকে বিশ্লেষণ ও মধ্যপদ বিভক্তিকরণ',
   tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৫ (পৃ. ৫৫–৫৯)',
   color: '#0284c7',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-06-remainder-factor-theorem.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p5Done = false;
+function ansP5(ok) {
+  if (p5Done) return;
+  p5Done = true;
+  const a = document.getElementById('p5A'), b = document.getElementById('p5B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p5Out'), '✅ দারুণ! (+5) × (−4) = −20 এবং (+5) + (−4) = +1 ⇒ <b>(x + 5)(x − 4)</b>!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p5Out'), '❌ দুটি ধনাত্মক সংখ্যার গুণফল কখনো ঋণাত্মক (−20) হয় না! তাই একটি ধনাত্মক (+5) ও একটি ঋণাত্মক (−4) হতে হবে।', 'warn');
+  }
+}
+document.getElementById('p5A').onclick = () => ansP5(true);
+document.getElementById('p5B').onclick = () => ansP5(false);
+
+/* Page 1: Middle-Term Mission HUD */
+const mtHud = L.mission(document.getElementById('mtMission'), [
+  { id: 'm0', text: '<b>x² + 12x + 35</b> (বা x² + x − 20)-এর সঠিক জোড়া ধরো' },
+  { id: 'm2', text: '<b>3x² − x − 14</b> (যেখানে a = 3, ac = −42)-এর সঠিক জোড়া ধরো' },
+  { id: 'm4', text: '<b>সৃজনশীল ৫(ক) a⁴ − 7a² − 18</b>-এর সঠিক জোড়া ধরো' }
+], 'l5-mission', 'মধ্যপদ ফ্যাক্টরাইজার জয়!');
 
 const MTS = [
   {
@@ -172,8 +238,9 @@ function renderMt(i) {
         b.classList.add('hit');
         document.getElementById('mtSteps').innerHTML = `<span class="m">✅ দারুণ! ${m.steps}</span>`;
         L.good();
-        solvedMt.add(i);
-        if (solvedMt.size >= 3) L.star('l5-lab', 'মধ্যপদ ফ্যাক্টরাইজার ল্যাব');
+        if (i === 0 || i === 1) mtHud.complete('m0');
+        else if (i === 2) mtHud.complete('m2');
+        else if (i === 4) mtHud.complete('m4');
       } else {
         b.classList.add('miss');
         L.bad();
@@ -185,6 +252,24 @@ function renderMt(i) {
 }
 document.querySelectorAll('#mtRow .fbtn').forEach(b => { b.onclick = () => { renderMt(+b.dataset.m); L.pop(); }; });
 renderMt(0);
+
+/* Page 2: L.sort Factorization Strategy Sorter */
+L.sort(document.getElementById('sort5'), {
+  buckets: [
+    ['mt', '🧩 মধ্যপদ বিভক্তিকরণ<br><small>ax² + bx + c</small>', '#0284c7'],
+    ['sq', '🟦 পূর্ণবর্গ − বর্গ<br><small>A² − B² রূপান্তর</small>', '#7c3aed']
+  ],
+  items: [
+    ['x² + 13x + 36', 'mt', '4 × 9 = 36 এবং 4 + 9 = 13 ⇒ (x + 4)(x + 9)!', 'এর মাঝে 13x-কে দুটি পদে ভাঙা যায়!'],
+    ['p⁴ + p² + 1', 'sq', '(p² + 1)² − p² = (p² + p + 1)(p² − p + 1)!', 'p⁴ + 2p² + 1 − p² সাজিয়ে দেখো!'],
+    ['3x² − x − 14', 'mt', 'ac = −42 = −7 × 6 ⇒ (3x − 7)(x + 2)!', 'ax² + bx + c আকারের দ্বিঘাত রাশি!'],
+    ['a⁴ + 64b⁴', 'sq', '(a² + 8b²)² − (4ab)² — দুই বর্গের অন্তর!', 'মাঝের পদ 16a²b² যোগ ও বিয়োগ করতে হয়!'],
+    ['a⁴ − 27a² + 1', 'sq', '(a² − 1)² − (5a)² = (a² + 5a − 1)(a² − 5a − 1)!', '−27a² কে −2a² − 25a² ভাঙো!'],
+    ['12x² + 17x + 6', 'mt', 'ac = 72 = 8 × 9 ⇒ (3x + 2)(4x + 3)!', 'ax² + bx + c আকারের মধ্যপদ অঙ্ক!']
+  ],
+  key: 'l5-sort',
+  starLabel: 'উৎপাদক কৌশল বাছাই জয়!'
+});
 
 L.solve(document.getElementById('solve5'), [
   {
@@ -238,7 +323,7 @@ L.quiz(document.getElementById('quiz5'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l5-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

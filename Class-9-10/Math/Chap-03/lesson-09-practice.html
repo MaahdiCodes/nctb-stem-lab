@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1249,13 +1309,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1808,7 +1872,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1824,7 +1936,7 @@ const L = (() => {
     transition: transform 0.15s, border-color 0.15s, background 0.15s;
   }
   .fcard:hover { transform: translateY(-2px); border-color: #0f766e; }
-  .fcard.flip { background: #f0fdfa; border-color: #0f766e; }
+  .fcard.flipped { background: #f0fdfa; border-color: #0f766e; }
   .fcard b { font-size: 0.94rem; color: var(--ink); }
   .fcard small { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 </style>
@@ -1835,8 +1947,17 @@ const L = (() => {
 <section>
   <span class="step-badge">⚡ পাতা ১ · পরীক্ষার আগে ৩-মিনিট বেসিক চেক</span>
   <h2>অধ্যায় ৩-এর ১০টি মাস্টার পয়েন্ট ঝালাই করো!</h2>
+  <div class="coach">
+    <div class="coach-face">🏆</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> অভিনন্দন! তুমি বীজগাণিতিক রাশির চূড়ান্ত বোর্ড প্রস্তুতি পর্বে চলে এসেছ! ৩-মিনিট বেসিক চেক আর ফাঁদ-ধরা জোড়া খেলায় ওয়ার্ম-আপ করে বইয়ের সব ১২টি সরকারি MCQ ও সৃজনশীল জয় করো!
+    </div>
+  </div>
   <p>বোর্ড পরীক্ষার আগে বীজগাণিতিক রাশির প্রতিটি সূত্র নিজের মনে যাচাই করে টিক দাও:</p>
   <div id="rapidBox"></div>
+
+  <h3 style="margin-top:20px">🎯 ওয়ার্ম-আপ: অধ্যায় ৩-এর ৫টি বোর্ড ফাঁদ জোড়া মেলাও!</h3>
+  <div id="match9"></div>
 </section>
 
 <section>
@@ -1914,6 +2035,15 @@ const L = (() => {
 
   <h3 style="margin-top:20px">🃏 ১২টি রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h3>
   <div class="flash-grid" id="flashGrid"></div>
+
+  <div class="teach" style="margin-top:18px">
+    <h3>🎓 অধ্যায় ৩ সমাপ্তি শপথ!</h3>
+    <p>বর্গ-ঘন অনুসিদ্ধান্ত, ঘাত-৫ চেইন, মধ্যপদ, ভাগশেষ উপপাদ্য এবং মুনাফা-ভ্যাট — অধ্যায় ৩-এর যেকোনো নিয়ম এখন বন্ধুকে বোঝাতে পারবে তো?</p>
+    <div class="row"><button class="fill" id="certBtn">🏆 হ্যাঁ, আমি অধ্যায় ৩-এ প্রস্তুত!</button></div>
+    <div class="box good" id="certOut" hidden>
+      🎉 <b>শাবাশ!</b> বীজগাণিতিক রাশির পুরো ভিত্তি এখন তোমার নখদর্পণে — এবার অধ্যায় ৪ (সূচক ও লগারিদম)-এ এগিয়ে যাও!
+    </div>
+  </div>
 </section>
 
 </main>
@@ -1923,7 +2053,7 @@ L.init({
   title: 'অনুশীলনী ৩.১–৩.৫ ও বোর্ড সৃজনশীল প্রস্তুতি',
   tag: 'সাধারণ গণিত অধ্যায় ৩ · বোর্ড প্রস্তুতি (পৃ. ৭১–৭৪)',
   color: '#059669',
-  maxStars: 3,
+  maxStars: 4,
   next: 'index.html'
 });
 
@@ -1940,6 +2070,18 @@ L.rapidCheck(document.getElementById('rapidBox'), [
   '<b>কাজ-নৌকা-নল:</b> একত্রে কাজ ab/(a+b); নৌকা অনুকূলে u+v, প্রতিকূলে u−v; নল-চৌবাচ্চা t₁t₂/(t₂−t₁)।',
   '<b>মুনাফা ও ভ্যাট:</b> সরল A = P(1+nr); চক্রবৃদ্ধি C = P(1+r)ⁿ (২ বছরে পার্থক্য Pr²); ভ্যাট = Px/(100+x)।'
 ], '⚡ পরীক্ষার আগে ৩-মিনিট ফাউন্ডেশন চেক (অধ্যায় ৩: বীজগাণিতিক রাশি)');
+
+/* Page 1: Fast Board Trap-Catcher Warmup (L.match) */
+L.match(document.getElementById('match9'), {
+  pairs: [
+    ['9x² + 16y² পূর্ণবর্গ করতে যোগ', '24xy'],
+    ['x + 1/x = √3 হলে x³ + 1/x³', '0'],
+    ['a + b + c = 0 হলে a³ + b³ + c³', '3abc'],
+    ['২ বছরের (চক্রবৃদ্ধি − সরল)', 'Pr²'],
+    ['x% ভ্যাটসহ P টাকায় ভ্যাট', 'Px / (100 + x)']
+  ],
+  key: 'l9-match'
+});
 
 /* All 12 Official MCQs (Ex 3.5 Q1-8 + Sample Q1-4) */
 L.quiz(document.getElementById('mcqBox'), [
@@ -2064,7 +2206,7 @@ CARDS.forEach(([front, back]) => {
   let flipped = false;
   d.onclick = () => {
     flipped = !flipped;
-    d.classList.toggle('flip', flipped);
+    d.classList.toggle('flipped', flipped);
     d.innerHTML = flipped
       ? `<b class="m" style="color:#0f766e">${back}</b><small>আবার ক্লিক করো</small>`
       : `<b>${front}</b><small>ক্লিক করে উত্তর দেখো</small>`;
@@ -2072,6 +2214,11 @@ CARDS.forEach(([front, back]) => {
   };
   fg.append(d);
 });
+
+document.getElementById('certBtn').onclick = () => {
+  document.getElementById('certOut').hidden = false;
+  L.win('l9-cert', 'অধ্যায় ৩ মাস্টার!');
+};
 </script>
 </body>
 </html>

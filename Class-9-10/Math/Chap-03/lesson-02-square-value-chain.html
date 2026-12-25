@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1249,13 +1309,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1808,7 +1872,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1839,6 +1951,24 @@ const L = (() => {
 <section>
   <span class="step-badge">🔗 পাতা ১ · x ± 1/x লাইভ মান নির্ণয় চেইন মেশিন (অনুশীলনী ৩.১-এর ৫, ৬, ৭)</span>
   <h2>একবার বর্গ ⇒ <span class="m">x² + 1/x²</span> · দুবার বর্গ ⇒ <span class="m">x⁴ + 1/x⁴</span>!</h2>
+
+  <div class="coach">
+    <div class="coach-face">🔗</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> বোর্ড পরীক্ষার সবচেয়ে জনপ্রিয় অঙ্ক হলো <b>x ± 1/x</b> থেকে ধাপে ধাপে বর্গ ও চতুর্ঘাত বের করা! আজ আমরা লাইভ চেইন মেশিন চালাব আর ৩২২ প্রমাণের ধাপ নিজে সাজাব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চিহ্নের ফাঁদ!):</b> দেওয়া আছে <span class="m">x − 1/x = 4</span>। তাহলে <span class="m">x² + 1/x²</span> বের করতে <span class="m">4²</span>-এর সাথে কী করতে হবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p2A">➕ +2 যোগ (4² + 2 = 18)</button>
+      <button class="pred-btn" id="p2B">➖ −2 বিয়োগ (4² − 2 = 14)</button>
+    </div>
+    <div class="box" id="p2Out" hidden style="margin-top:8px"></div>
+  </div>
+
+  <div id="chMission"></div>
   <p>খেয়াল করো, <span class="m">x · (1/x) = 1</span> হয়ে কাটাকাটি হয়ে যায়! তাই:<br>
   • <span class="m">x + 1/x = k</span> হলে → <b><span class="m">x² + 1/x² = k² − 2</span></b><br>
   • <span class="m">x − 1/x = k</span> হলে → <b><span class="m">x² + 1/x² = k² + 2</span></b><br>
@@ -1901,11 +2031,25 @@ const L = (() => {
     • <b><span class="m">(a−b)² + (b−c)² + (c−a)² = 2(a² + b² + c²) − 2(ab + bc + ca) = 3(a²+b²+c²) − (a+b+c)²</span></b>!<br>
     অনুশীলনী ১১-তে <span class="m">a+b+c = 6</span>, <span class="m">a²+b²+c² = 14</span> বসালে: <span class="m">3(14) − 6² = 42 − 36 = <b>6</b></span>!
   </div>
+
+  <h3 style="margin-top:18px">🧩 ধাপ সাজানো পাজল: x − 1/x = 4 ⇒ x⁴ + 1/x⁴ = 322 প্রমাণ সাজাও!</h3>
+  <div id="order2"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
   <h2>অনুশীলনী ৩.১ মান নির্ণয় ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “যোগ থেকে বর্গে −2 করো, বিয়োগ থেকে বর্গে +2 ধরো — দ্বিতীয় বর্গে সবসময় −2-ই করো!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">⚡</span><b>a⁴ + a²b² + b⁴-এর দুটি উৎপাদক কী?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><b><span class="m">(a² + ab + b²)(a² − ab + b²)</span></b> — এদের একটি দিলে ভাগ করেই অন্যটি পাওয়া যায়!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">🎯</span><b>8ab(a² + b²) = কত?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><span class="m">4ab × 2(a²+b²) = [(a+b)²−(a−b)²][(a+b)²+(a−b)²]</span> = <b><span class="m">(a+b)⁴ − (a−b)⁴</span></b>!</div>
+    </div>
+  </div>
   <div id="solve2"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -1918,15 +2062,24 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: a + 1/a = 2 হলে সব ঘাতের মান 2 হয় কেন?</summary>
-    <p><span class="m">a + 1/a = 2</span>-কে <span class="m">a</span> দিয়ে গুণ করলে <span class="m">a² − 2a + 1 = 0 ⇒ (a − 1)² = 0 ⇒ <b>a = 1</b></span>! তাই যেকোনো স্বাভাবিক ঘাত <span class="m">n</span>-এর জন্য <span class="m">aⁿ + 1/aⁿ = 1ⁿ + 1/1ⁿ = <b>2</b></span> (অনুশীলনী ৭-এর মজার রহস্য!)।</p>
+    <div class="bridge-body">
+      <p><span class="m">a + 1/a = 2</span>-কে <span class="m">a</span> দিয়ে গুণ করলে <span class="m">a² − 2a + 1 = 0 ⇒ (a − 1)² = 0 ⇒ <b>a = 1</b></span>! তাই যেকোনো স্বাভাবিক ঘাত <span class="m">n</span>-এর জন্য <span class="m">aⁿ + 1/aⁿ = 1ⁿ + 1/1ⁿ = <b>2</b></span> (অনুশীলনী ৭-এর মজার রহস্য!)।</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>অনুশীলনী ৩.১-এর ৬ নং প্রশ্নে <span class="m">2x + 2/x = 3</span> দেওয়া আছে। সরাসরি বর্গ না করে আগে উভয় পক্ষকে <b><span class="m">2</span> দিয়ে ভাগ</b> করে নিলে অঙ্কটি কেন অনেক সহজ হয়ে যায়?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> উভয় পক্ষকে <span class="m">2</span> দিয়ে ভাগ করলে পাই <span class="m">x + 1/x = 3/2</span>। এখন সরাসরি <span class="m">x² + 1/x² = (x + 1/x)² − 2 = (3/2)² − 2 = 9/4 − 2 = <b>1/4</b></span>! (সরাসরি বর্গ করলে <span class="m">4(x² + 1/x²) + 8 = 9 ⇒ 4(x²+1/x²) = 1 ⇒ 1/4</span> — দুভাবেই একই উত্তর আসে, তবে আগে ভাগ করলে ভুলের ঝুঁকি কমে।)</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">🧊</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৩-এ আমরা ঘনের সূত্র <b>(a±b)³</b> ও <b>a³±b³</b>-এর সংকোচন অ্যানিমেটর চালাব আর <b>a+b+c = 0 ⇒ a³+b³+c³ = 3abc</b> প্রমাণ করব!
     </div>
   </div>
 </section>
@@ -1938,9 +2091,34 @@ L.init({
   title: 'মান নির্ণয় চেইন: x ± 1/x থেকে x² ও x⁴',
   tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ২ (পৃ. ৪৭–৪৯)',
   color: '#2563eb',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-03-cubic-identities.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p2Done = false;
+function ansP2(ok) {
+  if (p2Done) return;
+  p2Done = true;
+  const a = document.getElementById('p2A'), b = document.getElementById('p2B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p2Out'), '✅ দারুণ! a² + b² = (a − b)² + 2ab ⇒ 4² + 2 = <b>18</b>! এরপর আবার বর্গ করলে 18² − 2 = 322!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p2Out'), '❌ খেয়াল করো দেওয়া আছে বিয়োগ (x − 1/x)! তাই x² + 1/x² = (x − 1/x)² + 2 = 16 + 2 = <b>18</b>!', 'warn');
+  }
+}
+document.getElementById('p2A').onclick = () => ansP2(true);
+document.getElementById('p2B').onclick = () => ansP2(false);
+
+/* Page 1: Chain Mission HUD */
+const chHud = L.mission(document.getElementById('chMission'), [
+  { id: 'c1', text: '<b>অনু. ৭ (a + 1/a = 2)</b> চালিয়ে দেখো সব ঘাতের মান 2 থেকে যায়!' },
+  { id: 'c2', text: '<b>অনু. ৬ (2x + 2/x = 3)</b> চালিয়ে ভগ্নাংশের চেইন দেখো' },
+  { id: 'c3', text: '<b>নমুনা ৩ (√3)</b> বা <b>সৃজনশীল ৫ (3)</b> চালিয়ে বোর্ড চেইন দেখো' }
+], 'l2-mission', 'মান নির্ণয় চেইন জয়!');
 
 const CHAINS = [
   { s1: 'x − 1/x = 4', s2: '4² + 2 = 18', s3: '18² − 2 = 322', note: 'অনুশীলনী ৩.১-এর ৫: বিয়োগ থেকে বর্গ করলে +2, এরপর যোগ থেকে বর্গ করলে −2 ⇒ 322 (প্রমাণিত)!' },
@@ -1962,13 +2140,25 @@ document.querySelectorAll('#chRow .cbtn').forEach(b => {
   b.onclick = () => {
     const i = +b.dataset.c;
     showChain(i);
-    M.spark(document.getElementById('chFx'), 491, 60, { color: '#16a34a', count: 10 });
+    M.burst(document.getElementById('chFx'), 491, 60, { count: 10, colors: ['#16a34a', '#2563eb', '#f59e0b'] });
     L.pop();
-    chTried.add(i);
-    if (chTried.size >= 4) L.star('l2-lab', 'মান নির্ণয় চেইন ল্যাব');
+    if (i === 1) chHud.complete('c1');
+    else if (i === 2) chHud.complete('c2');
+    else if (i === 3 || i === 4) chHud.complete('c3');
   };
 });
 showChain(0);
+
+/* Page 2: L.order 4-Step Proof Chain */
+L.order(document.getElementById('order2'), {
+  items: [
+    'প্রদত্ত x − 1/x = 4 এর উভয় পক্ষকে বর্গ করো: (x − 1/x)² = 16',
+    'x² − 2 + 1/x² = 16 ⇒ x² + 1/x² = 16 + 2 = 18',
+    'পুনরায় উভয় পক্ষকে বর্গ করো: (x² + 1/x²)² = 18² = 324',
+    'x⁴ + 2 + 1/x⁴ = 324 ⇒ x⁴ + 1/x⁴ = 324 − 2 = 322 (প্রমাণিত!)'
+  ],
+  key: 'l2-order'
+});
 
 L.solve(document.getElementById('solve2'), [
   {
@@ -2022,7 +2212,7 @@ L.quiz(document.getElementById('quiz2'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l2-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

@@ -36,6 +36,22 @@
 <section>
   <span class="step-badge">🎯 পাতা ১ · ভাগশেষ উপপাদ্য ও উৎপাদক উপপাদ্য (পৃ. ৫৯–৬১)</span>
   <h2>দীর্ঘ ভাগ না করেই এক সেকেন্ডে ভাগশেষ বের করো!</h2>
+
+  <div class="coach">
+    <div class="coach-face">🎯</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> ত্রিঘাত বহুপদী দেখলেই দীর্ঘ ভাগ করার দরকার নেই! আজ আমরা <b>ভাগশেষ উপপাদ্য</b> ও <b>শূন্যায়ন রুট স্ক্যানার</b> দিয়ে ১ সেকেন্ডেই প্রথম উৎপাদক খুঁজে বের করব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চিহ্নের ফাঁদ!):</b> কোনো বহুপদীতে <span class="m">f(−1) = 0</span> পাওয়া গেলে <span class="m">f(x)</span>-এর একটি উৎপাদক কোনটি হবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p6A">✅ (x + 1) — কারণ x − (−1) = x + 1!</button>
+      <button class="pred-btn" id="p6B">❌ (x − 1) — কারণ মানটি −1</button>
+    </div>
+    <div class="box" id="p6Out" hidden style="margin-top:8px"></div>
+  </div>
   <p>আমরা জানি, <b>ভাজ্য = ভাজক × ভাগফল + ভাগশেষ</b> ⇒ <span class="m">f(x) = (x − a)·h(x) + r</span>। উভয় পক্ষে <span class="m">x = a</span> বসালে <span class="m">(a − a) = 0</span> হয়ে পুরো ভাগফল উধাও হয়ে যায় এবং থাকে শুধু <b><span class="m">f(a) = r</span></b>!</p>
 
   <div class="rule-box">
@@ -53,6 +69,8 @@
   <h2>কোন মান বসালে <span class="m">f(x) = 0</span> হয়? খুঁজে বের করো!</h2>
   <p>ধ্রুবক পদের গুণনীয়কগুলো (<span class="m">±1, ±2, ±3, …</span>) বসিয়ে দেখো কোনটিতে <span class="m">f(x)</span> ঠিক <b>শূন্য</b> হয়! শূন্য পেলেই প্রথম উৎপাদক হাতে চলে আসবে, আর ৩ লাইনের "শূন্যায়ন পদ্ধতিতে" পুরো বহুপদী ভেঙে যাবে!</p>
 
+  <div id="vanMission"></div>
+
   <div class="lab-stage">
     <div class="vrow" id="vanRow">
       <button class="vbtn on" data-v="0">উদা. ৩০: x³ − x − 6</button>
@@ -67,11 +85,25 @@
     <div class="cand-row" id="candRow"></div>
     <div class="van-out" id="vanOut">একটি মান বেছে পরীক্ষা করো!</div>
   </div>
+
+  <h3 style="margin-top:18px">🎮 জোড়া খেলা: শূন্য-মান (Root) ↔ সঠিক উৎপাদক মেলাও!</h3>
+  <div id="match6"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (অনুশীলনী ৩.৪)</span>
   <h2>ভাগশেষ ও শূন্যায়ন পদ্ধতি ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “ভাজক শূন্য করে যে x পাও, f(x)-এ বসালেই ভাগশেষ পাও — ভাগশেষ ০ হলেই উৎপাদক নাও!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">⚡</span><b>(ax + b) দিয়ে ভাগ করলে x-এর জায়গায় কী বসাবে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><span class="m">ax + b = 0 ⇒ x = <b>−b/a</b></span>! তাই ভাগশেষ = <b><span class="m">f(−b/a)</span></b>।</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">🔍</span><b>f(1/4) = 0 হলে পূর্ণসংখ্যা-সহগের উৎপাদক কী?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><span class="m">x = 1/4 ⇒ 4x = 1 ⇒ <b>(4x − 1)</b></span>!</div>
+    </div>
+  </div>
   <div id="solve6"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -84,15 +116,24 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মূলদ মূল উপপাদ্য (Rational Root Theorem)</summary>
-    <p>কোনো পূর্ণসংখ্যা-সহগবিশিষ্ট বহুপদী <span class="m">aₙxⁿ + … + a₀</span>-এর যেকোনো মূলদ মূল <span class="m">p/q</span> হলে লব <span class="m">p</span> অবশ্যই ধ্রুবক <span class="m">a₀</span>-এর গুণনীয়ক এবং হর <span class="m">q</span> অবশ্যই সর্বোচ্চ ঘাতের সহগ <span class="m">aₙ</span>-এর গুণনীয়ক হয়! এ কারণেই অনুশীলনী ৩.৪-এর ১৫ নং <span class="m">4x³ − 5x² + 5x − 1</span>-এ আমরা সরাসরি <span class="m">x = 1/4</span> যাচাই করে <span class="m">(4x − 1)</span> উৎপাদক পাই!</p>
+    <div class="bridge-body">
+      <p>কোনো পূর্ণসংখ্যা-সহগবিশিষ্ট বহুপদী <span class="m">aₙxⁿ + … + a₀</span>-এর যেকোনো মূলদ মূল <span class="m">p/q</span> হলে লব <span class="m">p</span> অবশ্যই ধ্রুবক <span class="m">a₀</span>-এর গুণনীয়ক এবং হর <span class="m">q</span> অবশ্যই সর্বোচ্চ ঘাতের সহগ <span class="m">aₙ</span>-এর গুণনীয়ক হয়! এ কারণেই অনুশীলনী ৩.৪-এর ১৫ নং <span class="m">4x³ − 5x² + 5x − 1</span>-এ আমরা সরাসরি <span class="m">x = 1/4</span> যাচাই করে <span class="m">(4x − 1)</span> উৎপাদক পাই!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>শূন্যায়ন পদ্ধতিতে <span class="m">f(−1) = 0</span> পেলে উৎপাদকটি <b><span class="m">(x + 1)</span></b> হয় (কেন <span class="m">(x − 1)</span> নয়?) এবং <span class="m">f(1/2) = 0</span> পেলে উৎপাদকটি <b><span class="m">(2x − 1)</span></b> হয় কীভাবে?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> উৎপাদক উপপাদ্য বলে <span class="m">f(a) = 0</span> হলে উৎপাদক = <span class="m">(x − a)</span>। এখানে <span class="m">a = −1</span> বসালে <span class="m">x − (−1) = <b>x + 1</b></span> হয়! আর <span class="m">a = 1/2</span> বসালে উৎপাদক <span class="m">(x − 1/2) = (1/2)(2x − 1)</span>, অর্থাৎ <b><span class="m">(2x − 1)</span></b> হলো পূর্ণসংখ্যা সহগের উৎপাদক!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">🚤</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৭-এ আমরা বাস্তব সমস্যার সিমুলেটর চালাব — <b>স্রোতের অনুকূলে-প্রতিকূলে নৌকা</b>, কাজ-সময় আর <b>নল-চৌবাচ্চা</b>!
     </div>
   </div>
 </section>
@@ -104,9 +145,34 @@ L.init({
   title: 'ভাগশেষ উপপাদ্য, উৎপাদক উপপাদ্য ও শূন্যায়ন পদ্ধতি',
   tag: 'সাধারণ গণিত অধ্যায় ৩ · পাঠ ৬ (পৃ. ৫৯–৬৩)',
   color: '#16a34a',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-07-work-boat-pipe.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p6Done = false;
+function ansP6(ok) {
+  if (p6Done) return;
+  p6Done = true;
+  const a = document.getElementById('p6A'), b = document.getElementById('p6B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p6Out'), '✅ দারুণ! উৎপাদক = x − a; এখানে a = −1 হওয়ায় x − (−1) = <b>(x + 1)</b>!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p6Out'), '❌ সাবধান! x = −1 বসালে (x + 1) শূন্য হয়, (x − 1) নয়! তাই উৎপাদক হবে <b>(x + 1)</b>।', 'warn');
+  }
+}
+document.getElementById('p6A').onclick = () => ansP6(true);
+document.getElementById('p6B').onclick = () => ansP6(false);
+
+/* Page 2: Vanishing Root Scanner Mission HUD */
+const vanHud = L.mission(document.getElementById('vanMission'), [
+  { id: 'v0', text: '<b>উদা. ৩০ (x³ − x − 6)</b>-এর শূন্য-মান x = 2 খুঁজে বের করো' },
+  { id: 'v1', text: '<b>অনু. ৩</b> বা <b>অনু. ১১</b>-এর একটি শূন্য-মান খুঁজে বের করো' },
+  { id: 'v3', text: '<b>অনু. ১ (3a³+2a+5)</b> বা <b>সংক্ষিপ্ত ৬(ঘ)</b>-এর শূন্য-মান খুঁজে বের করো' }
+], 'l6-mission', 'রুট স্ক্যানার জয়!');
 
 const VANS = [
   {
@@ -165,8 +231,9 @@ function renderVan(i) {
         b.classList.add('zero');
         document.getElementById('vanOut').innerHTML = `<div class="m">🎉 <b>f(${x}) = 0!</b> তাই <b>(${v.factor})</b> একটি উৎপাদক!<br>${v.lines}</div>`;
         L.good();
-        foundV.add(i);
-        if (foundV.size >= 3) L.star('l6-lab', 'শূন্যায়ন রুট স্ক্যানার');
+        if (i === 0) vanHud.complete('v0');
+        else if (i === 1 || i === 2) vanHud.complete('v1');
+        else if (i === 3 || i === 4) vanHud.complete('v3');
       } else {
         b.classList.add('nz');
         document.getElementById('vanOut').innerHTML = `<div class="m">f(${x}) = <b>${val}</b> ≠ 0 (অর্থাৎ ভাগশেষ ${val}) — আরেকটি মান পরীক্ষা করো!</div>`;
@@ -178,6 +245,17 @@ function renderVan(i) {
 }
 document.querySelectorAll('#vanRow .vbtn').forEach(b => { b.onclick = () => { renderVan(+b.dataset.v); L.pop(); }; });
 renderVan(0);
+
+/* Page 2B: L.match Root <-> Factor */
+L.match(document.getElementById('match6'), {
+  pairs: [
+    ['f(2) = 0', '(x − 2) একটি উৎপাদক'],
+    ['f(−3) = 0', '(x + 3) একটি উৎপাদক'],
+    ['f(1/2) = 0', '(2x − 1) একটি উৎপাদক'],
+    ['f(−b/a) = 0', '(ax + b) একটি উৎপাদক']
+  ],
+  key: 'l6-match'
+});
 
 L.solve(document.getElementById('solve6'), [
   {
@@ -231,7 +309,7 @@ L.quiz(document.getElementById('quiz6'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l6-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

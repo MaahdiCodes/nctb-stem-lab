@@ -18,7 +18,7 @@
     transition: transform 0.15s, border-color 0.15s, background 0.15s;
   }
   .fcard:hover { transform: translateY(-2px); border-color: #0f766e; }
-  .fcard.flip { background: #f0fdfa; border-color: #0f766e; }
+  .fcard.flipped { background: #f0fdfa; border-color: #0f766e; }
   .fcard b { font-size: 0.94rem; color: var(--ink); }
   .fcard small { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 </style>
@@ -29,8 +29,17 @@
 <section>
   <span class="step-badge">⚡ পাতা ১ · পরীক্ষার আগে ৩-মিনিট বেসিক চেক</span>
   <h2>অধ্যায় ৩-এর ১০টি মাস্টার পয়েন্ট ঝালাই করো!</h2>
+  <div class="coach">
+    <div class="coach-face">🏆</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> অভিনন্দন! তুমি বীজগাণিতিক রাশির চূড়ান্ত বোর্ড প্রস্তুতি পর্বে চলে এসেছ! ৩-মিনিট বেসিক চেক আর ফাঁদ-ধরা জোড়া খেলায় ওয়ার্ম-আপ করে বইয়ের সব ১২টি সরকারি MCQ ও সৃজনশীল জয় করো!
+    </div>
+  </div>
   <p>বোর্ড পরীক্ষার আগে বীজগাণিতিক রাশির প্রতিটি সূত্র নিজের মনে যাচাই করে টিক দাও:</p>
   <div id="rapidBox"></div>
+
+  <h3 style="margin-top:20px">🎯 ওয়ার্ম-আপ: অধ্যায় ৩-এর ৫টি বোর্ড ফাঁদ জোড়া মেলাও!</h3>
+  <div id="match9"></div>
 </section>
 
 <section>
@@ -108,6 +117,15 @@
 
   <h3 style="margin-top:20px">🃏 ১২টি রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h3>
   <div class="flash-grid" id="flashGrid"></div>
+
+  <div class="teach" style="margin-top:18px">
+    <h3>🎓 অধ্যায় ৩ সমাপ্তি শপথ!</h3>
+    <p>বর্গ-ঘন অনুসিদ্ধান্ত, ঘাত-৫ চেইন, মধ্যপদ, ভাগশেষ উপপাদ্য এবং মুনাফা-ভ্যাট — অধ্যায় ৩-এর যেকোনো নিয়ম এখন বন্ধুকে বোঝাতে পারবে তো?</p>
+    <div class="row"><button class="fill" id="certBtn">🏆 হ্যাঁ, আমি অধ্যায় ৩-এ প্রস্তুত!</button></div>
+    <div class="box good" id="certOut" hidden>
+      🎉 <b>শাবাশ!</b> বীজগাণিতিক রাশির পুরো ভিত্তি এখন তোমার নখদর্পণে — এবার অধ্যায় ৪ (সূচক ও লগারিদম)-এ এগিয়ে যাও!
+    </div>
+  </div>
 </section>
 
 </main>
@@ -117,7 +135,7 @@ L.init({
   title: 'অনুশীলনী ৩.১–৩.৫ ও বোর্ড সৃজনশীল প্রস্তুতি',
   tag: 'সাধারণ গণিত অধ্যায় ৩ · বোর্ড প্রস্তুতি (পৃ. ৭১–৭৪)',
   color: '#059669',
-  maxStars: 3,
+  maxStars: 4,
   next: 'index.html'
 });
 
@@ -134,6 +152,18 @@ L.rapidCheck(document.getElementById('rapidBox'), [
   '<b>কাজ-নৌকা-নল:</b> একত্রে কাজ ab/(a+b); নৌকা অনুকূলে u+v, প্রতিকূলে u−v; নল-চৌবাচ্চা t₁t₂/(t₂−t₁)।',
   '<b>মুনাফা ও ভ্যাট:</b> সরল A = P(1+nr); চক্রবৃদ্ধি C = P(1+r)ⁿ (২ বছরে পার্থক্য Pr²); ভ্যাট = Px/(100+x)।'
 ], '⚡ পরীক্ষার আগে ৩-মিনিট ফাউন্ডেশন চেক (অধ্যায় ৩: বীজগাণিতিক রাশি)');
+
+/* Page 1: Fast Board Trap-Catcher Warmup (L.match) */
+L.match(document.getElementById('match9'), {
+  pairs: [
+    ['9x² + 16y² পূর্ণবর্গ করতে যোগ', '24xy'],
+    ['x + 1/x = √3 হলে x³ + 1/x³', '0'],
+    ['a + b + c = 0 হলে a³ + b³ + c³', '3abc'],
+    ['২ বছরের (চক্রবৃদ্ধি − সরল)', 'Pr²'],
+    ['x% ভ্যাটসহ P টাকায় ভ্যাট', 'Px / (100 + x)']
+  ],
+  key: 'l9-match'
+});
 
 /* All 12 Official MCQs (Ex 3.5 Q1-8 + Sample Q1-4) */
 L.quiz(document.getElementById('mcqBox'), [
@@ -258,7 +288,7 @@ CARDS.forEach(([front, back]) => {
   let flipped = false;
   d.onclick = () => {
     flipped = !flipped;
-    d.classList.toggle('flip', flipped);
+    d.classList.toggle('flipped', flipped);
     d.innerHTML = flipped
       ? `<b class="m" style="color:#0f766e">${back}</b><small>আবার ক্লিক করো</small>`
       : `<b>${front}</b><small>ক্লিক করে উত্তর দেখো</small>`;
@@ -266,6 +296,11 @@ CARDS.forEach(([front, back]) => {
   };
   fg.append(d);
 });
+
+document.getElementById('certBtn').onclick = () => {
+  document.getElementById('certOut').hidden = false;
+  L.win('l9-cert', 'অধ্যায় ৩ মাস্টার!');
+};
 </script>
 </body>
 </html>
