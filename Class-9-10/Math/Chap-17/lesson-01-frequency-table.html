@@ -1943,6 +1943,11 @@ const L = (() => {
 <body>
 <main>
   <section class="card">
+    <div class="coach">
+      <div class="coach-av">📊</div>
+      <div><b>পরিসংখ্যান কোচ:</b> স্বাগতম শেষ অধ্যায় ১৭-এ! এখান থেকে বোর্ড পরীক্ষায় ১০ নম্বর প্রায় নিশ্চিত থাকে। চলো এলোমেলো নম্বরকে এক ক্লিকে সাজানো সারণিতে রূপান্তর করা শিখি!</div>
+    </div>
+
     <h2>১. এলোমেলো ৫০টি নম্বর থেকে কীভাবে গল্প বের করবে? (পৃ. ৩২৬–৩২৮)</h2>
     <p>ক্লাসের ৪০ জন শিক্ষার্থীর নম্বর একসাথে ছড়িয়ে থাকলে (অবিন্যস্ত উপাত্ত) কিছুই বোঝা যায় না। তাকে সাজাতে লাগে মাত্র ৩ ধাপ:</p>
     <div class="callout">
@@ -1951,6 +1956,16 @@ const L = (() => {
       ৩. <b>ক্রমযোজিত গণসংখ্যা (Cumulative Frequency):</b> প্রথম শ্রেণি থেকে পরপর প্রতিটি শ্রেণির গণসংখ্যা যোগ করে নিচে নামা—শেষের যোগফল সবসময় মোট গণসংখ্যা <span class="m">n</span>-এর সমান!
     </div>
     <p><b>📌 বিচ্ছিন্ন বনাম অবিচ্ছিন্ন চলক (পৃ. ৩২৮):</b> যে চলক শুধু পূর্ণসংখ্যা নেয় (যেমন শিক্ষার্থী সংখ্যা, পরীক্ষায় পূর্ণনম্বর) তা <b>বিচ্ছিন্ন চলক (Discrete)</b>; আর যে চলক যেকোনো বাস্তব মান বা দশমিক নিতে পারে (যেমন <b>তাপমাত্রা, বয়স, উচ্চতা, ওজন</b>) তা <b>অবিচ্ছিন্ন চলক (Continuous)</b>!</p>
+
+    <div class="callout" id="predBox1">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো:</b> পরিসর <span class="m">56</span> এবং শ্রেণিব্যাপ্তি <span class="m">5</span> হলে <span class="m">56 ÷ 5 = 11.2</span> হয়। এখানে শ্রেণিসংখ্যা কতটি নিতে হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">১১টি (আসন্নমান)</button>
+        <button class="pred-btn" data-ok="1" type="button">১২টি (পরবর্তী পূর্ণসংখ্যা)</button>
+        <button class="pred-btn" data-ok="0" type="button">১১.২টি</button>
+      </div>
+      <div id="predFb1" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
+    </div>
   </section>
 
   <section class="card">
@@ -1974,7 +1989,21 @@ const L = (() => {
     </div>
 
     <div id="tblWrap" style="overflow-x:auto"></div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">তিনটি শ্রেণিব্যাপ্তিই (<span class="m">h = 5, 10, 15</span>) যাচাই করো ★ পেতে!</p>
+    <div id="mission1" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট কার্ড</h2>
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> "বড় থেকে ছোট বাদ দিয়ে <code>+1</code> দিলেই পরিসর;<br>শ্রেণিভাগে দশমিক এলে উপরের পূর্ণসংখ্যাই ধ্রুবতর!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 পরিসর থেকে সর্বনিম্ন মান বের করার শর্টকাট?</div><div class="back"><b><span class="m">সর্বনিম্ন = সর্বোচ্চ − পরিসর + 1</span></b>! (যেমন <span class="m">79 − 42 + 1 = 38</span>!)</div></div>
+      <div class="flip"><div class="front">🃏 বিচ্ছিন্ন শ্রেণি <span class="m">35–44</span>-এর ব্যাপ্তি <span class="m">9</span> নাকি <span class="m">10</span>?</div><div class="back"><b><span class="m">10</span>!</b> আঙুলে গুনে দেখো ৩৫ থেকে ৪৪ পর্যন্ত <span class="m">(44 − 35) + 1 = 10</span>টি সংখ্যা!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: বিচ্ছিন্ন বনাম অবিচ্ছিন্ন চলক বাছাই করো!</h2>
+    <div id="sort1"></div>
   </section>
 
   <section class="card">
@@ -1990,7 +2019,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: স্টার্জেসের নিয়ম (Sturges' Rule) ও ডেটা সায়েন্স</summary>
-      <p>কোনো ডেটাসেটের জন্য আদর্শ শ্রেণিসংখ্যা কত হওয়া উচিত? পরিসংখ্যানবিদ হার্বার্ট স্টার্জেস (১৯২৬) এর চমৎকার সূত্র দিয়েছেন: <b><span class="m">k = 1 + 3.322 log₁₀(n)</span></b>! যেমন <span class="m">n = 40</span> হলে <span class="m">k ≈ 1 + 3.322(1.602) ≈ 6.3 ≈ 6</span>টি শ্রেণি! Python/Pandas-এ `pd.cut()` ও `plt.hist()` ভেতরে এই একই গণিত ব্যবহার করে!</p>
+      <div class="bridge-body">
+        <p>কোনো ডেটাসেটের জন্য আদর্শ শ্রেণিসংখ্যা কত হওয়া উচিত? পরিসংখ্যানবিদ হার্বার্ট স্টার্জেস (১৯২৬) এর চমৎকার সূত্র দিয়েছেন: <b><span class="m">k = 1 + 3.322 log₁₀(n)</span></b>! যেমন <span class="m">n = 40</span> হলে <span class="m">k ≈ 1 + 3.322(1.602) ≈ 6.3 ≈ 6</span>টি শ্রেণি! Python/Pandas-এ `pd.cut()` ও `plt.hist()` ভেতরে এই একই গণিত ব্যবহার করে!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2002,6 +2033,11 @@ const L = (() => {
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
     </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">📈</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ২-এ এই সারণি থেকেই লাইভ আয়তলেখ আর গণসংখ্যা বহুভুজ আঁকব!</div>
+    </div>
   </section>
 </main>
 
@@ -2011,13 +2047,37 @@ L.init({
   title: 'উপাত্ত, পরিসর ও ক্রমযোজিত গণসংখ্যা সারণি',
   tag: 'অধ্যায় ১৭ · পাঠ ১',
   color: '#475569',
-  maxStars: 4,
+  maxStars: 5,
   next: { href: 'lesson-02-histogram-polygon.html', label: 'পাঠ ২: আয়তলেখ ও গণসংখ্যা বহুভুজ' }
+});
+
+L.$('#predBox1').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox1').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb1');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ একদম ঠিক! ১১ শ্রেণিতে সর্বোচ্চ ৫৫টি মান ধরবে, তাই ৫৬-এর সর্বোচ্চ মানটি রাখতে ১২টি শ্রেণি লাগবে!'
+      : '💡 ১১টি শ্রেণিতে ১১×৫ = ৫৫টি মান ধরে; ৫৬তম মানটি বাদ পড়া ঠেকাতে সবসময় পরবর্তী পূর্ণসংখ্যা ১২ নিতে হয়!';
+    if (ok) L.good(); else L.pop();
+  });
 });
 
 // Exact 40 scores from NCTB Example 2 (p.327)
 const DATA = [70,40,35,60,55,58,45,60,65,80,70,46,50,60,65,70,58,60,48,70,36,85,60,50,46,65,55,61,72,85,90,68,65,50,40,56,60,65,46,76];
-const svg = L.$('#tblSvg'), tblWrap = L.$('#tblWrap'), oCls = L.$('#oCls'), hintEl = L.$('#labHint');
+const svg = L.$('#tblSvg'), tblWrap = L.$('#tblWrap'), oCls = L.$('#oCls');
+const m1 = L.mission(L.$('#mission1'), {
+  title: '🎯 ল্যাব মিশন: শ্রেণিব্যাপ্তি বদলে সারণি পরীক্ষা করো',
+  key: 'l1-mission',
+  starLabel: 'গণসংখ্যা ও ক্রমযোজিত সারণি আয়ত্ত!',
+  goals: [
+    { id: 'h5', text: 'শ্রেণিব্যাপ্তি h = ৫ (উদাহরণ ২-এর ১২ শ্রেণি) তৈরি করো' },
+    { id: 'h15', text: 'শ্রেণিব্যাপ্তি h = ১৫ (৪ শ্রেণি) তৈরি করো' },
+    { id: 'h10', text: 'পুনরায় h = ১০-এ ফিরে এসে ক্রমযোজিত মোট n = 40 মেলাও' }
+  ]
+});
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2026,16 +2086,14 @@ function el(tag, attrs, parent){
   return n;
 }
 
-const tried = new Set([10]);
+let switchedOnce = false;
 function buildTable(h){
   const minV = 35, maxV = 90, range = maxV - minV + 1; // 56
   const k = Math.ceil(range / h);
   oCls.textContent = L.BN(k) + 'টি';
-  tried.add(h);
-  if (tried.size >= 3) {
-    L.star('lab', 'গণসংখ্যা ও ক্রমযোজিত সারণি নির্মাতা আয়ত্ত!');
-    hintEl.textContent = '★ দারুণ! তুমি ৩টি ভিন্ন শ্রেণিব্যাপ্তিতে গণসংখ্যা ও ক্রমযোজিত সারণি বিশ্লেষণ করেছ!';
-  }
+  if (h === 5) { m1.done('h5'); switchedOnce = true; }
+  if (h === 15) { m1.done('h15'); switchedOnce = true; }
+  if (h === 10 && switchedOnce) m1.done('h10');
 
   const bins = [];
   let cum = 0;
@@ -2079,6 +2137,23 @@ L.$('#wBtns').addEventListener('click', e => {
   buildTable(+b.dataset.h);
 });
 buildTable(10);
+
+L.sort(L.$('#sort1'), {
+  buckets: [
+    { id: 'disc', label: '🔢 বিচ্ছিন্ন চলক (শুধু পূর্ণসংখ্যা)' },
+    { id: 'cont', label: '🌡️ অবিচ্ছিন্ন চলক (যেকোনো বাস্তব মান)' }
+  ],
+  items: [
+    ['শ্রেণিকক্ষে শিক্ষার্থীর সংখ্যা', 'disc', 'শিক্ষার্থী সংখ্যা কখনো দশমিক হয় না ⇒ বিচ্ছিন্ন!', '৪০.৫ জন শিক্ষার্থী কি সম্ভব?'],
+    ['ঢাকার দৈনিক তাপমাত্রা (°C)', 'cont', 'তাপমাত্রা ৩২.৪° বা ৩২.৪৫° হতে পারে ⇒ অবিচ্ছিন্ন!', 'তাপমাত্রা কি দশমিক মান নিতে পারে?'],
+    ['একটি পরিবারের সদস্য সংখ্যা', 'disc', 'সদস্য সংখ্যা শুধুই পূর্ণসংখ্যা ⇒ বিচ্ছিন্ন!', 'সদস্য সংখ্যা কি ভগ্নাংশ হতে পারে?'],
+    ['শিক্ষার্থীর উচ্চতা (সে.মি.)', 'cont', 'উচ্চতা ১৬২.৫ সে.মি. হতে পারে ⇒ অবিচ্ছিন্ন!', 'উচ্চতা কি স্কেলে দশমিকে মাপা যায়?'],
+    ['এক দিনে একটি দোকানে বিক্রি হওয়া বইয়ের সংখ্যা', 'disc', 'বইয়ের সংখ্যা পূর্ণসংখ্যায় গোনা যায় ⇒ বিচ্ছিন্ন!', 'আধা বই কি বিক্রি হয়?'],
+    ['শিক্ষার্থীর ওজন (কেজি)', 'cont', 'ওজন ৫৪.৭ কেজি হতে পারে ⇒ অবিচ্ছিন্ন!', 'ওজন কি দশমিকে মাপা যায়?']
+  ],
+  key: 'l1-sort',
+  starLabel: 'চলক শনাক্তকরণ জয়!'
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2132,7 +2207,7 @@ L.$('#teachBtn').addEventListener('click', () => {
   }
   out.innerHTML = '🌟 দারুণ! ১১টি শ্রেণিতে সর্বোচ্চ <span class="m">11 × 5 = 55</span> মান পর্যন্ত জায়গা হবে, ফলে পরিসর <span class="m">56</span>-এর সর্বোচ্চ উপাত্তটি বাইরে বাদ পড়ে যাবে—তাই সবসময় পরবর্তী পূর্ণসংখ্যা <b>১২</b> নিতে হয়!';
   L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l1-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>

@@ -1937,6 +1937,11 @@ const L = (() => {
 <body>
 <main>
   <section class="card">
+    <div class="coach">
+      <div class="coach-av">⚖️</div>
+      <div><b>পরিসংখ্যান কোচ:</b> সংক্ষিপ্ত পদ্ধতিতে গড় করার সময় অনেকের মনেই প্রশ্ন জাগে—“আমি যদি মাঝের বদলে অন্য কোনো শ্রেণিকে আনুমানিক গড় <span class="m">a</span> ধরি, তাহলে কি উত্তর বদলে যাবে?” আজ লাইভ টেবিলে ক্লিক করে নিজেই প্রমাণ দেখো!</div>
+    </div>
+
     <h2>১. বড় বড় গুণ ছাড়াই গড়: সংক্ষিপ্ত পদ্ধতির ধাপ বিচ্যুতি জাদু! (পৃ. ৩৩৩–৩৩৬)</h2>
     <p>ধরো শ্রেণির মধ্যমানগুলো হলো <span class="m">29.5, 39.5, 49.5, ...</span> আর গণসংখ্যাগুলো <span class="m">20, 30, 52...</span>! সরাসরি <span class="m">fᵢxᵢ</span> গুণ করা বেশ ঝামেলার। তাই আমরা যেকোনো একটি মধ্যমানকে <b>আনুমানিক গড় (<span class="m">a</span>)</b> ধরে প্রতিটি শ্রেণি কত ধাপ ওপরে বা নিচে আছে তা হিসাব করি: <b><span class="m">uᵢ = (xᵢ − a) / h</span></b> (<span class="m">..., −2, −1, 0, +1, +2, ...</span>)!</p>
     <div class="callout">
@@ -1944,6 +1949,16 @@ const L = (() => {
       <b><span class="m">x̄ = a + (Σ fᵢuᵢ / n) × h</span></b> (এখানে <span class="m">a</span> = আনুমানিক গড়, <span class="m">h</span> = শ্রেণিব্যাপ্তি, <span class="m">n = Σ fᵢ</span>)<br><br>
       <b>২. গুরুত্ব যুক্ত গড় (Weighted Average — উদাহরণ ৯, পৃ. ৩৩৫–৩৩৬):</b><br>
       <b><span class="m">x̄_w = Σ(xᵢ wᵢ) / Σ wᵢ</span></b> (যেমন ৬টি বিভাগের পাশের হার <span class="m">xᵢ</span> ও শিক্ষার্থী সংখ্যা <span class="m">wᵢ</span> হলে <span class="m">74050 / 960 = <b>77.14%</b></span>!)
+    </div>
+
+    <div class="callout" id="predBox4">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো:</b> সংক্ষিপ্ত পদ্ধতিতে আনুমানিক গড় <span class="m">a = 20</span> না ধরে যদি <span class="m">a = 12</span> বা <span class="m">a = 28</span> ধরি, তবে চূড়ান্ত গড় <span class="m">x̄</span> কেমন হবে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">a বাড়ালে গড় বেড়ে যাবে</button>
+        <button class="pred-btn" data-ok="1" type="button">হুবহু একই (19.21) থাকবে!</button>
+        <button class="pred-btn" data-ok="0" type="button">সামান্য দশমিকের পার্থক্য হবে</button>
+      </div>
+      <div id="predFb4" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
     </div>
   </section>
 
@@ -1955,7 +1970,21 @@ const L = (() => {
       <div style="overflow-x:auto" id="meanTableWrap"></div>
       <div class="mean-out" id="meanOut">a = 20, Σfᵢuᵢ = −37 ⇒ গড় x̄ = 20 + (−37 / 188) × 4 = 19.21 ✓</div>
     </div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৩টি ভিন্ন সারিতে ক্লিক করে যাচাই করো যে <span class="m">a</span> বদলালেও গড় হুবহু 19.21 থাকে ★ পেতে!</p>
+    <div id="mission4" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট কার্ড</h2>
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> "ধাপ বিচ্যুতি <code>uᵢ = (xᵢ−a)/h</code>, শূন্য বসে <code>a</code>-এর ঘরে;<br><code>a + (Σfᵢuᵢ/n)×h</code> বসালেই সংক্ষিপ্ত গড় ঝটপট পড়ে!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 কোন শ্রেণিকে <span class="m">a</span> ধরলে হিসাব সবচেয়ে ছোট হয়?</div><div class="back">যেকোনো শ্রেণিই ধরতে পারো, তবে <b>মাঝামাঝি বা সর্বাধিক গণসংখ্যার শ্রেণিকে</b> <span class="m">a</span> ধরলে <span class="m">fᵢuᵢ</span>-এর গুণফল সবচেয়ে ছোট হয়!</div></div>
+      <div class="flip"><div class="front">🃏 দুই গ্রুপের গড় <span class="m">80</span> ও <span class="m">70</span> হলে সম্মিলিত গড় কি সবসময় <span class="m">75</span>?</div><div class="back"><b>শুধু দুই গ্রুপে সংখ্যা সমান হলেই <span class="m">75</span>!</b> সংখ্যা ভিন্ন হলে ভারযুক্ত গড় <span class="m">(n₁x̄₁ + n₂x̄₂)/(n₁+n₂)</span> করতে হয়!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: গড়ের প্রতীক ও সূত্র জোড়া মেলাও!</h2>
+    <div id="match4"></div>
   </section>
 
   <section class="card">
@@ -1971,7 +2000,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গড় = ভরকেন্দ্র (Center of Mass) এবং GPA!</summary>
-      <p>তুমি যে SSC বা HSC-তে <b>GPA (Grade Point Average)</b> হিসাব করো বা ভার্সিটিতে <b>CGPA</b> হিসাব করো (যেখানে ৩-ক্রেডিট কোর্সের ওজন <span class="m">w = 3</span> এবং ১-ক্রেডিট ল্যাবের ওজন <span class="m">w = 1</span>)—ওটা হুবহু আমাদের উদাহরণ ৯-এর <b>গুরুত্ব যুক্ত গড় <span class="m">Σ(xᵢwᵢ) / Σwᵢ</span></b>!</p>
+      <div class="bridge-body">
+        <p>তুমি যে SSC বা HSC-তে <b>GPA (Grade Point Average)</b> হিসাব করো বা ভার্সিটিতে <b>CGPA</b> হিসাব করো (যেখানে ৩-ক্রেডিট কোর্সের ওজন <span class="m">w = 3</span> এবং ১-ক্রেডিট ল্যাবের ওজন <span class="m">w = 1</span>)—ওটা হুবহু আমাদের উদাহরণ ৯-এর <b>গুরুত্ব যুক্ত গড় <span class="m">Σ(xᵢwᵢ) / Σwᵢ</span></b>!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -1983,6 +2014,11 @@ const L = (() => {
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
     </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">🎯</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৫-এ দেখব মধ্যক কীভাবে বিশাল মানের ধাক্কাতেও এক চুল নড়ে না এবং <span class="m">F_c</span>-এর আসল রহস্য!</div>
+    </div>
   </section>
 </main>
 
@@ -1992,9 +2028,23 @@ L.init({
   title: 'গাণিতিক গড়: সংক্ষিপ্ত পদ্ধতি ও ভারযুক্ত গড়',
   tag: 'অধ্যায় ১৭ · পাঠ ৪',
   color: '#475569',
-  maxStars: 4,
+  maxStars: 5,
   prev: { href: 'lesson-03-ogive-curve.html', label: 'পাঠ ৩: অজিভ রেখা' },
   next: { href: 'lesson-05-median.html', label: 'পাঠ ৫: মধ্যক নির্ণয়' }
+});
+
+L.$('#predBox4').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox4').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb4');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! তুমি যে শ্রেণিকেই a ধরো না কেন, ধাপ বিচ্যুতি নিজেই বাড়তি বা কমতি অংশটুকু সমন্বয় করে ঠিক 19.21 দেবে!'
+      : '💡 নিচের সারণির যেকোনো সারিতে ক্লিক করে দেখো—a বদলালেও চূড়ান্ত গড় সবসময় ঠিক 19.21 থাকে!';
+    if (ok) L.good(); else L.pop();
+  });
 });
 
 // Exact Example 8 table (p.335): h = 4, n = 188
@@ -2009,7 +2059,17 @@ const ROWS = [
   { cls: '30 – 34', x: 32, f: 3 }
 ];
 const H = 4, N = 188;
-const wrap = L.$('#meanTableWrap'), out = L.$('#meanOut'), hintEl = L.$('#labHint');
+const wrap = L.$('#meanTableWrap'), out = L.$('#meanOut');
+const m4 = L.mission(L.$('#mission4'), {
+  title: '🎯 ল্যাব মিশন: আনুমানিক গড় (a)-নিরপেক্ষতা প্রমাণ করো',
+  key: 'l4-mission',
+  starLabel: 'সংক্ষিপ্ত গড়ের জাদু আয়ত্ত!',
+  goals: [
+    { id: 'lo', text: 'ছোট কোনো শ্রেণিতে (a ≤ 16) ক্লিক করে ধনাত্মক Σfᵢuᵢ দেখো' },
+    { id: 'hi', text: 'বড় কোনো শ্রেণিতে (a ≥ 24) ক্লিক করে ঋণাত্মক Σfᵢuᵢ দেখো' },
+    { id: 'three', text: 'মোট অন্তত ৩টি ভিন্ন সারিতে ক্লিক করে গড় 19.21 যাচাই করো' }
+  ]
+});
 let aIdx = 4;
 const picked = new Set([4]);
 
@@ -2036,16 +2096,27 @@ function renderMean(){
     tr.addEventListener('click', () => {
       aIdx = +tr.dataset.i;
       picked.add(aIdx);
+      const chosenA = ROWS[aIdx].x;
+      if (chosenA <= 16) m4.done('lo');
+      if (chosenA >= 24) m4.done('hi');
+      if (picked.size >= 3) m4.done('three');
       L.pop();
       renderMean();
-      if (picked.size >= 3) {
-        L.star('lab', 'সংক্ষিপ্ত গড়ের আনুমানিক-নিরপেক্ষতা আয়ত্ত!');
-        hintEl.textContent = '★ অসাধারণ! যেকোনো শ্রেণিকে a ধরলেই গড় ঠিক 19.21 আসে—হাতে-কলমে প্রমাণিত!';
-      }
     });
   });
 }
 renderMean();
+
+L.match(L.$('#match4'), {
+  pairs: [
+    ['ধাপ বিচ্যুতি (uᵢ)', '(xᵢ − a) / h'],
+    ['সংক্ষিপ্ত পদ্ধতিতে গড় (x̄)', 'a + (Σfᵢuᵢ / n) × h'],
+    ['গুরুত্ব যুক্ত গড় (Weighted)', 'Σ(xᵢ wᵢ) / Σ wᵢ'],
+    ['আনুমানিক গড় a-এর সারিতে uᵢ', 'সর্বদা 0 (শূন্য)']
+  ],
+  key: 'l4-match',
+  starLabel: 'গাণিতিক গড় ম্যাচিং জয়!'
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2099,7 +2170,7 @@ L.$('#teachBtn').addEventListener('click', () => {
   }
   out.innerHTML = '🌟 নিখুঁত! <span class="m">a</span> বেশি ধরলে <span class="m">uᵢ = (xᵢ−a)/h</span> ঋণাত্মক হয়ে ঠিক ততটাই বিয়োগ করে দেয়, আর কম ধরলে ধনাত্মক হয়ে যোগ করে দেয়—তাই চূড়ান্ত গড় সর্বদা অটল থাকে!';
   L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l4-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>

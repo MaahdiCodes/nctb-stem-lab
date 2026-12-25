@@ -113,7 +113,7 @@ When the user says **"proceed with math chapter X"** or **"next math chapter"** 
 - **`motion.js` Safety:** `M.flyArc` `trail` MUST be an SVG `<g>` layer or `null` (NEVER boolean `true`). `M.choreo(() => isSlow)` returns `{ at(ms, fn), track(cancel), clear() }`.
 - **Reference Gold-Standard Template:** Always consult `Platform/Class-9-10/Math/Chap-01/` as the canonical template for General Math chapters!
 
-## Playful Math 2.0 Standard (Piloted in `Chap-01`)
+## Playful Math 2.0 Standard (✅ Complete across all 17/17 chapters!)
 Every upgraded or newly authored Math lesson meets this 7-point playful standard (matching Chemistry's interactivity bar):
 1. **Friendly Coach (`.coach`):** A warm subject mascot opens Page 1 with a playful preview and closes the final page with a teaser for the next lesson.
 2. **Locked Prediction Gate (Page 1):** Students commit to an intuition check first; buttons lock after answering and reveal an animated verdict before the lab.

@@ -1944,6 +1944,11 @@ const L = (() => {
 <body>
 <main>
   <section class="card">
+    <div class="coach">
+      <div class="coach-av">🚀</div>
+      <div><b>পরিসংখ্যান কোচ:</b> অজিভ রেখা হলো পরিসংখ্যানের রকেট—এটা শুধুই ওপরের দিকে ওঠে, কখনো নিচে নামে না! আর এর ঠিক মাঝখান (<span class="m">n/2</span>) থেকে সরাসরি মধ্যকও পড়ে ফেলা যায়!</div>
+    </div>
+
     <h2>১. অজিভ রেখা (Ogive Curve): কেন এটি কখনো নিচে নামে না? (পৃ. ৩৩২–৩৩৩)</h2>
     <p>আয়তলেখ আর গণসংখ্যা বহুভুজ পাহাড়ের মতো আগে ওপরে উঠে আবার নিচে নামে। কিন্তু <b>অজিভ রেখা (Ogive Curve)</b> সবসময় <b>ওপরের দিকে উঠতে থাকে!</b> কারণ Y-অক্ষে বসানো হয় <b>ক্রমযোজিত গণসংখ্যা</b>—প্রতিটি শ্রেণির গণসংখ্যা আগের যোগফলের সাথে জুড়তে জুড়তে শেষ শ্রেণিতে গিয়ে মোট <span class="m">n</span>-এ পৌঁছায়!</p>
     <div class="callout">
@@ -1952,6 +1957,16 @@ const L = (() => {
       ২. Y-অক্ষ বরাবর বসবে <b>ক্রমযোজিত গণসংখ্যা (Cumulative Frequency)</b>।<br>
       ৩. রেখাটি শুরু হবে প্রথম শ্রেণির <b>নিম্নসীমায় (<span class="m">y = 0</span>)</b> (যেমন <span class="m">0</span> বা অবিচ্ছিন্ন <span class="m">30</span>) থেকে এবং বিন্দুগুলো মসৃণভাবে যোগ করতে হবে!<br>
       <b>⚡ বোনাস জাদু:</b> Y-অক্ষে ঠিক <b><span class="m">n / 2</span></b> থেকে অনুভূমিক রেখা টেনে অজিভ রেখায় ছুঁইয়ে নিচে X-অক্ষে নামালেই সরাসরি পাওয়া যায় <b>মধ্যক (Median)</b>!
+    </div>
+
+    <div class="callout" id="predBox3">
+      <b>🔮 ল্যাব শুরুর আগে অনুমান করো:</b> কোনো গণসংখ্যা সারণির অজিভ রেখা (Ogive Curve) কি কখনো ডানদিকে গিয়ে নিচের দিকে নামতে পারে?
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pred-btn" data-ok="0" type="button">হ্যাঁ, শেষ শ্রেণির গণসংখ্যা কম হলেই নামবে</button>
+        <button class="pred-btn" data-ok="1" type="button">কখনোই না! এটি সর্বদা ঊর্ধ্বগামী (বা সমতল)</button>
+        <button class="pred-btn" data-ok="0" type="button">শুধু জোড় সংখ্যায় নামবে</button>
+      </div>
+      <div id="predFb3" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif"></div>
     </div>
   </section>
 
@@ -1974,7 +1989,21 @@ const L = (() => {
     </div>
 
     <div class="og-banner" id="ogBanner">ক্রমযোজিত 30 (= n/2) ⇒ অজিভ রেখা অনুযায়ী মধ্যক ≈ 26.67 নম্বর!</div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">দুটি উদাহরণই দেখো এবং স্লাইডার সরিয়ে মধ্যক (<span class="m">n/2</span>) যাচাই করো ★ পেতে!</p>
+    <div id="mission3" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>💡 মনে রাখার ছন্দ ও ঝটপট কার্ড</h2>
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> "X-এ বসে উচ্চসীমা, Y-এ ক্রমযোজিত মান;<br>নামে না কখনো অজিভ রেখা, <code>n/2</code>-এ মধ্যক পান!"</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="flip"><div class="front">🃏 অজিভ রেখা শুরু হয় কোন বিন্দু থেকে?</div><div class="back">প্রথম শ্রেণির নিম্নসীমায় <b><span class="m">y = 0</span></b> বিন্দু থেকে—তবেই রেখাটি সুন্দরভাবে X-অক্ষ ছুঁয়ে ওঠে!</div></div>
+      <div class="flip"><div class="front">🃏 অজিভ রেখার সর্বোচ্চ বিন্দুর Y-মান সবসময় কত?</div><div class="back">সবসময় <b>মোট গণসংখ্যা <span class="m">n</span></b>-এর সমান!</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 মিনি-গেম: অজিভ রেখা এঁকে মধ্যক বের করার ধাপ সাজাও!</h2>
+    <div id="order3"></div>
   </section>
 
   <section class="card">
@@ -1990,7 +2019,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: CDF (Cumulative Distribution Function) ও পার্সেন্টাইল</summary>
-      <p>বিশ্ববিদ্যালয়ের সম্ভাবনা তত্ত্বে অজিভ রেখাকে <span class="m">n</span> দিয়ে ভাগ করে <span class="m">0</span> থেকে <span class="m">1</span>-এর মধ্যে নিয়ে এলে তাকে বলে <b>CDF (ক্রমযোজিত বণ্টন ফাংশন)</b>! মেডিকেল গ্রোথ চার্ট বা ভর্তি পরীক্ষার পার্সেন্টাইল (৯০তম পার্সেন্টাইল = তুমি ৯০% পরীক্ষার্থীর ওপরে!) ঠিক এই অজিভ রেখা থেকেই বের করা হয়!</p>
+      <div class="bridge-body">
+        <p>বিশ্ববিদ্যালয়ের সম্ভাবনা তত্ত্বে অজিভ রেখাকে <span class="m">n</span> দিয়ে ভাগ করে <span class="m">0</span> থেকে <span class="m">1</span>-এর মধ্যে নিয়ে এলে তাকে বলে <b>CDF (ক্রমযোজিত বণ্টন ফাংশন)</b>! মেডিকেল গ্রোথ চার্ট বা ভর্তি পরীক্ষার পার্সেন্টাইল (৯০তম পার্সেন্টাইল = তুমি ৯০% পরীক্ষার্থীর ওপরে!) ঠিক এই অজিভ রেখা থেকেই বের করা হয়!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2002,6 +2033,11 @@ const L = (() => {
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
     </div>
+
+    <div class="coach" style="margin-top:14px">
+      <div class="coach-av">⚖️</div>
+      <div><b>পরবর্তী চমক:</b> পাঠ ৪-এ সংক্ষিপ্ত পদ্ধতিতে গড়ের জাদু দেখব—যেকোনো শ্রেণিকে আনুমানিক গড় <span class="m">a</span> ধরলেও উত্তর এক চুলও নড়ে না!</div>
+    </div>
   </section>
 </main>
 
@@ -2011,12 +2047,36 @@ L.init({
   title: 'ক্রমযোজিত গণসংখ্যা লেখচিত্র (অজিভ রেখা)',
   tag: 'অধ্যায় ১৭ · পাঠ ৩',
   color: '#475569',
-  maxStars: 4,
+  maxStars: 5,
   prev: { href: 'lesson-02-histogram-polygon.html', label: 'পাঠ ২: আয়তলেখ ও বহুভুজ' },
   next: { href: 'lesson-04-shortcut-mean.html', label: 'পাঠ ৪: সংক্ষিপ্ত পদ্ধতিতে গড়' }
 });
 
-const svg = L.$('#ogSvg'), slY = L.$('#slY'), vY = L.$('#vY'), banner = L.$('#ogBanner'), hintEl = L.$('#labHint');
+L.$('#predBox3').querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ok = btn.dataset.ok === '1';
+    L.$('#predBox3').querySelectorAll('.pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const fb = L.$('#predFb3');
+    fb.style.color = ok ? '#047857' : '#b45309';
+    fb.textContent = ok
+      ? '✅ নিখুঁত! প্রতিটি শ্রেণির গণসংখ্যা অঋণাত্মক হওয়ায় ক্রমযোজিত যোগফল কখনোই কমে না!'
+      : '💡 গণসংখ্যা কখনো ঋণাত্মক হয় না—তাই যোগ হতে হতে অজিভ রেখা সর্বদা ওপরের দিকে ওঠে!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const svg = L.$('#ogSvg'), slY = L.$('#slY'), vY = L.$('#vY'), banner = L.$('#ogBanner');
+const m3 = L.mission(L.$('#mission3'), {
+  title: '🎯 ল্যাব মিশন: অজিভ রেখা ও মধ্যক রিডার যাচাই করো',
+  key: 'l3-mission',
+  starLabel: 'অজিভ রেখা ও মধ্যক রিডার আয়ত্ত!',
+  goals: [
+    { id: 'ex13', text: '"উদাহরণ ১৩-গ (n = 50)" ট্যাবে গিয়ে ভাঙা চিহ্ন (—//—) দেখো' },
+    { id: 'hi', text: 'স্লাইডার বাড়িয়ে ৭৫%+ ক্রমযোজিত মানের X-পাঠ দেখো' },
+    { id: 'lo', text: 'স্লাইডার কমিয়ে ২৫% বা নিচে ক্রমযোজিত মানের X-পাঠ দেখো' }
+  ]
+});
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2036,13 +2096,7 @@ const SETS = {
   }
 };
 
-let cur = 'ex6', seen = new Set(['ex6']), moved = false;
-function checkStar(){
-  if (seen.size >= 2 && moved) {
-    L.star('lab', 'অজিভ রেখা ও মধ্যক রিডার আয়ত্ত!');
-    hintEl.textContent = '★ দারুণ! তুমি দুটি উদাহরণের অজিভ রেখাই হাতে-কলমে বিশ্লেষণ করেছ!';
-  }
-}
+let cur = 'ex6';
 
 function drawOgive(){
   const s = SETS[cur];
@@ -2115,13 +2169,30 @@ L.$('#ogTabs').addEventListener('click', e => {
   if (!b) return;
   L.$('#ogTabs').querySelectorAll('.obtn').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
-  cur = b.dataset.k; seen.add(cur);
+  cur = b.dataset.k;
+  if (cur === 'ex13') m3.done('ex13');
   const s = SETS[cur];
   slY.max = s.n; slY.value = s.n / 2;
-  L.pop(); drawOgive(); checkStar();
+  L.pop(); drawOgive();
 });
-slY.addEventListener('input', () => { moved = true; drawOgive(); checkStar(); });
+slY.addEventListener('input', () => {
+  const pct = (+slY.value / SETS[cur].n) * 100;
+  if (pct >= 75) m3.done('hi');
+  if (pct <= 25) m3.done('lo');
+  drawOgive();
+});
 drawOgive();
+
+L.order(L.$('#order3'), {
+  items: [
+    '১. প্রতিটি শ্রেণির গণসংখ্যা পরপর যোগ করে ক্রমযোজিত গণসংখ্যা সারণি বানাই',
+    '২. X-অক্ষে শ্রেণির উচ্চসীমা ও Y-অক্ষে ক্রমযোজিত গণসংখ্যা চিহ্নিত করি',
+    '৩. প্রথম শ্রেণির নিম্নসীমায় y = 0 থেকে শুরু করে সব বিন্দু মসৃণভাবে যোগ করি',
+    '৪. Y-অক্ষের n/2 থেকে অনুভূমিক রেখা টেনে অজিভ ছুঁয়ে নিচে X-অক্ষে মধ্যক পড়ি'
+  ],
+  key: 'l3-order',
+  starLabel: 'অজিভ রেখা ধাপ সাজানো জয়!'
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2175,7 +2246,7 @@ L.$('#teachBtn').addEventListener('click', () => {
   }
   out.innerHTML = '🌟 নিখুঁত! প্রতিটি শ্রেণির গণসংখ্যা শূন্য বা ধনাত্মক হয়; তাই ক্রমযোজিত যোগফল কখনো কমে না—ফলে অজিভ রেখা সর্বদা ঊর্ধ্বগামী!';
   L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l3-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>
