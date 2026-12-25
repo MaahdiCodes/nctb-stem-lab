@@ -1948,7 +1948,19 @@ const L = (() => {
 <main>
   <section class="card">
     <h2>১. সিলিং ফ্যান আর অক্ষর Z-এর জাদু: ঘূর্ণন প্রতিসমতা (পৃ. ২৮০–২৮২)</h2>
+    <div class="coach">
+      <div class="ico">🌀</div>
+      <div><b>৩৬০° ঘোরালে কয়বার হুবহু মিলে যায়?</b> সেটাই ঘূর্ণন প্রতিসমতার মাত্রা! চলো লাইভ স্পিনারে সিলিং ফ্যান, ষড়ভুজ আর অক্ষর Z ঘুরিয়ে দেখি!</div>
+    </div>
     <p>কোনো বস্তুকে একটি নির্দিষ্ট বিন্দুর (<b>ঘূর্ণন কেন্দ্র</b>) চারদিকে <span class="m">360°</span> পুরো এক পাক ঘোরালে যতবার সেটি দেখতে হুবহু আগের মতো দেখায়, সেই সংখ্যাটিকে বলে <b>ঘূর্ণন প্রতিসমতার মাত্রা (Order of Rotational Symmetry)</b>!</p>
+    <div class="callout" id="predBox6">
+      <b>🎯 চটপট অনুমান করো (লক হবে!):</b> একটি <b>সুষম ষড়ভুজ</b> (৬ বাহু)-এর ঘূর্ণন প্রতিসমতার মাত্রা ৬ হলে, এর ন্যূনতম ঘূর্ণন কোণ কত ডিগ্রি?
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">60° (কারণ 360° ÷ 6 = 60°!)</button>
+        <button class="pred-btn" data-ok="0">120°</button>
+      </div>
+      <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#be123c"></p>
+    </div>
     <div class="callout">
       <b>🔄 ঘূর্ণন প্রতিসমতার ৪টি মূল সত্য (পৃ. ২৮০–২৮৩):</b><br>
       ১. <b>ঘূর্ণন কোণ = <span class="m">360° / মাত্রা</span></b> (যেমন ৪-পাখা ফ্যান বা বর্গের মাত্রা ৪ ⇒ ঘূর্ণন কোণ <span class="m">360°/4 = 90°</span>)।<br>
@@ -1961,6 +1973,7 @@ const L = (() => {
   <section class="card">
     <h2>২. লাইভ ল্যাব: ৩৬০° ঘূর্ণন স্পিনার (পৃ. ২৮০–২৮৩)</h2>
     <p>একটি চিত্র বেছে নিয়ে <b>“🔄 ৩৬০° ঘোরাও”</b> বোতামে চাপ দাও বা কোণের স্লাইডার ঘোরাও! প্রতিবার মূল ছায়ার সাথে হুবহু মিলে গেলে সবুজ আলো জ্বলে উঠবে!</p>
+    <div id="l6Mission"></div>
 
     <div class="spin-tabs" id="spinTabs">
       <button class="spbtn on" data-k="fan" type="button">🌀 ৪-পাখা ফ্যান (মাত্রা ৪)</button>
@@ -1986,11 +1999,10 @@ const L = (() => {
       <div class="rstat"><div class="lb">ন্যূনতম ঘূর্ণন কোণ</div><div class="vl" id="stAng">90°</div></div>
       <div class="rstat" style="border-color:#e11d48;background:#fff1f2"><div class="lb">রেখা প্রতিসমতা বনাম ঘূর্ণন</div><div class="vl" id="stCmp">রেখা ০ · ঘূর্ণন ৪</div></div>
     </div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৩টি চিত্র ঘুরিয়ে দেখো (বিশেষ করে বর্ণ Z ও সুষম ষড়ভুজ!) ★ পেতে!</p>
   </section>
 
   <section class="card">
-    <h2>৩. অনুশীলনী ১৪.৩ প্রশ্ন ১২ ও পৃ. ২৮২ ছকের পূর্ণ উত্তর</h2>
+    <h2>৩. বোর্ড ছক ও ঘূর্ণন প্রতিসমতা ম্যাচ মিনি-গেম!</h2>
     <table class="rot-table">
       <thead><tr><th>চিত্র / বর্ণ</th><th>ঘূর্ণন কেন্দ্র</th><th>প্রতিসাম্য রেখা</th><th>ঘূর্ণন মাত্রা</th><th>ঘূর্ণন কোণ</th></tr></thead>
       <tbody>
@@ -2003,6 +2015,20 @@ const L = (() => {
         <tr><td>বর্ণ <b>Z</b> / <b>H</b> / <b>E</b></td><td>কেন্দ্র</td><td>Z: ০ · H: ২ · E: ১</td><td>Z: <b>২</b> · H: <b>২</b> · E: <b>১</b></td><td>Z,H: <span class="m">180°</span> · E: <span class="m">360°</span></td></tr>
       </tbody>
     </table>
+    <div id="matchBox" style="margin-top:12px"></div>
+
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “ঘূর্ণন কোণ = <span class="m">360° ÷ মাত্রা</span>, <span class="m">360°</span> ভাগ মিললেই সম্ভব যাত্রা; Z-এ রেখা শূন্য হলেও ঘূর্ণন মাত্রা ২!”</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ১: ঘড়ির কাঁটার কোন দিককে ঘূর্ণনের ধনাত্মক দিক ধরা হয়?</div>
+        <div class="back"><b>ঘড়ির কাঁটার বিপরীত দিক (Counter-Clockwise / CCW)!</b> (পাঠ্যবই পৃ. ২৮০)</div>
+      </div>
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">45°</span> ও <span class="m">50°</span>-এর মধ্যে কোনটি ঘূর্ণন প্রতিসমতার কোণ হতে পারে?</div>
+        <div class="back"><b><span class="m">45°</span> সম্ভব</b> (<span class="m">360°/45° = 8</span>, সুষম অষ্টভুজ); কিন্তু <b><span class="m">50°</span> সম্ভব নয়</b> (<span class="m">360°/50° = 7.2</span> পূর্ণসংখ্যা নয়)!</div>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -2018,7 +2044,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রুপ থিওরি ও রসায়নের ক্রিস্টাল প্রতিসমতা</summary>
-      <p>একটি সুষম <span class="m">n</span>-ভুজের সব প্রতিফলন ও ঘূর্ণন প্রতিসমতা মিলে তৈরি করে বিখ্যাত <b>ডাইহেড্রাল গ্রুপ (Dihedral Group, <span class="m">Dₙ</span>)</b>, যার উপাদান সংখ্যা <span class="m">2n</span>! রসায়নে অণুর আকৃতি ও স্পেকট্রোস্কোপি বুঝতে এই গ্রুপ থিওরি (Point Groups) সরাসরি ব্যবহার করা হয়!</p>
+      <div class="bridge-body">
+        <p>একটি সুষম <span class="m">n</span>-ভুজের সব প্রতিফলন ও ঘূর্ণন প্রতিসমতা মিলে তৈরি করে বিখ্যাত <b>ডাইহেড্রাল গ্রুপ (Dihedral Group, <span class="m">Dₙ</span>)</b>, যার উপাদান সংখ্যা <span class="m">2n</span>! রসায়নে অণুর আকৃতি ও স্পেকট্রোস্কোপি বুঝতে এই গ্রুপ থিওরি (Point Groups) সরাসরি ব্যবহার করা হয়!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2026,9 +2054,14 @@ const L = (() => {
       <p>অনুশীলনী ১৪.৩ প্রশ্ন ১৪ অনুযায়ী, ১-এর বেশি মাত্রার ঘূর্ণন প্রতিসমতায় ঘূর্ণন কোণ <span class="m">18°</span> হতে পারে কিন্তু <span class="m">50°</span> হতে পারে না কেন? এক লাইনে যুক্তি দাও:</p>
       <textarea id="teachIn" rows="2" placeholder="যেমন: 360° ÷ 18° = 20 পূর্ণসংখ্যা, তাই 18° সম্ভব; কিন্তু 360° সংখ্যাটি 50° দিয়ে নিঃশেষে বিভাজ্য নয়..."></textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো ও তারা জিতো</button>
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:16px">
+      <div class="ico">🏆</div>
+      <div><b>সব ৬টি কনসেপ্ট পাঠ শেষ!</b> এবার পাঠ ৭-এ <b>৩-মিনিট বেসিক চেক, বোর্ড ফাঁদ ধরার গেম ও সৃজনশীল</b> দিয়ে অধ্যায় ১৪-এ ১০/১০ পাকা করো!</div>
     </div>
   </section>
 </main>
@@ -2039,13 +2072,30 @@ L.init({
   title: 'ঘূর্ণন প্রতিসমতা ও মাত্রা নির্ণয়',
   tag: 'অধ্যায় ১৪ · পাঠ ৬',
   color: '#e11d48',
-  maxStars: 4,
+  maxStars: 5,
   prev: { href: 'lesson-05-line-symmetry.html', label: 'পাঠ ৫: রেখা প্রতিসমতা' },
   next: { href: 'lesson-07-practice.html', label: 'পাঠ ৭: অনুশীলনী ও বোর্ড সৃজনশীল' }
 });
 
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox6 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম ঠিক! ঘূর্ণন কোণ = 360° ÷ মাত্রা = 360° ÷ 6 = 60°! (আর 120° হলো প্রতিটি অন্তঃস্থ কোণ!)';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 120° হলো ষড়ভুজের অন্তঃস্থ কোণ! ঘূর্ণন কোণ = 360° ÷ 6 = 60°!';
+      L.bad();
+    }
+  };
+});
+
 const svg = L.$('#rotSvg'), slAng = L.$('#slAng'), vAng = L.$('#vAng');
-const stOrd = L.$('#stOrd'), stAng = L.$('#stAng'), stCmp = L.$('#stCmp'), hintEl = L.$('#labHint');
+const stOrd = L.$('#stOrd'), stAng = L.$('#stAng'), stCmp = L.$('#stCmp');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2053,6 +2103,17 @@ function el(tag, attrs, parent){
   if (parent) parent.appendChild(n);
   return n;
 }
+
+const m6 = L.mission(L.$('#l6Mission'), {
+  title: '🎯 স্পিনার মিশন: তিনটি চিত্র ৩৬০° ঘুরিয়ে মাত্রা যাচাই করো',
+  key: 'l6-mission',
+  starLabel: 'ঘূর্ণন প্রতিসমতা ল্যাব মিশন',
+  goals: [
+    '“🔄 ৩৬০° ঘোরাও” চেপে ৪-পাখা ফ্যানের ৪ বার মিলন দেখো',
+    '“🔤 বর্ণ Z” বেছে ৩৬০° ঘুরিয়ে ২ বার মিলন (180°, 360°) দেখো',
+    '“⬡ সুষম ষড়ভুজ” বা “🌓 অর্ধবৃত্ত” বেছে ঘূর্ণন কোণ যাচাই করো'
+  ]
+});
 
 const CX = 340, CY = 135;
 function polyPts(n, r, startDeg){
@@ -2129,7 +2190,6 @@ const ITEMS = {
 };
 
 let curKey = 'fan', spinTimer = null;
-const spun = new Set();
 
 function drawRot(){
   const it = ITEMS[curKey];
@@ -2179,11 +2239,9 @@ function runSpin(){
       clearInterval(spinTimer); spinTimer = null;
       M.burst(svg, CX, CY, { color: '#059669', count: 14 });
       L.good();
-      spun.add(curKey);
-      if (spun.size >= 3) {
-        L.star('lab', 'ঘূর্ণন প্রতিসমতা স্পিনার আয়ত্ত!');
-        hintEl.textContent = '★ অসাধারণ! তুমি একাধিক চিত্রের ঘূর্ণন মাত্রা ও কোণ হাতে-কলমে যাচাই করেছ!';
-      }
+      if (curKey === 'fan') m6.hit(0);
+      if (curKey === 'letZ') m6.hit(1);
+      if (curKey === 'hex' || curKey === 'semi') m6.hit(2);
     }
   }, 35);
 }
@@ -2197,6 +2255,7 @@ L.$('#spinTabs').addEventListener('click', e => {
   curKey = b.dataset.k;
   slAng.value = 0;
   drawRot();
+  if (curKey === 'hex' || curKey === 'semi') m6.hit(2);
 });
 slAng.addEventListener('input', () => {
   if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
@@ -2204,6 +2263,17 @@ slAng.addEventListener('input', () => {
 });
 L.$('#spinBtn').addEventListener('click', runSpin);
 drawRot();
+
+L.match(L.$('#matchBox'), {
+  key: 'l6-match',
+  starLabel: 'ঘূর্ণন প্রতিসমতা ম্যাচ',
+  pairs: [
+    ['সুষম ষড়ভুজ (৬ বাহু)', 'মাত্রা ৬ · ঘূর্ণন কোণ 60°'],
+    ['সুষম পঞ্চভুজ (৫ বাহু)', 'মাত্রা ৫ · ঘূর্ণন কোণ 72°'],
+    ['ইংরেজি বর্ণ Z', 'রেখা ০টি · ঘূর্ণন মাত্রা ২ (180°)'],
+    ['অর্ধবৃত্ত', 'রেখা ১টি · ঘূর্ণন মাত্রা ১ (360°)']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2256,8 +2326,7 @@ L.$('#teachBtn').addEventListener('click', () => {
     return;
   }
   out.innerHTML = '🌟 দারুণ যুক্তি! ঘূর্ণন মাত্রা অবশ্যই পূর্ণসংখ্যা (<span class="m">360° / θ</span>)। যেহেতু <span class="m">360/18 = 20</span> পূর্ণসংখ্যা তাই <span class="m">18°</span> সম্ভব, কিন্তু <span class="m">360/50 = 7.2</span> পূর্ণসংখ্যা নয় বলে <span class="m">50°</span> সম্ভব নয়!';
-  L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l6-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>

@@ -1944,7 +1944,19 @@ const L = (() => {
 <main>
   <section class="card">
     <h2>১. সদৃশকোণী হলেই কি সদৃশ হয়? — আয়ত ও বর্গের বিখ্যাত ফাঁদ! (পৃ. ২৭১–২৭২)</h2>
+    <div class="coach">
+      <div class="ico">🔍</div>
+      <div><b>ফটো জুম করলেই সদৃশ আকৃতি!</b> কোণ ঠিক রেখে আকার বড়-ছোট হলেই সদৃশ হয়—তবে চতুর্ভুজের বেলায় আয়ত ও বর্গের বিখ্যাত ফাঁদটা যেন কখনো না ভোলো!</div>
+    </div>
     <p>সমান সংখ্যক বাহুবিশিষ্ট দুটি বহুভুজ <b>সদৃশ (Similar)</b> হওয়ার জন্য ২টি শর্তই মানতে হয়: (১) অনুরূপ কোণগুলো সমান (<b>সদৃশকোণী</b>), এবং (২) অনুরূপ বাহুগুলোর অনুপাত সমান।</p>
+    <div class="callout" id="predBox3">
+      <b>🎯 বিখ্যাত বোর্ড ফাঁদ (লক হবে!):</b> একটি আয়ত (<span class="m">6 × 4</span>) এবং একটি বর্গ (<span class="m">4 × 4</span>)-এর সব কোণই <span class="m">90°</span>। এরা কি পরস্পর <b>সদৃশ</b>?
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">না! এরা শুধু সদৃশকোণী, কিন্তু বাহুর অনুপাত (6/4 ≠ 4/4) সমান নয়!</button>
+        <button class="pred-btn" data-ok="0">হ্যাঁ, সব কোণ ৯০° হলেই সদৃশ হয়</button>
+      </div>
+      <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#be123c"></p>
+    </div>
     <div class="callout">
       <b>⚠️ সাবধান — চতুর্ভুজ বনাম ত্রিভুজ!</b><br>
       • একটি <b>আয়ত</b> (<span class="m">6 × 4</span>) ও একটি <b>বর্গ</b> (<span class="m">4 × 4</span>)-এর সব কোণই <span class="m">90°</span> (তাই তারা <b>সদৃশকোণী</b>), কিন্তু বাহুর অনুপাত <span class="m">6/4 ≠ 4/4</span> — তাই তারা <b>সদৃশ নয়!</b><br>
@@ -1955,6 +1967,7 @@ const L = (() => {
   <section class="card">
     <h2>২. লাইভ ল্যাব: সদৃশ জুম মেশিন ও আয়ত-বর্গ তুলনা (উপ. ৩২–৩৪, পৃ. ২৭২–২৭৫)</h2>
     <p>স্কেল ফ্যাক্টর <span class="m">k</span> বদলে দেখো কীভাবে <span class="m">ΔABC</span> বড়-ছোট হয় অথচ তিনটি কোণ (<span class="m">53°, 90°, 37°</span>) এক চুলও বদলায় না! তারপর <b>“📦 আয়ত বনাম বর্গ ফাঁদ”</b> মোডে চাপ দিয়ে পার্থক্যটা চাক্ষুষ দেখো!</p>
+    <div id="l3Mission"></div>
 
     <div class="tab-bar" id="simTabs">
       <button class="tbtn on" data-m="tri" type="button">🔺 সদৃশ ত্রিভুজ জুম (AAA / SSS / SAS)</button>
@@ -1969,11 +1982,10 @@ const L = (() => {
     <div class="lab-stage">
       <svg id="simSvg" viewBox="0 0 680 275" width="100%" aria-label="সদৃশ ত্রিভুজ ও বহুভুজ জুম ল্যাব"></svg>
     </div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">জুম স্কেল k বদলাও এবং আয়ত-বর্গ ফাঁদ মোডটি দেখো ★ পেতে!</p>
   </section>
 
   <section class="card">
-    <h2>৩. সদৃশতার ৩টি প্রধান উপপাদ্য (উপপাদ্য ৩২, ৩৩, ৩৪ — পৃ. ২৭২–২৭৫)</h2>
+    <h2>৩. সদৃশতার ৩টি প্রধান উপপাদ্য ও মিনি-গেম!</h2>
     <div class="thm-grid">
       <div class="thm-card">
         <h4>📐 উপপাদ্য ৩২ (AAA সদৃশতা)</h4>
@@ -1989,6 +2001,20 @@ const L = (() => {
       </div>
     </div>
     <p style="margin-top:12px"><b>💡 প্রমাণের সাধারণ কৌশল (তিনটিতেই একই!):</b> বড় ত্রিভুজ <span class="m">ΔABC</span>-এর বাহু <span class="m">AB</span> ও <span class="m">AC</span> থেকে ছোট ত্রিভুজের সমান করে <span class="m">AP = DE</span> এবং <span class="m">AQ = DF</span> কেটে নাও → <span class="m">ΔAPQ ≅ ΔDEF</span> এবং <span class="m">PQ ∥ BC</span> দেখালেই থ্যালেস উপপাদ্যে প্রমাণ শেষ!</p>
+    <div id="matchBox" style="margin-top:12px"></div>
+
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “কোণ সমান তো <span class="m">AAA</span>, বাহু অনুপাতে <span class="m">SSS</span>; এক কোণ আর দু-পাশ হলেই <span class="m">SAS</span>-এ সদৃশ শেষ!”</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ১: সদৃশ ত্রিভুজের উচ্চতা, মধ্যমা ও পরিসীমার অনুপাত কার সমান?</div>
+        <div class="back"><b>অনুরূপ বাহুর অনুপাতের (<span class="m">k</span>) সমান!</b> (যেমন <span class="m">AM / DN = AB / DE</span> — অনু. ১৪.২, প্রশ্ন ৮!)</div>
+      </div>
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ২: দুটি সর্বসম ত্রিভুজের স্কেল ফ্যাক্টর <span class="m">k</span> কত?</div>
+        <div class="back"><b><span class="m">k = 1</span>!</b> তাই সব সর্বসম ত্রিভুজই সদৃশ, কিন্তু সব সদৃশ ত্রিভুজ সর্বসম নয়!</div>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -2004,7 +2030,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ত্রিকোণমিতি আসলে সদৃশ ত্রিভুজ!</summary>
-      <p>অধ্যায় ৯-এ আমরা বলেছিলাম সমকোণী ত্রিভুজের আকার যাই হোক না কেন, নির্দিষ্ট কোণ <span class="m">θ</span>-এর জন্য <span class="m">sin θ = লম্ব/অতিভুজ</span> সর্বদা ধ্রুবক! কেন? ঠিক এই <b>উপপাদ্য ৩২ (AAA সদৃশতা)</b>-এর কারণে! একই সূক্ষ্মকোণ <span class="m">θ</span> বিশিষ্ট সব সমকোণী ত্রিভুজ সদৃশকোণী, তাই তাদের বাহুর অনুপাত চিরস্থির!</p>
+      <div class="bridge-body">
+        <p>অধ্যায় ৯-এ আমরা বলেছিলাম সমকোণী ত্রিভুজের আকার যাই হোক না কেন, নির্দিষ্ট কোণ <span class="m">θ</span>-এর জন্য <span class="m">sin θ = লম্ব/অতিভুজ</span> সর্বদা ধ্রুবক! কেন? ঠিক এই <b>উপপাদ্য ৩২ (AAA সদৃশতা)</b>-এর কারণে! একই সূক্ষ্মকোণ <span class="m">θ</span> বিশিষ্ট সব সমকোণী ত্রিভুজ সদৃশকোণী, তাই তাদের বাহুর অনুপাত চিরস্থির!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2012,9 +2040,14 @@ const L = (() => {
       <p>তোমার বন্ধুকে এক-দুই লাইনে বোঝাও—কেন যেকোনো দুটি বর্গ সর্বদা সদৃশ, কিন্তু যেকোনো দুটি আয়ত সবসময় সদৃশ হয় না?</p>
       <textarea id="teachIn" rows="2" placeholder="যেমন: দুটি বর্গের সব কোণ ৯০° এবং বাহুগুলোর অনুপাত সর্বদা সমান, কিন্তু আয়তের দৈর্ঘ্য-প্রস্থের অনুপাত ভিন্ন হতে পারে..."></textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো ও তারা জিতো</button>
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:16px">
+      <div class="ico">🍕</div>
+      <div><b>সদৃশ ত্রিভুজের ৩টি শর্তই পকেটে!</b> পরের পাঠে দেখবে বাহু <span class="m">k</span> গুণ করলে ক্ষেত্রফল কেন <b><span class="m">k²</span> গুণ</b> হয়, আর কম্পাস দিয়ে <span class="m">m : n</span> অন্তর্বিভক্তি!</div>
     </div>
   </section>
 </main>
@@ -2025,13 +2058,30 @@ L.init({
   title: 'সদৃশ ত্রিভুজ: AAA, SSS ও SAS (উপপাদ্য ৩২–৩৪)',
   tag: 'অধ্যায় ১৪ · পাঠ ৩',
   color: '#e11d48',
-  maxStars: 4,
+  maxStars: 5,
   prev: { href: 'lesson-02-angle-bisector.html', label: 'পাঠ ২: কোণের সমদ্বিখণ্ডক' },
   next: { href: 'lesson-04-area-ratio-division.html', label: 'পাঠ ৪: ক্ষেত্রফল ও অন্তর্বিভক্তি' }
 });
 
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox3 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ দারুণ ফাঁদ ধরেছ! চতুর্ভুজ সদৃশ হতে হলে কোণ সমান হওয়ার পাশাপাশি অনুরূপ বাহুর অনুপাতও সমান হতে হয়!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 এটা শুধু ত্রিভুজে কাজ করে! আয়ত ও বর্গ সদৃশকোণী হলেও বাহুর অনুপাত (6/4 ≠ 4/4) সমান না হওয়ায় এরা সদৃশ নয়!';
+      L.bad();
+    }
+  };
+});
+
 const svg = L.$('#simSvg');
-const slK = L.$('#slK'), vK = L.$('#vK'), zoomRow = L.$('#zoomRow'), hintEl = L.$('#labHint');
+const slK = L.$('#slK'), vK = L.$('#vK'), zoomRow = L.$('#zoomRow');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2040,14 +2090,17 @@ function el(tag, attrs, parent){
   return n;
 }
 
-let mode = 'tri', changedK = false, sawQuad = false;
-
-function checkStar(){
-  if (changedK && sawQuad) {
-    L.star('lab', 'সদৃশ ত্রিভুজ ও আয়ত-বর্গ পার্থক্য আয়ত্ত!');
-    hintEl.textContent = '★ চমৎকার! তুমি স্কেল-জুম ও সদৃশকোণী-বনাম-সদৃশের পার্থক্য দেখেছ!';
-  }
-}
+let mode = 'tri';
+const m3 = L.mission(L.$('#l3Mission'), {
+  title: '🎯 ল্যাব মিশন: সদৃশ জুম ও আয়ত-বর্গ পার্থক্য যাচাই করো',
+  key: 'l3-mission',
+  starLabel: 'সদৃশতা জুম ল্যাব মিশন',
+  goals: [
+    'জুম স্কেল k ≥ 1.8× করে বড় সদৃশ ত্রিভুজেও কোণ অপরিবর্তিত দেখো',
+    'জুম স্কেল k ≤ 0.9× করে ছোট সদৃশ ত্রিভুজ দেখো',
+    '“📦 আয়ত বনাম বর্গ” ট্যাবে ক্লিক করে চতুর্ভুজের ফাঁদটা দেখো'
+  ]
+});
 
 function drawSim(){
   svg.innerHTML = '';
@@ -2118,7 +2171,12 @@ function drawSim(){
   }
 }
 
-slK.addEventListener('input', () => { changedK = true; drawSim(); checkStar(); });
+slK.addEventListener('input', () => {
+  drawSim();
+  const k = +slK.value;
+  if (k >= 1.8) m3.hit(0);
+  if (k <= 0.9) m3.hit(1);
+});
 L.$('#simTabs').addEventListener('click', e => {
   const b = e.target.closest('.tbtn');
   if (!b) return;
@@ -2126,12 +2184,22 @@ L.$('#simTabs').addEventListener('click', e => {
   b.classList.add('on');
   mode = b.dataset.m;
   zoomRow.style.display = mode === 'tri' ? 'flex' : 'none';
-  if (mode === 'quad') sawQuad = true;
+  if (mode === 'quad') m3.hit(2);
   L.pop();
   drawSim();
-  checkStar();
 });
 drawSim();
+
+L.match(L.$('#matchBox'), {
+  key: 'l3-match',
+  starLabel: 'সদৃশতা উপপাদ্য ম্যাচ',
+  pairs: [
+    ['উপপাদ্য ৩২ (AAA)', 'সদৃশকোণী ত্রিভুজদ্বয়ের বাহু সমানুপাতিক'],
+    ['উপপাদ্য ৩৩ (SSS)', 'বাহু সমানুপাতিক হলে অনুরূপ কোণ সমান'],
+    ['উপপাদ্য ৩৪ (SAS)', 'এক কোণ সমান ও সংলগ্ন বাহু সমানুপাতিক'],
+    ['আয়ত (6×4) ও বর্গ (4×4)', 'সদৃশকোণী কিন্তু সদৃশ নয়!']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2184,8 +2252,7 @@ L.$('#teachBtn').addEventListener('click', () => {
     return;
   }
   out.innerHTML = '🌟 দারুণ! যেকোনো দুটি বর্গের সব কোণ <span class="m">90°</span> এবং সব বাহুর অনুপাত সমান (<span class="m">a/b</span>), কিন্তু দুটি আয়তের দৈর্ঘ্য ও প্রস্থের অনুপাত ভিন্ন হতে পারে!';
-  L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l3-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>
