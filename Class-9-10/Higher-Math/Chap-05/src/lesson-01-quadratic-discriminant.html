@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: দ্বিঘাত সূত্র ও নিশ্চায়ক (D) — উচ্চতর গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+  .coach-txt b { color: #9a3412; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+    transition: transform .12s, background .15s, border-color .15s;
+  }
+  .pred-btn:hover:not(:disabled) { transform: translateY(-1px); background: #fff7ed; border-color: #ea580c; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .slider-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+  .sbox {
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px;
+  }
+  .sbox label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #334155; margin-bottom: 4px; }
+  .sbox input[type=range] { width: 100%; accent-color: #ea580c; }
+
+  .preset-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+  .pbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 6px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #fff7ed; color: #c2410c; border-color: #ea580c; }
+
+  .d-meter {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+  }
+  .d-card {
+    background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 11px 14px;
+    font-size: 14.5px; line-height: 1.55;
+  }
+  .d-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font: 700 12.5px 'Hind Siliguri', sans-serif;
+    margin-bottom: 5px;
+  }
+  .b-rat { background: #dcfce7; color: #166534; }
+  .b-irr { background: #dbeafe; color: #1e40af; }
+  .b-eq  { background: #fef3c7; color: #92400e; }
+  .b-no  { background: #fee2e2; color: #991b1b; }
+
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px;
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .flip:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(234,88,12,.12); }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+  @media (max-width: 640px) {
+    .slider-grid, .d-meter { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔭</div>
+      <div class="coach-txt">
+        <b>মিশন ব্রিফিং:</b> সাধারণ গণিতে তুমি মধ্যপদ বিভাজন (Mid-term break) করে <span class="m">x² − 5x + 6 = 0</span> সমাধান করেছ। কিন্তু যদি সমীকরণ হয় <b><span class="m">x² − 2x − 2 = 0</span></b> বা <b><span class="m">x² + 2x + 5 = 0</span></b>? মধ্যপদ ভাঙা যাচ্ছে না! আজ আমরা সেই <b>মাস্টার চাবি (দ্বিঘাত সূত্র)</b> আর তার ভেতরের জাদুঘর <b>নিশ্চায়ক <span class="m">D = b² − 4ac</span></b> আবিষ্কার করব!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি দ্বিঘাত সমীকরণ <span class="m">ax² + bx + c = 0</span>-এর জন্য যদি <b><span class="m">b² − 4ac = 0</span></b> হয়, তবে তার পরাবৃত্ত লেখচিত্রটি X-অক্ষের সাথে কী করবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">দুই বিন্দুতে X-অক্ষকে ছেদ করবে</button>
+        <button class="pred-btn" data-ok="1">ঠিক ১টি বিন্দুতে X-অক্ষকে স্পর্শ করবে (সমান মূল!)</button>
+        <button class="pred-btn" data-ok="0">X-অক্ষের অনেক ওপরে ভেসে থাকবে (ছেদ করবে না)</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Discovery Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: জীবন্ত পরাবৃত্ত ও নিশ্চায়ক (D) স্ক্যানার</h2>
+    <div id="mission1"></div>
+
+    <div class="preset-bar" id="presetBar">
+      <button class="pbtn on" data-a="1" data-b="-5" data-c="6">উদা. ১: x²−5x+6=0 (মূলদ)</button>
+      <button class="pbtn" data-a="1" data-b="-6" data-c="9">উদা. ২: x²−6x+9=0 (সমান)</button>
+      <button class="pbtn" data-a="1" data-b="-2" data-c="-2">উদা. ৩: x²−2x−2=0 (অমূলদ)</button>
+      <button class="pbtn" data-a="1" data-b="2" data-c="5">অবাস্তব: x²+2x+5=0 (D&lt;0)</button>
+      <button class="pbtn" data-a="-1" data-b="-4" data-c="3">উদা. ৪: 3−4x−x²=0 (a&lt;0)</button>
+    </div>
+
+    <div class="slider-grid">
+      <div class="sbox">
+        <label><span>সহগ a (≠ 0)</span><b id="valA">1</b></label>
+        <input id="slA" type="range" min="-3" max="3" step="1" value="1">
+      </div>
+      <div class="sbox">
+        <label><span>সহগ b</span><b id="valB">-5</b></label>
+        <input id="slB" type="range" min="-8" max="8" step="1" value="-5">
+      </div>
+      <div class="sbox">
+        <label><span>ধ্রুবক c</span><b id="valC">6</b></label>
+        <input id="slC" type="range" min="-6" max="9" step="1" value="6">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="quadSvg" viewBox="0 0 640 310" width="100%" aria-label="পরাবৃত্ত ও নিশ্চায়ক ল্যাব">
+        <rect x="0" y="0" width="640" height="310" rx="16" fill="#fffaf5"/>
+        <g id="gridLayer"></g>
+        <g id="curveLayer"></g>
+        <g id="fxLayer"></g>
+      </svg>
+    </div>
+
+    <div class="d-meter">
+      <div class="d-card" id="dInfo"></div>
+      <div class="d-card" id="rootInfo"></div>
+    </div>
+  </section>
+
+  <!-- 3. Crisp Formula & Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 পূর্ণবর্গ করে দ্বিঘাত সূত্র ও নিশ্চায়কের ৪ সূত্র</h2>
+    <div class="card">
+      <p><b>বর্গ পূর্ণ করার জাদু (পৃ. ৯৭):</b> <span class="m">ax² + bx + c = 0</span> কে <span class="m">a</span> দ্বারা গুণ করে:</p>
+      <p style="margin:6px 0"><span class="m">(ax + b/2)² = (b² − 4ac) / 4</span> ⇒ <b><span class="m">x = (−b ± √(b² − 4ac)) / 2a</span></b></p>
+      <p class="note">সতর্কতা: আদর্শ রূপের সাথে তুলনা করার সময় <b>চিহ্নসহ</b> <span class="m">a, b, c</span> নিতে হবে! যেমন <span class="m">3 − 4x − x² = 0</span> হলে <span class="m">a = −1, b = −4, c = 3</span>।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ছন্দ-মনে রাখার মন্ত্র:</b><br>
+      <i>"<b>D ধনাত্মক পূর্ণবর্গ</b>—মূলদ, জোড়া আলাদা,<br>
+      <b>D ধনাত্মক ভাঙবে না রুট</b>—অমূলদ রবে সাদা!<br>
+      <b>D শূন্যতে</b> ছুঁয়ে যাবে—দুই মূল হবে <b>সমান</b>,<br>
+      <b>D ঋণাত্মক</b> শূন্যে ভাসে—নেই কোনো <b>বাস্তব মান</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">D = 0 হলে সমীকরণের দুটি মূলই কী হয়?</div>
+        <div class="f-a">উভয় মূলই বাস্তব ও পরস্পর সমান: <b><span class="m">x₁ = x₂ = −b/(2a)</span></b>। তখন পরাবৃত্তের শীর্ষবিন্দুই X-অক্ষকে স্পর্শ করে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">b = 0 হলে দ্বিঘাত সূত্র কী রূপ নেয়?</div>
+        <div class="f-a"><span class="m">x = ±√(−4ac)/(2a) = ±√(−c/a)</span>। অর্থাৎ মূলদ্বয় সমান কিন্তু বিপরীত চিহ্নযুক্ত (<span class="m">a</span> ও <span class="m">c</span> বিপরীত চিহ্নের হতে হবে)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">c = 0 হলে একটি মূল সবসময় কত?</div>
+        <div class="f-a"><span class="m">ax² + bx = 0 ⇒ x(ax + b) = 0</span>। তাই একটি মূল নিশ্চিতভাবে <b><span class="m">0</span></b> এবং অপরটি <b><span class="m">−b/a</span></b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: নিশ্চায়ক D দেখে মূলের প্রকৃতি ছাঁকো!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি সমীকরণের মনে মনে <b><span class="m">D = b² − 4ac</span></b> হিসাব করো এবং সঠিক প্রকৃতির ঝুড়িতে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৫.১ ভিত্তিক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: D &lt; 0 হলে মূলগুলো কোথায় যায়?</summary>
+      <div class="bridge-body">
+        <p>নবম–দশম শ্রেণিতে আমরা বলি <span class="m">D &lt; 0</span> হলে "বাস্তব মূল নেই"। একাদশ শ্রেণির উচ্চতর গণিতে তুমি <b>জটিল সংখ্যা (Complex Numbers)</b> <span class="m">i = √(−1)</span> শিখবে! তখন <span class="m">x² + 2x + 5 = 0</span>-এর মূল পাওয়া যাবে <span class="m">x = −1 ± 2i</span>—যা সবসময় অনুবন্ধী (conjugate) জোড়ায় থাকে!</p>
+        <p>তাছাড়া মূলদ্বয়ের যোগফল <b><span class="m">α + β = −b/a</span></b> এবং গুণফল <b><span class="m">αβ = c/a</span></b> (ভিয়েটার সূত্র)—ইঞ্জিনিয়ারিং ও পদার্থবিজ্ঞানে প্রতিদিনের হাতিয়ার!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও!</h3>
+      <p>তোমার এক বন্ধু বলেছে: <i>"x² − 6x + 9 = 0-এর তো একটাই উত্তর x = 3, তাহলে এটা দ্বিঘাত সমীকরণ হলো কীভাবে?"</i> — তুমি তাকে নিশ্চায়ক D ও পরাবৃত্তের ভাষায় ২ লাইনে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: এখানে D = (−6)² − 4·1·9 = 0, তাই দুটি মূলই বাস্তব ও পরস্পর সমান (3, 3) এবং পরাবৃত্তটি X-অক্ষকে (3,0) বিন্দুতে স্পর্শ করে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'দ্বিঘাত সূত্র ও নিশ্চায়ক (D)',
+  tag: 'উচ্চতর গণিত ৫.১',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-02-radical-equations.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox1');
+const predMsg = document.getElementById('predMsg1');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    const ok = btn.dataset.ok === '1';
+    predMsg.style.display = 'block';
+    if (ok) {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>একদম ঠিক!</b> যখন <span class="m">D = 0</span>, তখন <span class="m">±√D = 0</span> হয়ে যায়; তাই পরাবৃত্তটি X-অক্ষকে ঠিক একটি বিন্দু <span class="m">(−b/2a, 0)</span>-এ স্পর্শ করে—দুই মূলই সমান!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>দারুণ চেষ্টা!</b> নিচের ল্যাবে <b>উদা. ২ (x²−6x+9=0)</b> ক্লিক করে দেখো—যখন <span class="m">D = 0</span> হয়, পরাবৃত্তটি ঠিক <b>১টি বিন্দুতে</b> X-অক্ষকে স্পর্শ করে!';
+    }
+  });
+});
+
+/* 2. Interactive Parabola & Discriminant Explorer */
+const miss1 = L.mission('#mission1', [
+  { id: 'rat', text: 'নিশ্চায়ক D > 0 ও পূর্ণবর্গ (মূলদ মূল) পর্যবেক্ষণ করো' },
+  { id: 'eq',  text: 'নিশ্চায়ক D = 0 (সমান মূল, X-অক্ষে স্পর্শ) তৈরি করো' },
+  { id: 'neg', text: 'নিশ্চায়ক D < 0 (কোনো বাস্তব মূল নেই) পর্যবেক্ষণ করো' }
+], 'l1-mission', 'নিশ্চায়ক ল্যাব মাস্টারি');
+
+const slA = document.getElementById('slA');
+const slB = document.getElementById('slB');
+const slC = document.getElementById('slC');
+const valA = document.getElementById('valA');
+const valB = document.getElementById('valB');
+const valC = document.getElementById('valC');
+const gridLayer = document.getElementById('gridLayer');
+const curveLayer = document.getElementById('curveLayer');
+const fxLayer = document.getElementById('fxLayer');
+const dInfo = document.getElementById('dInfo');
+const rootInfo = document.getElementById('rootInfo');
+
+const W = 640, H = 310, OX = 320, OY = 195, SX = 40, SY = 22;
+const px = x => OX + x * SX;
+const py = y => OY - y * SY;
+
+function drawGrid() {
+  let s = '';
+  for (let x = -7; x <= 7; x++) {
+    const X = px(x);
+    s += `<line x1="${X}" y1="16" x2="${X}" y2="${H-16}" stroke="${x===0?'#64748b':'#f1e5d8'}" stroke-width="${x===0?1.8:1}"/>`;
+    if (x !== 0) s += `<text x="${X}" y="${OY+16}" text-anchor="middle" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${x}</text>`;
+  }
+  for (let y = -4; y <= 7; y++) {
+    const Y = py(y);
+    s += `<line x1="20" y1="${Y}" x2="${W-20}" y2="${Y}" stroke="${y===0?'#64748b':'#f1e5d8'}" stroke-width="${y===0?1.8:1}"/>`;
+    if (y !== 0 && y % 2 === 0) s += `<text x="${OX-10}" y="${Y+4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${y}</text>`;
+  }
+  s += `<text x="${W-26}" y="${OY-8}" font-size="12" font-weight="700" fill="#475569" font-family="Fredoka,sans-serif">X</text>`;
+  s += `<text x="${OX+8}" y="28" font-size="12" font-weight="700" fill="#475569" font-family="Fredoka,sans-serif">Y</text>`;
+  gridLayer.innerHTML = s;
+}
+drawGrid();
+
+function fmtNum(v) {
+  return Math.abs(v - Math.round(v)) < 1e-6 ? String(Math.round(v)) : v.toFixed(2);
+}
+function fmtEq(a, b, c) {
+  const t1 = a === 1 ? 'x²' : a === -1 ? '−x²' : `${a}x²`;
+  const t2 = b === 0 ? '' : b > 0 ? (b === 1 ? ' + x' : ` + ${b}x`) : (b === -1 ? ' − x' : ` − ${Math.abs(b)}x`);
+  const t3 = c === 0 ? '' : c > 0 ? ` + ${c}` : ` − ${Math.abs(c)}`;
+  return `${t1}${t2}${t3} = 0`;
+}
+
+function renderQuad(animate) {
+  let a = Number(slA.value);
+  if (a === 0) { a = 1; slA.value = '1'; }
+  const b = Number(slB.value);
+  const c = Number(slC.value);
+  valA.textContent = a;
+  valB.textContent = b;
+  valC.textContent = c;
+
+  const D = b * b - 4 * a * c;
+  const vx = -b / (2 * a);
+  const vy = a * vx * vx + b * vx + c;
+
+  // Build parabola path
+  const pts = [];
+  for (let x = -7.2; x <= 7.2; x += 0.12) {
+    const y = a * x * x + b * x + c;
+    if (y >= -6 && y <= 10) pts.push(`${px(x).toFixed(1)},${py(y).toFixed(1)}`);
+  }
+
+  let html = '';
+  if (pts.length > 1) {
+    html += `<polyline points="${pts.join(' ')}" fill="none" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round"/>`;
+  }
+  // Axis of symmetry
+  if (vx >= -7 && vx <= 7) {
+    html += `<line x1="${px(vx).toFixed(1)}" y1="20" x2="${px(vx).toFixed(1)}" y2="${H-20}" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.4"/>`;
+  }
+  // Vertex
+  if (vx >= -7 && vx <= 7 && vy >= -5 && vy <= 8.5) {
+    html += `<circle cx="${px(vx).toFixed(1)}" cy="${py(vy).toFixed(1)}" r="5" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>`;
+    html += `<text x="${px(vx).toFixed(1)}" y="${(py(vy) + (a > 0 ? 18 : -10)).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="Fredoka,sans-serif">শীর্ষ (${fmtNum(vx)}, ${fmtNum(vy)})</text>`;
+  }
+
+  // Equation pill
+  html += `<rect x="20" y="14" width="220" height="30" rx="10" fill="#fff" stroke="#fed7aa" stroke-width="1.5"/>`;
+  html += `<text x="130" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412" font-family="Fredoka,sans-serif">y = ${fmtEq(a,b,c).replace(' = 0','')}</text>`;
+
+  // Roots on X-axis
+  let badge = '', desc = '', rootHtml = '';
+  if (D > 0) {
+    const sD = Math.sqrt(D);
+    const isSq = Math.abs(sD - Math.round(sD)) < 1e-9;
+    const r1 = (-b - sD) / (2 * a);
+    const r2 = (-b + sD) / (2 * a);
+    [r1, r2].forEach(r => {
+      if (r >= -7 && r <= 7) {
+        html += `<circle cx="${px(r).toFixed(1)}" cy="${OY}" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>`;
+        html += `<text x="${px(r).toFixed(1)}" y="${OY - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d" font-family="Fredoka,sans-serif">${fmtNum(r)}</text>`;
+      }
+    });
+    if (isSq) {
+      badge = '<span class="d-badge b-rat">✅ D &gt; 0 এবং পূর্ণবর্গ</span>';
+      desc = 'মূলদ্বয় <b>বাস্তব, অসমান ও মূলদ</b>। পরাবৃত্তটি X-অক্ষকে ২টি সুন্দর বিন্দুতে ছেদ করেছে!';
+      miss1.hit('rat');
+    } else {
+      badge = '<span class="d-badge b-irr">🔷 D &gt; 0 কিন্তু অপূর্ণবর্গ</span>';
+      desc = 'মূলদ্বয় <b>বাস্তব, অসমান ও অমূলদ</b>। বর্গমূল <span class="m">√' + D + '</span> অমূলদ থেকে যায়।';
+    }
+    rootHtml = `<b>মূলদ্বয়:</b><br><span class="m">x = (${-b} ± √${D}) / ${2*a}</span><br>আসন্ন মান: <b>x₁ ≈ ${fmtNum(r1)}</b>, <b>x₂ ≈ ${fmtNum(r2)}</b>`;
+    if (animate && Math.abs(r1) <= 7) M.spark(fxLayer, px(r1), OY, '#16a34a');
+  } else if (D === 0) {
+    const r = -b / (2 * a);
+    if (r >= -7 && r <= 7) {
+      html += `<circle cx="${px(r).toFixed(1)}" cy="${OY}" r="8" fill="#d97706" stroke="#fff" stroke-width="2"/>`;
+      html += `<text x="${px(r).toFixed(1)}" y="${OY - 13}" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309" font-family="Fredoka,sans-serif">x = ${fmtNum(r)} (দ্বিমূল)</text>`;
+    }
+    badge = '<span class="d-badge b-eq">⭐ D = 0 (স্পর্শবিন্দু!)</span>';
+    desc = 'মূলদ্বয় <b>বাস্তব ও পরস্পর সমান</b>! পরাবৃত্তটি X-অক্ষকে ঠিক ১টি বিন্দুতে স্পর্শ করেছে।';
+    rootHtml = `<b>সমান মূল:</b><br><span class="m">x₁ = x₂ = −b/(2a) = ${fmtNum(r)}</span>`;
+    miss1.hit('eq');
+    if (animate && Math.abs(r) <= 7) M.spark(fxLayer, px(r), OY, '#d97706');
+  } else {
+    badge = '<span class="d-badge b-no">🚫 D &lt; 0 (ঋণাত্মক!)</span>';
+    desc = '<b>বাস্তব মূল নেই!</b> দেখো—পরাবৃত্তটি X-অক্ষকে স্পর্শই করেনি, শূন্যে ভেসে আছে।';
+    rootHtml = `<b>মূল অবস্থা:</b><br>বাস্তব সংখ্যায় <span class="m">√(${D})</span> সম্ভব নয় ⇒ <b>কোনো বাস্তব মূল নেই</b>।`;
+    miss1.hit('neg');
+  }
+
+  curveLayer.innerHTML = html;
+  dInfo.innerHTML = `${badge}<br><b>নিশ্চায়ক <span class="m">D = (${b})² − 4(${a})(${c}) = ${D}</span></b><br>${desc}`;
+  rootInfo.innerHTML = rootHtml;
+}
+
+[slA, slB, slC].forEach(el => el.addEventListener('input', () => {
+  document.querySelectorAll('#presetBar .pbtn').forEach(b => b.classList.remove('on'));
+  renderQuad(false);
+}));
+document.querySelectorAll('#presetBar .pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#presetBar .pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    slA.value = btn.dataset.a;
+    slB.value = btn.dataset.b;
+    slC.value = btn.dataset.c;
+    L.pop();
+    renderQuad(true);
+  });
+});
+renderQuad(false);
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'rat', title: '✅ বাস্তব ও মূলদ (D>0 পূর্ণবর্গ)' },
+    { id: 'irr', title: '🔷 বাস্তব ও অমূলদ (D>0 অপূর্ণবর্গ)' },
+    { id: 'eq',  title: '⭐ বাস্তব ও সমান (D = 0)' },
+    { id: 'no',  title: '🚫 বাস্তব মূল নেই (D < 0)' }
+  ],
+  items: [
+    { text: 'x² − 5x + 6 = 0 (D = 1)', bucket: 'rat' },
+    { text: 'x² − 8x + 16 = 0 (D = 0)', bucket: 'eq' },
+    { text: 'x² − 2x − 2 = 0 (D = 12)', bucket: 'irr' },
+    { text: 'x² + 2x + 5 = 0 (D = −16)', bucket: 'no' },
+    { text: '2x² + 9x + 9 = 0 (D = 9)', bucket: 'rat' },
+    { text: '4x² − 4x + 1 = 0 (D = 0)', bucket: 'eq' }
+  ]
+}, 'l1-sort', 'নিশ্চায়ক বাছাই চ্যাম্পিয়ন');
+
+/* 5. Active Solve (Verified Ex 5.1) */
+L.solve('#solveBox', [
+  {
+    q: '১। 2x² + 9x + 9 = 0 সমীকরণটির নিশ্চায়ক D = b² − 4ac এর মান কত? (অনু. ৫.১ নং ১)',
+    ans: 9,
+    hint: 'a = 2, b = 9, c = 9 বসিয়ে 9² − 4·2·9 হিসাব করো।',
+    exp: 'D = 9² − 4·2·9 = 81 − 72 = 9 (পূর্ণবর্গ, তাই মূলদ্বয় −3 ও −3/2)।'
+  },
+  {
+    q: '২। x² − 8x + 16 = 0 সমীকরণটির মূল x এর মান কত? (অনু. ৫.১ নং ৭)',
+    ans: 4,
+    hint: 'এখানে D = (−8)² − 4·1·16 = 0, তাই x = −b/(2a) = 8/2।',
+    exp: 'সমান মূল x₁ = x₂ = 4।'
+  },
+  {
+    q: '৩। 7x − 2 − 3x² = 0 সমীকরণটির পূর্ণসংখ্যা মূলটি কত? (অনু. ৫.১ নং ৯)',
+    ans: 2,
+    hint: 'আদর্শ রূপে লিখো: 3x² − 7x + 2 = 0 ⇒ D = 49 − 24 = 25 ⇒ x = (7 ± 5)/6।',
+    exp: 'x = (7+5)/6 = 2 এবং x = (7−5)/6 = 1/3। পূর্ণসংখ্যা মূলটি 2!'
+  },
+  {
+    q: '৪। x² + 4x = 5 হলে প্রাপ্ত দ্বিঘাত সমীকরণের নিশ্চায়ক D কত? (উদা. ৩৭ খ)',
+    ans: 36,
+    hint: 'x² + 4x − 5 = 0 ⇒ a = 1, b = 4, c = −5 বসিয়ে b² − 4ac বের করো।',
+    exp: 'D = 4² − 4·1·(−5) = 16 + 20 = 36 (পূর্ণবর্গ)।'
+  }
+], 'solve', 'দ্বিঘাত সূত্র সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'x² − x − 12 = 0 সমীকরণটিকে ax² + bx + c = 0 এর সাথে তুলনা করলে b এর মান কোনটি? (অনু. ৫.৭ নং ১)',
+    ['−1', '1', '0', '3'],
+    'x-এর সহগ চিহ্নসহ −1, তাই b = −1।',
+    'x-এর সামনে মাইনাস চিহ্নটি খেয়াল করো!'
+  ],
+  [
+    'x² − x − 13 = 0 সমীকরণটির একটি মূল কোনটি? (অনু. ৫.৭ নং ২)',
+    ['(1 + √53) / 2', '(−1 + √51) / 2', '(−1 − √51) / 2', '(1 + √(−51)) / 2'],
+    'a = 1, b = −1, c = −13 ⇒ D = (−1)² − 4(1)(−13) = 1 + 52 = 53 ⇒ x = (1 ± √53)/2।',
+    'c ঋণাত্মক (−13), তাই −4ac ধনাত্মক (+52) হবে!'
+  ],
+  [
+    'কোনো দ্বিঘাত সমীকরণের D > 0 কিন্তু পূর্ণবর্গ না হলে মূলদ্বয় কেমন হবে?',
+    ['বাস্তব, অসমান ও অমূলদ', 'বাস্তব, অসমান ও মূলদ', 'বাস্তব ও সমান', 'বাস্তব মূল নেই'],
+    'পূর্ণবর্গ না হওয়ায় √D অমূলদ থাকে, তাই মূলদ্বয় বাস্তব, অসমান ও অমূলদ।',
+    'যেমন D = 12 হলে √12 = 2√3 একটি অমূলদ সংখ্যা।'
+  ],
+  [
+    'x² + kx + 9 = 0 সমীকরণের মূলদ্বয় পরস্পর সমান হলে k-এর ধনাত্মক মান কত?',
+    ['6', '3', '9', '18'],
+    'মূলদ্বয় সমান ⇔ D = 0 ⇒ k² − 4·1·9 = 0 ⇒ k² = 36 ⇒ ধনাত্মক k = 6।',
+    'সমান মূলের শর্ত D = b² − 4ac = 0 ব্যবহার করো।'
+  ]
+], 'quiz', 'দ্বিঘাত কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l1-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! তুমি বন্ধুকে ঠিকমতো বুঝিয়ে দিয়েছ।';
+});
+</script>
+</body>
+</html>

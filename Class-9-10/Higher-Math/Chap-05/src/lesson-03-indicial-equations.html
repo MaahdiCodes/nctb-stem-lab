@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সূচকীয় সমীকরণ — উচ্চতর গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 12px; }
+  .ebtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .ebtn.on, .ebtn.on:hover:not(:disabled) { background: #fff7ed; color: #c2410c; border-color: #ea580c; }
+
+  .step-box {
+    background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 12px 15px;
+    margin-top: 12px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🚀</div>
+      <div class="coach-txt">
+        <b>চলক যখন ঘাতের মাথায় চড়ে বসে!</b> এতদিন <span class="m">x</span> ছিল নিচে (ভিত্তি হিসেবে)। এখন <span class="m">x</span> উঠে গেছে সূচকে (ঘাত হিসেবে): যেমন <b><span class="m">2<sup>x+7</sup> = 4<sup>x+2</sup></span></b> বা <b><span class="m">3<sup>2x−2</sup> − 5·3<sup>x−2</sup> − 66 = 0</span></b>! এদের বলা হয় <b>সূচকীয় সমীকরণ (Indicial Equations)</b>।
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি সূচকীয় সমীকরণে <span class="m">3<sup>x</sup> = a</span> ধরে দ্বিঘাত সমাধান করে তুমি পেলে <b><span class="m">a = 27</span></b> অথবা <b><span class="m">a = −22</span></b> (পাঠ্যবই উদা. ১৭)। এখানে <span class="m">a = −22</span> থেকে <span class="m">x</span>-এর কয়টি বাস্তব মান পাওয়া যাবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">১টি ঋণাত্মক মান</button>
+        <button class="pred-btn" data-ok="1">কোনো বাস্তব মান নেই! (কারণ 3ˣ সর্বদা ধনাত্মক &gt; 0)</button>
+        <button class="pred-btn" data-ok="0">x = −22/3</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Animated Exponential Base-Matcher Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: সূচক ভিত্তি-ম্যাচার ও p = aˣ থিয়েটার</h2>
+    <div id="mission3"></div>
+
+    <div class="ctrl-row" id="eqBar">
+      <button class="ebtn on" data-k="e1">উদা. ১১: 2ˣ⁺⁷ = 4ˣ⁺²</button>
+      <button class="ebtn" data-k="e2">উদা. ১২: 3·27ˣ = 9ˣ⁺⁴</button>
+      <button class="ebtn" data-k="e3">উদা. ১৭: 3²ˣ⁻² − 5·3ˣ⁻² − 66 = 0</button>
+      <button class="ebtn" data-k="e4">অনু. ৫.৩ (১১): 4¹⁺ˣ + 4¹⁻ˣ = 10</button>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="btn" id="playBtn" type="button">▶ ধাপ অ্যানিমেশন চালাও</button>
+      <button class="btn ghost" id="nextStepBtn" type="button">⏭ পরের ধাপ</button>
+      <button class="ebtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="expSvg" viewBox="0 0 640 270" width="100%" aria-label="সূচকীয় সমীকরণ অ্যানিমেশন ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fffaf5"/>
+        <g id="expLayer"></g>
+        <g id="expFx"></g>
+      </svg>
+    </div>
+
+    <div class="step-box" id="stepBox"></div>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 সূচকীয় সমীকরণের ৩ মহাস্ত্র</h2>
+    <div class="card">
+      <p><b>অস্ত্র ১ (ভিত্তি সমান ⇒ ঘাত সমান):</b> <span class="m">a &gt; 0, a ≠ 1</span> হলে <b><span class="m">aˣ = aᵐ ⟺ x = m</span></b>।</p>
+      <p><b>অস্ত্র ২ (অসমান ভিত্তি, সমান ঘাত ⇒ ঘাত শূন্য!):</b> <span class="m">a ≠ b</span> (<span class="m">a,b &gt; 0</span>) এবং <span class="m">a<sup>f(x)</sup> = b<sup>f(x)</sup></span> ⇒ <span class="m">(a/b)<sup>f(x)</sup> = 1 = (a/b)⁰</span> ⇒ <b><span class="m">f(x) = 0</span></b>! (যেমন অনু. ৫.৩ নং ৩ ও ৭!)</p>
+      <p><b>অস্ত্র ৩ (দ্বিঘাত প্রতিস্থাপন):</b> <span class="m">a<sup>2x</sup></span> ও <span class="m">a<sup>x</sup></span> একসাথে থাকলে <span class="m">p = a<sup>x</sup></span> ধরো এবং মনে রাখো <b><span class="m">p &gt; 0</span></b> (ঋণাত্মক <span class="m">p</span> সবসময় বাতিল!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>সূচক-মন্ত্র:</b><br>
+      <i>"<b>ভিত্তি মেলাও</b> এক পতাকায়, ঘাত দুটো হয় <b>সমান</b>,<br>
+      ভিত্তি না মিললে <b>ভাগে এনে ১</b>—ঘাত হবে <b>শূন্যমান</b>!<br>
+      <b>p = aˣ</b> ধরলে জেনো—ঋণাত্মক <span class="m">p</span> হয় <b>বাতিল</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ১</div>
+        <div class="f-q">2^(x−4) = 4a^(x−6) থেকে কীভাবে সমাধান করব? (অনু. ৫.৩ নং ৩)</div>
+        <div class="f-a"><span class="m">2<sup>x−4</sup> = 2²·a<sup>x−6</sup> ⇒ 2<sup>x−6</sup> = a<sup>x−6</sup> ⇒ (2/a)<sup>x−6</sup> = 1 ⇒ x − 6 = 0 ⇒ x = 6</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ২</div>
+        <div class="f-q">4^(1+x) + 4^(1−x) = 10-এ কীভাবে p ধরব? (অনু. ৫.৩ নং ১১)</div>
+        <div class="f-a"><span class="m">4·4ˣ + 4/4ˣ = 10</span>। <span class="m">p = 4ˣ</span> ধরে <span class="m">4p + 4/p = 10 ⇒ 2p² − 5p + 2 = 0 ⇒ p = 2, 1/2 ⇒ 4ˣ = 4<sup>1/2</sup>, 4<sup>−1/2</sup> ⇒ x = ±1/2</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ৩</div>
+        <div class="f-q">a = 1 হলে aˣ = aᵐ থেকে কি x = m বলা যাবে?</div>
+        <div class="f-a"><b>না!</b> কারণ <span class="m">1⁵ = 1⁹</span> কিন্তু <span class="m">5 ≠ 9</span>। তাই সূত্রের শর্তে অবশ্যই <b><span class="m">a &gt; 0</span> ও <span class="m">a ≠ 1</span></b> থাকতে হয়!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: সূচক সমীকরণ ও সঠিক সমাধান মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি সূচকীয় সমীকরণের ভিত্তি মিলিয়ে বা <span class="m">p = aˣ</span> ধরে তার সঠিক সমাধান জোড়ার সাথে মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৫.৩ — উত্তর যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভিত্তি মেলানো না গেলে কী করব?</summary>
+      <div class="bridge-body">
+        <p>এখানে <span class="m">2ˣ = 8</span> বা <span class="m">3ˣ = 27</span> ছিল বলে সহজেই ভিত্তি মেলানো গেছে। কিন্তু যদি সমীকরণ হয় <span class="m">2ˣ = 5</span>? তখন অধ্যায় ৯-এর <b>লগারিদম (Logarithm)</b> এসে উদ্ধার করবে: <span class="m">x = log₂5 = (ln 5)/(ln 2) ≈ 2.322</span>! কম্পিউটার সায়েন্স, চক্রবৃদ্ধি সুদ ও তেজস্ক্রিয় ক্ষয়ে সূচক ও লগারিদম একসাথে কাজ করে।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">3<sup>2x−2</sup> − 5·3<sup>x−2</sup> − 66 = 0</span> সমাধানে <span class="m">a = 3ˣ</span> ধরে আমরা <span class="m">(a − 27)(a + 22) = 0</span> পাই। কেন আমরা <span class="m">a = −22</span> বাদ দিই—বন্ধুকে সহজ বাংলায় লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: যেকোনো বাস্তব x-এর জন্য 3ˣ সবসময় ধনাত্মক (> 0), কখনো ঋণাত্মক −22 হতে পারে না। তাই a = 27 = 3³ ⇒ x = 3..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সূচকীয় সমীকরণ (Indicial Equations)',
+  tag: 'উচ্চতর গণিত ৫.৩',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-04-two-var-systems.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>শাবাশ!</b> ধনাত্মক ভিত্তি <span class="m">3</span>-এর যেকোনো বাস্তব ঘাত <span class="m">3ˣ &gt; 0</span> হয়; তাই <span class="m">3ˣ = −22</span> অসম্ভব ও বর্জনীয়!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মনে রেখো!</b> <span class="m">x</span> ঋণাত্মক হলেও <span class="m">3⁻² = 1/9 &gt; 0</span> (ভগ্নাংশ হয়, ঋণাত্মক হয় না!)। তাই <span class="m">3ˣ = −22</span>-এর কোনো বাস্তব সমাধান নেই!';
+    }
+  });
+});
+
+/* 2. Animated Base-Matcher Lab */
+const miss3 = L.mission('#mission3', [
+  { id: 'base', text: 'উদা. ১১ বা ১২-এ ভিত্তি মিলিয়ে (Base Match) সমাধান শেষ করো' },
+  { id: 'quad', text: 'উদা. ১৭-এ p = 3ˣ ধরে ঋণাত্মক p = −22 বাতিল হওয়া দেখো' },
+  { id: 'rec',  text: 'অনু. ৫.৩ (১১) 4¹⁺ˣ + 4¹⁻ˣ = 10 এর উভয় মূল (±1/2) দেখো' }
+], 'l3-mission', 'সূচক সমীকরণ থিয়েটার');
+
+const EX_DATA = {
+  e1: {
+    title: 'উদা. ১১: 2^(x+7) = 4^(x+2)',
+    goal: 'base',
+    steps: [
+      { left: '2^(x+7)', mid: '=', right: '4^(x+2)', note: 'ধাপ ১: বামে ভিত্তি 2, ডানে ভিত্তি 4। দুটোকেই ছোট মৌলিক ভিত্তি 2-এ আনতে হবে!' },
+      { left: '2^(x+7)', mid: '=', right: '(2²)^(x+2) = 2^(2x+4)', note: 'ধাপ ২: 4 = 2² বসিয়ে ঘাত গুণ করলাম: 2(x + 2) = 2x + 4।' },
+      { left: 'x + 7', mid: '=', right: '2x + 4', note: 'ধাপ ৩: উভয় পক্ষে ভিত্তি 2 সমান! তাই সূচকদ্বয় সমান হবে।' },
+      { left: 'x = 3', mid: '✅', right: '2¹⁰ = 4⁵ = 1024', note: 'ধাপ ৪: পক্ষান্তর করে নির্ণেয় সমাধান x = 3!' }
+    ]
+  },
+  e2: {
+    title: 'উদা. ১২: 3 · 27^x = 9^(x+4)',
+    goal: 'base',
+    steps: [
+      { left: '3¹ · (3³)^x', mid: '=', right: '(3²)^(x+4)', note: 'ধাপ ১: সবগুলোকে ভিত্তি 3-এ রূপান্তর করো (27 = 3³, 9 = 3²)।' },
+      { left: '3^(3x+1)', mid: '=', right: '3^(2x+8)', note: 'ধাপ ২: গুণের সময় একই ভিত্তির ঘাত যোগ হয়: 1 + 3x = 3x + 1।' },
+      { left: '3x + 1', mid: '=', right: '2x + 8', note: 'ধাপ ৩: ভিত্তি 3 বাদ দিয়ে ঘাত সমান করো!' },
+      { left: 'x = 7', mid: '✅', right: '3²² = 3²²', note: 'ধাপ ৪: 3x − 2x = 8 − 1 ⇒ নির্ণেয় সমাধান x = 7!' }
+    ]
+  },
+  e3: {
+    title: 'উদা. ১৭: 3^(2x−2) − 5·3^(x−2) − 66 = 0',
+    goal: 'quad',
+    steps: [
+      { left: '3^(2x)/9 − 5·3^x/9', mid: '=', right: '66', note: 'ধাপ ১: সূচকের বিয়োগ ভেঙে নিচে 3² = 9 আনো, তারপর উভয় পক্ষে 9 দিয়ে গুণ করো।' },
+      { left: 'p² − 5p − 594 = 0', mid: '←', right: 'ধরি p = 3^x (> 0)', note: 'ধাপ ২: p = 3^x বসিয়ে দ্বিঘাত সমীকরণ পেলাম!' },
+      { left: '(p − 27)(p + 22) = 0', mid: '⇒', right: 'p = 27  |  p = −22 ❌', note: 'ধাপ ৩: p = 3^x > 0 সর্বদা! তাই ঋণাত্মক p = −22 বাতিল!' },
+      { left: '3^x = 27 = 3³', mid: '✅', right: 'x = 3', note: 'ধাপ ৪: ভিত্তি 3 সমান ⇒ নির্ণেয় একমাত্র বাস্তব সমাধান x = 3!' }
+    ]
+  },
+  e4: {
+    title: 'অনু. ৫.৩ (১১): 4^(1+x) + 4^(1−x) = 10',
+    goal: 'rec',
+    steps: [
+      { left: '4·4^x + 4/4^x', mid: '=', right: '10', note: 'ধাপ ১: 4^(1+x) = 4·4^x এবং 4^(1−x) = 4/4^x। ধরি p = 4^x (> 0)।' },
+      { left: '4p + 4/p = 10', mid: '⇒', right: '2p² − 5p + 2 = 0', note: 'ধাপ ২: p দিয়ে গুণ করে 2 দ্বারা ভাগ করলাম।' },
+      { left: '(2p − 1)(p − 2) = 0', mid: '⇒', right: 'p = 1/2 অথবা 2', note: 'ধাপ ৩: দুটিই ধনাত্মক (> 0), তাই দুটি থেকেই বাস্তব x পাওয়া যাবে!' },
+      { left: '4^x = 2⁻¹ বা 2¹', mid: '✅', right: 'x = −1/2, +1/2', note: 'ধাপ ৪: 2^(2x) = 2^(±1) ⇒ 2x = ±1 ⇒ নির্ণেয় সমাধান x = −1/2, 1/2!' }
+    ]
+  }
+};
+
+let curEx = 'e1', curIdx = 0, isSlow = false;
+const choreo = M.choreo(() => isSlow);
+const expLayer = document.getElementById('expLayer');
+const expFx = document.getElementById('expFx');
+const stepBox = document.getElementById('stepBox');
+
+function drawStep() {
+  const ex = EX_DATA[curEx];
+  const st = ex.steps[curIdx];
+  const isLast = curIdx === ex.steps.length - 1;
+  const col = isLast ? '#16a34a' : '#ea580c';
+
+  // Progress pills
+  let pills = '';
+  ex.steps.forEach((_, i) => {
+    const cx = 240 + i * 52;
+    const active = i <= curIdx;
+    pills += `<circle cx="${cx}" cy="236" r="11" fill="${active ? col : '#e2e8f0'}"/>`;
+    pills += `<text x="${cx}" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="${active ? '#fff' : '#64748b'}" font-family="Fredoka,sans-serif">${i+1}</text>`;
+  });
+
+  expLayer.innerHTML = `
+    <rect x="20" y="16" width="600" height="40" rx="12" fill="#fff" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="320" y="42" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9a3412" font-family="Fredoka, 'Noto Sans Bengali', sans-serif">${ex.title}</text>
+
+    <rect x="28" y="84" width="250" height="106" rx="16" fill="${isLast ? '#f0fdf4' : '#fff7ed'}" stroke="${col}" stroke-width="2.2"/>
+    <text x="153" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a" font-family="Fredoka, 'Noto Sans Bengali', sans-serif">${st.left}</text>
+
+    <circle cx="320" cy="137" r="24" fill="${col}"/>
+    <text x="320" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">${st.mid}</text>
+
+    <rect x="362" y="84" width="250" height="106" rx="16" fill="${isLast ? '#f0fdf4' : '#fff7ed'}" stroke="${col}" stroke-width="2.2"/>
+    <text x="487" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a" font-family="Fredoka, 'Noto Sans Bengali', sans-serif">${st.right}</text>
+
+    ${pills}
+  `;
+  stepBox.innerHTML = `<b>${st.note}</b>`;
+  if (isLast) {
+    M.spark(expFx, 320, 137, '#16a34a');
+    miss3.hit(ex.goal);
+  }
+}
+
+function playAll() {
+  choreo.clear();
+  curIdx = 0;
+  drawStep();
+  const len = EX_DATA[curEx].steps.length;
+  for (let i = 1; i < len; i++) {
+    choreo.at(i * 1100, () => {
+      curIdx = i;
+      L.pop();
+      drawStep();
+    });
+  }
+}
+
+document.querySelectorAll('#eqBar .ebtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    choreo.clear();
+    document.querySelectorAll('#eqBar .ebtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curEx = btn.dataset.k;
+    curIdx = 0;
+    drawStep();
+  });
+});
+document.getElementById('playBtn').addEventListener('click', playAll);
+document.getElementById('nextStepBtn').addEventListener('click', () => {
+  choreo.clear();
+  const len = EX_DATA[curEx].steps.length;
+  curIdx = (curIdx + 1) % len;
+  L.pop();
+  drawStep();
+});
+document.getElementById('slowBtn').addEventListener('click', (e) => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+drawStep();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['3^(x+2) = 81', 'x = 2'],
+  ['2^(x−4) = 4a^(x−6)', 'x = 6'],
+  ['(√3)^(x+5) = (∛3)^(2x+5)', 'x = 5'],
+  ['5^x + 5^(2−x) = 26', 'x = 0, 2'],
+  ['4^(1+x) + 4^(1−x) = 10', 'x = −1/2, 1/2']
+], 'l3-match', 'সূচক সমীকরণ ম্যাচিং');
+
+/* 5. Active Solve (Verified Ex 5.3) */
+L.solve('#solveBox', [
+  {
+    q: '১। 3^(x+2) = 81 হলে x এর মান কত? (অনু. ৫.৩ নং ১)',
+    ans: 2,
+    hint: '81 = 3⁴ লেখো, তারপর x + 2 = 4 সমাধান করো।',
+    exp: '3^(x+2) = 3⁴ ⇒ x + 2 = 4 ⇒ x = 2।'
+  },
+  {
+    q: '২। (√3)^(x+5) = (∛3)^(2x+5) হলে x এর মান কত? (অনু. ৫.৩ নং ৪)',
+    ans: 5,
+    hint: '3^((x+5)/2) = 3^((2x+5)/3) ⇒ (x+5)/2 = (2x+5)/3।',
+    exp: '3x + 15 = 4x + 10 ⇒ x = 5।'
+  },
+  {
+    q: '৩। 5^(2x)·b^(x−3) / 5^(x+3) = a^(x−3) (5b ≠ a) হলে x = কত? (অনু. ৫.৩ নং ৭)',
+    ans: 3,
+    hint: 'বামে 5^(2x−x−3)·b^(x−3) = (5b)^(x−3) ⇒ (5b/a)^(x−3) = 1।',
+    exp: 'ঘাত x − 3 = 0 ⇒ x = 3।'
+  },
+  {
+    q: '৪। 2^(2x) − 3·2^(x+2) = −32 সমীকরণের বড় মূলটি কত? (অনু. ৫.৩ নং ১২)',
+    ans: 3,
+    hint: 'p = 2^x ধরো: p² − 12p + 32 = 0 ⇒ (p − 4)(p − 8) = 0।',
+    exp: '2^x = 4 ⇒ x = 2 এবং 2^x = 8 ⇒ x = 3। বড় মূলটি 3!'
+  }
+], 'solve', 'সূচক সমীকরণ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '2^(px−1) = 2^(2px−2) সমীকরণের সমাধান কোনটি? (অনু. ৫.৭ নং ৫)',
+    ['1/p', 'p/2', 'p', '−p/2'],
+    'ভিত্তি 2 সমান ⇒ px − 1 = 2px − 2 ⇒ px = 1 ⇒ x = 1/p।',
+    'দুপাশের ঘাত সমান করে px একপাশে আনো!'
+  ],
+  [
+    '16^x = 4^(x+1) সমীকরণের সমাধান কোনটি? (নমুনা MCQ ১)',
+    ['1', '2', '4', '3'],
+    '(4²)^x = 4^(x+1) ⇒ 2x = x + 1 ⇒ x = 1।',
+    '16 = 4² বসিয়ে ভিত্তি 4 মিলিয়ে ফেলো!'
+  ],
+  [
+    'a^(mx−1) = a^(3mx+1) (a > 0, a ≠ 1, m ≠ 0) হলে x-এর মান কোনটি? (নমুনা প্রশ্ন ৬ক)',
+    ['−1/m', '1/m', '−2/m', '0'],
+    'mx − 1 = 3mx + 1 ⇒ 2mx = −2 ⇒ x = −1/m।',
+    'ভিত্তি a বাদ দিয়ে mx − 1 = 3mx + 1 সমাধান করো।'
+  ],
+  [
+    '81/625 কে 5/3 এর সূচকে প্রকাশ করলে ঘাত কত হবে? (নমুনা প্রশ্ন ৬গ)',
+    ['−4', '4', '−3', '3'],
+    '81/625 = (3/5)⁴ = (5/3)⁻⁴।',
+    'ভগ্নাংশ উল্টে দিলে সূচকের চিহ্ন কী হয়?'
+  ]
+], 'quiz', 'সূচক কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 দারুণ ব্যাখ্যা! aˣ > 0 শর্তটি কখনো ভুলবে না।';
+});
+</script>
+</body>
+</html>

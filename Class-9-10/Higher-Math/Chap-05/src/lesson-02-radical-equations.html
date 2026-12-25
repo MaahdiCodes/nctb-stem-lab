@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: বর্গমূলযুক্ত সমীকরণ ও অবান্তর মূল — উচ্চতর গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .case-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .cbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13.5px 'Hind Siliguri', sans-serif; padding: 7px 12px; border-radius: 11px; cursor: pointer;
+  }
+  .cbtn.on, .cbtn.on:hover:not(:disabled) { background: #fff7ed; color: #c2410c; border-color: #ea580c; }
+
+  .cand-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .cand-btn {
+    border: 1.5px solid #ea580c; background: #fff; color: #c2410c;
+    font: 700 14.5px 'Fredoka', 'Hind Siliguri', sans-serif; padding: 8px 15px; border-radius: 12px; cursor: pointer;
+  }
+  .cand-btn.on, .cand-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #c2410c; }
+
+  .xray-log {
+    background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 12px 15px;
+    margin-top: 12px; font-size: 15px; line-height: 1.65;
+  }
+  .tag-ok { display:inline-block; background:#dcfce7; color:#166534; font:700 12.5px 'Hind Siliguri',sans-serif; padding:2px 9px; border-radius:999px; }
+  .tag-bad { display:inline-block; background:#fee2e2; color:#991b1b; font:700 12.5px 'Hind Siliguri',sans-serif; padding:2px 9px; border-radius:999px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🕵️</div>
+      <div class="coach-txt">
+        <b>সতর্কতা! ছদ্মবেশী মূলের ফাঁদ!</b> ধরো তোমার কাছে সমীকরণ আছে <span class="m">√(x + 2) = −3</span>। তুমি যদি চোখ বুজে উভয় পক্ষে বর্গ করো, পাবে <span class="m">x + 2 = 9 ⇒ x = 7</span>। কিন্তু <span class="m">x = 7</span> মূল সমীকরণে বসালে <span class="m">√9 = +3 ≠ −3</span>! এই ছদ্মবেশী নকল মূলকেই বলে <b>অবান্তর মূল (Extraneous Root)</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>উদাহরণ ৭-এর সমীকরণ <span class="m">√(2x + 9) − √(x − 4) = √(x + 1)</span> দুবার বর্গ করে আমরা দুটি সম্ভাব্য মান পাই: <b><span class="m">x = 8</span></b> এবং <b><span class="m">x = −5</span></b>। এদের মধ্যে কোনটি মূল সমীকরণকে সিদ্ধ করবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">দুটিই (x = 8 ও x = −5)</button>
+        <button class="pred-btn" data-ok="1">শুধু x = 8 (কারণ x = −5 রুটের ভেতর ঋণাত্মক করে!)</button>
+        <button class="pred-btn" data-ok="0">কোনোটিই নয়</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Extraneous Root X-Ray Detector Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: অবান্তর মূল (Extraneous Root) এক্স-রে ডিটেক্টর</h2>
+    <div id="mission2"></div>
+
+    <div class="case-bar" id="caseBar">
+      <button class="cbtn on" data-k="ex7">উদা. ৭: √(2x+9) − √(x−4) = √(x+1)</button>
+      <button class="cbtn" data-k="ex6">উদা. ৬: √(2x+8) − 2√(x+5) + 2 = 0</button>
+      <button class="cbtn" data-k="ex52_1">অনু. ৫.২ (১): √(x−4) + 2 = √(x+12)</button>
+      <button class="cbtn" data-k="trap">ফাঁদ: √(x+5) = x − 1</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="xraySvg" viewBox="0 0 640 250" width="100%" aria-label="শুদ্ধি পরীক্ষা এক্স-রে মেশিন">
+        <rect x="0" y="0" width="640" height="250" rx="16" fill="#fffaf5"/>
+        <g id="xrayLayer"></g>
+        <g id="xrayFx"></g>
+      </svg>
+    </div>
+
+    <div class="cand-bar" id="candBar"></div>
+    <div class="xray-log" id="xrayLog">👆 ওপরে যেকোনো সম্ভাব্য মূল (Candidate Root) বোতামে ক্লিক করে বামপক্ষ বনাম ডানপক্ষ এক্স-রে পরীক্ষা করো!</div>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 বর্গমূল সমীকরণ সমাধানের ৩ সোনালি কৌশল</h2>
+    <div class="card">
+      <p><b>১. রুট আলাদা করে বর্গ (Isolate &amp; Square):</b> দুদিকে রুট থাকলে একটাকে আলাদা করে বর্গ করো, যেন ক্রস-টার্ম ছোট হয়।</p>
+      <p><b>২. প্রতিস্থাপন কৌশল (পৃ. ১০০ ও ১০২):</b> যেমন <span class="m">√(x/(x+16)) + √((x+16)/x) = 25/12</span>-এ <span class="m">p = √(x/(x+16))</span> ধরলে সমীকরণটি মুহূর্তেই <b><span class="m">p + 1/p = 25/12</span></b> হয়ে যায়!</p>
+      <p><b>৩. ঘনমূল সমীকরণ (উদা. ১০):</b> <span class="m">(1+x)<sup>1/3</sup> + (1−x)<sup>1/3</sup> = 2<sup>1/3</sup></span> হলে উভয় পক্ষে <b>ঘন (cube)</b> করে <span class="m">(a+b)³ = a³+b³+3ab(a+b)</span> সূত্রে মূল মানটি বসিয়ে দাও ⇒ <span class="m">x = ±1</span>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>বর্গমূল-মন্ত্র:</b><br>
+      <i>"রুট তাড়াতে <b>বর্গ</b> করো, নকল মূল ঢুকবে ঘরে,<br>
+      <b>শুদ্ধি পরীক্ষা</b> না করলে—নম্বর যাবে বন্যার তোড়ে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রশ্ন ১</div>
+        <div class="f-q">বর্গ করলে কেন অবান্তর মূল তৈরি হয়?</div>
+        <div class="f-a">কারণ <span class="m">A = B</span> থেকে বর্গ করে <span class="m">A² = B²</span> পাওয়া যায়—যার মধ্যে <span class="m">A = −B</span>-এর সমাধানও ঢুকে পড়ে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রশ্ন ২</div>
+        <div class="f-q">√9 কি ±3 নাকি শুধু +3?</div>
+        <div class="f-a">মূল চিহ্ন <b><span class="m">√9 = +3</span></b> (ধনাত্মক বর্গমূল)। কিন্তু <span class="m">x² = 9</span> সমীকরণের সমাধান <span class="m">x = ±3</span>! এই পার্থক্যটাই অবান্তর মূলের মূল চাবিকাঠি।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রশ্ন ৩</div>
+        <div class="f-q">শুদ্ধি পরীক্ষা কখন স্কিপ করা যাবে?</div>
+        <div class="f-a"><b>কখনোই নয়!</b> অনুশীলনী ৫.২-এর প্রতিটি অঙ্কে প্রাপ্ত মূলগুলো মূল সমীকরণে বসিয়ে বামপক্ষ = ডানপক্ষ দেখানো বোর্ড পরীক্ষায় বাধ্যতামূলক।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Order Mini-Game -->
+  <section>
+    <h2>🎮 ধাপ সাজাও: বর্গমূল সমীকরণ সমাধানের সঠিক ক্রম!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt"><span class="m">√(x − 4) + 2 = √(x + 12)</span> সমাধানের এলোমেলো ধাপগুলোকে ওপর থেকে নিচে সঠিক ক্রমে সাজাও!</div>
+    </div>
+    <div id="orderBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৫.২ — উত্তর যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ডোমেইন বিশ্লেষণ বনাম শুদ্ধি পরীক্ষা</summary>
+      <div class="bridge-body">
+        <p>উচ্চতর গণিত ও ক্যালকুলাসে বর্গমূল সমীকরণ সমাধানের শুরুতেই আমরা <b>ডোমেইন শর্ত</b> লিখে নিই: প্রতিটি রুটের ভেতরের রাশি <span class="m">≥ 0</span> এবং বর্গমূলের সমান ডানপক্ষও <span class="m">≥ 0</span>। যেমন <span class="m">√(x + 5) = x − 1</span>-এ শুরুতেই শর্ত <span class="m">x − 1 ≥ 0 ⇒ x ≥ 1</span>। তখন <span class="m">x = −1</span> এলে সাথে সাথেই বাদ পড়ে যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একজন ছাত্র <span class="m">√(x + 5) = x − 1</span> সমাধান করে <span class="m">x = 4</span> ও <span class="m">x = −1</span> পেল এবং দুটোকেই উত্তর লিখল। তুমি তাকে কীভাবে বোঝাবে কেন <span class="m">x = −1</span> বাদ দিতে হবে?</p>
+      <textarea id="teachTxt" placeholder="যেমন: x = −1 বসালে বামপক্ষ √4 = +2 হয়, কিন্তু ডানপক্ষ −1 − 1 = −2 হয়; +2 ≠ −2 তাই x = −1 অবান্তর মূল..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'বর্গমূলযুক্ত সমীকরণ ও অবান্তর মূল',
+  tag: 'উচ্চতর গণিত ৫.২',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-03-indicial-equations.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">x = −5</span> বসালে <span class="m">√(−5 − 4) = √(−9)</span> অবাস্তব হয়ে যায়! তাই শুধু <span class="m">x = 8</span>-ই বৈধ মূল।';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>সাবধান!</b> নিচের এক্স-রে ল্যাবে <span class="m">x = −5</span> পরীক্ষা করে দেখো—রুটের ভেতরে ঋণাত্মক সংখ্যা এসে যায়, তাই সেটি <b>অবান্তর মূল</b>!';
+    }
+  });
+});
+
+/* 2. Extraneous Root X-Ray Lab */
+const miss2 = L.mission('#mission2', [
+  { id: 'catchBad', text: 'কমপক্ষে ১টি অবান্তর (নকল) মূল হাতেনাতে ধরো (❌)' },
+  { id: 'verifyOk', text: 'কমপক্ষে ১টি বৈধ মূল শুদ্ধি পরীক্ষায় পাস করাও (✅)' },
+  { id: 'bothOk',   text: 'উদা. ৬-এ দুটি মূলই (4 ও −4) পরীক্ষা করে দেখো' }
+], 'l2-mission', 'অবান্তর মূল এক্স-রে মাস্টারি');
+
+const CASES = {
+  ex7: {
+    eq: '√(2x + 9) − √(x − 4) = √(x + 1)',
+    steps: 'দুবার বর্গ করে: x² − 3x − 40 = 0 ⇒ (x − 8)(x + 5) = 0',
+    cands: [
+      { label: 'x = 8', lhs: '√25 − √4 = 5 − 2 = 3', rhs: '√9 = 3', ok: true, note: 'বামপক্ষ = 3 = ডানপক্ষ। একদম বৈধ মূল!' },
+      { label: 'x = −5', lhs: '√(−1) − √(−9) = অবাস্তব!', rhs: '√(−4) = অবাস্তব!', ok: false, note: 'রুটের ভেতর ঋণাত্মক সংখ্যা! বাস্তব মানে সিদ্ধ নয় → অবান্তর মূল।' }
+    ]
+  },
+  ex6: {
+    eq: '√(2x + 8) − 2√(x + 5) + 2 = 0',
+    steps: 'পক্ষান্তর ও দুবার বর্গ করে: x² = 16 ⇒ x = 4 অথবা −4',
+    cands: [
+      { label: 'x = 4', lhs: '√16 − 2√9 + 2 = 4 − 6 + 2 = 0', rhs: '0', ok: true, note: 'বামপক্ষ = 0 = ডানপক্ষ। বৈধ মূল!' },
+      { label: 'x = −4', lhs: '√0 − 2√1 + 2 = 0 − 2 + 2 = 0', rhs: '0', ok: true, note: 'বাহ! ঋণাত্মক হলেও রুটের ভেতর ≥ 0 থাকছে এবং 0 = 0! তাই x = −4-ও বৈধ মূল!' }
+    ]
+  },
+  ex52_1: {
+    eq: '√(x − 4) + 2 = √(x + 12)',
+    steps: 'বর্গ করে: x − 4 + 4 + 4√(x − 4) = x + 12 ⇒ √(x − 4) = 3 ⇒ x = 13',
+    cands: [
+      { label: 'x = 13', lhs: '√9 + 2 = 3 + 2 = 5', rhs: '√25 = 5', ok: true, note: 'বামপক্ষ = 5 = ডানপক্ষ! অনুশীলনী ৫.২ (১)-এর একমাত্র বৈধ সমাধান।' }
+    ]
+  },
+  trap: {
+    eq: '√(x + 5) = x − 1',
+    steps: 'বর্গ করে: x + 5 = x² − 2x + 1 ⇒ x² − 3x − 4 = 0 ⇒ x = 4, −1',
+    cands: [
+      { label: 'x = 4', lhs: '√(4 + 5) = √9 = +3', rhs: '4 − 1 = +3', ok: true, note: '+3 = +3 ⇒ একদম খাঁটি মূল!' },
+      { label: 'x = −1', lhs: '√(−1 + 5) = √4 = +2', rhs: '−1 − 1 = −2', ok: false, note: '+2 ≠ −2! বর্গ করার সময় (−2)² = (+2)² হয়ে নকল মূল ঢুকে পড়েছিল!' }
+    ]
+  }
+};
+
+let curKey = 'ex7';
+let ex6Checked = new Set();
+const xrayLayer = document.getElementById('xrayLayer');
+const xrayFx = document.getElementById('xrayFx');
+const candBar = document.getElementById('candBar');
+const xrayLog = document.getElementById('xrayLog');
+
+function drawXray(c, cand) {
+  const ok = cand ? cand.ok : null;
+  const col = ok === null ? '#ea580c' : ok ? '#16a34a' : '#dc2626';
+  const fill = ok === null ? '#fff7ed' : ok ? '#f0fdf4' : '#fef2f2';
+  const verdict = ok === null ? 'সম্ভাব্য মূল বাছাই করো' : ok ? '✅ বৈধ মূল (সিদ্ধ হয়েছে!)' : '❌ অবান্তর মূল (বর্জনীয়!)';
+
+  xrayLayer.innerHTML = `
+    <rect x="20" y="16" width="600" height="44" rx="12" fill="#fff" stroke="#fdba74" stroke-width="1.6"/>
+    <text x="320" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412" font-family="Fredoka, 'Noto Sans Bengali', sans-serif">${c.eq}</text>
+
+    <rect x="28" y="78" width="248" height="106" rx="14" fill="${fill}" stroke="${col}" stroke-width="2"/>
+    <text x="152" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="'Hind Siliguri', sans-serif">বামপক্ষ (LHS)</text>
+    <text x="152" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka, 'Noto Sans Bengali', sans-serif">${cand ? cand.lhs : 'মূল বসালে হিসাব দেখাবে'}</text>
+
+    <circle cx="320" cy="131" r="24" fill="${col}"/>
+    <text x="320" y="139" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">${ok === null ? '?' : ok ? '=' : '≠'}</text>
+
+    <rect x="364" y="78" width="248" height="106" rx="14" fill="${fill}" stroke="${col}" stroke-width="2"/>
+    <text x="488" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="'Hind Siliguri', sans-serif">ডানপক্ষ (RHS)</text>
+    <text x="488" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka, 'Noto Sans Bengali', sans-serif">${cand ? cand.rhs : 'মূল বসালে হিসাব দেখাবে'}</text>
+
+    <rect x="140" y="200" width="360" height="36" rx="18" fill="${col}"/>
+    <text x="320" y="223" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff" font-family="'Hind Siliguri', sans-serif">${verdict}</text>
+  `;
+}
+
+function loadCase(key) {
+  curKey = key;
+  const c = CASES[key];
+  drawXray(c, null);
+  candBar.innerHTML = `<span style="font:700 14px 'Hind Siliguri',sans-serif;color:#475569">পরীক্ষা করো:</span>`;
+  c.cands.forEach((cand, idx) => {
+    const b = document.createElement('button');
+    b.className = 'cand-btn';
+    b.textContent = `🔎 ${cand.label}`;
+    b.addEventListener('click', () => {
+      candBar.querySelectorAll('.cand-btn').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      drawXray(c, cand);
+      if (cand.ok) {
+        L.good();
+        M.spark(xrayFx, 320, 131, '#16a34a');
+        miss2.hit('verifyOk');
+      } else {
+        L.pop();
+        M.spark(xrayFx, 320, 131, '#dc2626');
+        miss2.hit('catchBad');
+      }
+      if (key === 'ex6') {
+        ex6Checked.add(idx);
+        if (ex6Checked.size === 2) miss2.hit('bothOk');
+      }
+      xrayLog.innerHTML = `${cand.ok ? '<span class="tag-ok">✅ বৈধ মূল</span>' : '<span class="tag-bad">❌ অবান্তর মূল</span>'} <b>${cand.label}:</b> ${cand.note}<br><span style="font-size:13.5px;color:#64748b">বীজগাণিতিক ধাপ: ${c.steps}</span>`;
+    });
+    candBar.appendChild(b);
+  });
+  xrayLog.innerHTML = `<b>বীজগাণিতিক সমাধান:</b> ${c.steps}। এবার ওপরের বোতামে ক্লিক করে প্রতিটি মানের <b>শুদ্ধি পরীক্ষা</b> চালাও!`;
+}
+
+document.querySelectorAll('#caseBar .cbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#caseBar .cbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    loadCase(btn.dataset.k);
+  });
+});
+loadCase('ex7');
+
+/* 4. Order Mini-Game */
+L.order('#orderBox', [
+  'প্রদত্ত সমীকরণ: √(x − 4) + 2 = √(x + 12)',
+  'উভয় পক্ষে বর্গ করে: (x − 4) + 4√(x − 4) + 4 = x + 12',
+  'সরল ও পক্ষান্তর করে: 4√(x − 4) = 12 ⇒ √(x − 4) = 3',
+  'পুনরায় বর্গ করে: x − 4 = 9 ⇒ x = 13',
+  'শুদ্ধি পরীক্ষা: √(13−4) + 2 = 5 = √(13+12) ⇒ নির্ণেয় সমাধান x = 13'
+], 'l2-order', 'বর্গমূল ধাপ সাজানো');
+
+/* 5. Active Solve (Verified Ex 5.2) */
+L.solve('#solveBox', [
+  {
+    q: '১। √(x − 4) + 2 = √(x + 12) সমীকরণটির সমাধান x = কত? (অনু. ৫.২ নং ১)',
+    ans: 13,
+    hint: 'বর্গ করলে 4√(x−4) = 12 ⇒ √(x−4) = 3 ⇒ x − 4 = 9।',
+    exp: 'x = 13 বসালে √9 + 2 = 5 = √25। তাই x = 13।'
+  },
+  {
+    q: '২। √(2x + 7) + √(3x − 18) = √(7x + 1) এর বৈধ সমাধান x = কত? (অনু. ৫.২ নং ৩)',
+    ans: 9,
+    hint: 'বর্গ করে রুট আলাদা করো; x = 9 বসালে √25 + √9 = 5 + 3 = 8 = √64!',
+    exp: 'সঠিক সমাধান x = 9।'
+  },
+  {
+    q: '৩। √(x + 4) + √(x + 11) = √(8x + 9) সমীকরণের বৈধ মূল x = কত? (অনু. ৫.২ নং ৪)',
+    ans: 5,
+    hint: 'x = 5 বসালে √9 + √16 = 3 + 4 = 7 = √49!',
+    exp: 'নির্ণেয় সমাধান x = 5।'
+  },
+  {
+    q: '৪। √(x − 2) − √(x − 9) = 1 সমীকরণের সমাধান x = কত? (অনু. ৫.২ নং ৮)',
+    ans: 18,
+    hint: '√(x−2) = 1 + √(x−9) লিখে বর্গ করো ⇒ 2√(x−9) = 6 ⇒ √(x−9) = 3।',
+    exp: 'x − 9 = 9 ⇒ x = 18 (শুদ্ধি: √16 − √9 = 4 − 3 = 1)।'
+  }
+], 'solve', 'বর্গমূল সমীকরণ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'বর্গমূলযুক্ত সমীকরণ বর্গ করে প্রাপ্ত যে মূল মূল সমীকরণকে সিদ্ধ করে না, তাকে কী বলে?',
+    ['অবান্তর মূল (Extraneous Root)', 'জটিল মূল', 'সমান মূল', 'মূলদ মূল'],
+    'বর্গ করার ফলে সৃষ্ট যে মান মূল সমীকরণ সিদ্ধ করে না, তাকেই অবান্তর মূল বলে।',
+    'পাঠ্যবইয়ের পৃষ্ঠা ৯৯-এর সংজ্ঞাটি মনে করো!'
+  ],
+  [
+    '√(x + 3) = −2 সমীকরণটির বাস্তব সমাধান কয়টি?',
+    ['কোনো বাস্তব সমাধান নেই (০টি)', '১টি (x = 1)', '২টি', 'অসংখ্য'],
+    'বর্গমূল √(x+3) কখনো ঋণাত্মক (−2) হতে পারে না; বর্গ করলে x = 1 এলেও তা অবান্তর মূল!',
+    'বর্গমূলের মান কি কখনো ঋণাত্মক হতে পারে?'
+  ],
+  [
+    '√(x/(x+16)) + √((x+16)/x) = 25/12 সমাধানে p = √(x/(x+16)) ধরলে সমীকরণটি কী হয়?',
+    ['p + 1/p = 25/12', 'p + p² = 25/12', 'p − 1/p = 25/12', '2p = 25/12'],
+    'দ্বিতীয় পদটি প্রথম পদের গুণাত্মক বিপরীত (1/p), তাই p + 1/p = 25/12।',
+    'দুটি ভগ্নাংশের লব ও হর পরস্পর উল্টে গেছে!'
+  ],
+  [
+    '(1 + x)^(1/3) + (1 − x)^(1/3) = 2^(1/3) সমীকরণের সমাধান কোনটি? (উদা. ১০)',
+    ['x = ±1', 'x = 0', 'x = 2', 'শুধু x = 1'],
+    'ঘন করলে (1+x)(1−x) = 0 ⇒ x = ±1; উভয় মানই সমীকরণকে সিদ্ধ করে!',
+    'x = 1 এবং x = −1 বসিয়ে যাচাই করো: 2^(1/3) + 0 = 2^(1/3)!'
+  ]
+], 'quiz', 'বর্গমূল কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! তুমি অবান্তর মূলের রহস্য পরিষ্কারভাবে বুঝিয়ে দিয়েছ।';
+});
+</script>
+</body>
+</html>

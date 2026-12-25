@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: লেখচিত্রে দ্বিঘাত সমীকরণ সমাধান — উচ্চতর গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .gbtn-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .gbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .gbtn.on, .gbtn.on:hover:not(:disabled) { background: #fff7ed; color: #c2410c; border-color: #ea580c; }
+
+  .scan-box {
+    background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+  }
+  .scan-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #9a3412; margin-bottom: 5px; }
+  .scan-box input[type=range] { width: 100%; accent-color: #ea580c; }
+
+  .tbl-wrap { overflow-x: auto; margin-top: 10px; }
+  table.pt-tbl {
+    width: 100%; border-collapse: collapse; font: 700 13.5px 'Fredoka', 'Noto Sans Bengali', sans-serif;
+    background: #fff; border-radius: 12px; overflow: hidden;
+  }
+  table.pt-tbl th, table.pt-tbl td { border: 1px solid #fed7aa; padding: 6px 8px; text-align: center; }
+  table.pt-tbl th { background: #fff7ed; color: #9a3412; }
+  table.pt-tbl td.zero { background: #dcfce7; color: #166534; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">📊</div>
+      <div class="coach-txt">
+        <b>ছক কাগজে সমাধানের ম্যাজিক!</b> <span class="m">ax² + bx + c = 0</span> সমীকরণটি সমাধান করার মানে হলো—আমরা খুঁজছি <span class="m">y = ax² + bx + c</span> বক্ররেখার ঠিক কোন কোন বিন্দুতে উচ্চতা <b><span class="m">y = 0</span></b>! আর ছক কাগজে <span class="m">y = 0</span> মানেই হলো <b>X-অক্ষ</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox5">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>উদাহরণ ৩৬-এর সমীকরণ <b><span class="m">−x² + 3x − 2 = 0</span></b>-এর জন্য <span class="m">y = −x² + 3x − 2</span> আঁকলে <span class="m">x²</span>-এর সহগ ঋণাত্মক (<span class="m">a = −1</span>) হওয়ায় পরাবৃত্তটির মুখ কোন দিকে খোলা থাকবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">ওপরের দিকে (∪ আকৃতি)</button>
+        <button class="pred-btn" data-ok="1">নিচের দিকে (∩ পাহাড়ের চূড়ার মতো!)</button>
+        <button class="pred-btn" data-ok="0">একটি সরলরেখা হবে</button>
+      </div>
+      <p id="predMsg5" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Parabola Graph Scanner -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: পাঠ্যবইয়ের ৪ পরাবৃত্ত ও X-অক্ষ স্ক্যানার</h2>
+    <div id="mission5"></div>
+
+    <div class="gbtn-bar" id="gbtnBar">
+      <button class="gbtn on" data-k="ex33">উদা. ৩৩: x²−5x+4=0</button>
+      <button class="gbtn" data-k="ex34">উদা. ৩৪: x²−4x+4=0 (স্পর্শ!)</button>
+      <button class="gbtn" data-k="ex35">উদা. ৩৫: x²−2x−1=0 (আসন্ন মূল)</button>
+      <button class="gbtn" data-k="ex36">উদা. ৩৬: −x²+3x−2=0 (নিম্নমুখী ∩)</button>
+    </div>
+
+    <div class="scan-box">
+      <label><span>🔍 বিন্দু স্ক্যানার: x-স্লাইডার টেনে y = 0 খুঁজো!</span><b id="scanRead">(x = 1.0, y = 0.00)</b></label>
+      <input id="scanX" type="range" min="-1" max="5" step="0.1" value="0">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="graphSvg" viewBox="0 0 640 310" width="100%" aria-label="দ্বিঘাত লেখচিত্র স্ক্যানার">
+        <rect x="0" y="0" width="640" height="310" rx="16" fill="#fffaf5"/>
+        <g id="gGrid"></g>
+        <g id="gCurve"></g>
+        <g id="gFx"></g>
+      </svg>
+    </div>
+
+    <div class="tbl-wrap" id="tblWrap"></div>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 লেখচিত্র আঁকার ৪ নির্ভুল ধাপ (বোর্ড পরীক্ষার নিয়ম)</h2>
+    <div class="card">
+      <p><b>ধাপ ১:</b> প্রদত্ত <span class="m">ax² + bx + c = 0</span> থেকে ফাংশন ধরো <b><span class="m">y = ax² + bx + c</span></b>।</p>
+      <p><b>ধাপ ২:</b> আগে মনে মনে শীর্ষবিন্দুর ভুজ <b><span class="m">x₀ = −b/(2a)</span></b> বের করে নাও! এর দুপাশে সমান দূরত্বে অন্তত ৭–৯টি <span class="m">x</span>-মান নিয়ে ছক তৈরি করো—তাহলেই পরাবৃত্তটি নিখুঁত প্রতিসম দেখাবে!</p>
+      <p><b>ধাপ ৩:</b> ছক কাগজে প্রতি বর্গঘরের স্কেল (যেমন ২ ক্ষুদ্রতম ঘর = ১ একক) উল্লেখ করে মসৃণ বক্ররেখা আঁকো।</p>
+      <p><b>ধাপ ৪:</b> বক্ররেখাটি X-অক্ষকে যে বিন্দুগুলোতে ছেদ (বা স্পর্শ) করে, তাদের <b>ভুজ (<span class="m">x</span>-মান)</b>-ই নির্ণেয় সমাধান!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>পরাবৃত্ত-মন্ত্র:</b><br>
+      <i>"<b>a ধনাত্মক</b>—হাসিমুখ <b>(∪)</b>, <b>a ঋণাত্মক</b>—পাহাড় <b>(∩)</b>,<br>
+      <b>−b/2a</b> মাঝখানে রেখে ছক বানালে চিত্র হয় বাহার!<br>
+      <b>X-অক্ষে</b> যেখানে কাটে—সেই ভুজগুলোই <b>মূল</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · টিপস ১</div>
+        <div class="f-q">উদা. ৩৪-এ y = x² − 4x + 4 শুধু (2, 0) বিন্দুতে ছুঁয়ে গেল কেন?</div>
+        <div class="f-a">কারণ <span class="m">x² − 4x + 4 = (x − 2)²</span> (<span class="m">D = 0</span>)! তাই দ্বিঘাত সমীকরণের দুটি সমান মূল <b><span class="m">x = 2, 2</span></b>।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · টিপস ২</div>
+        <div class="f-q">x² − 2x − 1 = 0 এর মূল পূর্ণসংখ্যা না হলে গ্রাফ থেকে কীভাবে লিখব?</div>
+        <div class="f-a">গ্রাফ X-অক্ষকে প্রায় <span class="m">(−0.4, 0)</span> ও <span class="m">(2.4, 0)</span> বিন্দুতে কাটে; তাই লিখতে হবে <b><span class="m">x = −0.4 (আসন্ন), x = 2.4 (আসন্ন)</span></b> (প্রকৃত মান <span class="m">1 ± √2</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · টিপস ৩</div>
+        <div class="f-q">x² = 8 কে লেখচিত্রে কীভাবে সমাধান করব? (অনু. ৫.৭ নং ৬জ)</div>
+        <div class="f-a"><span class="m">x² − 8 = 0</span> লিখে <span class="m">y = x² − 8</span> আঁকো! এটি X-অক্ষকে প্রায় <span class="m">±2.8 (আসন্ন)</span> বিন্দুতে ছেদ করবে (<span class="m">±2√2 ≈ ±2.83</span>)!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: সমীকরণ ও তার লেখচিত্রের বৈশিষ্ট্য মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">দ্বিঘাত ফাংশন দেখেই বুঝে ফেলো তার X-অক্ষ ছেদবিন্দু, স্পর্শবিন্দু বা নিম্নমুখী পরাবৃত্ত (∩) কোনটি!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৫.৭ গ্রাফ ও শীর্ষবিন্দু)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: প্রক্ষেপকের গতিপথ ও ক্যালকুলাস!</summary>
+      <div class="bridge-body">
+        <p>ক্রিকেট বল ছুঁড়ে মারলে বাতাসে বলটির গতিপথ ঠিক একটি <b>নিম্নমুখী পরাবৃত্ত</b> <span class="m">y = ax² + bx + c</span> (<span class="m">a &lt; 0</span>)! বলটি মাটিতে কোথায় পড়বে তা বের করা মানেই <b><span class="m">y = 0</span> (X-অক্ষের ছেদবিন্দু)</b> বের করা, আর সর্বোচ্চ উচ্চতা মানেই শীর্ষবিন্দু <span class="m">x = −b/(2a)</span> (ক্যালকুলাসে <span class="m">dy/dx = 2ax + b = 0</span>)!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>ছক কাগজে <span class="m">x² − 5x + 4 = 0</span> সমাধান করার আগে কেন <span class="m">x = 2.5</span>-কে ছকের মাঝখানে নেওয়া উচিত—বন্ধুকে ২ লাইনে ব্যাখ্যা করো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: পরাবৃত্তের শীর্ষবিন্দুর ভুজ x = −b/(2a) = 5/2 = 2.5। এর দুই পাশে সমান দূরত্বে মান নিলে দুটি মূল (1 ও 4) ও শীর্ষবিন্দু সব স্পষ্টভাবে ফুটে ওঠে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'লেখচিত্রে দ্বিঘাত সমীকরণ সমাধান',
+  tag: 'উচ্চতর গণিত ৫.৭',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-06-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox5');
+const predMsg = document.getElementById('predMsg5');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>একদম ঠিক!</b> <span class="m">a = −1 &lt; 0</span> হলে পরাবৃত্তটি <b>নিচের দিকে খোলা (∩)</b> হয় এবং এর সর্বোচ্চ বিন্দু <span class="m">(1.5, 0.25)</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> <span class="m">a &gt; 0</span> হলে ওপরমুখী (∪), আর <span class="m">a &lt; 0</span> হলে নিচমুখী (∩)! নিচের ল্যাবে উদা. ৩৬ ক্লিক করে দেখো!';
+    }
+  });
+});
+
+/* 2. Interactive Parabola Graph Scanner */
+const miss5 = L.mission('#mission5', [
+  { id: 'hitRoot', text: 'স্লাইডার ঘুরিয়ে যেকোনো পরাবৃত্তের একটি মূল (y ≈ 0) শনাক্ত করো' },
+  { id: 'touch',   text: 'উদা. ৩৪ (x²−4x+4=0) খুলে স্পর্শবিন্দু (2, 0) দেখো' },
+  { id: 'down',    text: 'উদা. ৩৬ (−x²+3x−2=0) খুলে নিম্নমুখী পরাবৃত্ত (∩) দেখো' }
+], 'l5-mission', 'লেখচিত্র স্ক্যানার মাস্টারি');
+
+const GRAPHS = {
+  ex33: { a:1, b:-5, c:4, label:'y = x² − 5x + 4', minX:-0.5, maxX:5.5, tblX:[0,1,2,2.5,3,4,5], roots:[1,4], tag:'দুটি পূর্ণসংখ্যা মূল: x = 1, 4' },
+  ex34: { a:1, b:-4, c:4, label:'y = x² − 4x + 4', minX:-0.5, maxX:4.5, tblX:[0,1,1.5,2,2.5,3,4], roots:[2], tag:'স্পর্শবিন্দু (সমান মূল): x = 2, 2' },
+  ex35: { a:1, b:-2, c:-1, label:'y = x² − 2x − 1', minX:-1.5, maxX:3.5, tblX:[-1,-0.5,0,1,2,2.5,3], roots:[1-Math.SQRT2, 1+Math.SQRT2], tag:'আসন্ন মূল: x ≈ −0.4, 2.4' },
+  ex36: { a:-1, b:3, c:-2, label:'y = −x² + 3x − 2', minX:-0.5, maxX:3.5, tblX:[0,0.5,1,1.5,2,2.5,3], roots:[1,2], tag:'নিম্নমুখী পরাবৃত্ত (∩): x = 1, 2' }
+};
+
+let curG = 'ex33';
+const gGrid = document.getElementById('gGrid');
+const gCurve = document.getElementById('gCurve');
+const gFx = document.getElementById('gFx');
+const scanX = document.getElementById('scanX');
+const scanRead = document.getElementById('scanRead');
+const tblWrap = document.getElementById('tblWrap');
+
+const W = 640, H = 310, OX = 180, OY = 185, SX = 68, SY = 34;
+const gx = x => OX + x * SX;
+const gy = y => OY - y * SY;
+
+function drawGraphGrid() {
+  let s = '';
+  for (let x = -2; x <= 6; x++) {
+    const X = gx(x);
+    s += `<line x1="${X}" y1="16" x2="${X}" y2="${H-16}" stroke="${x===0?'#64748b':'#f1e5d8'}" stroke-width="${x===0?1.8:1}"/>`;
+    if (x !== 0) s += `<text x="${X}" y="${OY+16}" text-anchor="middle" font-size="11.5" fill="#64748b" font-family="Fredoka,sans-serif">${x}</text>`;
+  }
+  for (let y = -3; y <= 5; y++) {
+    const Y = gy(y);
+    s += `<line x1="20" y1="${Y}" x2="${W-20}" y2="${Y}" stroke="${y===0?'#64748b':'#f1e5d8'}" stroke-width="${y===0?1.8:1}"/>`;
+    if (y !== 0) s += `<text x="${OX-10}" y="${Y+4}" text-anchor="end" font-size="11.5" fill="#64748b" font-family="Fredoka,sans-serif">${y}</text>`;
+  }
+  s += `<text x="${W-26}" y="${OY-8}" font-size="12" font-weight="700" fill="#475569" font-family="Fredoka,sans-serif">X</text>`;
+  s += `<text x="${OX+8}" y="28" font-size="12" font-weight="700" fill="#475569" font-family="Fredoka,sans-serif">Y</text>`;
+  gGrid.innerHTML = s;
+}
+drawGraphGrid();
+
+function evalG(g, x) { return g.a * x * x + g.b * x + g.c; }
+
+function renderGraph(fromSlider) {
+  const g = GRAPHS[curG];
+  const curXv = Number(scanX.value);
+  const curYv = evalG(g, curXv);
+
+  const pts = [];
+  for (let x = g.minX - 0.5; x <= g.maxX + 0.5; x += 0.08) {
+    const y = evalG(g, x);
+    if (y >= -3.6 && y <= 5.2) pts.push(`${gx(x).toFixed(1)},${gy(y).toFixed(1)}`);
+  }
+
+  const vx = -g.b / (2 * g.a);
+  const vy = evalG(g, vx);
+
+  let s = `<polyline points="${pts.join(' ')}" fill="none" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round"/>`;
+  s += `<line x1="${gx(vx).toFixed(1)}" y1="20" x2="${gx(vx).toFixed(1)}" y2="${H-20}" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.3"/>`;
+
+  // Roots
+  g.roots.forEach(r => {
+    s += `<circle cx="${gx(r).toFixed(1)}" cy="${OY}" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>`;
+    s += `<text x="${gx(r).toFixed(1)}" y="${OY-12}" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d" font-family="Fredoka,sans-serif">${r.toFixed(1).replace(/\.0$/,'')}</text>`;
+  });
+
+  // Vertex
+  s += `<circle cx="${gx(vx).toFixed(1)}" cy="${gy(vy).toFixed(1)}" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>`;
+
+  // Scanner dot
+  const clampedY = Math.max(-3.3, Math.min(4.8, curYv));
+  const nearZero = Math.abs(curYv) < 0.16;
+  const dotCol = nearZero ? '#16a34a' : '#d97706';
+  s += `<line x1="${gx(curXv).toFixed(1)}" y1="${OY}" x2="${gx(curXv).toFixed(1)}" y2="${gy(clampedY).toFixed(1)}" stroke="${dotCol}" stroke-dasharray="3 3" stroke-width="1.8"/>`;
+  s += `<circle cx="${gx(curXv).toFixed(1)}" cy="${gy(clampedY).toFixed(1)}" r="8" fill="${dotCol}" stroke="#fff" stroke-width="2.2"/>`;
+
+  // Label banner
+  s += `<rect x="370" y="14" width="250" height="46" rx="12" fill="#fff" stroke="#fed7aa" stroke-width="1.5"/>`;
+  s += `<text x="495" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412" font-family="Fredoka,sans-serif">${g.label}</text>`;
+  s += `<text x="495" y="51" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d" font-family="'Hind Siliguri',sans-serif">${g.tag}</text>`;
+
+  gCurve.innerHTML = s;
+  scanRead.innerHTML = `(x = ${curXv.toFixed(1)}, y = ${curYv.toFixed(2)})${nearZero ? ' 🎯 মূল মিলেছে!' : ''}`;
+
+  if (fromSlider && nearZero) {
+    M.spark(gFx, gx(curXv), OY, '#16a34a');
+    miss5.hit('hitRoot');
+  }
+}
+
+function renderTable() {
+  const g = GRAPHS[curG];
+  let rowX = '<tr><th>x</th>', rowY = '<tr><th>y</th>';
+  g.tblX.forEach(x => {
+    const y = evalG(g, x);
+    const z = Math.abs(y) < 1e-9;
+    rowX += `<td>${x}</td>`;
+    rowY += `<td class="${z?'zero':''}">${Number(y.toFixed(2))}</td>`;
+  });
+  rowX += '</tr>'; rowY += '</tr>';
+  tblWrap.innerHTML = `<table class="pt-tbl">${rowX}${rowY}</table>`;
+}
+
+document.querySelectorAll('#gbtnBar .gbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#gbtnBar .gbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curG = btn.dataset.k;
+    const g = GRAPHS[curG];
+    scanX.min = g.minX;
+    scanX.max = g.maxX;
+    scanX.value = g.tblX[0];
+    if (curG === 'ex34') miss5.hit('touch');
+    if (curG === 'ex36') miss5.hit('down');
+    L.pop();
+    renderTable();
+    renderGraph(false);
+  });
+});
+scanX.addEventListener('input', () => renderGraph(true));
+renderTable();
+renderGraph(false);
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['y = x² − 5x + 4', 'X-অক্ষ ছেদ: (1,0) ও (4,0)'],
+  ['y = x² − 4x + 4', 'X-অক্ষ স্পর্শ: (2,0)'],
+  ['y = −x² + 3x − 2', 'নিম্নমুখী পরাবৃত্ত (∩)'],
+  ['y = x² + 8x + 16', 'সমান মূল: x = −4, −4'],
+  ['y = x² − 2x − 1', 'আসন্ন মূল: −0.4 ও 2.4']
+], 'l5-match', 'লেখচিত্র বৈশিষ্ট্য ম্যাচিং');
+
+/* 5. Active Solve (Ex 5.7) */
+L.solve('#solveBox', [
+  {
+    q: '১। y = x² − 4x + 3 লেখচিত্রটির শীর্ষবিন্দুর ভুজ x = −b/(2a) কত? (অনু. ৫.৭ নং ৬ক)',
+    ans: 2,
+    hint: 'a = 1, b = −4 ⇒ −(−4)/(2·1) = 4/2।',
+    exp: 'শীর্ষবিন্দুর ভুজ x = 2 (শীর্ষ (2, −1), মূল x = 1, 3)।'
+  },
+  {
+    q: '২। y = x² + 8x + 16 লেখচিত্রটি X-অক্ষকে কোন ভুজে স্পর্শ করে? (অনু. ৫.৭ নং ৬চ)',
+    ans: -4,
+    hint: 'x² + 8x + 16 = (x + 4)² = 0 ⇒ x = −4।',
+    exp: 'বক্ররেখাটি (−4, 0) বিন্দুতে X-অক্ষকে স্পর্শ করে।'
+  },
+  {
+    q: '৩। y = x² + 2x − 3 লেখচিত্রটির ধনাত্মক X-অক্ষ ছেদবিন্দুর ভুজ কত? (অনু. ৫.৭ নং ৬খ)',
+    ans: 1,
+    hint: '(x + 3)(x − 1) = 0 ⇒ x = −3 অথবা 1।',
+    exp: 'ধনাত্মক মূল x = 1 (বিন্দু (1, 0))।'
+  },
+  {
+    q: '৪। y = x² − 6x + 13 পরাবৃত্তটির সর্বনিম্ন মান (শীর্ষের কোটি y) কত? (নমুনা সৃজনশীল ৫গ)',
+    ans: 4,
+    hint: 'শীর্ষবিন্দু x = −(−6)/2 = 3; এবার y = 3² − 6·3 + 13 হিসাব করো।',
+    exp: 'y = 9 − 18 + 13 = 4! তাই y > 0 সর্বদা — পরাবৃত্তটি X-অক্ষকে ছেদ করে না!'
+  }
+], 'solve', 'লেখচিত্র সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'y = ax² + bx + c লেখচিত্র থেকে ax² + bx + c = 0-এর মূলগুলো কীভাবে পড়া হয়?',
+    ['লেখচিত্রটি X-অক্ষকে যে বিন্দুগুলোতে ছেদ করে তাদের ভুজ (x-মান)', 'Y-অক্ষের ছেদবিন্দুর কোটি', 'শীর্ষবিন্দুর কোটি', 'মূলবিন্দু থেকে দূরত্ব'],
+    'X-অক্ষের ওপর y = 0; তাই X-অক্ষের ছেদবিন্দুর ভুজগুলোই ax² + bx + c = 0-এর মূল।',
+    'y = 0 কোথায় হয়? X-অক্ষে নাকি Y-অক্ষে?'
+  ],
+  [
+    'y = 2x² − 7x + 3 লেখচিত্রটির মুখ কোন দিকে খোলা থাকবে? (অনু. ৫.৭ নং ৬ঘ)',
+    ['ওপরের দিকে (∪)', 'নিচের দিকে (∩)', 'ডান দিকে', 'বাম দিকে'],
+    'এখানে a = 2 > 0, তাই পরাবৃত্তটি ওপরের দিকে (∪) খোলা থাকবে।',
+    'x²-এর সহগ a-এর চিহ্ন দেখো!'
+  ],
+  [
+    'y = x² − 6x + 13 লেখচিত্রটি X-অক্ষকে কয়টি বিন্দুতে ছেদ করে? (নমুনা প্রশ্ন ৫গ)',
+    ['কোনো বিন্দুতে নয় (০টি)', '১টি বিন্দুতে', '২টি বিন্দুতে', '৩টি বিন্দুতে'],
+    'নিশ্চায়ক D = (−6)² − 4(1)(13) = 36 − 52 = −16 < 0; তাই কোনো বাস্তব মূল নেই (X-অক্ষের ওপরে ভেসে থাকে)।',
+    'নিশ্চায়ক D = b² − 4ac হিসাব করে দেখো!'
+  ],
+  [
+    'x² + 7x = 0 এর লেখচিত্র X-অক্ষকে কোন দুটি বিন্দুতে ছেদ করে? (অনু. ৫.৭ নং ৬গ)',
+    ['(0, 0) ও (−7, 0)', '(0, 0) ও (7, 0)', '(1, 0) ও (−7, 0)', '(−1, 0) ও (7, 0)'],
+    'x(x + 7) = 0 ⇒ x = 0, −7; তাই ছেদবিন্দু (0, 0) ও (−7, 0)।',
+    'x কমন নিলে x(x + 7) = 0 হয়!'
+  ]
+], 'quiz', 'লেখচিত্র কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l5-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! তুমি ছক কাগজের সেরা কৌশলটি আয়ত্ত করেছ।';
+});
+</script>
+</body>
+</html>

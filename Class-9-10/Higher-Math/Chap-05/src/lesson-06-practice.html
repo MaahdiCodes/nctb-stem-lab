@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৬: অনুশীলনী ৫.১–৫.৭ ও বোর্ড সৃজনশীল — উচ্চতর গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .cq-card {
+    background: #fff; border: 1.5px solid #fed7aa; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .cq-head { font: 700 17px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 6px; }
+  .cq-card details { margin-top: 10px; background: #fffaf5; border: 1px solid #fed7aa; border-radius: 12px; padding: 9px 12px; }
+  .cq-card summary { cursor: pointer; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #9a3412; }
+
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .fc {
+    background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px;
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .fc:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(234,88,12,.12); }
+  .fc .fc-q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .fc .fc-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #166534; }
+  .fc.flipped { background: #fff7ed; border-color: #ea580c; }
+  .fc.flipped .fc-a { display: block; }
+
+  .cert-box {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 2px solid #ea580c;
+    border-radius: 22px; padding: 22px; text-align: center; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Rapid 3-Minute Check -->
+  <section id="rapid">
+    <div class="coach">
+      <div class="coach-av">🏆</div>
+      <div class="coach-txt">
+        <b>অধ্যায় ৫ ফাইনাল বোর্ড প্রস্তুতি!</b> অনুশীলনী ৫.১ থেকে ৫.৭ এবং পাঠ্যবইয়ের নমুনা প্রশ্ন—সবকিছু এক জায়গায়। শুরুতেই <b>⚡ ৩-মিনিট বেসিক চেক</b> দিয়ে তোমার ৫টি পাঠের সূত্র ঝালাই করে নাও!
+      </div>
+    </div>
+    <div id="rapidBox"></div>
+  </section>
+
+  <!-- 2. Board Exam Trap-Catcher -->
+  <section>
+    <h2>🛡️ বোর্ড পরীক্ষার ফাঁদ-শিকারি (Trap-Catcher)</h2>
+    <div class="coach">
+      <div class="coach-av">🚨</div>
+      <div class="coach-txt">অধ্যায় ৫-এ ছাত্ররা যে ৫টি ভুলে সবচেয়ে বেশি নম্বর হারায়, তার সাথে সঠিক সমাধান মেলাও!</div>
+    </div>
+    <div id="trapMatch"></div>
+  </section>
+
+  <!-- 3. Verified Solve Problems -->
+  <section>
+    <h2>✍️ চূড়ান্ত গাণিতিক চ্যালেঞ্জ (অনুশীলনী ৫.১–৫.৭)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- 4. Official NCTB MCQs -->
+  <section>
+    <h2>🧠 পাঠ্যবইয়ের অফিশিয়াল MCQ (অনুশীলনী ৫.৭ ও নমুনা প্রশ্ন)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 5. Worked Creative Questions (CQs) -->
+  <section>
+    <h2>📝 বোর্ড স্ট্যান্ডার্ড সৃজনশীল প্রশ্ন (উদা. ৩৭, অনু. ৫.৭ নং ৭–৮ ও নমুনা ৫)</h2>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ১ (পাঠ্যবই উদাহরণ ৩৭, পৃ. ১১৯): <span class="m">x² + 4x = m</span></div>
+      <p><b>ক)</b> <span class="m">m = −4</span> হলে, <span class="m">x</span> এর মান নির্ণয় করো।<br>
+      <b>খ)</b> <span class="m">m = 5</span> হলে, প্রাপ্ত সমীকরণটির নিশ্চায়ক নির্ণয় কর এবং মূলের প্রকৃতি ব্যাখ্যা করো।<br>
+      <b>গ)</b> <span class="m">√(m − 4) + √(m − 10) = 6</span> হলে, <span class="m">x</span> এর মান নির্ণয় করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> <span class="m">x² + 4x = −4 ⇒ (x + 2)² = 0 ⇒ x = −2, −2</span>।</p>
+        <p><b>খ)</b> <span class="m">x² + 4x − 5 = 0</span>। নিশ্চায়ক <span class="m">D = 4² − 4·1·(−5) = 36 &gt; 0</span> এবং পূর্ণবর্গ। তাই মূলদ্বয় <b>বাস্তব, অসমান ও মূলদ</b>।</p>
+        <p><b>গ)</b> <span class="m">√(m − 4) = 6 − √(m − 10)</span> বর্গ করে: <span class="m">m − 4 = 36 − 12√(m−10) + m − 10 ⇒ 12√(m−10) = 30 ⇒ 2√(m−10) = 5 ⇒ 4(m−10) = 25 ⇒ 4m = 65</span>। এবার <span class="m">m = x²+4x</span> বসিয়ে <span class="m">4x² + 16x − 65 = 0 ⇒ (2x + 13)(2x − 5) = 0 ⇒ x = −13/2, 5/2</span> (উভয়ই শুদ্ধি পরীক্ষায় সিদ্ধ!)।</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ২ (অনুশীলনী ৫.৭ নং ৮, পৃ. ১২১): জনাব আশফাক আলীর জমি</div>
+      <p>জনাব আশফাক আলীর আয়তাকার এক খণ্ড জমির ক্ষেত্রফল <span class="m">0.12</span> হেক্টর (<span class="m">1</span> হেক্টর = <span class="m">10,000</span> বর্গমিটার)। জমিটির অর্ধপরিসীমা এর একটি কর্ণ অপেক্ষা <span class="m">20</span> মিটার বেশি। তিনি তাঁর জমি থেকে শ্যাম বাবুর নিকট আয়তাকার এক তৃতীয়াংশ বিক্রি করেন। শ্যাম বাবুর জমির দৈর্ঘ্য, প্রস্থ অপেক্ষা <span class="m">5</span> মিটার বেশি।</p>
+      <p><b>ক)</b> উদ্দীপকের আলোকে দুটি সমীকরণ গঠন করো।<br>
+      <b>খ)</b> আশফাক আলীর জমির দৈর্ঘ্য ও প্রস্থ নির্ণয় করো।<br>
+      <b>গ)</b> শ্যাম বাবুর জমির কর্ণের দৈর্ঘ্য ও পরিসীমা নির্ণয় করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> ক্ষেত্রফল = <span class="m">0.12 × 10000 = 1200</span> বর্গমিটার। ধরি দৈর্ঘ্য <span class="m">x</span> ও প্রস্থ <span class="m">y</span> মিটার। তাহলে (১) <b><span class="m">xy = 1200</span></b> এবং (২) <b><span class="m">x + y = √(x² + y²) + 20</span></b>।</p>
+        <p><b>খ)</b> <span class="m">(x + y − 20)² = x² + y² ⇒ 2xy − 40(x + y) + 400 = 0 ⇒ 2400 + 400 = 40(x + y) ⇒ x + y = 70</span>। আবার <span class="m">(x − y)² = 70² − 4(1200) = 100 ⇒ x − y = 10</span>। অতএব <b>দৈর্ঘ্য = 40 মিটার, প্রস্থ = 30 মিটার</b>!</p>
+        <p><b>গ)</b> শ্যাম বাবুর জমির ক্ষেত্রফল = <span class="m">1200 / 3 = 400</span> বর্গমিটার। ধরি দৈর্ঘ্য <span class="m">p</span>, প্রস্থ <span class="m">q</span>; <span class="m">p − q = 5</span> ও <span class="m">pq = 400</span>।<br>
+        কর্ণ = <span class="m">√(p² + q²) = √((p−q)² + 2pq) = √(25 + 800) = √825 = 5√33 ≈ 28.72</span> মিটার।<br>
+        <span class="m">(p + q)² = (p − q)² + 4pq = 25 + 1600 = 1625 ⇒ p + q = 5√65</span> ⇒ পরিসীমা = <span class="m">2(p + q) = 10√65 ≈ 80.62</span> মিটার!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ৩ (নমুনা প্রশ্ন ৫, পৃ. ১২২): <span class="m">f(x) = x² − 6x + 15</span> এবং <span class="m">g(x) = x² − 6x + 13</span></div>
+      <p><b>ক)</b> <span class="m">f(x) = 7</span> হলে, <span class="m">x</span> এর মান নির্ণয় করো।<br>
+      <b>খ)</b> <span class="m">√f(x) − √g(x) = √10 − √8</span> হলে, সমীকরণটি সমাধান করো।<br>
+      <b>গ)</b> <span class="m">g(x)</span> এর লেখচিত্র অঙ্কন করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> <span class="m">x² − 6x + 15 = 7 ⇒ x² − 6x + 8 = 0 ⇒ (x − 4)(x − 2) = 0 ⇒ x = 2, 4</span>।</p>
+        <p><b>খ)</b> ধরি <span class="m">y = x² − 6x + 13</span>; তাহলে <span class="m">f(x) = y + 2</span>। সমীকরণ: <span class="m">√(y + 2) − √y = √10 − √8</span>। সমাধান করে <span class="m">y = 8 ⇒ x² − 6x + 13 = 8 ⇒ x² − 6x + 5 = 0 ⇒ (x − 1)(x − 5) = 0 ⇒ x = 1, 5</span> (শুদ্ধি পরীক্ষায় উভয়ই সিদ্ধ!)।</p>
+        <p><b>গ)</b> <span class="m">y = x² − 6x + 13 = (x − 3)² + 4</span>। শীর্ষবিন্দু <span class="m">(3, 4)</span> এবং ঊর্ধ্বমুখী (∪) পরাবৃত্ত! বিন্দুসমূহ: <span class="m">(0,13), (1,8), (2,5), (3,4), (4,5), (5,8), (6,13)</span>।</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. 12 Interactive Flashcards -->
+  <section>
+    <h2>🃏 ১২টি দ্রুত রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <!-- 7. Bridge & Certificate -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অধ্যায় ৫ → উচ্চতর গণিত ২য় পত্র (বহুপদী সমীকরণ)</summary>
+      <div class="bridge-body">
+        <p>একাদশ–দ্বাদশ শ্রেণির <b>বহুপদী ও বহুপদী সমীকরণ</b> অধ্যায়ে তুমি এই নিশ্চায়ক <span class="m">D</span> দিয়েই মূলের জটিল/বাস্তব প্রকৃতি, মূলদ্বয়ের প্রতিসম ফাংশন এবং নতুন সমীকরণ গঠন শিখবে! পাশাপাশি <b>কণিক (Conics)</b> অধ্যায়ে এই পরাবৃত্ত, বৃত্ত ও অধিবৃত্তের জ্যামিতিক সমীকরণ নিয়ে গভীর কাজ করবে!</p>
+      </div>
+    </details>
+
+    <div class="cert-box">
+      <h3>🏅 অধ্যায় ৫ সমীকরণ মাস্টার সার্টিফিকেট</h3>
+      <p>তুমি দ্বিঘাত সূত্র, অবান্তর মূল, সূচকীয় সমীকরণ, দুই চলকের জোট ও লেখচিত্র—সব ৫টি স্তম্ভ জয় করেছ!</p>
+      <button class="btn" id="certBtn" type="button">🎖️ অধ্যায় ৫ সার্টিফিকেট সংগ্রহ করো (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l6',
+  title: 'অনুশীলনী ৫.১–৫.৭ ও বোর্ড সৃজনশীল',
+  tag: 'অধ্যায় ৫ প্র্যাকটিস',
+  color: '#ea580c',
+  maxStars: 4,
+  next: 'index.html'
+});
+
+/* 1. Rapid 3-Min Check */
+L.rapidCheck('#rapidBox', [
+  '<b>দ্বিঘাত সূত্র:</b> <span class="m">ax² + bx + c = 0 (a ≠ 0)</span> ⇒ <span class="m">x = (−b ± √(b² − 4ac)) / 2a</span>।',
+  '<b>নিশ্চায়ক <span class="m">D = b² − 4ac</span>:</b> <span class="m">D &gt; 0</span> পূর্ণবর্গ → মূলদ; অপূর্ণবর্গ → অমূলদ; <span class="m">D = 0</span> → সমান; <span class="m">D &lt; 0</span> → অবাস্তব!',
+  '<b>বর্গমূল সমীকরণ (৫.২):</b> বর্গ করলে <b>অবান্তর মূল</b> আসতে পারে; তাই <b>শুদ্ধি পরীক্ষা</b> বাধ্যতামূলক!',
+  '<b>সূচক সমীকরণ (৫.৩):</b> <span class="m">aˣ = aᵐ ⟺ x = m</span> (<span class="m">a &gt; 0, a ≠ 1</span>); <span class="m">p = aˣ</span> ধরলে <b><span class="m">p &gt; 0</span></b>!',
+  '<b>দুই চলকের জোট (৫.৪–৫.৬):</b> <span class="m">x² + y²</span> ও <span class="m">xy</span> থাকলে <span class="m">(x ± y)²</span>; বাস্তব দৈর্ঘ্যে ঋণাত্মক মূল বর্জনীয়!',
+  '<b>লেখচিত্রে সমাধান (৫.৭):</b> <span class="m">y = ax² + bx + c</span>-এর <b>X-অক্ষ ছেদবিন্দুর ভুজ</b>-ই মূল; শীর্ষ <span class="m">x = −b/(2a)</span>।'
+], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ৫ সমীকরণ');
+
+/* 2. Trap-Catcher Match */
+L.match('#trapMatch', [
+  ['3 − 4x − x² = 0 এ a, b, c নেওয়া', 'চিহ্নসহ a = −1, b = −4, c = 3'],
+  ['বর্গমূল সমীকরণে বর্গ করে মূল পাওয়া', 'শুদ্ধি পরীক্ষা করে অবান্তর মূল বাদ'],
+  ['3ˣ = −22 পাওয়া', 'বাতিল! কারণ aˣ > 0 সর্বদা'],
+  ['আয়তক্ষেত্রের দৈর্ঘ্য x = −40', 'বর্জনীয়! দৈর্ঘ্য ঋণাত্মক হয় না'],
+  ['গ্রাফে (2,0) বিন্দুতে স্পর্শ', 'দুটি সমান মূল: x = 2, 2']
+], 'l6-match', 'বোর্ড ফাঁদ-শিকারি');
+
+/* 3. Final Solve Challenge (Verified Textbook Answers) */
+L.solve('#solveBox', [
+  {
+    q: '১। 3x² + 7x + 1 = 0 সমীকরণটির নিশ্চায়ক D এর মান কত? (অনু. ৫.১ নং ৫)',
+    ans: 37,
+    hint: 'a = 3, b = 7, c = 1 ⇒ D = 7² − 4·3·1।',
+    exp: 'D = 49 − 12 = 37 (অপূর্ণবর্গ, তাই মূলদ্বয় অমূলদ: (−7 ± √37)/6)।'
+  },
+  {
+    q: '২। √(11x − 6) = √(4x + 5) + √(x − 1) সমীকরণের বৈধ মূল x = কত? (অনু. ৫.২ নং ৫)',
+    ans: 5,
+    hint: 'x = 5 বসিয়ে দেখো: √49 = √25 + √4 ⇒ 7 = 5 + 2!',
+    exp: 'নির্ণেয় সমাধান x = 5।'
+  },
+  {
+    q: '৩। 3^(x+2) = 81 এবং 2^(x−4) = 4a^(x−6) থেকে প্রাপ্ত দুটি x-মানের যোগফল কত? (অনু. ৫.৩ নং ১ ও ৩)',
+    ans: 8,
+    hint: 'প্রথমটি থেকে x = 2 এবং দ্বিতীয়টি থেকে x = 6; যোগ করো!',
+    exp: '2 + 6 = 8।'
+  },
+  {
+    q: '৪। ঘড়ির ঘণ্টা ও মিনিটের কাঁটা ১২ ঘণ্টায় কতবার পরস্পর ঠিক বিপরীত দিকে বসে? (অনু. ৫.৭ নং ১১)',
+    ans: 11,
+    hint: 'পাঠ্যবইয়ের উত্তরমালা (পৃ. ৩২০) মনে করো: প্রতি ৬৫(৫/১১) মিনিটে ১ বার!',
+    exp: '১২ ঘণ্টায় ঠিক 11 বার বিপরীত দিকে (এবং 22 বার লম্বালম্বি) বসে!'
+  }
+], 'solve', 'অধ্যায় ৫ ফাইনাল সল্ভ');
+
+/* 4. Official NCTB MCQs */
+L.quiz('#quizBox', [
+  [
+    'একটি সংখ্যা ও ঐ সংখ্যার গুণাত্মক বিপরীত সংখ্যার সমষ্টি 6। সম্ভাব্য সমীকরণ: (i) x + 1/x = 6  (ii) x² + 1 = 6x  (iii) x² − 6x − 1 = 0। কোনটি সঠিক? (অনু. ৫.৭ নং ৪)',
+    ['i ও ii', 'i ও iii', 'ii ও iii', 'i, ii ও iii'],
+    'x + 1/x = 6 ⇒ x² + 1 = 6x ⇒ x² − 6x + 1 = 0 (তাই iii ভুল, i ও ii সঠিক)।',
+    'x² + 1 = 6x থেকে 6x বামে আনলে +1-এর চিহ্ন কি বদলাবে?'
+  ],
+  [
+    'একটি সংখ্যা ও তার গুণাত্মক বিপরীত সংখ্যার সমষ্টি 2 হলে: (i) x + 1/x = 2  (ii) x² + 2x = 1  (iii) x − 1/x = 0। কোনটি সঠিক? (নমুনা MCQ ২)',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'x + 1/x = 2 ⇒ (x − 1)² = 0 ⇒ x = 1। তাই x − 1/x = 1 − 1 = 0 (i ও iii সঠিক, ii ভুল)!',
+    'x = 1 বসিয়ে তিনটি বিবৃতি যাচাই করো!'
+  ],
+  [
+    'x² − x − 11 = 0 সমীকরণটির মূলদ্বয়ের প্রকৃতি কী? (নমুনা প্রশ্ন ৬খ)',
+    ['বাস্তব, অসমান ও অমূলদ', 'বাস্তব, অসমান ও মূলদ', 'বাস্তব ও সমান', 'বাস্তব মূল নেই'],
+    'D = (−1)² − 4(1)(−11) = 1 + 44 = 45 > 0 কিন্তু পূর্ণবর্গ নয় ⇒ বাস্তব, অসমান ও অমূলদ।',
+    'D = 45 কি পূর্ণবর্গ সংখ্যা?'
+  ],
+  [
+    'পাঁচটি ক্রমিক পূর্ণসংখ্যার অঙ্কগুলোর যোগফলকে পরবর্তী পাঁচটির যোগফল দিয়ে গুণ করলে কি 120635 হতে পারে? (অনু. ৫.৭ নং ৯)',
+    ['অসম্ভব, কারণ উভয় যোগফল ৫-এর গুণিতক হলে গুণফল ২৫-এর গুণিতক হতে হবে', 'হ্যাঁ, সম্ভব', 'শুধু ঋণাত্মক হলে সম্ভব', 'নির্ণয় করা যায় না'],
+    'পাঠ্যবই উত্তরমালা (পৃ. ৩১৯): উভয় সংখ্যা ৫-এর গুণিতক হবে; কিন্তু 120635 সংখ্যাটি 25 দ্বারা বিভাজ্য নয় (শেষ দুই অঙ্ক 35)!',
+    'দুটো ৫-এর গুণিতক গুণ করলে ফলাফল কী দ্বারা বিভাজ্য হয়?'
+  ],
+  [
+    '16^x = 4^(x+1) এর সমাধান কত? (নমুনা MCQ ১)',
+    ['1', '2', '4', '3'],
+    '4^(2x) = 4^(x+1) ⇒ 2x = x + 1 ⇒ x = 1।',
+    '16 = 4² বসাও!'
+  ]
+], 'quiz', 'বোর্ড MCQ মাস্টার');
+
+/* 5. 12 Flashcards */
+const CARDS = [
+  ['দ্বিঘাত সমীকরণের আদর্শ রূপ কী?', 'ax² + bx + c = 0, যেখানে a, b, c বাস্তব এবং a ≠ 0।'],
+  ['নিশ্চায়ক (Discriminant) কী?', 'D = b² − 4ac; এটি মূলের প্রকৃতি নির্ধারণ করে।'],
+  ['D > 0 ও পূর্ণবর্গ হলে মূল কেমন?', 'বাস্তব, অসমান ও মূলদ।'],
+  ['D = 0 হলে মূলদ্বয় কত?', 'বাস্তব ও সমান: x₁ = x₂ = −b/(2a)।'],
+  ['D < 0 হলে কী ঘটে?', 'বাস্তব মূল নেই (লেখচিত্র X-অক্ষকে ছেদ করে না)।'],
+  ['অবান্তর মূল (Extraneous Root) কী?', 'বর্গ করার পর প্রাপ্ত যে মান মূল সমীকরণকে সিদ্ধ করে না।'],
+  ['বর্গমূল সমীকরণে কী বাধ্যতামূলক?', 'প্রাপ্ত সব মান মূল সমীকরণে বসিয়ে শুদ্ধি পরীক্ষা!'],
+  ['aˣ = aᵐ ⟺ x = m এর শর্ত কী?', 'a > 0 এবং a ≠ 1।'],
+  ['aˣ = bˣ (a ≠ b) হলে x কত?', '(a/b)ˣ = 1 ⇒ x = 0।'],
+  ['p = 3ˣ ধরলে কোন মান বাদ যাবে?', 'p ≤ 0 (শূন্য ও ঋণাত্মক মান), কারণ 3ˣ > 0 সর্বদা!'],
+  ['y = ax² + bx + c এর শীর্ষের ভুজ কত?', 'x = −b/(2a)।'],
+  ['ঘড়ির কাঁটা ১২ ঘণ্টায় কতবার লম্ব হয়?', '22 বার (এবং ঠিক বিপরীতে 11 বার)!']
+];
+const fcGrid = document.getElementById('fcGrid');
+CARDS.forEach(([q, a], i) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="fc-q">${L.BN(i+1)}. ${q}</div><div class="fc-a">💡 ${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+/* 6. Certificate */
+document.getElementById('certBtn').addEventListener('click', () => {
+  L.win('l6-cert', 'অধ্যায় ৫ সমীকরণ চ্যাম্পিয়ন!');
+  L.confetti();
+});
+</script>
+</body>
+</html>

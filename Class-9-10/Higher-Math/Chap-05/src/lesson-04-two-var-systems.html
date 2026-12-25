@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: দুই চলকের দ্বিঘাত ও সূচক সমীকরণ জোট — উচ্চতর গণিত অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .sys-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #fff7ed; color: #c2410c; border-color: #ea580c; }
+
+  .sys-panel {
+    background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 12px 15px;
+    margin-top: 12px; font-size: 15px; line-height: 1.65;
+  }
+  .pt-chip {
+    display: inline-block; margin: 4px 6px 0 0; padding: 4px 11px; border-radius: 999px;
+    background: #f0fdf4; border: 1px solid #86efac; color: #166534; font: 700 13.5px 'Fredoka', sans-serif;
+  }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧭</div>
+      <div class="coach-txt">
+        <b>একসাথে দুটি বক্ররেখার মিলনস্থল!</b> সাধারণ গণিতে দুটি সরলরেখা কেবল ১টি বিন্দুতে ছেদ করত। কিন্তু উচ্চতর গণিতে বৃত্ত (<span class="m">x² + y² = 25</span>) আর অধিবৃত্ত (<span class="m">xy = 12</span>) একসাথে <b>৪টি বিন্দুতে</b> ছেদ করতে পারে! আবার সূচক জোট <span class="m">2ˣ + 3ʸ = 31, 2ˣ − 3ʸ = −23</span> মুহূর্তেই যোগ-বিয়োগে ভেঙে যায়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>ধরো <span class="m">x² + y² = 25</span> এবং <span class="m">xy = 12</span> দেওয়া আছে। সবচেয়ে দ্রুত সমাধানে পৌঁছানোর জন্য নিচের কোন অভেদ জোড়াটি তৈরি করা সবচেয়ে বুদ্ধিমানের কাজ?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">(x + y)² = 25 + 24 = 49 এবং (x − y)² = 25 − 24 = 1</button>
+        <button class="pred-btn" data-ok="0">সরাসরি y = √(25 − x²) বসিয়ে চতুর্ঘাত সমীকরণ বানানো</button>
+        <button class="pred-btn" data-ok="0">দুই সমীকরণ গুণ করে দেওয়া</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive 2-Var System Intersection Visualizer -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: দুই চলকের জোট ও ছেদবিন্দু রাডার</h2>
+    <div id="mission4"></div>
+
+    <div class="sys-bar" id="sysBar">
+      <button class="sbtn on" data-k="circ">অনু. ৫.৪: x²+y²=25, xy=12 (৪ ছেদবিন্দু!)</button>
+      <button class="sbtn" data-k="rect">উদা. ২৫: xy=600, 2y=x+10 (আয়তক্ষেত্র)</button>
+      <button class="sbtn" data-k="exp1">অনু. ৫.৬ (১): 2ˣ+3ʸ=31, 2ˣ−3ʸ=−23</button>
+      <button class="sbtn" data-k="exp2">অনু. ৫.৬ (৩): 3ˣ·9ʸ=81, 2x−y=8</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="sysSvg" viewBox="0 0 640 300" width="100%" aria-label="দুই চলকের সমীকরণ জোট ভিজ্যুয়ালাইজার">
+        <rect x="0" y="0" width="640" height="300" rx="16" fill="#fffaf5"/>
+        <g id="sysLayer"></g>
+        <g id="sysFx"></g>
+      </svg>
+    </div>
+
+    <div class="sys-panel" id="sysPanel"></div>
+  </section>
+
+  <!-- 3. Core Strategies, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 অনুশীলনী ৫.৪, ৫.৫ ও ৫.৬-এর ৪ সুপার-কৌশল</h2>
+    <div class="card">
+      <p><b>১. সমমাত্রিক ও প্রতিসম জোট (অনু. ৫.৪):</b> <span class="m">x² + y²</span> ও <span class="m">xy</span> থাকলে <b><span class="m">(x ± y)²</span></b> বানাও। আবার <span class="m">x² = 3x + 6y</span> ও <span class="m">xy = 5x + 4y</span> হলে বিয়োগ করে <b><span class="m">(x − y)</span></b> কমন নাও (উদা. ২০)!</p>
+      <p><b>২. বাস্তব সমস্যা — আয়তক্ষেত্র ও দুই অঙ্কের সংখ্যা (অনু. ৫.৫):</b> দৈর্ঘ্য/প্রস্থ কখনো <b>ঋণাত্মক হতে পারে না</b> (তাই ঋণাত্মক মূল বর্জনীয়!)। দুই অঙ্কের সংখ্যা = <b><span class="m">10x + y</span></b>, অঙ্ক বিনিময় করলে <b><span class="m">10y + x</span></b>!</p>
+      <p><b>৩. সূচক জোট (অনু. ৫.৬):</b> <span class="m">2ˣ</span> ও <span class="m">3ʸ</span>-কে আলাদা চলক (<span class="m">u, v</span>) ধরে অপনয়ন করো, অথবা একই ভিত্তি করে ঘাতগুলো থেকে রৈখিক জোট (<span class="m">x + 2y = 4, 2x − y = 8</span>) বানাও!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>জোট-সমাধান মন্ত্র:</b><br>
+      <i>"<b>x² + y²</b> আর <b>xy</b> পেলে—<b>(x±y)²</b> বানাও ছন্দে,<br>
+      দৈর্ঘ্য-প্রস্থে <b>মাইনাস</b> এলে—বাদ দিয়ে দাও আনন্দে!<br>
+      সূচক জোটে <b>ভিত্তি সমান</b>—রৈখিক জোট আসে বগলে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ১</div>
+        <div class="f-q">x + 1/y = 3/2 এবং y + 1/x = 3 হলে xy + 1 কত? (উদা. ১৯)</div>
+        <div class="f-a">প্রথমটি থেকে <span class="m">xy + 1 = (3/2)y</span>, দ্বিতীয়টি থেকে <span class="m">xy + 1 = 3x</span> ⇒ <span class="m">y = 2x</span>! বসিয়ে <span class="m">(1, 2)</span> ও <span class="m">(1/2, 1)</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ২</div>
+        <div class="f-q">2ˣ·3ʸ = 18 ও 2²ˣ·3ʸ = 36 হলে ভাগ করলে কী হয়? (অনু. ৫.৬ নং ৪)</div>
+        <div class="f-a">দ্বিতীয়টিকে প্রথমটি দিয়ে ভাগ করলে <span class="m">3ʸ</span> কেটে যায়: <b><span class="m">2ˣ = 36/18 = 2 ⇒ x = 1</span></b>! তারপর <span class="m">3ʸ = 9 ⇒ y = 2</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ৩</div>
+        <div class="f-q">আয়তক্ষেত্রের কর্ণ ও অর্ধপরিসীমার সম্পর্ক কী? (অনু. ৫.৫ নং ১০)</div>
+        <div class="f-a">অর্ধপরিসীমা = <span class="m">x + y</span>, কর্ণ = <span class="m">√(x² + y²)</span> এবং ক্ষেত্রফল = <span class="m">xy</span>। মনে রেখো <span class="m">x² + y² = (x + y)² − 2xy</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: কোন জোটের জন্য কোন সেরা কৌশল?</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">সমীকরণ জোটটির চেহারা দেখেই চিনে ফেলো—প্রতিসম অভেদ, সূচক অপনয়ন, নাকি বাস্তব শর্ত প্রয়োগ করতে হবে!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৫.৪, ৫.৫ ও ৫.৬ — উত্তর যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বেজুর উপপাদ্য (Bézout's Theorem)!</summary>
+      <div class="bridge-body">
+        <p>খেয়াল করেছ? দুটি রৈখিক সমীকরণ (ঘাত ১ × ঘাত ১) সর্বোচ্চ <b>১টি</b> বিন্দুতে ছেদ করে; একটি সরলরেখা ও একটি বৃত্ত (ঘাত ১ × ঘাত ২) সর্বোচ্চ <b>২টি</b> বিন্দুতে; আর দুটি দ্বিঘাত সমীকরণ যেমন বৃত্ত <span class="m">x²+y²=25</span> ও অধিবৃত্ত <span class="m">xy=12</span> (ঘাত ২ × ঘাত ২) সর্বোচ্চ <b>২×২ = ৪টি</b> বিন্দুতে ছেদ করে! বীজগাণিতিক জ্যামিতিতে এই দারুণ নিয়মটিই <b>বেজুর উপপাদ্য</b> নামে পরিচিত!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>আয়তক্ষেত্রের ক্ষেত্রফল ৬০০ বর্গমিটার ও <span class="m">2y = x + 10</span> থেকে আমরা <span class="m">x = 30</span> ও <span class="m">x = −40</span> পেলাম। কেন <span class="m">x = −40</span> বাদ দিতে হয় এবং সূচক জোট <span class="m">2ˣ + 3ʸ = 31, 2ˣ − 3ʸ = −23</span> কীভাবে এক ধাপে সমাধান হয়—বন্ধুকে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: দৈর্ঘ্য কখনো ঋণাত্মক হতে পারে না তাই x = −40 বর্জনীয়। আর সূচক জোট দুটি যোগ করলেই 3ʸ কেটে গিয়ে 2·2ˣ = 8 ⇒ x = 2..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'দুই চলকের দ্বিঘাত ও সূচক জোট',
+  tag: 'উচ্চতর গণিত ৫.৪–৫.৬',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-05-graphical-quadratic.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox4');
+const predMsg = document.getElementById('predMsg4');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>চমৎকার বুদ্ধি!</b> <span class="m">x + y = ±7</span> এবং <span class="m">x − y = ±1</span> থেকে সাথে সাথে ৪টি রৈখিক জোড়া তৈরি হয়ে <span class="m">(4,3), (3,4), (−4,−3), (−3,−4)</span> বেরিয়ে আসে!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>সহজ পথটি দেখো:</b> <span class="m">(x ± y)² = x² + y² ± 2xy</span> ব্যবহার করলে চতুর্ঘাত ছাড়াই মাত্র ২ লাইনে ৪টি সমাধান পাওয়া যায়!';
+    }
+  });
+});
+
+/* 2. Interactive 2-Var System Visualizer */
+const miss4 = L.mission('#mission4', [
+  { id: 'circ', text: 'বৃত্ত ও অধিবৃত্তের ৪টি ছেদবিন্দু পর্যবেক্ষণ করো' },
+  { id: 'rect', text: 'আয়তক্ষেত্র বাস্তব সমস্যায় ঋণাত্মক মূল বাতিল হওয়া দেখো' },
+  { id: 'exp',  text: 'কমপক্ষে ১টি দুই চলকের সূচক জোট (অনু. ৫.৬) পরীক্ষা করো' }
+], 'l4-mission', 'জোট রাডার মাস্টারি');
+
+const sysLayer = document.getElementById('sysLayer');
+const sysFx = document.getElementById('sysFx');
+const sysPanel = document.getElementById('sysPanel');
+
+function drawSystem(key) {
+  const OX = 320, OY = 152;
+  let svg = '';
+
+  if (key === 'circ') {
+    const S = 22;
+    const gx = x => OX + x * S;
+    const gy = y => OY - y * S;
+    // Axes
+    svg += `<line x1="60" y1="${OY}" x2="580" y2="${OY}" stroke="#94a3b8" stroke-width="1.5"/>`;
+    svg += `<line x1="${OX}" y1="20" x2="${OX}" y2="280" stroke="#94a3b8" stroke-width="1.5"/>`;
+    // Circle x²+y²=25 (r=5)
+    svg += `<circle cx="${OX}" cy="${OY}" r="${5*S}" fill="none" stroke="#ea580c" stroke-width="3"/>`;
+    // Hyperbola xy = 12 (Q1 and Q3)
+    let p1 = [], p3 = [];
+    for (let x = 2.0; x <= 6.2; x += 0.15) {
+      const y = 12 / x;
+      if (y <= 6) p1.push(`${gx(x).toFixed(1)},${gy(y).toFixed(1)}`);
+      if (y <= 6) p3.push(`${gx(-x).toFixed(1)},${gy(-y).toFixed(1)}`);
+    }
+    svg += `<polyline points="${p1.join(' ')}" fill="none" stroke="#0284c7" stroke-width="3"/>`;
+    svg += `<polyline points="${p3.join(' ')}" fill="none" stroke="#0284c7" stroke-width="3"/>`;
+    // 4 intersection points
+    const pts = [[3,4],[4,3],[-3,-4],[-4,-3]];
+    pts.forEach(([x,y]) => {
+      svg += `<circle cx="${gx(x)}" cy="${gy(y)}" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>`;
+      svg += `<text x="${gx(x)+(x>0?12:-12)}" y="${gy(y)+(y>0?-10:18)}" text-anchor="${x>0?'start':'end'}" font-size="12" font-weight="700" fill="#166534" font-family="Fredoka,sans-serif">(${x},${y})</text>`;
+    });
+    svg += `<rect x="20" y="16" width="165" height="48" rx="10" fill="#fff" stroke="#fed7aa"/>`;
+    svg += `<text x="32" y="36" font-size="12.5" font-weight="700" fill="#ea580c" font-family="Fredoka,sans-serif">● x² + y² = 25 (বৃত্ত)</text>`;
+    svg += `<text x="32" y="54" font-size="12.5" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">● xy = 12 (অধিবৃত্ত)</text>`;
+    sysPanel.innerHTML = `<b>কৌশল:</b> <span class="m">(x+y)² = 25 + 24 = 49 ⇒ x+y = ±7</span> এবং <span class="m">(x−y)² = 25 − 24 = 1 ⇒ x−y = ±1</span>।<br>৪টি সমাধান: <span class="pt-chip">(4, 3)</span><span class="pt-chip">(3, 4)</span><span class="pt-chip">(−4, −3)</span><span class="pt-chip">(−3, −4)</span>`;
+    M.spark(sysFx, gx(4), gy(3), '#16a34a');
+    miss4.hit('circ');
+  } else if (key === 'rect') {
+    svg += `<rect x="110" y="55" width="240" height="160" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>`;
+    svg += `<text x="230" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c" font-family="Fredoka,'Hind Siliguri',sans-serif">দৈর্ঘ্য x = 30 মিটার</text>`;
+    svg += `<text x="364" y="140" font-size="15" font-weight="700" fill="#0284c7" font-family="Fredoka,'Hind Siliguri',sans-serif">প্রস্থ y = 20 মিটার</text>`;
+    svg += `<text x="230" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#166534" font-family="Fredoka,'Hind Siliguri',sans-serif">ক্ষেত্রফল xy = 600 বর্গমি.</text>`;
+    svg += `<text x="230" y="158" text-anchor="middle" font-size="13.5" fill="#475569" font-family="'Hind Siliguri',sans-serif">শর্ত: 2y = x + 10 (2×20 = 30 + 10 ✅)</text>`;
+    svg += `<rect x="110" y="232" width="420" height="44" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>`;
+    svg += `<text x="320" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b" font-family="'Hind Siliguri',sans-serif">দ্বিঘাত x²+10x−1200=0 ⇒ x = 30 ✅  |  x = −40 ❌ (দৈর্ঘ্য ঋণাত্মক নয়!)</text>`;
+    sysPanel.innerHTML = `<b>উদা. ২৫ (পৃ. ১১১):</b> <span class="m">y = (x+10)/2</span> বসিয়ে <span class="m">x(x+10) = 1200 ⇒ (x+40)(x−30) = 0</span>।<br>বৈধ সমাধান: <span class="pt-chip">দৈর্ঘ্য = 30 মিটার</span><span class="pt-chip">প্রস্থ = 20 মিটার</span>`;
+    M.spark(sysFx, 230, 132, '#16a34a');
+    miss4.hit('rect');
+  } else if (key === 'exp1') {
+    svg += `<rect x="35" y="24" width="265" height="82" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>`;
+    svg += `<text x="167" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#9a3412" font-family="Fredoka,sans-serif">(1) 2ˣ + 3ʸ = 31</text>`;
+    svg += `<text x="167" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">(2) 2ˣ − 3ʸ = −23</text>`;
+    svg += `<text x="320" y="72" text-anchor="middle" font-size="24" font-weight="700" fill="#16a34a">⇒</text>`;
+    svg += `<rect x="342" y="24" width="265" height="82" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>`;
+    svg += `<text x="474" y="54" text-anchor="middle" font-size="15.5" font-weight="700" fill="#166534" font-family="Fredoka,'Hind Siliguri',sans-serif">(1)+(2): 2·2ˣ = 8 ⇒ 2ˣ = 4</text>`;
+    svg += `<text x="474" y="82" text-anchor="middle" font-size="15.5" font-weight="700" fill="#166534" font-family="Fredoka,'Hind Siliguri',sans-serif">(1)−(2): 2·3ʸ = 54 ⇒ 3ʸ = 27</text>`;
+    svg += `<rect x="130" y="142" width="380" height="110" rx="18" fill="#fff" stroke="#fdba74" stroke-width="2"/>`;
+    svg += `<text x="320" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">2ˣ = 2²  ⇒  x = 2     |     3ʸ = 3³  ⇒  y = 3</text>`;
+    svg += `<text x="320" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a" font-family="Fredoka,'Hind Siliguri',sans-serif">✅ নির্ণেয় সমাধান: (x, y) = (2, 3)</text>`;
+    sysPanel.innerHTML = `<b>অনু. ৫.৬ নং ১ (উত্তর যাচাইকৃত):</b> <span class="m">2ˣ</span> ও <span class="m">3ʸ</span>-কে সরাসরি অপনয়ন করলে ১ ধাপেই <span class="pt-chip">(x, y) = (2, 3)</span>!`;
+    M.spark(sysFx, 320, 210, '#16a34a');
+    miss4.hit('exp');
+  } else {
+    svg += `<rect x="35" y="24" width="265" height="82" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>`;
+    svg += `<text x="167" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#9a3412" font-family="Fredoka,sans-serif">(1) 3ˣ · 9ʸ = 81</text>`;
+    svg += `<text x="167" y="82" text-anchor="middle" font-size="17" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">(2) 2x − y = 8</text>`;
+    svg += `<text x="320" y="72" text-anchor="middle" font-size="24" font-weight="700" fill="#16a34a">⇒</text>`;
+    svg += `<rect x="342" y="24" width="265" height="82" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>`;
+    svg += `<text x="474" y="54" text-anchor="middle" font-size="15.5" font-weight="700" fill="#166534" font-family="Fredoka,sans-serif">3^(x+2y) = 3⁴ ⇒ x + 2y = 4</text>`;
+    svg += `<text x="474" y="82" text-anchor="middle" font-size="15.5" font-weight="700" fill="#166534" font-family="Fredoka,sans-serif">2x − y = 8 ⇒ 4x − 2y = 16</text>`;
+    svg += `<rect x="130" y="142" width="380" height="110" rx="18" fill="#fff" stroke="#fdba74" stroke-width="2"/>`;
+    svg += `<text x="320" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">যোগ করে: 5x = 20 ⇒ x = 4   |   y = 2(4) − 8 = 0</text>`;
+    svg += `<text x="320" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a" font-family="Fredoka,'Hind Siliguri',sans-serif">✅ নির্ণেয় সমাধান: (x, y) = (4, 0)</text>`;
+    sysPanel.innerHTML = `<b>অনু. ৫.৬ নং ৩ (উত্তর যাচাইকৃত):</b> ভিত্তি 3 মিলিয়ে রৈখিক জোট বানিয়ে পেলাম <span class="pt-chip">(x, y) = (4, 0)</span>!`;
+    M.spark(sysFx, 320, 210, '#16a34a');
+    miss4.hit('exp');
+  }
+  sysLayer.innerHTML = svg;
+}
+
+document.querySelectorAll('#sysBar .sbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#sysBar .sbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.pop();
+    drawSystem(btn.dataset.k);
+  });
+});
+drawSystem('circ');
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'sym', title: '🔄 (x±y)² বা (x−y) কমন (অনু. ৫.৪)' },
+    { id: 'exp', title: '⚡ সূচক ভিত্তি/অপনয়ন (অনু. ৫.৬)' },
+    { id: 'word', title: '📏 ধনাত্মক মান বাছাই (অনু. ৫.৫)' }
+  ],
+  items: [
+    { text: 'x² + y² = 61, xy = −30', bucket: 'sym' },
+    { text: '2ˣ + 3ʸ = 31, 2ˣ − 3ʸ = −23', bucket: 'exp' },
+    { text: 'আয়তক্ষেত্রের ক্ষেত্রফল ৩০০ বর্গমি.', bucket: 'word' },
+    { text: 'x² = 3x + 6y, xy = 5x + 4y', bucket: 'sym' },
+    { text: '2ˣ·3ʸ = 18, 2²ˣ·3ʸ = 36', bucket: 'exp' },
+    { text: 'দুই অঙ্কের সংখ্যা 10x + y', bucket: 'word' }
+  ]
+}, 'l4-sort', 'জোট কৌশল বাছাই');
+
+/* 5. Active Solve (Verified Ex 5.4, 5.5, 5.6) */
+L.solve('#solveBox', [
+  {
+    q: '১। 2ˣ + 3ʸ = 31 এবং 2ˣ − 3ʸ = −23 হলে x + y এর মান কত? (অনু. ৫.৬ নং ১)',
+    ans: 5,
+    hint: 'যোগ করলে 2ˣ = 4 ⇒ x = 2; বিয়োগ করলে 3ʸ = 27 ⇒ y = 3। এবার x + y যোগ করো।',
+    exp: 'x = 2, y = 3 ⇒ x + y = 5।'
+  },
+  {
+    q: '২। 2ˣ · 3ʸ = 18 এবং 2²ˣ · 3ʸ = 36 হলে y এর মান কত? (অনু. ৫.৬ নং ৪)',
+    ans: 2,
+    hint: 'ভাগ করে 2ˣ = 2 ⇒ x = 1; প্রথমটিতে বসিয়ে 2·3ʸ = 18 ⇒ 3ʸ = 9।',
+    exp: '3ʸ = 3² ⇒ y = 2।'
+  },
+  {
+    q: '৩। একটি আয়তক্ষেত্রের ক্ষেত্রফল ৩০০ বর্গমিটার ও অর্ধপরিসীমা কর্ণ অপেক্ষা ১০ মিটার বেশি। দৈর্ঘ্য কত মিটার? (অনু. ৫.৫ নং ১০)',
+    ans: 20,
+    hint: 'xy = 300 এবং x + y − 10 = √(x²+y²)। বর্গ করলে 20(x+y) = 700 ⇒ x+y = 35 ⇒ দৈর্ঘ্য 20, প্রস্থ 15।',
+    exp: 'দৈর্ঘ্য = 20 মিটার, প্রস্থ = 15 মিটার (কর্ণ = 25 মিটার, 20+15 = 35 = 25+10)।'
+  },
+  {
+    q: '৪। দুইটি ধনাত্মক পূর্ণসংখ্যার বর্গের অন্তর 11 এবং গুণফল 30 হলে, সংখ্যা দুইটির বর্গের সমষ্টি কত? (নমুনা MCQ ৩)',
+    ans: 61,
+    hint: '(x²+y²)² = (x²−y²)² + 4(xy)² = 11² + 4·30² = 121 + 3600 = 3721।',
+    exp: '√3721 = 61 (সংখ্যা দুটি 6 ও 5; 36 + 25 = 61)!'
+  }
+], 'solve', 'দুই চলক জোট সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'yˣ = 9, y² = 3ˣ সমীকরণ জোটের একটি সমাধান কোনটি? (অনু. ৫.৭ নং ৩)',
+    ['(−2, 1/3)', '(−3, −3)', '(2, 1/3)', '(−2, 3)'],
+    'x = −2, y = 1/3 বসালে (1/3)⁻² = 9 এবং (1/3)² = 1/9 = 3⁻² — দুটি সমীকরণই সিদ্ধ!',
+    'প্রতিটি অপশন yˣ = 9 ও y² = 3ˣ-এ বসিয়ে যাচাই করো!'
+  ],
+  [
+    '3ˣ · 9ʸ = 81 এবং 2x − y = 8 জোটের সমাধান (x, y) কোনটি? (অনু. ৫.৬ নং ৩)',
+    ['(4, 0)', '(2, 3)', '(3, 3)', '(1, 2)'],
+    '3^(x+2y) = 3⁴ ⇒ x + 2y = 4 এবং 2x − y = 8 সমাধান করে x = 4, y = 0।',
+    '9ʸ = 3^(2y) লিখে ঘাতগুলো সমান করো!'
+  ],
+  [
+    'দুইটি ধনাত্মক পূর্ণসংখ্যার বর্গের অন্তর 11 এবং গুণফল 30 হলে সংখ্যা দুইটি কী কী? (নমুনা MCQ ৪)',
+    ['5 এবং 6', '1 এবং 30', '2 এবং 15', '3 এবং 10'],
+    '6² − 5² = 36 − 25 = 11 এবং 6 × 5 = 30।',
+    'প্রতিটি জোড়ার গুণফল 30; কার বর্গের বিয়োগফল 11?'
+  ],
+  [
+    'aˣ·aʸ⁺¹ = a⁷ এবং a²ʸ·a³ˣ⁺⁵ = a²⁰ (a ≠ 1) হলে (x, y) কত? (অনু. ৫.৬ নং ৫)',
+    ['(3, 3)', '(2, 4)', '(4, 2)', '(1, 5)'],
+    'x + y + 1 = 7 ⇒ x + y = 6 এবং 3x + 2y + 5 = 20 ⇒ 3x + 2y = 15 ⇒ x = 3, y = 3।',
+    'দুটি সমীকরণ থেকে x+y=6 ও 3x+2y=15 গঠন করো।'
+  ]
+], 'quiz', 'জোট সমীকরণ কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l4-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার! বাস্তব শর্ত ও অপনয়ন কৌশল দুটোই তোমার আয়ত্তে।';
+});
+</script>
+</body>
+</html>
