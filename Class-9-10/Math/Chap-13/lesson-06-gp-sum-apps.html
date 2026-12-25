@@ -1944,7 +1944,19 @@ const L = (() => {
 <main>
   <section class="card">
     <h2>১. গুণোত্তর ধারার সমষ্টি বের করার “এক ঘর সরিয়ে বিয়োগ” জাদু!</h2>
+    <div class="coach">
+      <div class="ico">⚡</div>
+      <div><b>মাঝের সব পদ এক টানে উধাও!</b> <span class="m">Sₙ</span>-কে <span class="m">r</span> দিয়ে গুণ করে বিয়োগ করলেই শুধু প্রথম আর শেষ পদ বেঁচে থাকে—সাথে শিখব বোর্ডের সবচেয়ে বড় লগ-ফাঁদ!</div>
+    </div>
     <p>সমান্তর ধারায় গাউস ধারাটিকে <b>উল্টো করে যোগ</b> করেছিলেন। গুণোত্তর ধারায় তার চেয়েও মজার কৌশল আছে: পুরো সমষ্টি <span class="m">Sₙ</span>-কে <span class="m">r</span> দিয়ে গুণ করে এক ঘর ডানে সরিয়ে দাও, তারপর <b>বিয়োগ</b> করো!</p>
+    <div class="callout" id="predBox6">
+      <b>🎯 বোর্ডের সবচেয়ে বড় ফাঁদ (লক হবে!):</b> <span class="m">log 2 + log 4 + log 8 + ...</span> ধারাটি আসলে কোন ধরনের ধারা?
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">সমান্তর ধারা! (কারণ = log 2 + 2 log 2 + 3 log 2 + ...)</button>
+        <button class="pred-btn" data-ok="0">গুণোত্তর ধারা (কারণ 2, 4, 8 দ্বিগুণ হচ্ছে)</button>
+      </div>
+      <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#047857"></p>
+    </div>
     <div class="callout">
       <span class="m">Sₙ = a + ar + ar² + ... + arⁿ⁻¹</span><br>
       <span class="m">r·Sₙ = &nbsp;&nbsp;&nbsp; ar + ar² + ... + arⁿ⁻¹ + arⁿ</span><br>
@@ -1957,11 +1969,12 @@ const L = (() => {
   <section class="card">
     <h2>২. লাইভ ল্যাব: গুণোত্তর সমষ্টির কাটাকাটি ও বৃদ্ধি বনাম অসীম সীমা (পৃ. ২৬১–২৬৩)</h2>
     <p>নিচের ৪টি ক্লাসিক বোর্ড ধারা বেছে নাও এবং পদসংখ্যা <span class="m">n</span> বাড়িয়ে দেখো কীভাবে <span class="m">Sₙ</span> পরিবর্তিত হয়!</p>
+    <div id="l6Mission"></div>
 
     <div class="r-switch" id="gpSumTabs">
       <button class="rbtn on" data-i="0" type="button">🚀 3 + 9 + 27 + ... (r &gt; 1, অনু. ৩)</button>
       <button class="rbtn" data-i="1" type="button">🎯 1 + ½ + ¼ + ⅛ + ... (r &lt; 1 → সীমা 2!)</button>
-      <button class="rbtn" data-i="2" type="button">⚡ 2 − 4 + 8 − 16 + ... (অনু. ১২, Sₙ = −254?)</button>
+      <button class="rbtn" data-i="2" type="button">⚡ 2 − 4 + 8 − 16 + ... (অনু. ৯, S₇ = 86)</button>
       <button class="rbtn" data-i="3" type="button">🔁 1 − 1 + 1 − 1 + ... (অনু. ১৩, জোড়/বিজোড়!)</button>
     </div>
 
@@ -1975,7 +1988,25 @@ const L = (() => {
     </div>
 
     <div class="sum-out" id="sumOut">S₆ = 3(3⁶ − 1)/(3 − 1) = 1092</div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৩টি ধারা পরীক্ষা করে দেখো <span class="m">r &gt; 1</span> বনাম <span class="m">r &lt; 1</span>-এর পার্থক্য ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. মিনি-গেম: গুণোত্তর সমষ্টি ও লগ-ধারার জোড়া মেলাও!</h2>
+    <p>কোন ক্ষেত্রে কোন সূত্র আর কোন উত্তর সঠিক—চটপট মিলিয়ে নাও!</p>
+    <div id="matchBox"></div>
+
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “<span class="m">r</span> বড় হলে <span class="m">rⁿ − 1</span>, ছোট হলে <span class="m">1 − rⁿ</span>—লগ ধারায় পাওয়ার নামে, তাই সমান্তর জান!”</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ১: <span class="m">1 − 1 + 1 − 1 + ...</span>-এর জোড় ও বিজোড় পদের সমষ্টি কত?</div>
+        <div class="back"><b>জোড় সংখ্যক পদের (<span class="m">2n</span> বা <span class="m">2n+2</span>) সমষ্টি = <span class="m">0</span></b> · আর <b>বিজোড় সংখ্যক পদের (<span class="m">2n+1</span>) সমষ্টি = <span class="m">1</span></b>!</div>
+      </div>
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">r = 1</span> হলে কি <span class="m">a(rⁿ−1)/(r−1)</span> সূত্র বসানো যাবে?</div>
+        <div class="back"><b>না!</b> তখন হর <span class="m">r − 1 = 0</span> হয়ে যায়! <span class="m">r = 1</span> হলে সব পদ সমান (<span class="m">a + a + ... + a</span>), তাই সরাসরি <b><span class="m">Sₙ = n·a</span></b>!</div>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -2010,7 +2041,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অসীম গুণোত্তর ধারার সমষ্টি <span class="m">S∞ = a / (1 − r)</span></summary>
-      <p>উচ্চতর গণিতে দেখবে: যখন <span class="m">|r| &lt; 1</span> (যেমন <span class="m">r = 1/2</span>), তখন <span class="m">n</span> অসীমের দিকে গেলে <span class="m">rⁿ → 0</span> হয়ে যায়! ফলে <span class="m">Sₙ = a(1 − rⁿ)/(1 − r)</span> স্থির হয়ে যায় <b><span class="m">S∞ = a / (1 − r)</span></b>-এ! যেমন <span class="m">1 + ½ + ¼ + ⅛ + ... = 1 / (1 − ½) = <b>2</b></span>! এটাই জেনোর প্যারাডক্সের সমাধান!</p>
+      <div class="bridge-body">
+        <p>উচ্চতর গণিতে দেখবে: যখন <span class="m">|r| &lt; 1</span> (যেমন <span class="m">r = 1/2</span>), তখন <span class="m">n</span> অসীমের দিকে গেলে <span class="m">rⁿ → 0</span> হয়ে যায়! ফলে <span class="m">Sₙ = a(1 − rⁿ)/(1 − r)</span> স্থির হয়ে যায় <b><span class="m">S∞ = a / (1 − r)</span></b>-এ! যেমন <span class="m">1 + ½ + ¼ + ⅛ + ... = 1 / (1 − ½) = <b>2</b></span>! এটাই জেনোর প্যারাডক্সের সমাধান!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2018,9 +2051,14 @@ const L = (() => {
       <p>তোমার বন্ধু বলল: “<span class="m">log 2 + log 4 + log 8 + ...</span> ধারাটিতে <span class="m">2, 4, 8</span> দ্বিগুণ হচ্ছে, তাই এটি গুণোত্তর ধারা!” তুমি তাকে কীভাবে শুধরে দেবে?</p>
       <textarea id="teachIn" rows="2" placeholder="যেমন: log 4 = log(2²) = 2 log 2, আর log 8 = 3 log 2; তাই পরপর পদের পার্থক্য সমান (log 2)..."></textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো ও তারা জিতো</button>
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:16px">
+      <div class="ico">🏆</div>
+      <div><b>অধ্যায় ১৩-এর সব ৬টি কনসেপ্ট পাঠ শেষ!</b> এবার পাঠ ৭-এ <b>৩-মিনিট বেসিক চেক, বোর্ড ফাঁদ ধরার গেম ও সৃজনশীল</b> দিয়ে সসীম ধারায় ১০/১০ পাকা করো!</div>
     </div>
   </section>
 </main>
@@ -2031,14 +2069,31 @@ L.init({
   title: 'গুণোত্তর ধারার সমষ্টি, লগ ধারা ও বাস্তব প্রয়োগ',
   tag: 'অধ্যায় ১৩ · পাঠ ৬',
   color: '#059669',
-  maxStars: 4,
+  maxStars: 5,
   prev: { href: 'lesson-05-gp-nth-term.html', label: 'পাঠ ৫: গুণোত্তর ধারা ও n-তম পদ' },
   next: { href: 'lesson-07-practice.html', label: 'পাঠ ৭: অনুশীলনী ও বোর্ড সৃজনশীল' }
 });
 
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox6 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ দারুণ ফাঁদ ধরেছ! log 4 = 2 log 2 এবং log 8 = 3 log 2 — পরপর পদের পার্থক্য ধ্রুবক (log 2), তাই এটি সমান্তর ধারা!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 এটাই বোর্ডের সবচেয়ে বড় ফাঁদ! log 4 = log(2²) = 2 log 2 এবং log 8 = 3 log 2 ⇒ এটি সমান্তর ধারা (d = log 2)!';
+      L.bad();
+    }
+  };
+});
+
 const svg = L.$('#sumSvg');
 const slN = L.$('#slN'), vN = L.$('#vN');
-const sumOut = L.$('#sumOut'), hintEl = L.$('#labHint');
+const sumOut = L.$('#sumOut');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2046,6 +2101,17 @@ function el(tag, attrs, parent){
   if (parent) parent.appendChild(n);
   return n;
 }
+
+const m6 = L.mission(L.$('#l6Mission'), {
+  title: '🎯 ল্যাব মিশন: তিনটি ভিন্ন গুণোত্তর সমষ্টির আচরণ দেখো',
+  key: 'l6-mission',
+  starLabel: 'গুণোত্তর সমষ্টি ল্যাব মিশন',
+  goals: [
+    '“🎯 1 + ½ + ¼ + ⅛” ট্যাবে অসীম সীমা S∞ = 2 পর্যবেক্ষণ করো',
+    '“🔁 1 − 1 + 1 − 1” ট্যাবে জোড় ও বিজোড় পদের সমষ্টি দেখো',
+    'স্লাইডার n সরিয়ে পদসংখ্যার সাথে সমষ্টির পরিবর্তন যাচাই করো'
+  ]
+});
 
 const SERIES = [
   { name: '3 + 9 + 27 + ...', a: 3, r: 3, note: 'r = 3 > 1 → সমষ্টি বিস্ফোরকের মতো বাড়ে! সূত্র: a(rⁿ − 1)/(r − 1)' },
@@ -2055,7 +2121,6 @@ const SERIES = [
 ];
 
 let cur = 0;
-const seen = new Set([0]);
 
 function fmt(v){
   if (Math.abs(v - Math.round(v)) < 1e-6) return String(Math.round(v));
@@ -2128,17 +2193,25 @@ L.$('#gpSumTabs').addEventListener('click', e => {
   L.$('#gpSumTabs').querySelectorAll('.rbtn').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
   cur = +b.dataset.i;
-  seen.add(cur);
   L.pop();
   drawSum();
   M.spark(svg, 340, 120, { color: '#059669', count: 8 });
-  if (seen.size >= 3) {
-    L.star('lab', 'গুণোত্তর ধারার সমষ্টি আচরণ আয়ত্ত!');
-    hintEl.textContent = '★ চমৎকার! তুমি সব ধরনের গুণোত্তর ধারার সমষ্টি বিশ্লেষণ করেছ!';
-  }
+  if (cur === 1) m6.hit(0);
+  if (cur === 3) m6.hit(1);
 });
-slN.addEventListener('input', drawSum);
+slN.addEventListener('input', () => { drawSum(); m6.hit(2); });
 drawSum();
+
+L.match(L.$('#matchBox'), {
+  key: 'l6-match',
+  starLabel: 'গুণোত্তর সমষ্টি ও লগ ম্যাচ',
+  pairs: [
+    ['r > 1 হলে গুণোত্তর সমষ্টি Sₙ', 'a(rⁿ − 1) / (r − 1)'],
+    ['r < 1 হলে গুণোত্তর সমষ্টি Sₙ', 'a(1 − rⁿ) / (1 − r)'],
+    ['1 − 1 + 1 − 1 + ... এর (2n+2) পদের সমষ্টি', '0 (জোড় পদসংখ্যা!)'],
+    ['log 2 + log 4 + log 8 + ... এর প্রথম ১০ পদের সমষ্টি', '55 log 2 (সমান্তর ধারা!)']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2148,7 +2221,7 @@ L.solve(L.$('#solveBox'), [
     exp: 'S₇ = 2 × 129 / 3 = 2 × 43 = 86।'
   },
   {
-    q: '<b>২.</b> <span class="m">2 − 4 + 8 − 16 + ...</span> ধারাটির প্রথম <span class="m">n</span> সংখ্যক পদের সমষ্টি <span class="m">86</span>? না, প্রশ্ন ১২: <span class="m">2 − 4 + 8 − 16 + ...</span>-এর প্রথম <span class="m">n</span> পদের সমষ্টি <span class="m">−254</span>? না, বইয়ের অনু. ১৩.২ প্রশ্ন ১২: <span class="m">2 − 4 + 8 − 16 + ...</span>-এর প্রথম <span class="m">n</span> পদের সমষ্টি <span class="m">254</span> হলে (<span class="m">a = 2, r = 2</span> এর <span class="m">2+4+8+...</span>) <span class="m">n</span> = কত?',
+    q: '<b>২.</b> <span class="m">2 + 4 + 8 + 16 + ...</span> ধারাটির প্রথম <span class="m">n</span> সংখ্যক পদের সমষ্টি <span class="m">254</span> হলে <span class="m">n</span>-এর মান কত? (অনু. ১৩.২ প্রশ্ন ১২)',
     ans: 7,
     hint: '2(2ⁿ − 1)/(2 − 1) = 254 ⇒ 2ⁿ − 1 = 127 ⇒ 2ⁿ = 128 = 2⁷।',
     exp: '2ⁿ = 128 = 2⁷ ⇒ n = 7!'
@@ -2191,8 +2264,7 @@ L.$('#teachBtn').addEventListener('click', () => {
     return;
   }
   out.innerHTML = '🌟 চমৎকার! <span class="m">log 2 + log 2² + log 2³ + ... = log 2 + 2 log 2 + 3 log 2 + ...</span> — প্রতিটি পরপর পদের পার্থক্য ধ্রুবক <span class="m">log 2</span>, তাই এটি খাঁটি <b>সমান্তর ধারা</b>!';
-  L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l6-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>

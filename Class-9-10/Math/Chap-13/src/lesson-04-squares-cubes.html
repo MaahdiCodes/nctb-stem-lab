@@ -33,18 +33,30 @@
 <main>
   <section class="card">
     <h2>১. গণিতের সবচেয়ে বিস্ময়কর সমতা: <span class="m">1³ + 2³ + 3³ + ... + n³ = (1 + 2 + ... + n)²</span>!</h2>
+    <div class="coach">
+      <div class="ico">🧊</div>
+      <div><b>ঘনের যোগফল = স্বাভাবিক যোগফলের বর্গ!</b> কাকতালীয় নয়—নিচের রঙিন L-ব্যান্ড ল্যাবে নিজেই দেখবে কেন <span class="m">1³+2³+...+n³</span> সবসময় একটি নিখুঁত বর্গক্ষেত্র তৈরি করে!</div>
+    </div>
     <p>একটু থেমে পরখ করে দেখো তো!</p>
     <ul>
       <li><span class="m">n = 2</span>: <span class="m">1³ + 2³ = 1 + 8 = <b>9</b></span>, আর <span class="m">(1 + 2)² = 3² = <b>9</b></span>!</li>
       <li><span class="m">n = 3</span>: <span class="m">1³ + 2³ + 3³ = 1 + 8 + 27 = <b>36</b></span>, আর <span class="m">(1 + 2 + 3)² = 6² = <b>36</b></span>!</li>
       <li><span class="m">n = 4</span>: <span class="m">1³ + 2³ + 3³ + 4³ = 1 + 8 + 27 + 64 = <b>100</b></span>, আর <span class="m">(1 + 2 + 3 + 4)² = 10² = <b>100</b></span>!</li>
     </ul>
-    <p>এটা কি কাকতালীয়? একদমই না! নিচের ল্যাবে দেখো কীভাবে <span class="m">k³</span>-এর প্রতিটি ঘনবস্তুকে ঠিক <span class="m">k</span>টি <span class="m">(k × k)</span> বর্গে ভেঙে একটি নিখুঁত বড় বর্গক্ষেত্রে সাজানো যায়!</p>
+    <div class="callout" id="predBox4">
+      <b>🎯 চটপট অনুমান করো (লক হবে!):</b> প্রথম <span class="m">5</span>টি স্বাভাবিক সংখ্যার সমষ্টি <span class="m">1 + 2 + 3 + 4 + 5 = 15</span> হলে, <span class="m">1³ + 2³ + 3³ + 4³ + 5³</span>-এর মান কত হবে?
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">225 (কারণ 15² = 225!)</button>
+        <button class="pred-btn" data-ok="0">125 (5³)</button>
+      </div>
+      <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#047857"></p>
+    </div>
   </section>
 
   <section class="card">
     <h2>২. লাইভ ল্যাব: বর্গ ও ঘনের জ্যামিতিক প্রমাণ (পৃ. ২৫৭–২৫৮)</h2>
     <p>স্লাইডার ঘুরিয়ে <span class="m">n</span> বদলাও (<span class="m">n = 1</span> থেকে <span class="m">6</span>) এবং <b>ঘনের সমষ্টি (<span class="m">Σr³</span>)</b> বনাম <b>বর্গের সমষ্টি (<span class="m">Σr²</span>)</b> দৃশ্য দেখো!</p>
+    <div id="l4Mission"></div>
 
     <div class="mode-row" id="visMode">
       <button class="mode-btn on" data-m="cube" type="button">🧊 ঘনের বর্গক্ষেত্র জাদু: Σr³ = (Σr)²</button>
@@ -78,7 +90,25 @@
         <div class="fml">{n(n + 1) / 2}² = (Σr)²</div>
       </div>
     </div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">দুটি মোডই দেখো এবং n বদলে ধাপে ধাপে অ্যানিমেশন চালাও ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. মিনি-গেম: বর্গ ও ঘনের সূত্র জোড়া মেলাও!</h2>
+    <p>স্বাভাবিক সংখ্যা, বর্গ ও ঘনের সমষ্টি সূত্রগুলো সঠিক মানের সাথে মিলিয়ে ফেলো!</p>
+    <div id="matchBox"></div>
+
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “বর্গে নিচে ৬ থাকে—<span class="m">n(n+1)(2n+1)/6</span>; আর ঘনের যোগফল মানেই স্বাভাবিক যোগফলের বর্গ নির্ভুল!”</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ১: মাঝখান থেকে বর্গের ধারা (যেমন <span class="m">8²+...+15²</span>) কীভাবে যোগ করবে?</div>
+        <div class="back"><b>বিয়োগ কৌশল:</b> <span class="m">(1² + ... + 15²) − (1² + ... + 7²)</span> = <span class="m">1240 − 140 = <b>1100</b></span>! (খেয়াল রেখো: <span class="m">8</span> নয়, আগের সংখ্যা <span class="m">7</span> পর্যন্ত বিয়োগ করবে!)</div>
+      </div>
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">Σr³ = 441</span> হলে <span class="m">Σr</span> কত?</div>
+        <div class="back"><b><span class="m">√441 = 21</span>!</b> (কারণ <span class="m">Σr³ = (Σr)²</span>; আর <span class="m">n(n+1)/2 = 21 ⇒ n = 6</span>!)</div>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -114,7 +144,9 @@
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: Faulhaber's Formula ও নিকোমাকাসের উপপাদ্য</summary>
-      <p><span class="m">Σr³ = (Σr)²</span> সূত্রটিকে বলা হয় <b>নিকোমাকাসের উপপাদ্য (Nicomachus's Theorem)</b>, যা প্রায় ২,০০০ বছর আগে আবিষ্কৃত! আর যেকোনো ঘাত <span class="m">p</span>-এর জন্য <span class="m">Σ rᵖ</span> বের করার সাধারণ সূত্র হলো <b>Faulhaber's Formula</b> (বার্নোলি সংখ্যা ব্যবহার করে)। যেমন <span class="m">Σ r⁴ = n(n+1)(2n+1)(3n²+3n−1)/30</span>!</p>
+      <div class="bridge-body">
+        <p><span class="m">Σr³ = (Σr)²</span> সূত্রটিকে বলা হয় <b>নিকোমাকাসের উপপাদ্য (Nicomachus's Theorem)</b>, যা প্রায় ২,০০০ বছর আগে আবিষ্কৃত! আর যেকোনো ঘাত <span class="m">p</span>-এর জন্য <span class="m">Σ rᵖ</span> বের করার সাধারণ সূত্র হলো <b>Faulhaber's Formula</b> (বার্নোলি সংখ্যা ব্যবহার করে)। যেমন <span class="m">Σ r⁴ = n(n+1)(2n+1)(3n²+3n−1)/30</span>!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -122,9 +154,14 @@
       <p>কোনো অঙ্কে যদি দেওয়া থাকে <span class="m">1³ + 2³ + ... + n³ = 225</span>, তাহলে <span class="m">n</span> না বের করেই এক সেকেন্ডে <span class="m">1 + 2 + ... + n</span> কত বলবে? কীভাবে?</p>
       <textarea id="teachIn" rows="2" placeholder="যেমন: ঘনের সমষ্টি = (স্বাভাবিক সমষ্টি)², তাই শুধু 225-এর বর্গমূল 15 নিলেই..."></textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো ও তারা জিতো</button>
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:16px">
+      <div class="ico">🚀</div>
+      <div><b>বর্গ ও ঘনের সমষ্টিও পকেটে!</b> এবার পাঠ ৫ থেকে শুরু হচ্ছে <b>গুণোত্তর ধারা (GP)</b>—দাবার বোর্ডে ধানের দানার সূচকীয় রকেট-বৃদ্ধি!</div>
     </div>
   </section>
 </main>
@@ -135,15 +172,31 @@ L.init({
   title: 'স্বাভাবিক সংখ্যার বর্গ ও ঘনের সমষ্টি',
   tag: 'অধ্যায় ১৩ · পাঠ ৪',
   color: '#059669',
-  maxStars: 4,
+  maxStars: 5,
   prev: { href: 'lesson-03-ap-board-problems.html', label: 'পাঠ ৩: বিশেষ সমস্যা ও অনু. ১৩.১' },
   next: { href: 'lesson-05-gp-nth-term.html', label: 'পাঠ ৫: গুণোত্তর ধারা ও n-তম পদ' }
+});
+
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox4 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম ঠিক! 1+8+27+64+125 = 225 = 15² = (1+2+3+4+5)²!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 125 হলো শুধু 5³! প্রথম ৫টি ঘনের সমষ্টি হলো (1+2+3+4+5)² = 15² = 225!';
+      L.bad();
+    }
+  };
 });
 
 const svg = L.$('#powSvg');
 const slN = L.$('#slN'), vN = L.$('#vN');
 const oS1 = L.$('#oS1'), oS2 = L.$('#oS2'), oS3 = L.$('#oS3');
-const hintEl = L.$('#labHint');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -153,15 +206,19 @@ function el(tag, attrs, parent){
 }
 
 const COLS = ['#059669', '#0284c7', '#7c3aed', '#ea580c', '#db2777', '#ca8a04'];
-let mode = 'cube', sawModes = new Set(['cube']), didAnim = false;
+let mode = 'cube';
 const ch = M.choreo(() => false);
 
-function checkStar(){
-  if (sawModes.size >= 2 && didAnim) {
-    L.star('lab', 'বর্গ ও ঘনের জ্যামিতিক প্রমাণ পর্যবেক্ষণ!');
-    hintEl.textContent = '★ অসাধারণ! তুমি Σr³ = (Σr)² এবং Σr² দুটোই চাক্ষুষ দেখেছ!';
-  }
-}
+const m4 = L.mission(L.$('#l4Mission'), {
+  title: '🎯 ল্যাব মিশন: বর্গ ও ঘনের জ্যামিতিক প্রমাণ পরীক্ষা করো',
+  key: 'l4-mission',
+  starLabel: 'বর্গ-ঘন জ্যামিতি ল্যাব মিশন',
+  goals: [
+    '“🧱 বর্গের পিরামিড” মোডে সুইচ করে Σr²-এর স্তম্ভগুলো দেখো',
+    'স্লাইডার n পরিবর্তন করে n = 5 বা n = 6-এর সমষ্টি যাচাই করো',
+    '“✨ ধাপে ধাপে সাজাও” চালিয়ে সম্পূর্ণ অ্যানিমেশন দেখো'
+  ]
+});
 
 function drawPow(limitK){
   const n = +slN.value;
@@ -262,8 +319,7 @@ function runAnim(){
       if (k === n) {
         M.burst(svg, 220, 150, { color: '#059669', count: 14 });
         L.good();
-        didAnim = true;
-        checkStar();
+        m4.hit(2);
       }
     });
   }
@@ -276,13 +332,23 @@ L.$('#visMode').addEventListener('click', e => {
   L.$('#visMode').querySelectorAll('.mode-btn').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
   mode = b.dataset.m;
-  sawModes.add(mode);
+  if (mode === 'sq') m4.hit(0);
   drawPow();
-  checkStar();
 });
-slN.addEventListener('input', () => { ch.clear(); drawPow(); });
+slN.addEventListener('input', () => { ch.clear(); drawPow(); if (+slN.value >= 5) m4.hit(1); });
 L.$('#animBtn').addEventListener('click', runAnim);
 drawPow();
+
+L.match(L.$('#matchBox'), {
+  key: 'l4-match',
+  starLabel: 'বর্গ ও ঘন সমষ্টি ম্যাচ',
+  pairs: [
+    ['1 + 2 + 3 + ... + n', 'n(n + 1) / 2'],
+    ['1² + 2² + 3² + ... + n²', 'n(n + 1)(2n + 1) / 6'],
+    ['1³ + 2³ + 3³ + ... + n³', '{n(n + 1) / 2}²'],
+    ['Σr³ = 441 হলে Σr', '√441 = 21 (যেখানে n = 6)']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -313,7 +379,7 @@ L.quiz(L.$('#quizBox'), [
     'ঘনের সমষ্টি সবসময় স্বাভাবিক সংখ্যার সমষ্টির বর্গ! তাই 225-এর বর্গমূল নাও!'
   ],
   [
-    '<span class="m">1³ + 2³ + 3³ + ... + n³ = 210</span>? না, <span class="m">n = 10</span> হলে <span class="m">1³ + 2³ + ... + 10³</span>-এর মান কত?',
+    '<span class="m">n = 10</span> হলে <span class="m">1³ + 2³ + 3³ + ... + 10³</span>-এর মান কত?',
     ['3025', '385', '550', '2025'],
     'সঠিক! 1+2+...+10 = 55 ⇒ ঘনের সমষ্টি = 55² = 3025!',
     'আগে 1 + 2 + ... + 10 = 10×11/2 = 55 বের করো, তারপর তাকে বর্গ (55²) করো!'
@@ -335,8 +401,7 @@ L.$('#teachBtn').addEventListener('click', () => {
     return;
   }
   out.innerHTML = '🌟 নিখুঁত! যেহেতু <span class="m">Σr³ = (Σr)²</span>, তাই ঘনের সমষ্টি <span class="m">225</span> হলে তার বর্গমূল <span class="m">√225 = 15</span>-ই হলো <span class="m">1 + 2 + ... + n</span>!';
-  L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l4-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>

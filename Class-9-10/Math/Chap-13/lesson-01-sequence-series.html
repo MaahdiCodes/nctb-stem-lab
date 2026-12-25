@@ -1949,8 +1949,19 @@ const L = (() => {
 <main>
   <section class="card">
     <h2>১. আগে অনুমান করো: সিঁড়ির ১০০তম ধাপ কত উঁচু?</h2>
+    <div class="coach">
+      <div class="ico">🪜</div>
+      <div><b>১০০ ধাপ হাতে গোনার দিন শেষ!</b> প্রতিটি ধাপে সমান ব্যবধান (<span class="m">d</span>) যোগ হলেই তৈরি হয় সমান্তর ধারা—আর এক ফর্মুলায় যেকোনো দূরের পদ মুহূর্তেই বের করা যায়!</div>
+    </div>
     <p>ধরো একটি অদ্ভুত সিঁড়ির প্রথম ধাপের উচ্চতা <span class="m">5</span> সে.মি., আর প্রতিটি নতুন ধাপ আগের ধাপের চেয়ে ঠিক <span class="m">3</span> সে.মি. বেশি উঁচু: <span class="m">5, 8, 11, 14, ...</span>।</p>
-    <p>১ থেকে ১০০ পর্যন্ত হাতে গুনে না গিয়ে কি এক সেকেন্ডে বলা যাবে <b>১০০তম ধাপের</b> উচ্চতা কত?</p>
+    <div class="callout" id="predBox1">
+      <b>🎯 চটপট অনুমান করো (লক হবে!):</b> প্রথম ধাপ <span class="m">5</span> সে.মি. এবং প্রতি ধাপে <span class="m">+3</span> সে.মি. বাড়লে, <b>১০০তম ধাপের</b> উচ্চতা কত হবে?
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">302 সে.মি. (5 + 99 × 3 — কারণ ৯৯টি লাফ!)</button>
+        <button class="pred-btn" data-ok="0">305 সে.মি. (5 + 100 × 3)</button>
+      </div>
+      <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#047857"></p>
+    </div>
     <div class="compare-two">
       <div class="cmp-card">
         <h4>📝 অনুক্রম (Sequence)</h4>
@@ -1969,6 +1980,7 @@ const L = (() => {
   <section class="card">
     <h2>২. লাইভ ল্যাব: সমান্তর সিঁড়ি ও n-তম পদ (পৃ. ২৫০–২৫২)</h2>
     <p>স্লাইডার টেনে প্রথম পদ <span class="m">a</span>, সাধারণ অন্তর <span class="m">d</span> (ধনাত্মক বা ঋণাত্মক!) এবং পদসংখ্যা <span class="m">n</span> বদলাও—দেখো প্রতিটি লাফে কীভাবে <span class="m">Tₙ = a + (n − 1)d</span> তৈরি হয়!</p>
+    <div id="l1Mission"></div>
 
     <div class="mode-tabs" id="presetTabs">
       <button class="mode-tab on" data-a="5" data-d="3" data-n="7" type="button">৫ + ৮ + ১১ + ...</button>
@@ -2002,7 +2014,25 @@ const L = (() => {
     </div>
 
     <div class="formula-ribbon" id="apRibbon">T₇ = 5 + (7 − 1)×3 = 23</div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="apHint">২টি ভিন্ন প্রেসেট বা স্লাইডার পরীক্ষা করো + একবার লাফ অ্যানিমেশন চালাও ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. মিনি-গেম: সমান্তর ধারা চিনে নাও! (বাছাই চ্যালেঞ্জ)</h2>
+    <p>কোনটি খাঁটি সমান্তর ধারা আর কোনটি নয়—পরপর দুটি পদের পার্থক্য যাচাই করে সঠিক ঝুড়িতে ফেলো!</p>
+    <div id="sortBox"></div>
+
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “কমা দিলে অনুক্রম, যোগ দিলে ধারা; <span class="m">n</span>-তম পদে <span class="m">(n − 1)</span> লাফ—এক লাফ কম খাড়া!”</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ১: সাধারণ অন্তর <span class="m">d</span> বের করার সময় সবাই কোন ভুলটা করে?</div>
+        <div class="back">অনেকে প্রথম পদ থেকে দ্বিতীয় পদ বিয়োগ করে! সঠিক নিয়ম: <b><span class="m">d = দ্বিতীয় পদ − প্রথম পদ</span></b> (যেমন <span class="m">2 − 5 − 12</span>-এ <span class="m">d = −5 − 2 = −7</span>)!</div>
+      </div>
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">13 + 20 + ... + 111</span> ধারাটির পদসংখ্যা বের করার ১-লাইনের সূত্র কী?</div>
+        <div class="back"><b><span class="m">n = {(শেষ পদ − প্রথম পদ) / d} + 1</span></b> = <span class="m">(111 − 13)/7 + 1 = 14 + 1 = <b>15</b></span>!</div>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -2038,7 +2068,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অনুক্রম আসলে একটি ফাংশন!</summary>
-      <p>উচ্চতর গণিত ও রিয়েল অ্যানালাইসিসে অনুক্রম হলো স্বাভাবিক সংখ্যার সেট <span class="m">ℕ = {1, 2, 3, ...}</span> থেকে বাস্তব সংখ্যার সেট <span class="m">ℝ</span>-এ সংজ্ঞায়িত একটি ফাংশন <span class="m">f: ℕ → ℝ</span>, যেখানে <span class="m">f(n) = Tₙ</span>। আর সমান্তর ধারার <span class="m">Tₙ = dn + (a − d)</span> আসলে <span class="m">n</span>-এর একটি <b>রৈখিক (Linear) ফাংশন</b>—যার ঢাল হলো সাধারণ অন্তর <span class="m">d</span>!</p>
+      <div class="bridge-body">
+        <p>উচ্চতর গণিত ও রিয়েল অ্যানালাইসিসে অনুক্রম হলো স্বাভাবিক সংখ্যার সেট <span class="m">ℕ = {1, 2, 3, ...}</span> থেকে বাস্তব সংখ্যার সেট <span class="m">ℝ</span>-এ সংজ্ঞায়িত একটি ফাংশন <span class="m">f: ℕ → ℝ</span>, যেখানে <span class="m">f(n) = Tₙ</span>। আর সমান্তর ধারার <span class="m">Tₙ = dn + (a − d)</span> আসলে <span class="m">n</span>-এর একটি <b>রৈখিক (Linear) ফাংশন</b>—যার ঢাল হলো সাধারণ অন্তর <span class="m">d</span>!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2046,9 +2078,14 @@ const L = (() => {
       <p>তোমার ছোট ভাই জানতে চাইল: “ভাইয়া, ১০ম পদ বের করতে কেন <span class="m">a + 10d</span> না লিখে <span class="m">a + 9d</span> লিখি?” এক লাইনে নিজের ভাষায় বোঝাও:</p>
       <textarea id="teachIn" rows="2" placeholder="যেমন: ১ম পদ নিজেই a, তাই ২য় থেকে ১০ম পদে যেতে মোট ৯ বার d যোগ করতে হয়..."></textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো ও তারা জিতো</button>
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:16px">
+      <div class="ico">🧮</div>
+      <div><b>সমান্তর <span class="m">n</span>-তম পদ একদম পকেটে!</b> পরের পাঠে ৯ বছরের গাউসের <b>উল্টো সিঁড়ি আয়তক্ষেত্র</b> দিয়ে সমান্তর ধারার সমষ্টি আবিষ্কার করবে!</div>
     </div>
   </section>
 </main>
@@ -2059,14 +2096,31 @@ L.init({
   title: 'অনুক্রম, ধারা ও সমান্তর ধারার n-তম পদ',
   tag: 'অধ্যায় ১৩ · পাঠ ১',
   color: '#059669',
-  maxStars: 4,
+  maxStars: 5,
   next: { href: 'lesson-02-ap-sum.html', label: 'পাঠ ২: সমান্তর ধারার সমষ্টি' }
+});
+
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox1 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম ঠিক! ১ম ধাপে দাঁড়িয়ে থেকে ১০০তম ধাপে যেতে ৯৯টি লাফ লাগে ⇒ 5 + 99 × 3 = 302 সে.মি.!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 সাবধান! ১০০টি নয়, ১ম থেকে ১০০তম ধাপে যেতে (100 − 1) = 99টি লাফ লাগে ⇒ 5 + 99 × 3 = 302 সে.মি.!';
+      L.bad();
+    }
+  };
 });
 
 const svg = L.$('#apSvg');
 const slA = L.$('#slA'), slD = L.$('#slD'), slN = L.$('#slN');
 const vA = L.$('#vA'), vD = L.$('#vD'), vN = L.$('#vN');
-const ribbon = L.$('#apRibbon'), hintEl = L.$('#apHint');
+const ribbon = L.$('#apRibbon');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2075,16 +2129,20 @@ function el(tag, attrs, parent){
   return n;
 }
 
-let isSlow = false, explored = 0, didHop = false;
+let isSlow = false;
 const ch = M.choreo(() => isSlow);
 let pts = [];
 
-function checkLabStar(){
-  if (explored >= 2 && didHop) {
-    L.star('lab', 'সমান্তর সিঁড়ি ও লাফ অ্যানিমেশন আয়ত্ত!');
-    hintEl.textContent = '★ দারুণ! তুমি সমান্তর ধারার লাফ-নিয়ম হাতে-কলমে দেখেছ!';
-  }
-}
+const m1 = L.mission(L.$('#l1Mission'), {
+  title: '🎯 ল্যাব মিশন: সমান্তর সিঁড়ির তিনটি পরীক্ষা চালাও',
+  key: 'l1-mission',
+  starLabel: 'সমান্তর সিঁড়ি ল্যাব মিশন',
+  goals: [
+    '“২ − ৫ − ১২ − ১৯ (অনু. ৫)” প্রেসেটে ঋণাত্মক সাধারণ অন্তর (d = −7) দেখো',
+    'যেকোনো স্লাইডার সরিয়ে নিজের পছন্দমতো সমান্তর ধারা বানাও',
+    '“🦘 লাফিয়ে দেখাও (T₁ → Tₙ)” বাটনে লাফ অ্যানিমেশন শেষ পর্যন্ত চালাও'
+  ]
+});
 
 function drawAP(){
   ch.clear();
@@ -2174,8 +2232,7 @@ function runHop(){
           if (i === pts.length - 2) {
             M.burst(svg, to.x, to.y, { color: '#059669', count: 14 });
             L.good();
-            didHop = true;
-            checkLabStar();
+            m1.hit(2);
           }
         }
       });
@@ -2183,16 +2240,15 @@ function runHop(){
   }
 }
 
-[slA, slD, slN].forEach(s => s.addEventListener('input', () => { explored++; drawAP(); checkLabStar(); }));
+[slA, slD, slN].forEach(s => s.addEventListener('input', () => { drawAP(); m1.hit(1); }));
 L.$('#presetTabs').addEventListener('click', e => {
   const b = e.target.closest('.mode-tab');
   if (!b) return;
   L.$('#presetTabs').querySelectorAll('.mode-tab').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
   slA.value = b.dataset.a; slD.value = b.dataset.d; slN.value = b.dataset.n;
-  explored++;
   drawAP();
-  checkLabStar();
+  if (+b.dataset.d < 0) m1.hit(0);
 });
 L.$('#hopBtn').addEventListener('click', runHop);
 L.$('#slowBtn').addEventListener('click', e => {
@@ -2201,6 +2257,23 @@ L.$('#slowBtn').addEventListener('click', e => {
   e.target.textContent = isSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
 });
 drawAP();
+
+L.sort(L.$('#sortBox'), {
+  key: 'l1-sort',
+  starLabel: 'সমান্তর ধারা বাছাই চ্যালেঞ্জ',
+  buckets: [
+    ['ap', 'সমান্তর ধারা (d সমান)', '#059669'],
+    ['notap', 'সমান্তর ধারা নয়', '#dc2626']
+  ],
+  items: [
+    ['5 + 8 + 11 + 14 + ...', 'ap', 'প্রতিবার +3 যোগ হচ্ছে (d = 3) — সমান্তর ধারা!', '8−5 = 11−8 = 14−11 = 3!'],
+    ['2 − 5 − 12 − 19 − ...', 'ap', 'প্রতিবার −7 যোগ হচ্ছে (d = −7) — সমান্তর ধারা!', '−5 − 2 = −12 − (−5) = −7!'],
+    ['2 + 4 + 8 + 16 + ...', 'notap', 'অন্তর সমান নয় (2, 4, 8), এটি গুণোত্তর ধারা!', '4−2 = 2 কিন্তু 8−4 = 4!'],
+    ['1² + 2² + 3² + 4² + ...', 'notap', '1 + 4 + 9 + 16-এর অন্তর 3, 5, 7 (সমান নয়)!', 'বর্গের পার্থক্য কি সমান?'],
+    ['100 + 95 + 90 + 85 + ...', 'ap', 'প্রতিবার −5 কমছে (d = −5) — সমান্তর ধারা!', '95 − 100 = 90 − 95 = −5!'],
+    ['2, 4, 6, 8, ... (কমা দেওয়া)', 'notap', 'কমা (,) থাকলে সেটি অনুক্রম—ধারা হতে হলে যোগচিহ্ন (+) লাগে!', 'মাঝে কমা আছে নাকি যোগচিহ্ন?']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2253,8 +2326,7 @@ L.$('#teachBtn').addEventListener('click', () => {
     return;
   }
   out.innerHTML = '🌟 চমৎকার ব্যাখ্যা! ১ম পদেই আমরা <span class="m">a</span>-তে দাঁড়িয়ে থাকি (০টি ধাপ), তাই <span class="m">n</span>-তম পদে যেতে মোট <span class="m">(n − 1)</span>টি ধাপ এগোতে হয়।';
-  L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l1-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>

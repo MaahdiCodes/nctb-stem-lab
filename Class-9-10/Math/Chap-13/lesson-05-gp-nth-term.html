@@ -1945,13 +1945,26 @@ const L = (() => {
 <main>
   <section class="card">
     <h2>১. দাবার বোর্ডে ধানের দানা: যোগ বনাম গুণের শক্তি!</h2>
+    <div class="coach">
+      <div class="ico">🚀</div>
+      <div><b>যোগের বদলে গুণ শুরু হলেই রকেটের গতি!</b> সমান্তরে <span class="m">d</span> যোগ হতো, আর গুণোত্তর ধারায় প্রতি ধাপে একটি ধ্রুব অনুপাত <span class="m">r</span> গুণ হয়—চলো <span class="m">a·rⁿ⁻¹</span> ল্যাবে দেখি!</div>
+    </div>
     <p>রাজা খুশি হয়ে দাবার আবিষ্কারককে পুরস্কার দিতে চাইলেন। তিনি বললেন: “দাবার প্রথম ঘরে ১টি ধানের দানা, দ্বিতীয় ঘরে ২টি, তৃতীয় ঘরে ৪টি, চতুর্থ ঘরে ৮টি... এভাবে প্রতিটি ঘরে আগের ঘরের <b>দ্বিগুণ</b> দানা দিন!” (<span class="m">1 + 2 + 4 + 8 + 16 + ...</span>)</p>
     <p>রাজা ভাবলেন এ তো সামান্য ব্যাপার! কিন্তু ৬৪তম ঘরে গিয়ে দানা দাঁড়াল <span class="m">2⁶³ ≈ 9 × 10¹⁸</span>টি—পুরো পৃথিবীর হাজার বছরের ফসলের চেয়েও বেশি! এটাই হলো <b>গুণোত্তর ধারা (Geometric Series)</b>—যেখানে প্রতিটি ধাপে যোগ নয়, বরং একটি ধ্রুব সংখ্যা (<span class="m">r</span>) <b>গুণ</b> হয়!</p>
+    <div class="callout" id="predBox5">
+      <b>🎯 চটপট অনুমান করো (লক হবে!):</b> <span class="m">64 + 32 + 16 + ...</span> গুণোত্তর ধারার সাধারণ অনুপাত <span class="m">r = 1/2</span> হলে <b>৫ম পদ</b> কত হবে?
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">4 (কারণ 64 × (1/2)⁴ = 64 / 16 = 4!)</button>
+        <button class="pred-btn" data-ok="0">2 (64 × (1/2)⁵)</button>
+      </div>
+      <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#047857"></p>
+    </div>
   </section>
 
   <section class="card">
     <h2>২. লাইভ ল্যাব: গুণোত্তর ধারার রকেট বনাম পতন (পৃ. ২৫৯–২৬১)</h2>
     <p>নিচের প্রেসেট বা স্লাইডার বদলে দেখো—সাধারণ অনুপাত <span class="m">r &gt; 1</span> হলে কীভাবে মান রকেটের মতো বাড়ে, <span class="m">0 &lt; r &lt; 1</span> হলে অর্ধেক হতে থাকে, আর <span class="m">r &lt; 0</span> হলে চিহ্ন একবার ধনাত্মক ও একবার ঋণাত্মক হয়!</p>
+    <div id="l5Mission"></div>
 
     <div class="preset-row" id="gpPresets">
       <button class="pbtn on" data-a="2" data-r="2" data-n="6" type="button">🚀 ২ + ৪ + ৮ + ১৬ (r = 2)</button>
@@ -1980,7 +1993,25 @@ const L = (() => {
     </div>
 
     <div class="gp-banner" id="gpBanner">T₆ = a · r⁵ = 2 × 2⁵ = 64</div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">অন্তত ৩টি প্রেসেট (<span class="m">r &gt; 1, 0 &lt; r &lt; 1, r &lt; 0</span>) পরীক্ষা করো ★ পেতে!</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. মিনি-গেম: <span class="m">r</span>-এর মান দেখে গুণোত্তর ধারার আচরণ বাছাই করো!</h2>
+    <p>সাধারণ অনুপাত <span class="m">r</span> দেখে ১ সেকেন্ডে চিনে নাও ধারাটি বাড়ছে, কমছে নাকি চিহ্ন পাল্টাচ্ছে!</p>
+    <div id="sortBox"></div>
+
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “দ্বিতীয় ভাগ প্রথম দিলে মেলে অনুপাত <span class="m">r</span>; <span class="m">n</span>-তম পদে <span class="m">a·rⁿ⁻¹</span>—পাওয়ার এক কম বার!”</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ১: দুটি পদ <span class="m">T₅</span> ও <span class="m">T₁₀</span> দেওয়া থাকলে <span class="m">r</span> কীভাবে বের করবে?</div>
+        <div class="back"><b>বড় পদ ÷ ছোট পদ!</b> <span class="m">T₁₀ / T₅ = r¹⁰⁻⁵ = r⁵</span> — এখান থেকে সরাসরি <span class="m">r</span> বেরিয়ে আসে!</div>
+      </div>
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">5 + x + y + 135</span> গুণোত্তর ধারায় <span class="m">r</span> কত?</div>
+        <div class="back">৪র্থ পদ <span class="m">5r³ = 135 ⇒ r³ = 27 ⇒ <b>r = 3</b></span> (অতএব <span class="m">x = 15, y = 45</span>)!</div>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -2011,7 +2042,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: চক্রবৃদ্ধি সুদ ও তেজস্ক্রিয় অর্ধায়ু</summary>
-      <p>ব্যাংকের চক্রবৃদ্ধি মুনাফা <span class="m">C = P(1 + r)ⁿ</span> একটি গুণোত্তর ধারা (যেখানে সাধারণ অনুপাত <span class="m">1 + r &gt; 1</span>)! আর পদার্থবিজ্ঞান ও রসায়নে তেজস্ক্রিয় পদার্থের অর্ধায়ু (Half-life) ক্ষয় হলো <span class="m">r = 1/2</span> বিশিষ্ট গুণোত্তর ধারা—যেমন অনুশীলনী ১৩.২-এর <span class="m">64 + 32 + 16 + 8 + ...</span>!</p>
+      <div class="bridge-body">
+        <p>ব্যাংকের চক্রবৃদ্ধি মুনাফা <span class="m">C = P(1 + r)ⁿ</span> একটি গুণোত্তর ধারা (যেখানে সাধারণ অনুপাত <span class="m">1 + r &gt; 1</span>)! আর পদার্থবিজ্ঞান ও রসায়নে তেজস্ক্রিয় পদার্থের অর্ধায়ু (Half-life) ক্ষয় হলো <span class="m">r = 1/2</span> বিশিষ্ট গুণোত্তর ধারা—যেমন অনুশীলনী ১৩.২-এর <span class="m">64 + 32 + 16 + 8 + ...</span>!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2019,9 +2052,14 @@ const L = (() => {
       <p>যদি কোনো ধারার প্রথম দুটি পদ <span class="m">2</span> এবং <span class="m">6</span> হয়, তবে ধারাটি সমান্তর হলে ৩য় পদ কত হবে, আর গুণোত্তর হলে ৩য় পদ কত হবে? কেন?</p>
       <textarea id="teachIn" rows="2" placeholder="যেমন: সমান্তর হলে প্রতিবার +4 যোগ হয়ে ৩য় পদ 10 হবে; গুণোত্তর হলে প্রতিবার ×3 গুণ হয়ে ৩য় পদ 18 হবে..."></textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো ও তারা জিতো</button>
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:16px">
+      <div class="ico">⚡</div>
+      <div><b>গুণোত্তর <span class="m">n</span>-তম পদ দারুণভাবে আয়ত্ত হলো!</b> পরের পাঠে “এক ঘর সরিয়ে বিয়োগ” জাদুতে <b>গুণোত্তর ধারার সমষ্টি ও লগ-ধারার ফাঁদ</b> শিখবে!</div>
     </div>
   </section>
 </main>
@@ -2032,15 +2070,32 @@ L.init({
   title: 'গুণোত্তর ধারা ও n-তম পদ',
   tag: 'অধ্যায় ১৩ · পাঠ ৫',
   color: '#059669',
-  maxStars: 4,
+  maxStars: 5,
   prev: { href: 'lesson-04-squares-cubes.html', label: 'পাঠ ৪: বর্গ ও ঘনের সমষ্টি' },
   next: { href: 'lesson-06-gp-sum-apps.html', label: 'পাঠ ৬: গুণোত্তর ধারার সমষ্টি' }
+});
+
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox5 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম ঠিক! ৬৪, ৩২, ১৬, ৮, ৪ ⇒ ৫ম পদ = a·r⁴ = 64 × (1/2)⁴ = 4!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 সাবধান! ৫ম পদে r-এর পাওয়ার হবে (5 − 1) = 4, 5 নয়! তাই 64 × (1/2)⁴ = 4!';
+      L.bad();
+    }
+  };
 });
 
 const svg = L.$('#gpSvg');
 const slA = L.$('#slA'), slR = L.$('#slR'), slN = L.$('#slN');
 const vA = L.$('#vA'), vR = L.$('#vR'), vN = L.$('#vN');
-const banner = L.$('#gpBanner'), hintEl = L.$('#labHint');
+const banner = L.$('#gpBanner');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2049,7 +2104,17 @@ function el(tag, attrs, parent){
   return n;
 }
 
-const tried = new Set(['pos']);
+const m5 = L.mission(L.$('#l5Mission'), {
+  title: '🎯 ল্যাব মিশন: গুণোত্তর ধারার তিনটি আচরণ পরীক্ষা করো',
+  key: 'l5-mission',
+  starLabel: 'গুণোত্তর ধারা ল্যাব মিশন',
+  goals: [
+    '“🪂 ৬৪ + ৩২ + ১৬ + ৮” প্রেসেটে ক্ষয়িষ্ণু ধারা (0 < r < 1) দেখো',
+    '“⚡ ৪ − ৮ + ১৬ − ৩২” প্রেসেটে চিহ্ন-পরিবর্তনশীল ধারা (r < 0) দেখো',
+    'যেকোনো স্লাইডার সরিয়ে নিজের গুণোত্তর ধারা পরীক্ষা করো'
+  ]
+});
+
 function fmtNum(v){
   if (Math.abs(v - Math.round(v)) < 1e-6) return String(Math.round(v));
   return Number(v.toFixed(2)).toString();
@@ -2064,13 +2129,8 @@ function drawGP(){
   vR.textContent = r;
   vN.textContent = L.BN(n);
 
-  if (r > 1) tried.add('gt1');
-  else if (r > 0 && r < 1) tried.add('frac');
-  else if (r < 0) tried.add('neg');
-  if (tried.size >= 3) {
-    L.star('lab', 'গুণোত্তর ধারার ৩ রকম আচরণ পর্যবেক্ষণ!');
-    hintEl.textContent = '★ দারুণ! তুমি রকেট বৃদ্ধি (r > 1), হ্রাস (0 < r < 1) ও চিহ্ন-পরিবর্তন (r < 0) দেখেছ!';
-  }
+  if (r > 0 && r < 1) m5.hit(0);
+  if (r < 0) m5.hit(1);
 
   const terms = Array.from({ length: n }, (_, i) => a * Math.pow(r, i));
   const minV = Math.min(0, ...terms), maxV = Math.max(0, ...terms);
@@ -2116,7 +2176,7 @@ function drawGP(){
   banner.innerHTML = `T<sub>${n}</sub> = a · r<sup>${n - 1}</sup> = ${a} × ${rTxt}<sup>${n - 1}</sup> = <b>${fmtNum(tn)}</b>`;
 }
 
-[slA, slR, slN].forEach(s => s.addEventListener('input', drawGP));
+[slA, slR, slN].forEach(s => s.addEventListener('input', () => { drawGP(); m5.hit(2); }));
 L.$('#gpPresets').addEventListener('click', e => {
   const b = e.target.closest('.pbtn');
   if (!b) return;
@@ -2128,6 +2188,24 @@ L.$('#gpPresets').addEventListener('click', e => {
   M.spark(svg, 340, 120, { color: '#059669', count: 8 });
 });
 drawGP();
+
+L.sort(L.$('#sortBox'), {
+  key: 'l5-sort',
+  starLabel: 'গুণোত্তর আচরণ বাছাই',
+  buckets: [
+    ['grow', 'রকেট বৃদ্ধি (r > 1)', '#059669'],
+    ['decay', 'ক্ষয়িষ্ণু হ্রাস (0 < r < 1)', '#0284c7'],
+    ['alt', 'চিহ্ন বদলায় (r < 0)', '#dc2626']
+  ],
+  items: [
+    ['5 + 15 + 45 + 135 + ...', 'grow', 'r = 15/5 = 3 > 1 ⇒ রকেটের মতো বাড়ছে!', 'পরবর্তী পদ আগেরটির ৩ গুণ!'],
+    ['64 + 32 + 16 + 8 + ...', 'decay', 'r = 32/64 = 1/2 (0 < r < 1) ⇒ অর্ধেক হচ্ছে!', 'প্রতিটি পদ আগেরটির অর্ধেক!'],
+    ['2 − 4 + 8 − 16 + ...', 'alt', 'r = −4/2 = −2 < 0 ⇒ একবার +, একবার −!', 'চিহ্ন পর্যায়ক্রমে বদলাচ্ছে!'],
+    ['1 + 1/3 + 1/9 + 1/27 + ...', 'decay', 'r = 1/3 (0 < r < 1) ⇒ ক্রমশ ছোট হচ্ছে!', 'প্রতিবার ৩ দিয়ে ভাগ হচ্ছে!'],
+    ['3 + 9 + 27 + 81 + ...', 'grow', 'r = 3 > 1 ⇒ দ্রুত বড় হচ্ছে!', 'r = 9/3 = 3 > 1!'],
+    ['1 − 1 + 1 − 1 + ...', 'alt', 'r = −1 < 0 ⇒ +1 ও −1 পর্যায়ক্রমে আসছে!', 'অনুপাত (−1)/1 = −1!']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2159,7 +2237,7 @@ L.quiz(L.$('#quizBox'), [
     'প্রথম পদ 5 এবং ৪র্থ পদ 135। 5 × r³ = 135 থেকে r-এর মান বের করো!'
   ],
   [
-    'একটি গুণোত্তর ধারার প্রথম পদ <span class="m">a</span>, সাধারণ অনুপাত <span class="m">r</span>। ধারাটির ৪র্থ পদ <span class="m">1/√3</span>? না, অনুশীলনী ১৩.২ প্রশ্ন ৫: ৫ম পদ <span class="m">2√3 / 9</span> এবং ১০ম পদ <span class="m">8√2 / 81</span> হলে ধারাটির ৩য় পদ কত?',
+    'অনুশীলনী ১৩.২ প্রশ্ন ৫: একটি গুণোত্তর ধারার ৫ম পদ <span class="m">2√3 / 9</span> এবং ১০ম পদ <span class="m">8√2 / 81</span> হলে ধারাটির ৩য় পদ কত?',
     ['1 / √3', '√2 / 3', '2 / 3', '√3'],
     'সঠিক! T₁₀ / T₅ = r⁵ = (8√2 / 81) × (9 / 2√3) = 4√2 / (9√3) = (√2 / √3)⁵ ⇒ r = √2 / √3। ফলে T₃ = T₅ / r² = (2√3 / 9) × (3 / 2) = 1 / √3!',
     'T₁₀ ÷ T₅ করে r⁵ বের করো: (√2 / √3)⁵ ⇒ r = √2 / √3। তারপর T₃ = T₅ ÷ r²!'
@@ -2181,8 +2259,7 @@ L.$('#teachBtn').addEventListener('click', () => {
     return;
   }
   out.innerHTML = '🌟 চমৎকার! সমান্তর ধারায় সাধারণ অন্তর <span class="m">d = 6 − 2 = 4</span> যোগ হয়ে ৩য় পদ <b>10</b>; আর গুণোত্তর ধারায় সাধারণ অনুপাত <span class="m">r = 6/2 = 3</span> গুণ হয়ে ৩য় পদ <b>18</b>!';
-  L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l5-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>
