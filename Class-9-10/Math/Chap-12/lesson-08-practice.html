@@ -1934,10 +1934,10 @@ const L = (() => {
     transition: transform .15s, border-color .15s, background .15s;
   }
   .fc:hover { transform: translateY(-2px); border-color: #9333ea; }
-  .fc.flip { background: #faf5ff; border-color: #9333ea; }
+  .fc.flipped { background: #faf5ff; border-color: #9333ea; }
   .fc .q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
   .fc .a { font-size: 14.5px; color: #581c87; display: none; margin-top: 6px; }
-  .fc.flip .a { display: block; }
+  .fc.flipped .a { display: block; }
   .fc .hint-tap { font-size: 12px; color: var(--muted); margin-top: 8px; }
   .cl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin: 12px 0; }
   .cl-btn {
@@ -1957,12 +1957,22 @@ const L = (() => {
 <section id="rapid">
   <span class="tag">পাঠ ৮ · পৃ. ২২৮–২৪৮ · বোর্ড প্রস্তুতি</span>
   <h1>অনুশীলনী ১২.১–১২.৪ ও বোর্ড সৃজনশীল</h1>
-  <p>অধ্যায় ১২-এর পুরো সারমর্ম ৩ মিনিটে ঝালিয়ে নিয়ে সব অফিসিয়াল MCQ, অনুশীলনী ১২.৪ সৃজনশীল, নমুনা সৃজনশীল ও ফ্ল্যাশকার্ড সম্পন্ন করো!</p>
+  <div class="coach">
+    <div class="ico">🏆</div>
+    <div><b>অধ্যায় ১২ ফাইনাল বোর্ড চ্যালেঞ্জ!</b> ৩-মিনিট বেসিক চেক, ৫টি বোর্ড ফাঁদ ধরার গেম ও অফিসিয়াল সৃজনশীল শেষ করে অধ্যায় ১২ মাস্টার সার্টিফিকেট জিতে নাও!</div>
+  </div>
+  <p>অধ্যায় ১২-এর পুরো সারমর্ম ৩ মিনিটে ঝালিয়ে নিয়ে বোর্ড ফাঁদ ধরার গেম, সব অফিসিয়াল MCQ, অনুশীলনী ১২.৪ সৃজনশীল, নমুনা সৃজনশীল ও ফ্ল্যাশকার্ড সম্পন্ন করো!</p>
   <div id="rapidBox"></div>
 </section>
 
 <section>
-  <h2>১. ১-সেকেন্ড সমঞ্জসতা ক্লাসিফায়ার (ক্লিক করে যাচাই করো!)</h2>
+  <h2>১. বোর্ড পরীক্ষার ৫টি কমন ফাঁদ বনাম সঠিক সমাধান (মিনি-গেম!)</h2>
+  <p>পরীক্ষায় সহসমীকরণের যে ৫টি জায়গায় ছাত্রছাত্রীরা সবচেয়ে বেশি নম্বর হারায়, তার সঠিক সমাধান মিলিয়ে ফেলো!</p>
+  <div id="trapMatch"></div>
+</section>
+
+<section>
+  <h2>২. ১-সেকেন্ড সমঞ্জসতা ক্লাসিফায়ার (ক্লিক করে যাচাই করো!)</h2>
   <div class="cl-grid" id="clGrid"></div>
   <div class="cl-out" id="clOut">যেকোনো একটি সমীকরণজোটে ক্লিক করো...</div>
 </section>
@@ -2017,13 +2027,20 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 অধ্যায় ১২-এ ১০/১০ পাওয়ার ৩টি বোর্ড সিক্রেট</summary>
-    <p>১) আড়গুণনে সর্বদা আগে সমীকরণের ডানপক্ষ <span class="m">= 0</span> করে নেবে, এবং শেষের উত্তরটি মূল সমীকরণে বসিয়ে ১০ সেকেন্ডে <b>শুদ্ধি পরীক্ষা</b> করে নেবে! ২) লেখচিত্রে অক্ষের নাম (<span class="m">XOX', YOY'</span>), মূলবিন্দু <span class="m">O</span> ও স্কেল (“ক্ষুদ্রতম বর্গের ১ বাহু = ১ একক”) অবশ্যই লিখবে।</p>
+    <div class="bridge-body">
+      <p>১) আড়গুণনে সর্বদা আগে সমীকরণের ডানপক্ষ <span class="m">= 0</span> করে নেবে, এবং শেষের উত্তরটি মূল সমীকরণে বসিয়ে ১০ সেকেন্ডে <b>শুদ্ধি পরীক্ষা</b> করে নেবে! ২) লেখচিত্রে অক্ষের নাম (<span class="m">XOX', YOY'</span>), মূলবিন্দু <span class="m">O</span> ও স্কেল (“ক্ষুদ্রতম বর্গের ১ বাহু = ১ একক”) অবশ্যই লিখবে।</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> <span class="m">a₁/a₂</span>, <span class="m">b₁/b₂</span> ও <span class="m">c₁/c₂</span>-এর তিনটি শর্ত এবং আড়গুণনের সূত্রটি একবার না দেখে বলো!
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সব সূত্র মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সব সূত্র মিলিয়ে অধ্যায় ১২ সার্টিফিকেট নাও 🏆</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">🎉</div>
+    <div><b>অভিনন্দন, অধ্যায় ১২ মাস্টার!</b> সমঞ্জসতা, প্রতিস্থাপন, অপনয়ন, বজ্রগুণন, লেখচিত্র ও বাস্তব সমস্যা—সবই এখন তোমার নখদর্পণে! হাবে গিয়ে ৩৯ তারার স্কোর দেখে নাও।</div>
   </div>
 </section>
 
@@ -2034,7 +2051,7 @@ L.init({
   title: 'অনুশীলনী ১২.১–১২.৪ ও বোর্ড সৃজনশীল',
   tag: 'অধ্যায় ১২ · অনুশীলন',
   color: '#9333ea',
-  maxStars: 3,
+  maxStars: 4,
   next: 'index.html'
 });
 
@@ -2049,6 +2066,19 @@ L.rapidCheck(L.$('#rapidBox'), [
   '<b>ঘড়ির কাঁটা:</b> ১২ ঘণ্টায় পরস্পর মেশে <b>১১ বার</b> (<span class="m">y = (60/11)x</span>), আর <span class="m">30°</span> কোণ করে <b>২২ বার</b>!'
 ], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ১২ (সরল সহসমীকরণ)');
 
+/* Board Trap-Catcher Match */
+L.match(L.$('#trapMatch'), {
+  key: 'l8-match',
+  starLabel: 'বোর্ড ফাঁদ ধরার গেম',
+  pairs: [
+    ['আড়গুণনে 6x − y = 1-কে c₁ = +1 লেখা', 'বামপাশে এনে 6x − y − 1 = 0 ⇒ c₁ = −1 লিখতে হয়'],
+    ['অসমঞ্জস সমীকরণজোটকে “নির্ভরশীল” বলা', 'অসমঞ্জস জোট অনির্ভরশীল (শুধু অসংখ্য সমাধানই নির্ভরশীল)'],
+    ['দুই কন্যার সমষ্টি ৫ বছর পর y + 5 লেখা', 'কন্যা ২ জন, তাই ৫ বছর পর সমষ্টি y + 10 হবে'],
+    ['দুই অঙ্কের সংখ্যা xy লেখা', 'স্থানমান অনুযায়ী 10x + y লিখতে হয়'],
+    ['১২ ঘণ্টায় ঘড়ির কাঁটা ১২ বার মেশে ভাবা', 'ঠিক ১১ বার মেশে (১১টা–১টার মাঝে শুধু ১২টায়)']
+  ]
+});
+
 /* Classifier Lab */
 const CLS = [
   ['x − y = 4 এবং x + y = 10', '✅ 1/1 ≠ −1/1 ⇒ <b>সমঞ্জস, অনির্ভরশীল, ১টি সমাধান (7, 3)</b>।'],
@@ -2058,8 +2088,8 @@ const CLS = [
   ['3x + 2y = 0 এবং 6x + 4y = 0', '🟣 3/6 = 2/4 (c₁=c₂=0) ⇒ <b>সমঞ্জস, নির্ভরশীল, অসংখ্য সমাধান</b>।'],
   ['3x + 2y = 0 এবং 9x − 6y = 0', '✅ 3/9 ≠ 2/(−6) ⇒ <b>সমঞ্জস, অনির্ভরশীল, ১টি সমাধান (0, 0)</b>।']
 ];
-const cg = L.$('#clGrid'), co = L.$('#clOut'), seenCl = new Set();
-CLS.forEach(([q, a], i) => {
+const cg = L.$('#clGrid'), co = L.$('#clOut');
+CLS.forEach(([q, a]) => {
   const b = document.createElement('button');
   b.className = 'cl-btn';
   b.textContent = q;
@@ -2067,8 +2097,7 @@ CLS.forEach(([q, a], i) => {
     cg.querySelectorAll('.cl-btn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     co.innerHTML = a;
-    seenCl.add(i);
-    if (seenCl.size >= 4) L.star('clLab', 'সমঞ্জসতা ক্লাসিফায়ার');
+    L.pop();
   };
   cg.appendChild(b);
 });
@@ -2134,13 +2163,13 @@ CARDS.forEach(([q, a]) => {
   const d = document.createElement('div');
   d.className = 'fc';
   d.innerHTML = `<div class="q">${q}</div><div class="a">${a}</div><div class="hint-tap">👆 উত্তর দেখতে ক্লিক করো</div>`;
-  d.onclick = () => { d.classList.toggle('flip'); L.pop(); };
+  d.onclick = () => { d.classList.toggle('flipped'); L.pop(); };
   fcWrap.appendChild(d);
 });
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সঠিক সারসংক্ষেপ:</b> <span class="m">a₁/a₂ ≠ b₁/b₂</span> (১ সমাধান), <span class="m">a₁/a₂ = b₁/b₂ = c₁/c₂</span> (অসংখ্য সমাধান), <span class="m">a₁/a₂ = b₁/b₂ ≠ c₁/c₂</span> (সমাধান নেই)। আর আড়গুণন: <span class="m">x/(b₁c₂−b₂c₁) = y/(c₁a₂−c₂a₁) = 1/(a₁b₂−a₂b₁)</span>!';
-  L.good();
+  L.win('l8-cert', 'অধ্যায় ১২ মাস্টার!');
 };
 </script>
 </body>

@@ -1935,25 +1935,30 @@ const L = (() => {
 <section>
   <span class="tag">পাঠ ২ · পৃ. ২২৯–২৩১, ২৩৬ · অনুশীলনী ১২.২ (১–৬)</span>
   <h1>প্রতিস্থাপন ও অপনয়ন পদ্ধতি</h1>
+  <div class="coach">
+    <div class="ico">⚡</div>
+    <div><b>দুটি চলকের যুদ্ধ শেষ করো এক চাল দিয়ে!</b> প্রতিস্থাপনে একটাকে বদলে বসাও, আর অপনয়নে সহগ সমান করে একটাকে কেটে দাও—পাশাপাশি স্টুডিওতে দেখো কোনটা বেশি দ্রুত!</div>
+  </div>
   <p>দুই চলক <span class="m">x</span> ও <span class="m">y</span>-কে একসাথে সমাধান করার আসল কৌশল হলো: <b>যেকোনো উপায়ে একটি চলককে সরিয়ে এক চলকবিশিষ্ট সমীকরণ বানানো!</b></p>
   <ul>
     <li><b>প্রতিস্থাপন (Substitution):</b> একটি সমীকরণ থেকে <span class="m">y</span> (বা <span class="m">x</span>)-এর মান বের করে অন্য সমীকরণে বসিয়ে দাও। (যখন কোনো চলকের সহগ <span class="m">1</span> থাকে, তখন সেরা!)</li>
     <li><b>অপনয়ন (Elimination):</b> দুটি সমীকরণকে উপযুক্ত সংখ্যা দিয়ে গুণ করে একটি চলকের সহগ সমান করে যোগ/বিয়োগে কেটে দাও!</li>
   </ul>
 
-  <div class="predict">
-    <b>🤔 চটপট অনুমান:</b> <span class="m">x + y = 4</span> এবং <span class="m">x − y = 2</span> (অনু. ১২.৪, প্রশ্ন ২) — কোন পদ্ধতিতে ১ সেকেন্ডে <span class="m">(x, y)</span> বের করা যায়?
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="pr31">অপনয়ন: যোগে 2x = 6 ⇒ x = 3, y = 1 → (3, 1)!</button>
-      <button class="btn ghost" id="pr24">(2, 4)</button>
+  <div class="callout" id="predBox2">
+    <b>🎯 চটপট অনুমান করো (লক হবে!):</b> <span class="m">x + y = 4</span> এবং <span class="m">x − y = 2</span> (অনু. ১২.৪, প্রশ্ন ২) — কোন পদ্ধতিতে ১ সেকেন্ডে <span class="m">(x, y)</span> বের করা যায়?
+    <div class="pred-row">
+      <button class="pred-btn" data-ok="1">অপনয়ন: যোগে 2x = 6 ⇒ x = 3, y = 1 → (3, 1)!</button>
+      <button class="pred-btn" data-ok="0">(2, 4)</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#7e22ce"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#7e22ce"></p>
   </div>
 </section>
 
 <section>
   <h2>১. পাশাপাশি তুলনা স্টুডিও: উদাহরণ ২ ও ৩ (<span class="m">2x + y = 8</span> ও <span class="m">3x − 2y = 5</span>)</h2>
   <p>পাঠ্যবইয়ে প্রতিস্থাপন ও অপনয়নের পার্থক্য দেখাতে ঠিক একই সমীকরণজোট নেওয়া হয়েছে! নিচে <b>অ্যানিমেশন চালিয়ে</b> দুটোর গতি তুলনা করো:</p>
+  <div id="l2Mission"></div>
   <div class="lab-stage" style="padding:10px">
     <svg id="cmpSvg" viewBox="0 0 600 72" width="100%" aria-label="প্রতিস্থাপন ও অপনয়ন ধাপ অগ্রগতি"></svg>
   </div>
@@ -1970,19 +1975,45 @@ const L = (() => {
 </section>
 
 <section>
-  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫২ উত্তর যাচাইকৃত)</h2>
+  <h2>২. মিনি-গেম: অপনয়ন পদ্ধতির ৪ ধাপ সঠিক ক্রমে সাজাও!</h2>
+  <p><span class="m">2x + y = 8</span> এবং <span class="m">3x − 2y = 5</span> অপনয়নে সমাধানের ৪টি ধাপ ওপর থেকে নিচে সাজিয়ে ফেলো!</p>
+  <div id="orderBox"></div>
+
+  <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “সহগ যদি ১ থাকে প্রতিস্থাপন ফাস্ট, সহগ সমান করে কাটা—অপনয়নেই লাস্ট!”</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ১: সমান সহগের চিহ্ন <b>একই</b> (যেমন <span class="m">+2y</span> ও <span class="m">+2y</span>) হলে যোগ নাকি বিয়োগ?</div>
+      <div class="back"><b>বিয়োগ!</b> একই চিহ্ন থাকলে বিয়োগে কাটে, আর বিপরীত চিহ্ন (<span class="m">+2y</span> ও <span class="m">−2y</span>) থাকলে <b>যোগে</b> কাটে!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">2x − y = 8</span> ও <span class="m">x − 2y = 4</span> থেকে সরাসরি <span class="m">x + y</span> বের করার শর্টকাট কী?</div>
+      <div class="back">আলাদা করে <span class="m">x, y</span> বের না করেই প্রথম সমীকরণ থেকে দ্বিতীয়টি বিয়োগ করো: <b><span class="m">(2x−y)−(x−2y) = x + y = 8 − 4 = 4</span></b>!</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ (পৃ. ৩৫২ উত্তর যাচাইকৃত)</h2>
   <div id="solveBox"></div>
   <div id="quizBox" style="margin-top:16px"></div>
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গাউসিয়ান অপনয়ন (Gaussian Elimination)</summary>
-    <p>তুমি যে অপনয়ন পদ্ধতি শিখলে, এটিকে ৩, ১০ বা ১০,০০০ চলকের সমীকরণে প্রয়োগ করলেই তৈরি হয় আধুনিক কম্পিউটারের সবচেয়ে গুরুত্বপূর্ণ অ্যালগরিদম—<b>গাউসিয়ান অপনয়ন (Gaussian Elimination)</b>, যা দিয়ে রকেট ট্র্যাজেক্টরি থেকে শুরু করে এআই (AI) নিউরাল নেটওয়ার্ক পর্যন্ত হিসাব করা হয়!</p>
+    <div class="bridge-body">
+      <p>তুমি যে অপনয়ন পদ্ধতি শিখলে, এটিকে ৩, ১০ বা ১০,০০০ চলকের সমীকরণে প্রয়োগ করলেই তৈরি হয় আধুনিক কম্পিউটারের সবচেয়ে গুরুত্বপূর্ণ অ্যালগরিদম—<b>গাউসিয়ান অপনয়ন (Gaussian Elimination)</b>, যা দিয়ে রকেট ট্র্যাজেক্টরি থেকে শুরু করে এআই (AI) নিউরাল নেটওয়ার্ক পর্যন্ত হিসাব করা হয়!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> অনুশীলনী ১২.২, প্রশ্ন ৩ (<span class="m">x/a + y/b = 2</span> এবং <span class="m">ax + by = a² + b²</span>)-এর সমাধান দেখেই কীভাবে বোঝা যায় যে <span class="m">(x, y) = (a, b)</span>?
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">যাচাই করে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">যাচাই করে নাও ও তারা জিতো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">✖️</div>
+    <div><b>প্রতিস্থাপন ও অপনয়ন একদম জলের মতো!</b> এবার পাঠ ৩-এ <b>আড়গুণন (বজ্রগুণন)</b> তীর-চিত্র স্টুডিওতে ৩ লাইনে যেকোনো জটিল সমীকরণ উড়িয়ে দেবে!</div>
   </div>
 </section>
 
@@ -1993,18 +2024,37 @@ L.init({
   title: 'প্রতিস্থাপন ও অপনয়ন পদ্ধতি',
   tag: 'অধ্যায় ১২ · পাঠ ২',
   color: '#9333ea',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-03-cross-multiplication.html'
 });
 
-L.$('#pr31').onclick = () => {
-  L.$('#prOut').textContent = 'একদম সঠিক! যোগ করলে y কেটে 2x = 6 ⇒ x = 3, এবং 3 + y = 4 ⇒ y = 1; অর্থাৎ (3, 1)!';
-  L.good();
-  L.star('pred', 'অপনয়ন অনুমান');
-};
-L.$('#pr24').onclick = () => {
-  L.$('#prOut').textContent = 'যাচাই করো: (2, 4) বসালে x + y = 6 ≠ 4! সমীকরণ দুটি যোগ করে দেখো: 2x = 6 ⇒ x = 3, y = 1।';
-};
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox2 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম সঠিক! যোগ করলে y কেটে 2x = 6 ⇒ x = 3, এবং 3 + y = 4 ⇒ y = 1; অর্থাৎ (3, 1)!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 যাচাই করো: (2, 4) বসালে x + y = 6 ≠ 4! সমীকরণ দুটি যোগ করে দেখো: 2x = 6 ⇒ x = 3, y = 1।';
+      L.bad();
+    }
+  };
+});
+
+const m2 = L.mission(L.$('#l2Mission'), {
+  title: '🎯 স্টুডিও মিশন: দুটি পদ্ধতি পাশাপাশি চালিয়ে তুলনা করো',
+  key: 'l2-mission',
+  starLabel: 'প্রতিস্থাপন-অপনয়ন স্টুডিও মিশন',
+  goals: [
+    '“পরের ধাপ ▶” বা “▶ পাশাপাশি ধাপে চালাও” দিয়ে ধাপ ২-এ যাও',
+    'ধাপ ৪ পর্যন্ত চালিয়ে চূড়ান্ত সমাধান (3, 2) যাচাই করো',
+    '“🐢 ধীরগতিতে” বাটন চাপিয়ে স্লো-মোশন কন্ট্রোল পরীক্ষা করো'
+  ]
+});
 
 const SUB = [
   '১ম সমীকরণ থেকে: y = 8 − 2x ... (৩)',
@@ -2034,19 +2084,32 @@ function renderD() {
   L.$('#cmpSvg').innerHTML = g;
   L.$('#subCol').innerHTML = SUB.slice(0, ds + 1).map((t, i) => `<div class="m-step ${i===ds?'hi':''}">${t}</div>`).join('');
   L.$('#eliCol').innerHTML = ELI.slice(0, ds + 1).map((t, i) => `<div class="m-step ${i===ds?'hi':''}">${t}</div>`).join('');
+  if (ds >= 1) m2.hit(0);
+  if (ds === 3) m2.hit(1);
 }
 
 L.$('#prevD').onclick = () => { chD.clear(); ds = Math.max(0, ds - 1); renderD(); };
 L.$('#nextD').onclick = () => { chD.clear(); ds = Math.min(3, ds + 1); renderD(); };
-L.$('#slowD').onclick = () => { dSlow = !dSlow; L.$('#slowD').textContent = dSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; };
+L.$('#slowD').onclick = () => { dSlow = !dSlow; L.$('#slowD').textContent = dSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে'; m2.hit(2); };
 L.$('#playD').onclick = () => {
   chD.clear(); ds = 0; renderD();
   [1, 2, 3].forEach((k, i) => chD.at((i+1)*750, () => {
     ds = k; renderD();
-    if (k < 3) L.pop(); else { L.good(); L.star('dualLab', 'প্রতিস্থাপন বনাম অপনয়ন'); }
+    if (k < 3) L.pop(); else L.good();
   }));
 };
 renderD();
+
+L.order(L.$('#orderBox'), {
+  key: 'l2-order',
+  starLabel: 'অপনয়ন পদ্ধতির ক্রম',
+  items: [
+    '১ম সমীকরণ (2x + y = 8)-কে 2 দিয়ে গুণ করে পাই: 4x + 2y = 16',
+    '২য় সমীকরণ (3x − 2y = 5)-এর সাথে যোগ করে +2y ও −2y কাটি: 7x = 21',
+    'উভয় পক্ষকে 7 দিয়ে ভাগ করে পাই: x = 3',
+    'x = 3 ১ম সমীকরণে বসিয়ে পাই: 2(3) + y = 8 ⇒ y = 2, অর্থাৎ (3, 2)'
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   { q: '7x − 3y = 31 এবং 9x − 5y = 41 সমীকরণজোটের সমাধানে x-এর মান কত? (অনু. ১২.২, প্রশ্ন ১ ও ৪)', ans: 4, hint: '(১)×5 − (২)×3 ⇒ (35−27)x = 155−123 ⇒ 8x = 32 ⇒ x = 4 (এবং y = −1)!' },
@@ -2076,7 +2139,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>শুদ্ধি পরীক্ষা:</b> <span class="m">x = a, y = b</span> বসালে ১ম সমীকরণে <span class="m">a/a + b/b = 1 + 1 = 2</span> ✓ এবং ২য় সমীকরণে <span class="m">a·a + b·b = a² + b²</span> ✓! (আর প্রতিস্থাপনে <span class="m">y = b(2 − x/a)</span> বসালেও একই উত্তর <span class="m">(a, b)</span> আসে।)';
-  L.good();
+  L.win('l2-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

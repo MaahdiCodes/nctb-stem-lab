@@ -25,21 +25,26 @@
 <section>
   <span class="tag">পাঠ ৩ · পৃ. ২৩১–২৩৬ · উদা. ৪–৭ ও অনু. ১২.২ (৭–১৫)</span>
   <h1>আড়গুণন (বজ্রগুণন) পদ্ধতি</h1>
+  <div class="coach">
+    <div class="ico">✖️</div>
+    <div><b>“বিসা-বি” (<span class="m">b → c → a → b</span>) মনে রাখলেই ৩ লাইনে যেকোনো সমীকরণজোট শেষ!</b> শুধু ডানপক্ষ <span class="m">= 0</span> করতে ভুলো না—বাকিটা তীর-চিত্রই করে দেবে!</div>
+  </div>
   <p><b>আড়গুণন (Cross Multiplication)</b> পদ্ধতিতে মাত্র ৩ লাইনে যেকোনো জটিল (এমনকি অক্ষরসহ!) সমীকরণজোট সমাধান করা যায়। তবে এর <b>১ নম্বর বাধ্যতামূলক নিয়ম</b>: আগে দুটি সমীকরণেরই ডানপক্ষ <b>শূন্য (<span class="m">= 0</span>)</b> বানাতে হবে (<span class="m">a₁x + b₁y + c₁ = 0</span>)!</p>
 
-  <div class="predict">
-    <b>🤔 চিহ্নের ফাঁদ যাচাই:</b> <span class="m">6x − y = 1</span> এবং <span class="m">3x + 2y = 13</span> (উদাহরণ ৪) সমীকরণ দুটিকে <span class="m">a₁x + b₁y + c₁ = 0</span> আকারে সাজালে <span class="m">c₁</span> ও <span class="m">c₂</span>-এর মান কী হবে?
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="prNeg">c₁ = −1 এবং c₂ = −13 (বামপাশে আনলে চিহ্ন উল্টায়!)</button>
-      <button class="btn ghost" id="prPos">c₁ = 1 এবং c₂ = 13</button>
+  <div class="callout" id="predBox3">
+    <b>🎯 চিহ্নের ফাঁদ যাচাই (লক হবে!):</b> <span class="m">6x − y = 1</span> এবং <span class="m">3x + 2y = 13</span> (উদাহরণ ৪) সমীকরণ দুটিকে <span class="m">a₁x + b₁y + c₁ = 0</span> আকারে সাজালে <span class="m">c₁</span> ও <span class="m">c₂</span>-এর মান কী হবে?
+    <div class="pred-row">
+      <button class="pred-btn" data-ok="1">c₁ = −1 এবং c₂ = −13 (বামপাশে আনলে চিহ্ন উল্টায়!)</button>
+      <button class="pred-btn" data-ok="0">c₁ = 1 এবং c₂ = 13</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#7e22ce"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#7e22ce"></p>
   </div>
 </section>
 
 <section>
   <h2>১. ভিজ্যুয়াল বজ্রগুণন তীর-চিত্র স্টুডিও (<span class="m">b₁ c₁ a₁ b₁</span>)</h2>
   <p>পাঠ্যবইয়ের যেকোনো উদাহরণ বেছে নিয়ে <b>তীর-চিত্র অ্যানিমেশন</b> চালাও! দেখো কীভাবে নিচের দিকের কোণাকুণি গুণ (<span class="m">↘</span>) থেকে ওপরের দিকের কোণাকুণি গুণ (<span class="m">↗</span>) বিয়োগ করে সরাসরি <span class="m">x</span> ও <span class="m">y</span> পাওয়া যায়:</p>
+  <div id="l3Mission"></div>
 
   <div class="cm-tabs" id="cmTabs">
     <button class="c-tab on" data-k="ex4">উদা. ৪: 6x−y=1, 3x+2y=13</button>
@@ -61,19 +66,45 @@
 </section>
 
 <section>
-  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫২ উত্তর যাচাইকৃত)</h2>
+  <h2>২. মিনি-গেম: বজ্রগুণন সূত্রের অংশগুলো জোড়া মেলাও!</h2>
+  <p>কোন লবের নিচে কোন হর বসে তা ১ সেকেন্ডে মিলিয়ে নাও—কখনোই আর চিহ্ন ভুল হবে না!</p>
+  <div id="matchBox"></div>
+
+  <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “আগে ডানপক্ষ শূন্য করো, তারপর লেখো <span class="m">b-c-a-b</span>; ওপর-নিচ গুণ বিয়োগ নিচ-ওপর—বজ্রগুণনেই মিলবে সবই!”</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ১: সমীকরণে ধ্রুবক পদ না থাকলে (যেমন <span class="m">3x − 4y = 0</span>) <span class="m">c</span> কত ধরবে?</div>
+      <div class="back"><b><span class="m">c = 0</span>!</b> কোনো পদ অনুপস্থিত থাকলেই তার সহগ <span class="m">0</span> বসিয়ে ছক পূর্ণ করবে!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">x/(-20) = y/(-30) = 1/(-5)</span> থেকে <span class="m">(x, y)</span> কত?</div>
+      <div class="back"><span class="m">x = (−20)/(−5) = <b>4</b></span> এবং <span class="m">y = (−30)/(−5) = <b>6</b></span> ⇒ সমাধান <b><span class="m">(4, 6)</span></b>!</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ (পৃ. ৩৫২ উত্তর যাচাইকৃত)</h2>
   <div id="solveBox"></div>
   <div id="quizBox" style="margin-top:16px"></div>
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আড়গুণন = ২×২ নির্ণায়ক (ক্রেমারের নিয়ম!)</summary>
-    <p>আড়গুণন সূত্রে হরের <span class="m">b₁c₂ − b₂c₁</span>, <span class="m">c₁a₂ − c₂a₁</span> এবং <span class="m">a₁b₂ − a₂b₁</span> আসলে ৩টি ২×২ <b>নির্ণায়ক (Determinants)</b>! তাই আড়গুণন আর ক্রেমারের নিয়ম (Cramer's Rule) একই গাণিতিক সূত্রের দুটি রূপ!</p>
+    <div class="bridge-body">
+      <p>আড়গুণন সূত্রে হরের <span class="m">b₁c₂ − b₂c₁</span>, <span class="m">c₁a₂ − c₂a₁</span> এবং <span class="m">a₁b₂ − a₂b₁</span> আসলে ৩টি ২×২ <b>নির্ণায়ক (Determinants)</b>! তাই আড়গুণন আর ক্রেমারের নিয়ম (Cramer's Rule) একই গাণিতিক সূত্রের দুটি রূপ!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে মনে রাখার শর্টকাট বলে দাও—আড়গুণন ছকে ঠিক কোন অক্ষর দিয়ে শুরু করে কোন ক্রমে ৪টি কলাম লিখতে হয়?
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">ক্রমানুসারে মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">ক্রমানুসারে মিলিয়ে নাও ও তারা জিতো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">📈</div>
+    <div><b>বজ্রগুণনে তুমি এখন চ্যাম্পিয়ন!</b> পরের পাঠে ছক কাগজে দুটি সরলরেখা এঁকে <b>লৈখিক পদ্ধতিতে</b> ছেদবিন্দু খুঁজে বের করবে!</div>
   </div>
 </section>
 
@@ -84,18 +115,37 @@ L.init({
   title: 'আড়গুণন (বজ্রগুণন) পদ্ধতি',
   tag: 'অধ্যায় ১২ · পাঠ ৩',
   color: '#9333ea',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-04-graphical-method.html'
 });
 
-L.$('#prNeg').onclick = () => {
-  L.$('#prOut').textContent = 'একদম ঠিক! 6x − y − 1 = 0 এবং 3x + 2y − 13 = 0 ⇒ c₁ = −1, c₂ = −13! চিহ্ন ঠিক রাখলে আড়গুণন কখনো ভুল হয় না!';
-  L.good();
-  L.star('pred', 'আড়গুণন চিহ্ন অনুমান');
-};
-L.$('#prPos').onclick = () => {
-  L.$('#prOut').textContent = 'সাবধান! ডানপক্ষের সংখ্যা বামপাশে আনলে তার চিহ্ন বদলে ঋণাত্মক (−1 ও −13) হয়ে যায়!';
-};
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox3 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম ঠিক! 6x − y − 1 = 0 এবং 3x + 2y − 13 = 0 ⇒ c₁ = −1, c₂ = −13! চিহ্ন ঠিক রাখলে আড়গুণন কখনো ভুল হয় না!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 সাবধান! ডানপক্ষের সংখ্যা বামপাশে আনলে তার চিহ্ন বদলে ঋণাত্মক (−1 ও −13) হয়ে যায়!';
+      L.bad();
+    }
+  };
+});
+
+const m3 = L.mission(L.$('#l3Mission'), {
+  title: '🎯 স্টুডিও মিশন: বজ্রগুণনের তিনটি সমীকরণজোট সম্পূর্ণ চালাও',
+  key: 'l3-mission',
+  starLabel: 'বজ্রগুণন স্টুডিও মিশন',
+  goals: [
+    'উদা. ৪ ধাপ ৪ পর্যন্ত চালিয়ে সমাধান (1, 5) দেখো',
+    'উদা. ৫ (যেখানে c₁ = 0) বা উদা. ৬ ধাপ ৪ পর্যন্ত চালাও',
+    'অনু. ১২ ট্যাবে ধাপ ৪ পর্যন্ত চালিয়ে সমাধান (2, −1) দেখো'
+  ]
+});
 
 const CMS = {
   ex4: { eq1:'6x − y − 1 = 0', eq2:'3x + 2y − 13 = 0', a1:6, b1:-1, c1:-1, a2:3, b2:2, c2:-13 },
@@ -106,7 +156,12 @@ const CMS = {
 
 let ck = 'ex4', cs = 0, cSlow = false;
 const chCM = M.choreo(() => cSlow);
-const seenCM = new Set();
+
+function checkM3() {
+  if (ck === 'ex4' && cs === 3) m3.hit(0);
+  if ((ck === 'ex5' || ck === 'ex6') && cs === 3) m3.hit(1);
+  if (ck === 'q12' && cs === 3) m3.hit(2);
+}
 
 function renderCM() {
   const m = CMS[ck];
@@ -152,6 +207,7 @@ function renderCM() {
     `<b>ধাপ ৪ (<span class="m">1</span>-এর হর ও সমাধান):</b> <span class="m">a₁b₂ − a₂b₁ = <b>${d1}</b></span> ⇒ <span class="m">x/${dx} = y/${dy} = 1/${d1}</span> ⇒ <b><span class="m">(x, y) = (${x}, ${y})</span> ✓</b>`
   ];
   L.$('#cmOut').innerHTML = notes[cs];
+  checkM3();
 }
 
 document.querySelectorAll('#cmTabs .c-tab').forEach(btn => {
@@ -172,10 +228,21 @@ L.$('#playCM').onclick = () => {
   [1, 2, 3].forEach((k, i) => chCM.at((i+1)*800, () => {
     cs = k; renderCM();
     if (k < 3) L.pop();
-    else { L.good(); seenCM.add(ck); if (seenCM.size >= 2) L.star('cmLab', 'বজ্রগুণন স্টুডিও'); }
+    else L.good();
   }));
 };
 renderCM();
+
+L.match(L.$('#matchBox'), {
+  key: 'l3-match',
+  starLabel: 'বজ্রগুণন সূত্র ম্যাচ',
+  pairs: [
+    ['x-এর নিচের হর', 'b₁c₂ − b₂c₁'],
+    ['y-এর নিচের হর', 'c₁a₂ − c₂a₁'],
+    ['1-এর নিচের হর', 'a₁b₂ − a₂b₁'],
+    ['আড়গুণন ছকের ৪ কলামের ক্রম', 'b → c → a → b (বিসা-বি)']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'অনু. ১২.২, প্রশ্ন ৯: x + 2y = 7 এবং 2x − 3y = 0 সমীকরণজোটের সমাধানে x-এর মান কত?', ans: 3, hint: 'a₁=1,b₁=2,c₁=−7; a₂=2,b₂=−3,c₂=0 ⇒ x/(0−21) = 1/(−3−4) ⇒ x = −21/(−7) = 3!' },
@@ -205,7 +272,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>মনে রাখার শর্টকাট (“বিসা-বি”):</b> সবসময় মাঝের সহগ <b>b</b> দিয়ে শুরু করে চক্রাকারে <b><span class="m">b → c → a → b</span></b> লিখবে! প্রথম জোড়া (<span class="m">b, c</span>)-এর মাথায় <span class="m">x</span>, দ্বিতীয় জোড়া (<span class="m">c, a</span>)-এর মাথায় <span class="m">y</span>, আর তৃতীয় জোড়া (<span class="m">a, b</span>)-এর মাথায় <span class="m">1</span>!';
-  L.good();
+  L.win('l3-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

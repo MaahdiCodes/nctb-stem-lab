@@ -23,21 +23,26 @@
 <section>
   <span class="tag">পাঠ ৫ · পৃ. ২৪৩, ২৪৬–২৪৭ · অনু. ১২.৪ (৫–৮, ১২)</span>
   <h1>দুই অঙ্কের সংখ্যা ও ভগ্নাংশ সমস্যা</h1>
+  <div class="coach">
+    <div class="ico">🔢</div>
+    <div><b>দশকের অঙ্ক মানেই <span class="m">10</span> গুণ!</b> <span class="m">10x + y</span> আর <span class="m">10y + x</span>-এর যোগ-বিয়োগের ৯ আর ১১-এর জাদু দেখলে সংখ্যা-ধাঁধাগুলো পানির মতো সহজ হয়ে যাবে!</div>
+  </div>
   <p>বোর্ড পরীক্ষার বাস্তব সমস্যাগুলোর মধ্যে সবচেয়ে জনপ্রিয় দুইটি ধরন হলো <b>দুই অঙ্কের সংখ্যা</b> এবং <b>ভগ্নাংশ (<span class="m">x/y</span>)</b>! দশক স্থানীয় অঙ্ক <span class="m">x</span> এবং একক স্থানীয় অঙ্ক <span class="m">y</span> হলে মূল সংখ্যাটি কখনো <span class="m">xy</span> নয়—বরং স্থানমান অনুসারে <b><span class="m">10x + y</span></b>, আর অঙ্কদ্বয় স্থান বিনিময় করলে হয় <b><span class="m">10y + x</span></b>!</p>
 
-  <div class="predict">
-    <b>🤔 সংখ্যার জাদু অনুমান করো:</b> যেকোনো দুই অঙ্কের সংখ্যা (<span class="m">10x + y</span>) এবং তার অঙ্ক উল্টানো সংখ্যা (<span class="m">10y + x</span>)-এর <b>যোগফল</b> সর্বদা কোন সংখ্যা দ্বারা নিঃশেষে বিভাজ্য হয়?
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="pr11">11 দ্বারা! (কারণ যোগফল = 11(x + y)!)</button>
-      <button class="btn ghost" id="pr9">9 দ্বারা</button>
+  <div class="callout" id="predBox5">
+    <b>🎯 সংখ্যার জাদু অনুমান করো (লক হবে!):</b> যেকোনো দুই অঙ্কের সংখ্যা (<span class="m">10x + y</span>) এবং তার অঙ্ক উল্টানো সংখ্যা (<span class="m">10y + x</span>)-এর <b>যোগফল</b> সর্বদা কোন সংখ্যা দ্বারা নিঃশেষে বিভাজ্য হয়?
+    <div class="pred-row">
+      <button class="pred-btn" data-ok="1">11 দ্বারা! (কারণ যোগফল = 11(x + y)!)</button>
+      <button class="pred-btn" data-ok="0">9 দ্বারা</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#7e22ce"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#7e22ce"></p>
   </div>
 </section>
 
 <section>
   <h2>১. লাইভ দুই-অঙ্কের সংখ্যা উল্টানো মেশিন</h2>
   <p>দশক অঙ্ক <span class="m">x</span> ও একক অঙ্ক <span class="m">y</span> বেছে নাও—দেখো মূল সংখ্যা <span class="m">10x + y</span>, উল্টানো সংখ্যা <span class="m">10y + x</span>, এদের <b>বিয়োগফল <span class="m">9(x − y)</span></b> (সর্বদা ৯-এর গুণিতক!) এবং <b>যোগফল <span class="m">11(x + y)</span></b> (সর্বদা ১১-এর গুণিতক!)!</p>
+  <div id="l5Mission"></div>
   <div class="sl-grid">
     <div class="sl-box"><label><span>দশক অঙ্ক x</span><b id="vX">4</b></label><input id="slX" type="range" min="1" max="9" step="1" value="4"></div>
     <div class="sl-box"><label><span>একক অঙ্ক y</span><b id="vY">3</b></label><input id="slY" type="range" min="1" max="9" step="1" value="3"></div>
@@ -49,19 +54,45 @@
 </section>
 
 <section>
-  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫৩ উত্তর যাচাইকৃত)</h2>
+  <h2>২. মিনি-গেম: সংখ্যা ও ভগ্নাংশের সমীকরণ জোড়া মেলাও!</h2>
+  <p>প্রশ্নের ভাষাকে এক সেকেন্ডে বীজগাণিতিক রাশিতে রূপান্তর করার অনুশীলন করো!</p>
+  <div id="matchBox"></div>
+
+  <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “দশকে দশ গুণ <span class="m">10x + y</span>, উল্টালেই <span class="m">10y + x</span>—যোগে ১১, বিয়োগে ৯ চিরসত্য ফ্যাক্ট!”</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ১: মূল সংখ্যা থেকে উল্টানো সংখ্যা <span class="m">27</span> কম হলে <span class="m">x − y</span> কত?</div>
+      <div class="back"><span class="m">9(x − y) = 27 ⇒ <b>x − y = 3</b></span>! (বিয়োগফলকে ৯ দিয়ে ভাগ করলেই অঙ্কদ্বয়ের অন্তর মেলে!)</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ২: ভগ্নাংশের “লব <span class="m">x</span>, হর <span class="m">y</span>” হলে লবে <span class="m">7</span> যোগে মান <span class="m">2</span> মানে কী?</div>
+      <div class="back"><span class="m">(x + 7) / y = 2 ⇒ <b>x − 2y + 7 = 0</b></span>! (শুধু লবে যোগ করবে, হর <span class="m">y</span> অপরিবর্তিত থাকবে!)</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ (পৃ. ৩৫৩ উত্তর যাচাইকৃত)</h2>
   <div id="solveBox"></div>
   <div id="quizBox" style="margin-top:16px"></div>
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অনু. ১২.৪ (প্রশ্ন ৮)-এর দুই উত্তর (37 বা 73) কেন?</summary>
-    <p>প্রশ্ন ৮-এ বলা হয়েছে: অঙ্কদ্বয়ের অন্তর <span class="m">4</span> এবং মূল ও উল্টানো সংখ্যার যোগফল <span class="m">110</span>। যোগফল <span class="m">11(x+y) = 110 ⇒ x + y = 10</span>। কিন্তু কোন অঙ্কটি বড় বলা হয়নি! তাই <span class="m">x − y = 4</span> হলে <span class="m">(7, 3) ⇒ <b>73</b></span>, আর <span class="m">y − x = 4</span> হলে <span class="m">(3, 7) ⇒ <b>37</b></span> — দুটোই সঠিক উত্তর!</p>
+    <div class="bridge-body">
+      <p>প্রশ্ন ৮-এ বলা হয়েছে: অঙ্কদ্বয়ের অন্তর <span class="m">4</span> এবং মূল ও উল্টানো সংখ্যার যোগফল <span class="m">110</span>। যোগফল <span class="m">11(x+y) = 110 ⇒ x + y = 10</span>। কিন্তু কোন অঙ্কটি বড় বলা হয়নি! তাই <span class="m">x − y = 4</span> হলে <span class="m">(7, 3) ⇒ <b>73</b></span>, আর <span class="m">y − x = 4</span> হলে <span class="m">(3, 7) ⇒ <b>37</b></span> — দুটোই সঠিক উত্তর!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> অনুশীলনী ১২.৪, প্রশ্ন ৫ বন্ধুকে বুঝিয়ে দাও: কোনো ভগ্নাংশের লব ও হর উভয়ের সাথে <span class="m">1</span> যোগ করলে <span class="m">4/5</span> হয় এবং উভয় থেকে <span class="m">5</span> বিয়োগ করলে <span class="m">1/2</span> হয়—সমীকরণ দুটি কী কী হবে?
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমীকরণ ও উত্তর দেখো</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমীকরণ ও উত্তর দেখো ও তারা জিতো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">🌿</div>
+    <div><b>সংখ্যা ও ভগ্নাংশের ধাঁধা জিতে নিলে!</b> পরের পাঠে <b>বাগান ও চারপাশের রাস্তা, বয়স আর বেতন-বৃদ্ধির</b> সিমুলেটর নিয়ে খেলবে!</div>
   </div>
 </section>
 
@@ -72,21 +103,38 @@ L.init({
   title: 'দুই অঙ্কের সংখ্যা ও ভগ্নাংশ সমস্যা',
   tag: 'অধ্যায় ১২ · পাঠ ৫',
   color: '#9333ea',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-06-ages-geometry-salary.html'
 });
 
-L.$('#pr11').onclick = () => {
-  L.$('#prOut').textContent = 'একদম সঠিক! (10x+y)+(10y+x) = 11(x+y) সর্বদা 11 দ্বারা বিভাজ্য; আর বিয়োগফল (10x+y)−(10y+x) = 9(x−y) সর্বদা 9 দ্বারা বিভাজ্য!';
-  L.good();
-  L.star('pred', 'অঙ্ক বিনিময় জাদু অনুমান');
-};
-L.$('#pr9').onclick = () => {
-  L.$('#prOut').textContent = '9 দ্বারা বিভাজ্য হয় বিয়োগফল (9(x−y))! আর যোগফল হয় 11(x+y), অর্থাৎ 11 দ্বারা বিভাজ্য!';
-};
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox5 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম সঠিক! (10x+y)+(10y+x) = 11(x+y) সর্বদা 11 দ্বারা বিভাজ্য; আর বিয়োগফল (10x+y)−(10y+x) = 9(x−y) সর্বদা 9 দ্বারা বিভাজ্য!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 9 দ্বারা বিভাজ্য হয় বিয়োগফল (9(x−y))! আর যোগফল হয় 11(x+y), অর্থাৎ 11 দ্বারা বিভাজ্য!';
+      L.bad();
+    }
+  };
+});
 
 const slX = L.$('#slX'), slY = L.$('#slY');
-let mv = 0;
+const m5 = L.mission(L.$('#l5Mission'), {
+  title: '🎯 ল্যাব মিশন: তিনটি বিখ্যাত বোর্ড সংখ্যা তৈরি করো',
+  key: 'l5-mission',
+  starLabel: 'দুই অঙ্কের সংখ্যা ল্যাব মিশন',
+  goals: [
+    'x = 7 এবং y = 3 সেট করে দেখো 73 + 37 = 110 (অনু. ১২.৪ প্রশ্ন ৮)',
+    'x = 2 এবং y = 7 সেট করে দেখো 72 = 8 × (2 + 7) (অনু. ১২.৪ প্রশ্ন ৭)',
+    'x ও y-কে সমান করে (যেমন 55) দেখো উল্টালেও বিয়োগফল 0 থাকে'
+  ]
+});
 function drawDig() {
   const x = +slX.value, y = +slY.value;
   L.$('#vX').textContent = L.BN(x);
@@ -109,8 +157,25 @@ function drawDig() {
   L.$('#digSvg').innerHTML = s;
   L.$('#digOut').innerHTML = `অঙ্কদ্বয়ের সমষ্টি <span class="m">x + y = ${L.BN(x+y)}</span> · অন্তর <span class="m">|x − y| = ${L.BN(Math.abs(x-y))}</span>। (উদা. ১২-এ <span class="m">43 − 34 = 9</span> মিলিয়ে দেখো!)`;
 }
-[slX, slY].forEach(el => el.addEventListener('input', () => { drawDig(); mv++; if (mv >= 3) L.star('digLab', 'দুই অঙ্কের সংখ্যা ল্যাব'); }));
+[slX, slY].forEach(el => el.addEventListener('input', () => {
+  drawDig();
+  const x = +slX.value, y = +slY.value;
+  if ((x === 7 && y === 3) || (x === 3 && y === 7)) m5.hit(0);
+  if (x === 2 && y === 7) m5.hit(1);
+  if (x === y) m5.hit(2);
+}));
 drawDig();
+
+L.match(L.$('#matchBox'), {
+  key: 'l5-match',
+  starLabel: 'সংখ্যা ও ভগ্নাংশ সমীকরণ ম্যাচ',
+  pairs: [
+    ['দশক x, একক y: মূল সংখ্যা', '10x + y'],
+    ['অঙ্ক বিনিময়ে মূল ও উল্টানো যোগফল', '11(x + y) — সর্বদা ১১ দ্বারা বিভাজ্য'],
+    ['অঙ্ক বিনিময়ে মূল ও উল্টানো বিয়োগফল', '9(x − y) — সর্বদা ৯ দ্বারা বিভাজ্য'],
+    ['লব ও হরে ১ যোগে মান 4/5', '(x + 1)/(y + 1) = 4/5']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'অনু. ১২.৪, প্রশ্ন ৭: দুই অঙ্কবিশিষ্ট সংখ্যার একক অঙ্ক দশক অঙ্কের তিনগুণ অপেক্ষা 1 বেশি (y = 3x+1); স্থান বিনিময় করলে প্রাপ্ত সংখ্যা অঙ্কদ্বয়ের সমষ্টির আটগুণ হয়। সংখ্যাটি কত?', ans: 27, hint: '10y+x = 8(x+y) ⇒ 2y = 7x; y = 3x+1 বসালে 6x+2 = 7x ⇒ x = 2, y = 7 ⇒ সংখ্যাটি 27!' },
@@ -140,7 +205,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সমাধান (অনু. ১২.৪, প্রশ্ন ৫):</b> ভগ্নাংশটি <span class="m">x/y</span> হলে (১) <span class="m">(x+1)/(y+1) = 4/5 ⇒ 5x − 4y = −1</span>, এবং (২) <span class="m">(x−5)/(y−5) = 1/2 ⇒ 2x − y = 5 ⇒ y = 2x − 5</span>। বসিয়ে পাই <span class="m">5x − 4(2x−5) = −1 ⇒ 3x = 21 ⇒ x = 7, y = 9</span> ⇒ ভগ্নাংশটি <b><span class="m">7/9</span></b> (পৃ. ৩৫৩ ✓)!';
-  L.good();
+  L.win('l5-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

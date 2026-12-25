@@ -1946,21 +1946,26 @@ const L = (() => {
 <section>
   <span class="tag">পাঠ ১ · পৃ. ২২৪–২২৯ · অনুশীলনী ১২.১</span>
   <h1>সমীকরণজোটের সমঞ্জসতা ও সমাধান-সংখ্যা</h1>
+  <div class="coach">
+    <div class="ico">🔀</div>
+    <div><b>সমাধান করার আগেই ভবিষ্যৎ বলে দাও!</b> মাত্র তিনটি অনুপাত (<span class="m">a₁/a₂, b₁/b₂, c₁/c₂</span>) দেখেই ১ সেকেন্ডে বুঝে ফেলবে রেখা দুটি ছেদ করবে, মিলে যাবে, নাকি কখনোই মিলবে না!</div>
+  </div>
   <p>দুই চলকবিশিষ্ট দুটি সরল সমীকরণ <span class="m">a₁x + b₁y = c₁</span> এবং <span class="m">a₂x + b₂y = c₂</span> সমাধান করার আগেই মাত্র ৩টি অনুপাত (<span class="m">a₁/a₂</span>, <span class="m">b₁/b₂</span>, <span class="m">c₁/c₂</span>) দেখেই বলে দেওয়া যায়—এদের <b>১টি সমাধান</b>, <b>অসংখ্য সমাধান</b>, নাকি <b>কোনো সমাধানই নেই</b>!</p>
 
-  <div class="predict">
-    <b>🤔 চটপট অনুমান:</b> <span class="m">2x + y = 12</span> এবং <span class="m">4x + 2y = 5</span> — এই সমীকরণজোটের কয়টি সমাধান থাকবে?
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="pr0">কোনো সমাধান নেই (অসমঞ্জস!)</button>
-      <button class="btn ghost" id="prInf">অসংখ্য সমাধান</button>
+  <div class="callout" id="predBox1">
+    <b>🎯 চটপট অনুমান করো (লক হবে!):</b> <span class="m">2x + y = 12</span> এবং <span class="m">4x + 2y = 5</span> — এই সমীকরণজোটের কয়টি সমাধান থাকবে?
+    <div class="pred-row">
+      <button class="pred-btn" data-ok="1">কোনো সমাধান নেই (অসমঞ্জস!)</button>
+      <button class="pred-btn" data-ok="0">অসংখ্য সমাধান</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#7e22ce"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#7e22ce"></p>
   </div>
 </section>
 
 <section>
   <h2>১. লাইভ সমঞ্জসতা ও সরলরেখা ক্লাসিফায়ার</h2>
   <p>প্রথম সমীকরণ <span class="m">2x + y = 6</span> স্থির রেখে দ্বিতীয় সমীকরণের <span class="m">a₂, b₂, c₂</span> পরিবর্তন করো (অথবা নিচের ৩টি প্রিসেট চাপো) এবং দেখো রেখা দুটি কীভাবে <b>ছেদকারী</b>, <b>সমাপতিত</b> বা <b>সমান্তরাল</b> হয়ে যায়!</p>
+  <div id="l1Mission"></div>
 
   <div class="preset-row" id="preRow">
     <button class="p-btn on" data-v="1,-1,1">১টি সমাধান (ছেদকারী)</button>
@@ -1979,7 +1984,7 @@ const L = (() => {
 </section>
 
 <section>
-  <h2>২. পৃষ্ঠা ২২৭-এর গোল্ডেন সারণি</h2>
+  <h2>২. পৃষ্ঠা ২২৭-এর গোল্ডেন সারণি ও বাছাই মিনি-গেম!</h2>
   <table class="c-tbl">
     <thead>
       <tr><th>অনুপাতের শর্ত</th><th>সমঞ্জসতা</th><th>নির্ভরশীলতা</th><th>সমাধান ও লেখচিত্র</th></tr>
@@ -1991,6 +1996,20 @@ const L = (() => {
     </tbody>
   </table>
   <p style="font-size:14.5px;color:var(--muted)"><b>বিশেষ নোট (পৃ. ২২৭):</b> উভয় সমীকরণে ধ্রুবক পদ শূন্য (<span class="m">c₁ = c₂ = 0</span>) হলে সমীকরণজোট কখনো অসমঞ্জস হয় না (অন্তত <span class="m">(0, 0)</span> একটি সমাধান থাকেই!)।</p>
+  <div id="sortBox" style="margin-top:12px"></div>
+
+  <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “প্রথম দুটি অসমান হলে একটাই সমাধান, তিনটি সমান হলে অসংখ্য—ধ্রুবক অসমান হলে নেই সমাধান!”</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ১: অসমঞ্জস সমীকরণজোট কি পরস্পর নির্ভরশীল?</div>
+      <div class="back"><b>না!</b> অসমঞ্জস সমীকরণজোট <b>পরস্পর অনির্ভরশীল</b> (কারণ একটি থেকে অন্যটি পাওয়া যায় না)—শুধু অসংখ্য সমাধান হলেই নির্ভরশীল হয়!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ২: <span class="m">3x + 2y = 0</span> এবং <span class="m">9x − 6y = 0</span>-এর সমাধান কয়টি?</div>
+      <div class="back"><b>একটিমাত্র সমাধান <span class="m">(0, 0)</span>!</b> কারণ <span class="m">3/9 ≠ 2/(−6)</span>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -2000,13 +2019,20 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: নির্ণায়ক (Determinant) D = a₁b₂ − a₂b₁ ≠ 0</summary>
-    <p><span class="m">a₁/a₂ ≠ b₁/b₂</span> শর্তটিকে আড়গুণন করলে হয় <b><span class="m">a₁b₂ − a₂b₁ ≠ 0</span></b>! উচ্চতর গণিতে এই রাশিটিকে সহগ ম্যাট্রিক্সের <b>নির্ণায়ক (Determinant)</b> বলে—নির্ণায়ক অশূন্য হলেই কেবল ক্রেমারের নিয়মে অনন্য সমাধান পাওয়া যায়!</p>
+    <div class="bridge-body">
+      <p><span class="m">a₁/a₂ ≠ b₁/b₂</span> শর্তটিকে আড়গুণন করলে হয় <b><span class="m">a₁b₂ − a₂b₁ ≠ 0</span></b>! উচ্চতর গণিতে এই রাশিটিকে সহগ ম্যাট্রিক্সের <b>নির্ণায়ক (Determinant)</b> বলে—নির্ণায়ক অশূন্য হলেই কেবল ক্রেমারের নিয়মে অনন্য সমাধান পাওয়া যায়!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ১ লাইনে বলো—অনুশীলনী ১২.১ প্রশ্ন ৪ (<span class="m">3x+2y=0, 6x+4y=0</span>) আর প্রশ্ন ৫ (<span class="m">3x+2y=0, 9x−6y=0</span>)-এর মধ্যে কোনটির অসংখ্য সমাধান আর কোনটির একটিমাত্র সমাধান?
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও ও তারা জিতো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">⚡</div>
+    <div><b>সমঞ্জসতা একদম ক্লিয়ার!</b> পরের পাঠে একই সমীকরণজোটকে <b>প্রতিস্থাপন বনাম অপনয়ন</b> স্টুডিওতে পাশাপাশি সমাধান করবে!</div>
   </div>
 </section>
 
@@ -2017,21 +2043,38 @@ L.init({
   title: 'সমীকরণজোটের সমঞ্জসতা ও সমাধান-সংখ্যা',
   tag: 'অধ্যায় ১২ · পাঠ ১',
   color: '#9333ea',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-02-substitution-elimination.html'
 });
 
-L.$('#pr0').onclick = () => {
-  L.$('#prOut').textContent = 'একদম সঠিক! ১ম সমীকরণকে ২ গুণ করলে 4x + 2y = 24 হয়, অথচ ২য় সমীকরণে 4x + 2y = 5 (24 = 5 অসম্ভব!)। তাই অসমঞ্জস ও কোনো সমাধান নেই!';
-  L.good();
-  L.star('pred', 'অসমঞ্জসতা অনুমান');
-};
-L.$('#prInf').onclick = () => {
-  L.$('#prOut').textContent = 'খেয়াল করো: 2/4 = 1/2 = 1/2 কিন্তু ধ্রুবক 12/5 ≠ 1/2! তাই রেখা দুটি সমান্তরাল—কোনো সমাধান নেই!';
-};
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox1 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম সঠিক! ১ম সমীকরণকে ২ গুণ করলে 4x + 2y = 24 হয়, অথচ ২য় সমীকরণে 4x + 2y = 5 (24 = 5 অসম্ভব!)। তাই অসমঞ্জস ও কোনো সমাধান নেই!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 খেয়াল করো: 2/4 = 1/2 = 1/2 কিন্তু ধ্রুবক 12/5 ≠ 1/2! তাই রেখা দুটি সমান্তরাল—কোনো সমাধান নেই!';
+      L.bad();
+    }
+  };
+});
 
 const sla = L.$('#sla'), slb = L.$('#slb'), slc = L.$('#slc');
-const seenCases = new Set();
+const m1 = L.mission(L.$('#l1Mission'), {
+  title: '🎯 ল্যাব মিশন: তিনটি জ্যামিতিক অবস্থা চোখে দেখো',
+  key: 'l1-mission',
+  starLabel: 'সমঞ্জসতা ক্লাসিফায়ার মিশন',
+  goals: [
+    '“অসংখ্য সমাধান (সমাপতিত)” প্রিসেটে ক্লিক করে একই রেখা দেখো',
+    '“কোনো সমাধান নেই (সমান্তরাল)” প্রিসেটে ক্লিক করে সমান্তরাল রেখা দেখো',
+    'যেকোনো স্লাইডার সরিয়ে একটি ছেদবিন্দু (অনন্য সমাধান) তৈরি করো'
+  ]
+});
 
 function drawCl() {
   const a1 = 2, b1 = 1, c1 = 6;
@@ -2078,19 +2121,17 @@ function drawCl() {
       s += `<text x="${toX(ix)+10}" y="${toY(iy)-8}" font-family="Fredoka" font-size="14" font-weight="700" fill="#dc2626">(${L.BN(ix.toFixed(1))}, ${L.BN(iy.toFixed(1))})</text>`;
     }
     msg = `✅ <b>সমঞ্জস, অনির্ভরশীল — একটিমাত্র সমাধান!</b> (<span class="m">a₁/a₂ ≠ b₁/b₂</span>) · ছেদবিন্দু = <b>(${L.BN(ix.toFixed(2))}, ${L.BN(iy.toFixed(2))})</b>।`;
-    seenCases.add('unique');
   } else if (a1*c2 === a2*c1 && b1*c2 === b2*c1) {
     msg = `🟣 <b>সমঞ্জস, পরস্পর নির্ভরশীল — অসংখ্য সমাধান!</b> (<span class="m">a₁/a₂ = b₁/b₂ = c₁/c₂</span>) · রেখা দুটি পরস্পরের ওপর সমাপতিত!`;
-    seenCases.add('inf');
+    m1.hit(0);
   } else {
     msg = `❌ <b>অসমঞ্জস, অনির্ভরশীল — কোনো সমাধান নেই!</b> (<span class="m">a₁/a₂ = b₁/b₂ ≠ c₁/c₂</span>) · রেখা দুটি সমান্তরাল!`;
-    seenCases.add('none');
+    m1.hit(1);
   }
   s += `<text x="72" y="34" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#2563eb">2x + y = 6</text>`;
   s += `<text x="72" y="54" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#9333ea">${a2}x ${b2>=0?'+':'−'} ${Math.abs(b2)}y = ${c2}</text>`;
   L.$('#clSvg').innerHTML = s;
   L.$('#clOut').innerHTML = msg;
-  if (seenCases.size === 3) L.star('clLab', 'সমঞ্জসতা ক্লাসিফায়ার');
 }
 
 document.querySelectorAll('#preRow .p-btn').forEach(btn => {
@@ -2102,8 +2143,29 @@ document.querySelectorAll('#preRow .p-btn').forEach(btn => {
     drawCl(); L.pop();
   };
 });
-[sla, slb, slc].forEach(el => el.addEventListener('input', drawCl));
+[sla, slb, slc].forEach(el => el.addEventListener('input', () => {
+  drawCl();
+  if (2 * (+slb.value) - (+sla.value) * 1 !== 0) m1.hit(2);
+}));
 drawCl();
+
+L.sort(L.$('#sortBox'), {
+  key: 'l1-sort',
+  starLabel: 'সমঞ্জসতা বাছাই চ্যালেঞ্জ',
+  buckets: [
+    ['one', '১টি সমাধান (ছেদকারী)', '#16a34a'],
+    ['inf', 'অসংখ্য সমাধান (সমাপতিত)', '#9333ea'],
+    ['none', 'কোনো সমাধান নেই (সমান্তরাল)', '#dc2626']
+  ],
+  items: [
+    ['x + y = 5 এবং x − y = 1', 'one', '1/1 ≠ 1/(−1) ⇒ ১টি অনন্য সমাধান (3, 2)!', 'x ও y-এর সহগের অনুপাত তুলনা করো।'],
+    ['2x + y = 3 এবং 4x + 2y = 6', 'inf', '2/4 = 1/2 = 3/6 ⇒ তিনটিই সমান, তাই অসংখ্য সমাধান!', '১ম সমীকরণকে ২ গুণ করলে ২য়টি পাওয়া যায়!'],
+    ['x − y = 4 এবং 3x − 3y = 10', 'none', '1/3 = (−1)/(−3) ≠ 4/10 ⇒ অসমঞ্জস, কোনো সমাধান নেই!', 'ধ্রুবকের অনুপাত 4/10 কি 1/3-এর সমান?'],
+    ['3x + 2y = 0 এবং 6x + 4y = 0', 'inf', '3/6 = 2/4 এবং c₁=c₂=0 ⇒ অসংখ্য সমাধান!', '২য় সমীকরণটি ১মটির ঠিক দ্বিগুণ!'],
+    ['3x + 2y = 0 এবং 9x − 6y = 0', 'one', '3/9 ≠ 2/(−6) ⇒ কেবল (0, 0) একটিমাত্র সমাধান!', 'চিহ্নের পার্থক্য দেখো: +2 বনাম −6!'],
+    ['2x + 3y = 7 এবং 4x + 6y = 5', 'none', '2/4 = 3/6 ≠ 7/5 ⇒ সমান্তরাল রেখা, সমাধান নেই!', 'বামপক্ষ দ্বিগুণ হয়েছে, কিন্তু ডানপক্ষ হয়নি!']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   { q: '2x + y = 12 এবং x − y = 3 সমীকরণজোটের সমাধানে x-এর মান কত? (পৃ. ২২৫)', ans: 5, hint: 'সমীকরণ দুটি যোগ করো: 3x = 15 ⇒ x = 5!' },
@@ -2133,7 +2195,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সঠিক উত্তর:</b> প্রশ্ন ৪-এ <span class="m">3/6 = 2/4 = 1/2</span> (এবং <span class="m">c₁ = c₂ = 0</span>) ⇒ সমঞ্জস, নির্ভরশীল ও <b>অসংখ্য সমাধান</b>! আর প্রশ্ন ৫-এ <span class="m">3/9 = 1/3 ≠ 2/(−6) = −1/3</span> ⇒ সমঞ্জস, অনির্ভরশীল ও <b>একটিমাত্র সমাধান <span class="m">(0, 0)</span></b>!';
-  L.good();
+  L.win('l1-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>
