@@ -1946,8 +1946,19 @@ const L = (() => {
 <main>
   <section class="card">
     <h2>১. তাস বা বইয়ের স্তূপ বাঁকিয়ে দিলে কি আয়তন-ক্ষেত্রফল বদলায়?</h2>
+    <div class="coach">
+      <div class="ico">🟦</div>
+      <div><b>আকৃতি কাত হলেও ক্ষেত্রফল এক বিন্দুও বদলায় না!</b> একই ভূমি আর একই সমান্তরাল রেখার মাঝে ত্রিভুজ বা সামান্তরিক যতই সরাও—ক্ষেত্রফল অটল থাকে! চলো শিয়ার ল্যাবে দেখি!</div>
+    </div>
     <p>টেবিলের ওপর একটা তাসের প্যাকেট সোজা করে রাখো—পাশ থেকে দেখলে সেটা একটি <b>আয়তক্ষেত্র</b>। এবার ওপরের দিকটা আঙুল দিয়ে একটু কাত করে দাও—ওটা হয়ে গেল একটি <b>সামান্তরিক</b>! বলো তো, তাসগুলোর মোট ক্ষেত্রফল কি একটুও বদলাল?</p>
-    <p>একদমই না! ভূমিও সমান আছে, উচ্চতাও সমান আছে—শুধু আকৃতি বাঁকা হয়েছে (পরিসীমা বেড়েছে, কিন্তু <b>ক্ষেত্রফল হুবহু সমান!</b>)। এটাই হলো <b>উপপাদ্য ৩৬ ও ৩৭</b>-এর মূল রহস্য!</p>
+    <div class="callout" id="predBox1">
+      <b>🎯 চটপট অনুমান করো (লক হবে!):</b> একই ভূমি ও একই সমান্তরাল যুগলের মধ্যে একটি <b>আয়তক্ষেত্র</b> ও একটি <b>সামান্তরিক</b> আঁকলে এদের ক্ষেত্রফল ও পরিসীমার সম্পর্ক কী হবে?
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">ক্ষেত্রফল সমান, কিন্তু সামান্তরিকের পরিসীমা বড়!</button>
+        <button class="pred-btn" data-ok="0">ক্ষেত্রফল ও পরিসীমা উভয়ই সমান</button>
+      </div>
+      <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#854d0e"></p>
+    </div>
     <div class="callout">
       <b>⚠️ বোর্ডের প্রিয় সতর্কতা (পৃ. ২৮৬, নমুনা প্রশ্ন ২):</b><br>
       • দুটি ত্রিভুজ <b>সর্বসম</b> হলে তাদের ক্ষেত্রফল <b>অবশ্যই সমান</b>।<br>
@@ -1958,6 +1969,7 @@ const L = (() => {
   <section class="card">
     <h2>২. লাইভ ল্যাব: সমান্তরাল ট্র্যাক শিয়ার (Shear) ভিজুয়ালাইজার (উপ. ৩৬–৩৭, পৃ. ২৮৬–২৮৮)</h2>
     <p>স্লাইডার টেনে ওপরের শীর্ষবিন্দুকে সমান্তরাল লাইনের ওপর দিয়ে বামে-ডানে সরাও! দেখো বাহুর দৈর্ঘ্য ও কোণ বদলে যাচ্ছে, কিন্তু <b>ক্ষেত্রফল একদম অটল!</b></p>
+    <div id="l1Mission"></div>
 
     <div class="mode-bar" id="shearTabs">
       <button class="mbtn on" data-m="tri" type="button">🔺 উপপাদ্য ৩৬: একই ভূমিতে ত্রিভুজ</button>
@@ -1979,16 +1991,29 @@ const L = (() => {
       <div class="sbox"><div class="lb">স্থির উচ্চতা (h)</div><div class="vl" id="stH">6 একক</div></div>
       <div class="sbox" style="border-color:#ca8a04;background:#fefce8"><div class="lb" id="stAreaLbl">ত্রিভুজের ক্ষেত্রফল (½bh)</div><div class="vl" id="stArea">30 বর্গ একক ✓</div></div>
     </div>
-    <p class="muted" style="text-align:center;margin:8px 0 0;font-size:14px" id="labHint">তিনটি মোডেই স্লাইডার সরিয়ে স্থির ক্ষেত্রফল যাচাই করো ★ পেতে!</p>
   </section>
 
   <section class="card">
-    <h2>৩. উপপাদ্য ৩৬, অনুসিদ্ধান্ত ১–২ এবং উপপাদ্য ৩৭ (পৃ. ২৮৬–২৮৮)</h2>
+    <h2>৩. উপপাদ্য ৩৬–৩৭ ও মিনি-গেম: ক্ষেত্রফল সম্পর্ক জোড়া মেলাও!</h2>
     <div class="callout">
       <b>উপপাদ্য ৩৬:</b> একই ভূমির ওপর এবং একই সমান্তরাল রেখাযুগলের মধ্যে অবস্থিত সকল ত্রিভুজক্ষেত্রের ক্ষেত্রফল সমান (<span class="m">ΔABC = ΔDBC = ½ · BC · h</span>)।<br>
       <b>অনুসিদ্ধান্ত ১:</b> একই ভূমির একই পাশে অবস্থিত দুটি ত্রিভুজের ক্ষেত্রফল সমান হলে তারা একই সমান্তরাল রেখাযুগলের মধ্যে অবস্থিত।<br>
       <b>অনুসিদ্ধান্ত ২:</b> কোনো ত্রিভুজ ও সামান্তরিক একই ভূমি ও একই সমান্তরাল রেখাযুগলের মধ্যে অবস্থিত হলে, <b>ত্রিভুজের ক্ষেত্রফল = ½ × সামান্তরিকের ক্ষেত্রফল</b>!<br>
       <b>উপপাদ্য ৩৭:</b> একই ভূমির ওপর এবং একই সমান্তরাল রেখাযুগলের মধ্যে অবস্থিত সকল সামান্তরিকক্ষেত্রের ক্ষেত্রফল সমান (<span class="m">ABCD = ABEF = AB · h</span>)।
+    </div>
+    <div id="matchBox" style="margin-top:12px"></div>
+
+    <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “একই ভূমি, সমান্তরাল দুই রেখার মাঝে—সব ত্রিভুজ সমান, আর সামান্তরিকের অর্ধেক সাজে!”</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ১: সমান উচ্চতা ও সমান ক্ষেত্রফল হলে সামান্তরিক ও ত্রিভুজের ভূমির অনুপাত কত?</div>
+        <div class="back"><b><span class="m">1 : 2</span>!</b> কারণ <span class="m">b₁·h = ½ b₂·h ⇒ b₂ = 2b₁</span> (ত্রিভুজের ভূমি সামান্তরিকের ভূমির দ্বিগুণ)!</div>
+      </div>
+      <div class="flip">
+        <div class="front">🃏 ফ্লিপ কার্ড ২: দুটি ত্রিভুজের ক্ষেত্রফল সমান হলে তারা কি সর্বসম?</div>
+        <div class="back"><b>সর্বদা নয়!</b> সর্বসম ⇒ ক্ষেত্রফল সমান, কিন্তু ক্ষেত্রফল সমান হলেই আকৃতি (সর্বসমতা) সমান হয় না!</div>
+      </div>
     </div>
   </section>
 
@@ -2005,7 +2030,9 @@ const L = (() => {
   <section class="card">
     <details class="bridge">
       <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ক্যাভালিয়েরি নীতি ও লিনিয়ার অ্যালজেব্রার Shear Matrix</summary>
-      <p>সমান্তরাল রেখা বরাবর জ্যামিতিক চিত্রকে কাত করাকে উচ্চতর গণিতে বলে <b>শিয়ার ট্রান্সফরমেশন (Shear Transformation)</b>, যার ম্যাট্রিক্স <span class="m">[[1, k], [0, 1]]</span>। এর নির্ণায়ক (Determinant) <span class="m">1×1 − k×0 = <b>1</b></span>—তাই যেকোনো শিয়ারে ক্ষেত্রফল সর্বদা অবিকৃত থাকে!</p>
+      <div class="bridge-body">
+        <p>সমান্তরাল রেখা বরাবর জ্যামিতিক চিত্রকে কাত করাকে উচ্চতর গণিতে বলে <b>শিয়ার ট্রান্সফরমেশন (Shear Transformation)</b>, যার ম্যাট্রিক্স <span class="m">[[1, k], [0, 1]]</span>। এর নির্ণায়ক (Determinant) <span class="m">1×1 − k×0 = <b>1</b></span>—তাই যেকোনো শিয়ারে ক্ষেত্রফল সর্বদা অবিকৃত থাকে!</p>
+      </div>
     </details>
 
     <div class="teach">
@@ -2013,9 +2040,14 @@ const L = (() => {
       <p>একটি আয়তক্ষেত্র ও একটি সামান্তরিক একই ভূমি ও একই সমান্তরাল যুগলের মাঝে থাকলে তাদের ক্ষেত্রফল সমান হয়, কিন্তু সামান্তরিকটির পরিসীমা আয়তটির চেয়ে বড় হয় কেন? (অনুশীলনী ১৫, প্রশ্ন ৫)</p>
       <textarea id="teachIn" rows="2" placeholder="যেমন: আয়তের পাশের বাহু লম্ব (ক্ষুদ্রতম দূরত্ব), কিন্তু সামান্তরিকের তির্যক বাহু অতিভুজের মতো লম্বের চেয়ে বড়..."></textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো</button>
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা যাচাই করো ও তারা জিতো</button>
       </div>
       <div id="teachOut" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div class="coach" style="margin-top:16px">
+      <div class="ico">⚡</div>
+      <div><b>উপপাদ্য ৩৬–৩৭ জলের মতো পরিষ্কার!</b> পরের পাঠে ঠিক এই অর্ধেক-সম্পর্ক কাজে লাগিয়েই দেখবে ২,৩০০ বছর পুরোনো <b>ইউক্লিডের উইন্ডমিল পিথাগোরাস প্রমাণ</b>!</div>
     </div>
   </section>
 </main>
@@ -2026,12 +2058,29 @@ L.init({
   title: 'একই ভূমিতে ত্রিভুজ ও সামান্তরিক (উপপাদ্য ৩৬–৩৭)',
   tag: 'অধ্যায় ১৫ · পাঠ ১',
   color: '#ca8a04',
-  maxStars: 4,
+  maxStars: 5,
   next: { href: 'lesson-02-pythagoras-euclid.html', label: 'পাঠ ২: পিথাগোরাসের উপপাদ্য (উপ. ৩৮)' }
 });
 
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox1 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম ঠিক! ভূমি ও উচ্চতা সমান বলে ক্ষেত্রফল সমান, কিন্তু সামান্তরিকের হেলানো বাহু লম্বের চেয়ে বড় বলে এর পরিসীমা বেশি!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 ক্ষেত্রফল সমান হলেও সামান্তরিকের তির্যক বাহু আয়তের লম্ব বাহুর চেয়ে বড়—তাই সামান্তরিকের পরিসীমা বড় হয়!';
+      L.bad();
+    }
+  };
+});
+
 const svg = L.$('#shearSvg'), slX = L.$('#slX');
-const stAreaLbl = L.$('#stAreaLbl'), stArea = L.$('#stArea'), hintEl = L.$('#labHint');
+const stAreaLbl = L.$('#stAreaLbl'), stArea = L.$('#stArea');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent){
   const n = document.createElementNS(NS, tag);
@@ -2041,15 +2090,16 @@ function el(tag, attrs, parent){
 }
 
 let mode = 'tri';
-const seenModes = new Set(['tri']);
-let moved = 0;
-
-function checkStar(){
-  if (seenModes.size >= 3 && moved >= 2) {
-    L.star('lab', 'উপপাদ্য ৩৬–৩৭ শিয়ার ক্ষেত্রফল আয়ত্ত!');
-    hintEl.textContent = '★ অসাধারণ! তুমি ত্রিভুজ, সামান্তরিক ও অর্ধেক-সম্পর্ক তিনটিই হাতে-কলমে যাচাই করেছ!';
-  }
-}
+const m1 = L.mission(L.$('#l1Mission'), {
+  title: '🎯 ল্যাব মিশন: তিনটি শিয়ার মোডে স্থির ক্ষেত্রফল যাচাই করো',
+  key: 'l1-mission',
+  starLabel: 'শিয়ার ক্ষেত্রফল ল্যাব মিশন',
+  goals: [
+    'সমান্তরাল ট্র্যাক স্লাইডার সরিয়ে দেখো ত্রিভুজের ক্ষেত্রফল স্থির থাকে',
+    '“▱ উপপাদ্য ৩৭: একই ভূমিতে সামান্তরিক” মোড পরীক্ষা করো',
+    '“⚖️ অনুসিদ্ধান্ত ২: Δ = ½ × সামান্তরিক” মোড পরীক্ষা করো'
+  ]
+});
 
 function drawShear(){
   const tx = +slX.value;
@@ -2115,13 +2165,24 @@ L.$('#shearTabs').addEventListener('click', e => {
   L.$('#shearTabs').querySelectorAll('.mbtn').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
   mode = b.dataset.m;
-  seenModes.add(mode);
   L.pop();
   drawShear();
-  checkStar();
+  if (mode === 'para') m1.hit(1);
+  if (mode === 'half') m1.hit(2);
 });
-slX.addEventListener('input', () => { moved++; drawShear(); checkStar(); });
+slX.addEventListener('input', () => { drawShear(); m1.hit(0); });
 drawShear();
+
+L.match(L.$('#matchBox'), {
+  key: 'l1-match',
+  starLabel: 'ক্ষেত্রফল উপপাদ্য ম্যাচ',
+  pairs: [
+    ['উপপাদ্য ৩৬ (একই ভূমি ও সমান্তরাল)', 'সকল ত্রিভুজের ক্ষেত্রফল সমান'],
+    ['অনুসিদ্ধান্ত ২ (একই ভূমি ও সমান্তরাল)', 'ত্রিভুজ = ½ × সামান্তরিক'],
+    ['উপপাদ্য ৩৭ (একই ভূমি ও সমান্তরাল)', 'সকল সামান্তরিকের ক্ষেত্রফল সমান'],
+    ['সমান ক্ষেত্রফলে সামান্তরিক : ত্রিভুজের ভূমি', '1 : 2 (ত্রিভুজের ভূমি দ্বিগুণ)']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   {
@@ -2174,8 +2235,7 @@ L.$('#teachBtn').addEventListener('click', () => {
     return;
   }
   out.innerHTML = '🌟 নিখুঁত! আয়তের পাশের বাহু দুটি সমান্তরাল রেখার মধ্যবর্তী <b>লম্ব (ক্ষুদ্রতম)</b> দূরত্ব, কিন্তু সামান্তরিকের হেলানো বাহু দুটি লম্বের চেয়ে বড় (অতিভুজ)—তাই ক্ষেত্রফল সমান হলেও সামান্তরিকের পরিসীমা বেশি!';
-  L.good();
-  L.star('teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
+  L.win('l1-teach', 'ফাইনম্যান ব্যাখ্যা সম্পন্ন!');
 });
 </script>
 </body>
