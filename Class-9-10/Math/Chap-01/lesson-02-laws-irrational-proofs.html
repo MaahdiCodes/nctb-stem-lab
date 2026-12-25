@@ -821,6 +821,61 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1250,13 +1305,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = typeof o.next === 'string' ? o.next : (o.next && o.next.href) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1809,21 +1868,73 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(missions.length)}`;
+      pill.classList.toggle('done', doneSet.size === missions.length);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === missions.length) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
   .proof-step {
     background: #fff; border: 2px solid var(--line); border-left: 5px solid #7c3aed;
-    border-radius: 14px; padding: 10px 13px; margin: 8px 0; transition: all 0.25s;
+    border-radius: 14px; padding: 10px 13px; margin: 8px 0; transition: all 0.28s;
   }
-  .proof-step.hide { opacity: 0.22; filter: blur(1px); }
+  .proof-step.hide { opacity: 0.2; filter: blur(1px); }
+  .proof-step.fresh { border-color: #7c3aed; background: #faf5ff; transform: scale(1.01); }
   .ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
-  .pill-btn { padding: 7px 13px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn { padding: 7px 13px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 40px; }
   .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #ede9fe; border-color: #7c3aed; color: #4c1d95; }
   .law-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin: 10px 0; }
   .law-card { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 0.92rem; }
   .law-card b { color: #4c1d95; display: block; margin-bottom: 3px; font-family: "Hind Siliguri", sans-serif; }
+  .pred-btn { flex: 1; min-width: 195px; text-align: left; }
+  .pred-btn.chosen-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .pred-btn.chosen-bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 </style>
 </head>
 <body>
@@ -1831,8 +1942,58 @@ const L = (() => {
 
 <section>
   <span class="step-badge">⚖️ পাতা ১ · বাস্তব সংখ্যার মৌলিক ও অসমতা বিধি (বই পৃ. ৪)</span>
-  <h2>যোগ-গুণের ৬টি বিধি এবং অসমতার ৩টি বিধি (সাবধান: ঋণাত্মক গুণ!)</h2>
-  <p>বীজগণিতের প্রতিটি সমীকরণ ও অসমতা সমাধানের ভিত্তি হলো পৃষ্ঠা ৪-এর এই ৯টি বিধি:</p>
+  <h2>যোগ-গুণের ৬টি বিধি এবং অসমতার দাঁড়িপাল্লা!</h2>
+
+  <div class="coach">
+    <div class="coach-face">⚖️</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> অসমতার সবচেয়ে বড় ফাঁদটা আজ আমরা হাতে-কলমে ধরব — ঋণাত্মক সংখ্যা গুণ করলে অসমতার চিহ্ন কেন উল্টে যায়! তারপর বোর্ড পরীক্ষার সুপারহিট <b>√2 অমূলদ প্রমাণ</b> নিজে সাজাব।
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> আমরা জানি <span class="m">2 &lt; 5</span>। যদি উভয়পক্ষকে <b>−2</b> দিয়ে গুণ করি, তবে <span class="m">−4</span> আর <span class="m">−10</span>-এর মধ্যে সম্পর্ক কী হবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p2A">🔄 −4 &gt; −10 (অসমতার চিহ্ন উল্টে যাবে!)</button>
+      <button class="pred-btn" id="p2B">➡️ −4 &lt; −10 (চিহ্ন আগের মতোই থাকবে)</button>
+    </div>
+    <div class="box" id="p2Out" hidden style="margin-top:8px"></div>
+  </div>
+
+  <div id="ineqMission"></div>
+
+  <div class="lab-stage">
+    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#4c1d95">বিধি ৯ ল্যাব: শুরুতে <span class="m">a = 2</span> ও <span class="m">b = 5</span> (<span class="m">2 &lt; 5</span>)। গুণক <span class="m">c</span> বদলে দাঁড়িপাল্লা ও সংখ্যারেখা দেখো!</p>
+    <div class="ctrl-row" id="cBtns">
+      <button class="pill-btn on" data-c="2">c = +2</button>
+      <button class="pill-btn" data-c="1">c = +1</button>
+      <button class="pill-btn" data-c="0">c = 0</button>
+      <button class="pill-btn" data-c="-1">c = −1</button>
+      <button class="pill-btn" data-c="-2">c = −2</button>
+    </div>
+    <svg id="ineqSvg" viewBox="0 0 600 170" aria-label="অসমতার দাঁড়িপাল্লা ও সংখ্যারেখা">
+      <rect x="0" y="0" width="600" height="170" fill="#faf5ff" rx="12"/>
+      <!-- Balance beam badge -->
+      <rect x="195" y="10" width="210" height="34" rx="17" fill="#fff" stroke="#c4b5fd" stroke-width="2"/>
+      <text id="ineqEq" x="300" y="33" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">ac = 4  &lt;  10 = bc</text>
+      <!-- Number line -->
+      <line x1="30" y1="104" x2="570" y2="104" stroke="#334155" stroke-width="3"/>
+      <line x1="300" y1="95" x2="300" y2="113" stroke="#64748b" stroke-width="2.5"/>
+      <text x="300" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">0</text>
+      <text x="65" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">−10</text>
+      <text x="535" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">+10</text>
+      <g id="dotA" style="transition:transform 0.45s cubic-bezier(.34,1.4,.64,1)" transform="translate(394, 104)">
+        <circle r="14" fill="#2563eb" stroke="#fff" stroke-width="2.5"/><text id="txtA" y="4" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">4</text>
+        <text y="-20" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="800">ac</text>
+      </g>
+      <g id="dotB" style="transition:transform 0.45s cubic-bezier(.34,1.4,.64,1)" transform="translate(535, 104)">
+        <circle r="14" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><text id="txtB" y="4" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">10</text>
+        <text y="-20" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="800">bc</text>
+      </g>
+      <g id="ineqFx"></g>
+      <text id="ineqCap" x="300" y="156" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">c = +2 (&gt; 0): 4 &lt; 10 — অসমতার চিহ্ন ঠিক আছে!</text>
+    </svg>
+  </div>
 
   <div class="law-grid">
     <div class="law-card"><b>১. আবদ্ধতা বিধি</b><span class="m">a, b ∈ ℝ ⇒ a+b ∈ ℝ</span> এবং <span class="m">ab ∈ ℝ</span></div>
@@ -1842,34 +2003,12 @@ const L = (() => {
     <div class="law-card"><b>৫. বিপরীতক</b><span class="m">a + (−a) = 0</span> এবং <span class="m">a ≠ 0 ⇒ a · (1/a) = 1</span></div>
     <div class="law-card"><b>৬. বণ্টন বিধি</b><span class="m">a(b + c) = ab + ac</span></div>
   </div>
-
-  <div class="lab-stage">
-    <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#4c1d95">বিধি ৯ (অসমতায় গুণ): ধরি <span class="m">a = 2</span> এবং <span class="m">b = 5</span> (তাই <span class="m">2 &lt; 5</span>)। এবার <span class="m">c</span>-এর মান বদলে দেখো!</p>
-    <div class="ctrl-row">
-      <button class="pill-btn on" id="cPos">c = +2 দিয়ে গুণ করো (c &gt; 0)</button>
-      <button class="pill-btn" id="cNeg">c = −2 দিয়ে গুণ করো (c &lt; 0)</button>
-    </div>
-    <svg id="ineqSvg" viewBox="0 0 600 135">
-      <rect x="0" y="0" width="600" height="135" fill="#faf5ff" rx="12"/>
-      <line x1="30" y1="74" x2="570" y2="74" stroke="#334155" stroke-width="3"/>
-      <circle cx="300" cy="74" r="4" fill="#64748b"/><text x="300" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">0</text>
-      <g id="dotA" transform="translate(390, 74)">
-        <circle r="12" fill="#2563eb"/><text id="txtA" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4</text>
-        <text y="-18" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800">ac</text>
-      </g>
-      <g id="dotB" transform="translate(525, 74)">
-        <circle r="12" fill="#16a34a"/><text id="txtB" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">10</text>
-        <text y="-18" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">bc</text>
-      </g>
-      <text id="ineqCap" x="300" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#166534">c = +2 (&gt; 0): 4 &lt; 10 — অসমতার চিহ্ন ঠিক আছে!</text>
-    </svg>
-  </div>
 </section>
 
 <section>
-  <span class="step-badge">🎯 পাতা ২ · বোর্ডের সবচেয়ে গুরুত্বপূর্ণ প্রমাণ (বই পৃ. ৪–৫)</span>
+  <span class="step-badge">🎯 পাতা ২ · বোর্ডের সবচেয়ে গুরুত্বপূর্ণ প্রমাণ + ক্রম সাজানো খেলা (বই পৃ. ৪–৫)</span>
   <h2>প্রতিজ্ঞা: প্রমাণ করো যে, √2 একটি অমূলদ সংখ্যা (পরোক্ষ প্রমাণ)</h2>
-  <p>একই কাঠামো দিয়ে তুমি <b>√3, √5, √6, √7, √10</b> — যেকোনোটি প্রমাণ করতে পারবে! নিচে সংখ্যা বেছে নিয়ে ধাপে ধাপে প্রমাণটি উন্মোচন করো:</p>
+  <p>একই কাঠামো দিয়ে তুমি <b>√3, √5, √6, √7, √10</b> — যেকোনোটি প্রমাণ করতে পারবে! আগে থিয়েটারে দেখো, তারপর নিচের পাজলে নিজে ধাপ সাজাও:</p>
 
   <div class="ctrl-row" id="rootBtns">
     <button class="pill-btn on" data-n="2">√2</button>
@@ -1883,8 +2022,13 @@ const L = (() => {
   <div id="proofSteps"></div>
   <div class="ctrl-row">
     <button class="fill" id="nextProofBtn">▶ পরের ধাপ দেখাও</button>
-    <button id="allProofBtn">সব ধাপ একসাথে দেখো</button>
+    <button id="autoProofBtn">🎬 অটো-প্লে</button>
+    <button class="pill-btn" id="slowProofBtn">🐢 ধীরগতিতে</button>
+    <button id="allProofBtn">সব ধাপ দেখো</button>
   </div>
+
+  <h3>🧩 এবার তোমার পালা! √2 অমূলদ প্রমাণের ৫টি ধাপ সঠিক ক্রমে সাজাও</h3>
+  <div id="proofOrder"></div>
 </section>
 
 <section>
@@ -1911,8 +2055,23 @@ const L = (() => {
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান</span>
-  <h2>বিধি ও ক্রমিক সংখ্যার গণনা</h2>
+  <span class="step-badge">🧮 পাতা ৪ · স্মৃতি-কার্ড + হাতে-কলমে সমাধান</span>
+  <h2>মনে রাখার ছড়া, ফ্লিপ-কার্ড ও অঙ্ক চর্চা</h2>
+
+  <div class="mn">💡 ছড়া: “ঋণাত্মক গুণে চিহ্ন ঘোরে — সহমৌলিক ভগ্নাংশ কভু পূর্ণ না হয়!”</div>
+
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🔄</span><b>কখন অসমতার চিহ্ন উল্টে যায়?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">উভয়পক্ষকে <b>ঋণাত্মক সংখ্যা (c &lt; 0)</b> দিয়ে গুণ বা ভাগ করলে <span class="m">&lt;</span> হয়ে যায় <span class="m">&gt;</span>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">💥</span><b>√2 প্রমাণের মূল বৈপরীত্য কী?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><span class="m">2q</span> একটি <b>পূর্ণসংখ্যা</b>, কিন্তু <span class="m">p²/q</span> <b>ভগ্নাংশ</b> (সহমৌলিক ও <span class="m">q &gt; 1</span> হওয়ায়) — পূর্ণসংখ্যা ≠ ভগ্নাংশ!</div>
+    </div>
+  </div>
+
+  <h3>✍️ বিধি ও ক্রমিক সংখ্যার গণনা</h3>
   <div id="solve2"></div>
 </section>
 
@@ -1923,7 +2082,9 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রিক গণিতবিদদের √2 সংকট এবং কেন p²/q পূর্ণসংখ্যা নয়?</summary>
-    <p>খ্রিস্টপূর্ব ৫০০ অব্দে পিথাগোরাসের শিষ্যরা আবিষ্কার করেন যে 1 একক বাহুবিশিষ্ট বর্গের কর্ণ <span class="m">√<span class="rad">2</span></span>-কে কোনো দুটি পূর্ণসংখ্যার অনুপাত হিসেবে লেখা যায় না! আর প্রমাণে <span class="m">p</span> ও <span class="m">q</span> সহমৌলিক (গ.সা.গু. = 1) এবং <span class="m">q &gt; 1</span> হলে <span class="m">q</span>-এর কোনো মৌলিক উৎপাদক <span class="m">p</span>-কে ভাগ করে না, ফলে <span class="m">p²</span>-কেও ভাগ করে না — তাই <span class="m">p²/q</span> কখনোই পূর্ণসংখ্যা হতে পারে না!</p>
+    <div class="bridge-body">
+      <p>খ্রিস্টপূর্ব ৫০০ অব্দে পিথাগোরাসের শিষ্যরা আবিষ্কার করেন যে 1 একক বাহুবিশিষ্ট বর্গের কর্ণ <span class="m">√<span class="rad">2</span></span>-কে কোনো দুটি পূর্ণসংখ্যার অনুপাত হিসেবে লেখা যায় না! আর প্রমাণে <span class="m">p</span> ও <span class="m">q</span> সহমৌলিক (গ.সা.গু. = 1) এবং <span class="m">q &gt; 1</span> হলে <span class="m">q</span>-এর কোনো মৌলিক উৎপাদক <span class="m">p</span>-কে ভাগ করে না, ফলে <span class="m">p²</span>-কেও ভাগ করে না — তাই <span class="m">p²/q</span> কখনোই পূর্ণসংখ্যা হতে পারে না!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -1934,40 +2095,94 @@ const L = (() => {
       🌟 <b>আদর্শ উত্তর:</b> বর্গ করলে পাই <span class="m">2 = p²/q²</span>। উভয়পক্ষকে <span class="m">q</span> দিয়ে গুণ করলে বামপাশে থাকে <span class="m">2q</span> (যা নিশ্চিতভাবে একটি পূর্ণসংখ্যা), আর ডানপাশে থাকে <span class="m">p²/q</span> (যা <span class="m">p, q</span> সহমৌলিক ও <span class="m">q &gt; 1</span> হওয়ায় কখনোই পূর্ণসংখ্যা নয়)। পূর্ণসংখ্যা ≠ ভগ্নাংশ — এই বৈপরীত্য থেকেই প্রমাণিত হয় যে <span class="m">√<span class="rad">2</span></span> অমূলদ!
     </div>
   </div>
+
+  <div class="coach">
+    <div class="coach-face">➗</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৩-এ আমরা লাইভ ভাগযন্ত্র চালিয়ে দেখব কোন ভগ্নাংশ থেমে যায় (সসীম) আর কোনটা অবিরাম ঘুরতেই থাকে (আবৃত্ত) — আর শেখা যাবে <b>2 ও 5-এর জাদু নিয়ম</b>!
+    </div>
+  </div>
 </section>
 
 </main>
 <script>
-L.init({ id: 'l2', title: 'মৌলিক বিধি ও √2 অমূলদ প্রমাণ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ২ (পৃ. ৪–৫)', color: '#7c3aed', maxStars: 4, next: 'lesson-03-decimals-to-recurring.html' });
+L.init({ id: 'l2', title: 'মৌলিক বিধি ও √2 অমূলদ প্রমাণ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ২ (পৃ. ৪–৫)', color: '#7c3aed', maxStars: 5, next: 'lesson-03-decimals-to-recurring.html' });
 
-/* Page 1: Inequality negative flip */
-const dotA = document.getElementById('dotA'), dotB = document.getElementById('dotB');
-function setIneq(neg) {
-  document.getElementById('cPos').classList.toggle('on', !neg);
-  document.getElementById('cNeg').classList.toggle('on', neg);
-  if (!neg) {
-    dotA.setAttribute('transform', 'translate(390, 74)');
-    dotB.setAttribute('transform', 'translate(525, 74)');
-    document.getElementById('txtA').textContent = '4';
-    document.getElementById('txtB').textContent = '10';
-    document.getElementById('ineqCap').textContent = 'c = +2 (> 0): 4 < 10 — অসমতার চিহ্ন ঠিক আছে!';
-    document.getElementById('ineqCap').setAttribute('fill', '#166534');
+/* Page 1: Locked Prediction Gate */
+let p2Done = false;
+function ansP2(ok) {
+  if (p2Done) return;
+  p2Done = true;
+  const a = document.getElementById('p2A'), b = document.getElementById('p2B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p2Out'), '✅ একদম ঠিক! সংখ্যারেখায় −4 ডানদিকে আর −10 অনেক বামে — তাই <b>−4 &gt; −10</b>! নিচের ল্যাবে c-এর মান বদলে ৩টি মিশন পূরণ করো।', 'good');
   } else {
-    dotA.setAttribute('transform', 'translate(210, 74)');
-    dotB.setAttribute('transform', 'translate(75, 74)');
-    document.getElementById('txtA').textContent = '−4';
-    document.getElementById('txtB').textContent = '−10';
-    document.getElementById('ineqCap').textContent = '⚠️ c = −2 (< 0): −4 > −10 — ঋণাত্মক গুণ করায় চিহ্ন উল্টে গেল!';
-    document.getElementById('ineqCap').setAttribute('fill', '#dc2626');
-    L.star('ineq', 'অসমতার ঋণাত্মক নিয়ম বুঝেছ!');
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p2Out'), '❌ ঋণাত্মক দিকে বড় সংখ্যা আরও ছোট হয়ে যায়! −4 হলো −10-এর ডানে, তাই <b>−4 &gt; −10</b>। নিচের ল্যাবে c = −2 চেপে নিজের চোখে দেখো!', 'warn');
   }
 }
-document.getElementById('cPos').onclick = () => { L.pop(); setIneq(false); };
-document.getElementById('cNeg').onclick = () => { L.pop(); setIneq(true); };
+document.getElementById('p2A').onclick = () => ansP2(true);
+document.getElementById('p2B').onclick = () => ansP2(false);
 
-/* Page 2: Step-by-step Proof Machine */
-let curN = 2, shown = 1;
-function renderProof() {
+/* Page 1: Inequality Seesaw Lab + L.mission */
+const ineqHud = L.mission(document.getElementById('ineqMission'), [
+  { id: 'pos', text: 'ধনাত্মক সংখ্যা (c &gt; 0) গুণ করে দেখো চিহ্ন অপরিবর্তিত থাকে (ac &lt; bc)' },
+  { id: 'neg', text: 'ঋণাত্মক সংখ্যা (c &lt; 0) গুণ করে অসমতার চিহ্ন উল্টে দাও (ac &gt; bc)' },
+  { id: 'zero', text: 'শূন্য (c = 0) গুণ করে দেখো দুই বিন্দুই শূন্যে সমান হয়ে যায় (ac = bc)' }
+], 'mission2', 'অসমতার নিয়ম জয়!');
+
+const dotA = document.getElementById('dotA'), dotB = document.getElementById('dotB');
+const ineqFx = document.getElementById('ineqFx');
+function valX(v) { return 300 + v * 23.5; }
+function fmtSigned(v) { return v < 0 ? '−' + Math.abs(v) : String(v); }
+
+function setIneq(c, fromClick) {
+  document.querySelectorAll('#cBtns .pill-btn').forEach(b => b.classList.toggle('on', +b.dataset.c === c));
+  const ac = 2 * c, bc = 5 * c;
+  dotA.setAttribute('transform', `translate(${valX(ac).toFixed(1)}, ${c === 0 ? 92 : 104})`);
+  dotB.setAttribute('transform', `translate(${valX(bc).toFixed(1)}, ${c === 0 ? 116 : 104})`);
+  document.getElementById('txtA').textContent = fmtSigned(ac);
+  document.getElementById('txtB').textContent = fmtSigned(bc);
+  const eq = document.getElementById('ineqEq');
+  const cap = document.getElementById('ineqCap');
+  if (c > 0) {
+    eq.textContent = `ac = ${ac}  <  ${bc} = bc`;
+    eq.setAttribute('fill', '#166534');
+    cap.textContent = `c = +${c} (> 0): ${ac} < ${bc} — অসমতার চিহ্ন ঠিক আছে!`;
+    cap.setAttribute('fill', '#166534');
+    if (fromClick) ineqHud.complete('pos');
+  } else if (c < 0) {
+    eq.textContent = `ac = ${fmtSigned(ac)}  >  ${fmtSigned(bc)} = bc`;
+    eq.setAttribute('fill', '#dc2626');
+    cap.textContent = `⚠️ c = ${fmtSigned(c)} (< 0): ${fmtSigned(ac)} > ${fmtSigned(bc)} — চিহ্ন উল্টে গেল!`;
+    cap.setAttribute('fill', '#dc2626');
+    if (fromClick) {
+      if (L.M) L.M.burst(ineqFx, 300, 30, '#dc2626', 12);
+      ineqHud.complete('neg');
+    }
+  } else {
+    eq.textContent = 'ac = 0  =  0 = bc';
+    eq.setAttribute('fill', '#d97706');
+    cap.textContent = 'c = 0: উভয় বিন্দুই 0-এ এসে মিলে গেল — অসমতা আর থাকে না!';
+    cap.setAttribute('fill', '#b45309');
+    if (fromClick) {
+      if (L.M) L.M.burst(ineqFx, 300, 104, '#f59e0b', 10);
+      ineqHud.complete('zero');
+    }
+  }
+}
+document.querySelectorAll('#cBtns .pill-btn').forEach(b => {
+  b.onclick = () => { L.pop(); setIneq(+b.dataset.c, true); };
+});
+setIneq(2, false);
+
+/* Page 2: Step-by-step Proof Theater with Slow-Mo Choreo */
+let curN = 2, shown = 1, isSlow = false;
+const proofChoreo = L.M ? L.M.choreo(() => isSlow) : null;
+
+function renderProof(highlightLast) {
   const n = curN;
   const steps = [
     `<b>ধাপ ১ (বিপরীত অনুমান):</b> ধরি, <span class="m">√<span class="rad">${n}</span></span> একটি মূলদ সংখ্যা। তাহলে <span class="m">√<span class="rad">${n}</span> = <span class="frac"><i>p</i><u>q</u></span></span>, যেখানে <span class="m">p</span> ও <span class="m">q</span> পরস্পর <b>সহমৌলিক স্বাভাবিক সংখ্যা</b> এবং <span class="m">q &gt; 1</span>।`,
@@ -1977,28 +2192,62 @@ function renderProof() {
     `<b>ধাপ ৫ (সিদ্ধান্ত):</b> ∴ <span class="m">${n}q ≠ <span class="frac"><i>p²</i><u>q</u></span></span> ⇒ <span class="m">√<span class="rad">${n}</span></span>-কে <span class="m">p/q</span> আকারে প্রকাশ করা যায় না। সুতরাং <b><span class="m">√<span class="rad">${n}</span></span> একটি অমূলদ সংখ্যা (প্রমাণিত)!</b>`
   ];
   const box = document.getElementById('proofSteps');
-  box.innerHTML = steps.map((s, i) => `<div class="proof-step ${i >= shown ? 'hide' : ''}">${s}</div>`).join('');
+  box.innerHTML = steps.map((s, i) => `<div class="proof-step ${i >= shown ? 'hide' : ''} ${highlightLast && i === shown - 1 ? 'fresh' : ''}">${s}</div>`).join('');
 }
 document.querySelectorAll('#rootBtns .pill-btn').forEach(b => {
   b.onclick = () => {
     L.pop();
+    if (proofChoreo) proofChoreo.clear();
     document.querySelectorAll('#rootBtns .pill-btn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     curN = +b.dataset.n;
     shown = 1;
-    renderProof();
+    renderProof(true);
   };
 });
 document.getElementById('nextProofBtn').onclick = () => {
   L.pop();
+  if (proofChoreo) proofChoreo.clear();
   if (shown < 5) shown++;
-  renderProof();
-  if (shown === 5) L.star('proof', 'অমূলদ সংখ্যার প্রমাণ আয়ত্ত করেছ!');
+  renderProof(true);
 };
 document.getElementById('allProofBtn').onclick = () => {
-  L.pop(); shown = 5; renderProof(); L.star('proof', 'অমূলদ সংখ্যার প্রমাণ আয়ত্ত করেছ!');
+  L.pop();
+  if (proofChoreo) proofChoreo.clear();
+  shown = 5;
+  renderProof(false);
 };
-renderProof();
+document.getElementById('slowProofBtn').onclick = e => {
+  L.pop();
+  isSlow = !isSlow;
+  e.currentTarget.classList.toggle('on', isSlow);
+};
+document.getElementById('autoProofBtn').onclick = () => {
+  L.pop();
+  if (!proofChoreo) { shown = 5; renderProof(false); return; }
+  proofChoreo.clear();
+  shown = 1; renderProof(true);
+  [2, 3, 4, 5].forEach((stepNum, idx) => {
+    proofChoreo.at((idx + 1) * 900, () => {
+      shown = stepNum;
+      L.pop();
+      renderProof(true);
+    });
+  });
+};
+renderProof(false);
+
+/* Page 2B: L.order Proof Reconstruction Game */
+L.order(document.getElementById('proofOrder'), {
+  items: [
+    'ধরি, √2 = p/q (যেখানে p, q সহমৌলিক স্বাভাবিক সংখ্যা এবং q &gt; 1)',
+    'উভয়পক্ষকে বর্গ করে পাই: 2 = p²/q²',
+    'উভয়পক্ষকে q দ্বারা গুণ করে পাই: 2q = p²/q',
+    '2q পূর্ণসংখ্যা, কিন্তু p²/q পূর্ণসংখ্যা নয় (যেহেতু p, q সহমৌলিক ও q &gt; 1)',
+    '∴ 2q ≠ p²/q — তাই √2-কে p/q আকারে লেখা যায় না, অর্থাৎ √2 অমূলদ!'
+  ],
+  key: 'order2'
+});
 
 /* Page 3: 4 consecutive numbers */
 function updateX() {
