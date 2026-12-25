@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1246,13 +1306,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1805,7 +1869,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1830,21 +1942,26 @@ const L = (() => {
 <section>
   <span class="tag">পাঠ ৫ · পৃ. ২০১–২০৪ · উদা. ৬ ও অনু. ১২–১৩</span>
   <h1>ঝড়ে ভাঙা গাছ ও খুঁটি সমস্যা</h1>
+  <div class="coach">
+    <div class="ico">🌪️</div>
+    <div><b>ভাঙা গাছের একটাই জাদুমন্ত্র:</b> ভাঙা অংশটাই হয়ে যায় সমকোণী ত্রিভুজের <b>অতিভুজ</b>, আর <b>মোট দৈর্ঘ্য = দণ্ডায়মান + ভাঙা অংশ</b>! শুধু কোণটা ওপরে নাকি নিচে—এটা দেখলেই কেল্লাফতে!</div>
+  </div>
   <p>ঝড়ে একটি গাছ বা খুঁটি ভেঙে সম্পূর্ণ বিচ্ছিন্ন না হয়ে মাটি স্পর্শ করলে একটি দারুণ সমকোণী ত্রিভুজ তৈরি হয়: <b>দণ্ডায়মান অংশ = <span class="m">x</span></b> এবং <b>ভাঙা অংশ (অতিভুজ) = <span class="m">h − x</span></b>, যেখানে সম্পূর্ণ দৈর্ঘ্য <b><span class="m">h = দণ্ডায়মান + ভাঙা</span></b>!</p>
 
-  <div class="predict">
-    <b>🤔 সবচেয়ে বড় ফাঁদটা ধরো:</b> প্রশ্নে বলা হলো—<i>“ভাঙা অংশ <b>দণ্ডায়মান অংশের সাথে</b> <span class="m">30°</span> কোণ করে গোড়া থেকে <span class="m">10</span> মিটার দূরে মাটি স্পর্শ করে।”</i> এই <span class="m">30°</span> কোণটি ত্রিভুজের <b>ওপরের শীর্ষে (<span class="m">∠BCD</span>)</b> বসবে, নাকি <b>নিচে মাটির সাথে (<span class="m">∠BDC</span>)</b>?
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="prTop">ওপরের শীর্ষে (ভাঙা অংশ ও দণ্ডায়মান অংশের মাঝে!)</button>
-      <button class="btn ghost" id="prBot">নিচে মাটির সাথে</button>
+  <div class="callout" id="predBox5">
+    <b>🎯 সবচেয়ে বড় ফাঁদটা ধরো (লক হবে!):</b> প্রশ্নে বলা হলো—<i>“ভাঙা অংশ <b>দণ্ডায়মান অংশের সাথে</b> <span class="m">30°</span> কোণ করে গোড়া থেকে <span class="m">10</span> মিটার দূরে মাটি স্পর্শ করে।”</i> এই <span class="m">30°</span> কোণটি ত্রিভুজের <b>ওপরের শীর্ষে (<span class="m">∠BCD</span>)</b> বসবে, নাকি <b>নিচে মাটির সাথে (<span class="m">∠BDC</span>)</b>?
+    <div class="pred-row">
+      <button class="pred-btn" data-ok="1">ওপরের শীর্ষে (ভাঙা অংশ ও দণ্ডায়মান অংশের মাঝে!)</button>
+      <button class="pred-btn" data-ok="0">নিচে মাটির সাথে</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#0e7490"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#0e7490"></p>
   </div>
 </section>
 
 <section>
   <h2>১. অ্যানিমেটেড ঝড়ে ভাঙা গাছ ল্যাব (উভয় কেস!)</h2>
   <p>দুটি বোর্ড কেসই চালিয়ে দেখো: (১) <b>দণ্ডায়মান অংশের সাথে কোণ</b> (উদা. ৬, অনু. ১৩, নমুনা ৫গ), এবং (২) <b>ভূমির সাথে কোণ</b> (অনু. ১২ — <span class="m">64</span> মিটার খুঁটি!)।</p>
+  <div id="l5Mission"></div>
 
   <div class="mode-tabs" id="brTabs">
     <button class="m-tab on" data-m="stand">কেস ১: দণ্ডায়মান অংশের সাথে 30° (উদা. ৬ / অনু. ১৩)</button>
@@ -1862,19 +1979,45 @@ const L = (() => {
 </section>
 
 <section>
-  <h2>২. অনুশীলন ও কুইজ (পৃ. ৩৫১ উত্তর যাচাইকৃত)</h2>
+  <h2>২. মিনি-গেম: অনু. ১০ প্রশ্ন ১২ (৬৪ মি. খুঁটি) ধাপে ধাপে সাজাও!</h2>
+  <p>বোর্ড পরীক্ষার সর্বাধিক কমন অঙ্কটির ৪টি সমাধান-ধাপ সঠিক ক্রমে সাজিয়ে ফেলো!</p>
+  <div id="orderBox"></div>
+
+  <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “দণ্ডায়মান আর ভাঙা মিলে পুরো গাছের মাপ—কোণটা ওপরে না ভূমিতে দেখে নেবে ধাপ!”</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ১: কোণটি “দণ্ডায়মান অংশের সাথে” হলে বিপরীত বাহু কোনটি?</div>
+      <div class="back"><b>নিচের ভূমি BD হলো বিপরীত বাহু (লম্ব)!</b> তাই <span class="m">tan θ = BD / x</span> এবং <span class="m">sin θ = BD / y</span>!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ২: ভাঙা অংশ y বের করে থেমে গেলে কি পুরো গাছের দৈর্ঘ্য পাওয়া যাবে?</div>
+      <div class="back"><b>না!</b> প্রশ্ন ভালো করে পড়ো: “ভাঙা অংশ” চাইলে শুধু <span class="m">y</span>, আর “সম্পূর্ণ গাছের দৈর্ঘ্য” চাইলে <b><span class="m">x + y</span></b> যোগ করে দিতে হবে!</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ (পৃ. ৩৫১ উত্তর যাচাইকৃত)</h2>
   <div id="solveBox"></div>
   <div id="quizBox" style="margin-top:16px"></div>
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভাঙা খুঁটির সর্বোচ্চ ও সর্বনিম্ন অনুপাত</summary>
-    <p>কোনো <span class="m">h</span> উচ্চতার খুঁটি মাটির সাথে <span class="m">θ</span> কোণে ভাঙলে দণ্ডায়মান অংশ <span class="m">x = h sin θ / (1 + sin θ)</span> এবং ভাঙা অংশ <span class="m">y = h / (1 + sin θ)</span>। লক্ষ করো, <span class="m">sin θ &lt; 1</span> হওয়ায় ভাঙা অংশ <span class="m">y</span> সর্বদা খুঁটির অর্ধেকের (<span class="m">h/2</span>) চেয়ে বড় হয়!</p>
+    <div class="bridge-body">
+      <p>কোনো <span class="m">h</span> উচ্চতার খুঁটি মাটির সাথে <span class="m">θ</span> কোণে ভাঙলে দণ্ডায়মান অংশ <span class="m">x = h sin θ / (1 + sin θ)</span> এবং ভাঙা অংশ <span class="m">y = h / (1 + sin θ)</span>। লক্ষ করো, <span class="m">sin θ &lt; 1</span> হওয়ায় ভাঙা অংশ <span class="m">y</span> সর্বদা খুঁটির অর্ধেকের (<span class="m">h/2</span>) চেয়ে বড় হয়!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> অনুশীলনী ১০, প্রশ্ন ১২ (<span class="m">64</span> মিটার খুঁটি ভূমির সাথে <span class="m">60°</span> কোণে ভেঙেছে) বন্ধুকে ৩ লাইনে বুঝিয়ে দাও কীভাবে ভাঙা অংশ <span class="m">34.298</span> মিটার আসে!
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমাধান মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সমাধান মিলিয়ে নাও ও তারা জিতো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">🏆</div>
+    <div><b>সব ৫টি কনসেপ্ট পাঠ শেষ!</b> এবার পাঠ ৬-এ <b>৩-মিনিট বেসিক চেক, ফাঁদ ধরার গেম ও বোর্ড সৃজনশীল</b> দিয়ে অধ্যায় ১০-এ ১০০% চ্যাম্পিয়ন হও!</div>
   </div>
 </section>
 
@@ -1885,21 +2028,39 @@ L.init({
   title: 'ঝড়ে ভাঙা গাছ ও খুঁটি সমস্যা',
   tag: 'অধ্যায় ১০ · পাঠ ৫',
   color: '#0891b2',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-06-practice.html'
 });
 
-L.$('#prTop').onclick = () => {
-  L.$('#prOut').textContent = 'একদম সঠিক! “দণ্ডায়মান অংশের সাথে কোণ” মানে ওপরের ভাঙা বিন্দু C-তে ∠BCD; ফলে এর বিপরীত বাহু হলো নিচের ভূমি BD আর সন্নিহিত বাহু হলো দণ্ডায়মান অংশ BC!';
-  L.good();
-  L.star('pred', 'ভাঙা গাছের কোণ অনুমান');
-};
-L.$('#prBot').onclick = () => {
-  L.$('#prOut').textContent = 'প্রশ্নটি আবার পড়ো: “ভূমির সাথে” বললে নিচে D বিন্দুতে, আর “দণ্ডায়মান অংশের সাথে” বললে ওপরের C বিন্দুতে কোণটি বসে!';
-};
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox5 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম সঠিক! “দণ্ডায়মান অংশের সাথে কোণ” মানে ওপরের ভাঙা বিন্দু C-তে ∠BCD; ফলে এর বিপরীত বাহু হলো নিচের ভূমি BD আর সন্নিহিত বাহু হলো দণ্ডায়মান অংশ BC!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 প্রশ্নটি আবার পড়ো: “ভূমির সাথে” বললে নিচে D বিন্দুতে, আর “দণ্ডায়মান অংশের সাথে” বললে ওপরের C বিন্দুতে কোণটি বসে!';
+      L.bad();
+    }
+  };
+});
 
 const brSvg = L.$('#brSvg'), slVal = L.$('#slVal');
-let bm = 'stand', seenM = new Set(['stand']);
+let bm = 'stand';
+const m5 = L.mission(L.$('#l5Mission'), {
+  title: '🎯 ল্যাব মিশন: ভাঙা গাছের সব বোর্ড কেস পরীক্ষা করো',
+  key: 'l5-mission',
+  starLabel: 'ভাঙা গাছ ল্যাব মিশন',
+  goals: [
+    'কেস ২ (দণ্ডায়মান অংশের সাথে 60° — নমুনা ৫গ) চালিয়ে দেখো',
+    'কেস ৩ (ভূমির সাথে 60° — অনু. ১২, 64 মি. খুঁটি) চালিয়ে দেখো',
+    'স্লাইডার সরিয়ে দণ্ডায়মান ও ভাঙা অংশের পরিবর্তন পর্যবেক্ষণ করো'
+  ]
+});
 
 function drawBr() {
   const v = +slVal.value;
@@ -1982,12 +2143,23 @@ document.querySelectorAll('#brTabs .m-tab').forEach(btn => {
       slVal.min = 6; slVal.max = 20; slVal.step = 1; slVal.value = 10;
     }
     drawBr();
-    seenM.add(bm);
-    if (seenM.size >= 2) L.star('brLab', 'ভাঙা গাছ ল্যাব');
+    if (bm === 'stand60') m5.hit(0);
+    if (bm === 'ground') m5.hit(1);
   };
 });
-slVal.addEventListener('input', drawBr);
+slVal.addEventListener('input', () => { drawBr(); m5.hit(2); });
 drawBr();
+
+L.order(L.$('#orderBox'), {
+  key: 'l5-order',
+  starLabel: 'ভাঙা খুঁটি সমাধান ক্রম',
+  items: [
+    'ধরি ভাঙা অংশ (অতিভুজ) = y মি. এবং দণ্ডায়মান অংশ (লম্ব) = (64 − y) মি.',
+    'ভূমির সাথে 60° কোণের জন্য লিখি: sin 60° = (64 − y) / y',
+    'মান বসিয়ে বজ্রগুণন করি: (√3 / 2)y = 64 − y ⇒ (2 + √3)y = 128',
+    'ভাগ করে চূড়ান্ত মান পাই: y = 128 / 3.73205 ≈ 34.298 মিটার (প্রায়)'
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'একটি গাছ ঝড়ে এমনভাবে ভেঙে গেল যে, ভাঙা অংশ দণ্ডায়মান অংশের সাথে 30° কোণ করে গোড়া থেকে 12 মিটার দূরে মাটি স্পর্শ করে। সম্পূর্ণ গাছটির দৈর্ঘ্য কত মিটার? (অনু. ১০, প্রশ্ন ১৩ — ২ দশমিক স্থান পর্যন্ত)', ans: 44.78, tol: 0.06, unit: 'মিটার', hint: 'x = 12√3 ≈ 20.785 মি., ভাঙা অংশ = 24 মি. ⇒ মোট দৈর্ঘ্য = 24 + 20.785 = 44.785 মিটার!' },
@@ -2017,7 +2189,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>৩ লাইনে সমাধান (অনু. ১০, প্রশ্ন ১২):</b> ধরি ভাঙা অংশ (অতিভুজ) = <span class="m">y</span> মিটার, তাহলে দণ্ডায়মান অংশ (লম্ব) = <span class="m">64 − y</span>। সমকোণী ত্রিভুজে <span class="m">sin 60° = (64 − y)/y ⇒ √3 y = 128 − 2y ⇒ (2 + √3)y = 128 ⇒ y = 128 / 3.73205 ≈ <b>34.298</b></span> মিটার!';
-  L.good();
+  L.win('l5-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1246,13 +1306,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1805,7 +1869,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1834,6 +1946,10 @@ const L = (() => {
 <section>
   <span class="tag">পাঠ ১ · পৃ. ১৯৭–১৯৮</span>
   <h1>ভূ-রেখা, উন্নতি কোণ ও অবনতি কোণ</h1>
+  <div class="coach">
+    <div class="ico">🗼</div>
+    <div><b>চোখের রেখা ধরলেই অধ্যায় ১০ পকেটে!</b> পাহাড়ে বা টাওয়ারে না উঠেই কীভাবে উচ্চতা মাপা যায়? মাত্র ৪টি নাম আর ঠিক কোণের আঁকা শিখলেই পুরো অধ্যায় তোমার হাতের মুঠোয়!</div>
+  </div>
   <p>অধ্যায় ১০-এর অঙ্কগুলো পানির মতো সহজ—যদি তুমি মাত্র <b>৪টি জ্যামিতিক নাম</b> আর <b>সঠিক আনুমানিক চিত্র</b> আঁকতে জানো:</p>
   <ul>
     <li><b>ভূ-রেখা (Horizontal / শয়নরেখা):</b> ভূমি তলে অবস্থিত যেকোনো সরলরেখা।</li>
@@ -1842,19 +1958,20 @@ const L = (() => {
     <li><b>অবনতি কোণ (Angle of Depression):</b> ওপর থেকে ভূ-রেখার সমান্তরাল রেখার <b>নিচের</b> কোনো বস্তু দেখতে চোখ যত কোণ নিচে নামাতে হয়!</li>
   </ul>
 
-  <div class="predict">
-    <b>🤔 অনুমান করো:</b> একটি দালানের ছাদ থেকে মাটিতে দাঁড়ানো বন্ধুকে দেখার <b>অবনতি কোণ <span class="m">35°</span></b> হলে, মাটি থেকে বন্ধুটির চোখে ছাদের <b>উন্নতি কোণ</b> কত ডিগ্রি হবে?
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="prEq">ঠিক 35° (সমান্তরাল রেখার একান্তর কোণ!)</button>
-      <button class="btn ghost" id="pr55">55° (90° − 35°)</button>
+  <div class="callout" id="predBox1">
+    <b>🎯 চটপট অনুমান করো (লক হবে!):</b> একটি দালানের ছাদ থেকে মাটিতে দাঁড়ানো বন্ধুকে দেখার <b>অবনতি কোণ <span class="m">35°</span></b> হলে, মাটি থেকে বন্ধুটির চোখে ছাদের <b>উন্নতি কোণ</b> কত ডিগ্রি হবে?
+    <div class="pred-row">
+      <button class="pred-btn" data-ok="1">ঠিক 35° (সমান্তরাল রেখার একান্তর কোণ!)</button>
+      <button class="pred-btn" data-ok="0">55° (90° − 35°)</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#0e7490"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#0e7490"></p>
   </div>
 </section>
 
 <section>
   <h2>১. লাইভ দৃষ্টিকোণ ল্যাব: উন্নতি কোণ, অবনতি কোণ ও ৩০°-৪৫°-৬০° অনুপাত</h2>
   <p>নিচের বাটনগুলোতে ক্লিক করে <b><span class="m">30°</span>, <span class="m">45°</span> ও <span class="m">60°</span></b>-এর জন্য দেখো কীভাবে <b>অবনতি কোণ (<span class="m">∠DAC</span>) = উন্নতি কোণ (<span class="m">∠ACB</span>)</b> হয় এবং কীভাবে ভূমি ও লম্বের অনুপাত বদলায়!</p>
+  <div id="l1Mission"></div>
 
   <div class="ang-btns" id="angBtns">
     <button class="a-btn on" data-a="30">30° (ভূমি &gt; লম্ব)</button>
@@ -1874,19 +1991,45 @@ const L = (() => {
 </section>
 
 <section>
-  <h2>২. অনুশীলন ও কুইজ</h2>
+  <h2>২. মিনি-গেম: কোণ ও চিত্রের নিয়ম জোড়া মেলাও!</h2>
+  <p>ডান ও বামের সঠিক জোড়াগুলো ট্যাপ করে মিলিয়ে নাও—বোর্ডের আনুমানিক চিত্রে পূর্ণ নম্বর বাঁধা!</p>
+  <div id="matchBox"></div>
+
+  <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “তিরিশে ভূমি লম্বা হয়, পঁয়তাল্লিশে দুই সমান রয়; ষাটেতে লম্ব খাড়া দাঁড়ায়—অবনতি আর উন্নতি Z-কোণে মিলে যায়!”</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ১: অবনতি কোণ কোন রেখার সাথে আঁকতে হয়?</div>
+      <div class="back"><b>সবসময় ওপরের অনুভূমিক সমান্তরাল রেখার (AD) সাথে!</b> কখনো দেওয়াল বা ঊর্ধ্বরেখার (AB) সাথে নয়!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ২: ভূ-রেখা ও ঊর্ধ্বরেখার আরেক নাম কী?</div>
+      <div class="back">ভূ-রেখা = <b>শয়নরেখা</b> · ঊর্ধ্বরেখা = <b>উল্লম্বরেখা</b> (পৃ. ১৯৭, নমুনা MCQ ১)!</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>৩. অনুশীলন ও কুইজ</h2>
   <div id="solveBox"></div>
   <div id="quizBox" style="margin-top:16px"></div>
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: জরিপযন্ত্র থিওডোলাইট (Theodolite) ও এভারেস্ট পরিমাপ</summary>
-    <p>১৮৫২ সালে রাধানাথ সিকদার মাউন্ট এভারেস্টের চূড়ায় না উঠেই ঠিক এই <b>উন্নতি কোণ ও ত্রিকোণমিতি</b> (থিওডোলাইট যন্ত্রে মেপে) ব্যবহার করে বিশ্বের সর্বোচ্চ শৃঙ্গের উচ্চতা (<span class="m">8848</span> মিটার) আবিষ্কার করেছিলেন!</p>
+    <div class="bridge-body">
+      <p>১৮৫২ সালে রাধানাথ সিকদার মাউন্ট এভারেস্টের চূড়ায় না উঠেই ঠিক এই <b>উন্নতি কোণ ও ত্রিকোণমিতি</b> (থিওডোলাইট যন্ত্রে মেপে) ব্যবহার করে বিশ্বের সর্বোচ্চ শৃঙ্গের উচ্চতা (<span class="m">8848</span> মিটার) আবিষ্কার করেছিলেন!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে সতর্ক করে বলো—অবনতি কোণ <span class="m">30°</span> বললে শিক্ষার্থীরা অনেক সময় ভুল করে কোণটাকে ঊর্ধ্বরেখার (দেওয়ালের) সাথে এঁকে ফেলে! সঠিক অবনতি কোণ কোন রেখার সাথে আঁকতে হয়?
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সঠিক নিয়ম দেখো</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সঠিক নিয়ম দেখো ও তারা জিতো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">☀️</div>
+    <div><b>দারুণ শুরু!</b> কোণ আর চিত্রের নিয়ম পরিষ্কার—পরের পাঠে <b>টাওয়ার, গাছ ও ছায়ার সব <span class="m">tan θ</span> অঙ্ক</b> ১ সেকেন্ডে সমাধান করবে!</div>
   </div>
 </section>
 
@@ -1897,21 +2040,38 @@ L.init({
   title: 'ভূ-রেখা, উন্নতি কোণ ও অবনতি কোণ',
   tag: 'অধ্যায় ১০ · পাঠ ১',
   color: '#0891b2',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-02-single-triangle-tan.html'
 });
 
-L.$('#prEq').onclick = () => {
-  L.$('#prOut').textContent = 'একদম সঠিক! ওপরের অনুভূমিক রেখা AD ও নিচের ভূ-রেখা BC সমান্তরাল, আর দৃষ্টিরেখা AC হলো ছেদক—তাই একান্তর কোণ ∠DAC = ∠ACB = 35°!';
-  L.good();
-  L.star('pred', 'উন্নতি-অবনতি অনুমান');
-};
-L.$('#pr55').onclick = () => {
-  L.$('#prOut').textContent = 'খেয়াল করো: অবনতি কোণ মাপা হয় অনুভূমিক সমান্তরাল রেখা (AD)-এর সাথে, উল্লম্ব রেখার সাথে নয়! তাই একান্তর কোণ সমান (35°)।';
-};
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox1 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম সঠিক! ওপরের অনুভূমিক রেখা AD ও নিচের ভূ-রেখা BC সমান্তরাল, আর দৃষ্টিরেখা AC হলো ছেদক—তাই একান্তর কোণ ∠DAC = ∠ACB = 35°!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 খেয়াল করো: অবনতি কোণ মাপা হয় অনুভূমিক সমান্তরাল রেখা (AD)-এর সাথে, উল্লম্ব রেখার সাথে নয়! তাই একান্তর কোণ সমান (35°)।';
+      L.bad();
+    }
+  };
+});
 
 const eyeSvg = L.$('#eyeSvg');
-const seenA = new Set(['30']);
+const m1 = L.mission(L.$('#l1Mission'), {
+  title: '🎯 ল্যাব মিশন: তিনটি কোণের চিত্র-অনুপাত যাচাই করো',
+  key: 'l1-mission',
+  starLabel: 'উন্নতি-অবনতি ল্যাব মিশন',
+  goals: [
+    '45° বাটনে ক্লিক করে দেখো ভূমি BC = লম্ব AB হয়',
+    '60° বাটনে ক্লিক করে দেখো ভূমি BC < লম্ব AB হয়',
+    '30° বাটনে ফিরে এসে ভূমি BC > লম্ব AB যাচাই করো'
+  ]
+});
 
 function drawEye(deg) {
   const rad = deg * Math.PI / 180;
@@ -1953,12 +2113,25 @@ document.querySelectorAll('#angBtns .a-btn').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('#angBtns .a-btn').forEach(b => b.classList.remove('on'));
     btn.classList.add('on');
-    drawEye(+btn.dataset.a);
-    seenA.add(btn.dataset.a);
-    if (seenA.size === 3) L.star('eyeLab', 'উন্নতি-অবনতি চিত্র ল্যাব');
+    const a = +btn.dataset.a;
+    drawEye(a);
+    if (a === 45) m1.hit(0);
+    if (a === 60) m1.hit(1);
+    if (a === 30) m1.hit(2);
   };
 });
 drawEye(30);
+
+L.match(L.$('#matchBox'), {
+  key: 'l1-match',
+  starLabel: 'কোণ ও চিত্র জোড়া মেলানো',
+  pairs: [
+    ['30° উন্নতি কোণের চিত্র', 'ভূমি > লম্ব (ভূমি = লম্ব × √3)'],
+    ['45° উন্নতি কোণের চিত্র', 'ভূমি = লম্ব (দৈর্ঘ্য সমান)'],
+    ['60° উন্নতি কোণের চিত্র', 'ভূমি < লম্ব (লম্ব = ভূমি × √3)'],
+    ['অবনতি কোণ ∠DAC', 'একান্তর উন্নতি কোণ ∠ACB-এর সমান']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'অবনতি কোণের মান কত ডিগ্রি হলে একটি খুঁটির দৈর্ঘ্য ও ছায়ার দৈর্ঘ্য সমান হবে? (অনু. ১০, প্রশ্ন ৪)', ans: 45, unit: '°', hint: 'লম্ব = ভূমি হলে tan θ = 1 ⇒ θ = 45°!' },
@@ -1988,7 +2161,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সঠিক নিয়ম:</b> উন্নতি কোণ ও অবনতি কোণ—দুটোই সর্বদা <b>অনুভূমিক রেখার (ভূ-রেখা বা ভূ-রেখার সমান্তরাল রেখার)</b> সাথে উৎপন্ন হয়, কখনো ঊর্ধ্বরেখার সাথে নয়! অবনতি কোণ আঁকতে হলে ওপরের বিন্দুতে আগে ভূমির সমান্তরাল ডটেড রেখা টানবে, তারপর তার নিচের কোণটি হবে অবনতি কোণ।';
-  L.good();
+  L.win('l1-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

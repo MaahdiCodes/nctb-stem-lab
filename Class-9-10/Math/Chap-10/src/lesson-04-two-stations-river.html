@@ -27,21 +27,26 @@
 <section>
   <span class="tag">পাঠ ৪ · পৃ. ২০০–২০৩ · উদা. ৫ ও অনু. ৯–১১, ১৪</span>
   <h1>দুই অবস্থান, নদীর বিস্তার ও বেলুন সমস্যা</h1>
+  <div class="coach">
+    <div class="ico">🌊</div>
+    <div><b>নদী সাঁতরে পার না হয়েই প্রস্থ মেপে ফেলো!</b> দুই অবস্থানের অঙ্কে দুটি সমকোণী ত্রিভুজে দুবার <span class="m">tan</span> লাগালেই উত্তর হাতে—আর <span class="m">60°→30°</span>-এর দারুণ জাদু শর্টকাট তো থাকছেই!</div>
+  </div>
   <p>এসএসসি বোর্ড পরীক্ষার সবচেয়ে জনপ্রিয় সৃজনশীল হলো <b>“দুই অবস্থানের অঙ্ক”</b>: একটি মিনার বা নদীর এপার থেকে উন্নতি কোণ <span class="m">60°</span>; ওই স্থান থেকে <span class="m">d</span> মিটার পিছিয়ে গেলে উন্নতি কোণ <span class="m">30°</span> বা <span class="m">45°</span> হয়! মিনার বা টাওয়ারের কাছে এলে কোণ <b>বাড়ে</b> (<span class="m">60°</span>), আর দূরে সরে গেলে কোণ <b>কমে</b> (<span class="m">30°/45°</span>)।</p>
 
-  <div class="predict">
-    <b>🤔 জাদুর অনুমান (অনু. ১০, প্রশ্ন ১৪):</b> কোনো মিনার থেকে পিছিয়ে <span class="m">CD = 96</span> মিটার গেলে উন্নতি কোণ <span class="m">60°</span> থেকে <span class="m">30°</span> হয়। ত্রিভুজ <span class="m">△ACD</span>-এ <span class="m">∠ADC = 30°</span> এবং বহিঃস্থ <span class="m">∠ACB = 60°</span> ⇒ <span class="m">∠CAD</span> কত ডিগ্রি? আর এর ফলে <span class="m">AC</span>-এর দৈর্ঘ্য কত মিটার?
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="pr30">∠CAD = 30° এবং সমদ্বিবাহু বলে AC = CD = 96 মি.!</button>
-      <button class="btn ghost" id="pr60">∠CAD = 60° এবং AC = 48 মি.</button>
+  <div class="callout" id="predBox4">
+    <b>🎯 জাদুর অনুমান (অনু. ১০, প্রশ্ন ১৪ — লক হবে!):</b> কোনো মিনার থেকে পিছিয়ে <span class="m">CD = 96</span> মিটার গেলে উন্নতি কোণ <span class="m">60°</span> থেকে <span class="m">30°</span> হয়। ত্রিভুজ <span class="m">△ACD</span>-এ <span class="m">∠ADC = 30°</span> এবং বহিঃস্থ <span class="m">∠ACB = 60°</span> ⇒ <span class="m">∠CAD</span> কত ডিগ্রি? আর এর ফলে <span class="m">AC</span>-এর দৈর্ঘ্য কত মিটার?
+    <div class="pred-row">
+      <button class="pred-btn" data-ok="1">∠CAD = 30° এবং সমদ্বিবাহু বলে AC = CD = 96 মি.!</button>
+      <button class="pred-btn" data-ok="0">∠CAD = 60° এবং AC = 48 মি.</button>
     </div>
-    <p id="prOut" style="margin:8px 0 0;font-weight:600;color:#0e7490"></p>
+    <p id="prOut" style="margin:8px 0 0;font-weight:700;color:#0e7490"></p>
   </div>
 </section>
 
 <section>
   <h2>১. লাইভ দুই-অবস্থান ও নদীর বিস্তার সিমুলেটর</h2>
   <p>কোণের জোড়া (<b><span class="m">60° → 30°</span></b> নাকি <b><span class="m">60° → 45°</span></b>) এবং পিছিয়ে যাওয়ার দূরত্ব <span class="m">d</span> পরিবর্তন করে দেখো—একসাথে উচ্চতা <span class="m">h</span> এবং কাছের দূরত্ব (নদীর প্রস্থ) <span class="m">x</span> কীভাবে নিখুঁতভাবে বের হয়!</p>
+  <div id="l4Mission"></div>
 
   <div class="mode-tabs" id="stTabs">
     <button class="m-tab on" data-m="60-30">60° → 30° (অনু. ৯, ১১, ১৪)</button>
@@ -58,12 +63,26 @@
 </section>
 
 <section>
-  <h2>২. দুইটি গোল্ডেন বোর্ড শর্টকাট (MCQ ও যাচাইয়ের জন্য!)</h2>
+  <h2>২. গোল্ডেন বোর্ড শর্টকাট ও মিনি-গেম!</h2>
   <ul>
     <li><b>কেস ১ (<span class="m">60° → 30°</span>, দূরত্ব <span class="m">d</span>):</b> <span class="m">tan 60° = h/x ⇒ x = h/√3</span> এবং <span class="m">tan 30° = h/(x+d) ⇒ √3 h = h/√3 + d ⇒ 2h = d√3</span>।<br>
     অতএব <b>নদীর প্রস্থ <span class="m">x = d / 2</span></b> এবং <b>উচ্চতা <span class="m">h = (d√3) / 2</span></b>! (পরীক্ষা করো: অনু. ১১-এ <span class="m">d = 32 ⇒ x = 16</span> মিটার এবং <span class="m">h = 16√3 ≈ 27.713</span> মিটার!)</li>
     <li><b>কেস ২ (<span class="m">60° → 45°</span>, দূরত্ব <span class="m">d</span>):</b> <span class="m">x = h/√3</span> এবং <span class="m">h = x + d</span> ⇒ <b><span class="m">h = d√3 / (√3 − 1)</span></b>! (পরীক্ষা করো: উদা. ৫-এ <span class="m">d = 42 ⇒ h ≈ 99.37</span> মি.; অনু. ১০-এ <span class="m">d = 60 ⇒ h ≈ 141.962</span> মি.!)</li>
   </ul>
+  <div id="matchBox" style="margin-top:12px"></div>
+
+  <div class="mn">🎵 <b>মনে রাখার ছন্দ:</b> “কাছে এলে কোণটা বাড়ে, দূরে গেলে কমে—ষাট-তিরিশে নদীর প্রস্থ <span class="m">d</span>-এর অর্ধেক জমে!”</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ১: সৃজনশীলে শর্টকাট সরাসরি লেখা যাবে কি?</div>
+      <div class="back"><b>না!</b> সৃজনশীলে ছোট ত্রিভুজে <span class="m">tan 60°</span> ও বড় ত্রিভুজে <span class="m">tan 30°</span> (বা <span class="m">tan 45°</span>) দেখিয়ে সমাধান করবে, আর শর্টকাট দিয়ে <b>উত্তর ১০০% যাচাই</b> করে নেবে!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ফ্লিপ কার্ড ২: বেলুন দুই কিলোমিটার পোস্টের <b>মাঝে</b> থাকলে কীভাবে যোগ করবে?</div>
+      <div class="back">বাম অংশ <span class="m">x = h/tan 30° = h√3</span> এবং ডান অংশ <span class="m">y = h/tan 60° = h/√3</span>—দুটির <b>যোগফল</b> = <span class="m">1000</span> মিটার!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -73,13 +92,20 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: পৃ. ২০২ কাজ (দুই কিলোমিটার পোস্টের মাঝে বেলুন!)</summary>
-    <p>দুই কিলোমিটার পোস্টের মধ্যবর্তী দূরত্ব <span class="m">1000</span> মিটার; বেলুনটি মাঝে থেকে দুদিকে <span class="m">30°</span> ও <span class="m">60°</span> অবনতি কোণ তৈরি করে। বাম অংশ <span class="m">x = h√3</span> ও ডান অংশ <span class="m">y = h/√3</span>। যোগ করে: <span class="m">h(√3 + 1/√3) = 1000 ⇒ (4/√3)h = 1000 ⇒ <b>h = 250√3 ≈ 433.01</b></span> মিটার!</p>
+    <div class="bridge-body">
+      <p>দুই কিলোমিটার পোস্টের মধ্যবর্তী দূরত্ব <span class="m">1000</span> মিটার; বেলুনটি মাঝে থেকে দুদিকে <span class="m">30°</span> ও <span class="m">60°</span> অবনতি কোণ তৈরি করে। বাম অংশ <span class="m">x = h√3</span> ও ডান অংশ <span class="m">y = h/√3</span>। যোগ করে: <span class="m">h(√3 + 1/√3) = 1000 ⇒ (4/√3)h = 1000 ⇒ <b>h = 250√3 ≈ 433.01</b></span> মিটার!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে ১ লাইনে বুঝিয়ে দাও—যখন দুটি উন্নতি কোণ <span class="m">30°</span> ও <span class="m">60°</span> দেওয়া থাকে, তখন কোন কোণটি মিনারের <b>কাছে</b> আর কোন কোণটি <b>দূরে</b> বসাতে হবে?
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">উত্তর মিলিয়ে নাও ও তারা জিতো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:16px">
+    <div class="ico">🌪️</div>
+    <div><b>নদীর বিস্তারও জিতে নিলে!</b> এবার পাঠ ৫-এ অধ্যায় ১০-এর সবচেয়ে মজার সমস্যা—<b>ঝড়ে ভাঙা গাছ ও খুঁটি</b> অ্যানিমেটেড ল্যাবে সমাধান করবে!</div>
   </div>
 </section>
 
@@ -90,21 +116,39 @@ L.init({
   title: 'দুই অবস্থান, নদীর বিস্তার ও বেলুন সমস্যা',
   tag: 'অধ্যায় ১০ · পাঠ ৪',
   color: '#0891b2',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-05-broken-tree.html'
 });
 
-L.$('#pr30').onclick = () => {
-  L.$('#prOut').textContent = 'একদম দারুণ! বহিঃস্থ ∠ACB = ∠ADC + ∠CAD ⇒ 60° = 30° + ∠CAD ⇒ ∠CAD = 30°! ফলে △ACD সমদ্বিবাহু ⇒ AC = CD = 96 মি., এবং BC = AC·cos 60° = 48 মি.!';
-  L.good();
-  L.star('pred', 'সমদ্বিবাহু 30-60 অনুমান');
-};
-L.$('#pr60').onclick = () => {
-  L.$('#prOut').textContent = 'বহিঃস্থ কোণের উপপাদ্য দেখো: 60° = 30° + ∠CAD ⇒ ∠CAD = 30°!';
-};
+/* Locked Prediction Gate */
+const predBtns = document.querySelectorAll('#predBox4 .pred-btn');
+predBtns.forEach(b => {
+  b.onclick = () => {
+    predBtns.forEach(x => x.disabled = true);
+    if (b.dataset.ok === '1') {
+      b.classList.add('chosen-ok');
+      L.$('#prOut').textContent = '✅ একদম দারুণ! বহিঃস্থ ∠ACB = ∠ADC + ∠CAD ⇒ 60° = 30° + ∠CAD ⇒ ∠CAD = 30°! ফলে △ACD সমদ্বিবাহু ⇒ AC = CD = 96 মি., এবং BC = AC·cos 60° = 48 মি.!';
+      L.good();
+    } else {
+      b.classList.add('chosen-bad');
+      L.$('#prOut').textContent = '💡 বহিঃস্থ কোণের উপপাদ্য দেখো: 60° = 30° + ∠CAD ⇒ ∠CAD = 30°!';
+      L.bad();
+    }
+  };
+});
 
 const twoSvg = L.$('#twoSvg'), slD = L.$('#slD');
-let mode = '60-30', mvs = 0;
+let mode = '60-30';
+const m4 = L.mission(L.$('#l4Mission'), {
+  title: '🎯 ল্যাব মিশন: দুই অবস্থানের দুটি কেস যাচাই করো',
+  key: 'l4-mission',
+  starLabel: 'দুই-অবস্থান সিমুলেটর মিশন',
+  goals: [
+    '60° → 30° মোডে স্লাইডার d সরিয়ে দেখো নদীর প্রস্থ সর্বদা x = d/2',
+    '60° → 45° ট্যাবে ক্লিক করো (উদা. ৫ ও অনু. ১০)',
+    '60° → 45° মোডে d = 60 মি. সেট করে h ≈ 141.96 মি. যাচাই করো'
+  ]
+});
 
 function drawTwo() {
   const d = +slD.value;
@@ -157,12 +201,30 @@ document.querySelectorAll('#stTabs .m-tab').forEach(btn => {
     document.querySelectorAll('#stTabs .m-tab').forEach(b => b.classList.remove('on'));
     btn.classList.add('on');
     mode = btn.dataset.m;
-    drawTwo(); mvs++;
-    if (mvs >= 3) L.star('twoLab', 'দুই-অবস্থান সিমুলেটর');
+    drawTwo();
+    if (mode === '60-45') {
+      m4.hit(1);
+      if (+slD.value === 60) m4.hit(2);
+    }
   };
 });
-slD.addEventListener('input', () => { drawTwo(); mvs++; if (mvs >= 3) L.star('twoLab', 'দুই-অবস্থান সিমুলেটর'); });
+slD.addEventListener('input', () => {
+  drawTwo();
+  if (mode === '60-30') m4.hit(0);
+  if (mode === '60-45' && +slD.value === 60) m4.hit(2);
+});
 drawTwo();
+
+L.match(L.$('#matchBox'), {
+  key: 'l4-match',
+  starLabel: 'দুই-অবস্থান শর্টকাট ম্যাচ',
+  pairs: [
+    ['60° → 30° (পিছিয়ে d): নদীর প্রস্থ x', 'x = d / 2'],
+    ['60° → 30° (পিছিয়ে d): উচ্চতা h', 'h = (d√3) / 2'],
+    ['60° → 45° (পিছিয়ে d): উচ্চতা h', 'h = d√3 / (√3 − 1)'],
+    ['মিনার বা টাওয়ারের কাছের বিন্দু', 'বড় উন্নতি কোণ (যেমন 60°)']
+  ]
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'নদীর তীরে দাঁড়িয়ে টাওয়ারের উন্নতি কোণ 60°; 32 মিটার পিছিয়ে গেলে উন্নতি কোণ 30° হয়। নদীর বিস্তার (প্রস্থ) কত মিটার? (অনু. ১০, প্রশ্ন ১১)', ans: 16, unit: 'মিটার', hint: '60°→30° শর্টকাট: নদীর বিস্তার x = d/2 = 32/2 = 16 মিটার!' },
@@ -192,7 +254,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সহজ নিয়ম:</b> কোনো উঁচু মিনারের যত <b>কাছে</b> যাবে, চূড়া দেখতে মাথা তত বেশি <b>ওপরে</b> তুলতে হবে—তাই বড় কোণ (<span class="m">60°</span>) সবসময় মিনারের <b>কাছে</b>, আর ছোট কোণ (<span class="m">30°</span> বা <span class="m">45°</span>) সবসময় <b>দূরে</b> বসবে!';
-  L.good();
+  L.win('l4-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>
