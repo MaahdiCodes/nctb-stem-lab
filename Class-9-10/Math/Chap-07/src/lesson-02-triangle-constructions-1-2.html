@@ -30,16 +30,20 @@
 
 <section>
   <span class="tag">পাঠ ২ · পৃ. ১৩৮–১৪১ · সম্পাদ্য ১ ও ২</span>
+  <div class="coach">
+    <div class="coach-av">🧭</div>
+    <div><b>কোচ সম্পাদ্য বলছে:</b> সম্পাদ্য ১ আর ২ দেখতে আলাদা মনে হলেও দুটিরই ভেতরের রহস্য হুবহু একটাই — <b>একটি সমদ্বিবাহু ত্রিভুজ <span class="m">△ACD</span> বানানো!</b> চলো আগে সেই জাদুটা অনুমান করে নিই!</div>
+  </div>
   <h1>সম্পাদ্য ১ ও ২: বাহুর সমষ্টি ও অন্তর দিয়ে ত্রিভুজ</h1>
   <p>ত্রিভুজের তিনটি বাহু সরাসরি না দিয়ে যদি <b>ভূমি <span class="m">a</span></b>, <b>ভূমি সংলগ্ন কোণ <span class="m">∠x</span></b> এবং <b>অপর দুই বাহুর সমষ্টি <span class="m">s</span></b> (অথবা <b>অন্তর <span class="m">d</span></b>) দেওয়া থাকে—তাহলে অঙ্কনের মূল জাদু একটাই: <b>একটি সমদ্বিবাহু ত্রিভুজ <span class="m">△ACD</span> বানানো!</b></p>
 
-  <div class="predict">
-    <b>🤔 মূল জাদুটা আগে অনুমান করো:</b> সম্পাদ্য ১-এ আমরা <span class="m">∠x</span>-এর বাহু বরাবর পুরো সমষ্টি <span class="m">BD = s</span> কেটে নিয়ে <span class="m">C, D</span> যোগ করি। তারপর <span class="m">C</span> বিন্দুতে ঠিক কোন কোণের সমান করে কোণ আঁকলে <span class="m">AD = AC</span> হয়ে যায়?
+  <div class="callout" id="predBox2">
+    <b>🔮 মূল জাদুটা আগে অনুমান করো:</b> সম্পাদ্য ১-এ আমরা <span class="m">∠x</span>-এর বাহু বরাবর পুরো সমষ্টি <span class="m">BD = s</span> কেটে নিয়ে <span class="m">C, D</span> যোগ করি। তারপর <span class="m">C</span> বিন্দুতে ঠিক কোন কোণের সমান করে কোণ আঁকলে <span class="m">AD = AC</span> হয়ে যায়?
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="p1">∠BDC-এর সমান কোণ ∠DCA আঁকলে</button>
-      <button class="btn ghost" id="p2">∠CBD-এর সমান কোণ আঁকলে</button>
+      <button class="pred-btn" data-ok="1">∠BDC-এর সমান কোণ ∠DCA আঁকলে</button>
+      <button class="pred-btn" data-ok="0">∠CBD-এর সমান কোণ আঁকলে</button>
     </div>
-    <p id="pOut" style="margin:8px 0 0;font-weight:600;color:#15803d"></p>
+    <p id="pOut" style="margin:8px 0 0;font-weight:700" hidden></p>
   </div>
 </section>
 
@@ -65,12 +69,29 @@
   <div class="step-card" id="stepDesc"></div>
 
   <div class="proof-box" id="proofBox"></div>
+  <div id="m2"></div>
 </section>
 
 <section>
   <h2>২. স্থূলকোণ ও অঙ্কনের শর্ত (অনুশীলনী ৭.১, প্রশ্ন ৭)</h2>
   <p>সম্পাদ্য ১-এ সর্বদা <span class="m">s &gt; a</span> হতে হবে (ত্রিভুজের দুই বাহুর সমষ্টি তৃতীয় বাহু অপেক্ষা বড়)। আর সম্পাদ্য ২-এ সর্বদা <span class="m">d &lt; a</span> হতে হবে (দুই বাহুর অন্তর তৃতীয় বাহু অপেক্ষা ছোট)।</p>
   <p><b>বোর্ড টিপস (স্থূলকোণ হলে কী হবে?):</b> ভূমি সংলগ্ন কোণ <span class="m">∠x</span> যদি <b>স্থূলকোণ</b> হয় (<span class="m">∠x &gt; 90°</span>), তবে <span class="m">∠x</span>-এর বিপরীত বাহু <span class="m">AC</span>-ই সর্বদা বৃহত্তম বাহু হবে (<span class="m">AC &gt; AB</span>)। তাই স্থূলকোণের ক্ষেত্রে অন্তর <span class="m">d</span> কাটতে হবে রশ্মির <b>বিপরীত দিকে (কেস-খ)</b>!</p>
+
+  <h3 style="margin-top:16px">🧩 ধাপ সাজাও: সম্পাদ্য ১ (সমষ্টি s) অঙ্কনের ৪ ধাপ!</h3>
+  <div id="order2"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "সমষ্টি <b>s &gt; a</b> ওপরে কাটো, অন্তর <b>d &lt; a</b> — <b>AB বড়</b> হলে ওপরে, <b>AC বড় (বা স্থূলকোণ)</b> হলে নিচের রশ্মিতে কাটো!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 সম্পাদ্য ১ ও ২-এ <span class="m">∠DCA = ∠BDC</span> কেন আঁকি?</div>
+      <div class="back"><span class="m">△ACD</span>-কে সমদ্বিবাহু বানিয়ে <b><span class="m">AD = AC</span></b> প্রমাণ করার জন্য!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 ভূমি সংলগ্ন কোণ স্থূলকোণ হলে অন্তর d কোন দিকে কাটব?</div>
+      <div class="back">বিপরীত রশ্মি <b><span class="m">BF</span></b> (নিচের দিকে), কারণ স্থূলকোণের বিপরীত বাহু <b><span class="m">AC</span></b> সবসময় বৃহত্তম!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -80,13 +101,20 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: এই সমদ্বিবাহু কৌশল আসলে লম্ব সমদ্বিখণ্ডক!</summary>
-    <p>সম্পাদ্য ১ ও ২-এ <span class="m">∠DCA = ∠BDC</span> আঁকার বদলে তুমি যদি <span class="m">CD</span> রেখাংশের <b>লম্ব সমদ্বিখণ্ডক</b> আঁকো, সেটিও ঠিক একই <span class="m">A</span> বিন্দুতে <span class="m">BD</span>-কে ছেদ করবে! কারণ লম্ব সমদ্বিখণ্ডকের ওপর যেকোনো বিন্দু <span class="m">C</span> ও <span class="m">D</span> থেকে সমদূরবর্তী (<span class="m">AC = AD</span>)।</p>
+    <div class="bridge-body">
+      <p>সম্পাদ্য ১ ও ২-এ <span class="m">∠DCA = ∠BDC</span> আঁকার বদলে তুমি যদি <span class="m">CD</span> রেখাংশের <b>লম্ব সমদ্বিখণ্ডক</b> আঁকো, সেটিও ঠিক একই <span class="m">A</span> বিন্দুতে <span class="m">BD</span>-কে ছেদ করবে! কারণ লম্ব সমদ্বিখণ্ডকের ওপর যেকোনো বিন্দু <span class="m">C</span> ও <span class="m">D</span> থেকে সমদূরবর্তী (<span class="m">AC = AD</span>)।</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে বুঝিয়ে দাও—সম্পাদ্য ২-এ কেন <span class="m">AB &gt; AC</span> হলে <span class="m">BD = d</span> ওপরের দিকে (<span class="m">BE</span>-তে), আর <span class="m">AC &gt; AB</span> হলে নিচের দিকে (<span class="m">BE</span>-এর বিপরীত রশ্মি <span class="m">BF</span>-এ) কাটতে হয়?
     <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">সঠিক ব্যাখ্যা দেখো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">📏</div>
+    <div><b>সম্পাদ্য ১ ও ২ পাকা!</b> পরের পাঠে আমরা শিখব বোর্ডের সবচেয়ে প্রিয় <b>সম্পাদ্য ৩</b> — পুরো পরিসীমা <span class="m">p</span>-কে দুই প্রান্তে অর্ধকোণ (<span class="m">½∠x, ½∠y</span>) দিয়ে ভাঁজ করে ত্রিভুজ আঁকা!</div>
   </div>
 </section>
 
@@ -97,23 +125,38 @@ L.init({
   title: 'সম্পাদ্য ১ ও ২: বাহুর সমষ্টি ও অন্তর দিয়ে ত্রিভুজ',
   tag: 'অধ্যায় ৭ · পাঠ ২',
   color: '#16a34a',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-03-triangle-perimeter.html'
 });
 
-L.$('#p1').onclick = () => {
-  L.$('#pOut').textContent = 'একদম সঠিক! △ACD-তে ∠DCA = ∠ADC হলে বিপরীত বাহু AD = AC হয়। ফলে AB + AC = AB + AD = BD = s!';
-  L.good();
-  L.star('pred', 'সমদ্বিবাহু কৌশল অনুমান');
-};
-L.$('#p2').onclick = () => {
-  L.$('#pOut').textContent = '∠CBD হলো ∠x—সেটি কপি করলে সমান্তরাল রেখা হয়ে যাবে। আমাদের দরকার △ACD-কে সমদ্বিবাহু বানানো, তাই ∠BDC-এর সমান কোণ আঁকতে হয়!';
-};
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = L.$('#pOut');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.textContent = ok
+      ? '✅ একদম সঠিক! △ACD-তে ∠DCA = ∠ADC হলে বিপরীত বাহু AD = AC হয়। ফলে AB + AC = AB + AD = BD = s!'
+      : '💡 ∠CBD হলো ∠x—সেটি কপি করলে সমান্তরাল রেখা হয়ে যাবে। আমাদের দরকার △ACD-কে সমদ্বিবাহু বানানো, তাই ∠BDC-এর সমান কোণ আঁকতে হয়!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m2 = L.mission(L.$('#m2'), {
+  key: 'l2-mission',
+  starLabel: 'সম্পাদ্য ১ ও ২ অ্যানিমেশন মিশন',
+  goals: [
+    'সম্পাদ্য ১ (সমষ্টি s) সম্পূর্ণ চালিয়ে AD = AC দেখো',
+    'সম্পাদ্য ২ কেস-ক (AB > AC) সম্পূর্ণ চালিয়ে দেখো',
+    'সম্পাদ্য ২ কেস-খ (AC > AB) ট্যাব খুলে বিপরীত রশ্মি BF দেখো'
+  ]
+});
 
 const svg = L.$('#conSvg');
 let mode = 'c1', step = 0, slow = false;
 const ch = M.choreo(() => slow);
-const seenModes = new Set();
 
 const DATA = {
   c1: {
@@ -313,6 +356,7 @@ document.querySelectorAll('#modeTabs .m-tab').forEach(btn => {
     mode = btn.dataset.mode;
     step = 0;
     render();
+    if (mode === 'c2b') m2.hit(2);
   };
 });
 L.$('#btnPrev').onclick = () => { ch.clear(); step = Math.max(0, step - 1); render(); };
@@ -325,6 +369,7 @@ L.$('#btnPlay').onclick = () => {
   ch.clear();
   step = 0;
   render();
+  const runMode = mode;
   [1, 2, 3, 4].forEach((sIdx, i) => {
     ch.at((i + 1) * 850, () => {
       step = sIdx;
@@ -332,13 +377,24 @@ L.$('#btnPlay').onclick = () => {
       if (sIdx < 4) L.pop();
       else {
         L.good();
-        seenModes.add(mode);
-        if (seenModes.size >= 2) L.star('theater', 'সম্পাদ্য ১ ও ২ অ্যানিমেশন');
+        if (runMode === 'c1') m2.hit(0);
+        if (runMode === 'c2a') m2.hit(1);
+        if (runMode === 'c2b') m2.hit(2);
       }
     });
   });
 };
 render();
+
+L.order(L.$('#order2'), {
+  items: [
+    'রশ্মি BE থেকে ভূমি a-এর সমান BC কাটি এবং B-তে ∠CBF = ∠x আঁকি',
+    'BF রশ্মি থেকে অপর দুই বাহুর সমষ্টি s-এর সমান BD কাটি এবং C, D যোগ করি',
+    'C বিন্দুতে ∠BDC-এর সমান কোণ ∠DCA আঁকি যা BD-কে A বিন্দুতে ছেদ করে',
+    '△ACD সমদ্বিবাহু ⇒ AD = AC ⇒ AB + AC = BD = s (উদ্দিষ্ট △ABC) ✓'
+  ],
+  key: 'l2-order'
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'সম্পাদ্য ১ অনুযায়ী, একটি ত্রিভুজের ভূমি a = 6 সে.মি. এবং অপর দুই বাহুর সমষ্টি s = 10 সে.মি. হলে BD রেখাংশের দৈর্ঘ্য কত সে.মি. কাটতে হবে?', ans: 10, unit: 'সে.মি.', hint: '∠x-এর বাহু BF থেকে ঠিক সমষ্টি s-এর সমান BD কাটা হয়!' },
@@ -368,7 +424,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সঠিক ব্যাখ্যা:</b> আমরা সবসময় <span class="m">AD = AC</span> বানাই। যখন <span class="m">AB &gt; AC</span>, তখন <span class="m">D</span> থাকে <span class="m">A</span> ও <span class="m">B</span>-এর মাঝে (ফলে <span class="m">AB = AD + BD = AC + d</span>)। আর যখন <span class="m">AC &gt; AB</span>, তখন <span class="m">B</span> থাকে <span class="m">A</span> ও <span class="m">D</span>-এর মাঝে (ফলে <span class="m">AC = AD = AB + d</span>)!';
-  L.good();
+  L.win('l2-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

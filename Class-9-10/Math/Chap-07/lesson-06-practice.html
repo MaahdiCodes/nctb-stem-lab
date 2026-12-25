@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1247,13 +1307,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1806,7 +1870,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1837,10 +1949,10 @@ const L = (() => {
     transition: transform .15s, border-color .15s, background .15s;
   }
   .fc:hover { transform: translateY(-2px); border-color: #16a34a; }
-  .fc.flip { background: #f0fdf4; border-color: #16a34a; }
+  .fc.flipped { background: #f0fdf4; border-color: #16a34a; }
   .fc .q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
   .fc .a { font-size: 14.5px; color: #14532d; display: none; margin-top: 6px; }
-  .fc.flip .a { display: block; }
+  .fc.flipped .a { display: block; }
   .fc .hint-tap { font-size: 12px; color: var(--muted); margin-top: 8px; }
 </style>
 </head>
@@ -1849,9 +1961,16 @@ const L = (() => {
 
 <section id="rapid">
   <span class="tag">পাঠ ৬ · পৃ. ১৪৩–১৫১ · বোর্ড প্রস্তুতি</span>
+  <div class="coach">
+    <div class="coach-av">🏆</div>
+    <div><b>বোর্ড কোচ বলছে:</b> সম্পাদ্য ১ থেকে ৫, ট্রাপিজিয়াম আর রম্বস — সব শেষ করে তুমি এখন বোর্ড প্রস্তুতির মঞ্চে! আগে ⚡ ৩-মিনিট বেসিক চেক আর বোর্ড ফাঁদ ক্যাচার সেরে নাও, তারপর সব MCQ ও সৃজনশীল জয় করো!</div>
+  </div>
   <h1>অনুশীলনী ৭.১, ৭.২ ও বোর্ড সৃজনশীল</h1>
   <p>পরীক্ষায় যাওয়ার আগে মাত্র ৩ মিনিটে পুরো অধ্যায়ের অঙ্কন-কৌশল ঝালিয়ে নাও, তারপর পাঠ্যবইয়ের সব <b>MCQ, সৃজনশীল, সংক্ষিপ্ত প্রশ্ন ও ফ্ল্যাশকার্ড</b> শেষ করো!</p>
   <div id="rapidBox"></div>
+
+  <h3 style="margin-top:18px">🎯 বোর্ড ফাঁদ ক্যাচার (সম্পাদ্য-কৌশল জোড়া মেলাও)</h3>
+  <div id="trapMatch"></div>
 </section>
 
 <section>
@@ -1954,13 +2073,20 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 বোর্ড পরীক্ষার গোল্ডেন চেকলিস্ট (১০-এ ১০ পাওয়ার নিয়ম)</summary>
-    <p>১) প্রদত্ত বাহু ও কোণ চিত্রের বাম পাশে স্পষ্ট করে আঁকো। ২) কম্পাসের <b>অঙ্কনের চিহ্ন (বৃত্তচাপ)</b> কখনো মুছবে না—নম্বর কাটা যায়! ৩) প্রতিটি ধাপের অক্ষর চিত্রের অক্ষরের সাথে ১০০% মিল রাখো। ৪) স্কেল-কম্পাসে আঁকার পরশেষে লিখে দাও: “সুতরাং <span class="m">△ABC</span> / <span class="m">ABCD</span>-ই উদ্দিষ্ট ত্রিভুজ/চতুর্ভুজ।”</p>
+    <div class="bridge-body">
+      <p>১) প্রদত্ত বাহু ও কোণ চিত্রের বাম পাশে স্পষ্ট করে আঁকো। ২) কম্পাসের <b>অঙ্কনের চিহ্ন (বৃত্তচাপ)</b> কখনো মুছবে না—নম্বর কাটা যায়! ৩) প্রতিটি ধাপের অক্ষর চিত্রের অক্ষরের সাথে ১০০% মিল রাখো। ৪) স্কেল-কম্পাসে আঁকার পরশেষে লিখে দাও: “সুতরাং <span class="m">△ABC</span> / <span class="m">ABCD</span>-ই উদ্দিষ্ট ত্রিভুজ/চতুর্ভুজ।”</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> অধ্যায় ৭-এর ৫টি প্রধান সম্পাদ্যের প্রতিটির “১-বাক্যের মূল রহস্য” নিজের ভাষায় বলে ফেলো!
-    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">৫টি রহস্য মিলিয়ে নাও</button></div>
+    <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">🏆 ৫টি রহস্য মিলিয়ে অধ্যায় ৭ ব্যাজ নাও</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🎉</div>
+    <div><b>সাবাশ স্থপতি!</b> ত্রিভুজ, সামান্তরিক, ট্রাপিজিয়াম, রম্বস ও বর্গ অঙ্কনে তুমি এখন ১০০% প্রস্তুত। অধ্যায় তালিকায় ফিরে পরের অধ্যায় (অধ্যায় ৮: বৃত্ত) শুরু করো!</div>
   </div>
 </section>
 
@@ -1971,7 +2097,7 @@ L.init({
   title: 'অনুশীলনী ৭.১–৭.২ ও বোর্ড সৃজনশীল',
   tag: 'অধ্যায় ৭ · অনুশীলন',
   color: '#16a34a',
-  maxStars: 3,
+  maxStars: 4,
   next: 'index.html'
 });
 
@@ -1986,6 +2112,17 @@ L.rapidCheck(L.$('#rapidBox'), [
   '<b>ট্রাপিজিয়াম (a &gt; b, ∠x, ∠y):</b> <span class="m">AB = a</span> থেকে <span class="m">AE = b</span> কেটে <span class="m">EC ∥ AY</span> ও <span class="m">CD ∥ BA</span> আঁকলেই <span class="m">CD = b</span> মিলে যায়!'
 ], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ৭ (ব্যাবহারিক জ্যামিতি)');
 
+L.match(L.$('#trapMatch'), {
+  pairs: [
+    ['সম্পাদ্য ১ (ভূমি a, সমষ্টি s)', 'শর্ত s > a; ∠DCA = ∠BDC আঁকি'],
+    ['সম্পাদ্য ২-এ ∠x স্থূলকোণ হলে', 'AC > AB ⇒ d বিপরীত রশ্মি BF-এ কাটি'],
+    ['সম্পাদ্য ৩ (পরিসীমা p, ∠x, ∠y)', 'DF = p-এর দুই প্রান্তে ½∠x ও ½∠y'],
+    ['সম্পাদ্য ৫ (কর্ণ a, b ও বাহু c)', 'অসমতা শর্ত: a + b > 2c'],
+    ['বর্গ ও রম্বসের ন্যূনতম উপাত্ত', 'বর্গ = ১টি · রম্বস = ২টি']
+  ],
+  key: 'l6-match'
+});
+
 /* Interactive Case Matcher */
 const CASES = [
   { t:'ভূমি 5, ∠x = 60°, অপর দুই বাহুর সমষ্টি 9', ok:true, r:'✅ সম্ভব (সম্পাদ্য ১)! কারণ s = 9 > a = 5। BD = 9 কেটে C, D যোগ করে ∠DCA = ∠BDC আঁকো।' },
@@ -1996,8 +2133,7 @@ const CASES = [
   { t:'বর্গের শুধু পরিসীমা 16 সে.মি. দেওয়া আছে', ok:true, r:'✅ সম্ভব! বর্গের জন্য ১টি উপাত্তই যথেষ্ট—পরিসীমা 16-কে ৪ ভাগ করে বাহু a = 4 সে.মি. দিয়ে বর্গ আঁকা যাবে।' }
 ];
 const cg = L.$('#caseGrid'), co = L.$('#caseOut');
-const seenC = new Set();
-CASES.forEach((c, idx) => {
+CASES.forEach((c) => {
   const b = document.createElement('button');
   b.className = 'case-btn';
   b.textContent = c.t;
@@ -2005,8 +2141,7 @@ CASES.forEach((c, idx) => {
     cg.querySelectorAll('.case-btn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     co.innerHTML = c.r;
-    seenC.add(idx);
-    if (seenC.size >= 4) L.star('cases', 'উপাত্ত যাচাইকারী ল্যাব');
+    L.pop();
   };
   cg.appendChild(b);
 });
@@ -2072,13 +2207,13 @@ CARDS.forEach(([q, a]) => {
   const d = document.createElement('div');
   d.className = 'fc';
   d.innerHTML = `<div class="q">${q}</div><div class="a">${a}</div><div class="hint-tap">👆 উত্তর দেখতে ক্লিক করো</div>`;
-  d.onclick = () => { d.classList.toggle('flip'); L.pop(); };
+  d.onclick = () => { d.classList.toggle('flipped'); L.pop(); };
   fcWrap.appendChild(d);
 });
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>৫টি সম্পাদ্যের ১-লাইনে রহস্য:</b> (১) সমষ্টি <span class="m">s</span>: <span class="m">BD = s</span> কেটে সমদ্বিবাহু <span class="m">△ACD</span> · (২) অন্তর <span class="m">d</span>: <span class="m">BD = d</span> কেটে সমদ্বিবাহু <span class="m">△ACD</span> · (৩) পরিসীমা <span class="m">p</span>: <span class="m">DF = p</span>-এ <span class="m">½∠x, ½∠y</span> দিয়ে দুটি সমদ্বিবাহু ত্রিভুজ · (৪) কর্ণ+কোণ সামান্তরিক: মধ্যবিন্দু <span class="m">O</span>-তে <span class="m">∠x</span> ও <span class="m">½b</span> · (৫) কর্ণ+বাহু সামান্তরিক: <span class="m">c, ½a, ½b</span> দিয়ে <span class="m">△AOB</span> এঁকে দ্বিগুণ বর্ধিত করা!';
-  L.good();
+  L.win('l6-cert', 'অধ্যায় ৭ মাস্টার!');
 };
 </script>
 </body>

@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1247,13 +1307,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1806,7 +1870,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1833,16 +1945,20 @@ const L = (() => {
 
 <section>
   <span class="tag">পাঠ ৪ · পৃ. ১৪৪–১৪৭ · সম্পাদ্য ৪ ও ৫</span>
+  <div class="coach">
+    <div class="coach-av">🔷</div>
+    <div><b>কোচ চতুর্ভুজ বলছে:</b> ৪টি কাঠি দিয়ে বানানো চতুর্ভুজ নড়বড়ে — তাই একে স্থির করতে ৫টি তথ্য লাগে! কিন্তু যত বেশি সমান বাহু বা সমকোণ থাকে, তথ্যের চাহিদা তত কমে আসে। চলো অনুমান করো!</div>
+  </div>
   <h1>চতুর্ভুজ ও সামান্তরিক অঙ্কন (সম্পাদ্য ৪ ও ৫)</h1>
   <p>ত্রিভুজ আঁকতে লাগত <b>৩টি</b> স্বাধীন উপাত্ত—কারণ একটি ত্রিভুজকে ঠেললেও তার আকৃতি ভাঙে না (Rigid)। কিন্তু <b>৪টি কাঠি</b> জোড়া লাগিয়ে চতুর্ভুজ বানালে সেটা ডানে-বামে হেলে পড়ে! তাই একটি <b>নির্দিষ্ট চতুর্ভুজ</b> আঁকতে দরকার <b>৫টি স্বাধীন উপাত্ত</b>।</p>
 
-  <div class="predict">
-    <b>🤔 মজার ধাঁধা:</b> সাধারণ চতুর্ভুজ আঁকতে ৫টি উপাত্ত লাগে। কিন্তু একটি <b>বর্গক্ষেত্র (Square)</b> আঁকতে ন্যূনতম কয়টি উপাত্ত দেওয়া থাকলেই যথেষ্ট?
+  <div class="callout" id="predBox4">
+    <b>🔮 মজার ধাঁধা:</b> সাধারণ চতুর্ভুজ আঁকতে ৫টি উপাত্ত লাগে। কিন্তু একটি <b>বর্গক্ষেত্র (Square)</b> আঁকতে ন্যূনতম কয়টি উপাত্ত দেওয়া থাকলেই যথেষ্ট?
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="sq1">মাত্র ১টি (যেকোনো একটি বাহু বা কর্ণ!)</button>
-      <button class="btn ghost" id="sq3">অন্তত ৩টি</button>
+      <button class="pred-btn" data-ok="1">মাত্র ১টি (যেকোনো একটি বাহু বা কর্ণ!)</button>
+      <button class="pred-btn" data-ok="0">অন্তত ৩টি</button>
     </div>
-    <p id="sqOut" style="margin:8px 0 0;font-weight:600;color:#15803d"></p>
+    <p id="sqOut" style="margin:8px 0 0;font-weight:700" hidden></p>
   </div>
 </section>
 
@@ -1882,6 +1998,23 @@ const L = (() => {
     <button class="btn ghost" id="slowP">🐢 ধীরগতিতে</button>
   </div>
   <div class="step-note" id="noteP"></div>
+  <div id="m4"></div>
+
+  <h3 style="margin-top:18px">🧩 চতুর্ভুজের ধরন ও ন্যূনতম উপাত্ত মেলাও:</h3>
+  <div id="match4"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "সাধারণ <b>৫</b>, ট্রাপিজিয়াম <b>৪</b>, সামান্তরিক <b>৩</b>, আয়ত-রম্বস <b>২</b> আর বর্গ <b>১</b> — সামান্তরিকের কর্ণগুলো পরস্পরের অর্ধেক (<b>½a, ½b</b>)!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 সম্পাদ্য ৫ (কর্ণ a, b ও বাহু c) আঁকার অসমতা শর্ত কী?</div>
+      <div class="back"><span class="m">½a + ½b &gt; c</span> অর্থাৎ <b><span class="m">a + b &gt; 2c</span></b>! (নইলে <span class="m">△AOB</span> তৈরি হবে না।)</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 সাধারণ চতুর্ভুজের ৪ কোণের সমষ্টি কত?</div>
+      <div class="back"><b><span class="m">360°</span></b> (চার সমকোণ) — তাই ৩ কোণ জানলে ৪র্থ কোণ = <span class="m">360° − (তিন কোণের যোগফল)</span>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -1891,13 +2024,20 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সম্পাদ্য ৫-এ কর্ণ ও বাহুর অসমতা শর্ত</summary>
-    <p>সম্পাদ্য ৫-এ <span class="m">△AOB</span> তৈরি হতে হলে তিন বাহু <span class="m">c, ½a, ½b</span>-কে অবশ্যই ত্রিভুজ অসমতা মানতে হবে: <span class="m">½a + ½b &gt; c</span> অর্থাৎ <b><span class="m">a + b &gt; 2c</span></b>! যদি দুই কর্ণের সমষ্টি বাহুর দ্বিগুণের চেয়ে ছোট বা সমান হয়, তবে সামান্তরিকটি আঁকা অসম্ভব!</p>
+    <div class="bridge-body">
+      <p>সম্পাদ্য ৫-এ <span class="m">△AOB</span> তৈরি হতে হলে তিন বাহু <span class="m">c, ½a, ½b</span>-কে অবশ্যই ত্রিভুজ অসমতা মানতে হবে: <span class="m">½a + ½b &gt; c</span> অর্থাৎ <b><span class="m">a + b &gt; 2c</span></b>! যদি দুই কর্ণের সমষ্টি বাহুর দ্বিগুণের চেয়ে ছোট বা সমান হয়, তবে সামান্তরিকটি আঁকা অসম্ভব!</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> বন্ধুকে বুঝিয়ে দাও—সম্পাদ্য ৪-এ <span class="m">OA = OC = ½a</span> এবং <span class="m">OB = OD = ½b</span> নেওয়ার পর কীভাবে নিশ্চিত হই যে <span class="m">ABCD</span> একটি সামান্তরিকই হলো?
     <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">প্রমাণটা মিলিয়ে নাও</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">💎</div>
+    <div><b>সামান্তরিক জয়!</b> পরের পাঠে আমরা দেখব গোপন সামান্তরিক বানিয়ে <b>ট্রাপিজিয়াম</b>, সমকোণী কর্ণ দিয়ে <b>রম্বস</b> আর থ্যালেসের সমান্তরাল রেখায় <b>রেখাংশ সমত্রিখণ্ডন</b>!</div>
   </div>
 </section>
 
@@ -1908,23 +2048,38 @@ L.init({
   title: 'চতুর্ভুজ ও সামান্তরিক অঙ্কন (সম্পাদ্য ৪ ও ৫)',
   tag: 'অধ্যায় ৭ · পাঠ ৪',
   color: '#16a34a',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-05-trapezium-rhombus.html'
 });
 
-L.$('#sq1').onclick = () => {
-  L.$('#sqOut').textContent = 'একদম ঠিক! একটি বাহু দেওয়া থাকলেই বর্গের চার সমান বাহু আর এক সমকোণ (90°)—মোট ৫টি উপাত্তই নির্দিষ্ট হয়ে যায়!';
-  L.good();
-  L.star('pred', 'বর্গের ন্যূনতম উপাত্ত');
-};
-L.$('#sq3').onclick = () => {
-  L.$('#sqOut').textContent = 'আবার ভাবো: বর্গের সব বাহু সমান এবং প্রতিটি কোণ 90°! তাই মাত্র ১টি বাহু বললেই বাকি ৪টি তথ্য এমনিতেই জানা হয়ে যায়!';
-};
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = L.$('#sqOut');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.textContent = ok
+      ? '✅ একদম ঠিক! একটি বাহু দেওয়া থাকলেই বর্গের চার সমান বাহু আর এক সমকোণ (90°)—মোট ৫টি উপাত্তই নির্দিষ্ট হয়ে যায়!'
+      : '💡 আবার ভাবো: বর্গের সব বাহু সমান এবং প্রতিটি কোণ 90°! তাই মাত্র ১টি বাহু বললেই বাকি ৪টি তথ্য এমনিতেই জানা হয়ে যায়!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m4 = L.mission(L.$('#m4'), {
+  key: 'l4-mission',
+  starLabel: 'সামান্তরিক স্টুডিও মিশন',
+  goals: [
+    'সম্পাদ্য ৪ (দুই কর্ণ ও অন্তর্ভুক্ত কোণ) সম্পূর্ণ চালিয়ে দেখো',
+    'সম্পাদ্য ৫ (দুই কর্ণ ও এক বাহু) ট্যাবে গিয়ে সম্পূর্ণ চালিয়ে দেখো',
+    '🐢 ধীরগতিতে (Slow-Mo) চালু করে দেখো'
+  ]
+});
 
 const parSvg = L.$('#parSvg');
 let pMode = 'c4', pStep = 0, pSlow = false;
 const chP = M.choreo(() => pSlow);
-const seenP = new Set();
 
 const PDATA = {
   c4: [
@@ -2042,11 +2197,13 @@ L.$('#nextP').onclick = () => { chP.clear(); pStep = Math.min(3, pStep + 1); ren
 L.$('#slowP').onclick = () => {
   pSlow = !pSlow;
   L.$('#slowP').textContent = pSlow ? '🐢 ধীরগতি চালু' : '🐢 ধীরগতিতে';
+  if (pSlow) m4.hit(2);
 };
 L.$('#playP').onclick = () => {
   chP.clear();
   pStep = 0;
   renderP();
+  const runM = pMode;
   [1, 2, 3].forEach((k, i) => {
     chP.at((i + 1) * 850, () => {
       pStep = k;
@@ -2054,13 +2211,23 @@ L.$('#playP').onclick = () => {
       if (k < 3) L.pop();
       else {
         L.good();
-        seenP.add(pMode);
-        if (seenP.size >= 2) L.star('parStudio', 'সম্পাদ্য ৪ ও ৫ স্টুডিও');
+        if (runM === 'c4') m4.hit(0);
+        if (runM === 'c5') m4.hit(1);
       }
     });
   });
 };
 renderP();
+
+L.match(L.$('#match4'), {
+  pairs: [
+    ['সাধারণ চতুর্ভুজ', 'ন্যূনতম ৫টি স্বাধীন উপাত্ত'],
+    ['সামান্তরিক', 'ন্যূনতম ৩টি স্বাধীন উপাত্ত'],
+    ['আয়তক্ষেত্র বা রম্বস', 'ন্যূনতম ২টি স্বাধীন উপাত্ত'],
+    ['বর্গক্ষেত্র', 'মাত্র ১টি উপাত্ত (বাহু বা কর্ণ)!']
+  ],
+  key: 'l4-match'
+});
 
 L.solve(L.$('#solveBox'), [
   { q: 'একটি সামান্তরিকের দুইটি কর্ণ 6 সে.মি. ও 8 সে.মি.। সম্পাদ্য ৫ আঁকতে A ও B থেকে যে দুটি বৃত্তচাপ আঁকা হবে তাদের ব্যাসার্ধের যোগফল কত সে.মি.?', ans: 7, unit: 'সে.মি.', hint: 'ব্যাসার্ধ দুটি হলো ½a = 3 সে.মি. এবং ½b = 4 সে.মি.।' },
@@ -2090,7 +2257,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>সঠিক প্রমাণ:</b> <span class="m">△AOB</span> ও <span class="m">△COD</span>-এ <span class="m">OA = OC = ½a</span>, <span class="m">OB = OD = ½b</span> এবং অন্তর্ভুক্ত বিপ্রতীপ <span class="m">∠AOB = ∠COD</span>। তাই <b>SAS</b> শর্তে <span class="m">△AOB ≅ △COD</span> ⇒ <span class="m">AB = CD</span> এবং একান্তর <span class="m">∠ABO = ∠CDO</span> ⇒ <span class="m">AB ∥ CD</span>! একইভাবে <span class="m">AD ∥ BC</span>, তাই <span class="m">ABCD</span> একটি সামান্তরিক।';
-  L.good();
+  L.win('l4-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

@@ -39,16 +39,20 @@
 
 <section>
   <span class="tag">পাঠ ১ · পৃ. ১৩৬–১৩৮</span>
+  <div class="coach">
+    <div class="coach-av">📐</div>
+    <div><b>কোচ কম্পাস বলছে:</b> ব্যাবহারিক জ্যামিতি মুখস্থ করার জিনিস নয় — স্কেল আর কম্পাস হাতে নেওয়ার আগেই বুঝতে হয় কোন ৩টি তথ্য দিলে একটা নির্দিষ্ট ত্রিভুজ আঁকা যাবে! চলো আগে একটা বোর্ডের অনুমান পরীক্ষা করি!</div>
+  </div>
   <h1>ত্রিভুজ অঙ্কনের শর্ত ও কম্পাসে কোণ</h1>
   <p>একটি ত্রিভুজের মোট <b>৬টি অংশ</b> থাকে — ৩টি বাহু আর ৩টি কোণ। কিন্তু মজার ব্যাপার হলো, একটি <b>নির্দিষ্ট (Unique) ত্রিভুজ</b> আঁকতে ৬টি তথ্যই লাগে না—সঠিক বাছাই করা মাত্র <b>৩টি স্বাধীন উপাত্ত</b> হলেই যথেষ্ট!</p>
 
-  <div class="predict">
-    <b>🤔 আগে অনুমান করো:</b> তোমাকে যদি একটি ত্রিভুজের শুধু তিনটি কোণ — <span class="m">50°, 60°, 70°</span> — বলে দেওয়া হয় (কোনো বাহুর দৈর্ঘ্য নয়), তবে কি তুমি মাত্র <b>একটি নির্দিষ্ট</b> ত্রিভুজ আঁকতে পারবে?
+  <div class="callout" id="predBox1">
+    <b>🔮 আগে অনুমান করো:</b> তোমাকে যদি একটি ত্রিভুজের শুধু তিনটি কোণ — <span class="m">50°, 60°, 70°</span> — বলে দেওয়া হয় (কোনো বাহুর দৈর্ঘ্য নয়), তবে কি তুমি মাত্র <b>একটি নির্দিষ্ট</b> ত্রিভুজ আঁকতে পারবে?
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost" id="predYes">হ্যাঁ, একটাই ত্রিভুজ হবে</button>
-      <button class="btn ghost" id="predNo">না, অসংখ্য ছোট-বড় ত্রিভুজ হবে!</button>
+      <button class="pred-btn" data-ok="0">হ্যাঁ, একটাই ত্রিভুজ হবে</button>
+      <button class="pred-btn" data-ok="1">না, অসংখ্য ছোট-বড় ত্রিভুজ হবে!</button>
     </div>
-    <p id="predOut" style="margin:8px 0 0;font-weight:600;color:#15803d"></p>
+    <p id="predOut" style="margin:8px 0 0;font-weight:700" hidden></p>
   </div>
 </section>
 
@@ -100,6 +104,23 @@
     <button class="btn ghost" id="slowAng">🐢 ধীরগতিতে</button>
   </div>
   <div class="step-note" id="angNote"></div>
+  <div id="m1"></div>
+
+  <h3 style="margin-top:18px">🗂️ নির্দিষ্ট ত্রিভুজ আঁকা যাবে নাকি যাবে না? বাছাই করো:</h3>
+  <div id="sort1"></div>
+
+  <div class="mn">🎵 <b>ছন্দে মনে রাখো:</b> "৩ উপাত্তে ত্রিভুজ আঁকো, <b>অন্তত ১টি বাহু</b> রেখো — 60° আর 120°-এর মাঝেই <b>90°</b>, অর্ধেক করলেই <b>45° ও 30°</b>!"</div>
+
+  <div class="grid2" style="margin-top:12px">
+    <div class="flip">
+      <div class="front">🃏 শুধু তিনটি কোণ (AAA) দিলে কেন নির্দিষ্ট ত্রিভুজ হয় না?</div>
+      <div class="back">একই কোণ রেখে বাহু দ্বিগুণ বা তিনগুণ করে অসংখ্য ছোট-বড় <b>সদৃশ ত্রিভুজ</b> আঁকা যায়!</div>
+    </div>
+    <div class="flip">
+      <div class="front">🃏 চাঁদা ছাড়া 90° এবং 45° কীভাবে আঁকবে?</div>
+      <div class="back">60° ও 120°-এর চাপের সমদ্বিখণ্ডক = <b>90°</b>; আর সেই 90°-কে সমদ্বিখণ্ডিত করলেই <b>45°</b>!</div>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -109,13 +130,20 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কম্পাসে কোন কোন কোণ আঁকা যায়?</summary>
-    <p>প্রাচীন গ্রিকরা জানতেন <span class="m">60°</span> ও <span class="m">90°</span> আঁকে তার অর্ধেক করতে করতে <span class="m">45°, 30°, 22.5°, 15°, 7.5°</span> আঁকা যায়। কিন্তু গাউস ও ওয়ান্টজেল প্রমাণ করেন—শুধু স্কেল ও কম্পাস দিয়ে সাধারণ কোনো কোণকে <b>সমত্রিখণ্ডিত</b> করা যায় না (যেমন <span class="m">60°</span> থেকে <span class="m">20°</span> আঁকা অসম্ভব!)।</p>
+    <div class="bridge-body">
+      <p>প্রাচীন গ্রিকরা জানতেন <span class="m">60°</span> ও <span class="m">90°</span> আঁকে তার অর্ধেক করতে করতে <span class="m">45°, 30°, 22.5°, 15°, 7.5°</span> আঁকা যায়। কিন্তু গাউস ও ওয়ান্টজেল প্রমাণ করেন—শুধু স্কেল ও কম্পাস দিয়ে সাধারণ কোনো কোণকে <b>সমত্রিখণ্ডিত</b> করা যায় না (যেমন <span class="m">60°</span> থেকে <span class="m">20°</span> আঁকা অসম্ভব!)।</p>
+    </div>
   </details>
 
   <div class="teach">
     <b>🗣️ ফাইনম্যান টিচ-ব্যাক:</b> তোমার বন্ধুকে ২ লাইনে বুঝিয়ে বলো—কেন একটি সমকোণী ত্রিভুজে <span class="m">40°</span> ও <span class="m">50°</span> সূক্ষ্মকোণ দিয়ে ত্রিভুজ আঁকা সম্ভব, কিন্তু <span class="m">60°</span> ও <span class="m">36°</span> দিয়ে সম্ভব নয়?
     <div style="margin-top:8px"><button class="btn ghost" id="teachBtn">আমার ব্যাখ্যা যাচাই করো</button></div>
     <p id="teachOut" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="coach" style="margin-top:14px">
+    <div class="coach-av">🧭</div>
+    <div><b>কম্পাস হাতে জমে উঠেছে!</b> পরের পাঠে আমরা অ্যানিমেটেড স্কেল-কম্পাস থিয়েটারে <b>সম্পাদ্য ১ (সমষ্টি s)</b> ও <b>সম্পাদ্য ২ (অন্তর d)</b>-এর সমদ্বিবাহু জাদু দেখব!</div>
   </div>
 </section>
 
@@ -126,26 +154,41 @@ L.init({
   title: 'ত্রিভুজ অঙ্কনের শর্ত ও কম্পাসে কোণ',
   tag: 'অধ্যায় ৭ · পাঠ ১',
   color: '#16a34a',
-  maxStars: 4,
+  maxStars: 5,
   next: 'lesson-02-triangle-constructions-1-2.html'
 });
 
 /* Prediction */
-L.$('#predYes').onclick = () => {
-  L.$('#predOut').textContent = 'আবার ভাবো! 50°-60°-70° কোণ ঠিক রেখে ত্রিভুজটাকে ২ গুণ বা ৩ গুণ বড় করলেও কোণ একই থাকে—তাই নির্দিষ্ট একটি ত্রিভুজ নয়, অসংখ্য সদৃশ ত্রিভুজ হবে!';
-};
-L.$('#predNo').onclick = () => {
-  L.$('#predOut').textContent = 'একদম ঠিক! অন্তত ১টি বাহু না থাকলে একই কোণের ছোট-বড় অসংখ্য সদৃশ ত্রিভুজ আঁকা যায়।';
-  L.good();
-  L.star('pred', 'অবস্থান অনুমান');
-};
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.onclick = () => {
+    const ok = btn.dataset.ok === '1';
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.disabled = true);
+    btn.classList.add(ok ? 'chosen-ok' : 'chosen-bad');
+    const out = L.$('#predOut');
+    out.hidden = false;
+    out.style.color = ok ? '#15803d' : '#b91c1c';
+    out.textContent = ok
+      ? '✅ একদম ঠিক! অন্তত ১টি বাহু না থাকলে একই কোণের ছোট-বড় অসংখ্য সদৃশ ত্রিভুজ আঁকা যায়।'
+      : '💡 আবার ভাবো! 50°-60°-70° কোণ ঠিক রেখে ত্রিভুজটাকে ২ গুণ বা ৩ গুণ বড় করলেও কোণ একই থাকে—তাই নির্দিষ্ট একটি ত্রিভুজ নয়, অসংখ্য সদৃশ ত্রিভুজ হবে!';
+    ok ? L.good() : L.pop();
+  };
+});
+
+const m1 = L.mission(L.$('#m1'), {
+  key: 'l1-mission',
+  starLabel: 'ত্রিভুজ ও কম্পাস স্টুডিও মিশন',
+  goals: [
+    'ত্রিভুজ অসমতা স্লাইডারে বৃত্তচাপ না মেলার (অসম্ভব) অবস্থা তৈরি করো',
+    'কম্পাস স্টুডিওতে যেকোনো একটি কোণের ▶ ধাপে ধাপে আঁকো সম্পূর্ণ চালাও',
+    'কম্পাস স্টুডিওতে 90° অথবা 45° কোণ বেছে নিয়ে দেখে নাও'
+  ]
+});
 
 /* Lab 1: Triangle inequality interactive compass arcs */
 const triSvg = L.$('#triSvg');
 const slA = L.$('#slA'), slB = L.$('#slB'), slC = L.$('#slC');
-let triedFail = false, triedOk = false;
 
-function drawTriLab() {
+function drawTriLab(fromUser) {
   const a = +slA.value, b = +slB.value, c = +slC.value;
   L.$('#vA').textContent = L.BN(a) + ' সে.মি.';
   L.$('#vB').textContent = L.BN(b) + ' সে.মি.';
@@ -178,17 +221,15 @@ function drawTriLab() {
     html += `<text x="${(Bx+Ax)/2 - 16}" y="${(By+Ay)/2}" font-family="Noto Sans Bengali" font-size="13.5" font-weight="700" fill="#2563eb">c=${L.BN(c)}</text>`;
     html += `<text x="${(Cx+Ax)/2 + 8}" y="${(Cy+Ay)/2}" font-family="Noto Sans Bengali" font-size="13.5" font-weight="700" fill="#dc2626">b=${L.BN(b)}</text>`;
     L.$('#triStatus').innerHTML = `✅ <b>ত্রিভুজ আঁকা সম্ভব!</b> কারণ b + c = ${L.BN(b+c)} &gt; ${L.BN(a)}, a + b = ${L.BN(a+b)} &gt; ${L.BN(c)}, a + c = ${L.BN(a+c)} &gt; ${L.BN(b)} — দুটি বৃত্তচাপ A বিন্দুতে ছেদ করেছে।`;
-    triedOk = true;
   } else {
     html += `<text x="300" y="42" text-anchor="middle" font-family="Hind Siliguri" font-size="17" font-weight="700" fill="#dc2626">✕ বৃত্তচাপ দুটি ছেদ করেনি — ত্রিভুজ অসম্ভব!</text>`;
     L.$('#triStatus').innerHTML = `❌ <b>ত্রিভুজ আঁকা অসম্ভব!</b> দুটি বাহুর যোগফল তৃতীয় বাহু অপেক্ষা বড় হয়নি (|b − c| &lt; a &lt; b + c শর্ত ভঙ্গ হয়েছে)।`;
-    triedFail = true;
+    if (fromUser) m1.hit(0);
   }
   triSvg.innerHTML = html;
-  if (triedOk && triedFail) L.star('ineq', 'ত্রিভুজ অসমতা পরীক্ষা');
 }
-[slA, slB, slC].forEach(s => s.addEventListener('input', drawTriLab));
-drawTriLab();
+[slA, slB, slC].forEach(s => s.addEventListener('input', () => drawTriLab(true)));
+drawTriLab(false);
 
 /* Lab 2: Animated Compass Angle Construction */
 const angSvg = L.$('#angSvg');
@@ -342,6 +383,7 @@ document.querySelectorAll('#angBtns .ang-btn').forEach(btn => {
     curAng = +btn.dataset.ang;
     angStep = 0;
     drawAngleStep();
+    if (curAng === 90 || curAng === 45) m1.hit(2);
   };
 });
 L.$('#prevAng').onclick = () => { ch.clear(); angStep = Math.max(0, angStep - 1); drawAngleStep(); };
@@ -356,9 +398,26 @@ L.$('#playAng').onclick = () => {
   drawAngleStep();
   ch.at(650, () => { angStep = 1; drawAngleStep(); L.pop(); });
   ch.at(1450, () => { angStep = 2; drawAngleStep(); L.pop(); });
-  ch.at(2250, () => { angStep = 3; drawAngleStep(); L.good(); L.star('compass', 'কম্পাসে কোণ অঙ্কন'); });
+  ch.at(2250, () => { angStep = 3; drawAngleStep(); L.good(); m1.hit(1); });
 };
 drawAngleStep();
+
+L.sort(L.$('#sort1'), {
+  buckets: [
+    ['yes', '✅ নির্দিষ্ট ত্রিভুজ সম্ভব', '#16a34a'],
+    ['no', '❌ নির্দিষ্ট ত্রিভুজ অসম্ভব', '#dc2626']
+  ],
+  items: [
+    ['তিনটি বাহু: 5, 6, 7 সে.মি.', 'yes', '5 + 6 > 7 এবং SSS শর্তে একটিই নির্দিষ্ট ত্রিভুজ হয়!', 'ছোট দুই বাহুর যোগফল বড়টির চেয়ে বেশি!'],
+    ['শুধু তিনটি কোণ: 50°, 60°, 70°', 'no', 'AAA শুধু সদৃশতা দেয়, আকার নির্দিষ্ট নয়!', 'কোনো বাহুর দৈর্ঘ্য দেওয়া নেই!'],
+    ['সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয় 40° ও 50° এবং অতিভুজ 8 সে.মি.', 'yes', '40° + 50° = 90° এবং একটি বাহু আছে ⇒ নির্দিষ্ট ত্রিভুজ!', 'দুই সূক্ষ্মকোণের যোগফল 90° এবং বাহুও আছে!'],
+    ['তিনটি বাহু: 3, 4, 9 সে.মি.', 'no', '3 + 4 = 7 < 9 ⇒ ত্রিভুজ অসমতা ভঙ্গ করেছে!', '3 + 4 কি 9-এর চেয়ে বড়?'],
+    ['দুই বাহু 6, 8 সে.মি. ও অন্তর্ভুক্ত কোণ 60°', 'yes', 'SAS শর্তে সর্বদা একটিই নির্দিষ্ট ত্রিভুজ আঁকা যায়!', 'দুই বাহু ও মাঝখানের কোণ!'],
+    ['সমকোণী ত্রিভুজের সূক্ষ্মকোণদ্বয় 60° ও 36°', 'no', '60° + 36° = 96° ≠ 90° ⇒ অসম্ভব!', 'সমকোণী ত্রিভুজের দুই সূক্ষ্মকোণের সমষ্টি 90° হতে হবে!']
+  ],
+  key: 'l1-sort',
+  starLabel: 'ত্রিভুজ অঙ্কন শর্ত বাছাই'
+});
 
 /* Solve + Quiz */
 L.solve(L.$('#solveBox'), [
@@ -389,7 +448,7 @@ L.quiz(L.$('#quizBox'), [
 
 L.$('#teachBtn').onclick = () => {
   L.$('#teachOut').innerHTML = '<b>চমৎকার ব্যাখ্যা:</b> সমকোণী ত্রিভুজে একটি কোণ <span class="m">90°</span> হওয়ায় অপর দুই সূক্ষ্মকোণের সমষ্টি অবশ্যই <span class="m">90°</span> হতে হবে। <span class="m">40° + 50° = 90°</span> বলে ত্রিভুজ সম্ভব, কিন্তু <span class="m">60° + 36° = 96° ≠ 90°</span> বলে সম্ভব নয়!';
-  L.good();
+  L.win('l1-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>
