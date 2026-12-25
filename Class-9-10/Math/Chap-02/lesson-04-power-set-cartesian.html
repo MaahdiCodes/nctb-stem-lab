@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1251,13 +1311,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1810,7 +1874,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1850,6 +1962,22 @@ const L = (() => {
 <section>
   <span class="step-badge">⚡ পাতা ১ · শক্তি সেট P(A) ও ক্রমজোড় (পৃ. ২৮–২৯)</span>
   <h2>সকল উপসেটের সেটই শক্তি সেট <span class="m">P(A)</span>!</h2>
+
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> আজ আমরা সব উপসেটকে এক বাক্সে ভরে <b>শক্তি সেট P(A)</b> বানাব, ক্রমজোড় সমীকরণ কষব, আর <b>কার্তেসীয় গুণজ (A × B)</b>-এর গ্রিড উল্টে দেখব কেন ক্রম এখানে সবকিছু!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> সেটে <span class="m">{2, 3} = {3, 2}</span> সত্য। তাহলে ক্রমজোড়ে কি <span class="m">(2, 3) = (3, 2)</span> হবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p4A">❌ না! ক্রমজোড়ে ১ম ও ২য় অবস্থান বদলালে মান বদলে যায়</button>
+      <button class="pred-btn" id="p4B">✅ হ্যাঁ! দুটিতেই তো 2 আর 3 আছে</button>
+    </div>
+    <div class="box" id="p4Out" hidden style="margin-top:8px"></div>
+  </div>
   <p>কোনো সেটের সকল উপসেট নিয়ে গঠিত সেটকে ওই সেটের <b>শক্তি সেট (Power Set)</b> বলে এবং <b><span class="m">P(A)</span></b> দিয়ে প্রকাশ করা হয়।</p>
 
   <div class="rule-box">
@@ -1863,6 +1991,8 @@ const L = (() => {
   <h3>👫 ক্রমজোড় (Ordered Pair, পৃ. ২৮–২৯)</h3>
   <p>একজোড়া উপাদানের মধ্যে কোনটি প্রথম অবস্থানে আর কোনটি দ্বিতীয় অবস্থানে থাকবে তা নির্দিষ্ট করে <span class="m">(x, y)</span> আকারে লিখলে তাকে <b>ক্রমজোড়</b> বলে।<br>
   <b>সমতার শর্ত:</b> <b><span class="m">(x, y) = (a, b) ⇔ x = a</span> এবং <span class="m">y = b</span></b>। (তাই <span class="m">(2, 3) ≠ (3, 2)</span>, কিন্তু সেটে <span class="m">{2, 3} = {3, 2}</span>!)</p>
+
+  <div id="cartMission"></div>
 
   <div class="lab-stage">
     <p style="margin:0 0 8px;font-weight:700;color:#0369a1">🔍 উদাহরণ ১১ ও অনুশীলনী ২.১-এর ৭ নং — ক্রমজোড় সমীকরণ সমাধানকারী:</p>
@@ -1882,6 +2012,8 @@ const L = (() => {
   <p><span class="m">A</span> এবং <span class="m">B</span> দুটি সেট হলে তাদের <b>কার্তেসীয় গুণজ</b> হলো: <b><span class="m">A × B = {(x, y) : x ∈ A এবং y ∈ B}</span></b>।<br>
   • উপাদান সংখ্যা: <b><span class="m">n(A × B) = n(A) × n(B)</span></b>।<br>
   • সাধারণত <b><span class="m">A × B ≠ B × A</span></b> (ক্রম বদলে যায়!)।</p>
+
+  <div id="cartMission"></div>
 
   <div class="lab-stage">
     <div class="tab-row" id="cartRow">
@@ -1906,11 +2038,25 @@ const L = (() => {
     • 31-এর চেয়ে বড় 525-এর গুণনীয়ক <span class="m">B = {35, 75, 105, 175, 525}</span><br>
     • নির্ণেয় সেট: <b><span class="m">A ∩ B = {35, 105}</span></b>! (যাচাই: <span class="m">346 = 35×9 + 31 = 105×3 + 31</span> ✓)</p>
   </div>
+
+  <h3 style="margin-top:20px">🎮 জোড়া খেলা: শক্তি সেট, ক্রমজোড় ও কার্তেসীয় গুণজ মেলাও!</h3>
+  <div id="match4"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
   <h2>শক্তি সেট, ক্রমজোড় ও কার্তেসীয় গুণজ ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “সেটে ক্রম বদলে না, ক্রমজোড়ে বদলায় — কার্তেসীয় গুণজে উপাদান গুণ হয়ে যায়!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🎁</span><b>P(∅)-এর উপাদান সংখ্যা কত?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><span class="m">P(∅) = {∅}</span> — এর উপাদান সংখ্যা <b><span class="m">2⁰ = 1</span></b> (০ নয়!)।</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">🧮</span><b>ভাগশেষ r থাকলে কোন সংখ্যার গুণনীয়ক নেবে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">দুই সংখ্যা থেকে <b>r বিয়োগ করে</b> তাদের <b>r-এর চেয়ে বড়</b> সাধারণ গুণনীয়ক নিতে হয়!</div>
+    </div>
+  </div>
   <div id="solve4"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -1923,16 +2069,25 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ℝ × ℝ সমতল এবং SQL CROSS JOIN</summary>
-    <p>ফরাসি গণিতবিদ রেনে দেকার্তের (Descartes) নাম থেকেই "কার্তেসীয় গুণজ" নাম এসেছে — পুরো 2D গ্রাফ পেপার আসলে বাস্তব সংখ্যার কার্তেসীয় গুণজ <b><span class="m">ℝ × ℝ</span></b>!</p>
-    <p>আর সফটওয়্যার ইঞ্জিনিয়ারিংয়ে SQL ডেটাবেসের <code>SELECT * FROM A CROSS JOIN B</code> ঠিক <span class="m">A × B</span> তৈরি করে!</p>
+    <div class="bridge-body">
+      <p>ফরাসি গণিতবিদ রেনে দেকার্তের (Descartes) নাম থেকেই "কার্তেসীয় গুণজ" নাম এসেছে — পুরো 2D গ্রাফ পেপার আসলে বাস্তব সংখ্যার কার্তেসীয় গুণজ <b><span class="m">ℝ × ℝ</span></b>!</p>
+      <p>আর সফটওয়্যার ইঞ্জিনিয়ারিংয়ে SQL ডেটাবেসের <code>SELECT * FROM A CROSS JOIN B</code> ঠিক <span class="m">A × B</span> তৈরি করে!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>ধরো <span class="m">P = {a}</span> ও <span class="m">Q = {b, c}</span>। তোমার বন্ধু বলছে <span class="m">P × Q = Q × P</span>, কারণ দুই দিকেই উপাদান ২টি করে! সে কেন ভুল বলছে, সহজ ভাষায় বোঝাও।</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> কার্তেসীয় গুণজের উপাদানগুলো <b>ক্রমজোড়</b>, যেখানে অবস্থান বদলালে মান বদলে যায়! <span class="m">P × Q = {(a, b), (a, c)}</span> (প্রথম উপাদান <span class="m">a</span>), কিন্তু <span class="m">Q × P = {(b, a), (c, a)}</span> (দ্বিতীয় উপাদান <span class="m">a</span>)। যেহেতু <span class="m">(a, b) ≠ (b, a)</span> (যখন <span class="m">a ≠ b</span>), তাই উপাদান সংখ্যা সমান হলেও <b><span class="m">P × Q ≠ Q × P</span></b>!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">➡️</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৫-এ আমরা কার্তেসীয় গুণজ থেকে <b>অন্বয়</b> ছেঁকে নেব আর নিজে তীর এঁকে যাচাই করব কোন সম্পর্কটি <b>ফাংশন</b>!
     </div>
   </div>
 </section>
@@ -1944,9 +2099,27 @@ L.init({
   title: 'শক্তি সেট, ক্রমজোড় ও কার্তেসীয় গুণজ',
   tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৪ (পৃ. ২৮–৩২)',
   color: '#0284c7',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-05-relation-function.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p4Done = false;
+function ansP4(ok) {
+  if (p4Done) return;
+  p4Done = true;
+  const a = document.getElementById('p4A'), b = document.getElementById('p4B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p4Out'), '✅ একদম ঠিক! গ্রাফ কাগজে (2, 3) আর (3, 2) দুটি সম্পূর্ণ ভিন্ন বিন্দু — তাই ক্রমজোড়ে অবস্থানই আসল!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p4Out'), '❌ সেট {2, 3} = {3, 2} হলেও ক্রমজোড় (2, 3) ≠ (3, 2)! কারণ (x, y) = (a, b) হতে হলে x = a এবং y = b হতে হয়।', 'warn');
+  }
+}
+document.getElementById('p4A').onclick = () => ansP4(true);
+document.getElementById('p4B').onclick = () => ansP4(false);
 
 /* Page 1: Ordered Pair Equation Stepper */
 const OP_EQS = [
@@ -1981,7 +2154,13 @@ document.querySelectorAll('#opEqRow .tbtn').forEach(b => {
 });
 showEq(0);
 
-/* Page 2: Cartesian Product Grid Machine */
+/* Page 2: Cartesian Product Grid Machine + L.mission */
+const cartHud = L.mission(document.getElementById('cartMission'), [
+  { id: 'cells', text: 'গ্রিডের অন্তত ২টি ক্রমজোড় ঘরে ক্লিক করে সবুজ করে চিহ্নিত করো' },
+  { id: 'swap', text: '<b>⇄ ক্রম উল্টাও</b> চেপে দেখো A×B আর B×A-এর ক্রমজোড় বদলে যায়!' },
+  { id: 'ex8', text: '<b>অনু. ৮(খ)</b> বা <b>৮(গ)</b> চালিয়ে বোর্ডের কার্তেসীয় গুণজ দেখো' }
+], 'l4-mission', 'কার্তেসীয় গুণজ জয়!');
+
 const CARTS = [
   { A: ['সাদা', 'নীল'], B: ['লাল', 'হলুদ', 'সবুজ'], labelA: 'A (ভিতর)', labelB: 'B (বাহির)' },
   { A: ['a'], B: ['b', 'c'], labelA: 'P', labelB: 'Q' },
@@ -2013,7 +2192,7 @@ function renderCart() {
       td.classList.toggle('lit');
       L.pop();
       clickedCells++;
-      if (clickedCells >= 3) L.star('l4-lab', 'কার্তেসীয় গুণজ গ্রিড');
+      if (clickedCells >= 2) cartHud.complete('cells');
     };
   });
 }
@@ -2024,15 +2203,26 @@ document.querySelectorAll('#cartRow .tbtn').forEach(b => {
     document.querySelectorAll('#cartRow .tbtn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     renderCart(); L.pop();
+    if (curCart >= 2) cartHud.complete('ex8');
   };
 });
 document.getElementById('swapBtn').onclick = () => {
   swapped = !swapped;
   renderCart();
-  L.good();
-  L.star('l4-lab', 'কার্তেসীয় গুণজ গ্রিড');
+  cartHud.complete('swap');
 };
 renderCart();
+
+/* Page 2B: L.match Power Set & Cartesian Game */
+L.match(document.getElementById('match4'), {
+  pairs: [
+    ['n(P(∅))', '2⁰ = 1টি উপাদান'],
+    ['n(P({a, b, c}))', '2³ = 8টি উপাদান'],
+    ['n({2, 3, 4} × {1, 2})', '3 × 2 = 6টি ক্রমজোড়'],
+    ['(2x, 3) = (6, y)', '(x, y) = (3, 3)']
+  ],
+  key: 'l4-match'
+});
 
 /* Page 3: Solve & Quiz */
 L.solve(document.getElementById('solve4'), [
@@ -2087,7 +2277,7 @@ L.quiz(document.getElementById('quiz4'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l4-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

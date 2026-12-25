@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1251,13 +1311,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1810,7 +1874,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1845,6 +1957,24 @@ const L = (() => {
 <section>
   <span class="step-badge">🎛️ পাতা ১ · অ্যানিমেটেড ফাংশন মেশিন x ↦ f(x) (পৃ. ৩৪, ৪০)</span>
   <h2>ইনপুট <span class="m">x</span> দাও, সূত্রের ভেতর ঢুকে আউটপুট <span class="m">f(x)</span> বের হোক!</h2>
+
+  <div class="coach">
+    <div class="coach-face">🎛️</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> ফাংশন হলো এক জাদুর মেশিন! আজ আমরা অ্যানিমেটেড মেশিনে ঋণাত্মক সংখ্যা ও ভগ্নাংশ পাঠিয়ে আউটপুট দেখব, শূন্য দিয়ে ভাগের বিপদ ধরব, আর বোর্ডের যোজন-বিয়োজন প্রমাণ নিজে সাজাব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> <span class="m">f(x) = (4x − 7)/(2x − 4)</span> ফাংশনে <span class="m">x = 2</span> বসালে কী ঘটবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p6A">⚠️ অসংজ্ঞায়িত! (হর 2(2) − 4 = 0 হয়ে যায়)</button>
+      <button class="pred-btn" id="p6B">0️⃣ উত্তর 0 হবে</button>
+    </div>
+    <div class="box" id="p6Out" hidden style="margin-top:8px"></div>
+  </div>
+
+  <div id="fn6Mission"></div>
   <p>ফাংশন <span class="m">f(x)</span>-এ কোনো মান বসাতে হলে পুরো রাশিতে যেখানে যেখানে <span class="m">x</span> আছে, ঠিক সেখানেই বন্ধনীসহ নতুন মানটি বসিয়ে হিসাব করতে হয়। নিচের মেশিনে অনুশীলনী ২.২-এর ৭ নং <span class="m">f(x) = x⁴ + 5x − 3</span> এবং উদাহরণ ১৮ চালাও!</p>
 
   <div class="lab-stage">
@@ -1942,11 +2072,25 @@ const L = (() => {
       ∴ <span class="m">f(y) = 2x / 2 = <b>x</b></span> (দেখানো হলো)! (বিঃদ্রঃ এখানে <span class="m">x ≠ 2</span> হতে হবে, নইলে হর <span class="m">0</span> হয়ে যায়!)</p>
     </details>
   </div>
+
+  <h3 style="margin-top:18px">🧩 ধাপ সাজানো পাজল: অনুশীলনী ২.২-এর ১০ নং প্রমাণ সঠিক ক্রমে সাজাও!</h3>
+  <div id="order6"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ (উদাহরণ ১৮–১৯, অনুশীলনী ২.২-এর ৭–১০)</span>
   <h2>ফাংশনের মান ও অজানা ধ্রুবক নির্ণয় ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “ঋণাত্মক মান বন্ধনীতে বসাও — হর শূন্য হলেই সাবধান হয়ে যাও!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">⚠️</span><b>(−1)² আর −1²-এর মান কি এক?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><b>না!</b> <span class="m">(−1)² = +1</span>, কিন্তু <span class="m">−1² = −1</span> — তাই ঋণাত্মক মান সর্বদা বন্ধনীতে বসাবে!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">⚡</span><b>যোজন-বিয়োজন (Componendo-Dividendo) কখন কাজে লাগে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">যখন <span class="m">[f(x) + 1] / [f(x) − 1]</span> বের করতে বলে — লব ও হর একবার যোগ ও একবার বিয়োগ করলেই পদ কেটে ছোট হয়!</div>
+    </div>
+  </div>
   <div id="solve6"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -1959,15 +2103,24 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: f(f(x)) = x (Self-Inverse Function)</summary>
-    <p>পৃ. ৪২-এর সৃজনশীল ৫(গ)-এ <span class="m">y = f(x)</span> হলে <span class="m">f(y) = x</span> — অর্থাৎ <b><span class="m">f(f(x)) = x</span></b>! যে ফাংশন দুইবার প্রয়োগ করলে আবার মূল ইনপুট <span class="m">x</span> ফিরে আসে, তাকে উচ্চতর গণিতে <b>Involution</b> বলে (যেমন <span class="m">f(x) = 1/x</span> বা ক্রিপ্টোগ্রাফির <code>XOR</code> সাইফার)!</p>
+    <div class="bridge-body">
+      <p>পৃ. ৪২-এর সৃজনশীল ৫(গ)-এ <span class="m">y = f(x)</span> হলে <span class="m">f(y) = x</span> — অর্থাৎ <b><span class="m">f(f(x)) = x</span></b>! যে ফাংশন দুইবার প্রয়োগ করলে আবার মূল ইনপুট <span class="m">x</span> ফিরে আসে, তাকে উচ্চতর গণিতে <b>Involution</b> বলে (যেমন <span class="m">f(x) = 1/x</span> বা ক্রিপ্টোগ্রাফির <code>XOR</code> সাইফার)!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p><span class="m">f(x) = (4x − 7)/(2x − 4)</span> ফাংশনে <span class="m">x = 2</span> বসালে কেন কোনো বাস্তব মান পাওয়া যাবে না? এবং <span class="m">f(−1)</span> বের করতে গিয়ে ঋণাত্মক সংখ্যার বর্গ <span class="m">(−1)²</span> লেখার সময় বন্ধনী না দিলে কী বিপর্যয় ঘটে?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> <span class="m">x = 2</span> বসালে হর <span class="m">2(2) − 4 = 0</span> হয়ে যায়, আর গণিতে <span class="m">0</span> দিয়ে ভাগ অসংজ্ঞায়িত! তাই <span class="m">x = 2</span> এই ফাংশনের ডোমেনে নেই। আর <span class="m">(−1)² = +1</span>, কিন্তু বন্ধনী ছাড়া <span class="m">−1² = −1</span> হয়ে যায় — তাই ঋণাত্মক মান বসানোর সময় সর্বদা বন্ধনী ব্যবহার করা জরুরি!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">📈</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৭-এ আমরা <b>ডোমেন ও রেঞ্জ</b> বের করব, চার চতুর্ভাগের বিন্দু বাছাই খেলব, আর রেনে দেকার্তের <b>ছক কাগজে</b> নিজের বিন্দু এঁকে সরলরেখা দেখব!
     </div>
   </div>
 </section>
@@ -1979,9 +2132,34 @@ L.init({
   title: 'ফাংশনের মান নির্ণয় ও বীজগাণিতিক প্রমাণ',
   tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৬ (পৃ. ৩৪, ৩৭, ৪০, ৪২)',
   color: '#db2777',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-07-domain-range-graph.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p6Done = false;
+function ansP6(ok) {
+  if (p6Done) return;
+  p6Done = true;
+  const a = document.getElementById('p6A'), b = document.getElementById('p6B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p6Out'), '✅ দারুণ! শূন্য দিয়ে ভাগ করা যায় না (1/0 অসংজ্ঞায়িত) — নিচের মেশিনে সৃজনশীল ৫ বেছে x = 2 দিয়ে পরীক্ষা করো!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p6Out'), '❌ লব = 4(2)−7 = 1, কিন্তু হর = 2(2)−4 = 0! গণিতে 0 দিয়ে ভাগ অসংজ্ঞায়িত!', 'warn');
+  }
+}
+document.getElementById('p6A').onclick = () => ansP6(true);
+document.getElementById('p6B').onclick = () => ansP6(false);
+
+/* Page 1: Function Machine Mission HUD */
+const fn6Hud = L.mission(document.getElementById('fn6Mission'), [
+  { id: 'neg', text: 'যেকোনো ফাংশনে ঋণাত্মক ইনপুট <b>x = −1</b> পাঠিয়ে আউটপুট দেখো' },
+  { id: 'frac', text: 'ভগ্নাংশ ইনপুট <b>x = 1/2</b> বা <b>x = −1/2</b> পাঠিয়ে দেখো' },
+  { id: 'undef', text: '<b>সৃজনশীল ৫</b> বেছে <b>x = 2</b> পাঠিয়ে হর-শূন্য ফাঁদটা ধরো!' }
+], 'l6-mission', 'ফাংশন মেশিন জয়!');
 
 /* Page 1: Animated Function Machine */
 const FNS = [
@@ -2057,21 +2235,22 @@ document.querySelectorAll('#inSel .mbtn').forEach(b => {
     L.pop();
 
     const c1 = M.flyArc(tokenG, { x: 60, y: 92 }, { x: 290, y: 92 }, {
-      duration: 520, arc: -26, trail: fxTrail, color: '#2563eb', slow: slowFn,
+      duration: 520, arc: 26, trail: fxTrail, color: '#2563eb', slow: slowFn,
       onDone: () => {
         M.spark(fxTrail, 290, 92, { color: '#db2777', count: 10 });
         tokTxt.textContent = res.out.length > 6 ? '!' : res.out;
         const c2 = M.flyArc(tokenG, { x: 290, y: 92 }, { x: 520, y: 92 }, {
-          duration: 520, arc: -26, trail: fxTrail, color: '#16a34a', slow: slowFn,
+          duration: 520, arc: 26, trail: fxTrail, color: '#16a34a', slow: slowFn,
           onDone: () => {
             tokenG.setAttribute('opacity', '0');
             document.getElementById('outPad').textContent = res.out.length > 7 ? 'অসং.' : res.out;
             document.getElementById('mSub').textContent = `আউটপুট = ${res.out}`;
             document.getElementById('calcSteps').innerHTML = res.steps;
-            M.burst(fxTrail, 520, 92, { color: '#16a34a', count: 12 });
+            M.burst(fxTrail, 520, 92, { count: 12, colors: ['#16a34a', '#db2777', '#f59e0b'] });
             L.good();
-            runCnt++;
-            if (runCnt >= 3) L.star('l6-lab', 'ফাংশন মেশিন ল্যাব');
+            if (x === -1) fn6Hud.complete('neg');
+            if (x === 0.5 || x === -0.5) fn6Hud.complete('frac');
+            if (curFn === 2 && x === 2) fn6Hud.complete('undef');
           }
         });
         fnCh.track(c2);
@@ -2079,6 +2258,17 @@ document.querySelectorAll('#inSel .mbtn').forEach(b => {
     });
     fnCh.track(c1);
   };
+});
+
+/* Page 2: L.order Proof Reconstruction Game (Ex 2.2 Q10) */
+L.order(document.getElementById('order6'), {
+  items: [
+    'f(x) = (2x + 1)/(2x − 1)-এ x-এর বদলে 1/x² বসাও',
+    'লব ও হরকে x² দিয়ে গুণ করে সরল করো: f(1/x²) = (2 + x²)/(2 − x²)',
+    'যোজন-বিয়োজন করো: [(2 + x²) + (2 − x²)] / [(2 + x²) − (2 − x²)]',
+    'কাটাকাটি করে চূড়ান্ত মান পাও: 4 / (2x²) = 2 / x²'
+  ],
+  key: 'l6-order'
 });
 
 /* Page 3: Solve & Quiz */
@@ -2134,7 +2324,7 @@ L.quiz(document.getElementById('quiz6'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l6-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

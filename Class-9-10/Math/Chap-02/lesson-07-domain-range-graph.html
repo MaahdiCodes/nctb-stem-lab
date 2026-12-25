@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1251,13 +1311,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1810,7 +1874,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1840,6 +1952,22 @@ const L = (() => {
 <section>
   <span class="step-badge">🎯 পাতা ১ · ডোমেন (Domain) ও রেঞ্জ (Range) (পৃ. ৩৫, ৪১)</span>
   <h2>প্রথম উপাদানগুলো ডোমেন, দ্বিতীয় উপাদানগুলো রেঞ্জ!</h2>
+
+  <div class="coach">
+    <div class="coach-face">📈</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> আজ আমরা ডোমেন-রেঞ্জ ছেঁকে বের করব, রেনে দেকার্তের <b>ছক কাগজে</b> সরাসরি ক্লিক করে নিজের বিন্দু বসাব, আর চার চতুর্ভাগের বিন্দু বাছাই খেলায় জিতে যাব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> বিন্দু <span class="m">(−3, 2)</span> ছক কাগজের কোন চতুর্ভাগে বসবে?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p7A">↖️ ২য় চতুর্ভাগ (−, +): বামে ৩ ঘর, উপরে ২ ঘর</button>
+      <button class="pred-btn" id="p7B">↘️ ৪র্থ চতুর্ভাগ (+, −): ডানে ৩ ঘর, নিচে ২ ঘর</button>
+    </div>
+    <div class="box" id="p7Out" hidden style="margin-top:8px"></div>
+  </div>
   <p>কোনো অন্বয়ের ক্রমজোড়গুলোর <b>প্রথম উপাদানসমূহের সেটকে ডোমেন (ডোম R)</b> এবং <b>দ্বিতীয় উপাদানসমূহের সেটকে রেঞ্জ (রেঞ্জ R)</b> বলে।<br>
   <b>সতর্কতা:</b> সেটে একই সংখ্যা দুবার লেখা হয় না! যেমন <span class="m">S = {(2,1), (2,2), (3,2), (4,5)}</span> হলে <b>ডোম S = <span class="m">{2, 3, 4}</span></b> এবং <b>রেঞ্জ S = <span class="m">{1, 2, 5}</span></b>।</p>
 
@@ -1860,6 +1988,8 @@ const L = (() => {
   <span class="step-badge">📈 পাতা ২ · ইন্টারঅ্যাকটিভ কার্তেসীয় ছক কাগজ ও ফাংশনের লেখচিত্র (পৃ. ৩৫–৩৭, ৪১)</span>
   <h2>রেনে দেকার্তের ছক কাগজে বিন্দু ও সরলরেখা আঁকো!</h2>
   <p>ফরাসি গণিতবিদ <b>রেনে দেকার্ত (১৫৯৬–১৬৫০)</b> পরস্পর লম্ব <span class="m">x</span>-অক্ষ (<span class="m">XOX'</span>) ও <span class="m">y</span>-অক্ষ (<span class="m">YOY'</span>) এবং মূলবিন্দু <span class="m">O(0, 0)</span>-এর মাধ্যমে বিন্দুর অবস্থান <b><span class="m">(x, y)</span></b> নির্ণয় করেন — এখানে <span class="m">x</span> হলো <b>ভুজ (abscissa)</b> এবং <span class="m">y</span> হলো <b>কোটি (ordinate)</b>।</p>
+
+  <div id="grMission"></div>
 
   <div class="lab-stage">
     <div class="grow" id="graphRow">
@@ -1882,11 +2012,25 @@ const L = (() => {
 
     <div class="dr-box" id="graphInfo" style="text-align:center"></div>
   </div>
+
+  <h3 style="margin-top:18px">🎮 চতুর্ভাগ বাছাই খেলা: প্রতিটি বিন্দু কোন চতুর্ভাগে বসবে?</h3>
+  <div id="sort7"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · সক্রিয় গণনা ও কুইজ</span>
   <h2>ডোমেন, রেঞ্জ ও স্থানাঙ্ক ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “প্রথম উপাদান ডোমেন হয়, দ্বিতীয় উপাদান রেঞ্জ — ভুজ x-এ ডানে-বামে, কোটি y-এ উপরে-নিচে!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🎯</span><b>x-অক্ষের ওপর যেকোনো বিন্দুর কোটি y কত?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">সর্বদা <b><span class="m">y = 0</span></b>! আর y-অক্ষের ওপর সর্বদা <b><span class="m">x = 0</span></b>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">🔍</span><b>ডোমেন বা রেঞ্জে একই সংখ্যা দুবার এলে কী করবে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">সেটে পুনরাবৃত্তি হয় না — তাই প্রতিটি সংখ্যা <b>একবারই</b> লিখতে হয়!</div>
+    </div>
+  </div>
   <div id="solve7"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -1899,15 +2043,24 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রাফ দেখেই কীভাবে বুঝবে সেটি ফাংশন কি না?</summary>
-    <p>কোনো লেখচিত্রের ওপর একটি <b>উল্লম্ব রেখা (<span class="m">y</span>-অক্ষের সমান্তরাল)</b> টানলে সেটি যদি গ্রাফটিকে সর্বোচ্চ <b>১টি বিন্দুতে</b> ছেদ করে, তবে সেটি একটি বৈধ ফাংশন! যেমন <span class="m">y = 2x</span> বা <span class="m">y = x²</span> ফাংশন, কিন্তু বৃত্ত <span class="m">x² + y² = 25</span>-কে উল্লম্ব রেখা ২ বিন্দুতে ছেদ করে বলে তা একক ফাংশন নয়!</p>
+    <div class="bridge-body">
+      <p>কোনো লেখচিত্রের ওপর একটি <b>উল্লম্ব রেখা (<span class="m">y</span>-অক্ষের সমান্তরাল)</b> টানলে সেটি যদি গ্রাফটিকে সর্বোচ্চ <b>১টি বিন্দুতে</b> ছেদ করে, তবে সেটি একটি বৈধ ফাংশন! যেমন <span class="m">y = 2x</span> বা <span class="m">y = x²</span> ফাংশন, কিন্তু বৃত্ত <span class="m">x² + y² = 25</span>-কে উল্লম্ব রেখা ২ বিন্দুতে ছেদ করে বলে তা একক ফাংশন নয়!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>উদাহরণ ২১-এ <span class="m">A = {0, 1, 2, 3}</span> এবং <span class="m">R = {(x, y) : x ∈ A, y ∈ A এবং y = x + 1}</span>। <span class="m">x = 3</span> বসালে তো <span class="m">y = 4</span> হয় — তবুও কেন <span class="m">3</span> ডোমেনে থাকল না আর <span class="m">(3, 4)</span> কেন <span class="m">R</span>-এ ঢুকল না?</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> অন্বয় <span class="m">R</span>-এর শর্তেই বলা আছে <b><span class="m">x ∈ A</span> এবং <span class="m">y ∈ A</span></b> উভয়ই হতে হবে! <span class="m">x = 3</span> হলে <span class="m">y = 3 + 1 = 4</span>, কিন্তু <span class="m">4 ∉ A</span>! তাই <span class="m">(3, 4) ∉ R</span>। ফলে <span class="m">R = {(0, 1), (1, 2), (2, 3)}</span>, যার ডোমেন <span class="m">{0, 1, 2}</span> এবং রেঞ্জ <span class="m">{1, 2, 3}</span>।</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">🏆</div>
+    <div class="coach-body">
+      <b>চূড়ান্ত পর্বের ঝলক:</b> সব ৭টি পাঠ শেষ! এবার পাঠ ৮-এ <b>⚡ ৩-মিনিট বেসিক চেক</b>, ফাঁদ-ধরা জোড়া খেলা, বইয়ের সব ১০টি MCQ ও সৃজনশীল ৫ ও ১২ দিয়ে অধ্যায় ২-এ মাস্টার হয়ে যাও!
     </div>
   </div>
 </section>
@@ -1919,9 +2072,27 @@ L.init({
   title: 'ডোমেন, রেঞ্জ ও ফাংশনের লেখচিত্র',
   tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৭ (পৃ. ৩৫–৩৭, ৪১)',
   color: '#d97706',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-08-practice.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p7Done = false;
+function ansP7(ok) {
+  if (p7Done) return;
+  p7Done = true;
+  const a = document.getElementById('p7A'), b = document.getElementById('p7B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p7Out'), '✅ দারুণ! x = −3 (বামে) এবং y = +2 (উপরে) ⇒ এটি ২য় চতুর্ভাগ (−, +)!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p7Out'), '❌ খেয়াল করো প্রথম সংখ্যা ভুজ x = −3 (ঋণাত্মক, বামে) এবং দ্বিতীয় সংখ্যা কোটি y = +2 (ধনাত্মক, উপরে) ⇒ ২য় চতুর্ভাগ!', 'warn');
+  }
+}
+document.getElementById('p7A').onclick = () => ansP7(true);
+document.getElementById('p7B').onclick = () => ansP7(false);
 
 /* Page 1: Domain & Range Table Filter */
 const DR_CASES = [
@@ -1955,7 +2126,13 @@ document.querySelectorAll('#drRow .gbtn').forEach(b => {
 });
 renderDR(0);
 
-/* Page 2: Interactive Coordinate Plane & Function Grapher */
+/* Page 2: Interactive Coordinate Plane + L.mission */
+const grHud = L.mission(document.getElementById('grMission'), [
+  { id: 'line', text: '<b>y = 3x + 5</b> বা <b>x + y = 2</b> সরলরেখার লেখচিত্র দেখো' },
+  { id: 'col', text: '<b>অনু. ১৫ (সমরেখ বিন্দু)</b> চালিয়ে ৩টি বিন্দু এক রেখায় দেখো' },
+  { id: 'plot', text: 'ছক কাগজে সরাসরি ক্লিক করে নিজের একটি বিন্দু <b>P(x, y)</b> স্থাপন করো' }
+], 'l7-mission', 'লেখচিত্র ল্যাব জয়!');
+
 const svg = document.getElementById('coordSvg');
 const gridG = document.getElementById('gridG');
 const axisG = document.getElementById('axisG');
@@ -2059,8 +2236,8 @@ document.querySelectorAll('#graphRow .gbtn').forEach(b => {
     b.classList.add('on');
     renderGraph(b.dataset.g);
     L.pop();
-    graphsTried.add(b.dataset.g);
-    if (graphsTried.size >= 3) L.star('l7-lab', 'লেখচিত্র ও ছক কাগজ ল্যাব');
+    if (b.dataset.g === 'ex16a' || b.dataset.g === 'ex16b') grHud.complete('line');
+    else if (b.dataset.g === 'ex15') grHud.complete('col');
   };
 });
 
@@ -2078,8 +2255,31 @@ svg.onclick = (e) => {
   `;
   document.getElementById('graphInfo').innerHTML = `📍 তুমি স্থাপন করেছ <b>P(${gx}, ${gy})</b> · ভুজ x = ${gx}, কোটি y = ${gy} · অবস্থান: <b>${quad}</b>`;
   L.pop();
+  grHud.complete('plot');
 };
 renderGraph('ex22');
+
+/* Page 2B: L.sort Quadrant Sorter */
+L.sort(document.getElementById('sort7'), {
+  buckets: [
+    ['q1', '↗️ ১ম (+, +)', '#16a34a'],
+    ['q2', '↖️ ২য় (−, +)', '#2563eb'],
+    ['q3', '↙️ ৩য় (−, −)', '#7c3aed'],
+    ['q4', '↘️ ৪র্থ (+, −)', '#d97706']
+  ],
+  items: [
+    ['(3, 5)', 'q1', 'ভুজ +3 ও কোটি +5 ⇒ ১ম চতুর্ভাগ!', 'দুটোই ধনাত্মক!'],
+    ['(−3, 2)', 'q2', 'ভুজ −3 ও কোটি +2 ⇒ ২য় চতুর্ভাগ!', 'x ঋণাত্মক, y ধনাত্মক!'],
+    ['(−4, −6)', 'q3', 'ভুজ −4 ও কোটি −6 ⇒ ৩য় চতুর্ভাগ!', 'দুটোই ঋণাত্মক!'],
+    ['(5, −2)', 'q4', 'ভুজ +5 ও কোটি −2 ⇒ ৪র্থ চতুর্ভাগ!', 'x ধনাত্মক, y ঋণাত্মক!'],
+    ['(1, 2)', 'q1', 'দুটোই ধনাত্মক ⇒ ১ম চতুর্ভাগ!', '(+, +) কোন চতুর্ভাগ?'],
+    ['(−1, 1)', 'q2', 'x ঋণাত্মক, y ধনাত্মক ⇒ ২য় চতুর্ভাগ!', '(−, +) কোন চতুর্ভাগ?'],
+    ['(−2, −4)', 'q3', 'দুটোই ঋণাত্মক ⇒ ৩য় চতুর্ভাগ!', '(−, −) কোন চতুর্ভাগ?'],
+    ['(4, −2)', 'q4', 'x ধনাত্মক, y ঋণাত্মক ⇒ ৪র্থ চতুর্ভাগ!', '(+, −) কোন চতুর্ভাগ?']
+  ],
+  key: 'l7-sort',
+  starLabel: 'চতুর্ভাগ বাছাই জয়!'
+});
 
 /* Page 3: Solve & Quiz */
 L.solve(document.getElementById('solve7'), [
@@ -2134,7 +2334,7 @@ L.quiz(document.getElementById('quiz7'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l7-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>

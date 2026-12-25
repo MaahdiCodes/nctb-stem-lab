@@ -44,7 +44,26 @@
 <section>
   <span class="step-badge">🔵 পাতা ১ · ইন্টারঅ্যাকটিভ ভেনচিত্র ল্যাব (পৃ. ২৫–২৭, ৩১)</span>
   <h2>সংযোগ (∪), ছেদ (∩), অন্তর (\) ও পূরক (A') — চোখে দেখে বুঝে নাও!</h2>
-  <p>গণিতবিদ <b>জন ভেন (১৮৩৪–১৯২৩)</b> আয়তক্ষেত্র (সার্বিক সেট <span class="m">U</span>) ও বৃত্তের সাহায্যে সেটের সম্পর্ককে জাদুর মতো সহজ করে দেন। নিচের প্রতিটি প্রক্রিয়ায় চাপ দাও আর দেখো কোন অঞ্চল ও কোন উপাদানগুলো জ্বলে ওঠে!</p>
+
+  <div class="coach">
+    <div class="coach-face">🔵</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> ভেনচিত্র হলো সেট তত্ত্বের সুপারপাওয়ার! আজ আমরা বৃত্তের রঙিন অঞ্চল জ্বালিয়ে <b>সংযোগ, ছেদ ও ডি-মর্গান বিধি</b> প্রমাণ করব এবং বাস্তব জরিপের অঙ্ক চুটকিতে সমাধান করব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> ডি-মর্গানের বিধি অনুযায়ী <span class="m">(A ∪ B)'</span>-এর সমান কোনটি?
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p3A">🔄 A' ∩ B' (পূরক ভেতরে ঢুকলে ∪ উল্টে ∩ হয়!)</button>
+      <button class="pred-btn" id="p3B">➡️ A' ∪ B' (চিহ্ন একই থাকবে)</button>
+    </div>
+    <div class="box" id="p3Out" hidden style="margin-top:8px"></div>
+  </div>
+
+  <p>গণিতবিদ <b>জন ভেন (১৮৩৪–১৯২৩)</b> আয়তক্ষেত্র (সার্বিক সেট <span class="m">U</span>) ও বৃত্তের সাহায্যে সেটের সম্পর্ককে জাদুর মতো সহজ করে দেন। নিচের ৩টি মিশন পূরণ করতে ভেনচিত্রে বিভিন্ন প্রক্রিয়া চালিয়ে দেখো:</p>
+
+  <div id="vennMission"></div>
 
   <div class="lab-stage">
     <p style="margin:0 0 8px;text-align:center;font-weight:700;color:#115e59">
@@ -160,11 +179,25 @@
     </svg>
     <p id="svFormula" style="text-align:center;font-weight:700;margin:8px 0 0;color:#0f766e"></p>
   </div>
+
+  <h3 style="margin-top:20px">🎮 জোড়া খেলা: সেট প্রক্রিয়া ↔ ভেনচিত্রের অর্থ মেলাও!</h3>
+  <div id="match3"></div>
 </section>
 
 <section>
   <span class="step-badge">🧮 পাতা ৩ · অনুশীলনী ২.১-এর গণনা ও কুইজ</span>
   <h2>ভেনচিত্র ও সেট প্রক্রিয়া ড্রিল</h2>
+  <div class="mn">💡 ছড়া: “পূরক ঢুকলে ∪ আর ∩ উল্টে যায় — জরিপে উভয় দুবার গোনা বাদ দিতে হয়!”</div>
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🚫</span><b>নিশ্ছেদ সেট (Disjoint Set) কখন হয়?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">যখন দুটি সেটের কোনো সাধারণ উপাদান থাকে না — অর্থাৎ <b><span class="m">A ∩ B = ∅</span></b>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">📊</span><b>জরিপে “অন্তত একটি” বের করার সূত্র কী?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><b><span class="m">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</span></b> — আর বাইরের সংখ্যা <span class="m">= n(U) − n(A ∪ B)</span>!</div>
+    </div>
+  </div>
   <div id="solve3"></div>
 
   <h3 style="margin-top:20px">🎯 বুদ্ধিমান কুইজ</h3>
@@ -177,16 +210,25 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অন্তর্ভুক্তি-বর্জন নীতি ও কম্পিউটার লজিক গেট</summary>
-    <p>ভেনচিত্রের সূত্র <span class="m">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</span>-কে গণিতে বলে <b>Inclusion-Exclusion Principle</b>। তিন সেটের জন্য তা হয়: <span class="m">n(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B)−n(B∩C)−n(C∩A) + n(A∩B∩C)</span>।</p>
-    <p>আর কম্পিউটারের প্রসেসরে <b>NAND</b> ও <b>NOR</b> গেটগুলো কাজ করে সরাসরি ডি-মর্গানের বিধি <code>!(A || B) === (!A && !B)</code> মেনে!</p>
+    <div class="bridge-body">
+      <p>ভেনচিত্রের সূত্র <span class="m">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</span>-কে গণিতে বলে <b>Inclusion-Exclusion Principle</b>। তিন সেটের জন্য তা হয়: <span class="m">n(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B)−n(B∩C)−n(C∩A) + n(A∩B∩C)</span>।</p>
+      <p>আর কম্পিউটারের প্রসেসরে <b>NAND</b> ও <b>NOR</b> গেটগুলো কাজ করে সরাসরি ডি-মর্গানের বিধি <code>!(A || B) === (!A && !B)</code> মেনে!</p>
+    </div>
   </details>
 
   <div class="teach">
     <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে বোঝাও</h3>
     <p>একটি শ্রেণিতে ৩০ জনের মধ্যে ২০ জন ফুটবল, ১৫ জন ক্রিকেট এবং ১০ জন দুটিই পছন্দ করে। কেন <span class="m">20 + 15 = 35</span> (মোট শিক্ষার্থীর চেয়ে বেশি!) হয়ে গেল — ভেনচিত্রের ভাষায় বন্ধুকে বোঝাও।</p>
-    <button id="teachBtn">💡 ব্যাখ্যা মিলিয়ে নাও</button>
-    <div id="teachOut" hidden>
+    <div class="row"><button class="fill" id="teachBtn">💡 আমি বুঝিয়েছি — ব্যাখ্যা মিলিয়ে নাও</button></div>
+    <div class="box good" id="teachOut" hidden>
       <p><b>আদর্শ ব্যাখ্যা:</b> যে ১০ জন ফুটবল ও ক্রিকেট <b>উভয়ই</b> পছন্দ করে, তারা ২০ জনের মধ্যে একবার এবং ১৫ জনের মধ্যে আরেকবার — মোট <b>দুবার</b> গোনা হয়ে গেছে! তাই অন্তত একটি খেলা পছন্দ করে <span class="m">20 + 15 − 10 = 25</span> জন (অথবা শুধু ফুটবল ১০ + উভয় ১০ + শুধু ক্রিকেট ৫ = ২৫ জন)। ফলে দুটি খেলার কোনোটিই পছন্দ করে না <span class="m">30 − 25 = 5</span> জন!</p>
+    </div>
+  </div>
+
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৪-এ আমরা শক্তি সেট <b>P(A)</b>, ক্রমজোড় ও <b>কার্তেসীয় গুণজ (A × B)</b>-এর লাইভ গ্রিড মেশিন খেলব!
     </div>
   </div>
 </section>
@@ -198,9 +240,34 @@ L.init({
   title: 'ভেনচিত্র, সংযোগ-ছেদ-পূরক ও ডি-মর্গান বিধি',
   tag: 'সাধারণ গণিত অধ্যায় ২ · পাঠ ৩ (পৃ. ২৫–২৭, ৩০–৩২)',
   color: '#0f766e',
-  maxStars: 3,
+  maxStars: 5,
   next: 'lesson-04-power-set-cartesian.html'
 });
+
+/* Page 1: Locked Prediction Gate */
+let p3Done = false;
+function ansP3(ok) {
+  if (p3Done) return;
+  p3Done = true;
+  const a = document.getElementById('p3A'), b = document.getElementById('p3B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p3Out'), "✅ নিখুঁত! A অথবা B কোনোটির ভেতরেই না থাকা মানে A-এর বাইরে এবং B-এর বাইরে উভয়ই — অর্থাৎ <b>A' ∩ B'</b>!", 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p3Out'), "❌ ডি-মর্গানের বিধিতে পূরক ভেতরে ঢুকলে ∪ উল্টে ∩ হয়ে যায়! নিচের ভেনচিত্রে (A ∪ B)' বাটনে চাপ দিয়ে নিজের চোখে দেখো।", 'warn');
+  }
+}
+document.getElementById('p3A').onclick = () => ansP3(true);
+document.getElementById('p3B').onclick = () => ansP3(false);
+
+/* Page 1: Venn Mission HUD */
+const vennHud = L.mission(document.getElementById('vennMission'), [
+  { id: 'inter', text: '<b>A ∩ B (ছেদ)</b> চালিয়ে মাঝখানের সাধারণ অংশ {2, 5} জ্বালাও' },
+  { id: 'diff', text: '<b>A \\ B</b> বা <b>B \\ A</b> চালিয়ে এক পাশের অন্তর সেট দেখো' },
+  { id: 'dm', text: "ডি-মর্গান <b>(A ∪ B)'</b> বা <b>(A ∩ B)'</b> চালিয়ে পূরকের জাদু দেখো" }
+], 'l3-mission', 'ভেনচিত্র ল্যাব জয়!');
 
 /* Page 1: Interactive Venn Diagram */
 const OPS = {
@@ -229,10 +296,12 @@ document.querySelectorAll('#opRow .opbtn').forEach(b => {
     document.querySelectorAll('#opRow .opbtn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     showVenn(b.dataset.op);
-    M.spark(vennFx, 270, 130, { color: '#0f766e', count: 10 });
+    M.burst(vennFx, 270, 130, { count: 10, colors: ['#0f766e', '#14b8a6', '#f59e0b'] });
     L.pop();
-    opsTried.add(b.dataset.op);
-    if (opsTried.size >= 4) L.star('l3-venn', 'ভেনচিত্র ল্যাব');
+    const k = b.dataset.op;
+    if (k === 'inter') vennHud.complete('inter');
+    else if (k === 'diffAB' || k === 'diffBA') vennHud.complete('diff');
+    else if (k === 'demorgan1' || k === 'demorgan2') vennHud.complete('dm');
   };
 });
 showVenn('union');
@@ -321,13 +390,49 @@ function updSurvey() {
 [slU, slA, slB, slBoth].forEach(s => s.oninput = updSurvey);
 document.getElementById('svEx14').onclick = function() {
   slU.value = 100; slA.value = 88; slB.value = 80; slBoth.value = 70; updSurvey();
+
+/* Page 2B: L.match Set Operations Game */
+L.match(document.getElementById('match3'), {
+  pairs: [
+    ['A ∪ B', 'A অথবা B-এর সকল উপাদান'],
+    ['A ∩ B', 'A ও B-এর কেবল সাধারণ উপাদান'],
+    ['A \\ B', 'শুধু A-তে আছে কিন্তু B-তে নেই'],
+    ["A' = U \\ A", 'সার্বিক U-এর ভেতর A-এর বাইরের অংশ'],
+    ["(A ∪ B)'", "A' ∩ B' (ডি-মর্গান ১ম বিধি)"]
+  ],
+  key: 'l3-match'
+});
   this.classList.add('on'); document.getElementById('svEx11').classList.remove('on'); L.pop();
 };
 document.getElementById('svEx11').onclick = function() {
   slU.value = 30; slA.value = 20; slB.value = 15; slBoth.value = 10; updSurvey();
+
+/* Page 2B: L.match Set Operations Game */
+L.match(document.getElementById('match3'), {
+  pairs: [
+    ['A ∪ B', 'A অথবা B-এর সকল উপাদান'],
+    ['A ∩ B', 'A ও B-এর কেবল সাধারণ উপাদান'],
+    ['A \\ B', 'শুধু A-তে আছে কিন্তু B-তে নেই'],
+    ["A' = U \\ A", 'সার্বিক U-এর ভেতর A-এর বাইরের অংশ'],
+    ["(A ∪ B)'", "A' ∩ B' (ডি-মর্গান ১ম বিধি)"]
+  ],
+  key: 'l3-match'
+});
   this.classList.add('on'); document.getElementById('svEx14').classList.remove('on'); L.pop();
 };
 updSurvey();
+
+/* Page 2B: L.match Set Operations Game */
+L.match(document.getElementById('match3'), {
+  pairs: [
+    ['A ∪ B', 'A অথবা B-এর সকল উপাদান'],
+    ['A ∩ B', 'A ও B-এর কেবল সাধারণ উপাদান'],
+    ['A \\ B', 'শুধু A-তে আছে কিন্তু B-তে নেই'],
+    ["A' = U \\ A", 'সার্বিক U-এর ভেতর A-এর বাইরের অংশ'],
+    ["(A ∪ B)'", "A' ∩ B' (ডি-মর্গান ১ম বিধি)"]
+  ],
+  key: 'l3-match'
+});
 
 /* Page 3: Solve & Quiz */
 L.solve(document.getElementById('solve3'), [
@@ -382,7 +487,7 @@ L.quiz(document.getElementById('quiz3'), [
 
 document.getElementById('teachBtn').onclick = () => {
   document.getElementById('teachOut').hidden = false;
-  L.good();
+  L.win('l3-teach', 'শিক্ষক হয়ে বুঝিয়েছ!');
 };
 </script>
 </body>
