@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: অনুশীলনী ৭ ও বোর্ড সৃজনশীল — উচ্চতর গণিত অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #064e3b; }
+
+  .cq-card {
+    background: #fff; border: 1.5px solid #a7f3d0; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .cq-head { font: 700 17px 'Hind Siliguri', sans-serif; color: #047857; margin-bottom: 6px; }
+  .cq-card details { margin-top: 10px; background: #f0fdf9; border: 1px solid #a7f3d0; border-radius: 12px; padding: 9px 12px; }
+  .cq-card summary { cursor: pointer; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #065f46; }
+
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .fc {
+    background: #fff; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .fc .fc-q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .fc .fc-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a7f3d0; font-size: 14.5px; color: #065f46; }
+  .fc.flipped { background: #ecfdf5; border-color: #059669; }
+  .fc.flipped .fc-a { display: block; }
+
+  .cert-box {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2px solid #059669;
+    border-radius: 22px; padding: 22px; text-align: center; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Rapid 3-Minute Check -->
+  <section id="rapid">
+    <div class="coach">
+      <div class="coach-av">🏆</div>
+      <div class="coach-txt">
+        <b>অধ্যায় ৭ অসীম ধারা ফাইনাল বোর্ড প্রস্তুতি!</b> এসএসসি উচ্চতর গণিতে অধ্যায় ৭ থেকে প্রতি বছরই ১টি পূর্ণ সৃজনশীল প্রশ্ন আসে! আগে <b>⚡ ৩-মিনিট বেসিক চেক</b> দিয়ে সব সূত্র ঝালাই করে নাও!
+      </div>
+    </div>
+    <div id="rapidBox"></div>
+  </section>
+
+  <!-- 2. Board Exam Trap-Catcher -->
+  <section>
+    <h2>🛡️ বোর্ড পরীক্ষার ফাঁদ-শিকারি (Trap-Catcher)</h2>
+    <div class="coach">
+      <div class="coach-av">🚨</div>
+      <div class="coach-txt">অসীম ধারার বোর্ড প্রশ্নে যে ৫টি ভুলে নম্বর কাটা যায়, তার সাথে সঠিক নিয়ম মেলাও!</div>
+    </div>
+    <div id="trapMatch"></div>
+  </section>
+
+  <!-- 3. Verified Solve Problems -->
+  <section>
+    <h2>✍️ চূড়ান্ত গাণিতিক চ্যালেঞ্জ (অনুশীলনী ৭ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- 4. Official NCTB MCQs -->
+  <section>
+    <h2>🧠 পাঠ্যবইয়ের অফিশিয়াল MCQ (অনুশীলনী ৭ ও নমুনা প্রশ্ন)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 5. Worked Creative Questions -->
+  <section>
+    <h2>📝 বোর্ড স্ট্যান্ডার্ড সৃজনশীল প্রশ্ন (অনু. ৭ নং ১০, ১১ ও নমুনা ৫)</h2>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ১ (অনুশীলনী ৭ নং ১০, পৃ. ১৪৪): তিনটি ক্রমিক গুণোত্তর পদ</div>
+      <p>একটি গুণোত্তর ধারার তিনটি ক্রমিক পদের সমষ্টি <span class="m">24<sup>4</sup>⁄<sub>5</sub></span> এবং গুণফল <span class="m">64</span>।</p>
+      <p><b>ক)</b> উদ্দীপকের আলোকে দুটি সমীকরণ গঠন করো।<br>
+      <b>খ)</b> ধারাটির প্রথম পদ ও সাধারণ অনুপাত নির্ণয় করো।<br>
+      <b>গ)</b> সাধারণ অনুপাত <span class="m">1/5</span> হলে ধারাটির অসীমতক সমষ্টি নির্ণয় করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> ধরি তিনটি ক্রমিক পদ <span class="m">a/r, a, ar</span>। তাহলে (১) <span class="m">a/r + a + ar = 124/5</span> এবং (২) <span class="m">(a/r)·a·(ar) = 64</span>।</p>
+        <p><b>খ)</b> (২) থেকে <span class="m">a³ = 64 = 4³ ⇒ a = 4</span>। (১)-এ বসিয়ে <span class="m">4/r + 4 + 4r = 124/5 ⇒ 4(1/r + r) = 104/5 ⇒ 1/r + r = 26/5 ⇒ 5r² − 26r + 5 = 0 ⇒ (5r − 1)(r − 5) = 0 ⇒ r = 1/5</span> অথবা <span class="m">5</span>।<br>
+        যখন <span class="m">r = 1/5</span>, ১ম পদ <span class="m">a/r = 20</span> (ধারা: <span class="m">20, 4, 4/5</span>); যখন <span class="m">r = 5</span>, ১ম পদ <span class="m">4/5</span> (ধারা: <span class="m">4/5, 4, 20</span>)।</p>
+        <p><b>গ)</b> <span class="m">r = 1/5</span> (যেহেতু <span class="m">|1/5| &lt; 1</span>) এবং ১ম পদ <span class="m">20</span> হলে অসীমতক সমষ্টি <b><span class="m">S∞ = 20 / (1 − 1/5) = 20 / (4/5) = 25</span></b>!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ২ (নমুনা প্রশ্ন ৫, পৃ. ১৪৫): <span class="m">a + ab + ab² + …</span></div>
+      <p><span class="m">a + ab + ab² + …</span> একটি গুণোত্তর ধারা।</p>
+      <p><b>ক)</b> ধারাটির সপ্তম পদ নির্ণয় করো।<br>
+      <b>খ)</b> <span class="m">a = 1</span> এবং <span class="m">b = 1/2</span> হলে, ধারাটির অসীমতক সমষ্টি নির্ণয় করো।<br>
+      <b>গ)</b> <span class="m">a</span> এর স্থলে <span class="m">3</span>, <span class="m">ab</span> এর স্থলে <span class="m">33</span> এবং <span class="m">ab²</span> এর স্থলে <span class="m">333</span> বসালে যে ধারা পাওয়া যায় তার প্রথম <span class="m">n</span> পদের সমষ্টি নির্ণয় করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> ১ম পদ = <span class="m">a</span>, সাধারণ অনুপাত = <span class="m">b</span> ⇒ ৭ম পদ = <b><span class="m">ab⁶</span></b>।</p>
+        <p><b>খ)</b> <span class="m">a = 1, b = 1/2</span> (<span class="m">|b| &lt; 1</span>) ⇒ <b><span class="m">S∞ = 1 / (1 − 1/2) = 2</span></b>।</p>
+        <p><b>গ)</b> ধারাটি <span class="m">3 + 33 + 333 + …</span> (<span class="m">n</span> পদ) = <span class="m">(3/9)(9 + 99 + 999 + …) = (1/3)[(10−1) + (10²−1) + … + (10ⁿ−1)] = (1/3)[10(10ⁿ−1)/9 − n] = <b>(10/27)(10ⁿ − 1) − n/3</b></span>!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">অলিম্পিয়াড চ্যালেঞ্জ (অনুশীলনী ৭ নং ১১, পৃ. ১৪৪): ৪ কুকুরের সর্পিল দৌড়!</div>
+      <p>চারটি কুকুর <span class="m">1</span> কি.মি. বাহুবিশিষ্ট একটি বর্গক্ষেত্রের চার কোণায় দাঁড়িয়ে আছে। প্রতিটি কুকুর ডানের কুকুরের দিকে চোখ বন্ধ করে অর্ধেক দূরত্ব দৌড়ায়, তারপর আবার ডানের কুকুরের দিকে অর্ধেক দূরত্ব দৌড়ায়…</p>
+      <details>
+        <summary>💡 জ্যামিতিক অসীম ধারায় চমৎকার সমাধান দেখো</summary>
+        <p>প্রথম ধাপে প্রতিটি কুকুর <span class="m">d₁ = 1/2</span> কি.মি. দৌড়ে বাহুর মধ্যবিন্দুতে পৌঁছায়! তখন নতুন বর্গক্ষেত্রের বাহু হয় <span class="m">√((1/2)² + (1/2)²) = 1/√2</span> কি.মি.। অর্থাৎ প্রতি ধাপে বর্গটির বাহু <span class="m">r = 1/√2</span> গুণ কমে যায়! তাই পরিশেষে চারটি কুকুর <b>বর্গক্ষেত্রের কেন্দ্রে</b> মিলিত হবে এবং প্রত্যেকের মোট অতিক্রান্ত দূরত্ব = <span class="m">(1/2) / (1 − 1/√2) = 1 / (2 − √2) = (2 + √2)/2 ≈ 1.707</span> কি.মি.!</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. 12 Flashcards -->
+  <section>
+    <h2>🃏 ১২টি দ্রুত রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <!-- 7. Bridge & Certificate -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অসীম ধারা → ফ্র্যাক্টাল জ্যামিতি ও ক্যালকুলাস!</summary>
+      <div class="bridge-body">
+        <p>কখ স্নোফ্লেক (Koch Snowflake)-এর মতো <b>ফ্র্যাক্টাল (Fractal)</b> আকৃতির পরিসীমা অসীম কিন্তু ক্ষেত্রফল একটি সসীম অসীম গুণোত্তর ধারার সমষ্টি! কলেজ-ভার্সিটিতে তুমি Ratio Test, Harmonic Series ও Taylor Series দিয়ে আরও গভীর অসীম ধারার জগৎ অন্বেষণ করবে।</p>
+      </div>
+    </details>
+
+    <div class="cert-box">
+      <h3>🏅 অধ্যায় ৭ অসীম ধারা মাস্টার সার্টিফিকেট</h3>
+      <p>তুমি অনুক্রম, আংশিক সমষ্টি, |r| &lt; 1 শর্ত, S∞ এবং আবৃত দশমিক ভগ্নাংশ—সব জয় করেছ!</p>
+      <button class="btn" id="certBtn" type="button">🎖️ অধ্যায় ৭ সার্টিফিকেট সংগ্রহ করো (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'অনুশীলনী ৭ ও বোর্ড সৃজনশীল',
+  tag: 'অধ্যায় ৭ প্র্যাকটিস',
+  color: '#059669',
+  maxStars: 4,
+  next: 'index.html'
+});
+
+/* 1. Rapid Check */
+L.rapidCheck('#rapidBox', [
+  '<b>অনুক্রম বনাম ধারা:</b> কমা দিয়ে সাজানো <span class="m">{uₙ}</span> অনুক্রম; <span class="m">+</span> চিহ্নে যুক্ত <span class="m">u₁ + u₂ + …</span> অসীম ধারা।',
+  '<b>অসীম গুণোত্তর শর্ত:</b> একমাত্র <b><span class="m">|r| &lt; 1</span> (<span class="m">−1 &lt; r &lt; 1</span>)</b> হলেই অসীমতক সমষ্টি থাকে!',
+  '<b>অসীমতক সমষ্টি:</b> <b><span class="m">S∞ = a / (1 − r)</span></b> (<span class="m">r</span> ঋণাত্মক হলে <span class="m">1 − (−|r|) = 1 + |r|</span>)।',
+  '<b><span class="m">x</span>-এর শর্ত:</b> <span class="m">r = 1/(ax+b)</span> হলে <span class="m">ax+b &gt; 1</span> অথবা <span class="m">ax+b &lt; −1</span>!',
+  '<b>আবৃত দশমিক ও <span class="m">d+dd+…</span>:</b> <span class="m">k</span> অঙ্ক আবৃত ⇒ <span class="m">r = 10⁻ᵏ</span>; <span class="m">d+dd+… ⇒ (d/9)[10(10ⁿ−1)/9 − n]</span>।'
+], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ৭ অসীম ধারা');
+
+/* 2. Trap-Catcher Match */
+L.match('#trapMatch', [
+  ['r = 2 বা r = −1 হলে S∞ = a/(1−r) বসানো', 'ভুল! |r| ≥ 1 হলে অসীমতক সমষ্টি নেই'],
+  ['r = −1/2 এ 1 − r কে 1 − 1/2 লেখা', 'ভুল! 1 − (−1/2) = 1 + 1/2 = 3/2'],
+  ['|1/(2x+1)| < 1 থেকে শুধু x > 0 লেখা', 'অসম্পূর্ণ! ঋণাত্মক কেস x < −1-ও লাগবে'],
+  ['4 + 4/3 + 4/9 + … এর ১০ম পদ 4/3¹⁰ লেখা', 'ভুল! arⁿ⁻¹ অনুযায়ী 4/3⁹ হবে'],
+  ['0.1̇2̇ এর r কে 0.1 ধরা', 'ভুল! ২ অঙ্ক আবৃত ⇒ r = 0.01']
+], 'l4-match', 'বোর্ড ফাঁদ-শিকারি');
+
+/* 3. Verified Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। অনুশীলনী ৭ নং ১০(গ): তিনটি ক্রমিক গুণোত্তর পদের সমষ্টি 24(4/5), গুণফল 64 এবং r = 1/5 হলে ধারাটির অসীমতক সমষ্টি S∞ কত?',
+    ans: 25,
+    hint: 'a = 4, প্রথম পদ 4/(1/5) = 20 ⇒ S∞ = 20 / (1 − 1/5)।',
+    exp: 'S∞ = 20 / (4/5) = 25!'
+  },
+  {
+    q: '২। ½, 1, 3/2, 2, 5/2, … সমান্তর অনুক্রমটির 15তম পদ কত? (নমুনা প্রশ্ন ৬ক, ভগ্নাংশে যেমন 15/2 বা দশমিকে 7.5)',
+    ans: 7.5,
+    accept: ['7.5', '15/2'],
+    hint: 'n-তম পদ = n/2; n = 15 বসাও!',
+    exp: '15/2 = 7.5!'
+  },
+  {
+    q: '৩। 1 + 0.1 + 0.01 + 0.001 + … ধারাটির অসীমতক সমষ্টি 10/k হলে, k কত? (উদা. ২খ)',
+    ans: 9,
+    hint: 'a = 1, r = 0.1 ⇒ S∞ = 1 / (1 − 0.1) = 1 / 0.9 = 10/9।',
+    exp: 'S∞ = 10/9 ⇒ k = 9!'
+  },
+  {
+    q: '৪। 1 + ½ + ¼ + ⅛ + … ধারাটির অসীমতক সমষ্টি কত? (অনু. ৭ নং ৬ক)',
+    ans: 2,
+    hint: 'a = 1, r = 1/2 ⇒ 1 / (1 − 1/2)।',
+    exp: 'S∞ = 2!'
+  }
+], 'solve', 'অধ্যায় ৭ ফাইনাল সল্ভ');
+
+/* 4. Official NCTB MCQs */
+L.quiz('#quizBox', [
+  [
+    '4 + 4/3 + 4/9 + … ধারাটির অসীমতক সমষ্টি কত? (নমুনা MCQ ৪)',
+    ['6', '3', '28/5', '59/10'],
+    'a = 4, r = 1/3 ⇒ S∞ = 4 / (2/3) = 6।',
+    'a/(1 − r) সূত্রে a = 4 ও r = 1/3 বসাও!'
+  ],
+  [
+    '1, 3, 5, 7, … অনুক্রমটির 12তম পদ কোনটি? (অনু. ৭ নং ১)',
+    ['23', '12', '13', '25'],
+    'a = 1, d = 2 ⇒ 12তম পদ = 1 + 11 × 2 = 23।',
+    'বিজোড় সংখ্যার সূত্র 2n − 1!'
+  ],
+  [
+    'কোনো অসীম গুণোত্তর ধারার a = 1/3 এবং r = 3 হলে অসীমতক সমষ্টি কত? (পৃ. ১৪০ কাজ)',
+    ['কোনো অসীমতক সমষ্টি নেই', '−1/6', '1/6', '1'],
+    'এখানে |r| = 3 > 1, তাই ধারাটি অপসারী — কোনো অসীমতক সমষ্টি নেই!',
+    'আগে |r| < 1 শর্তটি যাচাই করো!'
+  ],
+  [
+    '1/(2x+1) + 1/(2x+1)² + … ধারাটির অসীমতক সমষ্টি S∞ কোনটি? (উদা. ৪গ)',
+    ['1 / (2x)', '1 / x', '1 / (2x + 1)', '2x'],
+    'S∞ = [1/(2x+1)] / [1 − 1/(2x+1)] = 1 / (2x + 1 − 1) = 1 / (2x)।',
+    'লব ও হরকে (2x + 1) দিয়ে গুণ করে সরল করো!'
+  ]
+], 'quiz', 'বোর্ড MCQ মাস্টার');
+
+/* 5. 12 Flashcards */
+const CARDS = [
+  ['অনুক্রম (Sequence) কী?', 'স্বাভাবিক সংখ্যার ফাংশন হিসেবে নির্দিষ্ট নিয়মে সাজানো রাশিমালা।'],
+  ['n-তম আংশিক সমষ্টি Sₙ কী?', 'অসীম ধারার প্রথম n সংখ্যক পদের সমষ্টি।'],
+  ['1 − 1 + 1 − 1 + … এর সমষ্টি আছে কি?', 'না! Sₙ পর্যায়ক্রমে 1 ও 0 এর মাঝে দুলতে থাকে।'],
+  ['অসীম গুণোত্তর ধারার সমষ্টি থাকার শর্ত?', '|r| < 1 অর্থাৎ −1 < r < 1।'],
+  ['অসীমতক সমষ্টির সূত্র কী?', 'S∞ = a / (1 − r) (যখন |r| < 1)।'],
+  ['r = 1 হলে Sₙ কত হয়?', 'Sₙ = na (কোনো অসীমতক সমষ্টি নেই)।'],
+  ['r = −1 হলে কী ঘটে?', 'a − a + a − a + … দোদুল্যমান (কোনো সমষ্টি নেই)।'],
+  ['0.5̇ কে অসীম ধারায় কীভাবে লেখা হয়?', '0.5 + 0.05 + 0.005 + … ⇒ 5/9।'],
+  ['0.9̇ এর প্রকৃত মান কত?', 'হুবহু 1 (= 0.9 / 0.9)!'],
+  ['1/(x+1) + 1/(x+1)² + … এর শর্ত ও সমষ্টি?', 'x < −2 অথবা x > 0 এবং S∞ = 1/x।'],
+  ['7 + 77 + 777 + … এর n পদের সমষ্টি?', '(70/81)(10ⁿ − 1) − 7n/9।'],
+  ['1/n অনুক্রমের প্রান্তীয় মান (n → ∞) কত?', '0।']
+];
+const fcGrid = document.getElementById('fcGrid');
+CARDS.forEach(([q, a], i) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="fc-q">${L.BN(i+1)}. ${q}</div><div class="fc-a">💡 ${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+/* 6. Certificate */
+document.getElementById('certBtn').addEventListener('click', () => {
+  L.win('l4-cert', 'অধ্যায় ৭ অসীম ধারা চ্যাম্পিয়ন!');
+  L.confetti();
+});
+</script>
+</body>
+</html>

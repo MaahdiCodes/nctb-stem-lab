@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: অনুক্রম ও অসীম ধারার আংশিক সমষ্টি — উচ্চতর গণিত অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #064e3b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #6ee7b7; background: #fff; color: #065f46;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; color: #064e3b; border-color: #059669; }
+
+  .ser-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #ecfdf5; color: #047857; border-color: #059669; }
+
+  .n-box {
+    background: #fff; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+  }
+  .n-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #065f46; margin-bottom: 5px; }
+  .n-box input[type=range] { width: 100%; accent-color: #059669; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #047857; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a7f3d0; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">♾️</div>
+      <div class="coach-txt">
+        <b>একটি বিশাল ধাঁধা!</b> তুমি যদি অসীম সংখ্যক ধনাত্মক সংখ্যা যোগ করো—<span class="m">1 + 1/2 + 1/4 + 1/8 + 1/16 + …</span>—যোগফল কি অসীম (<span class="m">∞</span>) হয়ে যাবে, নাকি কোনো নির্দিষ্ট সংখ্যায় আটকে যাবে? আজ আমরা <b>অনুক্রম (Sequence)</b> আর <b>আংশিক সমষ্টি <span class="m">Sₙ</span></b> দিয়ে এই রহস্যের সমাধান করব!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>উদাহরণ ১(খ)-এর অসীম ধারা <b><span class="m">1 − 1 + 1 − 1 + 1 − 1 + …</span></b>-এর প্রথম <span class="m">n</span> পদের আংশিক সমষ্টি <span class="m">Sₙ</span> কী হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">সবসময় 0 হবে</button>
+        <button class="pred-btn" data-ok="1">n বিজোড় হলে 1, আর n জোড় হলে 0 (তাই কোনো নির্দিষ্ট সমষ্টি নেই!)</button>
+        <button class="pred-btn" data-ok="0">অসীমের দিকে বাড়তে থাকবে</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Partial Sum Bar Tower -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: আংশিক সমষ্টি (Sₙ) লাইভ টাওয়ার</h2>
+    <div id="mission1"></div>
+
+    <div class="ser-bar" id="serBar">
+      <button class="sbtn on" data-k="conv">✅ অভিসারী: 1 + ½ + ¼ + ⅛ + … (→ 2)</button>
+      <button class="sbtn" data-k="div">🚀 অপসারী: 1 + 2 + 3 + 4 + … (→ ∞)</button>
+      <button class="sbtn" data-k="osc">🔄 দোদুল্যমান: 1 − 1 + 1 − 1 + … (1 ও 0)</button>
+    </div>
+
+    <div class="n-box">
+      <label><span>পদসংখ্যা n বাড়াও (১ থেকে ১২):</span><b id="nVal">n = 1 · S₁ = 1.000</b></label>
+      <input id="nRange" type="range" min="1" max="12" step="1" value="1">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="psSvg" viewBox="0 0 640 270" width="100%" aria-label="আংশিক সমষ্টি টাওয়ার">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f0fdf9"/>
+        <g id="psLayer"></g>
+        <g id="psFx"></g>
+      </svg>
+    </div>
+
+    <p id="psNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Definitions, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 অনুক্রম বনাম অসীম ধারা ও প্রান্তীয় মান</h2>
+    <div class="card">
+      <p><b>অনুক্রম (Sequence):</b> স্বাভাবিক সংখ্যার সেট <span class="m">ℕ = {1, 2, 3, …}</span> থেকে একটি নিয়মে সাজানো রাশিমালা <span class="m">{uₙ}</span>; যেমন <span class="m">1, 4, 9, 16, …</span> (সাধারণ পদ <span class="m">uₙ = n²</span>)।</p>
+      <p><b>অসীম ধারা (Infinite Series):</b> অনুক্রমের পদগুলো <span class="m">+</span> চিহ্নে যুক্ত: <span class="m">u₁ + u₂ + u₃ + …</span>। এর প্রথম <span class="m">n</span> পদের যোগফল <b><span class="m">Sₙ = u₁ + u₂ + … + uₙ</span></b>-কে বলে <b><span class="m">n</span>-তম আংশিক সমষ্টি</b>!</p>
+      <p><b>প্রান্তীয় মান (Limiting Value):</b> <span class="m">n</span> যথেষ্ট বড় হলে (<span class="m">n → ∞</span>) যেমন <span class="m">uₙ = 1/n</span> ক্রমে <b><span class="m">0</span></b>-এর কাছাকাছি হয় (অনু. ৭ নং ৫গ)!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>অনুক্রম-ধারা মন্ত্র:</b><br>
+      <i>"<b>কমা</b> দিয়ে সাজালে হয় <b>অনুক্রম</b>, <b>যোগ</b> চিহ্নে হয় <b>ধারা</b>,<br>
+      <b>n-তম আংশিক সমষ্টি Sₙ</b> যদি নির্দিষ্ট সীমায় থামে—<br>
+      তবেই অসীম ধারার <b>সমষ্টি</b> আছে, নইলে সব দিশেহারা!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্যাটার্ন ১</div>
+        <div class="f-q">0, 1, 0, 1, 0, 1, … অনুক্রমটির সাধারণ পদ কী?</div>
+        <div class="f-a"><b><span class="m">uₙ = (1 + (−1)ⁿ)/2</span></b>! (যাচাই: <span class="m">n=1 ⇒ 0</span>, <span class="m">n=2 ⇒ 1</span>, <span class="m">n=3 ⇒ 0</span>!)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্যাটার্ন ২</div>
+        <div class="f-q">uₙ = 1/n হলে কখন uₙ &lt; 10⁻⁵ হবে? (অনু. ৭ নং ৫ক)</div>
+        <div class="f-a"><span class="m">1/n &lt; 1/10⁵ ⇒ n &gt; 10⁵</span> (অর্থাৎ <span class="m">n &gt; 100000</span>)! আর <span class="m">n → ∞</span> হলে প্রান্তীয় মান <b><span class="m">0</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্যাটার্ন ৩</div>
+        <div class="f-q">1 + 2 + 3 + … ধারার S₁₀ ও S₁₀₀₀ কত? (উদা. ১ক)</div>
+        <div class="f-a"><span class="m">Sₙ = n(n+1)/2</span>। তাই <span class="m">S₁₀ = 55</span>, <span class="m">S₁₀₀₀ = 500500</span>—ক্রমশ অসীমের দিকে বাড়ে, তাই এর কোনো সসীম সমষ্টি নেই!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: অনুক্রমের সাথে তার সাধারণ পদ (n-তম পদ) মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt"><span class="m">n = 1, 2, 3</span> বসিয়ে প্রতিটি অনুক্রমের সাথে তার সঠিক <span class="m">n</span>-তম পদটি মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৭ নং ১–৫ ভিত্তিক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: জেনোর প্যারাডক্স ও ক্যালকুলাসের লিমিট!</summary>
+      <div class="bridge-body">
+        <p>প্রাচীন গ্রিক দার্শনিক জেনো বলেছিলেন—ঘরের এক প্রান্ত থেকে অন্য প্রান্তে (২ মিটার) যেতে প্রথমে ১ মিটার, তারপর ½ মিটার, তারপর ¼ মিটার… অসীম ধাপ হাঁটতে হবে, তাই পৌঁছানো অসম্ভব! কিন্তু অসীম ধারার প্রান্তীয় মান <b><span class="m">lim(n→∞) Sₙ = 2</span></b> প্রমাণ করে অসীম সংখ্যক ক্ষুদ্র ধাপের যোগফল সসীম <span class="m">2</span> হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে সহজ বাংলায় বোঝাও: <span class="m">1 + ½ + ¼ + …</span> এবং <span class="m">1 − 1 + 1 − 1 + …</span>—দুটোই অসীম ধারা হওয়া সত্ত্বেও প্রথমটির সমষ্টি আছে কিন্তু দ্বিতীয়টির সমষ্টি নেই কেন?</p>
+      <textarea id="teachTxt" placeholder="যেমন: প্রথম ধারায় n বাড়লে Sₙ নির্দিষ্ট সংখ্যা 2-এর খুব কাছে স্থির হয়, কিন্তু দ্বিতীয় ধারায় Sₙ একবার 1 আর একবার 0-এর মাঝে দুলতেই থাকে, কোনো নির্দিষ্ট মানে স্থির হয় না..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'অনুক্রম ও আংশিক সমষ্টি (Sₙ)',
+  tag: 'উচ্চতর গণিত ৭',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-02-infinite-gp-convergence.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox1');
+const predMsg = document.getElementById('predMsg1');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">S₁=1, S₂=0, S₃=1, S₄=0…</span> এভাবে দুলতে থাকায় কোনো নির্দিষ্ট প্রান্তীয় মান নেই—তাই ধারাটির সমষ্টি নেই!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>যাচাই করো:</b> <span class="m">S₁ = 1</span>, <span class="m">S₂ = 1−1 = 0</span>, <span class="m">S₃ = 1</span>, <span class="m">S₄ = 0</span>। নিচের ল্যাবে দোদুল্যমান ধারাটি চালিয়ে দেখো!';
+    }
+  });
+});
+
+/* 2. Partial Sum Live Tower */
+const miss1 = L.mission('#mission1', [
+  { id: 'conv', text: 'অভিসারী ধারায় n ≥ 10 করে Sₙ-কে 2.000-এর কাছে পৌঁছতে দেখো' },
+  { id: 'div',  text: 'অপসারী ধারা 1+2+3+… চালিয়ে সীমাহীন বৃদ্ধি দেখো' },
+  { id: 'osc',  text: 'দোদুল্যমান ধারা 1−1+1−1+… চালিয়ে 1 ও 0 দোলন দেখো' }
+], 'l1-mission', 'আংশিক সমষ্টি ল্যাব মাস্টারি');
+
+let curSer = 'conv';
+const nRange = document.getElementById('nRange');
+const nVal = document.getElementById('nVal');
+const psLayer = document.getElementById('psLayer');
+const psFx = document.getElementById('psFx');
+const psNote = document.getElementById('psNote');
+
+function calcSn(kind, k) {
+  if (kind === 'conv') return 2 * (1 - Math.pow(0.5, k));
+  if (kind === 'div') return k * (k + 1) / 2;
+  return k % 2 === 1 ? 1 : 0;
+}
+
+function renderPS() {
+  const n = Number(nRange.value);
+  const sn = calcSn(curSer, n);
+  nVal.textContent = `n = ${n} · S_${n} = ${curSer==='conv' ? sn.toFixed(4) : sn}`;
+
+  const maxY = curSer === 'conv' ? 2.2 : curSer === 'div' ? 85 : 1.5;
+  const baseY = 230, topY = 40;
+  const yOf = v => baseY - (v / maxY) * (baseY - topY);
+
+  let s = `<line x1="48" y1="${baseY}" x2="610" y2="${baseY}" stroke="#475569" stroke-width="2"/>`;
+  s += `<line x1="48" y1="${topY}" x2="48" y2="${baseY}" stroke="#475569" stroke-width="2"/>`;
+
+  if (curSer === 'conv') {
+    const ly = yOf(2);
+    s += `<line x1="48" y1="${ly}" x2="610" y2="${ly}" stroke="#dc2626" stroke-dasharray="6 4" stroke-width="2"/>`;
+    s += `<text x="605" y="${ly - 7}" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626" font-family="Fredoka,'Hind Siliguri',sans-serif">প্রান্তীয় সীমা S∞ = 2</text>`;
+  }
+
+  const barW = 34, gap = 10;
+  for (let k = 1; k <= n; k++) {
+    const val = calcSn(curSer, k);
+    const x = 62 + (k - 1) * (barW + gap);
+    const y = yOf(val);
+    const h = Math.max(3, baseY - y);
+    const col = curSer === 'conv' ? '#059669' : curSer === 'div' ? '#ea580c' : (val ? '#0284c7' : '#94a3b8');
+    s += `<rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="6" fill="${col}" opacity="${k===n?1:0.72}"/>`;
+    s += `<text x="${x + barW/2}" y="${baseY + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569" font-family="Fredoka,sans-serif">S${k}</text>`;
+    if (k === n) {
+      s += `<text x="${x + barW/2}" y="${Math.max(28, y - 8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" font-family="Fredoka,sans-serif">${curSer==='conv' ? val.toFixed(3) : val}</text>`;
+    }
+  }
+
+  psLayer.innerHTML = s;
+  if (curSer === 'conv') {
+    psNote.innerHTML = `✅ <b>অভিসারী ধারা:</b> দেখো, <span class="m">n = ${n}</span>-এ <span class="m">S_${n} = ${sn.toFixed(4)}</span> — যতই পদ বাড়াও, <span class="m">2</span>-এর লাল সীমারেখা কখনো ছাড়িয়ে যাবে না!`;
+    if (n >= 10) { M.spark(psFx, 540, yOf(2), '#059669'); miss1.hit('conv'); }
+  } else if (curSer === 'div') {
+    psNote.innerHTML = `🚀 <b>অপসারী ধারা:</b> <span class="m">S_${n} = n(n+1)/2 = ${sn}</span> — কোনো সীমা নেই, অনন্তকাল বাড়তেই থাকবে! তাই অসীমতক সমষ্টি <b>নেই</b>।`;
+    if (n >= 5) miss1.hit('div');
+  } else {
+    psNote.innerHTML = `🔄 <b>দোদুল্যমান ধারা:</b> <span class="m">S_${n} = ${sn}</span> — বিজোড় পদে <span class="m">1</span> আর জোড় পদে <span class="m">0</span>-এর মাঝে দুলতেই থাকে! তাই নির্দিষ্ট সমষ্টি <b>নেই</b>।`;
+    if (n >= 4) miss1.hit('osc');
+  }
+}
+
+document.querySelectorAll('#serBar .sbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#serBar .sbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curSer = btn.dataset.k;
+    if (curSer === 'div') miss1.hit('div');
+    if (curSer === 'osc') miss1.hit('osc');
+    L.pop();
+    renderPS();
+  });
+});
+nRange.addEventListener('input', renderPS);
+renderPS();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['2, 4, 6, 8, 10, …', '2n'],
+  ['1, 4, 9, 16, 25, …', 'n²'],
+  ['½, ¼, ⅛, 1/16, …', '1 / 2ⁿ'],
+  ['1, 2/3, 3/5, 4/7, …', 'n / (2n − 1)'],
+  ['5, 5/3, 5/9, 5/27, …', '5 / 3ⁿ⁻¹']
+], 'l1-match', 'অনুক্রমের সাধারণ পদ ম্যাচিং');
+
+/* 5. Active Solve (Ex 7 #1–5) */
+L.solve('#solveBox', [
+  {
+    q: '১। 1, 3, 5, 7, … অনুক্রমটির 12তম পদ কত? (অনু. ৭ নং ১)',
+    ans: 23,
+    hint: 'n-তম পদ = 2n − 1; n = 12 বসাও!',
+    exp: '2(12) − 1 = 23।'
+  },
+  {
+    q: '২। uₙ = 1 − (−1)ⁿ অনুক্রমটির প্রথম 12 পদের সমষ্টি কত? (অনু. ৭ নং ৩)',
+    ans: 12,
+    hint: 'বিজোড় পদগুলো 2 (৬টি) এবং জোড় পদগুলো 0 (৬টি); যোগ করো!',
+    exp: '6 × 2 + 6 × 0 = 12।'
+  },
+  {
+    q: '৩। 2, 4, 6, 8, … অনুক্রমটির 15তম পদ কত? (অনু. ৭ নং ৪ক)',
+    ans: 30,
+    hint: 'সাধারণ পদ 2n; n = 15 বসাও।',
+    exp: '2 × 15 = 30।'
+  },
+  {
+    q: '৪। অনুক্রমটির n-তম পদ uₙ = (1 − (−1)ⁿ)/2 হলে 20তম পদ কত? (নমুনা MCQ ১)',
+    ans: 0,
+    hint: 'n = 20 জোড় সংখ্যা, তাই (−1)²⁰ = +1!',
+    exp: '(1 − 1)/2 = 0।'
+  }
+], 'solve', 'অনুক্রম ও আংশিক সমষ্টি সল্ভ');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'কোনো অনুক্রমের n-তম পদ 1/(n(n+1)) হলে এর তৃতীয় পদ কোনটি? (অনু. ৭ নং ২)',
+    ['1/12', '1/3', '1/6', '1/20'],
+    'n = 3 বসালে 1/(3 × 4) = 1/12।',
+    'n = 3 বসিয়ে 3 × (3 + 1) হিসাব করো!'
+  ],
+  [
+    'uₙ = 1 − (−1)ⁿ হলে নিচের কোনগুলো সঠিক? (i) 10তম পদ 0  (ii) 15তম পদ 2  (iii) প্রথম 12 পদের সমষ্টি 12 (অনু. ৭ নং ৩)',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'জোড় n-এ 1−1=0, বিজোড় n-এ 1−(−1)=2, এবং প্রথম ১২ পদে ৬টি ২ ⇒ সমষ্টি ১২; তিনটিই সঠিক!',
+    'জোড় ও বিজোড় n বসিয়ে প্রতিটি বিবৃতি যাচাই করো!'
+  ],
+  [
+    'uₙ = 1/n এবং uₙ < 10⁻⁴ হলে নিচের কোনটি সঠিক? (নমুনা MCQ ২)',
+    ['n > 10⁴ (শুধু iii)', 'n < 10³ (i)', 'n < 10⁴ (ii)', 'i, ii ও iii'],
+    '1/n < 1/10⁴ ⇒ ধনাত্মক n গুণ করে 10⁴ < n অর্থাৎ n > 10⁴!',
+    'দুই দিক উল্টে দিলে (ব্যস্তানুপাত) অসমতার চিহ্ন কী হয়?'
+  ],
+  [
+    'uₙ = 1/n অনুক্রমটির প্রান্তীয় মান (যখন n যথেষ্ট বড় হয়) কত? (অনু. ৭ নং ৫গ)',
+    ['0', '1', '∞', '1/2'],
+    'n যত বড় হয়, 1/n ততই 0-এর কাছাকাছি হতে থাকে; তাই প্রান্তীয় মান 0।',
+    '1/1000000 কত সংখ্যার খুব কাছাকাছি?'
+  ]
+], 'quiz', 'অনুক্রম ও ধারা কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l1-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! আংশিক সমষ্টির প্রান্তীয় মানের মূল ধারণাটি তুমি দারুণ বুঝেছ।';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: পৌনঃপুনিক দশমিক ও 7+77+777+… ধারা — উচ্চতর গণিত অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #064e3b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #6ee7b7; background: #fff; color: #065f46;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; color: #064e3b; border-color: #059669; }
+
+  .dec-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .dbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13.5px 'Hind Siliguri', sans-serif; padding: 7px 12px; border-radius: 10px; cursor: pointer;
+  }
+  .dbtn.on, .dbtn.on:hover:not(:disabled) { background: #ecfdf5; color: #047857; border-color: #059669; }
+
+  .dec-panel {
+    background: #fff; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #047857; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a7f3d0; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔁</div>
+      <div class="coach-txt">
+        <b>পৌনঃপুনিক দশমিক আসলে ছদ্মবেশী অসীম গুণোত্তর ধারা!</b> সাধারণ গণিতে তুমি <span class="m">0.5̇ = 5/9</span> মুখস্থ নিয়মে করেছিলে। কিন্তু এর আসল গণিত লুকিয়ে আছে এখানে: <b><span class="m">0.555… = 0.5 + 0.05 + 0.005 + …</span></b> — যার প্রথম পদ <span class="m">a = 0.5</span> এবং সাধারণ অনুপাত <span class="m">r = 0.1</span>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p><span class="m">0.1̇2̇ = 0.121212… = 0.12 + 0.0012 + 0.000012 + …</span> অসীম গুণোত্তর ধারাটির সাধারণ অনুপাত <span class="m">r</span> কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">r = 0.1</button>
+        <button class="pred-btn" data-ok="1">r = 0.01 (কারণ প্রতিবার ২ ঘর ডানে সরছে!)</button>
+        <button class="pred-btn" data-ok="0">r = 0.12</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Recurring Decimal Splitter Machine -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: পৌনঃপুনিক দশমিক স্প্লিটার মেশিন</h2>
+    <div id="mission3"></div>
+
+    <div class="dec-bar" id="decBar">
+      <button class="dbtn on" data-k="d1">উদা. ৩ক: 0.5̇</button>
+      <button class="dbtn" data-k="d2">উদা. ৩খ: 0.1̇2̇</button>
+      <button class="dbtn" data-k="d3">উদা. ৩গ: 1.2̇31̇</button>
+      <button class="dbtn" data-k="d4">অনু. ৭ (৯খ): 0.01̇23̇</button>
+      <button class="dbtn" data-k="d5">রহস্য: 0.9̇ (= 1!)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="decSvg" viewBox="0 0 640 250" width="100%" aria-label="পৌনঃপুনিক দশমিক স্প্লিটার মেশিন">
+        <rect x="0" y="0" width="640" height="250" rx="16" fill="#f0fdf9"/>
+        <g id="decLayer"></g>
+        <g id="decFx"></g>
+      </svg>
+    </div>
+
+    <div class="dec-panel" id="decPanel"></div>
+  </section>
+
+  <!-- 3. 7 + 77 + 777 + ... Trick, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 বিখ্যাত ধারা: 7 + 77 + 777 + … (প্রথম n পদের সমষ্টি, অনু. ৭ নং ৭)</h2>
+    <div class="card">
+      <p><b>লক্ষ্য করো:</b> <span class="m">7 + 77 + 777 + …</span> সমান্তরও নয়, গুণোত্তরও নয়! কিন্তু ৩ ধাপে গুণোত্তর বানানো যায়:</p>
+      <p>• <b>ধাপ ১:</b> <span class="m">7</span> কমন নিয়ে <span class="m">9</span> দিয়ে গুণ ও ভাগ করো ⇒ <span class="m">(7/9)(9 + 99 + 999 + …)</span></p>
+      <p>• <b>ধাপ ২:</b> প্রতিটি পদকে <span class="m">(10 − 1), (10² − 1), (10³ − 1)</span> লেখো ⇒ <span class="m">(7/9)[ (10 + 10² + … + 10ⁿ) − (1 + 1 + … + 1) ]</span></p>
+      <p>• <b>ধাপ ৩:</b> গুণোত্তর সমষ্টি বসাও ⇒ <b><span class="m">Sₙ = (70/81)(10ⁿ − 1) − 7n/9</span></b>! (একইভাবে <span class="m">5 + 55 + 555 + …</span>-এর জন্য <span class="m">(50/81)(10ⁿ − 1) − 5n/9</span>!)</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>আবৃত ও ৯-কৌশল মন্ত্র:</b><br>
+      <i>"আবৃত অঙ্ক <b>k</b>-টা হলে—<b>r = 10⁻ᵏ</b> বসাও সোজা,<br>
+      অনাবৃত অংশ <b>বাইরে রেখে</b>—ধারা বানাও মজা!<br>
+      আর <b>7 + 77 + 777</b> এলে—<b>9 দিয়ে গুণ-ভাগ</b> করে <span class="m">(10ⁿ − 1)</span> খোঁজা!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">0.9999… (= 0.9̇) কি সত্যিই হুবহু 1-এর সমান?</div>
+        <div class="f-a"><b>হ্যাঁ!</b> <span class="m">a = 0.9, r = 0.1 ⇒ S∞ = 0.9 / (1 − 0.1) = 0.9 / 0.9 = 1</span>! কোনো আসন্ন মান নয়, গাণিতিকভাবে হুবহু <span class="m">1</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">3.04̇03̇-এ অনাবৃত অংশ আর ১ম পদ a কত? (অনু. ৭ নং ৯গ)</div>
+        <div class="f-a">পূর্ণ অংশ <span class="m">3</span> বাইরে থাকবে। আবৃত অংশ <span class="m">0.0403 + 0.0000403 + …</span> — তাই <b><span class="m">a = 0.0403</span></b> ও <b><span class="m">r = 0.001</span></b> ⇒ <span class="m">3 + 403/9990</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">3 + 33 + 333 + … ধারার n পদের সমষ্টি কত? (নমুনা সৃজনশীল ৫গ)</div>
+        <div class="f-a"><span class="m">(3/9)[10(10ⁿ−1)/9 − n] = (10/27)(10ⁿ − 1) − n/3</span>! (যাচাই: <span class="m">n=2 ⇒ 10×99/27 − 2/3 = 110/3 − 2/3 = 36 = 3+33</span> ✅!)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Order Mini-Game -->
+  <section>
+    <h2>🎮 ধাপ সাজাও: 7 + 77 + 777 + … সমষ্টির সঠিক ক্রম!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt"><span class="m">7 + 77 + 777 + …</span>-এর প্রথম <span class="m">n</span> পদের সমষ্টি বের করার ধাপগুলো সঠিক ক্রমে সাজাও!</div>
+    </div>
+    <div id="orderBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৭ নং ৭, ৯ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সব আবৃত দশমিকই মূলদ সংখ্যা (ℚ) কেন?</summary>
+      <div class="bridge-body">
+        <p>যেকোনো আবৃত দশমিক সংখ্যার আবৃত অংশটি একটি অসীম গুণোত্তর ধারা যার <span class="m">a</span> ও <span class="m">r = 10⁻ᵏ</span> উভয়ই মূলদ এবং <span class="m">|r| &lt; 1</span>। ফলে <span class="m">S∞ = a/(1−r)</span> অবশ্যই একটি <span class="m">p/q</span> আকারের <b>মূলদ সংখ্যা</b>! বিপরীতভাবে <span class="m">π</span> বা <span class="m">√2</span> কখনো আবৃত হয় না বলেই তারা অমূলদ!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধু বিশ্বাস করছে না যে <span class="m">0.9999… = 1</span>! অসীম গুণোত্তর ধারার সূত্র <span class="m">S∞ = a/(1−r)</span> দিয়ে ২ লাইনে তাকে প্রমাণ করে দেখাও:</p>
+      <textarea id="teachTxt" placeholder="যেমন: 0.999… = 0.9 + 0.09 + 0.009 + …, যেখানে a = 0.9 এবং r = 0.1 (< 1)। তাই S∞ = 0.9 / (1 − 0.1) = 0.9 / 0.9 = 1..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পৌনঃপুনিক দশমিক ও 7+77+777+…',
+  tag: 'উচ্চতর গণিত ৭',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>একদম ঠিক!</b> প্রতিবার ২টি অঙ্ক (<span class="m">12</span>) পুনরাবৃত্তি হওয়ায় প্রতিটি পদ আগের পদের <span class="m">1/100 = 0.01</span> গুণ ⇒ <span class="m">r = 0.01</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>হিসাব করো:</b> <span class="m">0.0012 / 0.12 = 0.01</span>! যতটি অঙ্কের ওপর পৌনঃপুনিক থাকবে, <span class="m">r = 10⁻ᵏ</span> হবে!';
+    }
+  });
+});
+
+/* 2. Recurring Decimal Splitter Machine */
+const miss3 = L.mission('#mission3', [
+  { id: 'pure',  text: 'বিশুদ্ধ আবৃত দশমিক (0.5̇ বা 0.1̇2̇) ভেঙে ভগ্নাংশ দেখো' },
+  { id: 'mixed', text: 'মিশ্র আবৃত দশমিক (1.2̇31̇ বা 0.01̇23̇) পরীক্ষা করো' },
+  { id: 'nine',  text: '0.9̇ = 1 রহস্যটি স্প্লিটার মেশিনে প্রমাণ দেখো' }
+], 'l3-mission', 'আবৃত দশমিক স্প্লিটার মাস্টারি');
+
+const DECS = {
+  d1: { raw:'0.5̇', head:'0', terms:'0.5 + 0.05 + 0.005 + …', a:'0.5', r:'0.1', calc:'0.5 / (1 − 0.1) = 0.5 / 0.9', frac:'5 / 9', goal:'pure' },
+  d2: { raw:'0.1̇2̇', head:'0', terms:'0.12 + 0.0012 + 0.000012 + …', a:'0.12', r:'0.01', calc:'0.12 / (1 − 0.01) = 12 / 99', frac:'4 / 33', goal:'pure' },
+  d3: { raw:'1.2̇31̇', head:'1', terms:'1 + (0.231 + 0.000231 + …)', a:'0.231', r:'0.001', calc:'1 + 0.231 / 0.999 = 1 + 77/333', frac:'410 / 333', goal:'mixed' },
+  d4: { raw:'0.01̇23̇', head:'0', terms:'0.0123 + 0.0000123 + …', a:'0.0123', r:'0.001', calc:'0.0123 / 0.999 = 123 / 9990', frac:'41 / 3330', goal:'mixed' },
+  d5: { raw:'0.9̇', head:'0', terms:'0.9 + 0.09 + 0.009 + …', a:'0.9', r:'0.1', calc:'0.9 / (1 − 0.1) = 0.9 / 0.9', frac:'1 (হুবহু!)', goal:'nine' }
+};
+
+const decLayer = document.getElementById('decLayer');
+const decFx = document.getElementById('decFx');
+const decPanel = document.getElementById('decPanel');
+
+function renderDec(key) {
+  const d = DECS[key];
+  decLayer.innerHTML = `
+    <rect x="24" y="18" width="140" height="72" rx="16" fill="#fff" stroke="#059669" stroke-width="2.5"/>
+    <text x="94" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b" font-family="'Hind Siliguri',sans-serif">ইনপুট দশমিক</text>
+    <text x="94" y="72" text-anchor="middle" font-size="22" font-weight="700" fill="#065f46" font-family="Fredoka,sans-serif">${d.raw}</text>
+
+    <text x="184" y="60" text-anchor="middle" font-size="24" font-weight="700" fill="#059669">⇒</text>
+
+    <rect x="206" y="18" width="410" height="72" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+    <text x="411" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857" font-family="'Hind Siliguri',sans-serif">অসীম গুণোত্তর ধারা বিস্তার</text>
+    <text x="411" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">${d.terms}</text>
+
+    <rect x="24" y="114" width="180" height="112" rx="16" fill="#fff" stroke="#a7f3d0" stroke-width="1.8"/>
+    <text x="114" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#047857" font-family="'Hind Siliguri',sans-serif">উপাদান শনাক্ত</text>
+    <text x="114" y="174" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">a = ${d.a}</text>
+    <text x="114" y="204" text-anchor="middle" font-size="16" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">r = ${d.r} (&lt; 1)</text>
+
+    <text x="226" y="176" text-anchor="middle" font-size="24" font-weight="700" fill="#059669">⇒</text>
+
+    <rect x="248" y="114" width="368" height="112" rx="16" fill="#059669"/>
+    <text x="432" y="146" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d1fae5" font-family="Fredoka,'Hind Siliguri',sans-serif">S∞ = ${d.head !== '0' ? d.head + ' + ' : ''}a / (1 − r) = ${d.calc}</text>
+    <text x="432" y="198" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Fredoka,'Hind Siliguri',sans-serif">= ${d.frac}</text>
+  `;
+  decPanel.innerHTML = `<b>যাচাই:</b> প্রথম পদ <span class="m">a = ${d.a}</span>, সাধারণ অনুপাত <span class="m">r = ${d.r}</span> (<span class="m">|r| &lt; 1</span>) ⇒ <b><span class="m">${d.raw} = ${d.frac}</span></b>!`;
+  M.spark(decFx, 432, 185, '#10b981');
+  miss3.hit(d.goal);
+}
+
+document.querySelectorAll('#decBar .dbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#decBar .dbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.pop();
+    renderDec(btn.dataset.k);
+  });
+});
+renderDec('d1');
+
+/* 4. Tactile Order Mini-Game */
+L.order('#orderBox', [
+  'Sₙ = 7 + 77 + 777 + … (n পদ পর্যন্ত)',
+  '7 কমন নিয়ে 9 দিয়ে গুণ ও ভাগ: Sₙ = (7/9)(9 + 99 + 999 + …)',
+  'প্রতিটি পদকে 10-এর ঘাতে ভাঙো: (7/9)[(10−1) + (10²−1) + … + (10ⁿ−1)]',
+  'আলাদা করে গুণোত্তর সমষ্টি বসাও: (7/9)[ 10(10ⁿ−1)/9 − n ]',
+  'চূড়ান্ত উত্তর: Sₙ = (70/81)(10ⁿ − 1) − 7n/9'
+], 'l3-order', '৭+৭৭+৭৭৭ ধাপ সাজানো');
+
+/* 5. Active Solve (Verified Ex 7 #9) */
+L.solve('#solveBox', [
+  {
+    q: '১। 0.2̇7̇ আবৃত দশমিকটিকে লঘিষ্ঠ মূলদীয় ভগ্নাংশে প্রকাশ করো (যেমন 3/11)। (অনু. ৭ নং ৯ক)',
+    ans: '3/11',
+    accept: ['3/11'],
+    hint: '0.27 / (1 − 0.01) = 27 / 99; এবার লব ও হরকে 9 দিয়ে ভাগ করো!',
+    exp: '27/99 = 3/11!'
+  },
+  {
+    q: '২। 0.5̇ + 0.1̇2̇-এর মধ্যে 0.5̇ = 5/k হলে, k কত? (উদা. ৩ক)',
+    ans: 9,
+    hint: '0.5 / (1 − 0.1) = 5 / 9।',
+    exp: 'k = 9।'
+  },
+  {
+    q: '৩। 5 + 55 + 555 + … ধারার প্রথম 2 পদের সমষ্টি কত? সূত্র (50/81)(10ⁿ−1) − 5n/9 দিয়েও যাচাই করো!',
+    ans: 60,
+    hint: '5 + 55 = 60! আর সূত্রে n = 2 বসালে (50/81)(99) − 10/9 = 550/9 − 10/9 = 540/9 = 60!',
+    exp: '60 (সূত্র ও সরাসরি যোগফল হুবহু মিলে গেছে!)।'
+  },
+  {
+    q: '৪। 0.01̇23̇ = 41 / k হলে, হর k এর মান কত? (অনু. ৭ নং ৯খ)',
+    ans: 3330,
+    hint: 'a = 0.0123, r = 0.001 ⇒ 0.0123 / 0.999 = 123 / 9990; লব ও হরকে 3 দিয়ে ভাগ করো!',
+    exp: '123/9990 = 41/3330 ⇒ k = 3330!'
+  }
+], 'solve', 'আবৃত দশমিক সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '2.3̇05̇ সংখ্যাটিকে মূলদীয় ভগ্নাংশে প্রকাশ করলে কোনটি সঠিক? (নমুনা প্রশ্ন ৬গ)',
+    ['2 + 305/999 = 2303/999', '2305/999', '2305/1000', '2 + 305/990'],
+    '2 + (0.305 + 0.000305 + …) = 2 + 0.305/0.999 = 2 + 305/999 = 2303/999।',
+    'পূর্ণসংখ্যা 2 আলাদা রেখে 0.305/(1 − 0.001) যোগ করো!'
+  ],
+  [
+    '0.01̇23̇-কে অসীম গুণোত্তর ধারায় প্রকাশ করলে সাধারণ অনুপাত r কত হয়? (অনু. ৭ নং ৯খ)',
+    ['0.001', '0.01', '0.0001', '0.1'],
+    'তিনটি অঙ্ক (123) আবৃত হওয়ায় প্রতিবার 3 ঘর ডানে সরে ⇒ r = 0.001।',
+    'কয়টি অঙ্কের ওপর পৌনঃপুনিক (বিন্দু) আছে গোনো: 1, 2, 3!'
+  ],
+  [
+    '5 + 55 + 555 + … ধারার প্রথম n পদের সমষ্টি কোনটি? (অনু. ৭ নং ৭খ)',
+    ['(50/81)(10ⁿ − 1) − 5n/9', '(5/9)(10ⁿ − 1) − 5n', '(50/9)(10ⁿ − 1) − 5n/9', '(70/81)(10ⁿ − 1) − 7n/9'],
+    '(5/9)[10(10ⁿ−1)/9 − n] = (50/81)(10ⁿ − 1) − 5n/9।',
+    'n = 1 বসালে উত্তর 5 আসতে হবে — অপশনগুলোতে n = 1 বসিয়ে যাচাই করো!'
+  ],
+  [
+    '1.2̇31̇ এর সাধারণ ভগ্নাংশ রূপ কোনটি? (উদা. ৩গ)',
+    ['410/333', '1231/999', '123/99', '41/33'],
+    '1 + 231/999 = 1 + 77/333 = 410/333।',
+    '231 এবং 999 দুটোকেই 3 দিয়ে ভাগ করো!'
+  ]
+], 'quiz', 'আবৃত দশমিক ও ধারা কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার প্রমাণ! অসীম ধারার সৌন্দর্য এখন তোমার হাতের মুঠোয়।';
+});
+</script>
+</body>
+</html>

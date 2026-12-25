@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: অসীম গুণোত্তর ধারা ও অসীমতক সমষ্টি S∞ — উচ্চতর গণিত অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #064e3b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #6ee7b7; background: #fff; color: #065f46;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; color: #064e3b; border-color: #059669; }
+
+  .r-box {
+    background: #fff; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 12px 15px; margin: 10px 0;
+  }
+  .r-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #065f46; margin-bottom: 5px; }
+  .r-box input[type=range] { width: 100%; accent-color: #059669; }
+
+  .pbar { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+  .pbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 6px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #ecfdf5; color: #047857; border-color: #059669; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #047857; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a7f3d0; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">
+        <b>একটিমাত্র জাদু-শর্তেই লুকিয়ে আছে পুরো অধ্যায়ের প্রাণ!</b> অসীম গুণোত্তর ধারা <span class="m">a + ar + ar² + …</span>-এর <span class="m">n</span> পদের সমষ্টি <span class="m">Sₙ = a(1 − rⁿ)/(1 − r)</span>। যখন <span class="m">n → ∞</span>, তখন কেবল <b><span class="m">|r| &lt; 1</span></b> হলেই <span class="m">rⁿ → 0</span> হয়ে হারিয়ে যায়—আর বাকি থাকে শুধু <b><span class="m">S∞ = a / (1 − r)</span></b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি অসীম গুণোত্তর ধারার সাধারণ অনুপাত <b><span class="m">r = −1/2</span></b> (যেমন <span class="m">1/2 − 1/4 + 1/8 − 1/16 + …</span>)। এটির কি অসীমতক সমষ্টি থাকবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">হ্যাঁ! কারণ |−1/2| = 0.5 &lt; 1 (যদিও পদগুলো ধনাত্মক-ঋণাত্মক বদলায়!)</button>
+        <button class="pred-btn" data-ok="0">না, কারণ r ঋণাত্মক</button>
+        <button class="pred-btn" data-ok="0">সমষ্টি শূন্য হবে</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive |r| < 1 Convergence Tunnel -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: সাধারণ অনুপাত r-এর অভিসারী টানেল (<span class="m">|r| &lt; 1</span>)</h2>
+    <div id="mission2"></div>
+
+    <div class="pbar" id="pbar">
+      <button class="pbtn on" data-r="0.5">r = +0.5 (অভিসারী ✅)</button>
+      <button class="pbtn" data-r="-0.5">r = −0.5 (ঋণাত্মক অভিসারী ✅)</button>
+      <button class="pbtn" data-r="1.2">r = +1.2 (অপসারী 🚀)</button>
+      <button class="pbtn" data-r="-1.0">r = −1.0 (দোদুল্যমান ❌)</button>
+    </div>
+
+    <div class="r-box">
+      <label><span>সাধারণ অনুপাত r ঘোরাও (−1.4 থেকে +1.4, এখানে a = 1):</span><b id="rRead">r = 0.50</b></label>
+      <input id="rRange" type="range" min="-1.4" max="1.4" step="0.1" value="0.5">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="gpSvg" viewBox="0 0 640 270" width="100%" aria-label="অসীম গুণোত্তর ধারা অভিসারী টানেল">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f0fdf9"/>
+        <g id="gpLayer"></g>
+        <g id="gpFx"></g>
+      </svg>
+    </div>
+
+    <p id="gpNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Condition on x (Board Superstar!) & Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 বোর্ড পরীক্ষার সুপারস্টার: x-এর শর্ত নির্ণয় (উদা. ৪ ও অনু. ৭ নং ৮)</h2>
+    <div class="card">
+      <p><b>ধারা:</b> <span class="m">1/(2x+1) + 1/(2x+1)² + 1/(2x+1)³ + …</span> (উদা. ৪, পৃ. ১৪২–১৪৩)</p>
+      <p>• প্রথম পদ <span class="m">a = 1/(2x+1)</span>, সাধারণ অনুপাত <b><span class="m">r = 1/(2x+1)</span></b>।</p>
+      <p>• অসীমতক সমষ্টির শর্ত: <b><span class="m">|r| &lt; 1 ⇒ |1/(2x+1)| &lt; 1</span></b></p>
+      <p>• <b>ধাপ ১ (<span class="m">2x+1 &gt; 0</span>):</b> <span class="m">1/(2x+1) &lt; 1 ⇒ 1 &lt; 2x+1 ⇒ <b>x &gt; 0</b></span>।</p>
+      <p>• <b>ধাপ ২ (<span class="m">2x+1 &lt; 0</span>):</b> <span class="m">−1/(2x+1) &lt; 1 ⇒ −1 &gt; 2x+1</span> (ঋণাত্মক গুণে দিক উল্টাল!) ⇒ <span class="m"><b>x &lt; −1</b></span>।</p>
+      <p>• <b>অসীমতক সমষ্টি:</b> <span class="m">S∞ = [1/(2x+1)] / [1 − 1/(2x+1)] = <b>1 / (2x)</b></span>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>অসীমতক-সমষ্টি মন্ত্র:</b><br>
+      <i>"<b>−1</b> আর <b>+1</b>-এর মাঝখানে রবে <b>r</b> (খোলা সীমানা!),<br>
+      তবেই <b>S∞ = a / (1 − r)</b>—নইলে সমষ্টি হবে মানা!<br>
+      <b>r = 1/(x+k)</b> হলে চট করে লেখো: <b>x+k &gt; 1</b> অথবা <b>x+k &lt; −1</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ১</div>
+        <div class="f-q">1/(x+1) + 1/(x+1)² + … এর শর্ত ও S∞ কত? (অনু. ৭ নং ৮)</div>
+        <div class="f-a"><span class="m">x + 1 &gt; 1 ⇒ x &gt; 0</span> অথবা <span class="m">x + 1 &lt; −1 ⇒ x &lt; −2</span>! এবং <span class="m">S∞ = 1/x</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ২</div>
+        <div class="f-q">r = 1 হলে S∞ = a/(1−1) কেন অসংজ্ঞায়িত?</div>
+        <div class="f-a">কারণ <span class="m">r = 1</span> হলে ধারাটি <span class="m">a + a + a + … ⇒ Sₙ = na</span>, যা <span class="m">n</span> বাড়লে অসীম হয়—তাই কোনো সমষ্টি নেই!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ৩</div>
+        <div class="f-q">r ঋণাত্মক হলে 1 − r কীভাবে হিসাব করব? (সাবধান!)</div>
+        <div class="f-a">মাইনাসে-মাইনাসে প্লাস! যেমন <span class="m">r = −1/2</span> হলে <span class="m">1 − (−1/2) = 1 + 1/2 = 3/2</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: অসীমতক সমষ্টি আছে, নাকি নেই?</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি ধারার সাধারণ অনুপাত <span class="m">r</span> বের করে দেখো <span class="m">|r| &lt; 1</span> হয় কি না—সঠিক ঝুড়িতে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ ২, অনু. ৭ নং ৬ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: টেলর ধারা ও ফিন্যান্সের পার্পেচুয়িটি!</summary>
+      <div class="bridge-body">
+        <p>বিশ্ববিদ্যালয়ের ক্যালকুলাসে <span class="m">1/(1 − x) = 1 + x + x² + x³ + …</span> (<span class="m">|x| &lt; 1</span>)-কে বলা হয় সবচেয়ে মৌলিক <b>পাওয়ার সিরিজ (Power Series)</b>! আর অর্থনীতিতে কোনো বন্ড প্রতি বছর আজীবন <span class="m">C</span> টাকা দিলে এবং সুদের হার <span class="m">i</span> হলে তার বর্তমান মূল্য ঠিক আমাদের অসীমতক সমষ্টি: <span class="m">PV = C / i</span>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">1/(2x+1) &lt; 1</span> সমাধান করার সময় <span class="m">2x+1 &lt; 0</span> কেসে কেন দুটি আলাদা শর্ত (<span class="m">x &gt; 0</span> অথবা <span class="m">x &lt; −1</span>) তৈরি হয়—বন্ধুকে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: |r| < 1 মানে −1 < r < 1। তাই 2x+1 ধনাত্মক হলে 2x+1 > 1 ⇒ x > 0; আর 2x+1 ঋণাত্মক হলে −1/(2x+1) < 1 কে ঋণাত্মক (2x+1) দিয়ে গুণ করলে চিহ্ন উল্টে x < −1 হয়..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'অসীম গুণোত্তর ধারা ও S∞ = a/(1−r)',
+  tag: 'উচ্চতর গণিত ৭',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-03-recurring-decimals-special.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>শাবাশ!</b> <span class="m">|−1/2| = 0.5 &lt; 1</span> হওয়ায় <span class="m">(−1/2)ⁿ → 0</span> এবং <span class="m">S∞ = (1/2) / (1 − (−1/2)) = 1/3</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>ভালো করে দেখো:</b> শর্তটি হলো <span class="m">|r| &lt; 1</span> অর্থাৎ <span class="m">−1 &lt; r &lt; 1</span>! তাই <span class="m">r = −1/2</span> অবশ্যই অভিসারী এবং <span class="m">S∞ = 1/3</span>!';
+    }
+  });
+});
+
+/* 2. Interactive |r| < 1 Convergence Tunnel */
+const miss2 = L.mission('#mission2', [
+  { id: 'pos', text: 'ধনাত্মক অভিসারী (0 < r < 1) পর্যবেক্ষণ করো' },
+  { id: 'neg', text: 'ঋণাত্মক অভিসারী (−1 < r < 0) পর্যবেক্ষণ করো' },
+  { id: 'div', text: 'অপসারী (|r| ≥ 1) অবস্থা তৈরি করে দেখো' }
+], 'l2-mission', 'অভিসারী টানেল মাস্টারি');
+
+const rRange = document.getElementById('rRange');
+const rRead = document.getElementById('rRead');
+const gpLayer = document.getElementById('gpLayer');
+const gpFx = document.getElementById('gpFx');
+const gpNote = document.getElementById('gpNote');
+
+function renderGP(spark) {
+  const r = Math.round(Number(rRange.value) * 10) / 10;
+  const conv = Math.abs(r) < 1;
+  rRead.textContent = `r = ${r.toFixed(1)} ${conv ? '✅ (|r| < 1)' : '❌ (|r| ≥ 1)'}`;
+
+  // Top zone: Safe gauge from -1.4 to +1.4
+  const gx = v => 60 + ((v + 1.4) / 2.8) * 520;
+  let s = `<rect x="60" y="24" width="520" height="22" rx="11" fill="#fee2e2"/>`;
+  s += `<rect x="${gx(-1).toFixed(1)}" y="24" width="${(gx(1)-gx(-1)).toFixed(1)}" height="22" rx="4" fill="#a7f3d0"/>`;
+  s += `<text x="${gx(-1).toFixed(1)}" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46" font-family="Fredoka,sans-serif">−1</text>`;
+  s += `<text x="${gx(0).toFixed(1)}" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46" font-family="Fredoka,sans-serif">0 (সবুজ অঞ্চল: |r| &lt; 1)</text>`;
+  s += `<text x="${gx(1).toFixed(1)}" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46" font-family="Fredoka,sans-serif">+1</text>`;
+  s += `<circle cx="${gx(r).toFixed(1)}" cy="35" r="10" fill="${conv ? '#059669' : '#dc2626'}" stroke="#fff" stroke-width="2.5"/>`;
+
+  // Bottom zone: Plot S_1 .. S_10
+  const vals = [];
+  let sum = 0;
+  for (let k = 0; k < 10; k++) {
+    sum += Math.pow(r, k);
+    vals.push(sum);
+  }
+  const maxAbs = Math.max(2.5, ...vals.map(v => Math.abs(v)));
+  const clampMax = Math.min(maxAbs, 14);
+  const midY = 178, scaleY = 74 / clampMax;
+  const py = v => midY - Math.max(-clampMax, Math.min(clampMax, v)) * scaleY;
+
+  s += `<line x1="50" y1="${midY}" x2="595" y2="${midY}" stroke="#94a3b8" stroke-width="1.3"/>`;
+
+  if (conv) {
+    const sInf = 1 / (1 - r);
+    const ly = py(sInf);
+    s += `<line x1="50" y1="${ly.toFixed(1)}" x2="595" y2="${ly.toFixed(1)}" stroke="#059669" stroke-dasharray="6 4" stroke-width="2"/>`;
+    s += `<text x="590" y="${(ly - 8).toFixed(1)}" text-anchor="end" font-size="13" font-weight="700" fill="#047857" font-family="Fredoka,'Hind Siliguri',sans-serif">S∞ = 1/(1 − ${r.toFixed(1)}) = ${sInf.toFixed(3)}</text>`;
+  }
+
+  const pts = vals.map((v, i) => `${(72 + i * 54).toFixed(1)},${py(v).toFixed(1)}`);
+  s += `<polyline points="${pts.join(' ')}" fill="none" stroke="${conv ? '#059669' : '#dc2626'}" stroke-width="3"/>`;
+  vals.forEach((v, i) => {
+    const cx = 72 + i * 54, cy = py(v);
+    s += `<circle cx="${cx}" cy="${cy.toFixed(1)}" r="5" fill="${conv ? '#059669' : '#dc2626'}" stroke="#fff" stroke-width="1.5"/>`;
+    s += `<text x="${cx}" y="260" text-anchor="middle" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">S${i+1}</text>`;
+  });
+
+  gpLayer.innerHTML = s;
+
+  if (conv) {
+    const sInf = 1 / (1 - r);
+    gpNote.innerHTML = `✅ <b>অভিসারী!</b> <span class="m">|r| = ${Math.abs(r).toFixed(1)} &lt; 1</span> হওয়ায় <span class="m">r¹⁰ = ${Math.pow(r,10).toFixed(4)} → 0</span>। তাই অসীমতক সমষ্টি <b><span class="m">S∞ = 1 / (1 − (${r.toFixed(1)})) = ${sInf.toFixed(3)}</span></b>!`;
+    if (r > 0) miss2.hit('pos');
+    if (r < 0) miss2.hit('neg');
+    if (spark) M.spark(gpFx, gx(r), 35, '#059669');
+  } else {
+    gpNote.innerHTML = `❌ <b>কোনো অসীমতক সমষ্টি নেই!</b> কারণ <span class="m">|r| = ${Math.abs(r).toFixed(1)} ≥ 1</span> হওয়ায় <span class="m">Sₙ</span> কোনো নির্দিষ্ট সীমায় স্থির হয় না!`;
+    miss2.hit('div');
+    if (spark) M.spark(gpFx, gx(r), 35, '#dc2626');
+  }
+}
+
+document.querySelectorAll('#pbar .pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#pbar .pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    rRange.value = btn.dataset.r;
+    L.pop();
+    renderGP(true);
+  });
+});
+rRange.addEventListener('input', () => {
+  document.querySelectorAll('#pbar .pbtn').forEach(b => b.classList.remove('on'));
+  renderGP(false);
+});
+renderGP(false);
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'yes', title: '✅ অসীমতক সমষ্টি আছে (|r| < 1)' },
+    { id: 'no',  title: '❌ অসীমতক সমষ্টি নেই (|r| ≥ 1)' }
+  ],
+  items: [
+    { text: '1 + ½ + ¼ + ⅛ + … (r = 1/2)', bucket: 'yes' },
+    { text: '1 + 2 + 4 + 8 + … (r = 2)', bucket: 'no' },
+    { text: '½ − ¼ + ⅛ − 1/16 + … (r = −1/2)', bucket: 'yes' },
+    { text: '5 − 5 + 5 − 5 + … (r = −1)', bucket: 'no' },
+    { text: '8 + 2 + ½ + ⅛ + … (r = 1/4)', bucket: 'yes' },
+    { text: '3 + 3 + 3 + 3 + … (r = 1)', bucket: 'no' }
+  ]
+}, 'l2-sort', 'অভিসারী বনাম অপসারী বাছাই');
+
+/* 5. Active Solve (Verified Ex 7) */
+L.solve('#solveBox', [
+  {
+    q: '১। 4 + 4/3 + 4/9 + … অসীম ধারাটির অসীমতক সমষ্টি S∞ কত? (নমুনা MCQ ৪)',
+    ans: 6,
+    hint: 'a = 4, r = 1/3 ⇒ S∞ = 4 / (1 − 1/3) = 4 / (2/3)।',
+    exp: 'S∞ = 4 × (3/2) = 6!'
+  },
+  {
+    q: '২। 8 + 2 + ½ + ⅛ + … ধারাটির অসীমতক সমষ্টি 32/k হলে, k কত? (অনু. ৭ নং ৬খ)',
+    ans: 3,
+    hint: 'a = 8, r = 2/8 = 1/4 ⇒ S∞ = 8 / (1 − 1/4) = 8 / (3/4)।',
+    exp: 'S∞ = 32/3 ⇒ k = 3!'
+  },
+  {
+    q: '৩। ½ − ¼ + ⅛ − 1/16 + … ধারাটির অসীমতক সমষ্টি 1/k হলে, k কত? (অনু. ৭ নং ৬ঘ)',
+    ans: 3,
+    hint: 'a = 1/2, r = −1/2 ⇒ S∞ = (1/2) / (1 − (−1/2)) = (1/2)/(3/2)।',
+    exp: 'S∞ = 1/3 ⇒ k = 3!'
+  },
+  {
+    q: '৪। কোনো অনন্ত গুণোত্তর ধারার প্রথম পদ ½ এবং অসীমতক সমষ্টি ⅓ হলে, সাধারণ অনুপাত r কত? (নমুনা ৬ঘ, ভগ্নাংশে লেখো যেমন -1/2)',
+    ans: '-1/2',
+    accept: ['-0.5', '-1/2', '−1/2'],
+    hint: '1/3 = (1/2) / (1 − r) ⇒ 1 − r = 3/2 ⇒ r = 1 − 3/2।',
+    exp: 'r = −1/2 (এবং |−1/2| < 1 শর্ত পূরণ করে)!'
+  }
+], 'solve', 'অসীমতক সমষ্টি সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '4 + 4/3 + 4/9 + … ধারাটির 10তম পদ কোনটি? (নমুনা MCQ ৩, পৃ. ১৪৫)',
+    ['4 / 3⁹', '4 / 3¹⁰', '4 / 3¹¹', '4 / 3¹²'],
+    'n-তম পদ arⁿ⁻¹ ⇒ 10তম পদ = 4 · (1/3)¹⁰⁻¹ = 4 / 3⁹।',
+    'গুণোত্তর ধারার n-তম পদ arⁿ⁻¹ (ঘাত n−1, n নয়!)।'
+  ],
+  [
+    '1/(x+1) + 1/(x+1)² + 1/(x+1)³ + … ধারাটির অসীমতক সমষ্টি থাকার শর্ত কোনটি? (অনু. ৭ নং ৮)',
+    ['x < −2 অথবা x > 0', 'x < −1 অথবা x > 0', '−2 < x < 0', 'x > −1'],
+    '|1/(x+1)| < 1 ⇔ x+1 > 1 (x > 0) অথবা x+1 < −1 (x < −2)।',
+    'x + 1 > 1 এবং x + 1 < −1 দুটি অসমতা সমাধান করো!'
+  ],
+  [
+    '1/3 + 1/3² + 1/3³ + … ধারাটির অসীমতক সমষ্টি কত? (উদা. ২ক)',
+    ['1/2', '1/3', '3/2', '2'],
+    'a = 1/3, r = 1/3 ⇒ S∞ = (1/3)/(1 − 1/3) = (1/3)/(2/3) = 1/2।',
+    'a/(1 − r) সূত্রে a = 1/3 ও r = 1/3 বসাও!'
+  ],
+  [
+    '1/5 − 2/5² + 4/5³ − 8/5⁴ + … ধারাটির অসীমতক সমষ্টি কত? (নমুনা প্রশ্ন ৬খ)',
+    ['1/7', '1/3', '1/5', '5/7'],
+    'a = 1/5, r = −2/5 ⇒ S∞ = (1/5) / (1 − (−2/5)) = (1/5) / (7/5) = 1/7।',
+    'সাধারণ অনুপাত r = (−2/25)/(1/5) = −2/5!'
+  ]
+], 'quiz', 'অসীম গুণোত্তর কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 দারুণ ব্যাখ্যা! বোর্ডের সবচেয়ে গুরুত্বপূর্ণ অঙ্কটি এখন তোমার নখদর্পণে।';
+});
+</script>
+</body>
+</html>
