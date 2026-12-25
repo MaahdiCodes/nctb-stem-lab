@@ -6,19 +6,25 @@
 <title>পাঠ ১: বাস্তব সংখ্যার শ্রেণিবিন্যাস — সাধারণ গণিত অধ্যায় ১</title>
 <!--#common-->
 <style>
-  .tree-node { cursor: pointer; transition: opacity 0.2s; }
-  .tree-node:hover rect { filter: brightness(0.95); }
+  .tree-node { cursor: pointer; transition: opacity 0.2s, transform 0.2s; }
+  .tree-node:hover rect { filter: brightness(0.94); }
+  .tree-node.active rect { stroke: #f59e0b; stroke-width: 3.5; filter: drop-shadow(0 0 6px rgba(245,158,11,0.55)); }
   .def-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin: 10px 0; }
   .def-card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 11px 13px; }
   .def-card b { display: block; color: var(--c-dark); margin-bottom: 4px; font-family: "Hind Siliguri", sans-serif; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 10px 0; }
-  .num-chip {
-    padding: 8px 13px; border-radius: 14px; border: 2px solid #cbd5e1; background: #fff;
-    color: var(--ink); font-weight: 700; font-size: 0.96rem; cursor: pointer; min-height: 0;
+  .token-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 10px; }
+  .tok-btn {
+    padding: 7px 14px; border-radius: 14px; border: 2px solid #cbd5e1; background: #fff;
+    color: var(--ink); font-weight: 700; font-size: 0.94rem; cursor: pointer; min-height: 40px;
     font-family: "Fredoka", "Noto Sans Bengali", sans-serif;
   }
-  .num-chip.rat { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-  .num-chip.irr { background: #fce7f3; border-color: #db2777; color: #831843; }
+  .tok-btn.on, .tok-btn.on:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .tok-btn.done, .tok-btn.done:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .nudge-row { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .nudge-btn { min-height: 36px; padding: 4px 12px; font-size: 0.88rem; }
+  .pred-btn { flex: 1; min-width: 210px; text-align: left; }
+  .pred-btn.chosen-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .pred-btn.chosen-bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 </style>
 </head>
 <body>
@@ -27,6 +33,14 @@
 <section>
   <span class="step-badge">🌍 পাতা ১ · শুরুতে ভাবো (বই পৃ. ১–২)</span>
   <h2>শূন্য, ভগ্নাংশ আর √2 কীভাবে এক বিশাল পরিবারে বসবাস করে?</h2>
+
+  <div class="coach">
+    <div class="coach-face">🔢</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> স্বাগতম! আজ আমরা বাস্তব সংখ্যার বিশাল পরিবার ঘুরে দেখব — সংখ্যারেখায় টেনে সংখ্যা বসাব, ফাঁদ-ভরা বাছাই খেলা খেলব, আর বোর্ড পরীক্ষার কমন প্রশ্নগুলো জিতে নেব!
+    </div>
+  </div>
+
   <p>প্রাচীন ভারতবর্ষের গণিতবিদগণ সর্বপ্রথম <b>শূন্য (0) ও দশভিত্তিক স্থানীয়মান</b> পদ্ধতির প্রচলন করেন। মধ্যযুগে মুসলিম গণিতবিদরা দশমিক ভগ্নাংশ ও বর্গমূল আকারে অমূলদ সংখ্যার প্রবর্তন করেন, আর গ্রিক গণিতবিদরা খ্রিস্টপূর্ব ৫০০ অব্দে জ্যামিতিক অঙ্কনে <span class="m">√<span class="rad">2</span></span>-এর প্রয়োজনীয়তা অনুভব করেন!</p>
 
   <div class="def-grid">
@@ -54,24 +68,64 @@
   </div>
 
   <div class="box info">
-    🤔 <b>আগে অনুমান করো:</b> <span class="frac"><i>√<span class="rad">27</span></i><u>√<span class="rad">48</span></u></span> সংখ্যাটি কি মূলদ নাকি অমূলদ? (বইয়ের অনুশীলনী ১৬-চ!)
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> <span class="frac"><i>√<span class="rad">27</span></i><u>√<span class="rad">48</span></u></span> সংখ্যাটি কি মূলদ নাকি অমূলদ? (বইয়ের অনুশীলনী ১৬-চ!)
     <div class="row" style="margin-top:8px">
-      <button id="hookA">মূলদ সংখ্যা! (কাটাকাটি করলে 3/4 হয়)</button>
-      <button id="hookB">অমূলদ সংখ্যা! (কারণ বর্গমূল চিহ্ন আছে)</button>
+      <button class="pred-btn" id="hookA">🟢 মূলদ সংখ্যা! (কাটাকাটি করলে 3/4 হয়)</button>
+      <button class="pred-btn" id="hookB">🟣 অমূলদ সংখ্যা! (কারণ বর্গমূল চিহ্ন আছে)</button>
     </div>
     <div class="box" id="hookOut" hidden style="margin-top:8px"></div>
   </div>
 </section>
 
 <section>
-  <span class="step-badge">🌳 পাতা ২ · ইন্টারেক্টিভ বাস্তব সংখ্যার মানচিত্র (বই পৃ. ৩)</span>
-  <h2>যেকোনো শাখায় ক্লিক করে তার সংজ্ঞা ও উদাহরণ দেখো!</h2>
-  <p>বইয়ের পৃষ্ঠা ৩-এর পুরো শ্রেণিবিন্যাস ছকটি এখানে জীবন্ত করে দেওয়া হয়েছে — প্রতিটি বাক্সে চাপ দিয়ে যাচাই করো:</p>
+  <span class="step-badge">🎯 পাতা ২ · সংখ্যারেখায় টেনে বসাও + বাস্তব সংখ্যার মানচিত্র (বই পৃ. ৩)</span>
+  <h2>সংখ্যারেখা জাম্পার: টেনে সঠিক ঠিকানায় বসাও!</h2>
+  <p>নিচে একটি সংখ্যা বেছে নাও, তারপর নীল বলটিকে <b>সংখ্যারেখায় টেনে (drag করে)</b> তার সঠিক অবস্থানে নিয়ে ছেড়ে দাও!</p>
+
+  <div id="nlMission"></div>
 
   <div class="lab-stage">
+    <div class="token-bar" id="tokBar">
+      <button class="tok-btn on" data-id="m1">১) −2.5 (ঋণাত্মক মূলদ)</button>
+      <button class="tok-btn" data-id="m2">২) √27/√48 (= 3/4)</button>
+      <button class="tok-btn" data-id="m3">৩) √2 (≈ 1.414 অমূলদ)</button>
+    </div>
+
+    <svg id="nlSvg" viewBox="0 0 640 165" aria-label="ইন্টারেক্টিভ সংখ্যারেখা">
+      <rect x="0" y="0" width="640" height="165" fill="#f8fafc" rx="14"/>
+      <!-- Main axis line -->
+      <line x1="36" y1="92" x2="604" y2="92" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="36,92 48,86 48,98" fill="#334155"/>
+      <polygon points="604,92 592,86 592,98" fill="#334155"/>
+      <!-- Tick marks generated by JS -->
+      <g id="nlTicks"></g>
+      <!-- Placed pins -->
+      <g id="nlPins"></g>
+      <!-- Draggable Jumper Orb -->
+      <g id="nlOrb" transform="translate(281,92)">
+        <circle r="24" fill="#2563eb" opacity="0.14"/>
+        <circle r="15" fill="#2563eb" stroke="#fff" stroke-width="3"/>
+        <text id="orbLabel" y="-23" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">−2.5</text>
+        <text id="orbVal" y="4" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">0.0</text>
+      </g>
+      <!-- Burst FX layer -->
+      <g id="nlFx"></g>
+      <text id="nlReadout" x="320" y="150" text-anchor="middle" fill="#475569" font-size="12.5" font-weight="700">👆 বলটিকে টেনে −2.5 এর ঘরে (অর্থাৎ −3 ও −2 এর ঠিক মাঝে) নিয়ে ছাড়ো!</text>
+    </svg>
+
+    <div class="nudge-row">
+      <button class="nudge-btn" id="nudgeL">◀ বামে সরাও</button>
+      <button class="nudge-btn fill" id="dropHereBtn">📍 এখানেই বসাও</button>
+      <button class="nudge-btn" id="nudgeR">ডানে সরাও ▶</button>
+    </div>
+    <div class="box" id="nlFb" hidden></div>
+  </div>
+
+  <h3>🌳 বাস্তব সংখ্যার পরিবার-বৃক্ষ (বই পৃ. ৩) — ক্লিক করে ঘুরে দেখো!</h3>
+  <div class="lab-stage">
+    <div style="text-align:center;margin-bottom:6px"><span class="stage-pill" id="treeCount">দেখা হয়েছে: ০ / ১১ শাখা</span></div>
     <svg id="treeSvg" viewBox="0 0 640 315" aria-label="বাস্তব সংখ্যার শ্রেণিবিন্যাস">
       <rect x="0" y="0" width="640" height="315" fill="#f8fafc" rx="14"/>
-      <!-- Connecting Lines -->
       <g stroke="#94a3b8" stroke-width="2.2" fill="none">
         <path d="M320,44 L320,58 L210,58 L210,74"/>
         <path d="M320,58 L530,58 L530,74"/>
@@ -85,7 +139,6 @@
         <path d="M530,108 L530,202"/>
       </g>
 
-      <!-- Nodes -->
       <g class="tree-node" data-k="real">
         <rect x="255" y="10" width="130" height="34" rx="10" fill="#1e293b"/>
         <text x="320" y="32" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">বাস্তব সংখ্যা (ℝ)</text>
@@ -107,7 +160,6 @@
         <text x="335" y="160" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">ভগ্নাংশ</text>
       </g>
 
-      <!-- Bottom Row -->
       <g class="tree-node" data-k="pos">
         <rect x="14" y="202" width="76" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
         <text x="52" y="222" text-anchor="middle" fill="#14532d" font-size="12" font-weight="800">ধনাত্মক</text>
@@ -138,7 +190,6 @@
         <text x="546" y="238" text-anchor="middle" fill="#be185d" font-size="10">√2 = 1.414213..., √3</text>
       </g>
 
-      <!-- Info bar -->
       <rect x="14" y="262" width="612" height="42" rx="10" fill="#0f172a"/>
       <text id="treeCap" x="320" y="288" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">👆 উপরের যেকোনো বাক্সে ক্লিক করে তার পরিচয় ও উদাহরণ জানো!</text>
     </svg>
@@ -146,17 +197,31 @@
 </section>
 
 <section>
-  <span class="step-badge">🔍 পাতা ৩ · অনুশীলনী ১৬ ও পৃষ্ঠা ৩-এর "কাজ" যাচাই ল্যাব</span>
-  <h2>কোনটি মূলদ আর কোনটি অমূলদ? ক্লিক করে পরীক্ষা করো!</h2>
-  <p>বইয়ের অনুশীলনী ১৬-এর সব ৮টি সংখ্যা ও পৃ. ৩-এর কাজের সংখ্যাগুলো এখানে আছে। প্রতিটি সংখ্যায় ক্লিক করে তার সঠিক পরিচয় ও কারণ দেখে নাও:</p>
+  <span class="step-badge">🎮 পাতা ৩ · অনুশীলনী ১৬ ও পৃষ্ঠা ৩-এর "কাজ" বাছাই খেলা</span>
+  <h2>ফাঁদ এড়িয়ে বাছাই করো: মূলদ নাকি অমূলদ?</h2>
+  <p>বইয়ের <b>অনুশীলনী ১৬</b> এবং <b>পৃষ্ঠা ৩-এর কাজের</b> সবচেয়ে ফাঁদ-ভরা ১০টি সংখ্যা এখানে দেওয়া হলো! প্রতিটি চিপ টেনে (অথবা চাপ দিয়ে) সঠিক ঝুড়িতে ফেলো — টানা ৩টি ঠিক করলে 🔥 স্ট্রিক পাবে!</p>
 
-  <div class="chip-row" id="numChips"></div>
-  <div class="box info" id="chipOut">👆 যেকোনো একটি সংখ্যায় চাপ দাও — তার পূর্ণ বিশ্লেষণ দেখাবে!</div>
+  <div id="sortGame1"></div>
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ৪ · হাতে-কলমে সমাধান</span>
-  <h2>মৌলিক, সহমৌলিক ও ভগ্নাংশ যাচাই</h2>
+  <span class="step-badge">🧮 পাতা ৪ · স্মৃতি-কার্ড + হাতে-কলমে সমাধান</span>
+  <h2>আগে মনে রাখার ছড়া ও ফ্লিপ-কার্ড, তারপর অঙ্ক!</h2>
+
+  <div class="mn">💡 ছড়া: “সসীম আর আবৃত্ত মূলদের ঘর — অনাবৃত্ত অসীম মানেই অমূলদের ঝড়!”</div>
+
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🕵️</span><b>√ চিহ্ন দেখলেই কি অমূলদ?</b><br><small>চাপ দিয়ে উত্তর দেখো</small></div>
+      <div class="back"><b>না! আগে সরল করো!</b><br><span class="m">√<span class="rad">9</span> = 3</span> এবং <span class="m">√<span class="rad">27</span>/√<span class="rad">48</span> = 3/4</span> — দুটোই <b>মূলদ</b>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">⚡</span><b>0 ও 1-এর গোপন পরিচয় কী?</b><br><small>চাপ দিয়ে উত্তর দেখো</small></div>
+      <div class="back"><b>0</b> ধনাত্মকও নয়, ঋণাত্মকও নয় — তবে পূর্ণ ও অঋণাত্মক। আর <b>1</b> মৌলিকও নয়, যৌগিকও নয়!</div>
+    </div>
+  </div>
+
+  <h3>✍️ মৌলিক, সহমৌলিক ও ভগ্নাংশ যাচাই</h3>
   <div id="solve1"></div>
 </section>
 
@@ -167,8 +232,10 @@
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: 1 কেন মৌলিক সংখ্যা নয়, আর বাস্তব সংখ্যার বাইরে কী আছে?</summary>
-    <p><b>১ কেন মৌলিক নয়?</b> পাটিগণিতের মৌলিক উপপাদ্য (Fundamental Theorem of Arithmetic) অনুযায়ী প্রতিটি যৌগিক সংখ্যাকে মৌলিক সংখ্যার <b>অনন্য (unique)</b> গুণফল আকারে লেখা যায় (যেমন 12 = 2×2×3)। যদি 1 মৌলিক হতো, তবে 12 = 1×2×2×3 = 1×1×2×2×3 অসংখ্যভাবে লেখা যেত! তাই মৌলিক সংখ্যার ঠিক দুটি ভিন্ন গুণনীয়ক (1 এবং নিজে) থাকতে হয়।</p>
-    <p><b>বাস্তব সংখ্যার বাইরে:</b> উচ্চ মাধ্যমিক গণিতে তুমি <span class="m">√<span class="rad">−1</span> = i</span> (কাল্পনিক একক) এবং <b>জটিল সংখ্যা (ℂ)</b> সম্পর্কে জানবে!</p>
+    <div class="bridge-body">
+      <p><b>১ কেন মৌলিক নয়?</b> পাটিগণিতের মৌলিক উপপাদ্য (Fundamental Theorem of Arithmetic) অনুযায়ী প্রতিটি যৌগিক সংখ্যাকে মৌলিক সংখ্যার <b>অনন্য (unique)</b> গুণফল আকারে লেখা যায় (যেমন 12 = 2×2×3)। যদি 1 মৌলিক হতো, তবে 12 = 1×2×2×3 = 1×1×2×2×3 অসংখ্যভাবে লেখা যেত! তাই মৌলিক সংখ্যার ঠিক দুটি ভিন্ন গুণনীয়ক (1 এবং নিজে) থাকতে হয়।</p>
+      <p><b>বাস্তব সংখ্যার বাইরে:</b> উচ্চ মাধ্যমিক গণিতে তুমি <span class="m">√<span class="rad">−1</span> = i</span> (কাল্পনিক একক) এবং <b>জটিল সংখ্যা (ℂ)</b> সম্পর্কে জানবে!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -179,23 +246,154 @@
       🌟 <b>আদর্শ উত্তর:</b> কেবল <b>পূর্ণবর্গ নয়</b> এমন স্বাভাবিক সংখ্যার বর্গমূল অমূলদ। কিন্তু <span class="m">√<span class="rad">9</span> = 3 = 3/1</span> এবং <span class="m">√<span class="rad">27</span>/√<span class="rad">48</span> = √<span class="rad">9/16</span> = 3/4</span> — এদের <span class="m">p/q</span> আকারে লেখা যায় বলে এরা <b>মূলদ সংখ্যা</b>!
     </div>
   </div>
+
+  <div class="coach">
+    <div class="coach-face">⚖️</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ২-এ আমরা অসমতার দাঁড়িপাল্লা উল্টে দেখব ঋণাত্মক সংখ্যা গুণ করলে কী হয়, আর <b>√2 অমূলদ</b> প্রমাণটা ধাপে ধাপে নিজে সাজিয়ে জিতে নেব!
+    </div>
+  </div>
 </section>
 
 </main>
 <script>
-L.init({ id: 'l1', title: 'বাস্তব সংখ্যার শ্রেণিবিন্যাস', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ১ (পৃ. ১–৩)', color: '#2563eb', maxStars: 4, next: 'lesson-02-laws-irrational-proofs.html' });
+L.init({ id: 'l1', title: 'বাস্তব সংখ্যার শ্রেণিবিন্যাস', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ১ (পৃ. ১–৩)', color: '#2563eb', maxStars: 5, next: 'lesson-02-laws-irrational-proofs.html' });
 
-/* Page 1 Hook */
-document.getElementById('hookA').onclick = () => {
-  L.win('hook1', 'সঠিক অনুমান!');
-  L.say(document.getElementById('hookOut'), '✅ দারুণ! √27/√48 = √(27/48) = √(9/16) = 3/4 — এটি একটি সাধারণ ভগ্নাংশ, তাই <b>মূলদ সংখ্যা</b>!', 'good');
-};
-document.getElementById('hookB').onclick = () => {
-  L.bad();
-  L.say(document.getElementById('hookOut'), '❌ ফাঁদে পা দিয়েছ! আগে লব ও হরকে 3 দিয়ে ভাগ করে দেখো: √27/√48 = √(9/16) = 3/4 — এটি মূলদ!', 'warn');
+/* Page 1: Locked Prediction Gate */
+let predDone = false;
+function answerPred(isRight) {
+  if (predDone) return;
+  predDone = true;
+  const a = document.getElementById('hookA'), b = document.getElementById('hookB');
+  a.disabled = true; b.disabled = true;
+  if (isRight) {
+    a.classList.add('chosen-ok');
+    L.good();
+    L.say(document.getElementById('hookOut'), '✅ দারুণ অনুমান! √27/√48 = √(27/48) = √(9/16) = 3/4 — এটি একটি সাধারণ ভগ্নাংশ, তাই <b>মূলদ সংখ্যা</b>! এবার পাতা ২-এ গিয়ে এটিকে সংখ্যারেখায় বসাও।', 'good');
+  } else {
+    b.classList.add('chosen-bad');
+    a.classList.add('chosen-ok');
+    L.bad();
+    L.say(document.getElementById('hookOut'), '❌ দারুণ ফাঁদ ছিল! √ চিহ্ন থাকলেই অমূলদ হয় না — আগে লব ও হরকে 3 দিয়ে কাটাকাটি করো: √(27/48) = √(9/16) = 3/4, তাই এটি <b>মূলদ সংখ্যা</b>!', 'warn');
+  }
+}
+document.getElementById('hookA').onclick = () => answerPred(true);
+document.getElementById('hookB').onclick = () => answerPred(false);
+
+/* Page 2: Draggable Number Line Jumper + L.mission */
+const NL_MIN = -3, NL_MAX = 4, NL_X0 = 54, NL_SPAN = 532; // x in [54, 586]
+const valToX = v => NL_X0 + ((v - NL_MIN) / (NL_MAX - NL_MIN)) * NL_SPAN;
+const xToVal = x => NL_MIN + ((x - NL_X0) / NL_SPAN) * (NL_MAX - NL_MIN);
+
+const nlSvg = document.getElementById('nlSvg');
+const nlTicks = document.getElementById('nlTicks');
+const nlPins = document.getElementById('nlPins');
+const nlOrb = document.getElementById('nlOrb');
+const nlFx = document.getElementById('nlFx');
+const nlReadout = document.getElementById('nlReadout');
+const nlFb = document.getElementById('nlFb');
+
+const svgNS = 'http://www.w3.org/2000/svg';
+for (let v = NL_MIN; v <= NL_MAX; v++) {
+  const x = valToX(v);
+  const ln = document.createElementNS(svgNS, 'line');
+  ln.setAttribute('x1', x); ln.setAttribute('y1', 83); ln.setAttribute('x2', x); ln.setAttribute('y2', 101);
+  ln.setAttribute('stroke', v === 0 ? '#2563eb' : '#475569');
+  ln.setAttribute('stroke-width', v === 0 ? '3' : '2');
+  const tx = document.createElementNS(svgNS, 'text');
+  tx.setAttribute('x', x); tx.setAttribute('y', 120); tx.setAttribute('text-anchor', 'middle');
+  tx.setAttribute('fill', v === 0 ? '#1d4ed8' : '#334155');
+  tx.setAttribute('font-size', '13'); tx.setAttribute('font-weight', '800');
+  tx.textContent = v < 0 ? '−' + Math.abs(v) : String(v);
+  nlTicks.append(ln, tx);
+  if (v < NL_MAX) {
+    const mx = valToX(v + 0.5);
+    const hl = document.createElementNS(svgNS, 'line');
+    hl.setAttribute('x1', mx); hl.setAttribute('y1', 88); hl.setAttribute('x2', mx); hl.setAttribute('y2', 96);
+    hl.setAttribute('stroke', '#94a3b8'); hl.setAttribute('stroke-width', '1.5');
+    nlTicks.append(hl);
+  }
+}
+
+const TARGETS = {
+  m1: { label: '−2.5', target: -2.5, tol: 0.28, color: '#dc2626', hint: '−3 ও −2 এর ঠিক মাঝখানে (−2.5) নিয়ে ছাড়ো!' },
+  m2: { label: '3/4', target: 0.75, tol: 0.25, color: '#16a34a', hint: '√27/√48 = 3/4 = 0.75 — অর্থাৎ 0 ও 1 এর মাঝে 1-এর কাছাকাছি!' },
+  m3: { label: '√2', target: 1.414, tol: 0.25, color: '#9333ea', hint: '√2 ≈ 1.414 — অর্থাৎ 1 ও 1.5 এর সামান্য বামে!' }
 };
 
-/* Page 2 Interactive Tree */
+const nlHud = L.mission(document.getElementById('nlMission'), [
+  { id: 'm1', text: 'ঋণাত্মক মূলদ <b>−2.5</b>-কে −3 ও −2 এর মাঝে বসাও' },
+  { id: 'm2', text: 'সরলীকৃত মূলদ <b>√27/√48 (= 0.75)</b>-কে 0 ও 1 এর মাঝে বসাও' },
+  { id: 'm3', text: 'অমূলদ <b>√2 (≈ 1.414)</b>-কে 1 ও 2 এর মাঝে ঠিক জায়গায় বসাও' }
+], 'mission1', 'সংখ্যারেখা জয়!');
+
+let activeMid = 'm1';
+let orbX = valToX(0);
+
+function setOrbX(x) {
+  orbX = L.clamp(x, NL_X0, NL_X0 + NL_SPAN);
+  const v = xToVal(orbX);
+  nlOrb.setAttribute('transform', `translate(${orbX.toFixed(1)},92)`);
+  document.getElementById('orbVal').textContent = (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+}
+
+function selectToken(mid) {
+  activeMid = mid;
+  const t = TARGETS[mid];
+  document.querySelectorAll('#tokBar .tok-btn').forEach(b => b.classList.toggle('on', b.dataset.id === mid));
+  document.getElementById('orbLabel').textContent = t.label;
+  nlReadout.textContent = `👆 বলটিকে টেনে ${t.label} এর ঘরে নিয়ে ছাড়ো (${t.hint})`;
+  setOrbX(valToX(0));
+}
+
+function addPin(mid) {
+  if (nlPins.querySelector(`[data-pin="${mid}"]`)) return;
+  const t = TARGETS[mid], px = valToX(t.target);
+  const g = document.createElementNS(svgNS, 'g');
+  g.setAttribute('data-pin', mid);
+  g.innerHTML = `<circle cx="${px.toFixed(1)}" cy="92" r="8" fill="${t.color}" stroke="#fff" stroke-width="2"/><text x="${px.toFixed(1)}" y="74" text-anchor="middle" fill="${t.color}" font-size="11.5" font-weight="800">✓ ${t.label}</text>`;
+  nlPins.append(g);
+}
+
+function checkDrop() {
+  const t = TARGETS[activeMid];
+  const v = xToVal(orbX);
+  if (Math.abs(v - t.target) <= t.tol) {
+    const snapX = valToX(t.target);
+    setOrbX(snapX);
+    addPin(activeMid);
+    const btn = document.querySelector(`#tokBar .tok-btn[data-id="${activeMid}"]`);
+    if (btn) btn.classList.add('done');
+    if (L.M) L.M.burst(nlFx, snapX, 92, { count: 14, colors: [t.color, '#f59e0b', '#38bdf8'] });
+    const newly = nlHud.complete(activeMid);
+    L.say(nlFb, `✅ দারুণ! <b>${t.label}</b> ঠিক ${t.target} অবস্থানে বসেছে!` + (nlHud.count() < 3 ? ' এবার উপরের পরের সংখ্যাটি বেছে নাও।' : ' 🏆 সব ৩টি সংখ্যা সংখ্যারেখায় বসানো সম্পন্ন!'), 'good');
+    if (newly) {
+      const nextId = ['m1', 'm2', 'm3'].find(id => !nlHud.isDone(id));
+      if (nextId) setTimeout(() => selectToken(nextId), 650);
+    }
+  } else {
+    L.bad();
+    const dir = v < t.target ? 'ডানে (আরও বড় মানের দিকে)' : 'বামে (আরও ছোট মানের দিকে)';
+    L.say(nlFb, `❌ এখন বলটি আছে <b>${v.toFixed(2)}</b>-এ — আরেকটু <b>${dir}</b> সরাও! 💡 ${t.hint}`, 'warn');
+  }
+}
+
+L.drag(nlOrb, nlSvg, {
+  start() { L.pop(); nlOrb.style.cursor = 'grabbing'; },
+  move(p) { setOrbX(p.x); },
+  end() { nlOrb.style.cursor = 'grab'; checkDrop(); },
+  cancel() { nlOrb.style.cursor = 'grab'; }
+});
+
+document.querySelectorAll('#tokBar .tok-btn').forEach(b => {
+  b.onclick = () => { L.pop(); selectToken(b.dataset.id); nlFb.hidden = true; };
+});
+document.getElementById('nudgeL').onclick = () => { L.pop(); setOrbX(valToX(xToVal(orbX) - 0.25)); };
+document.getElementById('nudgeR').onclick = () => { L.pop(); setOrbX(valToX(xToVal(orbX) + 0.25)); };
+document.getElementById('dropHereBtn').onclick = () => checkDrop();
+selectToken('m1');
+
+/* Page 2B: Interactive Real Number Tree */
 const treeInfo = {
   real: 'বাস্তব সংখ্যা (ℝ): সকল মূলদ এবং অমূলদ সংখ্যা নিয়ে বাস্তব সংখ্যা গঠিত।',
   rat: 'মূলদ সংখ্যা (ℚ): p/q আকারে লেখা যায় (p, q ∈ ℤ, q ≠ 0)। যেমন: 3, 11/2, 0.3̇, 5.6̇39̇।',
@@ -209,56 +407,51 @@ const treeInfo = {
   dec: 'মূলদ দশমিক: সসীম দশমিক (1.1234) এবং অসীম আবৃত্ত দশমিক (0.32̇3̇, 0.4̇) — দুটোই মূলদ!',
   nonrep: 'অসীম অনাবৃত্ত দশমিক: দশমিকের পর অঙ্ক শেষ হয় না এবং পুনরাবৃত্তিও হয় না (√2, √13) — এরা অমূলদ!'
 };
-let seenNodes = new Set();
+const seenNodes = new Set();
 document.querySelectorAll('.tree-node').forEach(node => {
   node.onclick = () => {
     L.pop();
+    document.querySelectorAll('.tree-node').forEach(n => n.classList.remove('active'));
+    node.classList.add('active');
     const k = node.dataset.k;
     document.getElementById('treeCap').textContent = treeInfo[k];
     seenNodes.add(k);
-    if (seenNodes.size === 5) L.star('tree', 'সংখ্যার মানচিত্র ঘুরে দেখেছ!');
+    const pill = document.getElementById('treeCount');
+    pill.textContent = `দেখা হয়েছে: ${L.BN(seenNodes.size)} / ১১ শাখা`;
+    if (seenNodes.size === 11) { pill.classList.add('done'); L.good(); }
   };
 });
 
-/* Page 3 Number Inspector (Ex 16 + p.3 work) */
-const NUMS = [
-  ['0.<span class="rep">4</span>', 'rat', 'মূলদ — অসীম আবৃত্ত দশমিক (= 4/9)। অনুশীলনী ১৬(ক)'],
-  ['√<span class="rad">9</span>', 'rat', 'মূলদ — √9 = 3 = 3/1, পূর্ণসংখ্যা। অনুশীলনী ১৬(খ)'],
-  ['√<span class="rad">11</span>', 'irr', 'অমূলদ — 11 পূর্ণবর্গ নয়, তাই √11 অমূলদ। অনুশীলনী ১৬(গ)'],
-  ['<span class="frac"><i>√<span class="rad">6</span></i><u>3</u></span>', 'irr', 'অমূলদ — √6 অমূলদ ও 3 অশূন্য মূলদ, তাই ভাগফল অমূলদ। অনুশীলনী ১৬(ঘ)'],
-  ['<span class="frac"><i>√<span class="rad">8</span></i><u>√<span class="rad">7</span></u></span>', 'irr', 'অমূলদ — √(8/7) পূর্ণবর্গ ভগ্নাংশ নয়। অনুশীলনী ১৬(ঙ)'],
-  ['<span class="frac"><i>√<span class="rad">27</span></i><u>√<span class="rad">48</span></u></span>', 'rat', 'মূলদ — √(27/48) = √(9/16) = 3/4! অনুশীলনী ১৬(চ)'],
-  ['<span class="frac"><i>2/3</i><u>3/7</u></span>', 'rat', 'মূলদ — (2/3) × (7/3) = 14/9, যা p/q আকারের! অনুশীলনী ১৬(ছ)'],
-  ['5.<span class="rep">6</span>3<span class="rep">9</span>', 'rat', 'মূলদ — আবৃত্ত দশমিক ভগ্নাংশ সর্বদা মূলদ। অনুশীলনী ১৬(জ)'],
-  ['−7', 'rat', 'মূলদ — ঋণাত্মক পূর্ণসংখ্যা (−7/1)। পৃ. ৩ কাজ'],
-  ['√<span class="rad">13</span>', 'irr', 'অমূলদ — 13 পূর্ণবর্গ নয়। পৃ. ৩ কাজ'],
-  ['0', 'rat', 'মূলদ — শূন্য একটি পূর্ণসংখ্যা (0/1) ও অঋণাত্মক সংখ্যা। পৃ. ৩ কাজ'],
-  ['1.1234', 'rat', 'মূলদ — সসীম দশমিক ভগ্নাংশ (= 11234/10000)। পৃ. ৩ কাজ']
-];
-const chipBox = document.getElementById('numChips');
-let checkedChips = new Set();
-NUMS.forEach(([html, cls, exp], idx) => {
-  const b = document.createElement('button');
-  b.className = 'num-chip';
-  b.innerHTML = html;
-  b.onclick = () => {
-    L.pop();
-    b.classList.add(cls);
-    L.say(document.getElementById('chipOut'), (cls === 'rat' ? '✅ ' : '🟣 ') + exp, cls === 'rat' ? 'good' : 'info');
-    checkedChips.add(idx);
-    if (checkedChips.size === 6) L.star('chips', 'সংখ্যা শনাক্তকরণে পাকা!');
-  };
-  chipBox.append(b);
+/* Page 3: Tactile Rational vs Irrational Sorter (Ex 16 + p.3 work) */
+L.sort(document.getElementById('sortGame1'), {
+  buckets: [
+    ['rat', '🟢 মূলদ সংখ্যা (ℚ)<br><small>p/q আকারে লেখা যায়</small>', '#16a34a'],
+    ['irr', '🟣 অমূলদ সংখ্যা<br><small>p/q আকারে লেখা যায় না</small>', '#db2777']
+  ],
+  items: [
+    ['0.<span class="rep">4</span>', 'rat', '0.4̇ = 4/9 — আবৃত্ত দশমিক সর্বদা মূলদ! (অনু. ১৬-ক)', 'আবৃত্ত (পৌনঃপুনিক) দশমিককে ভগ্নাংশে লেখা যায়।'],
+    ['√<span class="rad">9</span>', 'rat', '√9 = 3 = 3/1 — পূর্ণসংখ্যা মানেই মূলদ! (অনু. ১৬-খ)', '9 একটি পূর্ণবর্গ সংখ্যা, এর বর্গমূল কত?'],
+    ['√<span class="rad">11</span>', 'irr', '11 পূর্ণবর্গ নয়, তাই √11 অমূলদ! (অনু. ১৬-গ)', '11 কি কোনো পূর্ণসংখ্যার বর্গ?'],
+    ['√<span class="rad">6</span> / 3', 'irr', '√6 অমূলদ ও 3 অশূন্য মূলদ — ভাগফল অমূলদ! (অনু. ১৬-ঘ)', '√6 সরল করা যায় কি?'],
+    ['√<span class="rad">8</span> / √<span class="rad">7</span>', 'irr', '√(8/7) পূর্ণবর্গ ভগ্নাংশ নয়, তাই অমূলদ! (অনু. ১৬-ঙ)', '8 ও 7-কে কাটাকাটি করে পূর্ণবর্গ পাওয়া যায় না।'],
+    ['√<span class="rad">27</span> / √<span class="rad">48</span>', 'rat', '√(27/48) = √(9/16) = 3/4 — ফাঁদ জিতেছ! (অনু. ১৬-চ)', 'আগে লব ও হরকে 3 দিয়ে ভাগ করে দেখো!'],
+    ['(2/3) ÷ (3/7)', 'rat', '(2/3) × (7/3) = 14/9 — সাধারণ ভগ্নাংশ, তাই মূলদ! (অনু. ১৬-ছ)', 'ভগ্নাংশের ভাগফল একটি p/q ভগ্নাংশ।'],
+    ['5.<span class="rep">6</span>3<span class="rep">9</span>', 'rat', 'আবৃত্ত দশমিক ভগ্নাংশ সর্বদা মূলদ! (অনু. ১৬-জ)', 'পৌনঃপুনিক চিহ্ন থাকলে তা আবৃত্ত দশমিক।'],
+    ['√<span class="rad">13</span>', 'irr', '13 পূর্ণবর্গ নয়, তাই √13 অমূলদ! (পৃ. ৩ কাজ)', '13-এর বর্গমূল অসীম অনাবৃত্ত দশমিক।'],
+    ['0 এবং −7', 'rat', '0 (= 0/1) এবং −7 (= −7/1) উভয়ই পূর্ণসংখ্যা, তাই মূলদ! (পৃ. ৩ কাজ)', 'যেকোনো পূর্ণসংখ্যার নিচে 1 বসানো যায়।']
+  ],
+  key: 'sort1',
+  starLabel: 'মূলদ-অমূলদ বাছাই জয়!'
 });
 
-/* Page 4 Solve */
+/* Page 4: Solve */
 L.solve(document.getElementById('solve1'), [
-  { q: '1 থেকে 10 পর্যন্ত মৌলিক সংখ্যা কয়টি? (অনুশীলনী ১-এর প্রশ্ন ৩)', ans: 4, work: 'মৌলিক সংখ্যাগুলো হলো 2, 3, 5 এবং 7 — মোট ৪টি! (মনে রেখো 1 মৌলিক নয়!)' , hint: '1 মৌলিক নয় — 2, 3, 5, 7 গুনে দেখো!' },
+  { q: '1 থেকে 10 পর্যন্ত মৌলিক সংখ্যা কয়টি? (অনুশীলনী ১-এর প্রশ্ন ৩)', ans: 4, work: 'মৌলিক সংখ্যাগুলো হলো 2, 3, 5 এবং 7 — মোট ৪টি! (মনে রেখো 1 মৌলিক নয়!)', hint: '1 মৌলিক নয় — 2, 3, 5, 7 গুনে দেখো!' },
   { q: '6 এবং 35-এর গ.সা.গু. কত? (এরা কি সহমৌলিক?)', ans: 1, work: '6 = 2×3 এবং 35 = 5×7; এদের সাধারণ গুণনীয়ক কেবল 1, তাই এরা সহমৌলিক।', hint: '6 ও 35-এর মধ্যে 1 ছাড়া কোনো সাধারণ উৎপাদক নেই।' },
   { q: '∛(8/27) সরল করলে একটি সাধারণ ভগ্নাংশ হয় — এর লব কত?', ans: 2, work: '8 = 2³ এবং 27 = 3³, তাই ∛(8/27) = 2/3 (মূলদ সংখ্যা)।', hint: 'কোন সংখ্যার ঘন (cube) 8?' }
 ], 'solve1', 'হাতে-কলমে গণিত!');
 
-/* Page 5 Quiz */
+/* Page 5: Quiz */
 L.quiz(document.getElementById('q1'), [
   [
     'নিচের কোনটি অমূলদ সংখ্যা? (অনুশীলনী ১-এর প্রশ্ন ১)',

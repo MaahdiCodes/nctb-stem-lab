@@ -32,7 +32,7 @@ const VALID_L_API = new Set([
   'tone', 'good', 'bad', 'pop', 'fanfare', 'confetti', 'win', 'star',
   'showToast', 'say', 'shake', 'shuffle', 'clamp', 'visible', 'draggable',
   'drag', 'svgPt', 'quiz', 'sort', 'order', 'match', 'steps', 'bars',
-  'balancer', 'cell', 'solve', 'rapidCheck', '$', 'h', 'M'
+  'balancer', 'cell', 'solve', 'rapidCheck', 'mission', '$', 'h', 'M'
 ]);
 
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.html')).sort();

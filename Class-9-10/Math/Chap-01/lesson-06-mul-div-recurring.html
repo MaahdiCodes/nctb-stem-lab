@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1250,13 +1310,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1809,21 +1873,74 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
   .ctrl-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
-  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 40px; }
   .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #fef3c7; border-color: #d97706; color: #78350f; }
   .pipe {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0;
   }
   .pipe-step {
     background: #fff; border: 2px solid #fde68a; border-radius: 16px; padding: 12px; text-align: center;
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
   }
+  .pipe-step.lit { border-color: #d97706; background: #fffbeb; transform: translateY(-2px); }
   .pipe-step small { display: block; color: #92400e; font-weight: 700; margin-bottom: 6px; font-family: "Hind Siliguri", sans-serif; }
   .pipe-step .val { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .pred-btn { flex: 1; min-width: 205px; text-align: left; }
+  .pred-btn.chosen-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .pred-btn.chosen-bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 </style>
 </head>
 <body>
@@ -1832,7 +1949,26 @@ const L = (() => {
 <section>
   <span class="step-badge">✖️➗ পাতা ১ · ৩-ধাপের গুণ-ভাগ পাইপলাইন (উদাহরণ ১৪–১৯, পৃ. ১৪–১৬)</span>
   <h2>আবৃত্ত দশমিকের গুণ বা ভাগ করতে কখনো সরাসরি গুণ করবে না!</h2>
-  <p>সরাসরি অনন্ত অঙ্ক গুণ করা অসম্ভব! তাই সোনালি ৩-ধাপের নিয়ম হলো: <b>(১) সাধারণ ভগ্নাংশে রূপান্তর → (২) ভগ্নাংশের গুণ/ভাগ ও কাটাকাটি → (৩) আবার দশমিকে প্রকাশ!</b> নিচের যেকোনো উদাহরণে ক্লিক করে পুরো পাইপলাইন দেখো:</p>
+
+  <div class="coach">
+    <div class="coach-face">✖️</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> অসীম অঙ্ক সরাসরি গুণ করলে শেষ হবে না! তাই আমরা ৩-ধাপের ফ্যাক্টরি পাইপলাইন চালাব — আর দেখব দুটি আবৃত্ত দশমিকের গুণফল কীভাবে চমকে দিয়ে <b>পূর্ণসংখ্যা</b> বা <b>সসীম দশমিক</b> হয়ে যায়!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (চ্যালেঞ্জ গেট):</b> <span class="m">0.<span class="rep">3</span> × 0.<span class="rep">6</span></span>-এর সঠিক মান কোনটি? (অনুশীলনী ১৩-ক!)
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p6A">✅ 2/9 = 0.2̇ (ভগ্নাংশে নিয়ে 1/3 × 2/3)</button>
+      <button class="pred-btn" id="p6B">❌ 0.18 (কারণ 3 × 6 = 18)</button>
+    </div>
+    <div class="box" id="p6Out" hidden style="margin-top:8px"></div>
+  </div>
+
+  <p>সোনালি ৩-ধাপের নিয়ম: <b>(১) সাধারণ ভগ্নাংশে রূপান্তর → (২) ভগ্নাংশের গুণ/ভাগ ও কাটাকাটি → (৩) আবার দশমিকে প্রকাশ!</b> নিচের পাইপলাইনে ৩ ধরনের ফলাফল চালিয়ে মিশন পূরণ করো:</p>
+
+  <div id="pipeMission"></div>
 
   <div class="lab-stage">
     <div class="ctrl-row" id="pipeBtns">
@@ -1842,12 +1978,38 @@ const L = (() => {
       <button class="pill-btn" data-i="3">উদা. ১৭: 7.3̇2̇ ÷ 0.27̇</button>
       <button class="pill-btn" data-i="4">উদা. ১৯: 9.45 ÷ 2.86̇3̇</button>
       <button class="pill-btn" data-i="5">অনু. ১৪(ক): 0.3̇ ÷ 0.6̇</button>
+      <button class="pill-btn" id="slowPipeBtn">🐢 ধীরগতিতে</button>
     </div>
 
+    <svg id="pipeSvg" viewBox="0 0 600 120" aria-label="৩-ধাপের গুণ-ভাগ পাইপলাইন">
+      <rect x="0" y="0" width="600" height="120" fill="#fffbeb" rx="12"/>
+      <!-- Conveyor arrows -->
+      <line x1="175" y1="62" x2="225" y2="62" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/>
+      <line x1="375" y1="62" x2="425" y2="62" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/>
+      <!-- Stage boxes -->
+      <rect x="20" y="28" width="155" height="68" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="2.2"/>
+      <text x="97" y="50" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="800">১. ভগ্নাংশে নাও</text>
+      <text id="s1Txt" x="97" y="76" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="800">13/3 , 52/9</text>
+
+      <rect x="225" y="28" width="150" height="68" rx="12" fill="#fff" stroke="#0284c7" stroke-width="2.2"/>
+      <text x="300" y="50" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="800">২. কাটাকাটি</text>
+      <text id="s2Txt" x="300" y="76" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="800">676 / 27</text>
+
+      <rect x="425" y="28" width="155" height="68" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.4"/>
+      <text x="502" y="50" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="800">৩. ফলাফল</text>
+      <text id="s3Txt" x="502" y="76" text-anchor="middle" fill="#14532d" font-size="13.5" font-weight="800">25.0̇37̇</text>
+
+      <g id="pipeTrail"></g>
+      <g id="pipeOrb" transform="translate(97,62)">
+        <circle r="11" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+      </g>
+      <g id="pipeFx"></g>
+    </svg>
+
     <div class="pipe">
-      <div class="pipe-step"><small>ধাপ ১: সাধারণ ভগ্নাংশে নাও</small><div class="val" id="p1"></div></div>
-      <div class="pipe-step"><small>ধাপ ২: গুণ/ভাগ ও কাটাকাটি</small><div class="val" id="p2"></div></div>
-      <div class="pipe-step" style="background:#f0fdf4;border-color:#86efac"><small style="color:#166534">ধাপ ৩: দশমিকে ফলাফল</small><div class="val" id="p3" style="color:#166534"></div></div>
+      <div class="pipe-step" id="card1"><small>ধাপ ১: সাধারণ ভগ্নাংশে নাও</small><div class="val" id="p1"></div></div>
+      <div class="pipe-step" id="card2"><small>ধাপ ২: গুণ/ভাগ ও কাটাকাটি</small><div class="val" id="p2"></div></div>
+      <div class="pipe-step" id="card3" style="background:#f0fdf4;border-color:#86efac"><small style="color:#166534">ধাপ ৩: দশমিকে ফলাফল</small><div class="val" id="p3" style="color:#166534"></div></div>
     </div>
     <div id="pNote" class="box info"></div>
   </div>
@@ -1858,8 +2020,24 @@ const L = (() => {
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ২ · হাতে-কলমে সমাধান (অনুশীলনী ১৩ ও ১৪)</span>
-  <h2>ভগ্নাংশে নিয়ে নিজে গুণ ও ভাগ করো</h2>
+  <span class="step-badge">🎮 পাতা ২ · ধাপ সাজানো খেলা + স্মৃতি-কার্ড + হাতে-কলমে সমাধান</span>
+  <h2>2.4̇ ÷ 0.8̇ হিসাবের ৪টি ধাপ সঠিক ক্রমে সাজাও!</h2>
+  <div id="order6"></div>
+
+  <div class="mn" style="margin-top:14px">💡 ছড়া: “গুণ-ভাগে আগে ভগ্নাংশ বানাও — কাটাকাটি করে শেষে দশমিক সাজাও!”</div>
+
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🔄</span><b>ভাগ চিহ্ন (÷) থাকলে ধাপ ২-এ কী করবে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">দ্বিতীয় ভগ্নাংশটিকে <b>উল্টে দিয়ে গুণ (×)</b> করবে! যেমন <span class="m">(22/9) ÷ (8/9) = (22/9) × (9/8)</span>!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">⚡</span><b>0.6̇ ÷ 0.9̇ এক সেকেন্ডে কত?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back"><span class="m">0.<span class="rep">9</span> = 1</span>! তাই <span class="m">0.<span class="rep">6</span> ÷ 1 = 0.<span class="rep">6</span> (= 2/3)</span> — কোনো গুণ-ভাগ ছাড়াই উত্তর!</div>
+    </div>
+  </div>
+
+  <h3>✍️ ভগ্নাংশে নিয়ে নিজে গুণ ও ভাগ করো (অনুশীলনী ১৩ ও ১৪)</h3>
   <div id="solve6"></div>
 </section>
 
@@ -1870,7 +2048,9 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মূলদ সংখ্যার আবদ্ধতা (Closure of ℚ)</summary>
-    <p>প্রতিটি আবৃত্ত দশমিক একটি মূলদ সংখ্যা (<span class="m">p/q</span>)। গণিতে মূলদ সংখ্যার সেট <b>ℚ</b> যোগ, বিয়োগ, গুণ এবং অশূন্য সংখ্যা দ্বারা ভাগের অধীনে <b>আবদ্ধ (closed)</b> — অর্থাৎ দুটি মূলদ সংখ্যার গুণফল বা ভাগফল সর্বদাই মূলদ (পূর্ণসংখ্যা, সসীম দশমিক অথবা আবৃত্ত দশমিক) হবে; কখনোই অমূলদ হতে পারবে না!</p>
+    <div class="bridge-body">
+      <p>প্রতিটি আবৃত্ত দশমিক একটি মূলদ সংখ্যা (<span class="m">p/q</span>)। গণিতে মূলদ সংখ্যার সেট <b>ℚ</b> যোগ, বিয়োগ, গুণ এবং অশূন্য সংখ্যা দ্বারা ভাগের অধীনে <b>আবদ্ধ (closed)</b> — অর্থাৎ দুটি মূলদ সংখ্যার গুণফল বা ভাগফল সর্বদাই মূলদ (পূর্ণসংখ্যা, সসীম দশমিক অথবা আবৃত্ত দশমিক) হবে; কখনোই অমূলদ হতে পারবে না!</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -1881,40 +2061,122 @@ const L = (() => {
       🌟 <b>আদর্শ উত্তর:</b> অনুশীলনী ১৩(খ) দেখো: <span class="m">2.<span class="rep">4</span> × 0.<span class="rep">8</span><span class="rep">1</span> = (22/9) × (81/99) = (22/9) × (9/11) = <b>2</b></span>! আবার <span class="m">0.<span class="rep">3</span> ÷ 0.<span class="rep">6</span> = (3/9) ÷ (6/9) = 1/2 = <b>0.5</b></span>। তাই গুণফল বা ভাগফল পূর্ণসংখ্যা বা সসীম দশমিকও হতে পারে!
     </div>
   </div>
+
+  <div class="coach">
+    <div class="coach-face">🔬</div>
+    <div class="coach-body">
+      <b>পরের পাঠের ঝলক:</b> পাঠ ৭-এ আমরা অণুবীক্ষণ লেন্স টেনে <b>√10, √13, √29</b> কোন দুই পূর্ণসংখ্যার মাঝে আছে তা ধরব, আর মান বনাম আসন্ন মানের সূক্ষ্ম পার্থক্য চিরতরে পাকা করব!
+    </div>
+  </div>
 </section>
 
 </main>
 <script>
-L.init({ id: 'l6', title: 'আবৃত্ত দশমিকের গুণ ও ভাগ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৬ (পৃ. ১৪–১৬)', color: '#d97706', maxStars: 3, next: 'lesson-07-sqrt-approx.html' });
+L.init({ id: 'l6', title: 'আবৃত্ত দশমিকের গুণ ও ভাগ', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৬ (পৃ. ১৪–১৬)', color: '#d97706', maxStars: 5, next: 'lesson-07-sqrt-approx.html' });
+
+/* Page 1: Locked Prediction Gate */
+let p6Done = false;
+function ansP6(ok) {
+  if (p6Done) return;
+  p6Done = true;
+  const a = document.getElementById('p6A'), b = document.getElementById('p6B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p6Out'), '✅ দারুণ! 0.3̇ = 3/9 = 1/3 এবং 0.6̇ = 6/9 = 2/3 ⇒ গুণফল = <b>2/9 = 0.2̇</b> (= 0.222...)!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p6Out'), '❌ সরাসরি 0.3 × 0.6 = 0.18 করলে অসীম 3 ও 6 বাদ পড়ে যায়! সঠিক পথ: (1/3) × (2/3) = <b>2/9 = 0.2̇</b>!', 'warn');
+  }
+}
+document.getElementById('p6A').onclick = () => ansP6(true);
+document.getElementById('p6B').onclick = () => ansP6(false);
+
+/* Page 1: 3-Stage Animated Pipeline + L.mission + Slow-Mo */
+const pipeHud = L.mission(document.getElementById('pipeMission'), [
+  { id: 'rec', text: 'এমন একটি গুণ/ভাগ চালাও যার ফলাফল <b>আবৃত্ত দশমিক</b> (যেমন উদা. ১৪ বা ১৭)' },
+  { id: 'int', text: 'অনু. ১৩(খ) চালিয়ে দেখো দুটি আবৃত্ত দশমিকের গুণফল <b>পূর্ণসংখ্যা 2</b> হয়!' },
+  { id: 'fin', text: 'এমন একটি ভাগ চালাও যার ফলাফল <b>সসীম দশমিক</b> (উদা. ১৯ বা অনু. ১৪-ক)' }
+], 'mission6', 'পাইপলাইন জয়!');
 
 const PIPES = [
-  ['4.3̇ = 39/9 = 13/3<br>5.7̇ = 52/9', '(13/3) × (52/9) = 676/27', '25.<span class="rep">0</span>3<span class="rep">7</span>', 'উদাহরণ ১৪: 676 ÷ 27 = 25.037037... = 25.0̇37̇।'],
-  ['0.28̇ = 26/90 = 13/45<br>42.1̇8̇ = 4176/99 = 464/11', '(13/45) × (464/11) = 6032/495', '12.1<span class="rep">8</span><span class="rep">5</span>', 'উদাহরণ ১৫ ও অনুশীলনী ১৩(ঘ): উভয়ই সমান! 6032 ÷ 495 = 12.18585...।'],
-  ['2.4̇ = 22/9<br>0.8̇1̇ = 81/99 = 9/11', '(22/9) × (9/11) = 2', '<b>2</b> (পূর্ণসংখ্যা!)', 'অনুশীলনী ১৩(খ): দেখো! দুটি আবৃত্ত দশমিকের গুণফল একেবারে নিখুঁত পূর্ণসংখ্যা 2!'],
-  ['7.3̇2̇ = 725/99<br>0.27̇ = 25/90 = 5/18', '(725/99) × (18/5) = 290/11', '26.<span class="rep">3</span><span class="rep">6</span>', 'উদাহরণ ১৭: ভাগকে উল্টে গুণ করে কাটাকাটি করলে সহজেই 290/11 পাওয়া যায়।'],
-  ['9.45 = 945/100<br>2.86̇3̇ = 2835/990', '(945/100) × (990/2835) = 33/10', '<b>3.3</b> (সসীম!)', 'উদাহরণ ১৯: 945 × 3 = 2835! কাটাকাটি করে ভাগফল সসীম দশমিক 3.3!'],
-  ['0.3̇ = 3/9 = 1/3<br>0.6̇ = 6/9 = 2/3', '(1/3) ÷ (2/3) = 1/2', '<b>0.5</b> (সসীম!)', 'অনুশীলনী ১৪(ক): হর দুটোই 9 হওয়ায় সরাসরি 3/6 = 1/2 = 0.5!']
+  { mid: 'rec', s1: '13/3 , 52/9', s2: '676 / 27', s3: '25.0̇37̇', p1: '4.3̇ = 39/9 = 13/3<br>5.7̇ = 52/9', p2: '(13/3) × (52/9) = 676/27', p3: '25.<span class="rep">0</span>3<span class="rep">7</span>', note: 'উদাহরণ ১৪: 676 ÷ 27 = 25.037037... = 25.0̇37̇।' },
+  { mid: 'rec', s1: '13/45 , 464/11', s2: '6032 / 495', s3: '12.18̇5̇', p1: '0.28̇ = 26/90 = 13/45<br>42.1̇8̇ = 4176/99 = 464/11', p2: '(13/45) × (464/11) = 6032/495', p3: '12.1<span class="rep">8</span><span class="rep">5</span>', note: 'উদাহরণ ১৫ ও অনুশীলনী ১৩(ঘ): উভয়ই সমান! 6032 ÷ 495 = 12.18585...।' },
+  { mid: 'int', s1: '22/9 , 9/11', s2: '(22×9)/(9×11)', s3: '2 (পূর্ণ!)', p1: '2.4̇ = 22/9<br>0.8̇1̇ = 81/99 = 9/11', p2: '(22/9) × (9/11) = 2', p3: '<b>2</b> (পূর্ণসংখ্যা!)', note: 'অনুশীলনী ১৩(খ): দেখো! দুটি আবৃত্ত দশমিকের গুণফল একেবারে নিখুঁত পূর্ণসংখ্যা 2!' },
+  { mid: 'rec', s1: '725/99 , 5/18', s2: '(725/99)×(18/5)', s3: '26.3̇6̇', p1: '7.3̇2̇ = 725/99<br>0.27̇ = 25/90 = 5/18', p2: '(725/99) × (18/5) = 290/11', p3: '26.<span class="rep">3</span><span class="rep">6</span>', note: 'উদাহরণ ১৭: ভাগকে উল্টে গুণ করে কাটাকাটি করলে সহজেই 290/11 পাওয়া যায়।' },
+  { mid: 'fin', s1: '945/100 , 2835/990', s2: '33 / 10', s3: '3.3 (সসীম!)', p1: '9.45 = 945/100<br>2.86̇3̇ = 2835/990', p2: '(945/100) × (990/2835) = 33/10', p3: '<b>3.3</b> (সসীম!)', note: 'উদাহরণ ১৯: 945 × 3 = 2835! কাটাকাটি করে ভাগফল সসীম দশমিক 3.3!' },
+  { mid: 'fin', s1: '1/3 , 2/3', s2: '(1/3) × (3/2)', s3: '0.5 (সসীম!)', p1: '0.3̇ = 3/9 = 1/3<br>0.6̇ = 6/9 = 2/3', p2: '(1/3) ÷ (2/3) = 1/2', p3: '<b>0.5</b> (সসীম!)', note: 'অনুশীলনী ১৪(ক): হর দুটোই 9 হওয়ায় সরাসরি 3/6 = 1/2 = 0.5!' }
 ];
-let seenPipe = new Set([0]);
-function showPipe(i) {
-  document.getElementById('p1').innerHTML = PIPES[i][0];
-  document.getElementById('p2').innerHTML = PIPES[i][1];
-  document.getElementById('p3').innerHTML = PIPES[i][2];
-  document.getElementById('pNote').innerHTML = '💡 ' + PIPES[i][3];
+
+let isSlowPipe = false;
+const pipeChoreo = L.M ? L.M.choreo(() => isSlowPipe) : null;
+const pipeOrb = document.getElementById('pipeOrb');
+const pipeTrail = document.getElementById('pipeTrail');
+const pipeFx = document.getElementById('pipeFx');
+
+function showPipe(i, fromClick) {
+  const p = PIPES[i];
+  document.getElementById('p1').innerHTML = p.p1;
+  document.getElementById('p2').innerHTML = p.p2;
+  document.getElementById('p3').innerHTML = p.p3;
+  document.getElementById('pNote').innerHTML = '💡 ' + p.note;
+  document.getElementById('s1Txt').textContent = p.s1;
+  document.getElementById('s2Txt').textContent = p.s2;
+  document.getElementById('s3Txt').textContent = p.s3;
+  ['card1', 'card2', 'card3'].forEach(id => document.getElementById(id).classList.remove('lit'));
+  if (pipeChoreo) pipeChoreo.clear();
+  pipeTrail.innerHTML = '';
+
+  if (fromClick && L.M && pipeChoreo) {
+    document.getElementById('card1').classList.add('lit');
+    const c1 = L.M.flyArc(pipeOrb, { x: 97, y: 62 }, { x: 300, y: 62 }, {
+      duration: 520, arc: 32, trail: pipeTrail, color: '#d97706', slow: isSlowPipe
+    });
+    pipeChoreo.track(c1);
+    pipeChoreo.at(560, () => {
+      document.getElementById('card2').classList.add('lit');
+      const c2 = L.M.flyArc(pipeOrb, { x: 300, y: 62 }, { x: 502, y: 62 }, {
+        duration: 520, arc: 32, trail: pipeTrail, color: '#16a34a', slow: isSlowPipe,
+        onDone: () => {
+          document.getElementById('card3').classList.add('lit');
+          L.M.burst(pipeFx, 502, 62, { count: 12, colors: ['#16a34a', '#f59e0b', '#38bdf8'] });
+        }
+      });
+      pipeChoreo.track(c2);
+    });
+    pipeHud.complete(p.mid);
+  } else {
+    pipeOrb.setAttribute('transform', 'translate(502,62)');
+  }
 }
-document.querySelectorAll('#pipeBtns .pill-btn').forEach(b => {
+
+document.querySelectorAll('#pipeBtns .pill-btn[data-i]').forEach(b => {
   b.onclick = () => {
     L.pop();
-    document.querySelectorAll('#pipeBtns .pill-btn').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('#pipeBtns .pill-btn[data-i]').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
-    showPipe(+b.dataset.i);
-    seenPipe.add(+b.dataset.i);
-    if (seenPipe.size === 4) L.star('pipelab', 'গুণ-ভাগ পাইপলাইন আয়ত্ত করেছ!');
+    showPipe(+b.dataset.i, true);
   };
 });
-showPipe(0);
+document.getElementById('slowPipeBtn').onclick = e => {
+  L.pop();
+  isSlowPipe = !isSlowPipe;
+  e.currentTarget.classList.toggle('on', isSlowPipe);
+};
+showPipe(0, false);
 
-/* Solve */
+/* Page 2: L.order 4-Step Pipeline Game */
+L.order(document.getElementById('order6'), {
+  items: [
+    'সাধারণ ভগ্নাংশে রূপান্তর করো: 2.4̇ = 22/9 এবং 0.8̇ = 8/9',
+    'ভাগকে উল্টে গুণ করো: (22/9) ÷ (8/9) = (22/9) × (9/8)',
+    'লব-হর কাটাকাটি করে লঘিষ্ঠ করো: 22/8 = 11/4',
+    'দশমিকে প্রকাশ করো: 11 ÷ 4 = 2.75 (সসীম দশমিক!)'
+  ],
+  key: 'order6'
+});
+
+/* Page 2B: Solve */
 L.solve(document.getElementById('solve6'), [
   { q: 'অনুশীলনী ১৩(ক): 0.<span class="rep">3</span> × 0.<span class="rep">6</span>-এর মান সাধারণ ভগ্নাংশে লেখো (লঘিষ্ঠ আকারে):', ans: '2/9', work: '(3/9) × (6/9) = (1/3) × (2/3) = 2/9 = 0.2̇।', hint: '(1/3) × (2/3) গুণ করো!' },
   { q: 'অনুশীলনী ১৩(খ): 2.<span class="rep">4</span> × 0.<span class="rep">8</span><span class="rep">1</span> = কত?', ans: 2, work: '(22/9) × (81/99) = (22/9) × (9/11) = 2।', hint: '22/9 এবং 9/11 কাটাকাটি করো!' },
@@ -1922,7 +2184,7 @@ L.solve(document.getElementById('solve6'), [
   { q: 'অনুশীলনী ১৪(খ): 0.3<span class="rep">5</span> ÷ 1.<span class="rep">7</span> = কত? (দশমিকে লেখো)', ans: 0.2, work: '0.35̇ = 32/90 = 16/45 এবং 1.7̇ = 16/9; (16/45) ÷ (16/9) = 9/45 = 1/5 = 0.2!', hint: '0.35̇ = 32/90 এবং 1.7̇ = 16/9 নিয়ে ভাগ করো!' }
 ], 'solve6', 'গুণ-ভাগ মাস্টার!');
 
-/* Quiz */
+/* Page 3: Quiz */
 L.quiz(document.getElementById('q6'), [
   [
     'পৃষ্ঠা ১৬ কাজ (ক): 0.6̇ ÷ 0.9̇-এর মান কত?',

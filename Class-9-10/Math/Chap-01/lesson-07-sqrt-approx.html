@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1250,13 +1310,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1809,13 +1873,62 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
   .ctrl-row { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
-  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 0; }
+  .pill-btn { padding: 7px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; min-height: 40px; }
   .pill-btn.on, .pill-btn.on:hover:not(:disabled) { background: #fce7f3; border-color: #db2777; color: #831843; }
+  .pill-btn.done, .pill-btn.done:hover:not(:disabled) { background: #dcfce7; border-color: #16a34a; color: #14532d; }
   .sqrt-box {
     background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 14px 16px;
     font-family: "Fredoka", monospace; font-size: 0.96rem; line-height: 1.8; overflow-x: auto; white-space: pre;
@@ -1825,6 +1938,10 @@ const L = (() => {
   .d-cell.keep { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
   .d-cell.test { background: #fef3c7; border-color: #f59e0b; color: #92400e; transform: scale(1.1); }
   .d-cell.drop { opacity: 0.4; }
+  .pred-btn { flex: 1; min-width: 205px; text-align: left; }
+  .pred-btn.chosen-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .pred-btn.chosen-bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .nudge-btn { min-height: 36px; padding: 4px 12px; font-size: 0.88rem; }
 </style>
 </head>
 <body>
@@ -1832,7 +1949,24 @@ const L = (() => {
 
 <section>
   <span class="step-badge">√ পাতা ১ · ভাগ প্রক্রিয়ায় অসীম বর্গমূল (পৃ. ১৬–১৮)</span>
-  <h2>√2, √13, √12 ও আবৃত্ত দশমিক √(0.25̇)-এর বর্গমূল বের করার ধাপ!</h2>
+  <h2>√2, √13, √12 ও আবৃত্ত দশমিক √(0.2̇5̇)-এর বর্গমূল বের করার ধাপ!</h2>
+
+  <div class="coach">
+    <div class="coach-face">🔬</div>
+    <div class="coach-body">
+      <b>গণিত কোচ বলছে:</b> পরীক্ষায় সবচেয়ে বেশি নম্বর কাটা যায় <b>“নির্দিষ্ট স্থান পর্যন্ত মান”</b> আর <b>“আসন্ন মান”</b> গুলিয়ে ফেললে! আজ আমরা অণুবীক্ষণ লেন্স টেনে বর্গমূলের ঠিকানা ধরব আর রাউন্ডিং বিচারক খেলায় ১০০% নিখুঁত হব!
+    </div>
+  </div>
+
+  <div class="box info">
+    🤔 <b>আগে অনুমান করো (বোর্ডের কমন ফাঁদ!):</b> <span class="m">5.4325893...</span>-এর <b>৪ দশমিক স্থান পর্যন্ত আসন্ন মান</b> কত? (বই পৃ. ১৭!)
+    <div class="row" style="margin-top:8px">
+      <button class="pred-btn" id="p7A">⬆️ 5.4326 (৫ম অঙ্ক 8 ≥ 5 তাই +1 যোগ!)</button>
+      <button class="pred-btn" id="p7B">✂️ 5.4325 (৪র্থ অঙ্ক পর্যন্ত কেটে রাখব)</button>
+    </div>
+    <div class="box" id="p7Out" hidden style="margin-top:8px"></div>
+  </div>
+
   <p>পূর্ণবর্গ নয় এমন স্বাভাবিক সংখ্যার বর্গমূল একটি <b>অসীম অনাবৃত্ত দশমিক</b>। দশমিকের পর প্রতি ধাপে <b>জোড়া শূন্য (00)</b> (আর আবৃত্ত দশমিক হলে পুনরাবৃত্তি অঙ্কের জোড়া!) নামিয়ে ভাগফলকে দ্বিগুণ করে বর্গমূল বের করা হয়। নিচে সংখ্যা বেছে দেখো:</p>
 
   <div class="lab-stage">
@@ -1841,7 +1975,7 @@ const L = (() => {
       <button class="pill-btn" data-i="1">√13 (উদাহরণ ২০)</button>
       <button class="pill-btn" data-i="2">√29 (পৃ. ১৮ কাজ)</button>
       <button class="pill-btn" data-i="3">√12 (অনু. ১৫ক)</button>
-      <button class="pill-btn" data-i="4">√(0.25̇) (অনু. ১৫খ)</button>
+      <button class="pill-btn" data-i="4">√(0.2̇5̇) (অনু. ১৫খ)</button>
     </div>
     <div id="sqOut" class="sqrt-box"></div>
     <div id="sqRes" class="box good" style="margin-top:10px"></div>
@@ -1849,14 +1983,46 @@ const L = (() => {
 </section>
 
 <section>
-  <span class="step-badge">🔬 পাতা ২ · মান বনাম আসন্ন মানের অণুবীক্ষণ (উদাহরণ ২১, পৃ. ১৭–১৮)</span>
-  <h2>“নির্দিষ্ট দশমিক স্থান পর্যন্ত মান” আর “আসন্ন মান” কিন্তু এক নয়!</h2>
-  <p><b>সোনালি নিয়ম (পৃ. ১৭):</b><br>
-  • <b>d দশমিক স্থান পর্যন্ত মান:</b> ঠিক d-তম ঘর পর্যন্ত যা আছে হুবহু লিখবে (কোনো যোগ নেই)।<br>
-  • <b>d দশমিক স্থান পর্যন্ত আসন্ন মান:</b> (d+1)-তম পরের অঙ্কটি দেখবে! যদি <b>5, 6, 7, 8 বা 9</b> হয় তবে d-তম অঙ্কে <b>+1 যোগ</b>; আর <b>0, 1, 2, 3 বা 4</b> হলে অপরিবর্তিত! (তাই আসন্ন মান বের করতে সবসময় <b>(d+1) স্থান পর্যন্ত</b> বর্গমূল বের করতে হয়!)</p>
+  <span class="step-badge">🔬 পাতা ২ · বর্গমূল-লেন্স টেনে ধরো + আসন্ন মানের অণুবীক্ষণ (পৃ. ১৭–১৮)</span>
+  <h2>বর্গমূল না করেই অণুবীক্ষণ লেন্স টেনে ঠিকানা ধরো!</h2>
+  <p>পূর্ণবর্গ সংখ্যা (<span class="m">1, 4, 9, 16, 25, 36</span>) দেখেই বলে দেওয়া যায় যেকোনো বর্গমূল কোন দুই পূর্ণসংখ্যার মাঝে! গোলাপি লেন্সটিকে <b>সংখ্যারেখায় টেনে</b> ঠিক অবস্থানে বসিয়ে ৩টি মিশন পূরণ করো:</p>
+
+  <div id="sqMission"></div>
 
   <div class="lab-stage">
-    <p style="margin:0 0 6px;text-align:center;font-weight:700">উদাহরণ ২১: <span class="m">4.4623845...</span>-এর কত দশমিক স্থান পর্যন্ত দেখবে?</p>
+    <div class="ctrl-row" id="trapBtns">
+      <button class="pill-btn on" data-id="t1">১) √10 (সংক্ষিপ্ত ৬-খ)</button>
+      <button class="pill-btn" data-id="t2">২) √13 (উদাহরণ ২০)</button>
+      <button class="pill-btn" data-id="t3">৩) √29 (পৃ. ১৮ কাজ)</button>
+    </div>
+
+    <svg id="sqSvg" viewBox="0 0 600 158" aria-label="বর্গমূল অণুবীক্ষণ সংখ্যারেখা">
+      <rect x="0" y="0" width="600" height="158" fill="#fdf2f8" rx="14"/>
+      <line x1="40" y1="90" x2="560" y2="90" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+      <g id="sqTicks"></g>
+      <g id="sqPins"></g>
+      <!-- Draggable Microscope Lens -->
+      <g id="sqLens" transform="translate(133,90)">
+        <circle r="24" fill="#db2777" opacity="0.14"/>
+        <circle r="15" fill="#db2777" stroke="#fff" stroke-width="3"/>
+        <text id="lensLbl" y="-23" text-anchor="middle" fill="#831843" font-size="13" font-weight="800">√10</text>
+        <text id="lensVal" y="4" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">1.0</text>
+      </g>
+      <g id="sqFx"></g>
+      <text id="sqReadout" x="300" y="144" text-anchor="middle" fill="#831843" font-size="12.5" font-weight="700">👆 লেন্সটি টেনে √10 এর ঘরে (9 &lt; 10 &lt; 16 ⇒ 3 ও 4 এর মাঝে) ছাড়ো!</text>
+    </svg>
+
+    <div class="ctrl-row">
+      <button class="nudge-btn" id="sqLeft">◀ বামে</button>
+      <button class="nudge-btn fill" id="sqDrop">📍 এখানেই বসাও</button>
+      <button class="nudge-btn" id="sqRight">ডানে ▶</button>
+    </div>
+    <div class="box" id="sqFb" hidden></div>
+  </div>
+
+  <h3>🔎 উদাহরণ ২১: মান বনাম আসন্ন মানের অণুবীক্ষণ (<span class="m">4.4623845...</span>)</h3>
+  <p><b>সোনালি নিয়ম (পৃ. ১৭):</b> <b>d স্থান মান</b> = ঠিক d ঘর পর্যন্ত; <b>d স্থান আসন্ন মান</b> = (d+1)-তম অঙ্ক 5–9 হলে +1 যোগ, 0–4 হলে স্থির!</p>
+  <div class="lab-stage">
     <div class="ctrl-row" id="placeBtns">
       <button class="pill-btn on" data-d="1">১ স্থান</button>
       <button class="pill-btn" data-d="2">২ স্থান</button>
@@ -1870,8 +2036,25 @@ const L = (() => {
 </section>
 
 <section>
-  <span class="step-badge">🧮 পাতা ৩ · হাতে-কলমে সমাধান (অনুশীলনী ১৫ ও পৃ. ১৮ কাজ)</span>
-  <h2>বর্গমূল ও আসন্ন মান নিজে যাচাই করো</h2>
+  <span class="step-badge">🎮 পাতা ৩ · আসন্ন মান বিচারক খেলা + স্মৃতি-কার্ড + হাতে-কলমে সমাধান</span>
+  <h2>৩ দশমিক স্থান পর্যন্ত আসন্ন মান: +1 যোগ হবে নাকি স্থির থাকবে?</h2>
+  <p>প্রতিটি সংখ্যার <b>৪র্থ দশমিক অঙ্ক</b> দেখে সঠিক ঝুড়িতে ফেলো:</p>
+  <div id="sort7"></div>
+
+  <div class="mn" style="margin-top:14px">💡 ছড়া: “পাঁচ বা তার বেশি হলে এক ধাপ উপরে যাও — শূন্য থেকে চার হলে যেমন আছে তেমন রও!”</div>
+
+  <div class="cards" style="margin:12px 0">
+    <div class="flip">
+      <div class="front"><span class="emo">🔢</span><b>৩ স্থান আসন্ন মান বের করতে কত স্থান ভাগ করতে হবে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">সবসময় <b>১ স্থান বেশি</b> — অর্থাৎ <b>৪ দশমিক স্থান</b> পর্যন্ত বের করে ৪র্থ অঙ্কটি পরীক্ষা করতে হয়!</div>
+    </div>
+    <div class="flip">
+      <div class="front"><span class="emo">📦</span><b>√(0.2̇5̇) ভাগ প্রক্রিয়ায় ডানে কোন জোড়া নামবে?</b><br><small>চাপ দিয়ে দেখো</small></div>
+      <div class="back">শূন্য (00) নয় — পুনরাবৃত্তি অঙ্কের জোড়া <b>25, 25, 25...</b> নামবে! (যেমন <span class="m">0.25 25 25...</span>)</div>
+    </div>
+  </div>
+
+  <h3>✍️ বর্গমূল ও আসন্ন মান নিজে যাচাই করো (অনুশীলনী ১৫ ও পৃ. ১৮ কাজ)</h3>
   <div id="solve7"></div>
 </section>
 
@@ -1882,7 +2065,9 @@ const L = (() => {
 
   <details class="bridge">
     <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: নিউটনের দ্রুত বর্গমূল পদ্ধতি ও কম্পিউটারের রাউন্ডিং এরর</summary>
-    <p>ক্যালকুলেটর বা কম্পিউটার ভাগ প্রক্রিয়ার বদলে <b>নিউটন-র‍্যাফসন (Newton-Raphson)</b> সূত্র <span class="m">xₙ₊₁ = ½(xₙ + N/xₙ)</span> ব্যবহার করে — প্রতি ধাপে সঠিক দশমিক অঙ্ক সংখ্যা দ্বিগুণ হয়ে যায়! মাত্র ৪ ধাপেই <span class="m">√<span class="rad">2</span></span>-এর ১৫টি দশমিক স্থান নিখুঁত পাওয়া যায়। আর সফটওয়্যার ইঞ্জিনিয়ারিংয়ে আসন্ন মানের সামান্য ত্রুটিকে <b>Rounding Error</b> বলে।</p>
+    <div class="bridge-body">
+      <p>ক্যালকুলেটর বা কম্পিউটার ভাগ প্রক্রিয়ার বদলে <b>নিউটন-র‍্যাফসন (Newton-Raphson)</b> সূত্র <span class="m">xₙ₊₁ = ½(xₙ + N/xₙ)</span> ব্যবহার করে — প্রতি ধাপে সঠিক দশমিক অঙ্ক সংখ্যা দ্বিগুণ হয়ে যায়! মাত্র ৪ ধাপেই <span class="m">√<span class="rad">2</span></span>-এর ১৫টি দশমিক স্থান নিখুঁত পাওয়া যায়। আর সফটওয়্যার ইঞ্জিনিয়ারিংয়ে আসন্ন মানের সামান্য ত্রুটিকে <b>Rounding Error</b> বলে।</p>
+    </div>
   </details>
 
   <div class="teach">
@@ -1893,11 +2078,36 @@ const L = (() => {
       🌟 <b>আদর্শ উত্তর (বই পৃ. ১৭):</b> চার দশমিক স্থান পর্যন্ত <b>মান</b> হলো হুবহু <span class="m">5.4325</span>। কিন্তু <b>আসন্ন মান</b> বের করতে ৫ম অঙ্কটি দেখতে হয় — এখানে ৫ম অঙ্ক হলো <span class="m">8</span> (যা <span class="m">≥ 5</span>), তাই ৪র্থ অঙ্ক <span class="m">5</span>-এর সাথে <span class="m">1</span> যোগ হয়ে চার দশমিক স্থান পর্যন্ত আসন্ন মান হবে <b><span class="m">5.4326</span></b>!
     </div>
   </div>
+
+  <div class="coach">
+    <div class="coach-face">🏆</div>
+    <div class="coach-body">
+      <b>চূড়ান্ত পর্বের ঝলক:</b> সব ৭টি পাঠ শেষ! এবার পাঠ ৮-এ <b>⚡ ৩-মিনিট বেসিক চেক</b>, ফাঁদ-ধরা জোড়া খেলা, বইয়ের সব ১০টি বোর্ড MCQ, সৃজনশীল ৫ ও ১২টি ফ্ল্যাশকার্ড দিয়ে অধ্যায় ১-এ মাস্টার হয়ে যাও!
+    </div>
+  </div>
 </section>
 
 </main>
 <script>
-L.init({ id: 'l7', title: 'বর্গমূল নির্ণয় ও আসন্ন মান', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৭ (পৃ. ১৬–১৮)', color: '#db2777', maxStars: 4, next: 'lesson-08-practice.html' });
+L.init({ id: 'l7', title: 'বর্গমূল নির্ণয় ও আসন্ন মান', tag: 'সাধারণ গণিত অধ্যায় ১ · পাঠ ৭ (পৃ. ১৬–১৮)', color: '#db2777', maxStars: 5, next: 'lesson-08-practice.html' });
+
+/* Page 1: Locked Prediction Gate */
+let p7Done = false;
+function ansP7(ok) {
+  if (p7Done) return;
+  p7Done = true;
+  const a = document.getElementById('p7A'), b = document.getElementById('p7B');
+  a.disabled = true; b.disabled = true;
+  if (ok) {
+    a.classList.add('chosen-ok'); L.good();
+    L.say(document.getElementById('p7Out'), '✅ নিখুঁত! ৪ স্থান মান হলো 5.4325, কিন্তু ৫ম অঙ্ক 8 (≥5) হওয়ায় ৪ স্থান <b>আসন্ন মান = 5.4326</b>!', 'good');
+  } else {
+    b.classList.add('chosen-bad'); a.classList.add('chosen-ok'); L.bad();
+    L.say(document.getElementById('p7Out'), '❌ 5.4325 হলো শুধু ৪ স্থান পর্যন্ত “মান”। “আসন্ন মান” চাইলে ৫ম অঙ্ক 8 (≥5) দেখে +1 যোগ করে <b>5.4326</b> লিখতে হয়!', 'warn');
+  }
+}
+document.getElementById('p7A').onclick = () => ansP7(true);
+document.getElementById('p7B').onclick = () => ansP7(false);
 
 /* Page 1: Sqrt steps */
 const SQS = [
@@ -1940,14 +2150,14 @@ const SQS = [
   },
   {
     txt:
-`0.25̇ = 0.25 55 55 55 ... (জোড়ায় 55 নামবে!)
-0.5 ) 0.25 55 55 55 ( 0.5055...  [বইয়ের অনু. ১৫খ: 0.25̇ = 0.252525... না, 0.25̇ = 0.2555...; বইয়ে 0.2̇5̇ = 0.252525... ⇒ √0.2̇5̇ = 0.50251...]
-   দুটোই দেখো:
-   √(0.2̇5̇) = √(0.252525...) = 0.502518... → 0.5025, আসন্ন 0.503!`,
+`0.2̇5̇ = 0.25 25 25 25 ... (আবৃত্ত জোড়া 25 নামবে!)
+0.5 ) 0.25 25 25 25 ( 0.502518...
+      0.25
+1002 ) 2525 → 2004 (শেষ 521)
+10045 ) 52125 → 50225 ...`,
     res: 'অনুশীলনী ১৫(খ) (উত্তর পৃ. ৩৪৫): √(0.2̇5̇) = 0.502518... · চার স্থান মান: <b>0.5025</b> · তিন স্থান আসন্ন মান: <b>0.503</b>!'
   }
 ];
-let seenSq = new Set([0]);
 function showSq(i) {
   document.getElementById('sqOut').textContent = SQS[i].txt;
   document.getElementById('sqRes').innerHTML = '✅ ' + SQS[i].res;
@@ -1958,15 +2168,111 @@ document.querySelectorAll('#sqBtns .pill-btn').forEach(b => {
     document.querySelectorAll('#sqBtns .pill-btn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     showSq(+b.dataset.i);
-    seenSq.add(+b.dataset.i);
-    if (seenSq.size === 3) L.star('sqlab', 'বর্গমূল ল্যাব আয়ত্ত করেছ!');
   };
 });
 showSq(0);
 
-/* Page 2: Example 21 Rounding Microscope */
+/* Page 2: Draggable Square-Root Interval Trapper (L.drag + L.clamp + L.mission) */
+const SQ_X0 = 50, SQ_SPAN = 500; // 0..6 => x in [50, 550]
+const sValToX = v => SQ_X0 + (v / 6) * SQ_SPAN;
+const sXToVal = x => ((x - SQ_X0) / SQ_SPAN) * 6;
+const svgNS = 'http://www.w3.org/2000/svg';
+const sqSvg = document.getElementById('sqSvg');
+const sqTicks = document.getElementById('sqTicks');
+const sqPins = document.getElementById('sqPins');
+const sqLens = document.getElementById('sqLens');
+const sqFx = document.getElementById('sqFx');
+const sqFb = document.getElementById('sqFb');
+
+for (let i = 0; i <= 6; i++) {
+  const x = sValToX(i);
+  const ln = document.createElementNS(svgNS, 'line');
+  ln.setAttribute('x1', x); ln.setAttribute('y1', 80); ln.setAttribute('x2', x); ln.setAttribute('y2', 100);
+  ln.setAttribute('stroke', '#334155'); ln.setAttribute('stroke-width', '2.5');
+  const t1 = document.createElementNS(svgNS, 'text');
+  t1.setAttribute('x', x); t1.setAttribute('y', 118); t1.setAttribute('text-anchor', 'middle');
+  t1.setAttribute('fill', '#1e293b'); t1.setAttribute('font-size', '13'); t1.setAttribute('font-weight', '800');
+  t1.textContent = String(i);
+  const t2 = document.createElementNS(svgNS, 'text');
+  t2.setAttribute('x', x); t2.setAttribute('y', 132); t2.setAttribute('text-anchor', 'middle');
+  t2.setAttribute('fill', '#94a3b8'); t2.setAttribute('font-size', '10'); t2.setAttribute('font-weight', '700');
+  t2.textContent = `√${i * i}`;
+  sqTicks.append(ln, t1, t2);
+}
+
+const sqHud = L.mission(document.getElementById('sqMission'), [
+  { id: 't1', text: '<b>√10 (≈ 3.16)</b>-কে 3 ও 4-এর মাঝে ঠিক জায়গায় বসাও' },
+  { id: 't2', text: '<b>√13 (≈ 3.61)</b>-কে 3 ও 4-এর মাঝে (3.5-এর ডানে) বসাও' },
+  { id: 't3', text: '<b>√29 (≈ 5.39)</b>-কে 5 ও 6-এর মাঝে বসাও' }
+], 'mission7', 'বর্গমূল অণুবীক্ষণ জয়!');
+
+const TRAPS = {
+  t1: { label: '√10', target: Math.sqrt(10), tol: 0.3, color: '#2563eb', hint: '9 < 10 < 16 ⇒ 3 < √10 < 4 (3-এর একটু ডানে ≈ 3.16)!' },
+  t2: { label: '√13', target: Math.sqrt(13), tol: 0.3, color: '#7c3aed', hint: '9 < 13 < 16 ⇒ 3.5-এর সামান্য ডানে (≈ 3.61)!' },
+  t3: { label: '√29', target: Math.sqrt(29), tol: 0.3, color: '#16a34a', hint: '25 < 29 < 36 ⇒ 5 ও 6 এর মাঝে (≈ 5.39)!' }
+};
+
+let activeTrap = 't1', lensX = sValToX(1);
+function setLensX(x) {
+  lensX = L.clamp(x, SQ_X0, SQ_X0 + SQ_SPAN);
+  const v = sXToVal(lensX);
+  sqLens.setAttribute('transform', `translate(${lensX.toFixed(1)},90)`);
+  document.getElementById('lensVal').textContent = v.toFixed(1);
+}
+function selectTrap(tid) {
+  activeTrap = tid;
+  const t = TRAPS[tid];
+  document.querySelectorAll('#trapBtns .pill-btn').forEach(b => b.classList.toggle('on', b.dataset.id === tid));
+  document.getElementById('lensLbl').textContent = t.label;
+  document.getElementById('sqReadout').textContent = `👆 লেন্সটি টেনে ${t.label} এর ঠিকানায় নিয়ে ছাড়ো (${t.hint})`;
+  setLensX(sValToX(1));
+}
+function addSqPin(tid) {
+  if (sqPins.querySelector(`[data-pin="${tid}"]`)) return;
+  const t = TRAPS[tid], px = sValToX(t.target);
+  const g = document.createElementNS(svgNS, 'g');
+  g.setAttribute('data-pin', tid);
+  g.innerHTML = `<circle cx="${px.toFixed(1)}" cy="90" r="8" fill="${t.color}" stroke="#fff" stroke-width="2"/><text x="${px.toFixed(1)}" y="72" text-anchor="middle" fill="${t.color}" font-size="11.5" font-weight="800">✓ ${t.label}</text>`;
+  sqPins.append(g);
+}
+function checkTrap() {
+  const t = TRAPS[activeTrap], v = sXToVal(lensX);
+  if (Math.abs(v - t.target) <= t.tol) {
+    const sx = sValToX(t.target);
+    setLensX(sx);
+    addSqPin(activeTrap);
+    const btn = document.querySelector(`#trapBtns .pill-btn[data-id="${activeTrap}"]`);
+    if (btn) btn.classList.add('done');
+    if (L.M) L.M.burst(sqFx, sx, 90, { count: 14, colors: [t.color, '#f59e0b', '#38bdf8'] });
+    const newly = sqHud.complete(activeTrap);
+    L.say(sqFb, `✅ দারুণ! <b>${t.label} ≈ ${t.target.toFixed(2)}</b> একদম নিখুঁত জায়গায় ধরা পড়েছে!`, 'good');
+    if (newly) {
+      const nextT = ['t1', 't2', 't3'].find(id => !sqHud.isDone(id));
+      if (nextT) setTimeout(() => selectTrap(nextT), 650);
+    }
+  } else {
+    L.bad();
+    const dir = v < t.target ? 'ডানে' : 'বামে';
+    L.say(sqFb, `❌ এখন লেন্স আছে <b>${v.toFixed(2)}</b>-এ — আরেকটু <b>${dir}</b> সরাও! 💡 ${t.hint}`, 'warn');
+  }
+}
+
+L.drag(sqLens, sqSvg, {
+  start() { L.pop(); sqLens.style.cursor = 'grabbing'; },
+  move(p) { setLensX(p.x); },
+  end() { sqLens.style.cursor = 'grab'; checkTrap(); },
+  cancel() { sqLens.style.cursor = 'grab'; }
+});
+document.querySelectorAll('#trapBtns .pill-btn').forEach(b => {
+  b.onclick = () => { L.pop(); selectTrap(b.dataset.id); sqFb.hidden = true; };
+});
+document.getElementById('sqLeft').onclick = () => { L.pop(); setLensX(sValToX(sXToVal(lensX) - 0.25)); };
+document.getElementById('sqRight').onclick = () => { L.pop(); setLensX(sValToX(sXToVal(lensX) + 0.25)); };
+document.getElementById('sqDrop').onclick = () => checkTrap();
+selectTrap('t1');
+
+/* Page 2B: Example 21 Rounding Microscope */
 const DEC_DIGITS = ['4', '6', '2', '3', '8', '4', '5'];
-let seenRound = new Set([1]);
 function showRound(d) {
   const row = document.getElementById('digitRow');
   row.innerHTML = `<span class="d-cell keep">4</span><span class="d-cell keep">.</span>` +
@@ -1988,19 +2294,34 @@ document.querySelectorAll('#placeBtns .pill-btn').forEach(b => {
     L.pop();
     document.querySelectorAll('#placeBtns .pill-btn').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
-    const d = +b.dataset.d;
-    showRound(d);
-    seenRound.add(d);
-    if (seenRound.size === 4) L.star('roundlab', 'আসন্ন মানের অণুবীক্ষণ জয়!');
+    showRound(+b.dataset.d);
   };
 });
 showRound(1);
 
-/* Page 3: Solve */
+/* Page 3: L.sort Rounding Judge (3 decimal places: check 4th digit) */
+L.sort(document.getElementById('sort7'), {
+  buckets: [
+    ['keep', '🛑 অপরিবর্তিত রাখো<br><small>৪র্থ অঙ্ক 0, 1, 2, 3 বা 4</small>', '#2563eb'],
+    ['up', '⬆️ শেষ অঙ্কে +1 যোগ করো<br><small>৪র্থ অঙ্ক 5, 6, 7, 8 বা 9</small>', '#db2777']
+  ],
+  items: [
+    ['1.414<b>2</b>1... (√2)', 'keep', '৪র্থ অঙ্ক 2 (< 5) ⇒ 3 স্থান আসন্ন মান = 1.414!', '৪র্থ অঙ্কটি 2 — এটি কি 5-এর চেয়ে ছোট?'],
+    ['3.605<b>5</b>5... (√13)', 'up', '৪র্থ অঙ্ক 5 (≥ 5) ⇒ +1 যোগ হয়ে 3.606!', '৪র্থ অঙ্ক 5 হলেই +1 যোগ করতে হয়!'],
+    ['3.464<b>1</b>0... (√12)', 'keep', '৪র্থ অঙ্ক 1 (< 5) ⇒ অপরিবর্তিত 3.464!', '৪র্থ অঙ্ক 1 — তাই কোনো যোগ নেই।'],
+    ['0.502<b>5</b>1... (√0.2̇5̇)', 'up', '৪র্থ অঙ্ক 5 (≥ 5) ⇒ +1 যোগ হয়ে 0.503!', '৪র্থ অঙ্ক 5 — এটি +1 ঝুড়িতে যাবে!'],
+    ['4.462<b>3</b>8... (উদা. ২১)', 'keep', '৪র্থ অঙ্ক 3 (< 5) ⇒ 3 স্থান আসন্ন মান = 4.462!', '৩ স্থান আসন্ন মানে শুধু ৪র্থ অঙ্ক (3) দেখবে!'],
+    ['2.645<b>7</b>5... (√7)', 'up', '৪র্থ অঙ্ক 7 (≥ 5) ⇒ +1 যোগ হয়ে 2.646!', '৪র্থ অঙ্ক 7 ≥ 5!']
+  ],
+  key: 'sort7',
+  starLabel: 'রাউন্ডিং বিচারক জয়!'
+});
+
+/* Page 3B: Solve */
 L.solve(document.getElementById('solve7'), [
   { q: 'উদাহরণ ২১: 4.4623845...-এর ৪ দশমিক স্থান পর্যন্ত আসন্ন মান কত?', ans: 4.4624, tol: 0.00005, work: '৫ম অঙ্কটি 8 (≥5) হওয়ায় ৪র্থ অঙ্ক 3-এর সাথে 1 যোগ হয়ে 4.4624 হয়েছে।', hint: '৪র্থ অঙ্ক 3-এর পরের অঙ্ক 8 দেখো!' },
   { q: 'পৃ. ১৮ কাজ: √29 = 5.38516...-এর ২ দশমিক স্থান পর্যন্ত আসন্ন মান কত?', ans: 5.39, tol: 0.005, work: '৩য় অঙ্ক 5 হওয়ায় ২য় অঙ্ক 8-এর সাথে 1 যোগ হয়ে 5.39।', hint: '5.385... এর ৩য় অঙ্ক 5!' },
-  { q: 'অনুশীলনী ১৫(গ): √(1.34̇) = 1.15902...-এর ৩ দশমিক স্থান পর্যন্ত আসন্ন মান কত?', ans: 1.159, tol: 0.0005, work: '৪র্থ অঙ্ক 0 (<5) হওয়ায় 1.159 (বইয়ে 1.160 হয়েছে কারণ 1.3̇4̇ = 1.343434... ⇒ √1.343434 = 1.15906...; 1.34̇ = 1.34444... ⇒ √1.34444 = 1.15950... → 1.160!)।', accept: ['1.160', '1.16'], hint: '1.15950...-এর ৪র্থ অঙ্ক 5 হওয়ায় 1.160 বা 1.159!' }
+  { q: 'অনুশীলনী ১৫(গ): √(1.34̇) = 1.15950...-এর ৩ দশমিক স্থান পর্যন্ত আসন্ন মান কত?', ans: 1.16, tol: 0.0004, work: '1.34̇ = 1.34444... ⇒ √1.34444 = 1.15950...; ৪র্থ অঙ্ক 5 (≥5) হওয়ায় 3 স্থান আসন্ন মান = 1.160!', hint: '1.15950...-এর ৪র্থ অঙ্ক 5 হওয়ায় 1.159-এর সাথে +0.001 যোগ করে দেখো!' }
 ], 'solve7', 'বর্গমূল ও আসন্ন মান জয়!');
 
 /* Page 4: Quiz */

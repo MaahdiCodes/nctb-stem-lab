@@ -112,3 +112,13 @@ When the user says **"proceed with math chapter X"** or **"next math chapter"** 
 - **High-Contrast Buttons:** `common.css` sets `button.on { color: #fff; }`. Any custom button class overriding `.on` with a light background MUST explicitly declare dark `color` on BOTH `.cls.on` and `.cls.on:hover:not(:disabled)`.
 - **`motion.js` Safety:** `M.flyArc` `trail` MUST be an SVG `<g>` layer or `null` (NEVER boolean `true`). `M.choreo(() => isSlow)` returns `{ at(ms, fn), track(cancel), clear() }`.
 - **Reference Gold-Standard Template:** Always consult `Platform/Class-9-10/Math/Chap-01/` as the canonical template for General Math chapters!
+
+## Playful Math 2.0 Standard (Piloted in `Chap-01`)
+Every upgraded or newly authored Math lesson meets this 7-point playful standard (matching Chemistry's interactivity bar):
+1. **Friendly Coach (`.coach`):** A warm subject mascot opens Page 1 with a playful preview and closes the final page with a teaser for the next lesson.
+2. **Locked Prediction Gate (Page 1):** Students commit to an intuition check first; buttons lock after answering and reveal an animated verdict before the lab.
+3. **Mission-Driven SVG Lab (`L.mission` + `L.drag` / `M.flyArc` / `M.choreo`):** Every concept lab has 3 explicit goal checkpoints via `L.mission(box, missions, key, starLabel)` (awarding 1 star upon completing all goals), using direct manipulation (`L.drag` with `L.clamp` + button fallback) or Slow-Mo choreography (`🐢 ধীরগতিতে`).
+4. **Tactile Mini-Game in Every Lesson:** At least one hands-on `L.sort` (using `buckets` + 4-tuples `[text, bid, why, hint]`), `L.match` (`pairs`), or `L.order` (`items`) game per lesson — including a trap-catcher warmup in the Practice lesson.
+5. **Memory Aids:** At least 1 `.mn` rhythmic Bangla mnemonic + 2 `.flip` active-recall cards before `L.solve()`.
+6. **Verified NCTB Practice & Bridge:** Preserve all NCTB textbook examples, `L.solve()`, `L.quiz()` (4-tuples with hints), `<details class="bridge">` (with `.bridge-body`), and `.teach` Feynman card.
+7. **Exact Star-Budget Sync:** `L.init({ maxStars })` and the chapter hub `src/index.html` `LESSONS` array MUST match the exact count of non-`'done'` star keys awarded in each lesson.

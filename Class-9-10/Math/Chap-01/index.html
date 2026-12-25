@@ -821,6 +821,66 @@ details.bridge > summary:hover { background: rgba(79, 70, 229, 0.06); }
 .frac > i { font-style: normal; padding: 0 4px 1px; border-bottom: 1.6px solid currentColor; display: block; text-align: center; }
 .frac > u { text-decoration: none; padding: 1px 4px 0; display: block; text-align: center; }
 .rad { border-top: 1.6px solid currentColor; padding: 0 2px; margin-left: 1px; display: inline-block; line-height: 1.1; }
+
+/* ---------- Callout & Interactive Target Mission HUD ---------- */
+.callout {
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  border-left: 5px solid var(--c);
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin: 12px 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.mission-hud {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 2px solid #93c5fd;
+  border-radius: 18px;
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+}
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mission-title {
+  font: 700 0.94rem 'Hind Siliguri', sans-serif;
+  color: #1e3a8a;
+}
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 7px;
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.mission-item.done {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+  transform: scale(1.01);
+}
+.mission-tick { flex-shrink: 0; line-height: 1.3; }
+
+/* ---------- Locked Prediction Gate Buttons ---------- */
+.pred-btn { flex: 1; min-width: 200px; text-align: left; }
+.pred-btn.chosen-ok, .pred-btn.chosen-ok:disabled { background: #dcfce7; border-color: #16a34a; color: #14532d; opacity: 1; }
+.pred-btn.chosen-bad, .pred-btn.chosen-bad:disabled { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; opacity: 1; }
 </style>
 <script>
 /* Shared Choreographed Motion & SVG Physics Library (window.M) */
@@ -1250,13 +1310,17 @@ const L = (() => {
 
     document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
 
-    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const nextHref = (typeof o.next === 'string' ? o.next : (o.next && o.next.href)) || 'index.html';
+    const nextLbl = o.nextLabel || (typeof o.next === 'object' && o.next && o.next.label
+      ? `🏁 পাঠ শেষ! ${o.next.label} →`
+      : (nextHref !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    const done = h('button', 'fill done-btn', nextLbl);
     done.onclick = () => {
       star('done');
       fanfare();
       confetti(48);
       showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
-      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+      setTimeout(() => { location.href = nextHref; }, 1350);
     };
     pages.at(-1).append(done);
 
@@ -1809,7 +1873,55 @@ const L = (() => {
     fmtTree(box);
   }
 
-  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, $, h, M: typeof M !== 'undefined' ? M : null };
+  /* ---------- Interactive SVG Target Mission HUD ---------- */
+  function mission(box, missions, key, starLabel) {
+    box.className = 'mission-hud';
+    box.innerHTML = '';
+    const doneSet = new Set();
+    const rowMap = new Map();
+    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const list = h('div', 'mission-list');
+    missions.forEach(m => {
+      const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
+      rowMap.set(m.id, item);
+      list.append(item);
+    });
+    box.append(head, list);
+    fmtTree(box);
+    const pill = head.querySelector('[data-mcount]');
+    const syncPill = () => {
+      pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
+      pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
+    };
+    return {
+      complete(mid) {
+        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
+        doneSet.add(mid);
+        const item = rowMap.get(mid);
+        item.classList.add('done');
+        item.firstElementChild.textContent = '✅';
+        syncPill();
+        if (doneSet.size === rowMap.size) {
+          win(key, starLabel || 'ল্যাব মিশন জয়!');
+        } else {
+          good();
+        }
+        return true;
+      },
+      isDone(mid) { return doneSet.has(mid); },
+      count() { return doneSet.size; },
+      reset() {
+        doneSet.clear();
+        rowMap.forEach(item => {
+          item.classList.remove('done');
+          item.firstElementChild.textContent = '⬜';
+        });
+        syncPill();
+      }
+    };
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, solve, rapidCheck, mission, $, h, M: typeof M !== 'undefined' ? M : null };
 })();
 </script>
 <style>
@@ -1956,24 +2068,26 @@ const L = (() => {
 <script>
 const PREFIX = window.NCTB_CHAPTER.storagePrefix;
 const LESSONS = [
-  [1, 'l1', 'lesson-01-number-tree.html', '🌳', 'বাস্তব সংখ্যার শ্রেণিবিন্যাস', 'মূলদ বনাম অমূলদ, মৌলিক-যৌগিক-সহমৌলিক, পৃ. ৩-এর মানচিত্র ও অনুশীলনী ১৬-এর সব সংখ্যা যাচাই!', '#2563eb'],
-  [1, 'l2', 'lesson-02-laws-irrational-proofs.html', '⚖️', 'মৌলিক বিধি ও √2 অমূলদ প্রমাণ', 'যোগ-গুণ-অসমতা বিধি, √2 ও √3 অমূলদ প্রমাণ, ৪ ক্রমিক সংখ্যার পূর্ণবর্গ ও মধ্যবর্তী অমূলদ সংখ্যা।', '#7c3aed'],
-  [2, 'l3', 'lesson-03-decimals-to-recurring.html', '➗', 'দশমিক ভগ্নাংশ ও সাধারণ → আবৃত্ত', 'সসীম বনাম আবৃত্ত (2 ও 5 নিয়ম), লাইভ ভাগ মেশিন (23/6, 3/11, 95/37) এবং বিশুদ্ধ ও মিশ্র পৌনঃপুনিক।', '#0f766e'],
-  [2, 'l4', 'lesson-04-recurring-to-fraction.html', '🔄', 'আবৃত্ত দশমিক → সাধারণ ভগ্নাংশ', 'বিয়োগ কৌশল ও 99...00... শর্টকাট ফ্যাক্টরি (উদাহরণ ৪–৭ এবং অনুশীলনী ৯-এর সব সমাধান)।', '#0284c7'],
-  [2, 'l5', 'lesson-05-similar-add-sub.html', '➕', 'সদৃশ আবৃত্ত দশমিক, যোগ ও বিয়োগ', 'সদৃশকরণ ক্যালকুলেটর (ল.সা.গু.) এবং হাতে রাখা (+carry / −1 borrow) লাইভ অ্যানিমেশন।', '#16a34a'],
-  [2, 'l6', 'lesson-06-mul-div-recurring.html', '✖️', 'আবৃত্ত দশমিকের গুণ ও ভাগ', 'ভগ্নাংশ পাইপলাইন (উদাহরণ ১৪–১৯ ও অনুশীলনী ১৩–১৪) — কেন গুণফল সসীম বা পূর্ণসংখ্যাও হতে পারে!', '#d97706'],
-  [2, 'l7', 'lesson-07-sqrt-approx.html', '√', 'বর্গমূল নির্ণয় ও আসন্ন মান', 'ভাগ প্রক্রিয়ায় বর্গমূল (√2, √13, √12) এবং নির্দিষ্ট স্থান পর্যন্ত মান বনাম আসন্ন মান (উদাহরণ ২১)।', '#db2777'],
-  [3, 'l8', 'lesson-08-practice.html', '🏆', 'অনুশীলনী ১ ও বোর্ড সৃজনশীল প্রস্তুতি', '⚡ ৩-মিনিট বেসিক চেক, বইয়ের সব ৮ MCQ, সৃজনশীল ৫, সংক্ষিপ্ত ৬ ও ১২টি সূত্র ফ্ল্যাশকার্ড।', '#ea580c']
+  [1, 'l1', 'lesson-01-number-tree.html', '🌳', 'বাস্তব সংখ্যার শ্রেণিবিন্যাস', 'সংখ্যারেখায় টেনে বসাও, বাস্তব সংখ্যার মানচিত্র, ফাঁদ-ভরা মূলদ-অমূলদ বাছাই খেলা ও অনুশীলনী ১৬!', '#2563eb', 5],
+  [1, 'l2', 'lesson-02-laws-irrational-proofs.html', '⚖️', 'মৌলিক বিধি ও √2 অমূলদ প্রমাণ', 'অসমতার দাঁড়িপাল্লা ল্যাব, স্লো-মো √2 প্রমাণ থিয়েটার ও ৫-ধাপের প্রমাণ সাজানো পাজল!', '#7c3aed', 5],
+  [2, 'l3', 'lesson-03-decimals-to-recurring.html', '➗', 'দশমিক ভগ্নাংশ ও সাধারণ → আবৃত্ত', 'ভাগশেষ-চক্র ভাগযন্ত্র, 2 ও 5 নিয়ম বাছাই খেলা এবং বিশুদ্ধ বনাম মিশ্র পৌনঃপুনিক।', '#0f766e', 5],
+  [2, 'l4', 'lesson-04-recurring-to-fraction.html', '🪄', 'আবৃত্ত দশমিক → সাধারণ ভগ্নাংশ', 'ক্লিক-টু-বিল্ড 99..00.. হর-মেশিন, ভগ্নাংশ জোড়া খেলা এবং অনুশীলনী ৯-এর সমাধান।', '#0284c7', 5],
+  [2, 'l5', 'lesson-05-similar-add-sub.html', '🧩', 'সদৃশ আবৃত্ত দশমিক, যোগ ও বিয়োগ', 'সদৃশকরণ ল.সা.গু. জোড়া খেলা এবং স্লো-মো হাতের অঙ্ক (+carry / −1 borrow) অ্যানিমেশন।', '#16a34a', 5],
+  [2, 'l6', 'lesson-06-mul-div-recurring.html', '✖️', 'আবৃত্ত দশমিকের গুণ ও ভাগ', 'অ্যানিমেটেড ৩-ধাপের গুণ-ভাগ পাইপলাইন, ধাপ সাজানো খেলা এবং অনুশীলনী ১৩–১৪।', '#d97706', 5],
+  [2, 'l7', 'lesson-07-sqrt-approx.html', '🔬', 'বর্গমূল নির্ণয় ও আসন্ন মান', 'টেনে-ধরো বর্গমূল অণুবীক্ষণ, রাউন্ডিং বিচারক খেলা এবং মান বনাম আসন্ন মান (উদা. ২১)।', '#db2777', 5],
+  [3, 'l8', 'lesson-08-practice.html', '🏆', 'অনুশীলনী ১ ও বোর্ড সৃজনশীল প্রস্তুতি', '⚡ ৩-মিনিট বেসিক চেক, বোর্ড ফাঁদ-ধরা খেলা, সব ১০ MCQ, সৃজনশীল ৫ ও ১২টি ফ্ল্যাশকার্ড।', '#ea580c', 4]
 ];
 
 const BN = L.BN;
-let total = 0, doneLessons = 0, firstOpen = null;
+let total = 0, maxTotal = 0, doneLessons = 0, firstOpen = null;
 
-LESSONS.forEach(([g, id, href, emo, name, desc, col], i) => {
+LESSONS.forEach(([g, id, href, emo, name, desc, col, maxS], i) => {
   let got = [];
   try { got = JSON.parse(localStorage.getItem(PREFIX + id) || '[]'); } catch (e) {}
+  if (!Array.isArray(got)) got = [];
   const done = got.includes('done'), stars = got.filter(x => x !== 'done').length;
   total += stars;
+  maxTotal += maxS;
   if (done) doneLessons++;
   if (!done && !firstOpen) firstOpen = [href, i + 1, name];
 
@@ -1986,18 +2100,18 @@ LESSONS.forEach(([g, id, href, emo, name, desc, col], i) => {
   a.innerHTML = `
     <span class="medallion">${emo}<i>${BN(i + 1)}</i></span>
     <span><b>পাঠ ${BN(i + 1)}: ${name}</b><small>${desc}</small></span>
-    <span class="st">${done ? '✅ ' : ''}⭐ ${BN(stars)}</span>
+    <span class="st">${done ? '✅ ' : ''}⭐ ${BN(stars)}/${BN(maxS)}</span>
   `;
   document.getElementById('g' + g).append(a);
 });
 
-document.getElementById('total').textContent = '⭐ ' + BN(total);
+document.getElementById('total').textContent = `⭐ ${BN(total)} / ${BN(maxTotal)}`;
 document.getElementById('doneCount').textContent = `${BN(doneLessons)} / ${BN(LESSONS.length)}`;
 const pct = Math.round((doneLessons / LESSONS.length) * 100);
 document.getElementById('foundPct').textContent = BN(pct) + '%';
 requestAnimationFrame(() => { document.getElementById('foundBar').style.width = pct + '%'; });
 
-const rank = total >= 20 ? '🏆 বাস্তব সংখ্যা মাস্টার' : total >= 12 ? '📐 সংখ্যা-তত্ত্ব বিশেষজ্ঞ' : total >= 4 ? '🔢 কৌতূহলী অভিযাত্রী' : '🌱 নবীন গণিতবিদ';
+const rank = total >= 30 ? '🏆 বাস্তব সংখ্যা মাস্টার' : total >= 18 ? '📐 সংখ্যা-তত্ত্ব বিশেষজ্ঞ' : total >= 6 ? '🔢 কৌতূহলী অভিযাত্রী' : '🌱 নবীন গণিতবিদ';
 document.getElementById('rank').textContent = rank;
 
 const go = document.getElementById('go');
