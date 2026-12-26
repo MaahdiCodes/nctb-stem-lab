@@ -1,7 +1,15 @@
 /* Shared interactive engine for NCTB Interactive STEM lessons. Inlined by build.mjs. */
 const L = (() => {
   let STORAGE_PREFIX = 'chem10:';
-  const $ = id => document.getElementById(id);
+  const getCfg = () => (typeof window !== 'undefined' && (window.NCTB_CHAPTER || window.CHAPTER_CONFIG)) || null;
+  const $ = id => {
+    if (!id || typeof id !== 'string') return id;
+    const s = id.trim();
+    const byId = document.getElementById(s) || (s[0] === '#' ? document.getElementById(s.slice(1)) : null);
+    if (byId) return byId;
+    try { return document.querySelector(s); } catch (e) { return null; }
+  };
+  const elOf = box => typeof box === 'string' ? $(box) : box;
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
@@ -12,7 +20,8 @@ const L = (() => {
   const SUB = '₀₁₂₃₄₅₆₇₈₉';
   const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
   function f(s) {
-    const isMath = typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.mode === 'math';
+    const cfg = getCfg();
+    const isMath = cfg && cfg.mode === 'math';
     if (isMath) return s.replace(/->/g, '⟶');
     return s
       .replace(/\^(\d*[+-])/g, (_, x) => [...x].map(c => SUP[c]).join(''))
@@ -137,12 +146,18 @@ const L = (() => {
     }
   }
   function win(k, label) { const fresh = star(k, label); fanfare(); confetti(fresh ? 38 : 18); }
-  function say(el, html, kind = 'good') { el.className = 'box ' + kind; el.innerHTML = html; el.hidden = false; }
-  function shake(e) { e.classList.remove('shake'); e.getBoundingClientRect(); e.classList.add('shake'); }
+  function say(el, html, kind = 'good') {
+    if (typeof el === 'string' && html === undefined) { showToast(el); return; }
+    el = elOf(el);
+    if (!el) return;
+    el.className = 'box ' + kind; el.innerHTML = html; el.hidden = false;
+  }
+  function shake(e) { e = elOf(e); if (!e) return; e.classList.remove('shake'); e.getBoundingClientRect(); e.classList.add('shake'); }
 
   /* ---------- Pocket Basics Cheat-Sheet Drawer ---------- */
   function buildDrawer(customCards, customTitle) {
-    const dTitle = customTitle || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.drawerTitle) || '🧪 ভিত্তি পকেট কার্ড (যেকোনো সময় দেখো!)';
+    const cfg = getCfg();
+    const dTitle = customTitle || (cfg && cfg.drawerTitle) || '🧪 ভিত্তি পকেট কার্ড (যেকোনো সময় দেখো!)';
     const cardsHtml = Array.isArray(customCards) && customCards.length
       ? customCards.map(c => `<div class="mini-card"><h4>${c.title}</h4>${c.body}</div>`).join('')
       : `
@@ -214,7 +229,8 @@ const L = (() => {
 
   function init(o) {
     id = o.id;
-    STORAGE_PREFIX = o.storagePrefix || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.storagePrefix) || 'chem10:';
+    const cfg = getCfg();
+    STORAGE_PREFIX = o.storagePrefix || (cfg && cfg.storagePrefix) || 'chem10:';
     maxStars = o.maxStars || 0;
     const base = o.color || '#6d28d9';
     const root = document.documentElement.style;
@@ -238,8 +254,8 @@ const L = (() => {
     });
 
     main.prepend(stepper);
-    const dIcon = o.drawerIcon || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.drawerIcon) || '🧪';
-    const dLabel = o.drawerLabel || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.drawerLabel) || 'ভিত্তি কার্ড';
+    const dIcon = o.drawerIcon || (cfg && cfg.drawerIcon) || '🧪';
+    const dLabel = o.drawerLabel || (cfg && cfg.drawerLabel) || 'ভিত্তি কার্ড';
     main.prepend(h('header', 'top', `
       <a class="icon-btn" href="index.html" aria-label="সব পাঠ" title="সব পাঠে ফিরো">🏠</a>
       <h1><small>${o.tag || 'রসায়ন · অধ্যায় ১০'}</small>${o.title}</h1>
@@ -248,7 +264,7 @@ const L = (() => {
       <button class="icon-btn" id="L-mute" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ"></button>
     `));
 
-    const drawerCards = o.drawer || (typeof window !== 'undefined' && window.NCTB_CHAPTER && window.NCTB_CHAPTER.drawer) || null;
+    const drawerCards = o.drawer || (cfg && cfg.drawer) || null;
     const drawer = buildDrawer(drawerCards, o.drawerTitle);
     $('L-cheat').onclick = () => { pop(); drawer.classList.add('open'); };
 
@@ -347,6 +363,7 @@ const L = (() => {
 
   /* ---------- upgraded Smart Quiz (hints, streak flames, missed retry) ---------- */
   function quiz(box, items, key, starLabel) {
+    box = elOf(box); if (!box) return;
     const tags = ['ক', 'খ', 'গ', 'ঘ'];
     function renderQuiz(subset, isRetry = false) {
       box.innerHTML = '';
@@ -413,7 +430,25 @@ const L = (() => {
   }
 
   /* ---------- drag / tap sorter with streaks ---------- */
-  function sort(box, { buckets, items, key, starLabel, done }) {
+  function sort(box, arg2, arg3, arg4, arg5) {
+    box = elOf(box); if (!box) return;
+    let rawBuckets, rawItems, key, starLabel, done;
+    if (Array.isArray(arg2)) {
+      rawBuckets = arg2; rawItems = arg3 || []; key = arg4; starLabel = arg5;
+    } else {
+      const cfg = arg2 || {};
+      rawBuckets = cfg.buckets || []; rawItems = cfg.items || [];
+      key = cfg.key || arg3; starLabel = cfg.starLabel || arg4; done = cfg.done;
+    }
+    const buckets = rawBuckets.map((b, i) => {
+      if (Array.isArray(b)) return [String(b[0]), b[1], b[2]];
+      if (typeof b === 'string') return [String(i), b, null];
+      return [String(b.id != null ? b.id : i), b.label || b.title || b.name || String(b.id), b.color || null];
+    });
+    const items = rawItems.map(it => {
+      if (Array.isArray(it)) return [it[0], String(it[1]), it[2], it[3]];
+      return [it.text || it.label || '', String(it.bucket != null ? it.bucket : (it.b != null ? it.b : 0)), it.why, it.hint];
+    });
     const pool = h('div', 'pool'), wrap = h('div', 'buckets'), fb = h('div', 'box');
     fb.hidden = true;
     let sel = null, left = items.length, miss = 0, streak = 0;
@@ -454,7 +489,15 @@ const L = (() => {
     box.append(h('p', 'tip', '👆 টেনে সঠিক ঘরে ফেলো (অথবা আগে চিপে, তারপর ঘরে চাপ দাও)'), pool, wrap, fb);
   }
 
-  function order(box, { items, key, done }) {
+  function order(box, arg2, keyArg, starLabelArg) {
+    box = elOf(box); if (!box) return;
+    let items, key, starLabel, done;
+    if (Array.isArray(arg2)) {
+      items = arg2; key = keyArg; starLabel = starLabelArg;
+    } else {
+      const cfg = arg2 || {};
+      items = cfg.items || []; key = cfg.key || keyArg; starLabel = cfg.starLabel || starLabelArg; done = cfg.done;
+    }
     const seq = h('div', 'seq'), pool = h('div', 'pool'), fb = h('div', 'box');
     fb.hidden = true;
     let next = 0;
@@ -467,7 +510,7 @@ const L = (() => {
           c.classList.add('ok');
           c.innerHTML = `<b class="num">${BN(next)}</b> ${t}`;
           seq.append(c); pop();
-          if (next === items.length) { win(key, 'সঠিক ক্রম!'); say(fb, '🎉 একদম ঠিক ক্রমে সাজিয়েছ!', 'good'); done && done(); }
+          if (next === items.length) { win(key, starLabel || 'সঠিক ক্রম!'); say(fb, '🎉 একদম ঠিক ক্রমে সাজিয়েছ!', 'good'); done && done(); }
           else fb.hidden = true;
         } else { bad(); shake(c); say(fb, `❌ এটা ${BN(next + 1)} নম্বর নয়। আবার ভাবো।`, 'bad'); }
       };
@@ -476,7 +519,15 @@ const L = (() => {
     box.append(h('p', 'tip', '👆 প্রথমটা থেকে শুরু করে ক্রমানুসারে চাপ দাও'), seq, pool, fb);
   }
 
-  function match(box, { pairs, key, done }) {
+  function match(box, arg2, keyArg, starLabelArg) {
+    box = elOf(box); if (!box) return;
+    let pairs, key, starLabel, done;
+    if (Array.isArray(arg2)) {
+      pairs = arg2; key = keyArg; starLabel = starLabelArg;
+    } else {
+      const cfg = arg2 || {};
+      pairs = cfg.pairs || []; key = cfg.key || keyArg; starLabel = cfg.starLabel || starLabelArg; done = cfg.done;
+    }
     const colors = ['#fde68a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#ddd6fe', '#fed7aa', '#a5f3fc', '#fecaca', '#d9f99d', '#e9d5ff'];
     const c1 = h('div', 'col'), c2 = h('div', 'col'), fb = h('div', 'box');
     fb.hidden = true;
@@ -497,7 +548,7 @@ const L = (() => {
           const cc = colors[n % colors.length];
           [selL, b].forEach(x => { x.classList.add('ok'); x.classList.remove('sel'); x.style.background = cc; });
           n++; good(); selL = null; fb.hidden = true;
-          if (n === pairs.length) { win(key, 'সব জোড়া মিলেছে!'); say(fb, '🎉 সব জোড়া মিলে গেছে!', 'good'); done && done(); }
+          if (n === pairs.length) { win(key, starLabel || 'সব জোড়া মিলেছে!'); say(fb, '🎉 সব জোড়া মিলে গেছে!', 'good'); done && done(); }
         } else { bad(); shake(b); say(fb, '❌ এই জোড়া মেলে না। আবার চেষ্টা করো।', 'bad'); }
       };
       return b;
@@ -510,6 +561,7 @@ const L = (() => {
   }
 
   function steps(box, list, key, reset) {
+    box = elOf(box); if (!box) return;
     let i = 0;
     const btn = h('button', 'fill'), again = h('button', null, '↺ আবার দেখো'), out = h('div');
     again.hidden = true;
@@ -716,6 +768,7 @@ const L = (() => {
   const normStr = s => toAsciiNum(s).toLowerCase().replace(/\s+/g, '');
 
   function solve(box, problems, key, starLabel) {
+    box = elOf(box); if (!box) return;
     box.innerHTML = '';
     let doneCount = 0;
     const head = h('div', 'quiz-head', `<span style="font-weight:700;color:var(--muted)">হাতে-কলমে সমাধান: ${BN(0)} / ${BN(problems.length)}</span><span class="streak"></span>`);
@@ -795,6 +848,7 @@ const L = (() => {
 
   /* ---------- Pre-Exam Rapid Foundation Check ---------- */
   function rapidCheck(box, items, title = '⚡ পরীক্ষার আগে ৩-মিনিট ফাউন্ডেশন চেক') {
+    box = elOf(box); if (!box) return;
     box.className = 'rapid-box';
     let checked = 0;
     const head = h('div', 'rapid-head', `<h3>${title}</h3><span class="pill" id="rcCount">০ / ${BN(items.length)} ঝালাই</span>`);
@@ -818,16 +872,35 @@ const L = (() => {
   }
 
   /* ---------- Interactive SVG Target Mission HUD ---------- */
-  function mission(box, missions, key, starLabel) {
+  function mission(box, cfgOrList, keyArg, starLabelArg) {
+    box = elOf(box);
+    const noop = { complete: () => false, hit: () => false, done: () => false, isDone: () => false, count: () => 0, reset: () => {} };
+    if (!box) return noop;
+    let rawList, title = '🎯 ল্যাব মিশন', key = keyArg, starLabel = starLabelArg;
+    if (Array.isArray(cfgOrList)) {
+      rawList = cfgOrList;
+    } else {
+      const cfg = cfgOrList || {};
+      rawList = cfg.goals || cfg.missions || cfg.items || [];
+      if (cfg.title) title = cfg.title;
+      key = cfg.key || keyArg;
+      starLabel = cfg.starLabel || starLabelArg;
+    }
+    const missions = rawList.map((m, i) => typeof m === 'string'
+      ? { id: i, text: m }
+      : { id: m.id != null ? m.id : i, text: m.text || m.label || String(m) });
+
     box.className = 'mission-hud';
     box.innerHTML = '';
     const doneSet = new Set();
     const rowMap = new Map();
-    const head = h('div', 'mission-head', `<span class="mission-title">🎯 ল্যাব মিশন</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
+    const indexIds = [];
+    const head = h('div', 'mission-head', `<span class="mission-title">${title}</span><span class="pill" data-mcount>০ / ${BN(missions.length)}</span>`);
     const list = h('div', 'mission-list');
-    missions.forEach(m => {
+    missions.forEach((m, idx) => {
       const item = h('div', 'mission-item', `<span class="mission-tick">⬜</span><span>${m.text}</span>`);
       rowMap.set(m.id, item);
+      indexIds[idx] = m.id;
       list.append(item);
     });
     box.append(head, list);
@@ -837,22 +910,27 @@ const L = (() => {
       pill.textContent = `${BN(doneSet.size)} / ${BN(rowMap.size)}`;
       pill.classList.toggle('done', rowMap.size > 0 && doneSet.size === rowMap.size);
     };
+    const resolveId = mid => rowMap.has(mid) ? mid : (typeof mid === 'number' && indexIds[mid] !== undefined ? indexIds[mid] : mid);
+    const complete = mid => {
+      const rid = resolveId(mid);
+      if (!rowMap.has(rid) || doneSet.has(rid)) return false;
+      doneSet.add(rid);
+      const item = rowMap.get(rid);
+      item.classList.add('done');
+      item.firstElementChild.textContent = '✅';
+      syncPill();
+      if (doneSet.size === rowMap.size) {
+        win(key, starLabel || 'ল্যাব মিশন জয়!');
+      } else {
+        good();
+      }
+      return true;
+    };
     return {
-      complete(mid) {
-        if (!rowMap.has(mid) || doneSet.has(mid)) return false;
-        doneSet.add(mid);
-        const item = rowMap.get(mid);
-        item.classList.add('done');
-        item.firstElementChild.textContent = '✅';
-        syncPill();
-        if (doneSet.size === rowMap.size) {
-          win(key, starLabel || 'ল্যাব মিশন জয়!');
-        } else {
-          good();
-        }
-        return true;
-      },
-      isDone(mid) { return doneSet.has(mid); },
+      complete,
+      hit: complete,
+      done: complete,
+      isDone(mid) { return doneSet.has(resolveId(mid)); },
       count() { return doneSet.size; },
       reset() {
         doneSet.clear();
