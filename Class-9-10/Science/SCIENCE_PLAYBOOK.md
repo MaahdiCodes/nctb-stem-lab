@@ -1,0 +1,36 @@
+# Class 9–10 Science (`বিজ্ঞান`) — Complete 11-Chapter Master Playbook
+
+This playbook enables **any new chat or session** to build Class 9–10 Science chapters autonomously directly to the **Playful STEM 2.0 Standard**.
+
+---
+
+## 1. Source Textbook & Page Offset
+- **PDF Path (outside git):** `Source-Docs/Class-9-10/Secondary (BV)-2026_Class 9-10_Science_compressed.pdf` (254 total PDF pages, image-based — render with `pymupdf` at `dpi=110`, inspect with `read_file`).
+- **Exact Page Offset:** `pdf_idx = textbook_page + 4`
+  - Example: Chapter 1 textbook pages `1..32` → `pdf_idx 5..36`.
+
+---
+
+## 2. Complete 11-Chapter Science Master Blueprint
+
+| # | Status | Folder & Prefix | Bangla Title | Textbook Pages | Accent Color | Planned Interactive Labs & Core Coverage |
+|---|---|---|---|---|---|---|
+| **1** | ✅ Live | `Chap-01`<br>`nctb:c9-10:sci:ch01:` | উন্নততর জীবনধারা | 1–32 | `#16a34a` | 5 lessons (24★): Nutrient/Vitamin Solubility + ORS Clinic, Live BMI Calculator (`80/1.8²=24.7`, Tonu `15.56`) & 4-Tier Food Pyramid Lab, Freezing (`-18°C`) & Preservatives Lab, HIV/T-Lymphocyte Immunity & Myth-vs-Fact Lab; all 4 official MCQs, 2 CQs & 5 Short Qs. |
+| **2** | ⏳ Pending | `Chap-02`<br>`nctb:c9-10:sci:ch02:` | জীবনের জন্য পানি | 33–56 | `#0284c7` | Water Properties (pH, Hardness, Salinity), Water Purification (Filtration, Chlorination, Boiling, Distillation) Lab, Arsenic/Pollution & Water Conservation; Official Exercise MCQs & CQs. |
+| **3** | ⏳ Pending | `Chap-03`<br>`nctb:c9-10:sci:ch03:` | হৃদযন্ত্রের যত কথা এবং অন্যান্য | 57–84 | `#dc2626` | Blood Components (RBC/WBC/Platelets), Interactive ABO Blood Group Compatibility & Rh Lab, Animated Heart Chambers & Circulation, Blood Pressure & Cholesterol/Diabetes; Official Exercise MCQs & CQs. |
+| **4** | ⏳ Pending | `Chap-04`<br>`nctb:c9-10:sci:ch04:` | নবজীবনের সূচনা | 85–114 | `#9333ea` | Adolescence & Health, Human Chromosomes (XX/XY Sex Determination Interactive Punnett Lab), Test-Tube Baby, Origin of Life & Evolution Timeline; Official Exercise MCQs & CQs. |
+| **5** | ⏳ Pending | `Chap-05`<br>`nctb:c9-10:sci:ch05:` | দেখতে হলে আলো চাই | 115–128 | `#d97706` | Mirrors & Road Safety, Light Refraction (Snell's Law), Convex/Concave Lens Power (`P=1/f`), Interactive Human Eye & Myopia/Hypermetropia Spectacle Corrector Lab; Official Exercise MCQs & CQs. |
+| **6** | ⏳ Pending | `Chap-06`<br>`nctb:c9-10:sci:ch06:` | পলিমার | 129–144 | `#7c3aed` | Monomer → Polymer Chain Builder, Natural (Cotton/Silk/Wool) vs Synthetic Fibers (Nylon/Rayon), Rubber & Plastic (Thermoplastic vs Thermosetting) Recycling Lab; Official Exercise MCQs & CQs. |
+| **7** | ⏳ Pending | `Chap-07`<br>`nctb:c9-10:sci:ch07:` | অম্ল, ক্ষারক ও লবণের ব্যবহার | 145–164 | `#059669` | Interactive Litmus & Universal pH Scale Lab (0–14), Strong vs Weak Acids/Bases, Antacid Neutralization Reaction, Household Salts & Safe Handling; Official Exercise MCQs & CQs. |
+| **8** | ⏳ Pending | `Chap-08`<br>`nctb:c9-10:sci:ch08:` | আমাদের সম্পদ | 165–183 | `#b45309` | Soil Layers & 4 Soil Types (Sandy/Silty/Clay/Loamy) pH & Fertility Lab, Natural Gas/Coal/Petroleum Fractional Distillation & Conservation; Official Exercise MCQs & CQs. |
+| **9** | ⏳ Pending | `Chap-09`<br>`nctb:c9-10:sci:ch09:` | দুর্যোগের সাথে বসবাস | 184–211 | `#ea580c` | Climate Change & Greenhouse Effect Simulator, Cyclone/Flood/Drought/Tsunami/Earthquake (Richter Scale) Preparedness & Bangladesh Disaster Lab; Official Exercise MCQs & CQs. |
+| **10** | ⏳ Pending | `Chap-10`<br>`nctb:c9-10:sci:ch10:` | এসো বলকে জানি | 212–229 | `#2563eb` | Newton's 3 Laws of Motion, Inertia, Live `F = ma` & Momentum Workbench, Friction & 4 Fundamental Forces; Official Exercise MCQs & CQs. |
+| **11** | ⏳ Pending | `Chap-11`<br>`nctb:c9-10:sci:ch11:` | প্রাত্যহিক জীবনে তড়িৎ | 230–248 | `#4f46e5` | Interactive Home Circuit (Series vs Parallel), Electrolysis & Electroplating, Live Electricity Bill Calculator (`kWh = W×h/1000`), IPS/UPS & Electrical Safety; Official Exercise MCQs & CQs. |
+
+---
+
+## 3. Playful STEM 2.0 Build Standards (Mandatory From Day 1!)
+- `mode: 'math'`, `drawerIcon: '🔬'`, `storagePrefix: 'nctb:c9-10:sci:chXX:'`
+- Concept lessons: `maxStars: 5`, `>= 2` `.coach`, `#predBoxX`, `L.mission` (3 goals), tactile mini-game, `.mn` + `>= 2` `.flip`, `<div class="bridge-body">`, `L.win('lX-teach', ...)`, zero `L.star(`.
+- Practice lesson: `maxStars: 4`, `>= 2` `.coach`, `L.rapidCheck` + `L.match` trap-catcher, `.fc.flipped`, `<div class="bridge-body">`, official textbook MCQs & CQs.
+- Validate with `node Platform\tools\validate-chapter.mjs Class-9-10/Science/Chap-XX` (`Errors: 0`) + `audit_stem2.mjs` (`issues=0`), update metadata, commit & push after EVERY chapter!

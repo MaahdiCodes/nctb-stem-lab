@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: খাদ্যের উপাদান, ভিটামিন, খনিজ ও পানি — বিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #14532d; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #14532d; }
+  .vit-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .v-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #86efac; background: #fff; color: #14532d; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .v-btn.on, .v-btn.on:hover:not(:disabled) { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .vit-card { background: #f8fafc; border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #14532d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #86efac; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🍎 খাদ্যের ৬টি মূল উপাদান, পরিপোষক ও রাফেজ</h2>
+    <div class="coach">
+      <div class="coach-av">🥗</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> খাদ্যের যে জৈব ও অজৈব রাসায়নিক উপাদানগুলো দেহের পুষ্টি, বৃদ্ধি, ক্ষয়পূরণ ও শক্তি উৎপাদনে অংশ নেয় তাদের বলে <strong>পরিপোষক (Nutrients)</strong>! খাদ্যের মূল ৬ উপাদান হলো: <strong>শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ ও পানি</strong>—আর এর সাথে যুক্ত থাকে ৭ম সহায়ক উপাদান <strong>রাফেজ বা আঁশ</strong> (উদ্ভিদের কোষপ্রাচীরের অপাচ্য সেলুলোজ, যা কোষ্ঠকাঠিন্য, হৃদরোগ ও ডায়াবেটিস প্রতিরোধ করে)!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">নিচের কোন ভিটামিনগুলো <strong>স্নেহ বা চর্বিতে দ্রবণীয়</strong> (পানিতে নয়)?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">ভিটামিন B ও C</button>
+        <button type="button" class="pred-btn" data-ok="1">ভিটামিন A, D, E ও K</button>
+        <button type="button" class="pred-btn" data-ok="0">শুধু ভিটামিন C</button>
+        <button type="button" class="pred-btn" data-ok="0">ভিটামিন B কমপ্লেক্স ও K</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>শর্করা (C, H, O):</strong> উদ্ভিজ্জ উৎস—স্টার্চ (ধান, গম, আলু), গ্লুকোজ (আঙুর, আপেল, গাজর), <strong>ফ্রুক্টোজ বা ফল শর্করা</strong> (আম, পেঁপে, কলা, মধু), সুক্রোজ (আখের রস, চিনি), সেলুলোজ; প্রাণিজ উৎস—<strong>ল্যাকটোজ</strong> (দুধ) ও <strong>গ্লাইকোজেন</strong> (যকৃত ও পেশি)। <strong>পানি ও স্যালাইন:</strong> একজন প্রাপ্তবয়স্ক মানুষের দৈনিক <strong>২–৩ লিটার</strong> পানি পান করা উচিত; শরীরে <strong>১০% পানি কমে গেলে</strong> সংজ্ঞা লোপ পেয়ে মৃত্যুও ঘটতে পারে! বাসায় খাবার স্যালাইন বানাতে লাগে: <strong>১ চিমটি লবণ + ১ মুঠো গুড়/চিনি + ৫০০ ml ফুটানো ঠান্ডা পানি</strong>!</p>
+  </section>
+
+  <section>
+    <h2>🧪 ভিটামিন দ্রাব্যতা, খনিজ ও স্যালাইন ক্লিনিক ল্যাব</h2>
+    <p>নিচের প্রতিটি ভিটামিন ও খনিজে ক্লিক করে তার উৎস, কাজ ও অভাবজনিত রোগ পরীক্ষা করো এবং বাসায় <strong>খাবার স্যালাইন (ORS)</strong> তৈরি করে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="vit-row" id="vitTabs"></div>
+
+    <div class="lab-stage">
+      <svg id="vitSvg" viewBox="0 0 680 205" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="205" rx="16" fill="#0f172a"/>
+        <rect x="24" y="24" width="165" height="156" rx="14" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+        <text id="vEmo" x="106" y="88" font-size="44" text-anchor="middle">🥕</text>
+        <text id="vTag" x="106" y="132" fill="#dcfce7" font-size="15" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">ভিটামিন A</text>
+        <text id="vSol" x="106" y="158" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">স্নেহে দ্রবণীয়</text>
+
+        <rect x="208" y="24" width="448" height="156" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <text id="vSrc" x="228" y="60" fill="#bae6fd" font-size="14" font-weight="700" font-family="Hind Siliguri, sans-serif">উৎস: কড মাছের তেল, ডিম, দুধ, গাজর (ক্যারোটিন), লালশাক, পাকা আম-পেঁপে</text>
+        <text id="vWork" x="228" y="96" fill="#e2e8f0" font-size="13.5" font-family="Noto Sans Bengali, sans-serif">কাজ: দৃষ্টিশক্তি ঠিক রাখা, চোখের কর্নিয়া ও ত্বক সজীব রাখা, রোগ প্রতিরোধ</text>
+        <text id="vDef" x="228" y="132" fill="#fca5a5" font-size="14" font-weight="700" font-family="Hind Siliguri, sans-serif">অভাবে রোগ: রাতকানা ও জেরোফথ্যালমিয়া (চোখের কর্নিয়া শুষ্ক হওয়া)!</text>
+        <text id="vTip" x="228" y="162" fill="#fde047" font-size="12.5" font-family="Hind Siliguri, sans-serif">💡 গাজরে প্রচুর ক্যারোটিন থাকে যা দেহে ভিটামিন A তৈরি করে!</text>
+      </svg>
+    </div>
+
+    <div class="vit-card">
+      <div style="font:700 15px 'Hind Siliguri',sans-serif;color:#14532d">💧 জরুরি খাবার স্যালাইন (ORS) মিক্সার (ডায়রিয়া/পানিশূন্যতায়)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        <button type="button" class="v-btn" id="orsW">💧 ৫০০ ml ফুটানো ঠান্ডা পানি</button>
+        <button type="button" class="v-btn" id="orsS">🧂 ১ চিমটি লবণ</button>
+        <button type="button" class="v-btn" id="orsG">🍯 ১ মুঠো গুড়/চিনি</button>
+      </div>
+      <div id="orsOut" style="margin-top:8px;font-weight:700;font-size:14px;color:#15803d">৩টি উপাদানই যোগ করে জীবনরক্ষাকারী খাবার স্যালাইন তৈরি করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন ভিটামিন স্নেহে দ্রবণীয়, আর কোনটি পানিতে?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 শর্টকাট সূত্র ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ভিটামিন দ্রাব্যতা চেনার ১-সেকেন্ড মন্ত্র: <strong>“A-D-E-K স্নেহে (চর্বিতে), B-C পানিতে!”</strong> · প্রতি <code>100 ml</code> রক্তে লৌহ (Fe) থাকে <strong>৫০ mg</strong> (হিমোগ্লোবিন গঠনে)! · ডায়রিয়ায় স্যালাইন = <strong>৫০০ ml পানি + ১ চিমটি লবণ + ১ মুঠো চিনি/গুড়</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">👁️ ‘জেরোফথ্যালমিয়া’ (Xerophthalmia) রোগ কী? (চাপো)</div>
+        <div class="flip-a">ভিটামিন A-এর তীব্র অভাবে চোখের কর্নিয়ার আবরণ শুষ্ক ও ক্ষতিগ্রস্ত হয়ে দৃষ্টিশক্তি নষ্ট হওয়ার অবস্থাকে <strong>জেরোফথ্যালমিয়া</strong> বলে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🍖 প্রাণিজ বনাম উদ্ভিজ্জ প্রোটিন—কোনটির পুষ্টিমূল্য বেশি? (চাপো)</div>
+        <div class="flip-a"><strong>প্রাণিজ প্রোটিনের</strong> (মাছ, মাংস, ডিম, দুধ)! কারণ এতে মানবদেহের জন্য অত্যাবশ্যকীয় প্রায় সবগুলো অ্যামাইনো অ্যাসিড সঠিক অনুপাতে থাকে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🐟 মাছের স্নেহ পদার্থকে কী বলা হয় এবং এটি কেন উপকারী? (চাপো)</div>
+        <div class="flip-a">মাছের চর্বি সাধারণ তাপমাত্রায় তরল থাকে বলে একে <strong>তেল (অসম্পৃক্ত স্নেহ বা মাছের তেল)</strong> বলে; এটি হৃদরোগের ঝুঁকি কমায় ও রক্তনালিতে জমে না!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🍊</div>
+      <div class="coach-txt">
+        <strong>ভিটামিন C-এর অভাব:</strong> ভিটামিন C-এর অভাবে <strong>স্কার্ভি (দাঁতের মাড়ি দিয়ে রক্ত পড়া)</strong>, ক্ষত শুকাতে দেরি হওয়া, ত্বকে ঘা ও রোগ প্রতিরোধ ক্ষমতা কমে সহজে ঠান্ডা লাগে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — অ্যাসিডোসিস ও অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড</summary>
+      <div class="bridge-body">
+        <p>শরীরে পানির অভাবে রক্তে অম্ল ও ক্ষারের (pH) ভারসাম্য নষ্ট হয়ে <strong>অ্যাসিডোসিস (Acidosis)</strong> ঘটে! আর প্রাণিজ আমিষে ৮–৯টি <strong>Essential Amino Acids</strong> থাকে যা শরীর নিজে বানাতে পারে না—তাই সুষম খাদ্যে ডাল+ভাত কিংবা মাছ-ডিম একসাথে খাওয়া দারুণ বুদ্ধিমানের কাজ।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">স্নেহে ও পানিতে দ্রবণীয় ভিটামিনগুলো কী কী, এবং রাফেজ (আঁশ) পুষ্টি না জোগালেও কেন প্রতিদিন খাওয়া জরুরি? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: খাদ্যের উপাদান, ভিটামিন, খনিজ ও পানি',
+  tag: 'অধ্যায় ১ · পাঠ ১',
+  color: '#16a34a',
+  maxStars: 5,
+  next: { href: 'lesson-02-bmi-food-pyramid.html', label: 'পাঠ ২: সুষম খাদ্য পিরামিড ও বিএমআই →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! ভিটামিন A, D, E ও K স্নেহে দ্রবণীয়; আর ভিটামিন B কমপ্লেক্স ও C পানিতে দ্রবণীয়!'
+      : '💡 সঠিক উত্তর ভিটামিন A, D, E ও K! মনে রাখো: ADEK স্নেহে, BC পানিতে!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const VITS = [
+  { id: 'a', btn: '🥕 ভিটামিন A', emo: '🥕', tag: 'ভিটামিন A', sol: 'স্নেহে দ্রবণীয়', src: 'উৎস: কড মাছ, ডিম, দুধ, গাজর (ক্যারোটিন), লালশাক, পাকা আম ও পেঁপে', work: 'কাজ: দৃষ্টিশক্তি ঠিক রাখা, চোখের কর্নিয়া ও ত্বক সজীব রাখা, রোগ প্রতিরোধ', def: 'অভাবে রোগ: রাতকানা ও জেরোফথ্যালমিয়া (কর্নিয়া শুষ্ক হয়ে অন্ধত্ব)!', tip: '💡 গাজরে প্রচুর ক্যারোটিন থাকে যা দেহে ভিটামিন A-তে রূপান্তরিত হয়!' },
+  { id: 'd', btn: '☀️ ভিটামিন D', emo: '☀️', tag: 'ভিটামিন D', sol: 'স্নেহে দ্রবণীয়', src: 'উৎস: সূর্যের আলো (ত্বকে তৈরি), দুধ, ডিম, মাখন, যকৃত ও মাছের তেল', work: 'কাজ: অস্থি ও দাঁতের কাঠামো গঠন, অন্ত্রে ক্যালসিয়াম শোষণ বৃদ্ধি', def: 'অভাবে রোগ: শিশুদের রিকেটস (হাড় বেঁকে যাওয়া) ও অস্টিওম্যালেশিয়া!', tip: '💡 সকালের মৃদু রোদ ভিটামিন D-এর সবচেয়ে সহজ প্রাকৃতিক উৎস!' },
+  { id: 'c', btn: '🍊 ভিটামিন C', emo: '🍊', tag: 'ভিটামিন C', sol: 'পানিতে দ্রবণীয়', src: 'উৎস: আমলকী, লেবু, কমলা, পেয়ারা, টমেটো, কাঁচা মরিচ ও টাটকা শাকসবজি', work: 'কাজ: ত্বক-হাড়-দাঁতের কোষ গাঁথুনি, ক্ষত পুনর্গঠন ও রোগ প্রতিরোধ ক্ষমতা', def: 'অভাবে রোগ: স্কার্ভি (দাঁতের মাড়ি ফোলা ও রক্ত পড়া), ত্বকে ঘা, সহজে ঠান্ডা!', tip: '💡 পানিতে দ্রবণীয় বলে তাপে নষ্ট হয়—তাই টাটকা কাঁচা ফলে বেশি পাওয়া যায়!' },
+  { id: 'fe', btn: '🩸 লৌহ (Fe)', emo: '🩸', tag: 'খনিজ: লৌহ (Fe)', sol: '৫০ mg / ১০০ ml রক্তে', src: 'উৎস: কলিজা, মাছ, মাংস, ডিম, ফুলকপির পাতা, নটেশাক, কাঁচকলা, ডুমুর', work: 'কাজ: লোহিত রক্তকণিকায় হিমোগ্লোবিন গঠন করে অক্সিজেন পরিবহন করা', def: 'অভাবে রোগ: রক্তশূন্যতা (অ্যানিমিয়া) ও শারীরিক দুর্বলতা!', tip: '💡 প্রতি ১০০ ml রক্তে লৌহের পরিমাণ প্রায় ৫০ mg!' },
+  { id: 'rg', btn: '🌾 রাফেজ (আঁশ)', emo: '🌾', tag: 'রাফেজ / আঁশ', sol: 'উদ্ভিজ্জ সেলুলোজ', src: 'উৎস: শস্যবীজ, ডাল, খোসাসমেত টাটকা ফল, শাকসবজি, আলু ও মটরশুঁটি', work: 'কাজ: মল ত্যাগে সহায়তা, কোষ্ঠকাঠিন্য, হৃদরোগ ও ডায়াবেটিস প্রতিরোধ', def: 'অভাবে সমস্যা: কোষ্ঠকাঠিন্য ও পরিপাকতন্ত্রের জটিলতা!', tip: '💡 রাফেজ সরাসরি পুষ্টি জোগায় না, কিন্তু সুস্থ দেহের জন্য অপরিহার্য!' }
+];
+
+const seenVit = new Set(['a']);
+const orsSet = new Set();
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'n1', text: 'কমপক্ষে ৪টি ভিটামিন/খনিজ কার্ড (A, D, C, Fe, রাফেজ) ঘুরে দেখো' },
+  { id: 'n2', text: 'সব ৫টি পুষ্টি উপাদানই পরীক্ষা সম্পন্ন করো' },
+  { id: 'n3', text: '৩টি উপাদান মিশিয়ে বাসায় খাবার স্যালাইন (ORS) তৈরি করো' }
+], 'l1-mission', 'খাদ্য উপাদান, ভিটামিন ও স্যালাইন ল্যাব সম্পন্ন!');
+
+const vitTabs = document.getElementById('vitTabs');
+VITS.forEach((v, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'v-btn' + (i === 0 ? ' on' : ''); b.textContent = v.btn;
+  b.addEventListener('click', () => {
+    vitTabs.querySelectorAll('.v-btn').forEach((x, idx) => x.classList.toggle('on', idx === i));
+    document.getElementById('vEmo').textContent = v.emo;
+    document.getElementById('vTag').textContent = v.tag;
+    document.getElementById('vSol').textContent = v.sol;
+    document.getElementById('vSrc').textContent = v.src;
+    document.getElementById('vWork').textContent = v.work;
+    document.getElementById('vDef').textContent = v.def;
+    document.getElementById('vTip').textContent = v.tip;
+    seenVit.add(v.id); L.pop();
+    if (seenVit.size >= 4) mApi.done('n1');
+    if (seenVit.size >= 5) mApi.done('n2');
+  });
+  vitTabs.appendChild(b);
+});
+
+function addOrs(key, btnId) {
+  document.getElementById(btnId).addEventListener('click', e => {
+    orsSet.add(key); e.currentTarget.classList.add('on'); L.pop();
+    if (orsSet.size >= 3) {
+      document.getElementById('orsOut').textContent = '✅ জীবনরক্ষাকারী খাবার স্যালাইন (ORS) প্রস্তুত! (৫০০ ml পানি + ১ চিমটি লবণ + ১ মুঠো চিনি/গুড়)';
+      L.good(); mApi.done('n3');
+    } else {
+      document.getElementById('orsOut').textContent = `যোগ হয়েছে: ${L.BN(orsSet.size)} / ৩ উপাদান — বাকিগুলোও যোগ করো!`;
+    }
+  });
+}
+addOrs('w', 'orsW'); addOrs('s', 'orsS'); addOrs('g', 'orsG');
+
+L.sort(document.getElementById('sortBox'), ['স্নেহে দ্রবণীয় ভিটামিন (ADEK)', 'পানিতে দ্রবণীয় ভিটামিন (BC)'], [
+  ['ভিটামিন A (রাতকানা প্রতিরোধী)', 0],
+  ['ভিটামিন D (হাড় ও দাঁত গঠন)', 0],
+  ['ভিটামিন E', 0],
+  ['ভিটামিন K', 0],
+  ['ভিটামিন B কমপ্লেক্স', 1],
+  ['ভিটামিন C (স্কার্ভি প্রতিরোধী)', 1]
+], 'l1-sort', 'সব ভিটামিনের দ্রাব্যতা নিখুঁতভাবে সাজিয়েছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'প্রতি ১০০ ml মানব রক্তে লৌহের (Fe) পরিমাণ প্রায় কত মিলিগ্রাম (mg)?', ans: 50, unit: 'mg', hint: 'পৃষ্ঠা ১০: প্রায় ৫০ mg!' },
+  { q: 'বাসায় খাবার স্যালাইন তৈরিতে ১ চিমটি লবণ ও ১ মুঠো গুড়/চিনির সাথে কত ml ফুটানো পানি মেশাতে হয়?', ans: 500, unit: 'ml', hint: 'আধা লিটার = কত ml?' },
+  { q: 'শরীরে কত শতাংশ (%) পানি কমে গেলে সংজ্ঞা লোপ পায় ও মৃত্যু ঘটতে পারে?', ans: 10, unit: '%', hint: 'দশ শতাংশ!' }
+], 'solve', 'পুষ্টি ও স্বাস্থ্যবিজ্ঞানের সংখ্যাগুলো নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'গাজরে প্রধানত কোন উপাদানটি প্রচুর পরিমাণে পাওয়া যায়?',
+    ['ক্যারোটিন', 'ফসফরাস', 'ভিটামিন ডি', 'ল্যাকটোজ'],
+    'গাজর, লালশাক ও মিষ্টি কুমড়ায় প্রচুর ক্যারোটিন থাকে, যা দেহে ভিটামিন A তৈরিতে সাহায্য করে।',
+    'পৃষ্ঠা ৭ ও ৩১-এর ১ নম্বর MCQ!'
+  ],
+  [
+    'ভিটামিন C-এর তীব্র অভাবে দাঁতের মাড়ি দিয়ে রক্ত পড়ার রোগটিকে কী বলে?',
+    ['স্কার্ভি (Scurvy)', 'জেরোফথ্যালমিয়া', 'অ্যানিমিয়া', 'রিকেটস'],
+    'ভিটামিন C-এর অভাবে স্কার্ভি (দাঁতের মাড়ি ফোলা ও রক্ত পড়া) হয়।',
+    'দাঁতের মাড়ির রক্তক্ষরণজনিত রোগ!'
+  ],
+  [
+    'আম, পেঁপে, কলা ও মধুতে থাকা ‘ফল শর্করা (Fruit Sugar)’-এর নাম কী?',
+    ['ফ্রুক্টোজ (Fructose)', 'ল্যাকটোজ', 'গ্লাইকোজেন', 'সেলুলোজ'],
+    'মিষ্টি ফল ও ফুলের মধুতে ফ্রুক্টোজ থাকে বলে একে ফল শর্করা বা Fruit Sugar বলা হয়।',
+    'Fruit থেকে নামটি এসেছে!'
+  ],
+  [
+    'রাফেজ বা আঁশযুক্ত খাবার মূলত উদ্ভিদের কোষপ্রাচীরের কোন উপাদান দিয়ে তৈরি?',
+    ['সেলুলোজ', 'গ্লাইকোজেন', 'ল্যাকটোজ', 'হিমোগ্লোবিন'],
+    'রাফেজ মূলত অপাচ্য সেলুলোজ দিয়ে তৈরি যা কোষ্ঠকাঠিন্য, হৃদরোগ ও ডায়াবেটিস প্রতিরোধ করে।',
+    'উদ্ভিদের কোষপ্রাচীর কী দিয়ে তৈরি?'
+  ]
+], 'quiz', 'পাঠ ১ পুষ্টিবিদ!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—ADEK/BC ভিটামিন ও রাফেজের উপকারিতা বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 চমৎকার ব্যাখ্যা! পুষ্টি ও ভিটামিনের ভিত্তি তোমার একদম মজবুত হয়েছে!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

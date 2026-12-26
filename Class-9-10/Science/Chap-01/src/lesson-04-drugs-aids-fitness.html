@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: মাদকাসক্তি প্রতিরোধ, এইডস (HIV) ও শারীরিক ফিটনেস — বিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #14532d; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #14532d; }
+  .chk-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .ck-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #86efac; background: #fff; color: #14532d; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .ck-btn.on, .ck-btn.on:hover:not(:disabled) { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #14532d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #86efac; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🚭 মাদকাসক্তি, এইডস (HIV) ও শারীরিক ফিটনেস</h2>
+    <div class="coach">
+      <div class="coach-av">🩺</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> তামাক (নিকোটিন) ও মাদকদ্রব্য শুধু একজন মানুষের স্বাস্থ্যই নয়, পুরো পরিবার ও সমাজকে ধ্বংস করে! মাদকাসক্ত ব্যক্তির চিকিৎসায় খুব গুরুত্বপূর্ণ নিয়ম: <strong>মাদক কখনো হঠাৎ একেবারে বন্ধ না করে, চিকিৎসকের তত্ত্বাবধানে ধীরে ধীরে মাত্রা কমিয়ে বন্ধ করতে হয়</strong> (হঠাৎ বন্ধ করলে শারীরিক ঝুঁকি হতে পারে)!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">মানবদেহের রক্তস্রোতে প্রবেশ করার পর <strong>HIV ভাইরাস</strong> শ্বেত রক্তকণিকার কোন কোষটিকে আক্রমণ করে স্বাভাবিক রোগ প্রতিরোধ ক্ষমতা নষ্ট করে দেয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">লোহিত রক্তকণিকা</button>
+        <button type="button" class="pred-btn" data-ok="1">টি-লিম্ফোসাইট (T-lymphocyte)</button>
+        <button type="button" class="pred-btn" data-ok="0">অণুচক্রিকা</button>
+        <button type="button" class="pred-btn" data-ok="0">অস্থিকোষ</button>
+      </div>
+      <div class="pred-res" id="predRes4"></div>
+    </div>
+
+    <p><strong>HIV/AIDS সচেতনতা (পৃষ্ঠা ২৮):</strong> HIV সংক্রমণের প্রথম <strong>৫–১০ বছর</strong> কোনো রোগের লক্ষণ প্রকাশ নাও পেতে পারে (বাহক অবস্থা)। এটি ছড়ায়: অনিরাপদ যৌন সংযোগ, আক্রান্ত মায়ের গর্ভ/বুকের দুধ, সংক্রমিত রক্ত গ্রহণ এবং মাদক ব্যবহারকারীদের একই সিরিঞ্জ বহুজন ব্যবহার করলে। <strong>যেসব মাধ্যমে HIV ছড়ায় না:</strong> খাদ্য, পানি, মশা বা কীটপতঙ্গ কিংবা এইডস রোগীর সাধারণ স্পর্শ! আর <strong>শারীরিক ফিটনেসের</strong> জন্য নিয়মিত ব্যায়াম, সুষম খাদ্য ও <strong>কর্মান্তর বিশ্রাম</strong> (একঘেয়ে কাজ ছেড়ে অন্য সৃজনশীল/আনন্দদায়ক কাজে মন দেওয়া) অপরিহার্য।</p>
+  </section>
+
+  <section>
+    <h2>🛡️ এইডস (HIV) প্রতিরোধ শিল্ড ও সত্য-কুসংস্কার ল্যাব</h2>
+    <p>নিচের প্রতিটি পরিস্থিতিতে ক্লিক করে দেখো—কোনটিতে HIV ছড়ানোর ঝুঁকি আছে আর কোনটি সম্পূর্ণ নিরাপদ, তারপর ৩টি মিশন জয় করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="chk-row" id="hivBtns"></div>
+
+    <div class="lab-stage">
+      <svg id="hivSvg" viewBox="0 0 680 195" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="195" rx="16" fill="#0f172a"/>
+        <!-- T-Lymphocyte Cell -->
+        <circle id="tCell" cx="120" cy="96" r="52" fill="#14532d" stroke="#4ade80" stroke-width="3"/>
+        <text x="120" y="90" fill="#dcfce7" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">শ্বেত কণিকা</text>
+        <text x="120" y="110" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">T-Lymphocyte</text>
+
+        <!-- Result Panel -->
+        <rect x="205" y="24" width="450" height="146" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text id="hTitle" x="430" y="56" fill="#fef08a" font-size="16" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">উপরের পরিস্থিতিগুলোতে ক্লিক করে যাচাই করো!</text>
+        <text id="hLine1" x="430" y="96" fill="#e2e8f0" font-size="14" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif">HIV আমাদের রোগ প্রতিরোধী T-লিম্ফোসাইটকে আক্রমণ করে।</text>
+        <text id="hLine2" x="430" y="132" fill="#4ade80" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">সঠিক শিক্ষা ও সচেতনতাই AIDS প্রতিরোধের সেরা উপায়!</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন মাধ্যমে HIV ছড়ায়, আর কোন মাধ্যমে ছড়ায় না?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 স্বাস্থ্যসচেতনতা শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ৩টি গোল্ডেন তথ্য: (১) <strong>HIV</strong> আক্রমণ করে <strong>T-লিম্ফোসাইটকে</strong> (লক্ষণ সুপ্ত থাকতে পারে <strong>৫–১০ বছর</strong>); (২) <strong>খাদ্য, পানি, মশা বা সাধারণ স্পর্শে</strong> AIDS ছড়ায় না; (৩) <strong>মাদক নিরাময়ে</strong> সহানুভূতি, পুনর্বাসন ও ধীরে ধীরে মাত্রা কমানো জরুরি!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🏃 ‘কর্মান্তরকে বিশ্রাম বলা হয়’ কেন? (চাপো)</div>
+        <div class="flip-a">একটানা একই কাজ করলে দেহের নির্দিষ্ট পেশি বা মস্তিষ্কের একাংশ ক্লান্ত হয়। তখন ওই কাজ ছেড়ে অন্য ধরনের কাজ (যেমন পড়ার পর খেলা বা বাগান করা) করলে ক্লান্ত অংশটি বিশ্রাম পায়—তাই কর্মান্তরও এক ধরনের বিশ্রাম!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">💊 মাদকাসক্ত ব্যক্তির চিকিৎসায় হঠাৎ মাদক বন্ধ করা হয় না কেন? (চাপো)</div>
+        <div class="flip-a">আসক্ত ব্যক্তি হঠাৎ একেবারে মাদক বন্ধ করলে শরীরে মারাত্মক প্রতিক্রিয়া ও বিপজ্জনক অবস্থা তৈরি হতে পারে; তাই ডাক্তারের তত্ত্বাবধানে ধীরে ধীরে মাত্রা কমিয়ে বন্ধ করতে হয়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🦟 মশার কামড় বা একই থালায় ভাত খেলে কি AIDS হয়? (চাপো)</div>
+        <div class="flip-a"><strong>একদম না!</strong> খাদ্য, পানি, মশা-কীটপতঙ্গ কিংবা সাধারণ স্পর্শে HIV ছড়ানোর কোনো আশঙ্কা নেই।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">💪</div>
+      <div class="coach-txt">
+        <strong>মানবিকতা ও সচেতনতা:</strong> এইডস আক্রান্ত রোগীকে ঘৃণা বা একঘরে না করে সহানুভূতি দেখানো উচিত—কারণ সাধারণ মেলামেশা বা স্পর্শে এই রোগ ছড়ায় না!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ইমিউনোলজি, CD4+ T-Cell ও অ্যান্টি-রেট্রোভাইরাল থেরাপি (ART)</summary>
+      <div class="bridge-body">
+        <p>আধুনিক চিকিৎসাবিজ্ঞানে HIV প্রতিরোধে <strong>ART (Antiretroviral Therapy)</strong> আবিষ্কৃত হয়েছে, যা শরীরে ভাইরাসের বংশবৃদ্ধি প্রায় শূন্যে নামিয়ে T-লিম্ফোসাইট (CD4+ কোষ)-কে রক্ষা করে এবং রোগীকে দীর্ঘ সুস্থ জীবনযাপনে সাহায্য করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">HIV কীভাবে শরীরের রোগ প্রতিরোধ ক্ষমতা নষ্ট করে এবং ‘কর্মান্তরকে কেন বিশ্রাম বলা হয়’? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'পাঠ ৪: মাদকাসক্তি প্রতিরোধ, এইডস (HIV) ও শারীরিক ফিটনেস',
+  tag: 'অধ্যায় ১ · পাঠ ৪',
+  color: '#16a34a',
+  maxStars: 5,
+  next: { href: 'lesson-05-practice.html', label: 'পাঠ ৫: অনুশীলনী ১ ও বোর্ড প্রস্তুতি →' }
+});
+
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes4').textContent = ok
+      ? '🎯 একদম ঠিক! HIV শ্বেত রক্তকণিকার T-লিম্ফোসাইটকে আক্রমণ করে স্বাভাবিক রোগ প্রতিরোধ ক্ষমতা নষ্ট করে!'
+      : '💡 সঠিক উত্তর টি-লিম্ফোসাইট (T-lymphocyte)! এটি শ্বেত রক্তকণিকার গুরুত্বপূর্ণ রোগ প্রতিরোধী কোষ।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const SCENARIOS = [
+  { id: 'syr', btn: '💉 একই সিরিঞ্জ ব্যবহার', risk: true, title: '🚨 উচ্চ ঝুঁকি! সংক্রমিত সুচ বা সিরিঞ্জ', l1: 'মাদক ব্যবহারকারীদের একই সিরিঞ্জ বহুজন ব্যবহারে সরাসরি রক্তে HIV প্রবেশ করে!', l2: 'প্রতিরোধ: সব সময় নতুন জীবাণুমুক্ত ডিসপোজেবল সিরিঞ্জ ব্যবহার ও মাদক বর্জন!' },
+  { id: 'bld', btn: '🩸 অপরীক্ষিত রক্ত গ্রহণ', risk: true, title: '🚨 উচ্চ ঝুঁকি! স্ক্রিনিং ছাড়া রক্ত সঞ্চালন', l1: 'আক্রান্ত ব্যক্তির রক্ত পরীক্ষা না করে গ্রহণ করলে সুস্থ দেহে HIV সংক্রমিত হয়!', l2: 'প্রতিরোধ: রক্ত নেওয়ার আগে অবশ্যই ল্যাবে HIV স্ক্রিনিং পরীক্ষা করতে হবে!' },
+  { id: 'mos', btn: '🦟 মশার কামড়', risk: false, title: '✅ নিরাপদ! মশা বা কীটপতঙ্গে HIV ছড়ায় না', l1: 'মশা, মাছি বা কোনো কীটপতঙ্গের কামড়ে HIV সংক্রমিত হয় না!', l2: 'কুসংস্কার দূর করো—সঠিক বৈজ্ঞানিক তথ্য জানো!' },
+  { id: 'tch', btn: '🤝 হাত মেলানো / একসাথে খাওয়া', risk: false, title: '✅ সম্পূর্ণ নিরাপদ! সাধারণ স্পর্শ ও খাদ্যে ছড়ায় না', l1: 'খাদ্য, পানি বা এইডস রোগীর সাধারণ স্পর্শে HIV ছড়ানোর কোনো আশঙ্কা নেই!', l2: 'আক্রান্ত ব্যক্তির প্রতি সহানুভূতিশীল আচরণ করো!' }
+];
+
+const seenSc = new Set();
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'h1', text: 'উচ্চ ঝুঁকির দুটি মাধ্যম (একই সিরিঞ্জ ও অপরীক্ষিত রক্ত) পরীক্ষা করো' },
+  { id: 'h2', text: 'নিরাপদ দুটি কুসংস্কার-খণ্ডন (মশার কামড় ও স্পর্শ/খাদ্য) পরীক্ষা করো' },
+  { id: 'h3', text: 'সব ৪টি পরিস্থিতি যাচাই সম্পন্ন করো' }
+], 'l4-mission', 'HIV সচেতনতা ও প্রতিরোধ ল্যাব সম্পন্ন!');
+
+const hivBtns = document.getElementById('hivBtns');
+SCENARIOS.forEach(s => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'ck-btn'; b.textContent = s.btn;
+  b.addEventListener('click', () => {
+    hivBtns.querySelectorAll('.ck-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('hTitle').textContent = s.title;
+    document.getElementById('hLine1').textContent = s.l1;
+    document.getElementById('hLine2').textContent = s.l2;
+    document.getElementById('tCell').setAttribute('stroke', s.risk ? '#ef4444' : '#4ade80');
+    document.getElementById('tCell').setAttribute('fill', s.risk ? '#7f1d1d' : '#14532d');
+    seenSc.add(s.id); L.pop();
+    if (seenSc.has('syr') && seenSc.has('bld')) mApi.done('h1');
+    if (seenSc.has('mos') && seenSc.has('tch')) mApi.done('h2');
+    if (seenSc.size >= 4) mApi.done('h3');
+  });
+  hivBtns.appendChild(b);
+});
+
+L.sort(document.getElementById('sortBox'), ['🚨 HIV ছড়ানোর মাধ্যম', '✅ HIV ছড়ায় না (নিরাপদ)'], [
+  ['আক্রান্ত ব্যক্তির অপরীক্ষিত রক্ত গ্রহণ', 0],
+  ['মাদক গ্রহণে একই সিরিঞ্জ বহুজন ব্যবহার', 0],
+  ['আক্রান্ত মায়ের গর্ভ বা বুকের দুধ', 0],
+  ['একই পাত্রে খাদ্য ও পানি গ্রহণ', 1],
+  ['মশা বা কীটপতঙ্গের কামড়', 1],
+  ['আক্রান্ত ব্যক্তির সাথে হাত মেলানো বা সাধারণ স্পর্শ', 1]
+], 'l4-sort', 'HIV সংক্রমণ সম্পর্কে সব সত্য ও কুসংস্কার আলাদা করেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'HIV সংক্রমণের পর সাধারণত সর্বনিম্ন ৫ বছর থেকে সর্বোচ্চ কত বছর পর্যন্ত কোনো লক্ষণ প্রকাশ নাও পেতে পারে?', ans: 10, unit: 'বছর', hint: '৫–১০ বছর!' },
+  { q: 'AIDS রোগের জন্য দায়ী ভাইরাসটির ৩ অক্ষরের ইংরেজি সংক্ষিপ্ত নাম কী?', ans: 'HIV', accept: ['HIV', 'hiv'], hint: 'Human Immunodeficiency Virus!' }
+], 'solve', 'স্বাস্থ্যবিজ্ঞান তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'HIV ভাইরাস রক্তস্রোতে প্রবেশ করে শ্বেত রক্তকণিকার কোন কোষটিকে ধ্বংস করে?',
+    ['T-লিম্ফোসাইট', 'প্লাজমা', 'হিমোগ্লোবিন', 'সেলুলোজ'],
+    'HIV শ্বেত রক্তকণিকার T-লিম্ফোসাইটকে আক্রমণ করে দেহের স্বাভাবিক রোগ প্রতিরোধ ক্ষমতা নষ্ট করে দেয়।',
+    'ইংরেজি T অক্ষর দিয়ে শুরু!'
+  ],
+  [
+    'নিচের কোন মাধ্যমে HIV ছড়ানোর কোনো আশঙ্কা নেই?',
+    ['খাদ্য, পানি, মশার কামড় ও সাধারণ স্পর্শ', 'অপরীক্ষিত সংক্রমিত রক্ত গ্রহণ', 'একই সিরিঞ্জ বহুজন ব্যবহার', 'অনিরাপদ যৌন সংযোগ'],
+    'খাদ্য, পানি, মশা-কীটপতঙ্গ বা সাধারণ স্পর্শে HIV ছড়ায় না।',
+    'কোনগুলো সম্পূর্ণ নিরাপদ দৈনন্দিন সংস্পর্শ?'
+  ],
+  [
+    'মাদকাসক্ত ব্যক্তির চিকিৎসায় মাদক কীভাবে বন্ধ করতে হয়?',
+    ['ধীরে ধীরে মাত্রা কমিয়ে চিকিৎসকের তত্ত্বাবধানে', 'হঠাৎ এক দিনে জোর করে', 'কোনো চিকিৎসা ছাড়াই', 'তাকে ঘরবন্দী রেখে'],
+    'হঠাৎ মাদক বন্ধ করা শারীরিকভাবে বিপজ্জনক হতে পারে; তাই ধীরে ধীরে মাত্রা কমিয়ে সহানুভূতির সাথে চিকিৎসা করা হয়।',
+    'পৃষ্ঠা ২৬-এর মাদক আসক্তি নিয়ন্ত্রণ অংশ মনে করো!'
+  ],
+  [
+    'একটানা একই কাজ করার পর ভিন্ন ধরনের সৃজনশীল বা আনন্দদায়ক কাজ করলে ক্লান্তি দূর হয়—একে কী বলে?',
+    ['কর্মান্তর বিশ্রাম', 'স্থূলতা', 'অ্যাসিডোসিস', 'জেরোফথ্যালমিয়া'],
+    'কাজের ধরন বদলে নেওয়াকে কর্মান্তর বলে, যা ক্লান্ত পেশি ও মস্তিষ্ককে বিশ্রাম দেয়।',
+    'কর্ম + অন্তর = ?'
+  ]
+], 'quiz', 'পাঠ ৪ হেলথ অ্যাম্বাসেডর!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—HIV-এর T-লিম্ফোসাইট আক্রমণ ও কর্মান্তর বিশ্রাম দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি একজন সচেতন স্বাস্থ্য-দূতের মতো ব্যাখ্যা করেছ!';
+  L.win('l4-teach', 'পাঠ ৪ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

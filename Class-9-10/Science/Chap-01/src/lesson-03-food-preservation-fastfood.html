@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: খাদ্য সংরক্ষণ, রাসায়নিক প্রিজারভেটিভ ও ফাস্ট ফুড — বিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #14532d; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #14532d; }
+  .pr-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .pr-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #86efac; background: #fff; color: #14532d; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pr-btn.on, .pr-btn.on:hover:not(:disabled) { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #14532d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #86efac; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>❄️ খাদ্য সংরক্ষণের ৪ পদ্ধতি ও প্রিজারভেটিভ</h2>
+    <div class="coach">
+      <div class="coach-av">🧊</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> ব্যাকটেরিয়া, ছত্রাক ও এনজাইমের ক্রিয়ার ফলে খাবার পচে যায়। শীতকালে তাপমাত্রা কম থাকায় জীবাণুর বংশবৃদ্ধি ও এনজাইমের ক্রিয়া ধীর হয়—তাই <strong>শীতকালে খাদ্য সহজে নষ্ট হয় না!</strong> আর <strong>ফ্রিজিং (Freezing)</strong> পদ্ধতিতে খাবারকে <strong>০° ফারেনহাইট বা −১৮° সেলসিয়াস</strong> (বা তার নিচে) রাখলে দীর্ঘদিন তাজা থাকে!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">আচার, চাটনি ও সসে জীবাণু রোধে ব্যবহৃত পরিচিত <strong>ভিনেগার (Vinegar)</strong> আসলে কোন অ্যাসিডের ৪–১০% জলীয় দ্রবণ?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="1">অ্যাসেটিক অ্যাসিড (Acetic Acid)</button>
+        <button type="button" class="pred-btn" data-ok="0">সালফিউরিক অ্যাসিড</button>
+        <button type="button" class="pred-btn" data-ok="0">হাইড্রোক্লোরিক অ্যাসিড</button>
+        <button type="button" class="pred-btn" data-ok="0">নাইট্রিক অ্যাসিড</button>
+      </div>
+      <div class="pred-res" id="predRes3"></div>
+    </div>
+
+    <p><strong>অনুমোদিত রাসায়নিক সংরক্ষক (Preservatives, পৃষ্ঠা ২১):</strong> (১) <strong>ভিনেগার</strong> (অ্যাসেটিক অ্যাসিডের ৪–১০% জলীয় দ্রবণ — আচার, চাটনি, সস); (২) <strong>সালফেটের লবণ</strong> (Sodium bisulphite / Potassium meta-bisulphite — ছত্রাক ও ব্যাকটেরিয়া রোধ); (৩) <strong>Sodium benzoate</strong> (Benzoic acid-এর লবণ — বিশেষত ছত্রাক ইস্ট রোধে ফলের রস ও শাঁস সংরক্ষণে); এবং (৪) <strong>Sorbates ও Propionic acid-এর লবণ</strong> (দই, মিষ্টি, পনির, মাখন ও বেকারি সামগ্রী)। তবে এসব সংরক্ষকের কোনো পুষ্টিগুণ নেই এবং অতিরিক্ত বা নিষিদ্ধ রাসায়নিক (ফরমালিন, কার্বাইড, কাপড়ের রঙ) স্বাস্থ্যের জন্য মারাত্মক ক্ষতিকর!</p>
+  </section>
+
+  <section>
+    <h2>🔬 লাইভ খাদ্য সংরক্ষণ তাপমাত্রা ও ফাস্ট ফুড বনাম প্রাকৃতিক খাবার ল্যাব</h2>
+    <p>তাপমাত্রা স্লাইডার বদলে দেখো জীবাণুর বৃদ্ধি কখন থামে (<code>−18°C</code> ফ্রিজিং!), আর প্রতিটি খাবারের জন্য সঠিক সংরক্ষক বেছে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="prSvg" viewBox="0 0 680 205" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="205" rx="16" fill="#0f172a"/>
+        <!-- Temp Gauge -->
+        <rect x="24" y="22" width="290" height="162" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="169" y="48" fill="#bae6fd" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🌡️ সংরক্ষণ তাপমাত্রা ও জীবাণু সক্রিয়তা</text>
+        <text id="tmpTxt" x="169" y="96" fill="#38bdf8" font-size="32" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">4°C</text>
+        <text id="tmpMode" x="169" y="128" fill="#fde047" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">রেফ্রিজারেশন (কিছুদিন ভালো থাকে)</text>
+        <text id="tmpBac" x="169" y="158" fill="#cbd5e1" font-size="12.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">জীবাণুর বৃদ্ধি: ধীর গতিতে চলছে</text>
+
+        <!-- Preservative Match Panel -->
+        <rect x="336" y="22" width="320" height="162" rx="14" fill="#1e293b" stroke="#4ade80" stroke-width="2"/>
+        <text x="496" y="48" fill="#bbf7d0" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🧪 নিরাপদ রাসায়নিক সংরক্ষক ল্যাব</text>
+        <text id="prEmo" x="496" y="94" font-size="36" text-anchor="middle">🥒</text>
+        <text id="prName" x="496" y="128" fill="#fef08a" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">ভিনেগার (৪–১০% অ্যাসেটিক অ্যাসিড)</text>
+        <text id="prUse" x="496" y="158" fill="#e2e8f0" font-size="12.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">ব্যবহার: আচার, চাটনি ও সসে জীবাণু রোধ</text>
+      </svg>
+    </div>
+
+    <div style="margin-top:10px;padding:12px 14px;background:#fff;border:1.5px solid #bbf7d0;border-radius:14px">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#14532d">
+        🌡️ তাপমাত্রা পরিবর্তন করো: <span id="tVal">4</span>°C
+        <input id="tSl" type="range" min="-22" max="36" value="4" style="width:100%;margin-top:5px">
+      </label>
+      <div class="pr-row" id="prBtns" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: প্রাকৃতিক সুষম খাবার বনাম ফাস্ট ফুড/জাংক ফুডের প্রভাব</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 শর্টকাট সূত্র ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 প্রিজারভেটিভ ৩ জোড়া: <strong>আচার/সস</strong> → ভিনেগার (৪–১০% অ্যাসেটিক অ্যাসিড) · <strong>ফলের রস ও শাঁস (ইস্ট রোধ)</strong> → Sodium benzoate · <strong>দই/মিষ্টি/বেকারি</strong> → Sorbates ও Propionic acid লবণ · <strong>ফ্রিজিং</strong> → ০°F বা −১৮°C!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🍔 ফাস্ট ফুড (বার্গার, পিজ্জা, চিপস, সফট ড্রিংকস) বেশি খেলে কী হয়? (চাপো)</div>
+        <div class="flip-a">(১) দাঁত ও ত্বক নষ্ট হয়, (২) শরীরে ভিটামিন ও খনিজ পদার্থের অভাব ঘটে, (৩) অতিরিক্ত চর্বি ও চিনি জমে স্থূলতা ও হৃদরোগের ঝুঁকি বাড়ে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">❄️ রেফ্রিজারেশন আর ফ্রিজিং-এর পার্থক্য কী? (চাপো)</div>
+        <div class="flip-a"><strong>রেফ্রিজারেশনে</strong> (প্রায় ৪°C) খাবার কিছুদিন ভালো থাকে (জীবাণু দীর্ঘদিন পুরোপুরি থামে না); কিন্তু <strong>ফ্রিজিংয়ে</strong> (−১৮°C / ০°F বা নিচে) মাছ, মাংস, সবজি ও আইসক্রিম দীর্ঘদিন ভালো থাকে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">☀️ ‘শুষ্ককরণ (Drying)’ পদ্ধতিতে খাবার কীভাবে বাঁচে? (চাপো)</div>
+        <div class="flip-a">খাদ্যবস্তু থেকে পানি শুকিয়ে ফেলা হয় বলে ছত্রাক ও ব্যাকটেরিয়া জন্মাতে পারে না এবং এনজাইমের ক্রিয়াও প্রতিহত হয় (যেমন শুঁটকি, ডাল, শস্যদানা)।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🥗</div>
+      <div class="coach-txt">
+        <strong>প্রাকৃতিক খাবারের জাদু:</strong> বাসায় রান্না করা খাবার, টাটকা ফল, শাকসবজি, মাছ ও ফাইবারযুক্ত খাবার ত্বকের মসৃণতা ও সজীবতা বজায় রাখে এবং শরীরকে রোগমুক্ত রাখে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ফুড টেকনোলজি, পাস্তুরায়ন ও কোল্ড চেইন</summary>
+      <div class="bridge-body">
+        <p>আধুনিক খাদ্য প্রকৌশলে দুধের জীবাণু মারতে লুই পাস্তুরের <strong>পাস্তুরায়ন (Pasteurization)</strong> এবং আন্তর্জাতিক রপ্তানিতে <strong>−১৮°C কোল্ড চেইন</strong> ব্যবহার করা হয়, যাতে কোনো ক্ষতিকর রাসায়নিক ছাড়াই নিরাপদ খাদ্য ভোক্তার হাতে পৌঁছায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">শীতকালে খাবার সহজে নষ্ট হয় না কেন, এবং বার্গার-চিপসের বদলে বাসার খাবার খাওয়া কেন ভালো? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পাঠ ৩: খাদ্য সংরক্ষণ, রাসায়নিক প্রিজারভেটিভ ও ফাস্ট ফুড',
+  tag: 'অধ্যায় ১ · পাঠ ৩',
+  color: '#16a34a',
+  maxStars: 5,
+  next: { href: 'lesson-04-drugs-aids-fitness.html', label: 'পাঠ ৪: মাদকাসক্তি, এইডস ও ফিটনেস →' }
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes3').textContent = ok
+      ? '🎯 একদম ঠিক! অ্যাসেটিক অ্যাসিডের ৪–১০% জলীয় দ্রবণকে ভিনেগার বলে!'
+      : '💡 সঠিক উত্তর অ্যাসেটিক অ্যাসিড (Acetic Acid)! এর ৪–১০% জলীয় দ্রবণই ভিনেগার।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const seenPr = new Set(['vin']);
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'f1', text: 'তাপমাত্রা −১৮°C বা তার নিচে নামিয়ে ফ্রিজিং (Freezing) অবস্থা দেখো' },
+  { id: 'f2', text: 'তাপমাত্রা ৩০°C+ করে গরম আবহাওয়ায় জীবাণুর ঝুঁকি দেখো' },
+  { id: 'f3', text: 'সব ৪টি নিরাপদ সংরক্ষক (ভিনেগার, সালফাইট, বেনজোয়েট, সরবেট) পরীক্ষা করো' }
+], 'l3-mission', 'খাদ্য সংরক্ষণ ও প্রিজারভেটিভ ল্যাব সম্পন্ন!');
+
+document.getElementById('tSl').addEventListener('input', e => {
+  const t = Number(e.target.value);
+  document.getElementById('tVal').textContent = t;
+  document.getElementById('tmpTxt').textContent = t + '°C';
+  if (t <= -18) {
+    document.getElementById('tmpTxt').setAttribute('fill', '#38bdf8');
+    document.getElementById('tmpMode').textContent = '❄️ ফ্রিজিং (≤ −১৮°C / ০°F) — দীর্ঘদিন তাজা!';
+    document.getElementById('tmpBac').textContent = 'জীবাণু ও এনজাইম নিষ্ক্রিয়: মাছ-মাংস-সবজি নিরাপদ!';
+    mApi.done('f1');
+  } else if (t <= 8) {
+    document.getElementById('tmpTxt').setAttribute('fill', '#4ade80');
+    document.getElementById('tmpMode').textContent = '🧊 রেফ্রিজারেশন — কিছুদিন ভালো থাকে';
+    document.getElementById('tmpBac').textContent = 'জীবাণুর বৃদ্ধি ধীর (দীর্ঘদিন নয়)';
+  } else if (t >= 30) {
+    document.getElementById('tmpTxt').setAttribute('fill', '#ef4444');
+    document.getElementById('tmpMode').textContent = '🔥 গরম আবহাওয়া — খাবার দ্রুত পচে!';
+    document.getElementById('tmpBac').textContent = 'ব্যাকটেরিয়া ও এনজাইম অতি দ্রুত সক্রিয়!';
+    mApi.done('f2');
+  } else {
+    document.getElementById('tmpTxt').setAttribute('fill', '#fbbf24');
+    document.getElementById('tmpMode').textContent = '🌤️ সাধারণ কক্ষ তাপমাত্রা';
+    document.getElementById('tmpBac').textContent = 'জীবাণু ধীরে ধীরে বংশবৃদ্ধি করছে';
+  }
+});
+
+const PRES = [
+  { id: 'vin', btn: '🥒 ভিনেগার', emo: '🥒', name: 'ভিনেগার (৪–১০% অ্যাসেটিক অ্যাসিড)', use: 'ব্যবহার: আচার, চাটনি ও সসে জীবাণু রোধ' },
+  { id: 'sul', btn: '🧪 সালফাইট লবণ', emo: '🧪', name: 'Sodium bisulphite / Potassium meta-bisulphite', use: 'ব্যবহার: ছত্রাক, ব্যাকটেরিয়া ও অণুজীবের বৃদ্ধি রোধ' },
+  { id: 'ben', btn: '🧃 Sodium benzoate', emo: '🧃', name: 'Sodium benzoate (Benzoic Acid-এর লবণ)', use: 'ব্যবহার: ছত্রাক ইস্ট রোধে ফলের রস ও শাঁস সংরক্ষণ' },
+  { id: 'sor', btn: '🍰 Sorbates', emo: '🍰', name: 'Sorbic ও Propionic Acid-এর লবণ (Sorbates)', use: 'ব্যবহার: দই, মিষ্টি, পনির, মাখন ও বেকারি সামগ্রী' }
+];
+const prBtns = document.getElementById('prBtns');
+PRES.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pr-btn' + (i === 0 ? ' on' : ''); b.textContent = p.btn;
+  b.addEventListener('click', () => {
+    prBtns.querySelectorAll('.pr-btn').forEach((x, idx) => x.classList.toggle('on', idx === i));
+    document.getElementById('prEmo').textContent = p.emo;
+    document.getElementById('prName').textContent = p.name;
+    document.getElementById('prUse').textContent = p.use;
+    seenPr.add(p.id); L.pop();
+    if (seenPr.size >= 4) mApi.done('f3');
+  });
+  prBtns.appendChild(b);
+});
+
+L.sort(document.getElementById('sortBox'), ['প্রাকৃতিক সুষম খাবার (উপকারী)', 'ফাস্ট ফুড / জাংক ফুড (ক্ষতিকর)'], [
+  ['ত্বকের মসৃণতা ও সজীবতা বজায় রাখে', 0],
+  ['পর্যাপ্ত ভিটামিন, খনিজ ও ফাইবার জোগায়', 0],
+  ['দাঁত ও ত্বক নষ্ট করে দিতে পারে', 1],
+  ['শরীরে ভিটামিন ও খনিজ পদার্থের অভাব ঘটায়', 1],
+  ['অধিক পরিমাণে চর্বি জমে স্থূলতা বাড়ায়', 1]
+], 'l3-sort', 'প্রাকৃতিক খাবার ও ফাস্ট ফুডের প্রভাব নিখুঁতভাবে আলাদা করেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ফ্রিজিং (Freezing) পদ্ধতিতে খাবারকে সেলসিয়াস স্কেলে কত ডিগ্রি বা তার নিচে রাখা হয়? (ঋণাত্মক সংখ্যা লেখো, যেমন -18)', ans: -18, unit: '°C', hint: '০° ফারেনহাইট = মাইনাস ১৮° সেলসিয়াস!' },
+  { q: 'ভিনেগার হলো অ্যাসেটিক অ্যাসিডের সর্বনিম্ন ৪% থেকে সর্বোচ্চ কত শতাংশ (%) জলীয় দ্রবণ?', ans: 10, unit: '%', hint: '৪–১০%!' }
+], 'solve', 'খাদ্য সংরক্ষণের সংখ্যাগত তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'ফলের রস ও ফলের শাঁসে ছত্রাক ইস্ট-এর বৃদ্ধি প্রতিহত করতে কোন রাসায়নিক সংরক্ষকটি খুবই উপযোগী?',
+    ['সোডিয়াম বেনজোয়েট (Sodium benzoate)', 'ফরমালিন', 'কার্বাইড', 'ইউরিয়া'],
+    'Benzoic Acid-এর লবণ Sodium benzoate বিশেষভাবে ছত্রাক ইস্ট-এর বৃদ্ধি প্রতিহত করে ফলের রস ও শাঁস সংরক্ষণে ব্যবহৃত হয়।',
+    'Benzoic Acid-এর লবণ কোনটি?'
+  ],
+  [
+    'দই, মিষ্টি, পনির, মাখন ও বেকারি সামগ্রী সংরক্ষণে কোন লবণগুলো ব্যবহৃত হয়?',
+    ['Propionic ও Sorbic Acid-এর লবণ (Sorbates)', 'হাইড্রোক্লোরিক অ্যাসিড', 'কাপড়ের রঙ', 'কস্টিক সোডা'],
+    'দই, মিষ্টি, পনির, মাখন ও বেকারি সামগ্রী সংরক্ষণে Propionic acid ও Sorbic acid-এর লবণ (Sorbates) ব্যবহৃত হয়।',
+    'পৃষ্ঠা ২১-এর শেষ অনুচ্ছেদ মনে করো!'
+  ],
+  [
+    'ফ্রিজিং পদ্ধতিতে খাদ্য ও খাদ্যদ্রব্যকে কত তাপমাত্রায় বা তার নিচে রাখা হয়?',
+    ['০° ফারেনহাইট বা −১৮° সেলসিয়াস', '২০° সেলসিয়াস', '৩৭° সেলসিয়াস', '১০০° সেলসিয়াস'],
+    'ফ্রিজিংয়ে খাবারকে ০°F বা −১৮°C বা তার নিচে রেখে দীর্ঘদিন সংরক্ষণ করা হয়।',
+    'পানির হিমাঙ্কেরও ১৮ ডিগ্রি নিচে!'
+  ],
+  [
+    'বাসায় রান্না করা খাবার, টাটকা ফল, শাকসবজি, মাছ ও ফাইবারযুক্ত খাবার খেলে কোন উপকারটি হয়?',
+    ['ত্বকের মসৃণতা ও সজীবতা বজায় থাকে', 'দাঁত নষ্ট হয়', 'বারবার ক্ষুধা লাগে', 'অতিরিক্ত চর্বি জমে'],
+    'প্রাকৃতিক ও ফাইবারযুক্ত খাবার দেহে পর্যাপ্ত ভিটামিন-খনিজ জোগায় এবং ত্বকের মসৃণতা ও সজীবতা বজায় রাখে।',
+    'অনুশীলনী ৩ নম্বর MCQ মনে করো!'
+  ]
+], 'quiz', 'পাঠ ৩ ফুড সায়েন্টিস্ট!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—শীতকালে জীবাণু ধীর হওয়া ও ফাস্ট ফুডের ক্ষতি বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 চমৎকার ব্যাখ্যা! নিরাপদ খাদ্য সংরক্ষণ ও সুস্থ খাদ্যাভ্যাস তোমার আয়ত্তে!';
+  L.win('l3-teach', 'পাঠ ৩ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: সুষম খাদ্য পিরামিড ও লাইভ বিএমআই (BMI) ল্যাব — বিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #14532d; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #14532d; }
+  .bmi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+  .bmi-card { background: #f8fafc; border: 1.5px solid #bbf7d0; border-radius: 14px; padding: 12px 14px; }
+  .pyr-btn { padding: 7px 11px; border-radius: 10px; border: 1.5px solid #86efac; background: #fff; color: #14532d; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; margin: 3px; }
+  .pyr-btn.on, .pyr-btn.on:hover:not(:disabled) { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #14532d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #86efac; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>⚖️ সুষম খাদ্য ও বডি মাস ইনডেক্স (BMI)</h2>
+    <div class="coach">
+      <div class="coach-av">📏</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> যে খাদ্যে ৭টি উপাদানই (৬ মূল উপাদান + রাফেজ) গুণাগুণ অনুযায়ী উপযুক্ত পরিমাণে থাকে তাকে <strong>সুষম খাদ্য (Balanced Diet)</strong> বলে। একজন পূর্ণবয়স্ক সুস্থ কর্মশীল পুরুষের দৈনিক প্রায় <strong>২৫০০ কিলোক্যালরি</strong> এবং নারীর <strong>২০০০ কিলোক্যালরি</strong> শক্তি প্রয়োজন! আর আমাদের দেহে চর্বির পরিমাণের সবচেয়ে বহুল ব্যবহৃত নির্দেশক হলো <strong>বডি মাস ইনডেক্স (BMI)</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">একজন সুস্থ ও স্বাভাবিক মানুষের আদর্শ <strong>বিএমআই (BMI)</strong> পরিসীমা কত?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">১৮.৫-এর নিচে</button>
+        <button type="button" class="pred-btn" data-ok="1">১৮.৫ – ২৪.৯</button>
+        <button type="button" class="pred-btn" data-ok="0">২৫.০ – ২৯.৯</button>
+        <button type="button" class="pred-btn" data-ok="0">৩০-এর বেশি</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+
+    <p><strong>BMI সূত্র:</strong> <code>BMI = দেহের ওজন (কেজি) / [উচ্চতা (মিটার)]²</code>। যেমন পাঠ্যবইয়ের উদাহরণ (পৃষ্ঠা ১৪): ওজন <code>80 kg</code> ও উচ্চতা <code>1.8 m</code> হলে <code>BMI = 80 / (1.8 × 1.8) = 24.7</code> (সঠিক ওজন!)। আর <strong>খাদ্য পিরামিডের</strong> নিচে থাকে সবচেয়ে বেশি খাওয়া <strong>শস্যদানা (শর্করা)</strong>, তার ওপরে শাকসবজি ও ফল, তার ওপরে মাছ-মাংস-ডাল (আমিষ), এবং সবার শীর্ষে থাকে সবচেয়ে কম পরিমাণে খাওয়া <strong>স্নেহ, চর্বি ও দুধ/তেল</strong>!</p>
+  </section>
+
+  <section>
+    <h2>📊 লাইভ বিএমআই (BMI) ক্যালকুলেটর ও ৪-স্তরের খাদ্য পিরামিড ল্যাব</h2>
+    <p>স্লাইডার টেনে ওজন ও উচ্চতা বদলাও (যেমন অনুশীলনীর <strong>তনুর ওজন ৩৫ কেজি, উচ্চতা ১.৫ মিটার</strong> সেট করো!) এবং ডান পাশের পিরামিডের ৪টি স্তর পরীক্ষা করে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="bmiSvg" viewBox="0 0 680 235" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="235" rx="16" fill="#0f172a"/>
+        <!-- Left: BMI Gauge -->
+        <rect x="20" y="20" width="305" height="195" rx="14" fill="#1e293b" stroke="#4ade80" stroke-width="1.8"/>
+        <text x="172" y="46" fill="#bbf7d0" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">⚖️ লাইভ বিএমআই (BMI) মিটার</text>
+        <text id="bmiNum" x="172" y="96" fill="#4ade80" font-size="34" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">24.7</text>
+        <text id="bmiCat" x="172" y="124" fill="#fef08a" font-size="14.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">✅ সঠিক ওজন (১৮.৫–২৪.৯)</text>
+        <!-- Scale Bar -->
+        <rect x="38" y="144" width="66" height="14" rx="4" fill="#38bdf8"/>
+        <rect x="106" y="144" width="66" height="14" rx="4" fill="#22c55e"/>
+        <rect x="174" y="144" width="66" height="14" rx="4" fill="#f59e0b"/>
+        <rect x="242" y="144" width="66" height="14" rx="4" fill="#ef4444"/>
+        <polygon id="bmiPtr" points="162,140 168,130 156,130" fill="#fff"/>
+        <text x="71" y="174" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="Hind Siliguri, sans-serif">&lt;১৮.৫</text>
+        <text x="139" y="174" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="Hind Siliguri, sans-serif">১৮.৫–২৪.৯</text>
+        <text x="207" y="174" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="Hind Siliguri, sans-serif">২৫–২৯.৯</text>
+        <text x="275" y="174" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="Hind Siliguri, sans-serif">&gt;৩০</text>
+        <text id="bmiForm" x="172" y="200" fill="#cbd5e1" font-size="12" text-anchor="middle" font-family="monospace">80 / (1.80 × 1.80) = 24.69</text>
+
+        <!-- Right: 4-Tier Food Pyramid -->
+        <rect x="342" y="20" width="318" height="195" rx="14" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+        <text x="501" y="42" fill="#fde68a" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🔺 আদর্শ খাদ্য পিরামিড (৪ স্তর)</text>
+        <polygon id="pA" points="501,50 472,86 530,86" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+        <text x="501" y="79" fill="#0f172a" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">স্নেহ/দুধ</text>
+        <polygon id="pB" points="472,88 530,88 558,124 444,124" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+        <text x="501" y="111" fill="#0f172a" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">মাছ, মাংস, ডাল</text>
+        <polygon id="pC" points="444,126 558,126 586,162 416,162" fill="#f472b6" stroke="#fff" stroke-width="1.5"/>
+        <text x="501" y="149" fill="#0f172a" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">শাকসবজি ও ফল</text>
+        <polygon id="pD" points="416,164 586,164 614,198 388,198" fill="#4ade80" stroke="#fff" stroke-width="1.5"/>
+        <text x="501" y="186" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">শস্যদানা (ভাত, রুটি)</text>
+      </svg>
+    </div>
+
+    <div class="bmi-grid">
+      <div class="bmi-card">
+        <label style="font:700 13.5px 'Hind Siliguri',sans-serif;color:#14532d">ওজন: <span id="wLbl">৮০</span> কেজি
+          <input id="wSl" type="range" min="25" max="120" value="80" style="width:100%">
+        </label>
+        <label style="font:700 13.5px 'Hind Siliguri',sans-serif;color:#14532d">উচ্চতা: <span id="hLbl">১.৮০</span> মিটার
+          <input id="hSl" type="range" min="120" max="200" value="180" style="width:100%">
+        </label>
+        <button type="button" class="pyr-btn" id="btnTonu" style="margin-top:6px">👧 অনুশীলনীর তনু (৩৫ কেজি, ১.৫ মি)</button>
+      </div>
+      <div class="bmi-card">
+        <div style="font:700 14px 'Hind Siliguri',sans-serif;color:#14532d">🔺 পিরামিডের স্তর বিশ্লেষণ:</div>
+        <div id="pyrBtns" style="margin-top:6px"></div>
+        <div id="pyrOut" style="margin-top:6px;font-size:13.5px;color:#1e293b">যেকোনো স্তরে ক্লিক করে কেন ওই অবস্থানে আছে তা জানো!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎯 মিনি-গেম: খাদ্য পিরামিডকে নিচ (সবচেয়ে বেশি) থেকে শীর্ষ (সবচেয়ে কম) ক্রমে সাজাও</h2>
+    <div id="orderBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 বিএমআই ও সুষম খাদ্যের শর্টকাট + ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 বিএমআই ৪ ধাপ: <strong>&lt; ১৮.৫</strong> = কম ওজন · <strong>১৮.৫–২৪.৯</strong> = সুস্থ/সঠিক ওজন · <strong>২৫–২৯.৯</strong> = বেশি ওজন · <strong>&gt; ৩০</strong> = স্থূল (Obese)! · দৈনিক শক্তি: <strong>পুরুষ ২৫০০ kcal</strong>, <strong>নারী ২০০০ kcal</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔺 খাদ্য পিরামিডের শীর্ষে স্নেহ/চর্বি/দুধ রাখা হয় কেন? (চাপো)</div>
+        <div class="flip-a">সুষম খাদ্যে স্নেহ বা চর্বিজাতীয় খাবার খুবই সীমিত পরিমাণে খেতে হয়—অতিরিক্ত চর্বি খেলে স্থূলতা ও হৃদরোগ হয়। তাই সরু শীর্ষে এগুলো দেখানো হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🌙 রাতে কেন কম খাবার খাওয়া ভালো? (চাপো)</div>
+        <div class="flip-a">রাতে খাওয়ার পর সাধারণত কোনো শারীরিক পরিশ্রম হয় না, মানুষ ঘুমিয়ে পড়ে। তাই রাতে বেশি ভারী খাবার খেলে অতিরিক্ত ক্যালরি খরচ না হয়ে চর্বি হিসেবে জমে ও হজমে সমস্যা হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">⚖️ মানব শরীর স্থূলকার হয় কেন? (চাপো)</div>
+        <div class="flip-a">দৈনিক চাহিদার চেয়ে অতিরিক্ত ক্যালরিযুক্ত (বিশেষত চর্বি ও শর্করা) খাবার গ্রহণ এবং তুলনামূলকভাবে শারীরিক পরিশ্রম বা ব্যায়াম কম করলে অতিরিক্ত শক্তি মেদ হিসেবে জমে শরীর স্থূলকার হয়।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🌅</div>
+      <div class="coach-txt">
+        <strong>সুস্থ সকালের নাশতা:</strong> পুষ্টিবিদদের মতে, শুধু চা-পান না করে সকালে রুটি, মাখন বা ১টি ডিম ও ১টি কলা (গরমে আখের গুড় ও ভেজানো চিড়া) খেলে দিনের শুরুতেই প্রয়োজনীয় সব পুষ্টি মেলে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ বিএমআই অঙ্ক-সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — BMR (Basal Metabolic Rate) ও হ্যারিস-বেনেডিক্ট সমীকরণ</summary>
+      <div class="bridge-body">
+        <p>জীববিজ্ঞানে তুমি শিখবে <strong>BMR (Basal Metabolic Rate)</strong>—অর্থাৎ পূর্ণ বিশ্রামে থাকাকালীন দেহের ন্যূনতম ক্যালরি খরচ। BMI যেখানে শুধু ওজন-উচ্চতার অনুপাত দেয়, BMR + শারীরিক পরিশ্রম গুণ করে একজন মানুষের একদম নিখুঁত দৈনিক ক্যালরি চাহিদা নির্ণয় করা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">খাদ্য পিরামিডের নিচে শস্যদানা ও শীর্ষে চর্বি কেন থাকে, আর বিএমআই ১৮.৫-এর কম হলে কী করতে হবে? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: সুষম খাদ্য পিরামিড ও লাইভ বিএমআই (BMI) ল্যাব',
+  tag: 'অধ্যায় ১ · পাঠ ২',
+  color: '#16a34a',
+  maxStars: 5,
+  next: { href: 'lesson-03-food-preservation-fastfood.html', label: 'পাঠ ৩: খাদ্য সংরক্ষণ ও ফাস্ট ফুড →' }
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! ১৮.৫ থেকে ২৪.৯ হলো সুস্থ ও স্বাভাবিক বিএমআই!'
+      : '💡 সঠিক উত্তর ১৮.৫ – ২৪.৯! এর কম হলে কম ওজন, ২৫–২৯.৯ বেশি ওজন এবং ৩০-এর বেশি হলে স্থূল।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const seenPyr = new Set();
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'b1', text: '“অনুশীলনীর তনু” বাটনে চাপ দিয়ে তনুর BMI (15.56) বের করো' },
+  { id: 'b2', text: 'স্লাইডার বদলে স্থূল (BMI > 30) অবস্থাটি পরীক্ষা করো' },
+  { id: 'b3', text: 'খাদ্য পিরামিডের সব ৪টি স্তরই (D → C → B → A) ক্লিক করে দেখো' }
+], 'l2-mission', 'বিএমআই ও খাদ্য পিরামিড ল্যাব সম্পন্ন!');
+
+const wSl = document.getElementById('wSl'), hSl = document.getElementById('hSl');
+function updateBmi() {
+  const w = Number(wSl.value);
+  const h = Number(hSl.value) / 100;
+  const bmi = w / (h * h);
+  document.getElementById('wLbl').textContent = L.BN(w);
+  document.getElementById('hLbl').textContent = L.BN(h.toFixed(2));
+  document.getElementById('bmiNum').textContent = bmi.toFixed(1);
+  document.getElementById('bmiForm').textContent = `${w} / (${h.toFixed(2)} × ${h.toFixed(2)}) = ${bmi.toFixed(2)}`;
+
+  let cat = '', col = '#4ade80', px = 139;
+  if (bmi < 18.5) { cat = '⚠️ কম ওজন (< ১৮.৫)'; col = '#38bdf8'; px = 71; }
+  else if (bmi <= 24.9) { cat = '✅ সঠিক ওজন (১৮.৫–২৪.৯)'; col = '#4ade80'; px = 139; }
+  else if (bmi <= 29.9) { cat = '🟠 বেশি ওজন (২৫–২৯.৯)'; col = '#f59e0b'; px = 207; }
+  else { cat = '🚨 স্থূল (> ৩০)'; col = '#ef4444'; px = 275; mApi.done('b2'); }
+
+  document.getElementById('bmiNum').setAttribute('fill', col);
+  document.getElementById('bmiCat').textContent = cat;
+  document.getElementById('bmiPtr').setAttribute('points', `${px},140 ${px + 6},130 ${px - 6},130`);
+}
+[wSl, hSl].forEach(s => s.addEventListener('input', updateBmi));
+updateBmi();
+
+document.getElementById('btnTonu').addEventListener('click', () => {
+  wSl.value = 35; hSl.value = 150;
+  updateBmi(); L.good(); mApi.done('b1');
+});
+
+const PYR = [
+  { id: 'D', btn: 'D: শস্যদানা (ভিত্তি)', txt: '🟢 স্তর D (সবার নিচে): শস্যদানা (ভাত, রুটি, গম)—শর্করার প্রধান উৎস, দৈনিক শক্তি জোগাতে তুলনামূলক সবচেয়ে বেশি পরিমাণে খেতে হয়!' },
+  { id: 'C', btn: 'C: শাকসবজি ও ফল', txt: '🩷 স্তর C: টাটকা শাকসবজি ও ফল (পুঁইশাক, আম)—ভিটামিন, খনিজ ও রাফেজের ভাণ্ডার, প্রতিদিন পর্যাপ্ত খেতে হয়!' },
+  { id: 'B', btn: 'B: মাছ, মাংস, ডাল', txt: '🔵 স্তর B: মাছ, মাংস, ডিম, ডাল—আমিষের উৎস, দেহ গঠন ও ক্ষয়পূরণের জন্য পরিমিত পরিমাণে খেতে হয়!' },
+  { id: 'A', btn: 'A: স্নেহ/চর্বি/দুধ (শীর্ষ)', txt: '🟠 স্তর A (সবার শীর্ষে): তেল, ঘি, মাখন, চর্বি ও মিষ্টিজাতীয় খাদ্য—অতিরিক্ত চর্বি ক্ষতিকর বলে সবচেয়ে কম পরিমাণে খেতে হয়!' }
+];
+const pyrBtns = document.getElementById('pyrBtns');
+PYR.forEach(p => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pyr-btn'; b.textContent = p.btn;
+  b.addEventListener('click', () => {
+    pyrBtns.querySelectorAll('.pyr-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('pyrOut').textContent = p.txt;
+    seenPyr.add(p.id); L.pop();
+    if (seenPyr.size >= 4) mApi.done('b3');
+  });
+  pyrBtns.appendChild(b);
+});
+
+L.order(document.getElementById('orderBox'), [
+  '১. সবার নিচে (সবচেয়ে বেশি): শস্যদানা (ভাত, রুটি, আলু)',
+  '২. দ্বিতীয় স্তর: টাটকা শাকসবজি ও ফলমূল',
+  '৩. তৃতীয় স্তর: মাছ, মাংস, ডিম ও ডাল (আমিষ)',
+  '৪. সবার শীর্ষে (সবচেয়ে কম): তেল, চর্বি ও স্নেহজাতীয় খাদ্য'
+], 'l2-order', 'আদর্শ খাদ্য পিরামিডের ৪টি স্তর নিখুঁতভাবে সাজিয়েছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'একজনের ওজন ৮০ কেজি ও উচ্চতা ১.৮ মিটার হলে তাঁর BMI কত? (১ দশমিক স্থান পর্যন্ত)', ans: 24.7, tol: 0.1, unit: '', hint: '80 ÷ (1.8 × 1.8) = 80 ÷ 3.24!' },
+  { q: 'একজন পূর্ণবয়স্ক সুস্থ কর্মশীল পুরুষের দৈনিক প্রায় কত কিলোক্যালরি শক্তি প্রয়োজন?', ans: 2500, unit: 'কিলোক্যালরি', hint: 'নারীর ২০০০, পুরুষের কত?' },
+  { q: 'তনুর ওজন ৩৫ কেজি ও উচ্চতা ১.৫ মিটার হলে তাঁর BMI কত? (২ দশমিক স্থান, যেমন 15.56)', ans: 15.56, tol: 0.1, unit: '', hint: '35 ÷ (1.5 × 1.5) = 35 ÷ 2.25!' }
+], 'solve', 'বিএমআই ও ক্যালরি হিসাব একদম নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'একজন প্রাপ্তবয়স্ক সুস্থ কর্মশীল নারীর দৈনিক প্রায় কত কিলোক্যালরি শক্তি প্রয়োজন?',
+    ['২০০০ কিলোক্যালরি', '১০০০ কিলোক্যালরি', '২৫০০ কিলোক্যালরি', '৪০০০ কিলোক্যালরি'],
+    'পাঠ্যবইয়ের পৃষ্ঠা ১৬ অনুযায়ী পূর্ণবয়স্ক সুস্থ কর্মশীল পুরুষের ২৫০০ এবং নারীর ২০০০ কিলোক্যালরি প্রয়োজন।',
+    'পুরুষের ২৫০০-এর চেয়ে ৫০০ কম!'
+  ],
+  [
+    'কারও বিএমআই (BMI) মান ১৫.৫৬ হলে তাঁর স্বাস্থ্যগত অবস্থা কোনটি?',
+    ['কম ওজন (Underweight)', 'সঠিক ওজন', 'বেশি ওজন', 'স্থূল'],
+    'বিএমআই ১৮.৫-এর নিচে হলে তাকে কম ওজন (Underweight) হিসেবে বিবেচনা করা হয়।',
+    '১৮.৫-এর নিচে কোন শ্রেণিতে পড়ে?'
+  ],
+  [
+    'আদর্শ খাদ্য পিরামিডের সবার নিচের প্রশস্ত স্তরে কোন ধরনের খাদ্য থাকে?',
+    ['শস্যদানা ও শর্করাজাতীয় খাবার', 'চর্বি ও তেল', 'শুধু মিষ্টি ও চকোলেট', 'শুধু লবণ'],
+    'আমাদের প্রধান শক্তির উৎস শস্যদানা (ভাত, রুটি) সবচেয়ে বেশি খেতে হয় বলে পিরামিডের সবচেয়ে চওড়া ভিত্তি স্তরে থাকে।',
+    'যে খাবার আমরা প্রতিদিন সবচেয়ে বেশি খাই!'
+  ],
+  [
+    'দেহে চর্বির পরিমাণ ও ওজনের সামঞ্জস্য নির্দেশক বিএমআই (BMI)-এর সূত্র কোনটি?',
+    ['ওজন (কেজি) / [উচ্চতা (মিটার)]²', 'ওজন × উচ্চতা', 'উচ্চতা / ওজন', 'ওজন + উচ্চতা'],
+    'BMI = দেহের ওজন (কেজি) ÷ উচ্চতার বর্গ (মিটার²)।',
+    'ওজনকে উচ্চতার বর্গ দিয়ে ভাগ!'
+  ]
+], 'quiz', 'পাঠ ২ বিএমআই চ্যাম্পিয়ন!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—খাদ্য পিরামিড ও কম বিএমআই-এর সমাধান বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি একজন পুষ্টি-পরামর্শদাতার মতো সুন্দরভাবে বুঝিয়েছ!';
+  L.win('l2-teach', 'পাঠ ২ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
