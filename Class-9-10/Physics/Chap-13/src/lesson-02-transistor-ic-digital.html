@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ট্রানজিস্টর, আইসি ও ডিজিটাল বাইনারি — পদার্থবিজ্ঞান অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: 1.5px solid #94a3b8; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e293b; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #64748b; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #94a3b8;
+    background: #f8fafc; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #cbd5e1; border-color: #334155; color: #0f172a; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #334155; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+    border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #94a3b8;
+    background: #fff; color: #334155; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #e2e8f0; border-color: #1e293b; color: #0f172a; }
+  .bit-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0; }
+  .bit-btn {
+    width: 72px; height: 72px; border-radius: 16px; border: 2px solid #94a3b8;
+    background: #f1f5f9; color: #334155; font: 700 26px 'Fredoka', sans-serif; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .bit-btn small { font-size: 11px; color: #64748b; }
+  .bit-btn.on, .bit-btn.on:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #1e293b; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #475569; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 16.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #1e293b; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #94a3b8; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #1e293b; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">💻</div>
+      <div class="coach-txt">
+        <b>১৯৪৫ সালের প্রথম কম্পিউটার ENIAC বানাতে লেগেছিল ১৭,৪৬৮টি বিশাল ভ্যাকুয়াম টিউব—পুরো একটা ঘর ভরে যেত!</b> কিন্তু ১৯৪৭ সালে বেল ল্যাবরেটরিতে <b>ট্রানজিস্টর</b> আর পরে সিলিকন চিপে লক্ষ লক্ষ বর্তনীর <b>সমন্বিত বর্তনী (IC / VLSI)</b> আবিষ্কারের পর সেই কম্পিউটারের চেয়ে লক্ষ গুণ শক্তিশালী ফোন আজ তোমার পকেটে!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#1e293b">🔮 অনুমান করো (পাঠ্যবই পৃ. ৩৫৭ — চিত্র ১৩.০৪!):</div>
+      <p style="margin:6px 0 0">অ্যানালগ সিগন্যাল (নিরবচ্ছিন্ন ঢেউ) বনাম ডিজিটাল সিগন্যাল (<span class="m">0</span> ও <span class="m">1</span>)—দূর-দূরান্তে পাঠালে কোন সিগন্যালে <b>নয়েজ (Noise)</b> সহজে ঢুকে গুণগত মান নষ্ট করতে <b>পারে না</b>?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="dig" type="button">ডিজিটাল সিগন্যাল (0 ও 1 — নয়েজমুক্ত ও অবিকৃত থাকে!)</button>
+        <button class="pred-btn" data-p="ana" type="button">অ্যানালগ সিগন্যাল</button>
+        <button class="pred-btn" data-p="both" type="button">দুটোই সমানভাবে নষ্ট হয়</button>
+      </div>
+      <div class="pred-fb" id="predFb2">তোমার উত্তর বেছে নাও, তারপর নিচের অ্যানালগ-ডিজিটাল নয়েজ ও বাইনারি ল্যাবে পরীক্ষা করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📡 অ্যানালগ বনাম ডিজিটাল নয়েজ (চিত্র ১৩.০৪) ও বাইনারি (<span class="m">0/1</span>) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnSig" type="button">📈 অ্যানালগ বনাম ডিজিটাল সিগন্যাল</button>
+        <button class="mode-btn" id="btnBin" type="button">🔢 ৪-বিট বাইনারি ↔ দশমিক কনভার্টার</button>
+      </div>
+
+      <svg id="digSvg" viewBox="0 0 640 225" width="100%" style="display:block;max-height:225px">
+        <rect x="0" y="0" width="640" height="225" rx="14" fill="#0f172a"/>
+        <!-- Analog wave top -->
+        <text x="20" y="26" font-size="12.5" fill="#fb923c" font-weight="700">(a) অ্যানালগ সিগন্যাল (নিরবচ্ছিন্ন মান — নয়েজ ঢুকলে বিকৃত হয়!)</text>
+        <path id="anaPath" d="" fill="none" stroke="#fb923c" stroke-width="3"/>
+        <line x1="20" y1="112" x2="620" y2="112" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <!-- Digital wave bottom -->
+        <text x="20" y="136" font-size="12.5" fill="#34d399" font-weight="700">(b) ডিজিটাল সিগন্যাল (শুধু 0 ও 1 — নয়েজ থাকলেও নিখুঁত পুনরুদ্ধার সম্ভব!)</text>
+        <path id="digPath" d="" fill="none" stroke="#34d399" stroke-width="3.5"/>
+      </svg>
+
+      <div class="ctrl-row" id="sigCtrl">
+        <div class="ctrl-box">
+          <label><span>চ্যানেলে নয়েজ (Noise) বাড়াও!</span><span id="lblNoise">0%</span></label>
+          <input id="slNoise" type="range" min="0" max="100" step="10" value="0">
+        </div>
+      </div>
+
+      <div id="binPanel" style="display:none;text-align:center;padding:8px 0">
+        <div style="font:700 15px 'Hind Siliguri',sans-serif;color:#1e293b">বিটগুলোতে ক্লিক করে 0 ↔ 1 বদলাও (দশমিক 13 = বাইনারি 1101 বানিয়ে দেখো!):</div>
+        <div class="bit-row">
+          <button class="bit-btn on" data-w="8" type="button"><span>1</span><small>8 (2³)</small></button>
+          <button class="bit-btn" data-w="4" type="button"><span>0</span><small>4 (2²)</small></button>
+          <button class="bit-btn on" data-w="2" type="button"><span>1</span><small>2 (2¹)</small></button>
+          <button class="bit-btn" data-w="1" type="button"><span>0</span><small>1 (2⁰)</small></button>
+        </div>
+        <div id="binOut" style="font:700 20px 'Fredoka','Hind Siliguri',sans-serif;color:#2563eb">বাইনারি: 1010₂ = দশমিক: 10₁₀</div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">প্রথম কম্পিউটার ENIAC</div><div class="v">1945 · 17,468 টিউব</div></div>
+        <div class="ro"><div class="k">ট্রানজিস্টর আবিষ্কার</div><div class="v">1947 · বেল ল্যাব</div></div>
+        <div class="ro"><div class="k">লক্ষ লক্ষ বর্তনীর চিপ</div><div class="v">সমন্বিত বর্তনী (IC)</div></div>
+        <div class="ro"><div class="k">ডিজিটাল সংখ্যা পদ্ধতি</div><div class="v">বাইনারি (0 ও 1)</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">
+        <b>ভ্যাকুয়াম টিউবের বদলে ট্রানজিস্টর ও IC এত সুবিধাজনক কেন (সৃজনশীল ১খ ও নমুনা ৪)?</b><br>
+        (১) আকারে অত্যন্ত ক্ষুদ্র ও ওজন খুব কম (যন্ত্রপাতির ওজন কমে!), (২) খুব অল্প বিদ্যুৎ খরচ হয়, (৩) অনেক বেশি নির্ভরযোগ্য ও টেকসই, (৪) অল্প খরচে সিলিকন ওয়েফারে লক্ষ লক্ষ সার্কিট (LSI, VLSI) বানানো যায় এবং সহজে ব্যবহার করা যায়!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "টিউব থেকে ট্রানজিস্টর (১৯৪৭), তারপরে এলো সিলিকন আইসি চিপ! অ্যানালগে ঢোকে নয়েজ, ডিজিটাল শুধু ০ আর ১—বিশ্বে ছড়ায় নিখুঁত দীপ!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 বাইনারি সংখ্যা কী? (সৃজনশীল ১ক, পৃ. ৩৬০)</div>
+        <div class="flip-a">শুধুমাত্র <span class="m">0</span> এবং <span class="m">1</span>—এই দুটি অঙ্ক ব্যবহার করে যে সংখ্যা প্রকাশ করা হয় (ডিজিটাল ইলেকট্রনিকসে ভোল্টেজ থাকা = <span class="m">1</span>, না থাকা = <span class="m">0</span>) তাকে বাইনারি সংখ্যা বলে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 সমন্বিত বর্তনী (IC) কী? (অফিশিয়াল নমুনা ৩)</div>
+        <div class="flip-a">অর্ধপরিবাহী সিলিকনের একটি ক্ষুদ্র চিপে লক্ষ লক্ষ ট্রানজিস্টর, ডায়োড, রেজিস্টর ও ক্যাপাসিটর সংযোজিত করে তৈরি পূর্ণাঙ্গ বর্তনীকে সমন্বিত বর্তনী বা IC বলে!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: ইলেকট্রনিকস বিবর্তনের ৪ ধাপ সঠিক ক্রমে সাজাও</h2>
+    <div id="orderBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ বাইনারি ও ইলেকট্রনিকস হিসাব করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ২ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভবিষ্যতের অপটিক্যাল IC ও FPGA চিপ!</summary>
+      <div class="bridge-body">
+        <p>পাঠ্যবই পৃ. ৩৫৬-এ দেখো ভবিষ্যতের ইলেকট্রনিকস: বৈদ্যুতিক সংকেতের বদলে <b>অপটিক্যাল IC</b> (আলো দিয়ে ডেটা চলাচল) এবং প্রোগ্রাম করে নিজের মতো হার্ডওয়্যার বদলে নেওয়ার চিপ <b>FPGA (Field Programmable Gate Array)</b>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে বোঝাও: গান বা ছবি প্রথমে অ্যানালগ হলেও আমরা কেন কম্পিউটার ও ইন্টারনেটে তা <b>ডিজিটাল (0 ও 1)</b> করে সংরক্ষণ ও প্রেরণ করি?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'ট্রানজিস্টর, আইসি ও ডিজিটাল বাইনারি',
+  tag: 'পদার্থবিজ্ঞান ১৩ · পাঠ ২',
+  color: '#475569',
+  maxStars: 5,
+  next: 'lesson-03-semiconductors-pn.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb2');
+    if (btn.dataset.p === 'dig') {
+      L.good();
+      fb.textContent = '🎉 একদম ঠিক! ডিজিটাল সিগন্যালে শুধু 0 ও 1 দুটি স্তর থাকায় সামান্য নয়েজ সহজেই বাদ দিয়ে অবিকৃত সিগন্যাল পাওয়া যায়!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 অ্যানালগ সিগন্যাল নিরবচ্ছিন্ন বলে সামান্য নয়েজেই বিকৃত হয়; ডিজিটাল সিগন্যাল (0 ও 1) নয়েজ-প্রতিরোধী!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'নয়েজ স্লাইডার 80% বা বেশি করে অ্যানালগ সিগন্যাল ঝাপসা ও ডিজিটাল সিগন্যাল স্পষ্ট থাকতে দেখো',
+  '৪-বিট বাইনারি কনভার্টার চালু করো',
+  'বিটগুলো ক্লিক করে বাইনারি 1101 (= দশমিক 13) তৈরি করো!'
+], 'l2-mission', 'চমৎকার! অ্যানালগ-ডিজিটাল নয়েজ আর বাইনারি কনভার্সন দুটোই জয় করেছ!');
+
+const slNoise = document.getElementById('slNoise');
+function drawWaves() {
+  const nPct = parseInt(slNoise.value, 10);
+  document.getElementById('lblNoise').textContent = nPct + '%';
+  let aD = '';
+  for (let x = 24; x <= 616; x += 6) {
+    const jitter = (nPct / 100) * 16 * Math.sin(x * 0.73) * Math.cos(x * 0.31);
+    const y = 68 - 26 * Math.sin((x - 24) * 0.032) + jitter;
+    aD += (x === 24 ? 'M ' : 'L ') + x + ' ' + y.toFixed(1) + ' ';
+  }
+  document.getElementById('anaPath').setAttribute('d', aD);
+
+  const bits = [1, 0, 1, 1, 0, 0, 1, 0, 1, 0];
+  let dD = '';
+  bits.forEach((b, idx) => {
+    const x1 = 24 + idx * 59;
+    const x2 = x1 + 59;
+    const y = b ? 156 : 204;
+    dD += (idx === 0 ? `M ${x1} ${y} ` : `L ${x1} ${y} `) + `L ${x2} ${y} `;
+  });
+  document.getElementById('digPath').setAttribute('d', dD);
+  if (nPct >= 80) mission.done(0);
+}
+
+const bitBtns = Array.from(document.querySelectorAll('.bit-btn'));
+function updateBin() {
+  let str = '', dec = 0;
+  bitBtns.forEach(b => {
+    const is1 = b.classList.contains('on');
+    b.querySelector('span').textContent = is1 ? '1' : '0';
+    str += is1 ? '1' : '0';
+    if (is1) dec += parseInt(b.dataset.w, 10);
+  });
+  document.getElementById('binOut').textContent = `বাইনারি: ${str}₂ = দশমিক: ${dec}₁₀`;
+  if (str === '1101') mission.done(2);
+}
+
+bitBtns.forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); updateBin(); L.pop(); }));
+
+document.getElementById('btnSig').addEventListener('click', () => {
+  document.getElementById('btnSig').classList.add('on');
+  document.getElementById('btnBin').classList.remove('on');
+  document.getElementById('digSvg').style.display = 'block';
+  document.getElementById('sigCtrl').style.display = '';
+  document.getElementById('binPanel').style.display = 'none';
+  L.pop();
+});
+document.getElementById('btnBin').addEventListener('click', () => {
+  document.getElementById('btnBin').classList.add('on');
+  document.getElementById('btnSig').classList.remove('on');
+  document.getElementById('digSvg').style.display = 'none';
+  document.getElementById('sigCtrl').style.display = 'none';
+  document.getElementById('binPanel').style.display = '';
+  mission.done(1);
+  L.pop();
+});
+slNoise.addEventListener('input', drawWaves);
+drawWaves();
+updateBin();
+
+/* Order */
+L.order(document.getElementById('orderBox'), [
+  '১. ভ্যাকুয়াম টিউব যুগ (1945 সালে 17,468 টিউবে প্রথম কম্পিউটার ENIAC)',
+  '২. ট্রানজিস্টর আবিষ্কার (1947 সালে বেল ল্যাবরেটরিতে বার্ডিন, ব্র্যাটেইন ও শকলি)',
+  '৩. সমন্বিত বর্তনী বা IC (সিলিকন চিপে LSI ও VLSI — লক্ষ লক্ষ বর্তনী)',
+  '৪. ভবিষ্যতের ইলেকট্রনিকস (অপটিক্যাল IC ও প্রোগ্রামেবল FPGA)'
+], 'l2-order', 'ইলেকট্রনিকসের চার প্রজন্মের বিবর্তন একদম সঠিক ক্রমে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'বাইনারি সংখ্যা 1011₂-এর দশমিক (Decimal) মান কত? (8 + 0 + 2 + 1)',
+    ans: 11,
+    hint: '1×8 + 0×4 + 1×2 + 1×1 = 8 + 2 + 1 = 11!'
+  },
+  {
+    q: 'বেল ল্যাবরেটরিতে প্রথম ট্রানজিস্টর কত সালে আবিষ্কৃত হয়েছিল?',
+    ans: 1947,
+    hint: '1945 সালে ENIAC, আর 1947 সালে ট্রানজিস্টর!'
+  }
+], 'solve', 'সব উত্তর একদম নির্ভুল হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ৩৫৯) কোনো সিলিকন চিপে লক্ষ লক্ষ বর্তনী সংযোজিত হলে তাকে কী বলে?',
+    ['সমন্বিত বর্তনী', 'সমান্তরাল বর্তনী', 'অর্ধপরিবাহী ট্রানজিস্টর', 'অর্ধপরিবাহী ডায়োড'],
+    'সিলিকন চিপে লক্ষ লক্ষ বর্তনী সংযোজিত হলে তাকে সমন্বিত বর্তনী বা ইন্টিগ্রেটেড সার্কিট (IC) বলে!',
+    'ইংরেজিতে একে Integrated Circuit (IC) বলা হয়!'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ৩৫৯) সমন্বিত বর্তনী (IC): (i) সহজে ব্যবহার করা যায় (ii) অর্ধপরিবাহী পদার্থ দিয়ে তৈরি (iii) ইলেকট্রনিক যন্ত্রপাতির ওজন কমানো যায়। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'IC সিলিকন অর্ধপরিবাহী দিয়ে তৈরি, সহজে ব্যবহারযোগ্য এবং যন্ত্রপাতির আকার-ওজন অনেক কমিয়ে দেয় ⇒ i, ii ও iii!',
+    'তিনটি বৈশিষ্ট্যই কি IC-র বড় সুবিধা?'
+  ],
+  [
+    '১৯৪৭ সালে ট্রানজিস্টর আবিষ্কারের জন্য নোবেল পুরস্কার পেয়েছিলেন কারা?',
+    ['জন বার্ডিন, ওয়াল্টার ব্র্যাটেইন ও উইলিয়াম শকলি', 'নিউটন, গ্যালিলিও ও কেপলার', 'হেনরি বেকেরেল ও মেরি কুরি', 'ফ্যারাডে ও ওয়েরস্টেড'],
+    'বেল ল্যাবরেটরিতে ১৯৪৭ সালে বার্ডিন, ব্র্যাটেইন ও শকলি ট্রানজিস্টর আবিষ্কার করে নোবেল পুরস্কার পান!',
+    'পাঠ্যবই পৃ. ৩৫৫-এর ১৩.২.২ অনুচ্ছেদ মনে করো!'
+  ]
+], 'quiz', 'পাঠ ২ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! অ্যানালগ সিগন্যাল নিরবচ্ছিন্ন বলে সামান্য নয়েজেই বিকৃত হয়, কিন্তু ডিজিটাল (0 ও 1) সিগন্যালে নয়েজ সহজে প্রবেশ করে মান নষ্ট করতে পারে না!');
+});
+</script>
+</body>
+</html>

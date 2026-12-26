@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সেমিকন্ডাক্টর, n-টাইপ ও p-টাইপ ডোপিং — পদার্থবিজ্ঞান অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: 1.5px solid #94a3b8; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e293b; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #64748b; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #94a3b8;
+    background: #f8fafc; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #cbd5e1; border-color: #334155; color: #0f172a; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #334155; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+    border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #94a3b8;
+    background: #fff; color: #334155; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #e2e8f0; border-color: #1e293b; color: #0f172a; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #1e293b; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #475569; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 16.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #1e293b; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #94a3b8; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #1e293b; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">💎</div>
+      <div class="coach-txt">
+        <b>আধুনিক সভ্যতা যদি কোনো একটি পদার্থের কাছে সবচেয়ে বেশি ঋণী হয়, তবে তা হলো সেমিকন্ডাক্টর (অর্ধপরিবাহী) — বিশেষ করে সিলিকন (Si)!</b> সিলিকনের শেষ কক্ষপথে ৪টি ইলেকট্রন থাকে—পাশের ৪টি পরমাণুর সাথে শেয়ার করে ৮টি পূরণ করে কেলাস বানায় (চিত্র ১৩.০৫)। এতে সামান্য <b>ফসফরাস (৫টি)</b> বা <b>বোরন (৩টি)</b> মেশালেই তৈরি হয় <b>n-টাইপ</b> ও <b>p-টাইপ</b> সেমিকন্ডাক্টর!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#1e293b">🔮 অনুমান করো (সংক্ষিপ্ত প্রশ্ন ৩, পৃ. ৩৬০ — দারুণ বোর্ড প্রশ্ন!):</div>
+      <p style="margin:6px 0 0">ধাতব পরিবাহীতে তাপমাত্রা বাড়ালে রোধ বাড়ে। কিন্তু <b>অর্ধপরিবাহী (সিলিকন)</b>-তে তাপমাত্রা বাড়ালে এর রোধের কী পরিবর্তন ঘটে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="down" type="button">রোধ কমে যায়! (তাপ পেলে বন্ধন ভেঙে মুক্ত ইলেকট্রন বাড়ে!)</button>
+        <button class="pred-btn" data-p="up" type="button">ধাতুর মতোই রোধ বেড়ে যায়</button>
+        <button class="pred-btn" data-p="same" type="button">কোনো পরিবর্তন হয় না</button>
+      </div>
+      <div class="pred-fb" id="predFb3">উত্তর বেছে নাও, তারপর নিচের সিলিকন ডোপিং ও তাপমাত্রা ল্যাবে পরীক্ষা করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔬 সিলিকন কেলাস ডোপিং (n-টাইপ / p-টাইপ) ও তাপমাত্রা ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnPure" type="button">💎 বিশুদ্ধ সিলিকন (Si · ৪টি ইলেকট্রন)</button>
+        <button class="mode-btn" id="btnN" type="button">➖ ফসফরাস মেশাও (n-টাইপ · মুক্ত e⁻)</button>
+        <button class="mode-btn" id="btnP" type="button">➕ বোরন মেশাও (p-টাইপ · ধনাত্মক হোল!)</button>
+      </div>
+
+      <svg id="scSvg" viewBox="0 0 640 230" width="100%" style="display:block;max-height:230px">
+        <rect x="0" y="0" width="640" height="230" rx="14" fill="#ffffff"/>
+        <!-- 3x3 Silicon lattice bonds -->
+        <g stroke="#cbd5e1" stroke-width="3">
+          <line x1="150" y1="60" x2="350" y2="60"/>
+          <line x1="150" y1="120" x2="350" y2="120"/>
+          <line x1="150" y1="180" x2="350" y2="180"/>
+          <line x1="150" y1="60" x2="150" y2="180"/>
+          <line x1="250" y1="60" x2="250" y2="180"/>
+          <line x1="350" y1="60" x2="350" y2="180"/>
+        </g>
+        <!-- Outer Si atoms -->
+        <g fill="#e2e8f0" stroke="#475569" stroke-width="2">
+          <circle cx="150" cy="60" r="18"/><circle cx="250" cy="60" r="18"/><circle cx="350" cy="60" r="18"/>
+          <circle cx="150" cy="120" r="18"/><circle cx="350" cy="120" r="18"/>
+          <circle cx="150" cy="180" r="18"/><circle cx="250" cy="180" r="18"/><circle cx="350" cy="180" r="18"/>
+        </g>
+        <g font-size="13" fill="#1e293b" font-weight="700" text-anchor="middle">
+          <text x="150" y="65">Si</text><text x="250" y="65">Si</text><text x="350" y="65">Si</text>
+          <text x="150" y="125">Si</text><text x="350" y="125">Si</text>
+          <text x="150" y="185">Si</text><text x="250" y="185">Si</text><text x="350" y="185">Si</text>
+        </g>
+        <!-- Center dopant atom -->
+        <circle id="centerAtom" cx="250" cy="120" r="22" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+        <text id="centerLbl" x="250" y="125" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="700">Si</text>
+        <!-- Carrier dot (free electron or hole) -->
+        <circle id="carrierDot" cx="285" cy="98" r="9" fill="#2563eb" opacity="0"/>
+        <text id="carrierTxt" x="285" y="102" text-anchor="middle" font-size="11" fill="#fff" font-weight="700" opacity="0">e⁻</text>
+
+        <!-- Right side temperature-resistance panel -->
+        <rect x="415" y="28" width="205" height="174" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="518" y="54" text-anchor="middle" font-size="13.5" fill="#1e293b" font-weight="700">তাপমাত্রা বনাম রোধ</text>
+        <text x="518" y="80" text-anchor="middle" font-size="12" fill="#475569">অর্ধপরিবাহীর রোধ</text>
+        <rect x="442" y="90" width="152" height="22" rx="6" fill="#e2e8f0"/>
+        <rect id="scResBar" x="442" y="90" width="130" height="22" rx="6" fill="#059669"/>
+        <text id="scResTxt" x="518" y="132" text-anchor="middle" font-size="13" fill="#047857" font-weight="700">তাপ বাড়ালে রোধ কমে!</text>
+        <text id="dopNote" x="518" y="164" text-anchor="middle" font-size="12" fill="#334155" font-weight="700">বিশুদ্ধ Si: সব বন্ধন পূর্ণ</text>
+        <text id="dopSub" x="518" y="186" text-anchor="middle" font-size="11.5" fill="#64748b">ডোপিংয়ে পরিবাহিতা বহুগুণ বাড়ে!</text>
+      </svg>
+
+      <div class="ctrl-row">
+        <div class="ctrl-box">
+          <label><span>তাপমাত্রা T বাড়াও (অর্ধপরিবাহীর রোধ দেখো!)</span><span id="lblScT">25°C</span></label>
+          <input id="slScT" type="range" min="0" max="100" step="5" value="25">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">বর্তমান সেমিকন্ডাক্টর</div><div class="v" id="roScType">বিশুদ্ধ সিলিকন</div></div>
+        <div class="ro"><div class="k">মিশ্রিত মৌল (ডোপ্যান্ট)</div><div class="v" id="roDop">নেই (৪ ইলেকট্রন)</div></div>
+        <div class="ro"><div class="k">প্রধান চার্জ বাহক</div><div class="v" id="roCar">খুব সামান্য</div></div>
+        <div class="ro"><div class="k">আপেক্ষিক রোধ</div><div class="v" id="roRes">উচ্চ</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🔌</div>
+      <div class="coach-txt">
+        <b>n-টাইপ ও p-টাইপ জোড়া লাগালেই জাদু (পৃ. ৩৫৮)!</b><br>
+        • <b>n-টাইপ (Negative):</b> সিলিকনে ৫-যোজী <b>ফসফরাস (P)</b> মেশালে পঞ্চম ইলেকট্রনটি মুক্তভাবে ঘোরে → বিদ্যুৎ পরিবহন করে <b>ঋণাত্মক মুক্ত ইলেকট্রন</b>!<br>
+        • <b>p-টাইপ (Positive):</b> সিলিকনে ৩-যোজী <b>বোরন (B)</b> মেশালে একটি ইলেকট্রনের শূন্যস্থান বা <b>হোল (Hole)</b> তৈরি হয় → বিদ্যুৎ পরিবহন করে <b>ধনাত্মক চার্জযুক্ত হোল</b>!<br>
+        • একটি p-টাইপ ও n-টাইপ জোড়া লাগিয়েই তৈরি হয় <b>p-n জংশন ডায়োড</b>, LED, সোলার সেল আর ট্রানজিস্টর!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "সিলিকনে চার হাত—ফসফরাসের পাঁচ হাতে বাড়তি ইলেকট্রন হয় n-টাইপ! বোরনের তিন হাতে তৈরি ধনাত্মক হোল—এটাই তো p-টাইপ! তাপ বাড়ালে অর্ধপরিবাহীর রোধ কমে যায়!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 হোল (Hole) কাকে বলে এবং এর চার্জ কী? (পৃ. ৩৫৮)</div>
+        <div class="flip-a">সিলিকন কেলাসে বোরনের মতো ৩-যোজী পরমাণু মেশালে বন্ধনে ইলেকট্রনের অভাবযুক্ত যে ফাঁকা জায়গা তৈরি হয় ও কেলাসে ঘুরে বেড়ায়, তাকে <b>হোল</b> বলে—এটি <b>ধনাত্মক (+) চার্জযুক্ত</b> বাহকের মতো কাজ করে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 ধাতু বনাম অর্ধপরিবাহীতে তাপমাত্রার প্রভাবের পার্থক্য?</div>
+        <div class="flip-a">তাপমাত্রা বাড়ালে ধাতব পরিবাহীর (তামা/লোহা) রোধ <b>বাড়ে</b>, কিন্তু অর্ধপরিবাহীর (সিলিকন) রোধ <b>কমে যায়</b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: n-টাইপ নাকি p-টাইপ সেমিকন্ডাক্টর?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ যোজ্যতা ইলেকট্রন যাচাই করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৩ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: p-n জংশন ডায়োড ও AC → DC রেক্টিফায়ার!</summary>
+      <div class="bridge-body">
+        <p>তোমার মোবাইল চার্জারের ভেতরে ট্রান্সফর্মার ভোল্টেজ কমানোর পর <b>p-n জংশন ডায়োড</b> (যা কেবল একদিকে কারেন্ট যেতে দেয়!) AC বিদ্যুৎকে DC-তে রূপান্তর করে ব্যাটারি চার্জ করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে সহজ ভাষায় বোঝাও: সিলিকন কেলাসে ফসফরাস মেশালে n-টাইপ আর বোরন মেশালে কেন p-টাইপ সেমিকন্ডাক্টর তৈরি হয়?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সেমিকন্ডাক্টর, n-টাইপ ও p-টাইপ ডোপিং',
+  tag: 'পদার্থবিজ্ঞান ১৩ · পাঠ ৩',
+  color: '#475569',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb3');
+    if (btn.dataset.p === 'down') {
+      L.good();
+      fb.textContent = '🎉 একদম ঠিক! ধাতুর ঠিক উল্টো—তাপমাত্রা বাড়ালে অর্ধপরিবাহীতে মুক্ত ইলেকট্রন বাড়ে বলে এর রোধ কমে যায়!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মনে রেখো: ধাতুতে তাপ বাড়লে রোধ বাড়ে, কিন্তু অর্ধপরিবাহীতে তাপ বাড়লে সমযোজী বন্ধন ভেঙে মুক্ত ইলেকট্রন সৃষ্টি হয় বলে রোধ কমে যায়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'ফসফরাস মিশিয়ে n-টাইপ সেমিকন্ডাক্টর ও মুক্ত ইলেকট্রন (e⁻) দেখো',
+  'বোরন মিশিয়ে p-টাইপ সেমিকন্ডাক্টর ও ধনাত্মক হোল (+) দেখো',
+  'তাপমাত্রা 80°C বা বেশি করে অর্ধপরিবাহীর রোধ কমতে দেখো!'
+], 'l3-mission', 'চমৎকার! সিলিকন ডোপিং, n-টাইপ, p-টাইপ আর তাপমাত্রার প্রভাব সব বুঝে নিয়েছ!');
+
+let dop = 'pure', ang = 0;
+const slScT = document.getElementById('slScT');
+
+function updateSc() {
+  const temp = parseInt(slScT.value, 10);
+  document.getElementById('lblScT').textContent = temp + '°C';
+  const baseW = dop === 'pure' ? 145 : 75;
+  const barW = Math.max(18, baseW - temp * (dop === 'pure' ? 0.9 : 0.45));
+  document.getElementById('scResBar').setAttribute('width', barW.toFixed(1));
+  document.getElementById('scResTxt').textContent = temp >= 60 ? '🔥 উচ্চ তাপে রোধ অনেক কমেছে!' : 'তাপ বাড়ালে রোধ কমে!';
+
+  const ca = document.getElementById('centerAtom');
+  const cl = document.getElementById('centerLbl');
+  const cd = document.getElementById('carrierDot');
+  const ct = document.getElementById('carrierTxt');
+
+  if (dop === 'pure') {
+    ca.setAttribute('fill', '#e2e8f0'); ca.setAttribute('stroke', '#475569');
+    cl.textContent = 'Si'; cl.setAttribute('fill', '#1e293b');
+    cd.setAttribute('opacity', '0'); ct.setAttribute('opacity', '0');
+    document.getElementById('roScType').textContent = 'বিশুদ্ধ সিলিকন';
+    document.getElementById('roDop').textContent = 'নেই (৪ ইলেকট্রন)';
+    document.getElementById('roCar').textContent = 'খুব সামান্য';
+    document.getElementById('roRes').textContent = temp >= 70 ? 'মাঝারি (তাপে কমেছে)' : 'উচ্চ';
+    document.getElementById('dopNote').textContent = 'বিশুদ্ধ Si: ৪+৪ = ৮টি বন্ধনে আবদ্ধ';
+  } else if (dop === 'n') {
+    ca.setAttribute('fill', '#dbeafe'); ca.setAttribute('stroke', '#2563eb');
+    cl.textContent = 'P (5)'; cl.setAttribute('fill', '#1e3a8a');
+    cd.setAttribute('fill', '#2563eb'); cd.setAttribute('opacity', '1');
+    ct.textContent = 'e⁻'; ct.setAttribute('opacity', '1');
+    document.getElementById('roScType').textContent = 'n-টাইপ (ঋণাত্মক)';
+    document.getElementById('roDop').textContent = 'ফসফরাস (৫ ইলেকট্রন)';
+    document.getElementById('roCar').textContent = 'মুক্ত ইলেকট্রন (e⁻)';
+    document.getElementById('roRes').textContent = 'কম (সুপরিবাহী!)';
+    document.getElementById('dopNote').textContent = 'n-টাইপ: পঞ্চম ইলেকট্রন মুক্তভাবে ঘোরে!';
+    mission.done(0);
+  } else {
+    ca.setAttribute('fill', '#ffe4e6'); ca.setAttribute('stroke', '#dc2626');
+    cl.textContent = 'B (3)'; cl.setAttribute('fill', '#991b1b');
+    cd.setAttribute('fill', '#dc2626'); cd.setAttribute('opacity', '1');
+    ct.textContent = '+'; ct.setAttribute('opacity', '1');
+    document.getElementById('roScType').textContent = 'p-টাইপ (ধনাত্মক)';
+    document.getElementById('roDop').textContent = 'বোরন (৩ ইলেকট্রন)';
+    document.getElementById('roCar').textContent = 'ধনাত্মক হোল (+)';
+    document.getElementById('roRes').textContent = 'কম (সুপরিবাহী!)';
+    document.getElementById('dopNote').textContent = 'p-টাইপ: ধনাত্মক হোল কেলাসে ঘোরে!';
+    mission.done(1);
+  }
+  if (temp >= 80) mission.done(2);
+}
+
+function setDop(d) {
+  dop = d;
+  document.getElementById('btnPure').classList.toggle('on', d === 'pure');
+  document.getElementById('btnN').classList.toggle('on', d === 'n');
+  document.getElementById('btnP').classList.toggle('on', d === 'p');
+  updateSc();
+  L.pop();
+}
+
+document.getElementById('btnPure').addEventListener('click', () => setDop('pure'));
+document.getElementById('btnN').addEventListener('click', () => setDop('n'));
+document.getElementById('btnP').addEventListener('click', () => setDop('p'));
+slScT.addEventListener('input', updateSc);
+
+function animCarrier() {
+  ang += 0.035;
+  if (dop !== 'pure') {
+    const cx = 250 + 55 * Math.cos(ang);
+    const cy = 120 + 44 * Math.sin(ang);
+    document.getElementById('carrierDot').setAttribute('cx', cx.toFixed(1));
+    document.getElementById('carrierDot').setAttribute('cy', cy.toFixed(1));
+    document.getElementById('carrierTxt').setAttribute('x', cx.toFixed(1));
+    document.getElementById('carrierTxt').setAttribute('y', (cy + 4).toFixed(1));
+  }
+  requestAnimationFrame(animCarrier);
+}
+updateSc();
+requestAnimationFrame(animCarrier);
+
+/* Sort */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'nt', label: '➖ n-টাইপ সেমিকন্ডাক্টর' },
+  { id: 'pt', label: '➕ p-টাইপ সেমিকন্ডাক্টর' }
+], [
+  { text: 'ফসফরাস (৫ যোজ্যতা ইলেকট্রন) মেশানো হয়', bin: 'nt' },
+  { text: 'বোরন (৩ যোজ্যতা ইলেকট্রন) মেশানো হয়', bin: 'pt' },
+  { text: 'প্রধান চার্জ বাহক মুক্ত ইলেকট্রন (ঋণাত্মক)', bin: 'nt' },
+  { text: 'প্রধান চার্জ বাহক হোল (ধনাত্মক)', bin: 'pt' }
+], 'l3-sort', 'n-টাইপ ও p-টাইপ সেমিকন্ডাক্টর একদম স্পষ্ট হয়ে গেছে!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'সিলিকন (Si) পরমাণুর সর্বশেষ কক্ষপথে কয়টি যোজ্যতা ইলেকট্রন থাকে?',
+    ans: 4,
+    hint: 'সিলিকনের শেষ কক্ষপথে ৪টি ইলেকট্রন থাকে (পাশের ৪টির সাথে শেয়ার করে ৮টি হয়)!'
+  },
+  {
+    q: 'সিলিকন দিয়ে n-টাইপ সেমিকন্ডাক্টর বানাতে শেষ কক্ষপথে কয়টি ইলেকট্রনযুক্ত মৌল (যেমন ফসফরাস) মেশানো হয়?',
+    ans: 5,
+    hint: 'ফসফরাসের শেষ কক্ষপথে ৫টি ইলেকট্রন থাকে!'
+  }
+], 'solve', 'সব উত্তর একদম নিখুঁত হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'সিলিকন কেলাসে বোরনের মতো ৩টি যোজ্যতা ইলেকট্রনযুক্ত মৌল মেশালে কোন ধরনের সেমিকন্ডাক্টর তৈরি হয়?',
+    ['p-টাইপ সেমিকন্ডাক্টর', 'n-টাইপ সেমিকন্ডাক্টর', 'সুপারকন্ডাক্টর', 'অপরিবাহী'],
+    '৩-যোজী বোরন মেশালে ধনাত্মক হোল তৈরি হয়—একে p-টাইপ সেমিকন্ডাক্টর বলে!',
+    'হোল হলো ধনাত্মক (positive → p)!'
+  ],
+  [
+    'তাপমাত্রা বাড়ালে সিলিকনের মতো অর্ধপরিবাহীর রোধের কী পরিবর্তন হয়?',
+    ['রোধ কমে যায়', 'রোধ বেড়ে যায়', 'রোধ অসীম হয়', 'রোধ বদলায় না'],
+    'তাপমাত্রা বাড়ালে অর্ধপরিবাহীর বন্ধন ভেঙে মুক্ত ইলেকট্রন বাড়ে, ফলে পরিবাহিতা বাড়ে ও রোধ কমে যায়!',
+    'ধাতুর ক্ষেত্রে তাপ বাড়লে রোধ বাড়ে; অর্ধপরিবাহীতে তার ঠিক উল্টো!'
+  ],
+  [
+    'n-টাইপ সেমিকন্ডাক্টরে বিদ্যুৎ পরিবহনে প্রধান ভূমিকা রাখে কোনটি?',
+    ['মুক্ত ইলেকট্রন', 'ধনাত্মক হোল', 'প্রোটন', 'নিউট্রন'],
+    'ফসফরাসের অতিরিক্ত পঞ্চম ইলেকট্রনটি মুক্ত হয়ে n-টাইপ সেমিকন্ডাক্টরে বিদ্যুৎ পরিবহন করে!',
+    'n মানে negative (ঋণাত্মক)!'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l3-teach', 'দারুণ ব্যাখ্যা! সিলিকনের ৪টি হাতের সাথে ফসফরাসের ৫টি হাতের ১টি বাড়তি ইলেকট্রন মুক্ত থাকে (n-টাইপ), আর বোরনের ৩টি হাতে ১টি শূন্যস্থান বা ধনাত্মক হোল তৈরি হয় (p-টাইপ)!');
+});
+</script>
+</body>
+</html>
