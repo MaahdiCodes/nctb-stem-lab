@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: সরল স্পন্দন গতি ও যান্ত্রিক তরঙ্গ — পদার্থবিজ্ঞান অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 1.5px solid #c4b5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #4c1d95; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #a78bfa; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #c4b5fd;
+    background: #f5f3ff; color: #4c1d95; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn:hover:not(:disabled) { background: #ede9fe; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ddd6fe; border-color: #6d28d9; color: #3b0764; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #5b21b6; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #faf5ff, #ffffff);
+    border: 1.5px solid #ddd6fe; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 170px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #4c1d95; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #7c3aed; }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #c4b5fd;
+    background: #fff; color: #5b21b6; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ede9fe; border-color: #6d28d9; color: #3b0764; }
+
+  .readout {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px;
+  }
+  .ro { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 14px; padding: 9px 11px; text-align: center; }
+  .ro .k { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 18px 'Fredoka', 'Hind Siliguri', sans-serif; color: #6d28d9; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #c4b5fd; border-radius: 16px; padding: 13px 15px; cursor: pointer;
+  }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #4c1d95; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd6fe; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🕰️</div>
+      <div class="coach-txt">
+        <b>স্বাগতম তরঙ্গের জগতে!</b> পুকুরে ঢিল ছুড়লে ঢেউ চারদিকে ছড়িয়ে পড়ে—অথচ পানির ওপর ভাসতে থাকা একটি শুকনো পাতা কেবল <b>নিজ জায়গায় উপরে-নিচে দোলে</b>, ঢেউয়ের সাথে ভেসে যায় না! কেন? চলো সরল স্পন্দন গতি ও পেন্ডুলাম ল্যাবে আজ এই রহস্য ভেদ করি!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#4c1d95">🔮 অনুমান করো (পাঠ্যবই পৃ. ১৮৮-এর চ্যালেঞ্জ!):</div>
+      <p style="margin:6px 0 0">একই <span class="m">1 m</span> লম্বা সুতায় প্রথমে <span class="m">10 g</span> পাথর এবং পরে <span class="m">100 g</span> (১০ গুণ ভারী!) পাথর ঝুলিয়ে দোলালে কার দোলনকাল <span class="m">T</span> বেশি হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="heavy" type="button">১০ গুণ ভারী পাথর ধীরে দুলবে</button>
+        <button class="pred-btn" data-p="same" type="button">দুটোরই দোলনকাল ঠিক সমান (2.0 s) হবে!</button>
+        <button class="pred-btn" data-p="light" type="button">হালকা পাথর ধীরে দুলবে</button>
+      </div>
+      <div class="pred-fb" id="predFb1">আগে একটি অনুমান বেছে নাও, তারপর নিচের ল্যাবে পরীক্ষা করে প্রমাণ দেখো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔬 ইন্টারঅ্যাকটিভ পেন্ডুলাম ও স্প্রিং সরল স্পন্দন ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnPend" type="button">🕰️ সরল পেন্ডুলাম (T = 2π√(l/g))</button>
+        <button class="mode-btn" id="btnSpring" type="button">🌀 উল্লম্ব স্প্রিং (T = 2π√(m/k))</button>
+        <button class="mode-btn" id="btnSlow" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+        <button class="mode-btn" id="btnBook" type="button">📘 বইয়ের উদাহরণ (1 m, 10 g)</button>
+      </div>
+
+      <svg id="shmSvg" viewBox="0 0 640 270" width="100%" style="display:block;max-height:270px">
+        <rect x="0" y="0" width="640" height="270" rx="14" fill="#ffffff"/>
+        <!-- Ceiling bar -->
+        <rect x="40" y="18" width="240" height="12" rx="4" fill="#4c1d95"/>
+        <!-- Equilibrium dashed line -->
+        <line x1="160" y1="30" x2="160" y2="245" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <text x="160" y="258" text-anchor="middle" font-size="12" fill="#64748b" font-weight="700">সাম্যাবস্থা (v সর্বোচ্চ)</text>
+
+        <!-- Pendulum group -->
+        <g id="gPend">
+          <line id="pendRod" x1="160" y1="30" x2="160" y2="170" stroke="#6d28d9" stroke-width="3"/>
+          <circle id="pendBob" cx="160" cy="170" r="18" fill="#7c3aed" stroke="#4c1d95" stroke-width="2.5"/>
+          <text id="pendMassLbl" x="160" y="175" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">10 g</text>
+        </g>
+
+        <!-- Spring group -->
+        <g id="gSpring" style="display:none">
+          <path id="springCoil" d="M 160 30 L 160 150" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"/>
+          <rect id="springBlock" x="136" y="150" width="48" height="36" rx="8" fill="#ea580c" stroke="#9a3412" stroke-width="2.5"/>
+          <text id="springMassLbl" x="160" y="172" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">1 kg</text>
+        </g>
+
+        <!-- Right side live displacement-time sine trace -->
+        <rect x="315" y="24" width="305" height="222" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+        <text x="468" y="45" text-anchor="middle" font-size="13" fill="#4c1d95" font-weight="700">সময়ের সাপেক্ষে সরল স্পন্দন লেখচিত্র</text>
+        <line x1="330" y1="140" x2="606" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+        <path id="waveTrace" d="" fill="none" stroke="#7c3aed" stroke-width="3"/>
+        <circle id="traceDot" cx="330" cy="140" r="6" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+        <text id="phaseNote" x="468" y="232" text-anchor="middle" font-size="12.5" fill="#5b21b6" font-weight="700">প্রত্যয়নী বল F = −kx (সাম্যাবস্থামুখী)</text>
+      </svg>
+
+      <div class="ctrl-row" id="pendCtrls">
+        <div class="ctrl-box">
+          <label><span>সুতার দৈর্ঘ্য l</span><span id="lblLen">1.00 m</span></label>
+          <input id="slLen" type="range" min="0.25" max="4.0" step="0.25" value="1.0">
+        </div>
+        <div class="ctrl-box">
+          <label><span>ববের ভর m</span><span id="lblPMass">10 g</span></label>
+          <input id="slPMass" type="range" min="10" max="200" step="10" value="10">
+        </div>
+      </div>
+
+      <div class="ctrl-row" id="springCtrls" style="display:none">
+        <div class="ctrl-box">
+          <label><span>ব্লকের ভর m</span><span id="lblSMass">1.0 kg</span></label>
+          <input id="slSMass" type="range" min="0.5" max="4.0" step="0.5" value="1.0">
+        </div>
+        <div class="ctrl-box">
+          <label><span>স্প্রিং ধ্রুবক k</span><span id="lblK">25 N/m</span></label>
+          <input id="slK" type="range" min="10" max="100" step="5" value="25">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">দোলনকাল (T)</div><div class="v" id="roT">2.01 s</div></div>
+        <div class="ro"><div class="k">কম্পাঙ্ক (f = 1/T)</div><div class="v" id="roF">0.50 Hz</div></div>
+        <div class="ro"><div class="k">গতিশক্তি ↔ স্থিতিশক্তি</div><div class="v" id="roState">সাম্যাবস্থায় v max</div></div>
+        <div class="ro"><div class="k">ভরের প্রভাব?</div><div class="v" id="roMassEff">কোনো প্রভাব নেই!</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">💡</div>
+      <div class="coach-txt">
+        <b>আবিষ্কারের মূল কথা:</b> সরল পেন্ডুলামে <span class="m">T = 2π√(l/g)</span>—এখানে ভর <span class="m">m</span> নেই! কিন্তু স্প্রিং-এ <span class="m">T = 2π√(m/k)</span>—তাই স্প্রিংয়ে ভারী ভর ঝোলালে দোলনকাল <b>বাড়ে</b>! আর যান্ত্রিক তরঙ্গ (পানি, শব্দ) চলতে মাধ্যম লাগে, কিন্তু তড়িৎচৌম্বক তরঙ্গ (আলো, গামা, মাইক্রোওয়েভ) শূন্যস্থানেও চলতে পারে!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "পেন্ডুলামের T চলে দৈর্ঘ্য-গুণে, ভর বদলালেও T রয় এক-ই কোণে! ঢেউ বয়ে নেয় শুধু শক্তি আর প্রাণ, কণা নিজ জায়গায় নাচে—ছাড়ে না স্থান!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 হুক (Hooke)-এর সূত্র ও সরল স্পন্দন গতি কী? (ক্লিক করো)</div>
+        <div class="flip-a">প্রত্যয়নী বল <span class="m">F = −kx</span> (বলের দিক সবসময় সাম্যাবস্থার দিকে এবং বল সরণের সমানুপাতিক)। এই ছন্দিত স্পন্দনই সরল স্পন্দন গতি!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 তরঙ্গের ৫টি মূল বৈশিষ্ট্য কী কী? (ক্লিক করো)</div>
+        <div class="flip-a">(i) কণা নিজ জায়গায় স্পন্দিত হয়, এগিয়ে যায় না; (ii) শক্তি <span class="m">∝ বিস্তার²</span>; (iii) মাধ্যমভেদে বেগ ভিন্ন; (iv) প্রতিফলন ও প্রতিসরণ হয়; (v) উপরিপাতন ঘটে!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: যান্ত্রিক নাকি তড়িৎচৌম্বক তরঙ্গ?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ হাতে-কলমে হিসাব করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ১ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: উপরিপাতন (Superposition) ও কোয়ান্টাম তরঙ্গ!</summary>
+      <div class="bridge-body">
+        <p>পাঠ্যবইয়ের চিত্র ৭.০৩-এ দেখো: দুটি তরঙ্গ একসাথে মিললে যোগ হয়ে আরও বড় ঢেউ (গঠনমূলক ব্যতিচার) হতে পারে, আবার বিপরীত দশায় মিললে একটি অন্যটিকে পুরোপুরি নিঃশেষ করে (ধ্বংসাত্মক ব্যতিচার) দিতে পারে! নয়েজ-ক্যান্সেলিং হেডফোন ঠিক এই নীতিতে বাইরের শব্দকে উল্টো তরঙ্গ দিয়ে মুছে দেয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক (নিজের ভাষায় বোঝাও)</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ১ লাইনে বোঝাও: পেন্ডুলামের দৈর্ঘ্য <span class="m">1 m</span> থেকে <span class="m">4 m</span> (৪ গুণ) করলে দোলনকাল কেন ৪ গুণ না হয়ে ঠিক <b>২ গুণ</b> হয়?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'সরল স্পন্দন গতি ও যান্ত্রিক তরঙ্গ',
+  tag: 'পদার্থবিজ্ঞান ৭ · পাঠ ১',
+  color: '#7c3aed',
+  maxStars: 5,
+  next: 'lesson-02-wave-types-equation.html'
+});
+
+/* Prediction gate */
+let predDone = false;
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb1');
+    if (btn.dataset.p === 'same') {
+      L.good();
+      fb.textContent = '🎉 একদম দারুণ অনুমান! T = 2π√(l/g) সূত্রে ভর m নেই—তাই 10 g আর 100 g দুটোরই T = 2.0 s! নিচের ল্যাবে এখনই যাচাই করো!';
+    } else {
+      L.pop();
+      fb.textContent = '🤔 মজার চমক অপেক্ষা করছে! নিচের ল্যাবে ববের ভর 10 g থেকে 100 g-এ সরিয়ে দেখো T বদলায় কি না!';
+    }
+  });
+});
+
+/* Mission tracker */
+const mission = L.mission(document.getElementById('missionBox'), [
+  'পেন্ডুলামে দৈর্ঘ্য 1 m রেখে ভর 100 g বা বেশি করো (দেখো T বদলায় না!)',
+  'পেন্ডুলামের দৈর্ঘ্য 4.00 m করে দোলনকাল দ্বিগুণ (4.01 s) হতে দেখো',
+  'উল্লম্ব স্প্রিং মোডে গিয়ে ভর বাড়াও এবং দেখো স্প্রিংয়ে T বাড়ে!'
+], 'l1-mission', 'অসাধারণ! তুমি পেন্ডুলাম ও স্প্রিং সরল স্পন্দনের সব রহস্য হাতে-কলমে যাচাই করেছ!');
+
+let mode = 'pend', slow = false, phase = 0;
+const slLen = document.getElementById('slLen');
+const slPMass = document.getElementById('slPMass');
+const slSMass = document.getElementById('slSMass');
+const slK = document.getElementById('slK');
+
+function calcT() {
+  if (mode === 'pend') {
+    const len = parseFloat(slLen.value);
+    return 2 * Math.PI * Math.sqrt(len / 9.8);
+  }
+  const m = parseFloat(slSMass.value);
+  const k = parseFloat(slK.value);
+  return 2 * Math.PI * Math.sqrt(m / k);
+}
+
+function updateUI() {
+  const T = calcT();
+  const f = 1 / T;
+  document.getElementById('lblLen').textContent = parseFloat(slLen.value).toFixed(2) + ' m';
+  document.getElementById('lblPMass').textContent = slPMass.value + ' g';
+  document.getElementById('lblSMass').textContent = parseFloat(slSMass.value).toFixed(1) + ' kg';
+  document.getElementById('lblK').textContent = slK.value + ' N/m';
+  document.getElementById('roT').textContent = T.toFixed(2) + ' s';
+  document.getElementById('roF').textContent = f.toFixed(2) + ' Hz';
+  document.getElementById('pendMassLbl').textContent = slPMass.value + ' g';
+  document.getElementById('springMassLbl').textContent = parseFloat(slSMass.value).toFixed(1) + ' kg';
+  document.getElementById('roMassEff').textContent = mode === 'pend' ? 'কোনো প্রভাব নেই!' : 'ভর বাড়লে T বাড়ে!';
+
+  if (mode === 'pend' && parseFloat(slLen.value) === 1.0 && parseInt(slPMass.value, 10) >= 100) mission.done(0);
+  if (mode === 'pend' && parseFloat(slLen.value) >= 4.0) mission.done(1);
+  if (mode === 'spring' && parseFloat(slSMass.value) >= 2.0) mission.done(2);
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('btnPend').classList.toggle('on', m === 'pend');
+  document.getElementById('btnSpring').classList.toggle('on', m === 'spring');
+  document.getElementById('gPend').style.display = m === 'pend' ? '' : 'none';
+  document.getElementById('gSpring').style.display = m === 'spring' ? '' : 'none';
+  document.getElementById('pendCtrls').style.display = m === 'pend' ? '' : 'none';
+  document.getElementById('springCtrls').style.display = m === 'spring' ? '' : 'none';
+  updateUI();
+  L.pop();
+}
+
+document.getElementById('btnPend').addEventListener('click', () => setMode('pend'));
+document.getElementById('btnSpring').addEventListener('click', () => setMode('spring'));
+document.getElementById('btnSlow').addEventListener('click', (e) => {
+  slow = !slow;
+  e.target.classList.toggle('on', slow);
+  e.target.textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+  L.pop();
+});
+document.getElementById('btnBook').addEventListener('click', () => {
+  setMode('pend');
+  slLen.value = 1.0;
+  slPMass.value = 10;
+  updateUI();
+});
+[slLen, slPMass, slSMass, slK].forEach(el => el.addEventListener('input', updateUI));
+
+let lastTs = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  const T = calcT();
+  const omega = (2 * Math.PI / T) * (slow ? 0.35 : 1);
+  phase = (phase + omega * dt) % (Math.PI * 200);
+  const s = Math.sin(phase);
+  const c = Math.cos(phase);
+
+  if (mode === 'pend') {
+    const len = parseFloat(slLen.value);
+    const pxLen = 85 + (len / 4) * 115;
+    const ang = 0.42 * s;
+    const bx = 160 + pxLen * Math.sin(ang);
+    const by = 30 + pxLen * Math.cos(ang);
+    const r = 13 + (parseInt(slPMass.value, 10) / 200) * 11;
+    const rod = document.getElementById('pendRod');
+    const bob = document.getElementById('pendBob');
+    const lbl = document.getElementById('pendMassLbl');
+    rod.setAttribute('x2', bx.toFixed(1));
+    rod.setAttribute('y2', by.toFixed(1));
+    bob.setAttribute('cx', bx.toFixed(1));
+    bob.setAttribute('cy', by.toFixed(1));
+    bob.setAttribute('r', r.toFixed(1));
+    lbl.setAttribute('x', bx.toFixed(1));
+    lbl.setAttribute('y', (by + 4).toFixed(1));
+  } else {
+    const baseY = 140;
+    const yTop = baseY + 48 * s;
+    let d = 'M 160 30 ';
+    const coils = 10;
+    const step = (yTop - 30) / coils;
+    for (let i = 1; i <= coils; i++) {
+      const cy = 30 + i * step;
+      const cx = i === coils ? 160 : (i % 2 === 0 ? 142 : 178);
+      d += `L ${cx} ${cy.toFixed(1)} `;
+    }
+    document.getElementById('springCoil').setAttribute('d', d);
+    document.getElementById('springBlock').setAttribute('y', yTop.toFixed(1));
+    document.getElementById('springMassLbl').setAttribute('y', (yTop + 22).toFixed(1));
+  }
+
+  /* Update sine wave trace */
+  let path = '';
+  for (let i = 0; i <= 90; i++) {
+    const x = 330 + i * 3;
+    const val = Math.sin(phase - i * 0.14);
+    const y = 140 - val * 58;
+    path += (i === 0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+  }
+  document.getElementById('waveTrace').setAttribute('d', path);
+  document.getElementById('traceDot').setAttribute('cy', (140 - s * 58).toFixed(1));
+  document.getElementById('roState').textContent = Math.abs(c) > 0.7 ? 'সাম্যাবস্থা (v সর্বোচ্চ)' : 'প্রান্তে (v = 0, Ep সর্বোচ্চ)';
+
+  requestAnimationFrame(tick);
+}
+updateUI();
+requestAnimationFrame(tick);
+
+/* Sort mini-game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'mech', label: '🌊 যান্ত্রিক তরঙ্গ (মাধ্যম লাগে)' },
+  { id: 'em', label: '✨ তড়িৎচৌম্বক তরঙ্গ (শূন্যস্থানেও চলে)' }
+], [
+  { text: 'শব্দ তরঙ্গ', bin: 'mech' },
+  { text: 'আলোর তরঙ্গ', bin: 'em' },
+  { text: 'পানির ঢেউ', bin: 'mech' },
+  { text: 'গামা রশ্মি', bin: 'em' },
+  { text: 'দড়িতে সৃষ্ট ঢেউ', bin: 'mech' },
+  { text: 'মাইক্রোওয়েভ ও বেতার তরঙ্গ', bin: 'em' }
+], 'l1-sort', 'দারুণ! যান্ত্রিক আর তড়িৎচৌম্বক তরঙ্গের পার্থক্য এখন পুরো পরিষ্কার!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'পাঠ্যবই পৃ. ১৮৮-এর উদাহরণ: 1 m লম্বা সুতায় 10 g পাথর ঝোলালে দোলনকাল T কত সেকেন্ড? (g = 9.8 m/s², ১ দশমিক স্থান)',
+    ans: 2.0, tol: 0.05,
+    hint: 'T = 2π√(1 / 9.8) = 2 × 3.1416 × 0.3194 ≈ 2.0 s।'
+  },
+  {
+    q: 'কোনো তরঙ্গের বিস্তার দ্বিগুণ (2 গুণ) করলে তার প্রবাহিত শক্তি কত গুণ হবে?',
+    ans: 4,
+    hint: 'শক্তি বিস্তারের বর্গের সমানুপাতিক (E ∝ a²): 2² = 4 গুণ!'
+  },
+  {
+    q: 'একটি পেন্ডুলামের দোলনকাল 0.5 s হলে এর কম্পাঙ্ক f কত Hz?',
+    ans: 2,
+    hint: 'f = 1 / T = 1 / 0.5 = 2 Hz।'
+  }
+], 'solve', 'পাঠ ১-এর সব অঙ্ক একদম নিখুঁতভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'সরল পেন্ডুলামের ববের ভর 10 g থেকে বাড়িয়ে 50 g করলে দোলনকালের কী হবে?',
+    ['অপরিবর্তিত থাকবে', '৫ গুণ বাড়বে', '৫ গুণ কমবে', '√5 গুণ বাড়বে'],
+    'পেন্ডুলামের দোলনকাল T = 2π√(l/g) ভরের ওপর নির্ভর করে না!',
+    'T = 2π√(l/g) সূত্রে কোথাও কি ভর m আছে?'
+  ],
+  [
+    'একটি মাধ্যমের ভেতর দিয়ে তরঙ্গ যাওয়ার সময় মাধ্যমের কণাগুলো কী করে?',
+    ['নিজ অবস্থান থেকে শুধু স্পন্দিত হয়, তরঙ্গের সাথে এগিয়ে যায় না', 'তরঙ্গের সাথে সাথে দূরে ভেসে যায়', 'সম্পূর্ণ স্থির থাকে', 'আলোয় রূপান্তরিত হয়'],
+    'তরঙ্গ শক্তি স্থানান্তর করে, কিন্তু মাধ্যমের কণাগুলো কেবল নিজ অবস্থানে স্পন্দিত হয়!',
+    'পুকুরের ভাসমান পাতা কি ঢেউয়ের সাথে তীরে চলে যায়?'
+  ],
+  [
+    'কোন তরঙ্গটি প্রবাহিত হতে কোনো মাধ্যমের প্রয়োজন হয় না?',
+    ['আলোর তরঙ্গ (তড়িৎচৌম্বক)', 'শব্দ তরঙ্গ', 'পানির ঢেউ', 'স্প্রিংয়ের তরঙ্গ'],
+    'আলো, গামা রশ্মি ও মাইক্রোওয়েভ তড়িৎচৌম্বক তরঙ্গ—এগুলো শূন্যস্থানেও চলে!',
+    'সূর্য থেকে পৃথিবীতে মহাকাশের শূন্যস্থান পেরিয়ে কোনটি আসে?'
+  ]
+], 'quiz', 'পাঠ ১ কুইজে ১০০% সফলতা!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l1-teach', 'দারুণ ব্যাখ্যা! T ∝ √l হওয়ায় দৈর্ঘ্য ৪ গুণ করলে √4 = ২ গুণ হয়!');
+});
+</script>
+</body>
+</html>

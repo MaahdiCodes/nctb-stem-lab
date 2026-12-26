@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: শব্দ তরঙ্গ, শ্রুতিসীমা ও বেগ (v ∝ √T) — পদার্থবিজ্ঞান অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 1.5px solid #c4b5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #4c1d95; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #a78bfa; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #c4b5fd;
+    background: #f5f3ff; color: #4c1d95; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ddd6fe; border-color: #6d28d9; color: #3b0764; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #5b21b6; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #faf5ff, #ffffff);
+    border: 1.5px solid #ddd6fe; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #c4b5fd;
+    background: #fff; color: #5b21b6; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ede9fe; border-color: #6d28d9; color: #3b0764; }
+
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 190px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #4c1d95; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #7c3aed; }
+
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #6d28d9; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #c4b5fd; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #4c1d95; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd6fe; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔔</div>
+      <div class="coach-txt">
+        <b>সিনেমায় মহাকাশে বিস্ফোরণের বিকট আওয়াজ শুনেছ?</b> পদার্থবিজ্ঞান বলছে ওটা পুরোই মিথ্যে! কারণ শব্দ একটি <b>যান্ত্রিক তরঙ্গ</b>—বাতাস বা কোনো স্থিতিস্থাপক মাধ্যম না থাকলে চাঁদে বা মহাকাশে পাশাপাশি দাঁড়িয়ে চিৎকার করলেও কেউ কিছু শুনতে পাবে না!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#4c1d95">🔮 অনুমান করো (টেবিল ৭.০১ ও পৃ. ২০২):</div>
+      <p style="margin:6px 0 0">শব্দের বেগ বাতাস (গ্যাস), পানি (তরল) এবং লোহা (কঠিন)—কোন মাধ্যমে সবচেয়ে বেশি? আর বর্ষাকালে বাতাসে জলীয়বাষ্প বাড়লে শব্দের বেগ বাড়ে নাকি কমে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="solid-up" type="button">কঠিনে (লোহা) সবচেয়ে বেশি · আর্দ্র বাতাসে বেগ বাড়ে!</button>
+        <button class="pred-btn" data-p="air-down" type="button">বাতাসে সবচেয়ে বেশি · আর্দ্র বাতাসে বেগ কমে</button>
+        <button class="pred-btn" data-p="water-same" type="button">পানিতে সবচেয়ে বেশি · আর্দ্রতায় বদলায় না</button>
+      </div>
+      <div class="pred-fb" id="predFb3">তোমার উত্তর বেছে নাও, তারপর নিচের বেল-জার ও মাধ্যম রেসিং ল্যাবে পরীক্ষা করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧪 বেল-জার ভ্যাকুয়াম, মাধ্যম রেসিং ও তাপমাত্রা (<span class="m">v ∝ √T</span>) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnRace" type="button">🏁 মাধ্যম রেসিং (বাতাস-পানি-লোহা-হীরা)</button>
+        <button class="mode-btn" id="btnJar" type="button">🔔 বেল-জার ভ্যাকুয়াম (চিত্র ৭.১১)</button>
+        <button class="mode-btn" id="btnTemp30" type="button">☀️ গ্রীষ্ম 30°C প্রিসেট (CQ #3)</button>
+      </div>
+
+      <svg id="sndSvg" viewBox="0 0 640 255" width="100%" style="display:block;max-height:255px">
+        <rect x="0" y="0" width="640" height="255" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: Medium speed race + temperature -->
+        <g id="gRace">
+          <text x="320" y="24" text-anchor="middle" font-size="13.5" fill="#4c1d95" font-weight="700">টেবিল ৭.০১: একই সময়ে বিভিন্ন মাধ্যমে শব্দের অতিক্রান্ত দূরত্ব</text>
+          <!-- Air bar -->
+          <text x="20" y="64" font-size="13" fill="#334155" font-weight="700">বাতাস</text>
+          <rect x="95" y="47" width="490" height="24" rx="8" fill="#f1f5f9"/>
+          <rect id="barAir" x="95" y="47" width="14" height="24" rx="8" fill="#0ea5e9"/>
+          <text id="txtAir" x="595" y="64" text-anchor="end" font-size="12.5" fill="#0369a1" font-weight="700">332 m/s</text>
+
+          <!-- Water bar -->
+          <text x="20" y="106" font-size="13" fill="#334155" font-weight="700">পানি</text>
+          <rect x="95" y="89" width="490" height="24" rx="8" fill="#f1f5f9"/>
+          <rect x="95" y="89" width="61" height="24" rx="8" fill="#0891b2"/>
+          <text x="595" y="106" text-anchor="end" font-size="12.5" fill="#0e7490" font-weight="700">1,493 m/s</text>
+
+          <!-- Iron bar -->
+          <text x="20" y="148" font-size="13" fill="#334155" font-weight="700">লোহা</text>
+          <rect x="95" y="131" width="490" height="24" rx="8" fill="#f1f5f9"/>
+          <rect x="95" y="131" width="210" height="24" rx="8" fill="#ea580c"/>
+          <text x="595" y="148" text-anchor="end" font-size="12.5" fill="#c2410c" font-weight="700">5,130 m/s</text>
+
+          <!-- Diamond bar -->
+          <text x="20" y="190" font-size="13" fill="#334155" font-weight="700">হীরা</text>
+          <rect x="95" y="173" width="490" height="24" rx="8" fill="#f1f5f9"/>
+          <rect x="95" y="173" width="490" height="24" rx="8" fill="#7c3aed"/>
+          <text x="578" y="190" text-anchor="end" font-size="12.5" fill="#fff" font-weight="700">12,000 m/s (সর্বোচ্চ!)</text>
+
+          <!-- Pulse dots racing -->
+          <circle id="dotAir" cx="95" cy="59" r="6" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+          <circle id="dotWat" cx="95" cy="101" r="6" fill="#0e7490" stroke="#fff" stroke-width="2"/>
+          <circle id="dotIrn" cx="95" cy="143" r="6" fill="#c2410c" stroke="#fff" stroke-width="2"/>
+          <circle id="dotDia" cx="95" cy="185" r="6" fill="#fde047" stroke="#4c1d95" stroke-width="2"/>
+
+          <rect x="20" y="212" width="600" height="32" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+          <text id="tempSummary" x="320" y="232" text-anchor="middle" font-size="13" fill="#4c1d95" font-weight="700">0°C (273 K)-এ বাতাসে শব্দের বেগ = 332.0 m/s · v ∝ √T (কেলভিন!)</text>
+        </g>
+
+        <!-- Mode 2: Bell Jar Vacuum -->
+        <g id="gJar" style="display:none">
+          <rect x="120" y="200" width="240" height="18" rx="6" fill="#475569"/>
+          <!-- Glass dome -->
+          <path d="M 150 200 L 150 95 A 90 75 0 0 1 330 95 L 330 200 Z" fill="#e0f2fe" fill-opacity="0.45" stroke="#0284c7" stroke-width="3"/>
+          <!-- Air particles group -->
+          <g id="jarAir"></g>
+          <!-- Electric bell -->
+          <line x1="240" y1="22" x2="240" y2="95" stroke="#334155" stroke-width="3"/>
+          <circle id="bellBody" cx="240" cy="115" r="24" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+          <circle id="bellHammer" cx="272" cy="130" r="7" fill="#dc2626"/>
+          <!-- Sound rings -->
+          <circle id="ring1" cx="240" cy="115" r="38" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <circle id="ring2" cx="240" cy="115" r="56" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+          <!-- Right status panel -->
+          <rect x="385" y="45" width="230" height="165" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="500" y="75" text-anchor="middle" font-size="14" fill="#4c1d95" font-weight="700">বেল-জার শব্দ মিটার</text>
+          <text id="jarStatus" x="500" y="112" text-anchor="middle" font-size="16" fill="#059669" font-weight="700">🔊 স্পষ্ট শব্দ শোনা যাচ্ছে!</text>
+          <text id="jarAirTxt" x="500" y="142" text-anchor="middle" font-size="13.5" fill="#475569" font-weight="700">বাতাসের পরিমাণ: 100%</text>
+          <text x="500" y="175" text-anchor="middle" font-size="12" fill="#64748b">ভেতরে হাতুড়ি কিন্তু কাঁপছেই!</text>
+          <text x="500" y="194" text-anchor="middle" font-size="12" fill="#64748b">বাতাস 0% হলে শব্দ পুরো বন্ধ!</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row">
+        <div class="ctrl-box" id="boxTemp">
+          <label><span>বাতাসের তাপমাত্রা θ</span><span id="lblTemp">0°C (273 K)</span></label>
+          <input id="slTemp" type="range" min="0" max="50" step="2" value="0">
+        </div>
+        <div class="ctrl-box" id="boxAir" style="display:none">
+          <label><span>ভ্যাকুয়াম পাম্প (বাতাস কমাও)</span><span id="lblAir">100%</span></label>
+          <input id="slAir" type="range" min="0" max="100" step="10" value="100">
+        </div>
+        <div class="ctrl-box">
+          <label><span>কম্পাঙ্ক (শ্রুতিসীমা দেখো)</span><span id="lblSpec">1000 Hz</span></label>
+          <input id="slSpec" type="range" min="5" max="30000" step="5" value="1000">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">বাতাসে শব্দের বেগ</div><div class="v" id="roAirV">332.0 m/s</div></div>
+        <div class="ro"><div class="k">কেলভিন তাপমাত্রা T</div><div class="v" id="roK">273 K</div></div>
+        <div class="ro"><div class="k">শব্দের শ্রেণি</div><div class="v" id="roBand">শ্রাব্য (20–20k Hz)</div></div>
+        <div class="ro"><div class="k">চাপের প্রভাব?</div><div class="v">বাতাসের চাপে বদলায় না!</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">👂</div>
+      <div class="coach-txt">
+        <b>মানুষের শ্রুতিসীমা ও স্বরযন্ত্র (পৃ. ১৯৮–২০০):</b> মানুষের কান <span class="m">20 Hz</span> থেকে <span class="m">20,000 Hz (20 kHz)</span> শুনতে পায়। <span class="m">&lt; 20 Hz</span> হলো <b>শব্দেতর বা ইনফ্রাসাউন্ড</b> (ভূমিকম্পের আগে পশুপাখি টের পায়!), আর <span class="m">&gt; 20 kHz</span> হলো <b>শব্দোত্তর বা আল্ট্রাসাউন্ড</b> (বাদুড় ~100 kHz তৈরি করে!)। পুরুষদের ভোকাল কর্ড শক্ত হওয়ায় কম কম্পাঙ্কের মোটা স্বর, আর নারী ও শিশুদের কোমল ভোকাল কর্ডে বেশি কম্পাঙ্কের তীক্ষ্ণ স্বর হয়!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "বাতাসের বেগ চলে √T কেলভিনে—সেলসিয়াস নয় কিন্তু, ভুলো না কোনোদিনে! কঠিন-তরল-গ্যাসে কমে বেগের ধারা; বাতাসের চাপে বেগ থাকে নড়চড়-ছাড়া!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 বর্ষাকালে বা আর্দ্র বাতাসে শব্দের বেগ বাড়ে কেন? (ক্লিক করো)</div>
+        <div class="flip-a">শব্দের বেগ বাতাসের ঘনত্বের বর্গমূলের ব্যস্তানুপাতিক (<span class="m">v ∝ 1/√ρ</span>)। জলীয়বাষ্প হালকা হওয়ায় বাতাসের ঘনত্ব কমে যায়—তাই শব্দের বেগ <b>বেড়ে যায়</b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 চাপের কি শব্দের বেগে কোনো প্রভাব আছে? (ক্লিক করো)</div>
+        <div class="flip-a">না! স্থির তাপমাত্রায় বাতাসের চাপ বদলালেও শব্দের বেগ <b>অপরিবর্তিত</b> থাকে (পাঠ্যবই পৃ. ২০২)!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: কম্পাঙ্ক অনুযায়ী শব্দের ধরন সাজাও</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ তাপমাত্রা ও বেগের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৩ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ল্যাপ্লাসের সংশোধন v = √(γRT/M)!</summary>
+      <div class="bridge-body">
+        <p>নিউটন প্রথমে ভেবেছিলেন শব্দের বেগ সমোষ্ণ প্রক্রিয়ায় চলে, কিন্তু মান কম এসেছিল! পরে বিজ্ঞানী ল্যাপ্লাস প্রমাণ করেন শব্দ রুদ্ধতাপীয় প্রক্রিয়ায় চলে: <span class="m">v = √(γRT / M)</span>—যেখান থেকে ঠিকই আসে <span class="m">v ∝ √T</span> এবং চাপ <span class="m">P</span> সূত্র থেকে কাটাকাটি হয়ে যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: <span class="m">v₁ / v₂ = √(T₁ / T₂)</span> সূত্রে তাপমাত্রা <span class="m">°C</span> না বসিয়ে কেন অবশ্যই <b>কেলভিন (K)</b> বসাতে হয়?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'শব্দ তরঙ্গ, শ্রুতিসীমা ও বেগ (v ∝ √T)',
+  tag: 'পদার্থবিজ্ঞান ৭ · পাঠ ৩',
+  color: '#7c3aed',
+  maxStars: 5,
+  next: 'lesson-04-echo-uses-noise.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb3');
+    if (btn.dataset.p === 'solid-up') {
+      L.good();
+      fb.textContent = '🎉 দারুণ! কঠিনে (লোহায় 5130 m/s, হীরায় 12000 m/s) বেগ সবচেয়ে বেশি, আর আর্দ্র বাতাসের ঘনত্ব কম হওয়ায় বেগ বাড়ে!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মজার তথ্য: কঠিনে স্থিতিস্থাপকতা বেশি হওয়ায় বেগ সবচেয়ে বেশি, আর জলীয়বাষ্প ঘনত্ব কমিয়ে বাতাসে শব্দের বেগ বাড়িয়ে দেয়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'বাতাসের তাপমাত্রা 30°C (303 K)-এ নিয়ে বেগ 349.8 m/s হতে দেখো',
+  'বেল-জার ভ্যাকুয়াম মোডে গিয়ে বাতাস 0% করো (দেখো শব্দ পুরো থেমে গেছে!)',
+  'কম্পাঙ্ক স্লাইডার 20,000 Hz-এর উপরে নিয়ে আল্ট্রাসাউন্ড শনাক্ত করো'
+], 'l3-mission', 'অসাধারণ! তুমি বেল-জার, মাধ্যম রেসিং, শ্রুতিসীমা আর v ∝ √T সব যাচাই করেছ!');
+
+const NS = 'http://www.w3.org/2000/svg';
+const jarAir = document.getElementById('jarAir');
+const airDots = [];
+for (let i = 0; i < 24; i++) {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('cx', 165 + ((i * 37) % 150));
+  c.setAttribute('cy', 65 + ((i * 29) % 125));
+  c.setAttribute('r', '3.2');
+  c.setAttribute('fill', '#0284c7');
+  jarAir.appendChild(c);
+  airDots.push(c);
+}
+
+let sMode = 'race', animT = 0;
+const slTemp = document.getElementById('slTemp');
+const slAir = document.getElementById('slAir');
+const slSpec = document.getElementById('slSpec');
+
+function updateAll() {
+  const deg = parseFloat(slTemp.value);
+  const T = 273 + deg;
+  const vAir = 332 * Math.sqrt(T / 273);
+  document.getElementById('lblTemp').textContent = `${deg}°C (${T} K)`;
+  document.getElementById('roAirV').textContent = vAir.toFixed(1) + ' m/s';
+  document.getElementById('roK').textContent = T + ' K';
+  document.getElementById('txtAir').textContent = vAir.toFixed(1) + ' m/s';
+  document.getElementById('barAir').setAttribute('width', Math.max(14, (vAir / 12000) * 490).toFixed(1));
+  document.getElementById('tempSummary').textContent = `${deg}°C (${T} K)-এ বাতাসে শব্দের বেগ = ${vAir.toFixed(1)} m/s · v ∝ √T (কেলভিন!)`;
+
+  const airPct = parseInt(slAir.value, 10);
+  document.getElementById('lblAir').textContent = airPct + '%';
+  document.getElementById('jarAirTxt').textContent = `বাতাসের পরিমাণ: ${airPct}%`;
+  const keepCount = Math.round((airPct / 100) * airDots.length);
+  airDots.forEach((d, i) => d.setAttribute('opacity', i < keepCount ? '0.75' : '0'));
+  document.getElementById('ring1').setAttribute('opacity', (airPct / 100).toFixed(2));
+  document.getElementById('ring2').setAttribute('opacity', (airPct / 120).toFixed(2));
+  const js = document.getElementById('jarStatus');
+  if (airPct === 0) {
+    js.textContent = '🔇 কোনো শব্দ শোনা যাচ্ছে না!';
+    js.setAttribute('fill', '#dc2626');
+  } else if (airPct <= 40) {
+    js.textContent = '🔉 খুব মৃদু শব্দ শোনা যাচ্ছে...';
+    js.setAttribute('fill', '#d97706');
+  } else {
+    js.textContent = '🔊 স্পষ্ট শব্দ শোনা যাচ্ছে!';
+    js.setAttribute('fill', '#059669');
+  }
+
+  const hz = parseInt(slSpec.value, 10);
+  document.getElementById('lblSpec').textContent = hz >= 1000 ? (hz / 1000).toFixed(1) + ' kHz' : hz + ' Hz';
+  const band = document.getElementById('roBand');
+  if (hz < 20) band.textContent = 'ইনফ্রাসাউন্ড (< 20 Hz)';
+  else if (hz <= 20000) band.textContent = 'শ্রাব্য (20–20k Hz)';
+  else band.textContent = 'আল্ট্রাসাউন্ড (> 20 kHz)';
+
+  if (deg >= 30) mission.done(0);
+  if (sMode === 'jar' && airPct === 0) mission.done(1);
+  if (hz > 20000) mission.done(2);
+}
+
+function setSMode(m) {
+  sMode = m;
+  document.getElementById('btnRace').classList.toggle('on', m === 'race');
+  document.getElementById('btnJar').classList.toggle('on', m === 'jar');
+  document.getElementById('gRace').style.display = m === 'race' ? '' : 'none';
+  document.getElementById('gJar').style.display = m === 'jar' ? '' : 'none';
+  document.getElementById('boxTemp').style.display = m === 'race' ? '' : 'none';
+  document.getElementById('boxAir').style.display = m === 'jar' ? '' : 'none';
+  updateAll();
+  L.pop();
+}
+
+document.getElementById('btnRace').addEventListener('click', () => setSMode('race'));
+document.getElementById('btnJar').addEventListener('click', () => setSMode('jar'));
+document.getElementById('btnTemp30').addEventListener('click', () => {
+  setSMode('race');
+  slTemp.value = 30;
+  updateAll();
+});
+[slTemp, slAir, slSpec].forEach(el => el.addEventListener('input', updateAll));
+
+function loop() {
+  animT += 0.025;
+  const frac = (animT % 2.4) / 2.4;
+  const deg = parseFloat(slTemp.value);
+  const vAir = 332 * Math.sqrt((273 + deg) / 273);
+  document.getElementById('dotAir').setAttribute('cx', (95 + frac * (vAir / 12000) * 490).toFixed(1));
+  document.getElementById('dotWat').setAttribute('cx', (95 + frac * (1493 / 12000) * 490).toFixed(1));
+  document.getElementById('dotIrn').setAttribute('cx', (95 + frac * (5130 / 12000) * 490).toFixed(1));
+  document.getElementById('dotDia').setAttribute('cx', (95 + frac * 490).toFixed(1));
+
+  const jiggle = Math.sin(animT * 14) * 3.5;
+  document.getElementById('bellHammer').setAttribute('cx', (270 + jiggle).toFixed(1));
+  requestAnimationFrame(loop);
+}
+updateAll();
+requestAnimationFrame(loop);
+
+/* Sort mini-game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'infra', label: '📉 শব্দেতর (< 20 Hz)' },
+  { id: 'aud', label: '👂 শ্রাব্য (20–20,000 Hz)' },
+  { id: 'ultra', label: '🦇 শব্দোত্তর (> 20,000 Hz)' }
+], [
+  { text: '10 Hz (ভূমিকম্পের পূর্ব-কম্পন)', bin: 'infra' },
+  { text: '1000 Hz (সুরশলাকার শব্দ)', bin: 'aud' },
+  { text: '100 kHz (বাদুড়ের ওড়ার শব্দ)', bin: 'ultra' },
+  { text: '440 Hz (গানের সুর)', bin: 'aud' },
+  { text: '5 Hz (মৃদু কম্পন)', bin: 'infra' },
+  { text: '50 kHz (আল্ট্রাসনোগ্রাফি তরঙ্গ)', bin: 'ultra' }
+], 'l3-sort', 'দারুণ! ইনফ্রাসাউন্ড, শ্রাব্য আর আল্ট্রাসাউন্ড একদম স্পষ্ট হয়ে গেছে!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(পৃ. ২০২–২০৩ উদাহরণ) 10°C (283 K)-এ বাতাসে শব্দের বেগ 338 m/s। 30°C (303 K)-এ শব্দের বেগ কত m/s? (১ দশমিক স্থান)',
+    ans: 349.7, tol: 0.4,
+    hint: 'v = 338 × √(303 / 283) ≈ 349.7 m/s (পাঠ্যবইয়ে 349.6 m/s)।'
+  },
+  {
+    q: '(সৃজনশীল ৩গ, পৃ. ২০৮) 0°C (273 K)-এ শব্দের বেগ 332 m/s হলে গরমের দিনে 30°C (303 K)-এ বেগ কত m/s? (১ দশমিক স্থান)',
+    ans: 349.8, tol: 0.5,
+    hint: 'v = 332 × √(303 / 273) ≈ 349.76 ≈ 349.8 m/s (v₀ + 0.6θ হিসেবে 350 m/s)।'
+  },
+  {
+    q: 'মানুষের শ্রুতিসীমার সর্বোচ্চ কম্পাঙ্ক কত কিলোহার্জ (kHz)?',
+    ans: 20,
+    hint: '20,000 Hz = 20 kHz!'
+  }
+], 'solve', 'তাপমাত্রা ও শব্দের বেগের সব হিসাব নিখুঁত হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ২০৬) শব্দের বেগ কোন মাধ্যমে সবচেয়ে বেশি?',
+    ['কঠিন', 'তরল', 'গ্যাসীয়', 'প্লাজমা'],
+    'কঠিন পদার্থে স্থিতিস্থাপকতা বেশি হওয়ায় শব্দের বেগ সবচেয়ে বেশি (লোহায় 5130 m/s, হীরায় 12000 m/s)!',
+    'বাতাস, পানি নাকি লোহা—কার অণুগুলো সবচেয়ে দৃঢ়ভাবে যুক্ত?'
+  ],
+  [
+    'বাতাসে শব্দের বেগ তাপমাত্রার সাথে কীভাবে পরিবর্তিত হয়?',
+    ['পরম (কেলভিন) তাপমাত্রার বর্গমূলের সমানুপাতিক (v ∝ √T)', 'সেলসিয়াস তাপমাত্রার সমানুপাতিক', 'তাপমাত্রা বাড়লে কমে', 'তাপমাত্রার ওপর নির্ভর করে না'],
+    'বাতাসে শব্দের বেগ কেলভিন তাপমাত্রার বর্গমূলের সমানুপাতিক: v ∝ √T!',
+    'পাঠ্যবই পৃ. ২০২-এর বক্সে কোন তাপমাত্রার কথা সতর্ক করে লেখা আছে?'
+  ],
+  [
+    'বেলজারের ভেতর থেকে সব বাতাস পাম্প করে বের করে নিলে কী হবে?',
+    ['কলিং বেল কাঁপলেও বাইরে কোনো শব্দ শোনা যাবে না', 'শব্দ দ্বিগুণ জোরে শোনা যাবে', 'কলিং বেল গলে যাবে', 'শুধু আল্ট্রাসাউন্ড শোনা যাবে'],
+    'শব্দ সঞ্চালনের জন্য মাধ্যম প্রয়োজন; বায়ুশূন্য স্থানে শব্দ যেতে পারে না!',
+    'শব্দ কি তড়িৎচৌম্বক তরঙ্গ নাকি যান্ত্রিক তরঙ্গ?'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজ ১০০% সফল!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l3-teach', 'দারুণ! 0°C বসালে হরে শূন্য চলে আসত—তাই পরম স্কেল কেলভিন (K = °C + 273) বসানো বাধ্যতামূলক!');
+});
+</script>
+</body>
+</html>

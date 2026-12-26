@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: অনুপ্রস্থ ও অনুদৈর্ঘ্য তরঙ্গ এবং v = fλ — পদার্থবিজ্ঞান অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 1.5px solid #c4b5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #4c1d95; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #a78bfa; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #c4b5fd;
+    background: #f5f3ff; color: #4c1d95; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ddd6fe; border-color: #6d28d9; color: #3b0764; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #5b21b6; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #faf5ff, #ffffff);
+    border: 1.5px solid #ddd6fe; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #c4b5fd;
+    background: #fff; color: #5b21b6; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ede9fe; border-color: #6d28d9; color: #3b0764; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 160px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #4c1d95; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #7c3aed; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 18px 'Fredoka', 'Hind Siliguri', sans-serif; color: #6d28d9; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #c4b5fd; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #4c1d95; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd6fe; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">〰️</div>
+      <div class="coach-txt">
+        <b>দড়ির ঢেউ আর শব্দের ঢেউ কি এক?</b> দড়িতে ঝাঁকুনি দিলে কণাগুলো <b>উপরে-নিচে (লম্বভাবে)</b> কাঁপে—এটা <b>অনুপ্রস্থ তরঙ্গ</b>। কিন্তু স্প্রিং বা বাতাসে শব্দ গেলে কণাগুলো <b>সামনে-পিছনে (সমান্তরালে)</b> সংকোচন-প্রসারণ করে—এটা <b>অনুদৈর্ঘ্য তরঙ্গ</b>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#4c1d95">🔮 অনুমান করো (বোর্ডের সবচেয়ে প্রিয় প্রশ্ন!):</div>
+      <p style="margin:6px 0 0">একটি শব্দ তরঙ্গ যখন বাতাস থেকে পানিতে প্রবেশ করে, তখন তার বেগ <span class="m">v</span> ও তরঙ্গদৈর্ঘ্য <span class="m">λ</span> বদলে যায়। কিন্তু কোন রাশিটি <b>কখনোই বদলায় না</b>?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="freq" type="button">কম্পাঙ্ক (f) ও পর্যায়কাল (T)</button>
+        <button class="pred-btn" data-p="lam" type="button">তরঙ্গদৈর্ঘ্য (λ)</button>
+        <button class="pred-btn" data-p="vel" type="button">তরঙ্গের বেগ (v)</button>
+      </div>
+      <div class="pred-fb" id="predFb2">উত্তর বেছে নাও, তারপর নিচের তরঙ্গ অসিলোস্কোপে নিজেই দেখে নাও!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎛️ ইন্টারঅ্যাকটিভ অনুপ্রস্থ-অনুদৈর্ঘ্য তরঙ্গ ও v = fλ অসিলোস্কোপ</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnTrans" type="button">🌊 অনুপ্রস্থ তরঙ্গ (দড়ি/পানি)</button>
+        <button class="mode-btn" id="btnLong" type="button">🔊 অনুদৈর্ঘ্য তরঙ্গ (শব্দ/স্প্রিং)</button>
+        <button class="mode-btn" id="btnSlow" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+        <button class="mode-btn" id="btnFig78" type="button">📘 চিত্র ৭.০৮ (λ=1 m, f=5 Hz)</button>
+      </div>
+
+      <svg id="waveSvg" viewBox="0 0 640 245" width="100%" style="display:block;max-height:245px">
+        <rect x="0" y="0" width="640" height="245" rx="14" fill="#ffffff"/>
+        <line x1="28" y1="122" x2="612" y2="122" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <!-- Wavelength bracket -->
+        <g id="gLamMark">
+          <line id="lamBar" x1="120" y1="32" x2="260" y2="32" stroke="#ea580c" stroke-width="2.5"/>
+          <line id="lamL" x1="120" y1="25" x2="120" y2="39" stroke="#ea580c" stroke-width="2.5"/>
+          <line id="lamR" x1="260" y1="25" x2="260" y2="39" stroke="#ea580c" stroke-width="2.5"/>
+          <text id="lamTxt" x="190" y="24" text-anchor="middle" font-size="13" fill="#c2410c" font-weight="700">λ = 1.0 m</text>
+        </g>
+
+        <!-- Transverse wave group -->
+        <g id="gTrans">
+          <path id="transPath" d="" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+          <g id="transDots"></g>
+        </g>
+
+        <!-- Longitudinal wave group -->
+        <g id="gLong" style="display:none">
+          <g id="longBars"></g>
+          <text x="320" y="216" text-anchor="middle" font-size="13" fill="#4c1d95" font-weight="700">ঘন অঞ্চল = সংকোচন (Compression) · ফাঁকা অঞ্চল = প্রসারণ (Rarefaction)</text>
+        </g>
+
+        <text id="dirCaption" x="320" y="236" text-anchor="middle" font-size="12.5" fill="#64748b" font-weight="700">লাল কণাটি লক্ষ্য করো: এটি শুধু উপরে-নিচে কাঁপে (তরঙ্গের বেগের সাথে ৯০° লম্ব)!</text>
+      </svg>
+
+      <div class="ctrl-row">
+        <div class="ctrl-box">
+          <label><span>বিস্তার a</span><span id="lblAmp">0.10 m</span></label>
+          <input id="slAmp" type="range" min="0.05" max="0.25" step="0.05" value="0.10">
+        </div>
+        <div class="ctrl-box">
+          <label><span>কম্পাঙ্ক f</span><span id="lblFreq">5 Hz</span></label>
+          <input id="slFreq" type="range" min="1" max="10" step="1" value="5">
+        </div>
+        <div class="ctrl-box">
+          <label><span>তরঙ্গদৈর্ঘ্য λ</span><span id="lblLam">1.0 m</span></label>
+          <input id="slLam" type="range" min="0.5" max="3.0" step="0.5" value="1.0">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">তরঙ্গের বেগ (v = fλ)</div><div class="v" id="roV">5.0 m/s</div></div>
+        <div class="ro"><div class="k">পর্যায়কাল (T = 1/f)</div><div class="v" id="roT">0.20 s</div></div>
+        <div class="ro"><div class="k">বিস্তার (a)</div><div class="v" id="roA">0.10 m</div></div>
+        <div class="ro"><div class="k">আপেক্ষিক শক্তি (∝ a²)</div><div class="v" id="roE">1.0×</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📐</div>
+      <div class="coach-txt">
+        <b>চিত্র ৭.০৬ ও ৭.০৭-এর গোপন কৌশল (পৃ. ১৯৬):</b> দূরত্বের সাপেক্ষে লেখচিত্র থেকে শুধু <b>বিস্তার (a) ও তরঙ্গদৈর্ঘ্য (λ)</b> পাওয়া যায়; সময়ের সাপেক্ষে লেখচিত্র থেকে শুধু <b>বিস্তার (a) ও পর্যায়কাল (T)</b> পাওয়া যায়। দুটো একসাথে থাকলেই কেবল <span class="m">v = fλ</span> বের করা যায়! আর সমদশা মানে একই অবস্থান ও একই গতির দিক (চিত্র ৭.০৯-এ <span class="m">A</span> ও <span class="m">C</span> সমদশা)!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "অনুপ্রস্থ নাচে লম্বে (৯০°)—যেমন পানির ঢেউ; অনুদৈর্ঘ্য চলে সমান্তরালে—শব্দ থামায় কে-উ! মাধ্যম বদলে যায় v আর λ, কম্পাঙ্ক f থাকে অচল—একদম পাথর-সমান!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 অনুপ্রস্থ বনাম অনুদৈর্ঘ্য তরঙ্গের ২টি পার্থক্য? (ক্লিক করো)</div>
+        <div class="flip-a">(১) অনুপ্রস্থে কণার কম্পন প্রবাহের সাথে <b>লম্ব</b> (তরঙ্গশীর্ষ ও তরঙ্গপাদ সৃষ্টি হয়); অনুদৈর্ঘ্যে কণার কম্পন প্রবাহের <b>সমান্তরাল</b> (সংকোচন ও প্রসারণ সৃষ্টি হয়)। (২) পানির ঢেউ অনুপ্রস্থ; শব্দ অনুদৈর্ঘ্য!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 সমদশা (Same Phase) কীভাবে চিনবে? (ক্লিক করো)</div>
+        <div class="flip-a">দুটি বিন্দুর মধ্যে দূরত্ব যদি ঠিক <span class="m">λ</span> (বা <span class="m">2λ, 3λ</span>) হয়—অর্থাৎ বিচ্যুতি ও গতির দিক উভয়ই এক হয়—তবে তারা সমদশা! (চিত্র ৭.০৯: A ও C সমদশা; A ও B বিপরীত দশা!)</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: তরঙ্গের রাশি ও সংজ্ঞা মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ v = fλ দিয়ে অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ২ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: তরঙ্গ সমীকরণ y = A sin(ωt − kx)!</summary>
+      <div class="bridge-body">
+        <p>কলেজের পদার্থবিজ্ঞানে তুমি এই চলমান তরঙ্গটিকে লিখবে <span class="m">y(x,t) = A sin(2πft − 2πx/λ)</span> আকারে—সেখান থেকেও বেগ বের হয় ঠিক <span class="m">v = ω/k = fλ</span>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: শুধু "বিস্তার বনাম দূরত্ব" গ্রাফ দেখে কেন তরঙ্গের বেগ <span class="m">v</span> বের করা সম্ভব নয়?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'অনুপ্রস্থ-অনুদৈর্ঘ্য তরঙ্গ ও v = fλ',
+  tag: 'পদার্থবিজ্ঞান ৭ · পাঠ ২',
+  color: '#7c3aed',
+  maxStars: 5,
+  next: 'lesson-03-sound-speed-medium.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb2');
+    if (btn.dataset.p === 'freq') {
+      L.good();
+      fb.textContent = '🎉 শতভাগ সঠিক! উৎস একই থাকলে মাধ্যম বদলালেও কম্পাঙ্ক (f) ও পর্যায়কাল (T) কখনো বদলায় না—শুধু v এবং λ বদলায়!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মজার ব্যাপার: মাধ্যম বদলালে বেগ v ও তরঙ্গদৈর্ঘ্য λ বদলে যায়, কিন্তু কম্পাঙ্ক f ও পর্যায়কাল T সবসময় স্থির থাকে!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'অনুদৈর্ঘ্য তরঙ্গ (শব্দ/স্প্রিং) মোড চালু করে সংকোচন-প্রসারণ দেখো',
+  'বিস্তার a = 0.20 m করে আপেক্ষিক শক্তি ৪ গুণ (4.0×) হতে দেখো',
+  'কম্পাঙ্ক f = 10 Hz ও λ = 2.0 m করে বেগ v = 20.0 m/s তৈরি করো'
+], 'l2-mission', 'চমৎকার! তুমি অনুপ্রস্থ, অনুদৈর্ঘ্য আর v = fλ-এর পুরো মেকানিক্স বুঝে গেছ!');
+
+const NS = 'http://www.w3.org/2000/svg';
+const transDots = document.getElementById('transDots');
+const longBars = document.getElementById('longBars');
+const dotEls = [], barEls = [];
+for (let i = 0; i < 29; i++) {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('r', i === 12 ? '7.5' : '4.5');
+  c.setAttribute('fill', i === 12 ? '#dc2626' : '#8b5cf6');
+  c.setAttribute('stroke', '#fff');
+  c.setAttribute('stroke-width', '1.5');
+  transDots.appendChild(c);
+  dotEls.push(c);
+
+  const ln = document.createElementNS(NS, 'line');
+  ln.setAttribute('y1', '68');
+  ln.setAttribute('y2', '176');
+  ln.setAttribute('stroke', i === 12 ? '#dc2626' : '#7c3aed');
+  ln.setAttribute('stroke-width', i === 12 ? '5' : '2.8');
+  ln.setAttribute('stroke-linecap', 'round');
+  longBars.appendChild(ln);
+  barEls.push(ln);
+}
+
+let wMode = 'trans', slow = false, phi = 0;
+const slAmp = document.getElementById('slAmp');
+const slFreq = document.getElementById('slFreq');
+const slLam = document.getElementById('slLam');
+
+function updateReadout() {
+  const a = parseFloat(slAmp.value);
+  const f = parseFloat(slFreq.value);
+  const lam = parseFloat(slLam.value);
+  const v = f * lam;
+  const T = 1 / f;
+  const relE = (a / 0.10) ** 2;
+
+  document.getElementById('lblAmp').textContent = a.toFixed(2) + ' m';
+  document.getElementById('lblFreq').textContent = f + ' Hz';
+  document.getElementById('lblLam').textContent = lam.toFixed(1) + ' m';
+  document.getElementById('roV').textContent = v.toFixed(1) + ' m/s';
+  document.getElementById('roT').textContent = T.toFixed(2) + ' s';
+  document.getElementById('roA').textContent = a.toFixed(2) + ' m';
+  document.getElementById('roE').textContent = relE.toFixed(1) + '×';
+
+  const pxLam = 110 * lam;
+  const x1 = 100, x2 = Math.min(580, x1 + pxLam);
+  document.getElementById('lamBar').setAttribute('x1', x1);
+  document.getElementById('lamBar').setAttribute('x2', x2);
+  document.getElementById('lamL').setAttribute('x1', x1);
+  document.getElementById('lamL').setAttribute('x2', x1);
+  document.getElementById('lamR').setAttribute('x1', x2);
+  document.getElementById('lamR').setAttribute('x2', x2);
+  document.getElementById('lamTxt').setAttribute('x', ((x1 + x2) / 2).toFixed(1));
+  document.getElementById('lamTxt').textContent = `λ = ${lam.toFixed(1)} m`;
+
+  if (wMode === 'long') mission.done(0);
+  if (a >= 0.20) mission.done(1);
+  if (f === 10 && lam === 2.0) mission.done(2);
+}
+
+function setWaveMode(m) {
+  wMode = m;
+  document.getElementById('btnTrans').classList.toggle('on', m === 'trans');
+  document.getElementById('btnLong').classList.toggle('on', m === 'long');
+  document.getElementById('gTrans').style.display = m === 'trans' ? '' : 'none';
+  document.getElementById('gLong').style.display = m === 'long' ? '' : 'none';
+  document.getElementById('dirCaption').textContent = m === 'trans'
+    ? 'লাল কণাটি লক্ষ্য করো: এটি শুধু উপরে-নিচে কাঁপে (তরঙ্গের বেগের সাথে ৯০° লম্ব)!'
+    : 'লাল রেখাটি লক্ষ্য করো: এটি সামনে-পিছনে কাঁপে (তরঙ্গের বেগের সাথে সমান্তরালে)!';
+  updateReadout();
+  L.pop();
+}
+
+document.getElementById('btnTrans').addEventListener('click', () => setWaveMode('trans'));
+document.getElementById('btnLong').addEventListener('click', () => setWaveMode('long'));
+document.getElementById('btnSlow').addEventListener('click', (e) => {
+  slow = !slow;
+  e.target.classList.toggle('on', slow);
+  e.target.textContent = slow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+  L.pop();
+});
+document.getElementById('btnFig78').addEventListener('click', () => {
+  slAmp.value = 0.10; slFreq.value = 5; slLam.value = 1.0;
+  setWaveMode('trans');
+});
+[slAmp, slFreq, slLam].forEach(el => el.addEventListener('input', updateReadout));
+
+let tPrev = performance.now();
+function animWave(now) {
+  const dt = Math.min(0.05, (now - tPrev) / 1000);
+  tPrev = now;
+  const a = parseFloat(slAmp.value);
+  const f = parseFloat(slFreq.value);
+  const lam = parseFloat(slLam.value);
+  const pxAmp = (a / 0.25) * 68;
+  const pxLam = 110 * lam;
+  phi += dt * f * 1.45 * (slow ? 0.28 : 1);
+
+  if (wMode === 'trans') {
+    let d = '';
+    for (let x = 36; x <= 604; x += 4) {
+      const y = 122 - pxAmp * Math.sin((2 * Math.PI * (x - 36)) / pxLam - phi);
+      d += (x === 36 ? 'M ' : 'L ') + x + ' ' + y.toFixed(1) + ' ';
+    }
+    document.getElementById('transPath').setAttribute('d', d);
+    dotEls.forEach((c, i) => {
+      const x = 44 + i * 20;
+      const y = 122 - pxAmp * Math.sin((2 * Math.PI * (x - 36)) / pxLam - phi);
+      c.setAttribute('cx', x);
+      c.setAttribute('cy', y.toFixed(1));
+    });
+  } else {
+    const maxShift = (a / 0.25) * 14;
+    barEls.forEach((ln, i) => {
+      const x0 = 44 + i * 20;
+      const dx = maxShift * Math.sin((2 * Math.PI * (x0 - 36)) / pxLam - phi);
+      const x = x0 + dx;
+      ln.setAttribute('x1', x.toFixed(1));
+      ln.setAttribute('x2', x.toFixed(1));
+    });
+  }
+  requestAnimationFrame(animWave);
+}
+updateReadout();
+requestAnimationFrame(animWave);
+
+/* Match mini-game */
+L.match(document.getElementById('matchBox'), [
+  ['তরঙ্গদৈর্ঘ্য (λ)', 'পরপর দুটি সমদশা বিন্দুর দূরত্ব (একক m)'],
+  ['কম্পাঙ্ক (f)', 'প্রতি সেকেন্ডে পূর্ণ স্পন্দনের সংখ্যা (একক Hz)'],
+  ['বিস্তার (a)', 'সাম্যাবস্থা থেকে কণার সর্বাধিক সরণ (শক্তি ∝ a²)'],
+  ['তরঙ্গের বেগ (v)', 'এক সেকেন্ডে তরঙ্গের অতিক্রান্ত দূরত্ব (v = fλ)'],
+  ['অনুদৈর্ঘ্য তরঙ্গ', 'সংকোচন ও প্রসারণের মাধ্যমে অগ্রসর হয় (শব্দ)']
+], 'l2-match', 'তরঙ্গের সব ৫টি মূল রাশি একদম নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(চিত্র ৭.০৮, পৃ. ১৯৭) একটি তরঙ্গের λ = 1 m এবং পর্যায়কাল T = 0.2 s। এর বেগ v কত m/s?',
+    ans: 5,
+    hint: 'f = 1/0.2 = 5 Hz ⇒ v = fλ = 5 × 1 = 5 m/s।'
+  },
+  {
+    q: '(পৃ. ২০১ উদাহরণ) 1000 Hz কম্পাঙ্কের শব্দ বাতাসে 334 m/s বেগে চললে তরঙ্গদৈর্ঘ্য λ কত মিটার? (৩ দশমিক স্থান)',
+    ans: 0.334, tol: 0.005,
+    hint: 'λ = v / f = 334 / 1000 = 0.334 m।'
+  },
+  {
+    q: '(পৃ. ২০১ উদাহরণ) একই 1000 Hz কম্পাঙ্কের শব্দ লোহায় 5130 m/s বেগে চললে তরঙ্গদৈর্ঘ্য λ কত মিটার?',
+    ans: 5.13, tol: 0.02,
+    hint: 'λ = 5130 / 1000 = 5.13 m।'
+  }
+], 'solve', 'v = fλ-এর সব অঙ্ক একদম নির্ভুলভাবে করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ২০৬) শব্দ কোন ধরনের তরঙ্গ?',
+    ['অনুদৈর্ঘ্য তরঙ্গ', 'অনুপ্রস্থ তরঙ্গ', 'তড়িৎচৌম্বক তরঙ্গ', 'বেতার তরঙ্গ'],
+    'শব্দ তরঙ্গে মাধ্যমের কণাগুলো তরঙ্গ প্রবাহের দিকেই সংকোচন-প্রসারণ ঘটায়—তাই এটি অনুদৈর্ঘ্য তরঙ্গ!',
+    'শব্দে কণাগুলো কি লম্বভাবে না সমান্তরালে কাঁপে?'
+  ],
+  [
+    'পানির ঢেউ ও দড়ির ঢেউ কোন ধরনের তরঙ্গ?',
+    ['অনুপ্রস্থ তরঙ্গ', 'অনুদৈর্ঘ্য তরঙ্গ', 'তড়িৎচৌম্বক তরঙ্গ', 'স্থির তরঙ্গ'],
+    'পানি ও দড়ির ঢেউয়ে কণার কম্পন তরঙ্গ প্রবাহের সাথে লম্ব—তাই এগুলো অনুপ্রস্থ তরঙ্গ।',
+    'পানির ঢেউয়ে কণাগুলো উপরে-নিচে কাঁপে, ঢেউ এগোয় সামনে!'
+  ],
+  [
+    'একটি তরঙ্গ বাতাস থেকে পানিতে গেলে তার কোন রাশিটি অপরিবর্তিত থাকে?',
+    ['কম্পাঙ্ক (f)', 'বেগ (v)', 'তরঙ্গদৈর্ঘ্য (λ)', 'বেগ ও তরঙ্গদৈর্ঘ্য উভয়ই'],
+    'মাধ্যম বদলালে বেগ ও তরঙ্গদৈর্ঘ্য বদলায়, কিন্তু কম্পাঙ্ক ও পর্যায়কাল কখনো বদলায় না!',
+    'উৎস না বদলালে প্রতি সেকেন্ডে কম্পনের সংখ্যা কি বদলাবে?'
+  ]
+], 'quiz', 'পাঠ ২ কুইজে শতভাগ সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l2-teach', 'চমৎকার ব্যাখ্যা! দূরত্বের গ্রাফ থেকে λ মিললেও সময়ের তথ্য (T বা f) না থাকায় v = fλ বের করা যায় না!');
+});
+</script>
+</body>
+</html>

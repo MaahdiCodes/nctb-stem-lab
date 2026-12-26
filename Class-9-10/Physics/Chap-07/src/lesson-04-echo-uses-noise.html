@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: প্রতিধ্বনি, বাদুড়, সুর ও শব্দদূষণ — পদার্থবিজ্ঞান অধ্যায় ৭</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border: 1.5px solid #c4b5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #4c1d95; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #a78bfa; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #c4b5fd;
+    background: #f5f3ff; color: #4c1d95; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ddd6fe; border-color: #6d28d9; color: #3b0764; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #5b21b6; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #faf5ff, #ffffff);
+    border: 1.5px solid #ddd6fe; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #c4b5fd;
+    background: #fff; color: #5b21b6; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ede9fe; border-color: #6d28d9; color: #3b0764; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 180px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #4c1d95; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #7c3aed; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17px 'Fredoka', 'Hind Siliguri', sans-serif; color: #6d28d9; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #c4b5fd; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #4c1d95; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd6fe; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">⛰️</div>
+      <div class="coach-txt">
+        <b>ফারহানের অদ্ভুত রহস্য (সৃজনশীল ৩, পৃ. ২০৮)!</b> শীতের সকালে দেয়াল থেকে ঠিক <span class="m">17.25 m</span> দূরে দাঁড়িয়ে চিৎকার করে ফারহান নিজের প্রতিধ্বনি শুনল—কিন্তু গরমের দিনে ঠিক ওই একই জায়গায় দাঁড়িয়ে আর প্রতিধ্বনি শুনতে পেল না! দেয়াল কি সরে গেছে? না—<b>শব্দের বেগ বেড়ে গেছে!</b>
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#4c1d95">🔮 অনুমান করো (প্রতিধ্বনির সোনালি শর্ত!):</div>
+      <p style="margin:6px 0 0">মানুষের মস্তিষ্কে যেকোনো শব্দের অনুভূতি <span class="m">0.1 s</span> স্থায়ী হয়। তাই স্পষ্ট প্রতিধ্বনি শুনতে গেলে শব্দটি দেয়ালে গিয়ে ফিরে আসতে কমপক্ষে কত সময় লাগতে হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="ge01" type="button">কমপক্ষে 0.1 s বা তার বেশি (t = 2d/v ≥ 0.1 s)</button>
+        <button class="pred-btn" data-p="lt01" type="button">0.1 s-এর চেয়ে কম</button>
+        <button class="pred-btn" data-p="one" type="button">কমপক্ষে 1.0 s</button>
+      </div>
+      <div class="pred-fb" id="predFb4">অনুমান করো, তারপর নিচের প্রতিধ্বনি সিমুলেটরে শীত বনাম গরম পরীক্ষা চালাও!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗣️ ইন্টারঅ্যাকটিভ প্রতিধ্বনি ও শীত-গরম দেয়াল সিমুলেটর</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnShout" type="button">📣 চিৎকার পাঠাও (পালস দেখো)</button>
+        <button class="mode-btn" id="btnWinter" type="button">❄️ ফারহান শীত (17.25 m, 10°C)</button>
+        <button class="mode-btn" id="btnSummer" type="button">☀️ ফারহান গরম (17.25 m, 30°C)</button>
+        <button class="mode-btn" id="btnCQ2" type="button">🧱 চিত্র ৭.১৭ দেয়াল (18 m, 30°C)</button>
+        <button class="mode-btn" id="btnTank" type="button">💧 চিত্র ৭.১৬ ট্যাংক (20 m, 0°C)</button>
+      </div>
+
+      <svg id="echoSvg" viewBox="0 0 640 230" width="100%" style="display:block;max-height:230px">
+        <rect x="0" y="0" width="640" height="230" rx="14" fill="#ffffff"/>
+        <!-- Ground -->
+        <rect x="0" y="180" width="640" height="50" fill="#f1f5f9"/>
+        <!-- Speaker person -->
+        <circle cx="72" cy="112" r="15" fill="#7c3aed"/>
+        <rect x="60" y="130" width="24" height="46" rx="8" fill="#6d28d9"/>
+        <text x="72" y="90" text-anchor="middle" font-size="12" fill="#4c1d95" font-weight="700">উৎস S</text>
+
+        <!-- Reflector brick wall -->
+        <g id="wallGrp">
+          <rect x="520" y="34" width="38" height="146" rx="4" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
+          <line x1="520" y1="62" x2="558" y2="62" stroke="#ffe4e6" stroke-width="1.5"/>
+          <line x1="520" y1="90" x2="558" y2="90" stroke="#ffe4e6" stroke-width="1.5"/>
+          <line x1="520" y1="118" x2="558" y2="118" stroke="#ffe4e6" stroke-width="1.5"/>
+          <line x1="520" y1="146" x2="558" y2="146" stroke="#ffe4e6" stroke-width="1.5"/>
+          <text x="539" y="25" text-anchor="middle" font-size="12" fill="#be123c" font-weight="700">প্রতিফলক দেয়াল</text>
+        </g>
+
+        <!-- Distance arrow -->
+        <line id="distLine" x1="92" y1="198" x2="518" y2="198" stroke="#475569" stroke-width="2"/>
+        <text id="distTxt" x="305" y="216" text-anchor="middle" font-size="13" fill="#334155" font-weight="700">দূরত্ব d = 17.25 m (যাতায়াত 2d = 34.50 m)</text>
+
+        <!-- Travelling pulse -->
+        <g id="pulseGrp">
+          <circle id="pulseDot" cx="95" cy="115" r="10" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="3"/>
+          <text id="pulseDir" x="95" y="96" text-anchor="middle" font-size="11.5" fill="#6d28d9" font-weight="700">→ যাচ্ছে</text>
+        </g>
+
+        <!-- Verdict banner -->
+        <rect id="verdictBg" x="155" y="22" width="300" height="44" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text id="verdictTxt" x="305" y="49" text-anchor="middle" font-size="14" fill="#065f46" font-weight="700">✅ প্রতিধ্বনি শোনা যাবে! (t = 0.102 s ≥ 0.1 s)</text>
+      </svg>
+
+      <div class="ctrl-row">
+        <div class="ctrl-box">
+          <label><span>দেয়ালের দূরত্ব d</span><span id="lblD">17.25 m</span></label>
+          <input id="slD" type="range" min="10" max="30" step="0.25" value="17.25">
+        </div>
+        <div class="ctrl-box">
+          <label><span>তাপমাত্রা θ</span><span id="lblT">10°C</span></label>
+          <input id="slT" type="range" min="0" max="40" step="2" value="10">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">শব্দের বেগ v</div><div class="v" id="roV">338.0 m/s</div></div>
+        <div class="ro"><div class="k">প্রতিধ্বনি সময় t = 2d/v</div><div class="v" id="roTime">0.102 s</div></div>
+        <div class="ro"><div class="k">ন্যূনতম দূরত্ব d_min</div><div class="v" id="roMin">16.90 m</div></div>
+        <div class="ro"><div class="k">প্রতিধ্বনি শোনা যাবে?</div><div class="v" id="roHear">হ্যাঁ! ✅</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🦇</div>
+      <div class="coach-txt">
+        <b>শব্দের বিস্ময়কর ব্যবহার ও দূষণ (পৃ. ২০২–২০৫):</b> (১) <b>বাদুড়</b> ~100 kHz আল্ট্রাসাউন্ড প্রতিধ্বনি দিয়ে অন্ধকারে ওড়ে—সরু বৈদ্যুতিক তার থেকে প্রতিধ্বনি না পাওয়ায় বা এক তারে ঝুলে আরেক তার ছুঁয়ে মাঝে মাঝে মারা যায়! (২) <b>৩ডি সিসমিক সার্ভে</b>: জিওফোন দিয়ে মাটির নিচে তেল-গ্যাস খোঁজা হয়। (৩) <b>আল্ট্রাসাউন্ড ক্লিনার</b> ও <b>আল্ট্রাসনোগ্রাফি</b>! (৪) <b>সুরযুক্ত শব্দ</b>: তার (বেহালা/সেতার), বাতাস (বাঁশি/হারমোনিয়াম), আঘাত (ঢোল/তবলা)। (৫) <b>শব্দদূষণ</b>: মশার পাখা 0 dB, কথাবার্তা 40–60 dB, ট্রাফিক 80–90 dB, জেট ইঞ্জিন 110–140 dB!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "প্রতিধ্বনির পথে দূরত্ব হয় দ্বিগুণ (2d = vt), ০.১ সেকেন্ড না হলে কান শোনে না ক্ষণ! গরমে বেগ বাড়ে, তাই লাগে বেশি দূর; শীতের বেগ কম বলেই ফেরে প্রতিধ্বনির সুর!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 বাদুড় কেন ইনফ্রাসাউন্ড না বানিয়ে আল্ট্রাসাউন্ড বানায়? (ক্লিক করো)</div>
+        <div class="flip-a">আল্ট্রাসাউন্ডের কম্পাঙ্ক অনেক বেশি (~100 kHz), তাই এর তরঙ্গদৈর্ঘ্য খুব ছোট (~3.3 mm)! ফলে খুব ছোট পোকা বা ডাল থেকেও স্পষ্ট প্রতিধ্বনি ফিরে আসে—ইনফ্রাসাউন্ডের বিশাল তরঙ্গদৈর্ঘ্যে তা সম্ভব নয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 সুরযুক্ত বাদ্যযন্ত্রের ৩টি শ্রেণি কী কী? (পৃ. ২০৪)</div>
+        <div class="flip-a">(১) <b>তার দিয়ে</b>: একতারা, বেহালা, সেতার; (২) <b>বাতাসের প্রবাহে</b>: বাঁশি, হারমোনিয়াম; (৩) <b>আঘাতে (Percussion)</b>: ঢোল, তবলা!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: শব্দের উৎস ও ডেসিবেল মাত্রা (টেবিল ৭.০২) মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ প্রতিধ্বনি ও কূপ-ট্যাংক অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৪ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ডেসিবেল লগারিদমিক স্কেল β = 10 log₁₀(I / I₀)!</summary>
+      <div class="bridge-body">
+        <p>জানো কি, <span class="m">60 dB</span> আর <span class="m">80 dB</span> শব্দের তীব্রতার পার্থক্য মাত্র ২০ গুণ নয়—বরং <b>১০০ গুণ</b>! কারণ ডেসিবেল একটি লগারিদমিক স্কেল: প্রতি <span class="m">+10 dB</span> মানে শব্দের তীব্রতা ১০ গুণ বেড়ে যাওয়া!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে সহজ ভাষায় বোঝাও: একই <span class="m">17.25 m</span> দূরে দাঁড়িয়ে ফারহান শীতকালে প্রতিধ্বনি শুনলেও গ্রীষ্মকালে কেন শুনতে পেল না?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'প্রতিধ্বনি, বাদুড়, সুর ও শব্দদূষণ',
+  tag: 'পদার্থবিজ্ঞান ৭ · পাঠ ৪',
+  color: '#7c3aed',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb4');
+    if (btn.dataset.p === 'ge01') {
+      L.good();
+      fb.textContent = '🎉 নিখুঁত! শব্দ গিয়ে ফিরে আসতে t = 2d/v ≥ 0.1 s লাগলে তবেই মূল শব্দ থেকে আলাদাভাবে প্রতিধ্বনি শোনা যায়!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মনে রেখো: অনুভূতি 0.1 s স্থায়ী হয়—তাই প্রতিফলিত শব্দটি কমপক্ষে 0.1 s পরে ফিরতে হবে (t = 2d/v ≥ 0.1 s)!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'ফারহান শীত (17.25 m, 10°C) প্রিসেট চালিয়ে দেখো প্রতিধ্বনি শোনা যায়!',
+  'ফারহান গরম (17.25 m, 30°C) প্রিসেট চালিয়ে দেখো t < 0.1 s হওয়ায় প্রতিধ্বনি শোনা যায় না!',
+  'চিত্র ৭.১৬ ট্যাংক (20 m, 0°C) প্রিসেট দেখে echo time 0.12 s যাচাই করো!'
+], 'l4-mission', 'অসাধারণ! তুমি প্রতিধ্বনির সব বোর্ড কেস হাতে-কলমে প্রমাণ করেছ!');
+
+const slD = document.getElementById('slD');
+const slT = document.getElementById('slT');
+let pulsePos = 0, pulseGoing = true;
+
+function updateEcho() {
+  const d = parseFloat(slD.value);
+  const deg = parseFloat(slT.value);
+  const v = 332 * Math.sqrt((273 + deg) / 273);
+  const t = (2 * d) / v;
+  const dMin = (v * 0.1) / 2;
+  const canHear = t >= 0.1;
+
+  document.getElementById('lblD').textContent = d.toFixed(2) + ' m';
+  document.getElementById('lblT').textContent = deg + '°C';
+  document.getElementById('roV').textContent = v.toFixed(1) + ' m/s';
+  document.getElementById('roTime').textContent = t.toFixed(3) + ' s';
+  document.getElementById('roMin').textContent = dMin.toFixed(2) + ' m';
+  document.getElementById('roHear').textContent = canHear ? 'হ্যাঁ! ✅' : 'না! ❌';
+
+  const wallX = 240 + ((d - 10) / 20) * 300;
+  document.getElementById('wallGrp').setAttribute('transform', `translate(${(wallX - 520).toFixed(1)}, 0)`);
+  document.getElementById('distLine').setAttribute('x2', (wallX - 4).toFixed(1));
+  document.getElementById('distTxt').setAttribute('x', ((92 + wallX) / 2).toFixed(1));
+  document.getElementById('distTxt').textContent = `দূরত্ব d = ${d.toFixed(2)} m (যাতায়াত 2d = ${(2 * d).toFixed(2)} m)`;
+
+  const vBg = document.getElementById('verdictBg');
+  const vTxt = document.getElementById('verdictTxt');
+  if (canHear) {
+    vBg.setAttribute('fill', '#ecfdf5');
+    vBg.setAttribute('stroke', '#10b981');
+    vTxt.setAttribute('fill', '#065f46');
+    vTxt.textContent = `✅ প্রতিধ্বনি শোনা যাবে! (t = ${t.toFixed(3)} s ≥ 0.1 s)`;
+  } else {
+    vBg.setAttribute('fill', '#fef2f2');
+    vBg.setAttribute('stroke', '#ef4444');
+    vTxt.setAttribute('fill', '#991b1b');
+    vTxt.textContent = `❌ প্রতিধ্বনি শোনা যাবে না! (t = ${t.toFixed(3)} s < 0.1 s)`;
+  }
+
+  if (Math.abs(d - 17.25) < 0.01 && deg === 10) mission.done(0);
+  if (Math.abs(d - 17.25) < 0.01 && deg === 30) mission.done(1);
+  if (Math.abs(d - 20) < 0.01 && deg === 0) mission.done(2);
+}
+
+function triggerPulse() {
+  pulsePos = 0;
+  pulseGoing = true;
+  L.pop();
+}
+
+document.getElementById('btnShout').addEventListener('click', triggerPulse);
+document.getElementById('btnWinter').addEventListener('click', () => {
+  slD.value = 17.25; slT.value = 10; updateEcho(); triggerPulse();
+});
+document.getElementById('btnSummer').addEventListener('click', () => {
+  slD.value = 17.25; slT.value = 30; updateEcho(); triggerPulse();
+});
+document.getElementById('btnCQ2').addEventListener('click', () => {
+  slD.value = 18; slT.value = 30; updateEcho(); triggerPulse();
+});
+document.getElementById('btnTank').addEventListener('click', () => {
+  slD.value = 20; slT.value = 0; updateEcho(); triggerPulse();
+});
+[slD, slT].forEach(el => el.addEventListener('input', updateEcho));
+
+function animPulse() {
+  const d = parseFloat(slD.value);
+  const wallX = 240 + ((d - 10) / 20) * 300;
+  if (pulseGoing) {
+    pulsePos += 0.02;
+    if (pulsePos >= 1) { pulsePos = 1; pulseGoing = false; }
+  } else {
+    pulsePos -= 0.02;
+    if (pulsePos <= 0) { pulsePos = 0; pulseGoing = true; }
+  }
+  const px = 95 + pulsePos * (wallX - 105);
+  document.getElementById('pulseDot').setAttribute('cx', px.toFixed(1));
+  document.getElementById('pulseDir').setAttribute('x', px.toFixed(1));
+  document.getElementById('pulseDir').textContent = pulseGoing ? '→ যাচ্ছে' : '← প্রতিধ্বনি ফিরছে';
+  document.getElementById('pulseDot').setAttribute('stroke', pulseGoing ? '#7c3aed' : '#ea580c');
+  requestAnimationFrame(animPulse);
+}
+updateEcho();
+requestAnimationFrame(animPulse);
+
+/* Match mini-game */
+L.match(document.getElementById('matchBox'), [
+  ['মশার পাখার শব্দ', '0 dB'],
+  ['নিঃশ্বাস', '10 dB'],
+  ['স্বাভাবিক কথাবার্তা', '40–60 dB'],
+  ['ব্যস্ত ট্রাফিক', '80–90 dB'],
+  ['জেট ইঞ্জিন', '110–140 dB']
+], 'l4-match', 'টেবিল ৭.০২-এর সব ডেসিবেল মাত্রা একদম মনে গেঁথে গেছে!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(অফিশিয়াল নমুনা ৪, পৃ. ২০৭) 30 m গভীর ট্যাংকের শীর্ষে উৎস S এবং v = 332 m/s। পানির উচ্চতা h সর্বোচ্চ কত মিটার হলে প্রতিধ্বনি শোনা যাবে?',
+    ans: 13.4, tol: 0.05,
+    hint: 'ন্যূনতম ফাঁকা দূরত্ব d_min = 332 × 0.1 / 2 = 16.6 m ⇒ h_max = 30 − 16.6 = 13.40 m!'
+  },
+  {
+    q: '(অফিশিয়াল নমুনা ৫, পৃ. ২০৭) চিত্র ৭.১৬-এ উৎস থেকে পানির দূরত্ব 20 m ও v = 332 m/s হলে প্রতিধ্বনি শুনতে কত সেকেন্ড লাগবে? (২ দশমিক স্থান)',
+    ans: 0.12, tol: 0.01,
+    hint: 't = 2d / v = 40 / 332 ≈ 0.12 s।'
+  },
+  {
+    q: '(সৃজনশীল ১গ, পৃ. ২০৭ — ফাঁদ সাবধান!) কারখানা থেকে নাভিদের বাসার দূরত্ব 16.6 m ও v = 332 m/s। অ্যালার্মের শব্দ নাভিদের বাসায় পৌঁছাতে কত সেকেন্ড লাগে?',
+    ans: 0.05, tol: 0.005,
+    hint: 'এটা প্রতিধ্বনি নয়—শুধু একমুখী পথ! t = d / v = 16.6 / 332 = 0.05 s!'
+  }
+], 'solve', 'প্রতিধ্বনি আর একমুখী দূরত্বের সব অঙ্ক দারুণভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ২০৬) বৈদ্যুতিক লাইনে মৃত বাদুড় ঝুলে থাকতে দেখা যায় কেন? (i) তড়িৎক্ষেত্রে আকৃষ্ট হওয়ায় (ii) সামনের শব্দোত্তর প্রতিধ্বনি শুনতে না পাওয়ায় (iii) এক তারে ঝুলে অপর তার স্পর্শ করায়।',
+    ['ii ও iii', 'i ও ii', 'i ও iii', 'i, ii ও iii'],
+    'সরু তারে প্রতিধ্বনি ঠিকমতো না শোনা এবং এক তারে ঝুলে আরেক তার ছুঁয়ে বিদ্যুৎস্পৃষ্ট হওয়া—সঠিক উত্তর ii ও iii!',
+    'বাদুড় কি তড়িৎক্ষেত্রে আকৃষ্ট হয়? না! তাই (i) বাদ!'
+  ],
+  [
+    'মাটির নিচে গ্যাস বা তেল খুঁজতে শব্দ প্রতিফলনের কোন প্রযুক্তি ব্যবহৃত হয়?',
+    ['ত্রিমাত্রিক সিসমিক সার্ভে (3D Seismic Survey) ও জিওফোন', 'পারদ থার্মোমিটার', 'হাইড্রোলিক প্রেস', 'স্ক্রু গজ'],
+    'ছোট বিস্ফোরণের প্রতিফলিত শব্দ জিওফোনে ধরে 3D সিসমিক সার্ভে করা হয়!',
+    'পাঠ্যবই পৃ. ২০৩-এর ছবি ৭.১৩-এ ট্রাক ও জিওফোনের কাজ কী?'
+  ],
+  [
+    'নিচের কোনটি বাতাসের প্রবাহে সুর তৈরি করা বাদ্যযন্ত্র?',
+    ['বাঁশি ও হারমোনিয়াম', 'একতারা ও বেহালা', 'ঢোল ও তবলা', 'সেতার ও গিটার'],
+    'বাঁশি ও হারমোনিয়াম বাতাসের প্রবাহ দিয়ে, বেহালা-সেতার তার দিয়ে, আর ঢোল-তবলা আঘাত দিয়ে সুর তৈরি করে!',
+    'কোন যন্ত্রে ফুঁ বা বাতাসের প্রবাহ লাগে?'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজ ১০০% সফল!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l4-teach', 'দারুণ ব্যাখ্যা! গরমে বেগ বেড়ে যাওয়ায় 17.25 m পথ যেতে-আসতে 0.1 s-এর কম সময় লাগে (d_min = 17.49 m > 17.25 m)!');
+});
+</script>
+</body>
+</html>
