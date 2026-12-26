@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: ও'মের সূত্র (V = IR) ও আপেক্ষিক রোধ — পদার্থবিজ্ঞান অধ্যায় ১১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fefce8, #fef9c3);
+    border: 1.5px solid #fde047; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #713f12; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #eab308; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fde047;
+    background: #fefce8; color: #713f12; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fef08a; border-color: #a16207; color: #422006; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #854d0e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fefce8, #ffffff);
+    border: 1.5px solid #fde047; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #fde047;
+    background: #fff; color: #854d0e; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #fef9c3; border-color: #a16207; color: #422006; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 170px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #713f12; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #ca8a04; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fde047; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #a16207; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fde047; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #713f12; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fde047; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔋</div>
+      <div class="coach-txt">
+        <b>স্থির চার্জ যখন পরিবাহী তারের ভেতর দিয়ে ছুটে চলে, তখনই জন্ম হয় চল বিদ্যুতের!</b> প্রতি সেকেন্ডে যত কুলম্ব চার্জ প্রবাহিত হয় তাই তড়িৎপ্রবাহ (<span class="m">I = Q/t</span>, একক অ্যাম্পিয়ার <span class="m">A</span>)। আর মজার কথা: প্রচলিত তড়িৎপ্রবাহের দিক সবসময় <b>ইলেকট্রন প্রবাহের ঠিক উল্টো</b>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#713f12">🔮 অনুমান করো (সৃজনশীল ১খ, পৃ. ৩২৮!):</div>
+      <p style="margin:6px 0 0">নির্দিষ্ট তাপমাত্রা, উপাদান ও প্রস্থচ্ছেদের (<span class="m">A</span>) একটি তারের দৈর্ঘ্য <b>৫ গুণ</b> বড় করলে তার রোধ <span class="m">R = ρ l / A</span>-এর কী পরিবর্তন হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="5x" type="button">৫ গুণ বেড়ে যাবে (কারণ R ∝ l!)</button>
+        <button class="pred-btn" data-p="fifth" type="button">৫ ভাগের ১ ভাগ কমে যাবে</button>
+        <button class="pred-btn" data-p="same" type="button">অপরিবর্তিত থাকবে</button>
+      </div>
+      <div class="pred-fb" id="predFb1">উত্তর বেছে নাও, তারপর নিচের ও'মের সূত্র ও তারের রোধ ল্যাবে পরীক্ষা করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔌 ইন্টারঅ্যাকটিভ ও'মের সূত্র (<span class="m">V = IR</span>) ও তারের রোধ (<span class="m">R = ρl/A</span>) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnOhm" type="button">⚡ ও'মের সূত্র সার্কিট (V = IR)</button>
+        <button class="mode-btn" id="btnWire" type="button">🧵 তারের রোধ ল্যাব (R = ρl/A · সৃজনশীল ১খ)</button>
+        <button class="mode-btn" id="btnMCQ3" type="button">📘 নমুনা ৩ প্রিসেট (100 V, 10 Ω → 10 A)</button>
+      </div>
+
+      <svg id="ohmSvg" viewBox="0 0 640 245" width="100%" style="display:block;max-height:245px">
+        <rect x="0" y="0" width="640" height="245" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: Live Ohm's Law Circuit -->
+        <g id="gOhm">
+          <!-- Circuit loop -->
+          <rect x="115" y="48" width="380" height="148" rx="14" fill="none" stroke="#334155" stroke-width="4"/>
+          <!-- Battery on left -->
+          <rect x="92" y="96" width="46" height="52" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+          <text id="batTxt" x="115" y="127" text-anchor="middle" font-size="14" fill="#713f12" font-weight="700">12 V</text>
+          <!-- Ammeter in SERIES on top -->
+          <circle cx="240" cy="48" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+          <text id="ampTxt" x="240" y="53" text-anchor="middle" font-size="12.5" fill="#1e3a8a" font-weight="700">2.0 A</text>
+          <text x="240" y="18" text-anchor="middle" font-size="11.5" fill="#1d4ed8" font-weight="700">অ্যামিটার (শ্রেণিতে)</text>
+          <!-- Resistor on right -->
+          <rect x="472" y="92" width="46" height="60" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+          <text id="resTxt" x="495" y="127" text-anchor="middle" font-size="13.5" fill="#9a3412" font-weight="700">6 Ω</text>
+          <!-- Voltmeter in PARALLEL across resistor -->
+          <line x1="495" y1="68" x2="578" y2="68" stroke="#059669" stroke-width="2.5"/>
+          <line x1="495" y1="176" x2="578" y2="176" stroke="#059669" stroke-width="2.5"/>
+          <line x1="578" y1="68" x2="578" y2="176" stroke="#059669" stroke-width="2.5"/>
+          <circle cx="578" cy="122" r="24" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+          <text id="voltTxt" x="578" y="127" text-anchor="middle" font-size="12.5" fill="#065f46" font-weight="700">12 V</text>
+          <text x="578" y="56" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">ভোল্টমিটার (সমান্তরালে)</text>
+
+          <!-- Animated current dots -->
+          <g id="curDots"></g>
+          <text x="305" y="226" text-anchor="middle" font-size="13" fill="#713f12" font-weight="700">ও'মের সূত্র: V = I R · ভোল্টেজ বাড়ালে কারেন্ট বাড়ে, রোধ বাড়ালে কারেন্ট কমে!</text>
+        </g>
+
+        <!-- Mode 2: Wire Resistivity Lab -->
+        <g id="gWire" style="display:none">
+          <text x="320" y="34" text-anchor="middle" font-size="14" fill="#713f12" font-weight="700">পরিবাহী তারের রোধ: R = ρ (l / A)</text>
+          <rect id="wireBar" x="120" y="100" width="200" height="44" rx="18" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+          <text id="wireDesc" x="320" y="186" text-anchor="middle" font-size="14" fill="#854d0e" font-weight="700">দৈর্ঘ্য l = 1× · প্রস্থচ্ছেদ A = 1× → রোধ R = 1.00 R₀</text>
+          <text x="320" y="218" text-anchor="middle" font-size="12.5" fill="#64748b" font-weight="700">লম্বা তারে বাধা বেশি (R ∝ l) · মোটা তারে পথ প্রশস্ত তাই বাধা কম (R ∝ 1/A)!</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="ctrlOhm">
+        <div class="ctrl-box">
+          <label><span>বিভব পার্থক্য V</span><span id="lblV">12 V</span></label>
+          <input id="slV" type="range" min="2" max="100" step="2" value="12">
+        </div>
+        <div class="ctrl-box">
+          <label><span>রোধ R</span><span id="lblR">6 Ω</span></label>
+          <input id="slR" type="range" min="2" max="20" step="2" value="6">
+        </div>
+      </div>
+
+      <div class="ctrl-row" id="ctrlWire" style="display:none">
+        <div class="ctrl-box">
+          <label><span>তারের দৈর্ঘ্য l (গুণিতক)</span><span id="lblWLen">1×</span></label>
+          <input id="slWLen" type="range" min="1" max="5" step="1" value="1">
+        </div>
+        <div class="ctrl-box">
+          <label><span>প্রস্থচ্ছেদ A (গুণিতক)</span><span id="lblWArea">1×</span></label>
+          <input id="slWArea" type="range" min="1" max="4" step="1" value="1">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">তড়িৎপ্রবাহ I = V/R</div><div class="v" id="roI">2.00 A</div></div>
+        <div class="ro"><div class="k">রোধ R = V/I</div><div class="v" id="roR">6 Ω</div></div>
+        <div class="ro"><div class="k">আপেক্ষিক রোধের একক</div><div class="v">Ω m</div></div>
+        <div class="ro"><div class="k">পরিবাহিতা σ = 1/ρ</div><div class="v">(Ω m)⁻¹</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📏</div>
+      <div class="coach-txt">
+        <b>রূপা, তামা ও তাপমাত্রার প্রভাব (টেবিল ১১.০১, পৃ. ৩০৭):</b> সবচেয়ে কম আপেক্ষিক রোধ (সেরা পরিবাহী) হলো <b>রূপা (<span class="m">1.59×10⁻⁸ Ω m</span>)</b>, তারপরই <b>তামা (<span class="m">1.68×10⁻⁸ Ω m</span>)</b>—দাম সাশ্রয়ী হওয়ায় বৈদ্যুতিক তারে তামা ব্যবহার হয়! আর তাপমাত্রা বাড়ালে অণু-পরমাণু বেশি কাঁপে বলে পরিবাহীর রোধ <b>বেড়ে যায়</b>!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "V = I R — ও'মের সূত্র সবার প্রিয় ভাই! লম্বা তারে রোধ বাড়ে, মোটা তারে কমে যায় (R = ρl/A)! অ্যামিটার বসে শ্রেণিতে, ভোল্টমিটার সমান্তরালে রয়!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 ও'মের সূত্রটি কী? (সৃজনশীল ১ক, পৃ. ৩২৮)</div>
+        <div class="flip-a">তাপমাত্রা স্থির থাকলে কোনো নির্দিষ্ট পরিবাহীর মধ্য দিয়ে প্রবাহিত তড়িৎপ্রবাহ (<span class="m">I</span>) এর দুই প্রান্তের বিভব পার্থক্যের (<span class="m">V</span>) সমানুপাতিক (<span class="m">V = IR</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 তাপমাত্রা বাড়লে পরিবাহীর রোধ বাড়ে কেন? (সংক্ষিপ্ত প্রশ্ন ৩)</div>
+        <div class="flip-a">তাপমাত্রা বাড়লে পরিবাহীর পরমাণুগুলোর তাপীয় কম্পন বেড়ে যায়, ফলে মুক্ত ইলেকট্রন চলার পথে বেশি সংঘর্ষ ও বাধার মুখোমুখি হয়—তাই রোধ বেড়ে যায়!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: পরিবাহী নাকি অপরিবাহী?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ ও'মের সূত্র ও রোধের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ১ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অতিপরিবাহী (Superconductor — R = 0 Ω)!</summary>
+      <div class="bridge-body">
+        <p>কিছু পদার্থকে অত্যন্ত শীতল তাপমাত্রায় নামিয়ে আনলে তাদের রোধ হঠাৎ <b>শূন্য (<span class="m">0 Ω</span>)</b> হয়ে যায়—এদের বলে সুপারকন্ডাক্টর! কোনো শক্তি ক্ষয় ছাড়াই এদের ভেতরে অনন্তকাল বিদ্যুৎ চলতে পারে—এমআরআই মেশিন আর ম্যাগলেভ ট্রেনে এটাই ব্যবহৃত হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে বোঝাও: একই তামার তৈরি একটি চিকন তার ও একটি মোটা তারের মধ্যে কোনটির রোধ কম এবং কেন?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'ও\'মের সূত্র (V = IR) ও আপেক্ষিক রোধ',
+  tag: 'পদার্থবিজ্ঞান ১১ · পাঠ ১',
+  color: '#ca8a04',
+  maxStars: 5,
+  next: 'lesson-02-series-parallel-circuits.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb1');
+    if (btn.dataset.p === '5x') {
+      L.good();
+      fb.textContent = '🎉 শতভাগ নিখুঁত! R = ρl/A সূত্রে ρ ও A স্থির থাকলে R ∝ l — তাই দৈর্ঘ্য ৫ গুণ হলে রোধও ঠিক ৫ গুণ বাড়বে!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 R = ρl/A সূত্রে l ওপরে আছে—তাই প্রস্থচ্ছেদ স্থির রেখে দৈর্ঘ্য ৫ গুণ করলে রোধ ৫ গুণ বেড়ে যায়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'নমুনা ৩ প্রিসেট (V = 100 V, R = 10 Ω) চালিয়ে I = 10.00 A যাচাই করো',
+  'তারের রোধ ল্যাবে দৈর্ঘ্য l = 5× করে রোধ 5.00 R₀ হতে দেখো (সৃজনশীল ১খ)',
+  'তারের প্রস্থচ্ছেদ A = 4× করে দেখো মোটা তারে রোধ কমে যায়!'
+], 'l1-mission', 'চমৎকার! ও\'মের সূত্র আর R = ρl/A-এর সব নিয়ম হাতে-কলমে আয়ত্ত করেছ!');
+
+const NS = 'http://www.w3.org/2000/svg';
+const curDotsG = document.getElementById('curDots');
+const cDots = [];
+for (let i = 0; i < 10; i++) {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('r', '5');
+  c.setAttribute('fill', '#eab308');
+  c.setAttribute('stroke', '#713f12');
+  c.setAttribute('stroke-width', '1.5');
+  curDotsG.appendChild(c);
+  cDots.push(c);
+}
+
+let oMode = 'ohm', curPos = 0;
+const slV = document.getElementById('slV');
+const slR = document.getElementById('slR');
+const slWLen = document.getElementById('slWLen');
+const slWArea = document.getElementById('slWArea');
+
+function updateOhm() {
+  const v = parseFloat(slV.value);
+  const r = parseFloat(slR.value);
+  const iVal = v / r;
+  document.getElementById('lblV').textContent = v + ' V';
+  document.getElementById('lblR').textContent = r + ' Ω';
+  document.getElementById('batTxt').textContent = v + ' V';
+  document.getElementById('voltTxt').textContent = v + ' V';
+  document.getElementById('resTxt').textContent = r + ' Ω';
+  document.getElementById('ampTxt').textContent = iVal.toFixed(1) + ' A';
+  document.getElementById('roI').textContent = iVal.toFixed(2) + ' A';
+  document.getElementById('roR').textContent = r + ' Ω';
+
+  const wLen = parseInt(slWLen.value, 10);
+  const wArea = parseInt(slWArea.value, 10);
+  const relR = wLen / wArea;
+  document.getElementById('lblWLen').textContent = wLen + '×';
+  document.getElementById('lblWArea').textContent = wArea + '×';
+  const wPx = 100 + wLen * 80;
+  const hPx = 22 + wArea * 14;
+  document.getElementById('wireBar').setAttribute('x', (320 - wPx / 2).toFixed(1));
+  document.getElementById('wireBar').setAttribute('width', wPx);
+  document.getElementById('wireBar').setAttribute('y', (120 - hPx / 2).toFixed(1));
+  document.getElementById('wireBar').setAttribute('height', hPx);
+  document.getElementById('wireDesc').textContent = `দৈর্ঘ্য l = ${wLen}× · প্রস্থচ্ছেদ A = ${wArea}× → রোধ R = ${relR.toFixed(2)} R₀`;
+
+  if (oMode === 'ohm' && v === 100 && r === 10) mission.done(0);
+  if (oMode === 'wire' && wLen === 5) mission.done(1);
+  if (oMode === 'wire' && wArea === 4) mission.done(2);
+}
+
+function setOMode(m) {
+  oMode = m;
+  document.getElementById('btnOhm').classList.toggle('on', m === 'ohm');
+  document.getElementById('btnWire').classList.toggle('on', m === 'wire');
+  document.getElementById('gOhm').style.display = m === 'ohm' ? '' : 'none';
+  document.getElementById('gWire').style.display = m === 'wire' ? '' : 'none';
+  document.getElementById('ctrlOhm').style.display = m === 'ohm' ? '' : 'none';
+  document.getElementById('ctrlWire').style.display = m === 'wire' ? '' : 'none';
+  updateOhm();
+  L.pop();
+}
+
+document.getElementById('btnOhm').addEventListener('click', () => setOMode('ohm'));
+document.getElementById('btnWire').addEventListener('click', () => setOMode('wire'));
+document.getElementById('btnMCQ3').addEventListener('click', () => { slV.value = 100; slR.value = 10; setOMode('ohm'); });
+[slV, slR, slWLen, slWArea].forEach(el => el.addEventListener('input', updateOhm));
+
+function ptOnLoop(t) {
+  const p = ((t % 1) + 1) % 1;
+  const per = 2 * (380 + 148);
+  let d = p * per;
+  if (d < 380) return [115 + d, 48];
+  d -= 380;
+  if (d < 148) return [495, 48 + d];
+  d -= 148;
+  if (d < 380) return [495 - d, 196];
+  d -= 380;
+  return [115, 196 - d];
+}
+
+function animLoop() {
+  const iVal = parseFloat(slV.value) / parseFloat(slR.value);
+  curPos += Math.min(0.015, 0.0012 + iVal * 0.0007);
+  cDots.forEach((c, idx) => {
+    const [x, y] = ptOnLoop(curPos + idx / cDots.length);
+    c.setAttribute('cx', x.toFixed(1));
+    c.setAttribute('cy', y.toFixed(1));
+  });
+  requestAnimationFrame(animLoop);
+}
+updateOhm();
+requestAnimationFrame(animLoop);
+
+/* Sort */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'cond', label: '⚡ সুপরিবাহী (রোধ খুব কম)' },
+  { id: 'ins', label: '🛡️ অপরিবাহী (রোধ অত্যন্ত বেশি)' }
+], [
+  { text: 'রূপা (ρ = 1.59 × 10⁻⁸ Ω m)', bin: 'cond' },
+  { text: 'তামা (ρ = 1.68 × 10⁻⁸ Ω m)', bin: 'cond' },
+  { text: 'হীরা (ρ = 1.00 × 10¹² Ω m)', bin: 'ins' },
+  { text: 'বাতাস (ρ = 1.30 × 10¹⁶ Ω m)', bin: 'ins' },
+  { text: 'সোনা (ρ = 2.44 × 10⁻⁸ Ω m)', bin: 'cond' },
+  { text: 'প্লাস্টিক ও রাবার আবরণ', bin: 'ins' }
+], 'l1-sort', 'সুপরিবাহী ও অপরিবাহী পদার্থ একদম চিনে নিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(অফিশিয়াল নমুনা ৩, পৃ. ৩২৬) কোনো পরিবাহীর দুই প্রান্তের বিভব পার্থক্য 100 V এবং তড়িৎপ্রবাহমাত্রা 10 A হলে এর রোধ কত Ω?',
+    ans: 10,
+    hint: 'R = V / I = 100 / 10 = 10 Ω!'
+  },
+  {
+    q: 'কোনো তারের রোধ 4 Ω। উপাদান ও প্রস্থচ্ছেদ ঠিক রেখে দৈর্ঘ্য ৫ গুণ করলে নতুন রোধ কত Ω হবে?',
+    ans: 20,
+    hint: 'R ∝ l ⇒ 4 × 5 = 20 Ω!'
+  },
+  {
+    q: 'কোনো পরিবাহীর ভেতর দিয়ে 5 সেকেন্ডে 20 C চার্জ প্রবাহিত হলে তড়িৎপ্রবাহমাত্রা I কত অ্যাম্পিয়ার (A)?',
+    ans: 4,
+    hint: 'I = Q / t = 20 / 5 = 4 A।'
+  }
+], 'solve', 'ও\'মের সূত্র ও রোধের সব অঙ্ক নির্ভুল হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ৩২৬) যে সকল পদার্থের মধ্য দিয়ে খুব সহজেই তড়িৎপ্রবাহ চলতে পারে তাদেরকে কী বলে?',
+    ['পরিবাহী', 'অপরিবাহী', 'কুপরিবাহী', 'অর্ধপরিবাহী'],
+    'যাদের মধ্য দিয়ে সহজেই তড়িৎপ্রবাহ চলতে পারে (যেমন রূপা, তামা) তাদেরকে পরিবাহী বলে!',
+    'তামা বা রূপাকে কী ধরনের পদার্থ বলা হয়?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ৩২৭) বর্তনীতে বৈদ্যুতিক অবস্থা পরিমাপের জন্য ব্যবহার করা হয়— (i) ভোল্টমিটার (ii) অ্যামিটার (iii) জেনারেটর। কোনটি সঠিক?',
+    ['i ও ii', 'i ও iii', 'ii ও iii', 'i, ii ও iii'],
+    'ভোল্টমিটার বিভব ও অ্যামিটার প্রবাহ পরিমাপ করে; জেনারেটর বিদ্যুৎ উৎপাদন করে (পরিমাপ নয়) ⇒ i ও ii!',
+    'জেনারেটর কি মাপার যন্ত্র নাকি বিদ্যুৎ তৈরির যন্ত্র?'
+  ],
+  [
+    'আপেক্ষিক রোধ ρ-এর SI একক কোনটি?',
+    ['Ω m', 'Ω', '(Ω m)⁻¹', 'V / A'],
+    'ρ = R A / l ⇒ একক Ω · m² / m = Ω m!',
+    'পরিবাহিতার একক (Ω m)⁻¹, আর আপেক্ষিক রোধের একক কী?'
+  ]
+], 'quiz', 'পাঠ ১ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l1-teach', 'দারুণ ব্যাখ্যা! R = ρl/A অনুযায়ী মোটা তারের প্রস্থচ্ছেদ A বেশি হওয়ায় ইলেকট্রন চলার পথ প্রশস্ত হয়—তাই রোধ কম হয়!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: শ্রেণি, সমান্তরাল ও মিশ্র বর্তনী — পদার্থবিজ্ঞান অধ্যায় ১১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fefce8, #fef9c3);
+    border: 1.5px solid #fde047; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #713f12; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #eab308; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fde047;
+    background: #fefce8; color: #713f12; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fef08a; border-color: #a16207; color: #422006; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #854d0e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fefce8, #ffffff);
+    border: 1.5px solid #fde047; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #fde047;
+    background: #fff; color: #854d0e; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #fef9c3; border-color: #a16207; color: #422006; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 160px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #713f12; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #ca8a04; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fde047; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17px 'Fredoka', 'Hind Siliguri', sans-serif; color: #a16207; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fde047; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #713f12; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fde047; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔀</div>
+      <div class="coach-txt">
+        <b>বাসার একটা বাল্ব ফিউজ হলে কি ফ্যানও বন্ধ হয়ে যায়?</b> না! কারণ বাসাবাড়ির সব যন্ত্র <b>সমান্তরাল সমবায়ে (Parallel)</b> লাগানো থাকে—সবার বিভব সমান (<span class="m">220 V</span>) এবং প্রত্যেকে আলাদা পথে কারেন্ট পায়! আজ <b>চিত্র ১১.১৯</b>-এর মিশ্র বর্তনী (অফিশিয়াল নমুনা ৫ ও ৬) লাইভ চালিয়ে দেখো!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#713f12">🔮 অনুমান করো (চিত্র ১১.১৯ — অফিশিয়াল নমুনা ৫ ও ৬!):</div>
+      <p style="margin:6px 0 0">একটি <span class="m">3 Ω</span> এবং একটি <span class="m">6 Ω</span> রোধকে সমান্তরালে লাগিয়ে তার সাথে <span class="m">2 Ω</span> শ্রেণিতে যুক্ত করা হলো (<span class="m">12 V</span> ব্যাটারি)। তুল্য রোধ কত হবে এবং <span class="m">3 Ω</span> (<span class="m">I₁</span>) বনাম <span class="m">6 Ω</span> (<span class="m">I₂</span>)-এ কারেন্টের সম্পর্ক কী?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="4ohm" type="button">তুল্য রোধ 4 Ω · এবং I₁ = 2I₂ (কম রোধে বেশি কারেন্ট!)</button>
+        <button class="pred-btn" data-p="11ohm" type="button">তুল্য রোধ 11 Ω · এবং I₁ = I₂</button>
+        <button class="pred-btn" data-p="2ohm" type="button">তুল্য রোধ 2 Ω · এবং I₂ > I₁</button>
+      </div>
+      <div class="pred-fb" id="predFb2">হিসাব করো, তারপর নিচের লাইভ মিশ্র সার্কিট সিমুলেটরে দেখে নাও!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔌 শ্রেণি, সমান্তরাল ও মিশ্র বর্তনী (চিত্র ১১.১৯) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnMix" type="button">🔀 চিত্র ১১.১৯ মিশ্র (2Ω + 3Ω∥6Ω · 12V)</button>
+        <button class="mode-btn" id="btnSer" type="button">➡️ শ্রেণি সমবায় (2Ω + 3Ω + 4Ω · নমুনা ২)</button>
+        <button class="mode-btn" id="btnPar" type="button">⏸️ সমান্তরাল সমবায় (R₁ ∥ R₂)</button>
+      </div>
+
+      <svg id="cirSvg" viewBox="0 0 640 240" width="100%" style="display:block;max-height:240px">
+        <rect x="0" y="0" width="640" height="240" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: Mixed Fig 11.19 -->
+        <g id="gMix">
+          <line x1="90" y1="54" x2="520" y2="54" stroke="#334155" stroke-width="3.5"/>
+          <line x1="90" y1="196" x2="520" y2="196" stroke="#334155" stroke-width="3.5"/>
+          <line x1="90" y1="54" x2="90" y2="196" stroke="#334155" stroke-width="3.5"/>
+          <line x1="355" y1="54" x2="355" y2="196" stroke="#334155" stroke-width="3.5"/>
+          <line x1="520" y1="54" x2="520" y2="196" stroke="#334155" stroke-width="3.5"/>
+
+          <!-- Battery -->
+          <rect x="64" y="98" width="52" height="50" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+          <text id="mBat" x="90" y="128" text-anchor="middle" font-size="14" fill="#713f12" font-weight="700">12 V</text>
+
+          <!-- Series resistor R1 -->
+          <rect x="180" y="38" width="78" height="32" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+          <text id="mR1" x="219" y="59" text-anchor="middle" font-size="13.5" fill="#9a3412" font-weight="700">R₁ = 2 Ω</text>
+
+          <!-- Parallel branch 1 (R2) -->
+          <rect x="322" y="98" width="66" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text id="mR2" x="355" y="128" text-anchor="middle" font-size="13.5" fill="#1e3a8a" font-weight="700">3 Ω</text>
+          <text id="mI1" x="355" y="86" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="700">↓ I₁ = 2.0 A</text>
+
+          <!-- Parallel branch 2 (R3) -->
+          <rect x="487" y="98" width="66" height="50" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text id="mR3" x="520" y="128" text-anchor="middle" font-size="13.5" fill="#065f46" font-weight="700">6 Ω</text>
+          <text id="mI2" x="520" y="86" text-anchor="middle" font-size="13" fill="#059669" font-weight="700">↓ I₂ = 1.0 A</text>
+
+          <text id="mItot" x="219" y="218" text-anchor="middle" font-size="13.5" fill="#dc2626" font-weight="700">← মোট কারেন্ট I = 3.0 A (I₁ = 2I₂!)</text>
+          <text id="mEq" x="440" y="218" text-anchor="middle" font-size="13.5" fill="#713f12" font-weight="700">তুল্য রোধ = 2 + (3∥6) = 4.0 Ω</text>
+        </g>
+
+        <!-- Mode 2: Series -->
+        <g id="gSer" style="display:none">
+          <rect x="85" y="54" width="470" height="130" rx="14" fill="none" stroke="#334155" stroke-width="3.5"/>
+          <rect x="60" y="96" width="50" height="46" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="85" y="124" text-anchor="middle" font-size="13.5" fill="#713f12" font-weight="700">18 V</text>
+          <rect x="165" y="38" width="76" height="32" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+          <text id="sR1" x="203" y="59" text-anchor="middle" font-size="13.5" fill="#9a3412" font-weight="700">2 Ω</text>
+          <rect x="285" y="38" width="76" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text id="sR2" x="323" y="59" text-anchor="middle" font-size="13.5" fill="#1e3a8a" font-weight="700">3 Ω</text>
+          <rect x="405" y="38" width="76" height="32" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text id="sR3" x="443" y="59" text-anchor="middle" font-size="13.5" fill="#065f46" font-weight="700">4 Ω</text>
+          <text id="sSumm" x="320" y="216" text-anchor="middle" font-size="14" fill="#713f12" font-weight="700">শ্রেণি তুল্য রোধ R_s = 2 + 3 + 4 = 9 Ω · সবার মধ্যে সমান কারেন্ট I = 2.0 A!</text>
+        </g>
+
+        <!-- Mode 3: Pure Parallel -->
+        <g id="gPar" style="display:none">
+          <line x1="120" y1="54" x2="500" y2="54" stroke="#334155" stroke-width="3.5"/>
+          <line x1="120" y1="184" x2="500" y2="184" stroke="#334155" stroke-width="3.5"/>
+          <line x1="120" y1="54" x2="120" y2="184" stroke="#334155" stroke-width="3.5"/>
+          <line x1="310" y1="54" x2="310" y2="184" stroke="#334155" stroke-width="3.5"/>
+          <line x1="500" y1="54" x2="500" y2="184" stroke="#334155" stroke-width="3.5"/>
+          <rect x="94" y="96" width="52" height="46" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="120" y="124" text-anchor="middle" font-size="13.5" fill="#713f12" font-weight="700">12 V</text>
+          <rect x="275" y="96" width="70" height="46" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text id="pR1" x="310" y="124" text-anchor="middle" font-size="13.5" fill="#1e3a8a" font-weight="700">4 Ω</text>
+          <rect x="465" y="96" width="70" height="46" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text id="pR2" x="500" y="124" text-anchor="middle" font-size="13.5" fill="#065f46" font-weight="700">4 Ω</text>
+          <text id="pSumm" x="320" y="216" text-anchor="middle" font-size="14" fill="#713f12" font-weight="700">সমান্তরাল তুল্য রোধ R_p = (4×4)/(4+4) = 2.0 Ω (সবচেয়ে ছোট রোধের চেয়েও ছোট!)</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row">
+        <div class="ctrl-box">
+          <label><span>শাখা রোধ A (চিত্র ১১.১৯-এর 3 Ω)</span><span id="lblRA">3 Ω</span></label>
+          <input id="slRA" type="range" min="2" max="12" step="1" value="3">
+        </div>
+        <div class="ctrl-box">
+          <label><span>শাখা রোধ B (চিত্র ১১.১৯-এর 6 Ω)</span><span id="lblRB">6 Ω</span></label>
+          <input id="slRB" type="range" min="2" max="12" step="1" value="6">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">তুল্য রোধ R_eq</div><div class="v" id="roEq">4.00 Ω</div></div>
+        <div class="ro"><div class="k">মোট কারেন্ট I</div><div class="v" id="roIt">3.00 A</div></div>
+        <div class="ro"><div class="k">শাখা ১ কারেন্ট I₁</div><div class="v" id="roI1">2.00 A</div></div>
+        <div class="ro"><div class="k">শাখা ২ কারেন্ট I₂</div><div class="v" id="roI2">1.00 A</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🧠</div>
+      <div class="coach-txt">
+        <b>সমান্তরাল রোধের শর্টকাট ফর্মুলা:</b> দুটি রোধ <span class="m">R₁</span> ও <span class="m">R₂</span> সমান্তরালে থাকলে <span class="m">R_p = (R₁ × R₂) / (R₁ + R₂)</span>! তাই <span class="m">3 Ω ∥ 6 Ω = 18 / 9 = 2 Ω</span>! আর সমান্তরালে তুল্য রোধ সবসময় <b>সবচেয়ে ছোট রোধটির চেয়েও ছোট</b> হয়—তাই <span class="m">2 Ω &lt; 3 Ω</span>!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "শ্রেণিতে রোধ শুধু যোগ (R₁+R₂)—কারেন্ট থাকে এক; সমান্তরালে উল্টে যোগ (1/R₁+1/R₂)—ভোল্টেজ থাকে এক! কম রোধের পথেই কারেন্ট ছুটে যায় বেশি বেগ!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 শ্রেণি বনাম সমান্তরাল সমবায়ের মূল পার্থক্য কী? (ক্লিক করো)</div>
+        <div class="flip-a"><b>শ্রেণি:</b> সবার মধ্য দিয়ে সমান কারেন্ট (<span class="m">I</span>), বিভব ভাগ হয়, <span class="m">R_s = R₁ + R₂</span>। <b>সমান্তরাল:</b> সবার বিভব সমান (<span class="m">V</span>), কারেন্ট ভাগ হয়, <span class="m">1/R_p = 1/R₁ + 1/R₂</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 সমান মানের nটি রোধ R সমান্তরালে রাখলে তুল্য রোধ কত?</div>
+        <div class="flip-a">ঠিক <span class="m">R / n</span>! যেমন দুটি <span class="m">6 Ω</span> রোধ সমান্তরালে রাখলে <span class="m">6 / 2 = 3 Ω</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: বর্তনী সংযোগ ও বৈশিষ্ট্য মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ তুল্য রোধ ও শাখা-কারেন্টের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ২ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কার্শফের সূত্র (KCL ও KVL)!</summary>
+      <div class="bridge-body">
+        <p>চিত্র ১১.১৯-এ দেখলে <span class="m">I = I₁ + I₂</span> (<span class="m">3 A = 2 A + 1 A</span>)! এটাই কলেজের <b>কার্শফের ১ম সূত্র (KCL)</b>: কোনো সংযোগবিন্দুতে ঢোকা মোট কারেন্ট = বেরোনো মোট কারেন্ট!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে বোঝাও: চিত্র ১১.১৯-এ <span class="m">3 Ω</span>-এর ভেতর দিয়ে কেন <span class="m">6 Ω</span>-এর ঠিক <b>দ্বিগুণ</b> কারেন্ট (<span class="m">I₁ = 2I₂</span>) প্রবাহিত হয়?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'শ্রেণি, সমান্তরাল ও মিশ্র বর্তনী',
+  tag: 'পদার্থবিজ্ঞান ১১ · পাঠ ২',
+  color: '#ca8a04',
+  maxStars: 5,
+  next: 'lesson-03-power-energy-bill.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb2');
+    if (btn.dataset.p === '4ohm') {
+      L.good();
+      fb.textContent = '🎉 দারুণ! 3∥6 = 2 Ω ⇒ R_eq = 2 + 2 = 4 Ω! আর রোধ অর্ধেক (3 Ω vs 6 Ω) বলে I₁ = 2 A = 2 × 1 A = 2I₂!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মনে রেখো: 3 Ω ও 6 Ω সমান্তরালে ⇒ (3×6)/(3+6) = 2 Ω; তারপর 2 Ω শ্রেণিতে যোগ হয়ে মোট 4 Ω এবং I₁ = 2I₂!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'চিত্র ১১.১৯ মিশ্র মোডে R_A = 3 Ω, R_B = 6 Ω দেখে R_eq = 4.00 Ω ও I₁ = 2.00 A, I₂ = 1.00 A যাচাই করো',
+  'শ্রেণি সমবায় মোড (2 Ω + 3 Ω + 4 Ω) চালিয়ে R_s = 9 Ω দেখো (নমুনা ২)',
+  'সমান্তরাল মোডে দুটি সমান রোধ (যেমন 6 Ω ও 6 Ω) নিয়ে তুল্য রোধ অর্ধেক (3.00 Ω) হতে দেখো!'
+], 'l2-mission', 'অসাধারণ! শ্রেণি, সমান্তরাল আর মিশ্র সার্কিটের সব হিসাব তোমার আয়ত্তে!');
+
+let kMode = 'mix';
+const slRA = document.getElementById('slRA');
+const slRB = document.getElementById('slRB');
+
+function updateCir() {
+  const ra = parseFloat(slRA.value);
+  const rb = parseFloat(slRB.value);
+  document.getElementById('lblRA').textContent = ra + ' Ω';
+  document.getElementById('lblRB').textContent = rb + ' Ω';
+
+  if (kMode === 'mix') {
+    const rp = (ra * rb) / (ra + rb);
+    const req = 2 + rp;
+    const it = 12 / req;
+    const vp = it * rp;
+    const i1 = vp / ra;
+    const i2 = vp / rb;
+    document.getElementById('mR2').textContent = ra + ' Ω';
+    document.getElementById('mR3').textContent = rb + ' Ω';
+    document.getElementById('mI1').textContent = `↓ I₁ = ${i1.toFixed(2)} A`;
+    document.getElementById('mI2').textContent = `↓ I₂ = ${i2.toFixed(2)} A`;
+    document.getElementById('mItot').textContent = `← মোট কারেন্ট I = ${it.toFixed(2)} A`;
+    document.getElementById('mEq').textContent = `তুল্য রোধ = 2 + ${rp.toFixed(2)} = ${req.toFixed(2)} Ω`;
+    document.getElementById('roEq').textContent = req.toFixed(2) + ' Ω';
+    document.getElementById('roIt').textContent = it.toFixed(2) + ' A';
+    document.getElementById('roI1').textContent = i1.toFixed(2) + ' A';
+    document.getElementById('roI2').textContent = i2.toFixed(2) + ' A';
+    if (ra === 3 && rb === 6) mission.done(0);
+  } else if (kMode === 'ser') {
+    const req = 2 + ra + rb;
+    const it = 18 / req;
+    document.getElementById('sR2').textContent = ra + ' Ω';
+    document.getElementById('sR3').textContent = rb + ' Ω';
+    document.getElementById('sSumm').textContent = `শ্রেণি তুল্য রোধ R_s = 2 + ${ra} + ${rb} = ${req} Ω · সবার মধ্যে সমান কারেন্ট I = ${it.toFixed(2)} A!`;
+    document.getElementById('roEq').textContent = req.toFixed(2) + ' Ω';
+    document.getElementById('roIt').textContent = it.toFixed(2) + ' A';
+    document.getElementById('roI1').textContent = it.toFixed(2) + ' A';
+    document.getElementById('roI2').textContent = it.toFixed(2) + ' A';
+    if (ra === 3 && rb === 4) mission.done(1);
+  } else {
+    const rp = (ra * rb) / (ra + rb);
+    const i1 = 12 / ra, i2 = 12 / rb, it = i1 + i2;
+    document.getElementById('pR1').textContent = ra + ' Ω';
+    document.getElementById('pR2').textContent = rb + ' Ω';
+    document.getElementById('pSumm').textContent = `সমান্তরাল তুল্য রোধ R_p = (${ra}×${rb})/(${ra}+${rb}) = ${rp.toFixed(2)} Ω!`;
+    document.getElementById('roEq').textContent = rp.toFixed(2) + ' Ω';
+    document.getElementById('roIt').textContent = it.toFixed(2) + ' A';
+    document.getElementById('roI1').textContent = i1.toFixed(2) + ' A';
+    document.getElementById('roI2').textContent = i2.toFixed(2) + ' A';
+    if (ra === rb) mission.done(2);
+  }
+}
+
+function setKMode(m) {
+  kMode = m;
+  document.getElementById('btnMix').classList.toggle('on', m === 'mix');
+  document.getElementById('btnSer').classList.toggle('on', m === 'ser');
+  document.getElementById('btnPar').classList.toggle('on', m === 'par');
+  document.getElementById('gMix').style.display = m === 'mix' ? '' : 'none';
+  document.getElementById('gSer').style.display = m === 'ser' ? '' : 'none';
+  document.getElementById('gPar').style.display = m === 'par' ? '' : 'none';
+  if (m === 'ser') { slRA.value = 3; slRB.value = 4; }
+  if (m === 'mix') { slRA.value = 3; slRB.value = 6; }
+  updateCir();
+  L.pop();
+}
+
+document.getElementById('btnMix').addEventListener('click', () => setKMode('mix'));
+document.getElementById('btnSer').addEventListener('click', () => setKMode('ser'));
+document.getElementById('btnPar').addEventListener('click', () => setKMode('par'));
+[slRA, slRB].forEach(el => el.addEventListener('input', updateCir));
+updateCir();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['শ্রেণি সমবায় (Series)', 'সব রোধে সমান কারেন্ট; তুল্য রোধ R_s = R₁ + R₂ + ...'],
+  ['সমান্তরাল সমবায় (Parallel)', 'সব রোধে সমান বিভব; 1/R_p = 1/R₁ + 1/R₂ + ...'],
+  ['বাসাবাড়ির লাইট-ফ্যান সংযোগ', 'সমান্তরাল (একটি নষ্ট হলেও বাকিগুলো জ্বলে!)'],
+  ['অ্যামিটারের সংযোগ', 'বর্তনীর সাথে শ্রেণিতে (Series)'],
+  ['ভোল্টমিটারের সংযোগ', 'রোধের দুই প্রান্তে সমান্তরালে (Parallel)']
+], 'l2-match', 'শ্রেণি ও সমান্তরাল সমবায়ের সব নিয়ম নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(অফিশিয়াল নমুনা ২, পৃ. ৩২৬) 2 Ω, 3 Ω ও 4 Ω শ্রেণি সমবায়ে সংযুক্ত থাকলে তুল্য রোধ কত Ω?',
+    ans: 9,
+    hint: 'R_s = 2 + 3 + 4 = 9 Ω!'
+  },
+  {
+    q: '(অফিশিয়াল নমুনা ৫, পৃ. ৩২৭) চিত্র ১১.১৯-এ (2 Ω শ্রেণিতে + 3 Ω ও 6 Ω সমান্তরালে) তুল্য রোধ কত Ω?',
+    ans: 4,
+    hint: '3∥6 = 18/9 = 2 Ω ⇒ R_eq = 2 + 2 = 4 Ω!'
+  },
+  {
+    q: 'চিত্র ১১.১৯-এ (12 V ব্যাটারি, তুল্য রোধ 4 Ω) মোট তড়িৎপ্রবাহ I কত অ্যাম্পিয়ার (A)?',
+    ans: 3,
+    hint: 'I = V / R_eq = 12 / 4 = 3 A!'
+  }
+], 'solve', 'শ্রেণি, সমান্তরাল ও মিশ্র বর্তনীর সব অঙ্ক নিখুঁত হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ৩২৭) চিত্র ১১.১৯-এর (2 Ω শ্রেণিতে + 3 Ω ও 6 Ω সমান্তরালে) তুল্যরোধ কত?',
+    ['4 Ω', '11 Ω', '1.64 Ω', '0.61 Ω'],
+    '3 Ω ও 6 Ω সমান্তরালে 2 Ω; তার সাথে 2 Ω শ্রেণিতে যোগ হয়ে মোট 4 Ω!',
+    'আগে সমান্তরাল 3 Ω ও 6 Ω-এর তুল্য রোধ বের করো!'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৬, পৃ. ৩২৭) চিত্র ১১.১৯-এ 3 Ω (I₁) ও 6 Ω (I₂)-এর ক্ষেত্রে: (i) I₁ = I₂ (ii) I₁ > I₂ (iii) I₁ = 2I₂। কোনটি সঠিক?',
+    ['ii ও iii', 'i ও ii', 'i ও iii', 'i, ii ও iii'],
+    'উভয় শাখায় বিভব 6 V হওয়ায় I₁ = 6/3 = 2 A এবং I₂ = 6/6 = 1 A ⇒ I₁ > I₂ এবং I₁ = 2I₂ (ii ও iii)!',
+    'সমান্তরালে রোধ অর্ধেক হলে কারেন্ট দ্বিগুণ হয়!'
+  ],
+  [
+    '10 Ω মানের দুটি রোধ সমান্তরালে যুক্ত করলে তুল্য রোধ কত হবে?',
+    ['5 Ω', '20 Ω', '10 Ω', '2 Ω'],
+    'সমান দুটি রোধ সমান্তরালে হলে অর্ধেক হয়: 10 / 2 = 5 Ω!',
+    'R_p = (10 × 10) / (10 + 10) = ?'
+  ]
+], 'quiz', 'পাঠ ২ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! সমান্তরালে দুটি শাখার দুই প্রান্তে বিভব V সমান (6 V), তাই I = V/R অনুযায়ী রোধ অর্ধেক (3 Ω বনাম 6 Ω) হওয়ায় কারেন্ট ঠিক দ্বিগুণ (2 A বনাম 1 A) হয়!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: উচ্চ ভোল্টেজ, সিস্টেম লস ও নিরাপত্তা — পদার্থবিজ্ঞান অধ্যায় ১১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fefce8, #fef9c3);
+    border: 1.5px solid #fde047; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #713f12; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #eab308; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fde047;
+    background: #fefce8; color: #713f12; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fef08a; border-color: #a16207; color: #422006; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #854d0e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fefce8, #ffffff);
+    border: 1.5px solid #fde047; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #fde047;
+    background: #fff; color: #854d0e; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #fef9c3; border-color: #a16207; color: #422006; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #713f12; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #ca8a04; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fde047; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17px 'Fredoka', 'Hind Siliguri', sans-serif; color: #a16207; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fde047; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #713f12; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fde047; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🗼</div>
+      <div class="coach-txt">
+        <b>পাওয়ার প্ল্যান্ট থেকে দূর শহরে বিদ্যুৎ পাঠানোর সময় লক্ষ ভোল্ট (উচ্চ ভোল্টেজ) ব্যবহার করা হয় কেন (সংক্ষিপ্ত প্রশ্ন ১)?</b> কারণ সমান ক্ষমতা (<span class="m">P = VI</span>) পাঠাতে ভোল্টেজ <b>১০ গুণ</b> বাড়ালে কারেন্ট <b>১০ গুণ কমে</b>, ফলে তারের রোধে তাপক্ষয় <span class="m">I²R</span> ঠিক <b>১০০ গুণ কমে যায়!</b>
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#713f12">🔮 অনুমান করো (পাঠ্যবই পৃ. ৩১৯-এর চমক!):</div>
+      <p style="margin:6px 0 0">একই বৈদ্যুতিক ক্ষমতা দূর শহরে পাঠাতে সঞ্চালন লাইনের ভোল্টেজ <b>১০ গুণ</b> বাড়িয়ে দিলে তারে তাপ হিসেবে শক্তির অপচয় (<span class="m">I²R</span>) কত গুণ কমবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="100" type="button">১০০ গুণ কমবে! (কারণ I ১০ গুণ কমলে I² = 1/100!)</button>
+        <button class="pred-btn" data-p="10" type="button">১০ গুণ কমবে</button>
+        <button class="pred-btn" data-p="up" type="button">১০০ গুণ বেড়ে যাবে</button>
+      </div>
+      <div class="pred-fb" id="predFb4">উত্তর বেছে নাও, তারপর নিচের হাই-ভোল্টেজ ও হোম সেফটি ল্যাবে যাচাই করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗼 উচ্চ ভোল্টেজ তাপক্ষয় (<span class="m">I²R</span>) ও বাসার সার্কিট ব্রেকার (চিত্র ১১.১৭) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnGrid" type="button">🗼 উচ্চ ভোল্টেজ সঞ্চালন ল্যাব</button>
+        <button class="mode-btn" id="btnHome" type="button">🏠 বাসার বর্তনী ও সার্কিট ব্রেকার (চিত্র ১১.১৭)</button>
+      </div>
+
+      <svg id="trSvg" viewBox="0 0 640 235" width="100%" style="display:block;max-height:235px">
+        <rect x="0" y="0" width="640" height="235" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: High Voltage Transmission -->
+        <g id="gGrid">
+          <!-- Power plant -->
+          <rect x="24" y="75" width="96" height="90" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+          <text x="72" y="114" text-anchor="middle" font-size="24">🏭</text>
+          <text x="72" y="142" text-anchor="middle" font-size="11.5" fill="#312e81" font-weight="700">পাওয়ার প্ল্যান্ট</text>
+          <text x="72" y="157" text-anchor="middle" font-size="11" fill="#4338ca" font-weight="700">P = 100 kW</text>
+
+          <!-- Transmission cable -->
+          <line id="gridWire" x1="120" y1="115" x2="520" y2="115" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+          <text id="gridHeat" x="320" y="90" text-anchor="middle" font-size="14" fill="#dc2626" font-weight="700">🔥 তারে তাপক্ষয় = 100.0% (প্রচণ্ড গরম!)</text>
+          <text id="gridCur" x="320" y="148" text-anchor="middle" font-size="13.5" fill="#1e293b" font-weight="700">সঞ্চালন ভোল্টেজ = 1× · তারে কারেন্ট I = 100%</text>
+
+          <!-- City -->
+          <rect x="520" y="75" width="96" height="90" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="568" y="114" text-anchor="middle" font-size="24">🏙️</text>
+          <text x="568" y="142" text-anchor="middle" font-size="11.5" fill="#065f46" font-weight="700">শহর / গ্রাহক</text>
+          <text x="568" y="157" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">220 V AC</text>
+
+          <rect x="55" y="182" width="530" height="36" rx="10" fill="#fefce8" stroke="#fde047"/>
+          <text id="gridBanner" x="320" y="205" text-anchor="middle" font-size="13" fill="#713f12" font-weight="700">ভোল্টেজ গুণক বাড়াও → দেখো কীভাবে I কমে এবং তাপক্ষয় I²R নাটকীয়ভাবে কমে যায়!</text>
+        </g>
+
+        <!-- Mode 2: Home Consumer Unit Fig 11.17 -->
+        <g id="gHome" style="display:none">
+          <rect x="20" y="18" width="600" height="198" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="320" y="42" text-anchor="middle" font-size="14" fill="#713f12" font-weight="700">চিত্র ১১.১৭: বাসাবাড়ির নিরাপদ কনজিউমার ইউনিট (220 V AC)</text>
+          <!-- 3 Breakers -->
+          <rect x="44" y="60" width="168" height="86" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="128" y="84" text-anchor="middle" font-size="15" fill="#1e3a8a" font-weight="700">⚡ 5 A ব্রেকার</text>
+          <text x="128" y="108" text-anchor="middle" font-size="12.5" fill="#1e40af">লাইট ও ফ্যান সার্কিট</text>
+          <text x="128" y="130" text-anchor="middle" font-size="11.5" fill="#3b82f6">(সমান্তরাল সংযোগ)</text>
+
+          <rect x="236" y="60" width="168" height="86" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="320" y="84" text-anchor="middle" font-size="15" fill="#9a3412" font-weight="700">🔥 15 A ব্রেকার</text>
+          <text x="320" y="108" text-anchor="middle" font-size="12.5" fill="#c2410c">বৈদ্যুতিক চুলা / কুকার</text>
+          <text x="320" y="130" text-anchor="middle" font-size="11.5" fill="#ea580c">(আলাদা লাইন)</text>
+
+          <rect x="428" y="60" width="168" height="86" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="512" y="84" text-anchor="middle" font-size="15" fill="#065f46" font-weight="700">🔌 30 A ব্রেকার</text>
+          <text x="512" y="108" text-anchor="middle" font-size="12.5" fill="#047857">প্লাগ পয়েন্ট (রিং সার্কিট)</text>
+          <text x="512" y="130" text-anchor="middle" font-size="11.5" fill="#10b981">(সবুজ আর্থিং তারসহ!)</text>
+
+          <text x="320" y="176" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="700">⚠️ সতর্কতা: হৃদপিণ্ডে মাত্র 10 mA গেলেই মৃত্যু হতে পারে! ভেজা চামড়ায় রোধ ১০০০ গুণ কমে যায়!</text>
+          <text x="320" y="200" text-anchor="middle" font-size="12.5" fill="#334155" font-weight="700">তারের রং: লাল = লাইভ (Live) · নীল = নিউট্রাল (Neutral) · সবুজ = আর্থ/ভূমি (Ground)</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="gridCtrl">
+        <div class="ctrl-box">
+          <label><span>সঞ্চালন ভোল্টেজ গুণক (n)</span><span id="lblMult">1×</span></label>
+          <input id="slMult" type="range" min="1" max="10" step="1" value="1">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">ভোল্টেজ বৃদ্ধি</div><div class="v" id="roMult">1×</div></div>
+        <div class="ro"><div class="k">তারে কারেন্ট I</div><div class="v" id="roCur">100.0%</div></div>
+        <div class="ro"><div class="k">তাপক্ষয় (I²R)</div><div class="v" id="roLoss">100.0%</div></div>
+        <div class="ro"><div class="k">সাশ্রয় গুণক</div><div class="v" id="roSave">1× কম</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🛡️</div>
+      <div class="coach-txt">
+        <b>বাসাবাড়িতে বিদ্যুৎ নিরাপত্তার ৩টি সোনার নিয়ম (পৃ. ৩২১–৩২৪):</b><br>
+        (১) খোলা তারে প্লাস্টিক আবরণ রাখো—শর্ট সার্কিট হলে বিশাল কারেন্টে আগুন ধরে যেতে পারে!<br>
+        (২) ঢিলা সংযোগে বাড়তি রোধ তৈরি হয়ে <span class="m">I²R</span> তাপে প্লাগ গলে আগুন লাগে—তাই শক্ত সংযোগ দাও!<br>
+        (৩) শুকনো চামড়ার রোধ <span class="m">~100,000 Ω</span>, কিন্তু ভেজা হাত-পায়ে তা <b>হাজার গুণ কমে</b> যায়—তাই কখনোই ভেজা হাতে সুইচ ধরবে না!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "ভোল্ট বাড়ালে ১০ গুণ, কারেন্ট কমে ১০ গুণ, তাপক্ষয় I²R কমে একশো গুণ! ৫ অ্যাম্পিয়ার লাইট-ফ্যানে, ১৫ চুলায়, ৩০ প্লাগে—সবুজ আর্থিং বাঁচায় প্রাণ বিপদের আগে!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 তড়িতের সিস্টেম লস কী? (সংক্ষিপ্ত প্রশ্ন ৪, পৃ. ৩২৮)</div>
+        <div class="flip-a">বিদ্যুৎকেন্দ্র থেকে গ্রাহক পর্যন্ত সরবরাহের সময় তারের রোধের কারণে তাপ হিসেবে শক্তির অপচয়, ত্রুটিপূর্ণ মিটার ও অবৈধ সংযোগের ফলে যে বিদ্যুৎ নষ্ট হয় তাকে সিস্টেম লস বলে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 হৃদপিণ্ডের ভেতর দিয়ে কতটুকু কারেন্ট গেলে মৃত্যু হতে পারে? (পৃ. ৩২১)</div>
+        <div class="flip-a">মাত্র <b><span class="m">10 mA</span> (<span class="m">0.01 A</span>)</b> বিদ্যুৎ সরাসরি হৃদপিণ্ডের ভেতর দিয়ে প্রবাহিত হলেই মানুষ মারা যেতে পারে!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: বাসার সার্কিট ব্রেকার ও তারের রং মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ সঞ্চালন তাপক্ষয় ও নিরাপত্তার অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৪ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভোল্টেজ বাড়ানো-কমানোর জাদুঘর — ট্রান্সফর্মার (অধ্যায় ১২)!</summary>
+      <div class="bridge-body">
+        <p>পাওয়ার প্ল্যান্টে ভোল্টেজ কীভাবে লক্ষ ভোল্ট বাড়ানো হয় আর বাসার সামনে এনে আবার <span class="m">220 V</span> করা হয়? পরের অধ্যায় ১২ (বিদ্যুতের চৌম্বক ক্রিয়া)-এ তুমি <b>আরোহী ও অবরোহী ট্রান্সফর্মার</b> দিয়ে এর জাদু শিখবে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: ভেজা মেঝেতে খালি পায়ে দাঁড়িয়ে বৈদ্যুতিক সুইচ ধরা এত ভয়ংকর বিপজ্জনক কেন (ও'মের সূত্র দিয়ে বোঝাও)?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'উচ্চ ভোল্টেজ, সিস্টেম লস ও নিরাপত্তা',
+  tag: 'পদার্থবিজ্ঞান ১১ · পাঠ ৪',
+  color: '#ca8a04',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb4');
+    if (btn.dataset.p === '100') {
+      L.good();
+      fb.textContent = '🎉 শতভাগ নিখুঁত! ভোল্টেজ ১০ গুণ বাড়ালে কারেন্ট ১০ গুণ কমে, তাই I²R তাপক্ষয় 10² = ১০০ গুণ কমে যায়!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মনে রেখো তাপক্ষয় = I²R! কারেন্ট ১/১০ হলে তার বর্গ (1/10)² = 1/100 ⇒ ঠিক ১০০ গুণ কমে যায়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'ভোল্টেজ গুণক 5× করে তাপক্ষয় 4.0% (২৫ গুণ কম) হতে দেখো',
+  'ভোল্টেজ গুণক 10× করে তাপক্ষয় মাত্র 1.0% (১০০ গুণ কম!) হতে দেখো',
+  'বাসার বর্তনী (চিত্র ১১.১৭) মোড খুলে 5 A, 15 A, 30 A সার্কিট ব্রেকার দেখো'
+], 'l4-mission', 'অসাধারণ! উচ্চ ভোল্টেজ সঞ্চালন আর বাসার বৈদ্যুতিক নিরাপত্তা তোমার আয়ত্তে!');
+
+const slMult = document.getElementById('slMult');
+
+function updateGrid() {
+  const n = parseInt(slMult.value, 10);
+  const curPct = 100 / n;
+  const lossPct = 100 / (n * n);
+  document.getElementById('lblMult').textContent = n + '×';
+  document.getElementById('roMult').textContent = n + '×';
+  document.getElementById('roCur').textContent = curPct.toFixed(1) + '%';
+  document.getElementById('roLoss').textContent = lossPct.toFixed(1) + '%';
+  document.getElementById('roSave').textContent = (n * n) + '× কম';
+
+  const wireCol = n >= 8 ? '#059669' : (n >= 4 ? '#f59e0b' : '#dc2626');
+  document.getElementById('gridWire').setAttribute('stroke', wireCol);
+  document.getElementById('gridHeat').setAttribute('fill', wireCol);
+  document.getElementById('gridHeat').textContent = `🔥 তারে তাপক্ষয় (I²R) = ${lossPct.toFixed(1)}% (${n * n} গুণ কম!)`;
+  document.getElementById('gridCur').textContent = `সঞ্চালন ভোল্টেজ = ${n}× · তারে কারেন্ট I = ${curPct.toFixed(1)}%`;
+
+  if (n >= 5) mission.done(0);
+  if (n === 10) mission.done(1);
+}
+
+document.getElementById('btnGrid').addEventListener('click', () => {
+  document.getElementById('btnGrid').classList.add('on');
+  document.getElementById('btnHome').classList.remove('on');
+  document.getElementById('gGrid').style.display = '';
+  document.getElementById('gHome').style.display = 'none';
+  document.getElementById('gridCtrl').style.display = '';
+  L.pop();
+});
+document.getElementById('btnHome').addEventListener('click', () => {
+  document.getElementById('btnHome').classList.add('on');
+  document.getElementById('btnGrid').classList.remove('on');
+  document.getElementById('gGrid').style.display = 'none';
+  document.getElementById('gHome').style.display = '';
+  document.getElementById('gridCtrl').style.display = 'none';
+  mission.done(2);
+  L.pop();
+});
+slMult.addEventListener('input', updateGrid);
+updateGrid();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['5 A সার্কিট ব্রেকার', 'বাসার লাইট ও ফ্যান সার্কিট'],
+  ['15 A সার্কিট ব্রেকার', 'বৈদ্যুতিক চুলা / কুকার লাইন'],
+  ['30 A সার্কিট ব্রেকার', 'প্লাগ পয়েন্ট (রিং সার্কিট)'],
+  ['লাল তার (Live) · নীল (Neutral)', 'মূল বিদ্যুৎ সরবরাহ ও ফেরত পথ'],
+  ['সবুজ তার (Ground / Earth)', 'নিরাপত্তার জন্য অতিরিক্ত চার্জ মাটিতে পাঠায়']
+], 'l4-match', 'বাসার কনজিউমার ইউনিট (চিত্র ১১.১৭) পুরোপুরি চিনে ফেলেছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'সঞ্চালন ভোল্টেজ ৫ গুণ বাড়ালে তারে তাপ হিসেবে শক্তি অপচয় (I²R) কত গুণ কমে যাবে?',
+    ans: 25,
+    hint: 'I ১/৫ হলে I² = 1/25 ⇒ ২৫ গুণ কমে যাবে!'
+  },
+  {
+    q: '2 Ω রোধের একটি তার দিয়ে 5 A কারেন্ট গেলে প্রতি সেকেন্ডে কত ওয়াট (W) তাপক্ষয় হবে? (I²R)',
+    ans: 50,
+    hint: 'P_loss = I²R = 5² × 2 = 25 × 2 = 50 W!'
+  },
+  {
+    q: 'আমাদের দেশে বাসাবাড়িতে সরবরাহকৃত AC বিদ্যুতের ভোল্টেজ কত ভোল্ট?',
+    ans: 220,
+    hint: 'বাংলাদেশে বাসাবাড়িতে 220 V (AC) বিদ্যুৎ সরবরাহ করা হয়!'
+  }
+], 'solve', 'সঞ্চালন তাপক্ষয়ের সব অঙ্ক নির্ভুল হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'দূর-দূরান্তে বিদ্যুৎ পাঠাতে উচ্চ ভোল্টেজ ব্যবহারের মূল উদ্দেশ্য কী?',
+    ['তড়িৎপ্রবাহ কমিয়ে তারে তাপক্ষয় (I²R) অনেক কমিয়ে আনা', 'বাল্ব বেশি গরম করা', 'তারের রোধ বাড়ানো', 'বিদ্যুতের বিল বাড়ানো'],
+    'ভোল্টেজ বাড়ালে সমান ক্ষমতার জন্য কারেন্ট কমে, ফলে I²R তাপক্ষয় অনেক কমে যায়!',
+    'তাপ হিসেবে শক্তি অপচয়ের সূত্র I²R!'
+  ],
+  [
+    'চিত্র ১১.১৭-এ বাসার লাইট ও ফ্যানে কত অ্যাম্পিয়ারের সার্কিট ব্রেকার যুক্ত করা হয়েছে?',
+    ['5 A', '15 A', '30 A', '100 A'],
+    'লাইট ও ফ্যানে 5 A, বৈদ্যুতিক চুলায় 15 A এবং প্লাগ পয়েন্টে 30 A সার্কিট ব্রেকার ব্যবহৃত হয়!',
+    'তিনটি মানের (5 A, 15 A, 30 A) মধ্যে সবচেয়ে ছোটটি কোন লাইনে?'
+  ],
+  [
+    'শুকনো অবস্থার তুলনায় ভেজা অবস্থায় মানুষের চামড়ার রোধ কেমন হয়?',
+    ['প্রায় হাজার গুণ কমে যায়', 'হাজার গুণ বেড়ে যায়', 'অপরিবর্তিত থাকে', 'অসীম হয়ে যায়'],
+    'পানি বিদ্যুৎপরিবাহী হওয়ায় ভেজা চামড়ার রোধ হাজার গুণ কমে যায় এবং শক লাগার ঝুঁকি বহুগুণ বাড়ে!',
+    'পানি কি পরিবাহী নাকি অপরিবাহী?'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l4-teach', 'চমৎকার ব্যাখ্যা! ভেজা চামড়ার রোধ হাজার গুণ কমে যাওয়ায় I = V/R অনুযায়ী 220 V লাইন থেকে শরীরের ভেতর দিয়ে 10 mA-এর অনেক বেশি প্রাণঘাতী কারেন্ট ঢুকে যেতে পারে!');
+});
+</script>
+</body>
+</html>
