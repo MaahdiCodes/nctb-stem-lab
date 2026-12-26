@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: পলিমার ও পলিমারকরণ — বিজ্ঞান অধ্যায় ৬</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #7c3aed; --accent-soft: #ede9fe; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 1.5px solid #c4b5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #5b21b6; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #c4b5fd; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; transition: all .15s ease; }
+  .pred-btn:hover { border-color: #7c3aed; background: #f5f3ff; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ede9fe; border-color: #7c3aed; color: #4c1d95; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .tab-btn { padding: 8px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .tab-btn.on, .tab-btn.on:hover:not(:disabled) { background: #ede9fe; border-color: #7c3aed; color: #4c1d95; }
+  .cat-btn { padding: 8px 14px; border-radius: 12px; border: 1.5px solid #a7f3d0; background: #ecfdf5; color: #065f46; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .cat-btn.on, .cat-btn.on:hover:not(:disabled) { background: #d1fae5; border-color: #059669; color: #064e3b; }
+  .mn { background: #faf5ff; border: 1.5px dashed #a855f7; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #6b21a8; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+  .flip:hover { border-color: #7c3aed; transform: translateY(-2px); }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #4c1d95; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .formula-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; margin: 10px 0; font-family: 'Fredoka', 'Noto Sans Bengali', sans-serif; text-align: center; font-size: 16.5px; color: #1e293b; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+  .r-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; text-align: center; }
+  .r-pill small { display: block; color: #64748b; font-size: 12px; }
+  .r-pill b { font: 700 15px 'Hind Siliguri', sans-serif; color: #4c1d95; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>🔗 ১. শিকলের রহস্য: ছোট অণু মিলে বিশাল পলিমার!</h2>
+    <div class="coach">
+      <span class="coach-ico">🧪</span>
+      <div><b>কোচের প্রশ্ন:</b> পলিথিনের ব্যাগ, মেলামাইনের থালা, বৈদ্যুতিক সুইচ বোর্ড, সুতি কাপড়, এমনকি তোমার পেন্সিলের রাবার — সবকিছুই কিন্তু <b>পলিমার</b>! ভাবো তো, এগুলো তৈরি হয় কীভাবে?</div>
+    </div>
+
+    <div id="predBox1" class="card">
+      <p><b>আগে অনুমান করো:</b> বৈদ্যুতিক সুইচ বোর্ডের <b>ব্যাকেলাইট</b> কি একটিমাত্র মনোমার থেকে তৈরি, নাকি একাধিক ভিন্ন মনোমার জোড়া লেগেও পলিমার তৈরি হতে পারে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="one">সব পলিমার কেবল ১টি মনোমার দিয়েই তৈরি হয়</button>
+        <button class="pred-btn" data-p="two">না! ১টি অথবা একাধিক ভিন্ন মনোমার মিলেও পলিমার হয়</button>
+      </div>
+      <div id="predOut1" style="margin-top:10px;font-weight:600;color:#4c1d95"></div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 গ্রিক শব্দের জাদু মনে রাখো</h4>
+      <p style="margin:0"><b>Polymer</b> এসেছে দুটি গ্রিক শব্দ থেকে — <b>Poly (পলি) = অনেক (Many)</b> এবং <b>Meros (মেরোস) = অংশ (Part)</b>। অর্থাৎ অনেকগুলো ছোট অণু (<b>মনোমার / Monomer</b>) পরপর শিকলের মতো যুক্ত হয়ে তৈরি বড় অণুই <b>পলিমার</b>!</p>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Polymer Chain & Reactor Lab -->
+  <section>
+    <h2>⚙️ ২. ইন্টারঅ্যাকটিভ পলিমার চেইন ও পলিথিন রিয়্যাক্টর ল্যাব</h2>
+    <p>পলিমার বেছে নাও, মনোমার যুক্ত করে <b>ডাইমার (২) → ট্রাইমার (৩) → পলিমার (n)</b> বানাও, আর পলিথিন তৈরির পুরনো বনাম আধুনিক প্রভাবক পরীক্ষা করো!</p>
+
+    <div class="lab-controls" id="polyTabs">
+      <button class="tab-btn on" data-poly="pe">🛍️ পলিথিন (১ মনোমার)</button>
+      <button class="tab-btn" data-poly="pvc">🚰 পিভিসি পাইপ (১ মনোমার)</button>
+      <button class="tab-btn" data-poly="bakelite">🔌 ব্যাকেলাইট (২ মনোমার)</button>
+      <button class="tab-btn" data-poly="melamine">🍽️ মেলামাইন রেজিন (২ মনোমার)</button>
+    </div>
+
+    <div class="lab-controls">
+      <button class="btn" id="btnAddMono">➕ মনোমার যুক্ত করো</button>
+      <button class="btn ghost" id="btnResetMono">↺ রিসেট (১টি মনোমার)</button>
+      <button class="cat-btn on" id="btnCatO2">🔥 O₂ প্রভাবক (১০০০–১২০০ atm, ২০০°C)</button>
+      <button class="cat-btn" id="btnCatTi">⚡ TiCl₃ প্রভাবক (বায়ুমণ্ডলীয় চাপ!)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="polySvg" viewBox="0 0 680 250" width="100%" aria-label="পলিমারকরণ ল্যাব">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f5f3ff"/>
+            <stop offset="100%" stop-color="#eef2ff"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="680" height="250" rx="18" fill="url(#bgGrad)" stroke="#c4b5fd" stroke-width="2"/>
+        <!-- Reactor Header -->
+        <rect x="18" y="14" width="644" height="38" rx="10" fill="#ffffff" stroke="#ddd6fe"/>
+        <text id="svgTitle" x="340" y="38" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="15.5" fill="#4c1d95">পলিথিন রিয়্যাক্টর: n (CH₂=CH₂) → [—CH₂—CH₂—]ₙ</text>
+        <!-- Chain Zone -->
+        <g id="chainLinks"></g>
+        <g id="chainNodes"></g>
+        <g id="sparkLayer"></g>
+        <!-- Stage Badge -->
+        <rect x="200" y="192" width="280" height="40" rx="12" fill="#4c1d95"/>
+        <text id="stageBadge" x="340" y="217" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="15" fill="#fef08a">অবস্থা: ১টি মনোমার (Monomer)</text>
+      </svg>
+    </div>
+
+    <div class="readout">
+      <div class="r-pill"><small>মনোমার সংখ্যা</small><b id="rdCount">১টি</b></div>
+      <div class="r-pill"><small>উৎপন্ন যৌগের নাম</small><b id="rdStage">মনোমার</b></div>
+      <div class="r-pill"><small>প্রয়োজনীয় মনোমার</small><b id="rdMonos">ইথিলিন (CH₂=CH₂)</b></div>
+      <div class="r-pill"><small>ব্যবহার</small><b id="rdUse">পলিথিনের ব্যাগ</b></div>
+    </div>
+
+    <div id="catNote" class="formula-box">
+      <b>পলিথিন বিক্রিয়া (পুরনো উচ্চচাপ পদ্ধতি):</b> n (CH₂ = CH₂) —[১০০০–১২০০ atm, ২০০°C, O₂ প্রভাবক]→ [—CH₂—CH₂—]ₙ (n = ৬০০–১০০০)
+    </div>
+
+    <div id="mission1"></div>
+  </section>
+
+  <!-- Section 3: Rules, Flip Cards & Natural vs Synthetic Sort -->
+  <section>
+    <h2>📋 ৩. প্রাকৃতিক বনাম কৃত্রিম পলিমার ছাঁকনি খেলা</h2>
+    <div class="coach">
+      <span class="coach-ico">🌿</span>
+      <div><b>মনে রাখার কৌশল:</b> যা প্রকৃতিতে সরাসরি পাওয়া যায় তা <b>প্রাকৃতিক পলিমার</b> (পাট, সিল্ক, সুতি কাপড়, রাবার)। আর যা শিল্পকারখানায় রাসায়নিক বিক্রিয়ায় বানাতে হয় তা <b>কৃত্রিম পলিমার</b> (পলিথিন, পিভিসি, ব্যাকেলাইট, মেলামাইন রেজিন)!</div>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ ডাইমার, ট্রাইমার আর পলিমারের পার্থক্য কী?</b>
+        <div class="ans">২টি মনোমার যুক্ত হলে <b>ডাইমার (মনোমার)₂</b>, ৩টি মনোমার যুক্ত হলে <b>ট্রাইমার (মনোমার)₃</b>, আর ৩টির অধিক (n সংখ্যক) মনোমার যুক্ত হলে <b>পলিমার (মনোমার)ₙ</b>!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ আজকাল O₂ প্রভাবকের বদলে TiCl₃ কেন বেশি জনপ্রিয়?</b>
+        <div class="ans">O₂ প্রভাবকে <b>১০০০–১২০০ বায়ুমণ্ডলীয় উচ্চচাপ</b> ও ২০০°C তাপমাত্রা লাগে, যা ব্যয়বহুল ও লাভজনক নয়। কিন্তু <b>টাইটেনিয়াম ট্রাইক্লোরাইড (TiCl₃)</b> প্রভাবক ব্যবহার করলে সাধারণ <b>বায়ুমণ্ডলীয় চাপেই</b> পলিথিন তৈরি হয়!</div>
+      </div>
+    </div>
+
+    <h3>🎮 বাছাই করো: প্রাকৃতিক পলিমার নাকি কৃত্রিম পলিমার?</h3>
+    <div id="sortBox1"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox1"></div>
+    <div id="quizBox1" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Feynman Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সংযোজন বনাম ঘনীভবন পলিমারকরণ (HDPE vs LDPE)</summary>
+      <div class="bridge-body">
+        <p>উচ্চতর রসায়নে পলিমারকরণকে দুই ভাগে ভাগ করা হয়: <b>সংযোজন (Addition) পলিমারকরণ</b> — যেমন ইথিলিন থেকে পলিথিন বা ভিনাইল ক্লোরাইড থেকে পিভিসি, যেখানে কোনো উপজাত বের হয় না। আর <b>ঘনীভবন (Condensation) পলিমারকরণ</b> — যেমন ফেনল + ফরমালডিহাইড → ব্যাকেলাইট, যেখানে ছোট অণু (যেমন H₂O) অপসারিত হয়।</p>
+        <p>তুমি যে <b>TiCl₃</b> প্রভাবকের কথা পড়লে, এর পেছনে রয়েছেন নোবেলজয়ী বিজ্ঞানী <b>জিগলার-নাটা (Ziegler-Natta)</b>! এই প্রভাবক দিয়ে সাধারণ চাপেই অত্যন্ত শক্তিশালী উচ্চ-ঘনত্বের পলিথিন (<b>HDPE</b>) তৈরি করা হয়।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক: বন্ধুকে ৩০ সেকেন্ডে বোঝাও!</h3>
+      <p>ধরো তোমার ছোট ভাই জিজ্ঞেস করল: <i>“একই নামের শেষে ‘মার’ কেন থাকে — মনোমার, ডাইমার, ট্রাইমার, পলিমার?”</i> তুমি তাকে পুঁতির মালার উদাহরণ দিয়ে কীভাবে বোঝাবে, আর ব্যাকেলাইট কেন ২টি ভিন্ন পুঁতি দিয়ে তৈরি তা মনে মনে গুছিয়ে বলো।</p>
+      <button class="btn" id="teachBtn1">✅ হ্যাঁ, আমি নিজে সহজ ভাষায় বুঝিয়ে বলতে পারছি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পলিমার ও পলিমারকরণ',
+  tag: 'অধ্যায় ৬ · পাঠ ১',
+  color: '#7c3aed',
+  maxStars: 5,
+  next: 'lesson-02-fibers-spinning.html'
+});
+
+// Prediction
+const predBtns = document.querySelectorAll('#predBox1 .pred-btn');
+predBtns.forEach(btn => btn.addEventListener('click', () => {
+  predBtns.forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut1');
+  if (btn.dataset.p === 'two') {
+    L.good();
+    out.textContent = '🌟 একদম ঠিক! পলিথিন বা পিভিসি ১টি মনোমার থেকে হলেও ব্যাকেলাইট (ফেনল + ফরমালডিহাইড) এবং মেলামাইন রেজিন (মেলামাইন + ফরমালডিহাইড) ২টি ভিন্ন মনোমার থেকে তৈরি হয়।';
+  } else {
+    L.pop();
+    out.textContent = '💡 দারুণ অনুমান, তবে চমক আছে! সব সময় ১টি মনোমার থেকেই পলিমার হয় না — ব্যাকেলাইট তৈরি হয় ফেনল ও ফরমালডিহাইড নামের ২টি ভিন্ন মনোমার থেকে। নিচের ল্যাবে দেখো!';
+  }
+}));
+
+// Flip cards
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+// Interactive Polymer Lab
+const POLYS = {
+  pe: {
+    name: 'পলিথিন',
+    formula: 'পলিথিন রিয়্যাক্টর: n (CH₂=CH₂) → [—CH₂—CH₂—]ₙ',
+    monos: 'ইথিলিন (CH₂=CH₂)',
+    use: 'পলিথিনের ব্যাগ ও মোড়ক',
+    units: [{ lbl: 'ইথিলিন', col: '#7c3aed' }]
+  },
+  pvc: {
+    name: 'পিভিসি (PVC)',
+    formula: 'পিভিসি রিয়্যাক্টর: n (ভিনাইল ক্লোরাইড) → (পিভিসি)ₙ',
+    monos: 'ভিনাইল ক্লোরাইড',
+    use: 'পানির পিভিসি পাইপ ও তারের আবরণ',
+    units: [{ lbl: 'ভিনাইল Cl', col: '#0284c7' }]
+  },
+  bakelite: {
+    name: 'ব্যাকেলাইট',
+    formula: 'ব্যাকেলাইট রিয়্যাক্টর: ফেনল + ফরমালডিহাইড → ব্যাকেলাইট',
+    monos: 'ফেনল + ফরমালডিহাইড (২টি)',
+    use: 'বৈদ্যুতিক সুইচ বোর্ড ও সকেট',
+    units: [{ lbl: 'ফেনল', col: '#dc2626' }, { lbl: 'ফরমালডি.', col: '#ea580c' }]
+  },
+  melamine: {
+    name: 'মেলামাইন রেজিন',
+    formula: 'মেলামাইন রিয়্যাক্টর: মেলামাইন + ফরমালডিহাইড → মেলামাইন রেজিন',
+    monos: 'মেলামাইন + ফরমালডিহাইড (২টি)',
+    use: 'মেলামাইনের থালা-বাসন',
+    units: [{ lbl: 'মেলামাইন', col: '#059669' }, { lbl: 'ফরমালডি.', col: '#0d9488' }]
+  }
+};
+
+let curPoly = 'pe';
+let monoCount = 1;
+let curCat = 'o2';
+const m1 = L.mission(document.getElementById('mission1'), [
+  'ল্যাবে মনোমার যুক্ত করে ডাইমার → ট্রাইমার → পলিমার (৪+) বানাও',
+  'TiCl₃ আধুনিক প্রভাবক বাটন চেপে বায়ুমণ্ডলীয় চাপের সুবিধা দেখো',
+  'ব্যাকেলাইট বা মেলামাইন বেছে ২টি ভিন্ন মনোমারের শিকল দেখো'
+], 'l1-lab', 'ল্যাব এক্সপ্লোরার');
+
+function renderChain() {
+  const p = POLYS[curPoly];
+  document.getElementById('svgTitle').textContent = p.formula;
+  document.getElementById('rdCount').textContent = L.BN(monoCount) + 'টি';
+  document.getElementById('rdMonos').textContent = p.monos;
+  document.getElementById('rdUse').textContent = p.use;
+
+  let stage = 'মনোমার (Monomer)';
+  if (monoCount === 2) stage = 'ডাইমার (Dimer) — (মনোমার)₂';
+  else if (monoCount === 3) stage = 'ট্রাইমার (Trimer) — (মনোমার)₃';
+  else if (monoCount >= 4) stage = `পলিমার (${p.name}) — (মনোমার)ₙ`;
+  document.getElementById('rdStage').textContent = stage.split('—')[0].trim();
+  document.getElementById('stageBadge').textContent = 'অবস্থা: ' + stage;
+
+  const linksG = document.getElementById('chainLinks');
+  const nodesG = document.getElementById('chainNodes');
+  linksG.innerHTML = '';
+  nodesG.innerHTML = '';
+
+  const gap = Math.min(96, 560 / Math.max(monoCount, 1));
+  const startX = 340 - ((monoCount - 1) * gap) / 2;
+  const cy = 122;
+
+  for (let i = 0; i < monoCount; i++) {
+    const cx = startX + i * gap;
+    const u = p.units[i % p.units.length];
+    if (i > 0) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', cx - gap + 28);
+      line.setAttribute('y1', cy);
+      line.setAttribute('x2', cx - 28);
+      line.setAttribute('y2', cy);
+      line.setAttribute('stroke', '#4c1d95');
+      line.setAttribute('stroke-width', '5');
+      line.setAttribute('stroke-linecap', 'round');
+      linksG.appendChild(line);
+    }
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 30);
+    c.setAttribute('fill', u.col); c.setAttribute('stroke', '#ffffff'); c.setAttribute('stroke-width', '3');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', cx); t.setAttribute('y', cy + 4);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('font-family', 'Hind Siliguri, sans-serif');
+    t.setAttribute('font-weight', '700');
+    t.setAttribute('font-size', '11.5');
+    t.setAttribute('fill', '#ffffff');
+    t.textContent = u.lbl;
+    g.appendChild(c); g.appendChild(t);
+    nodesG.appendChild(g);
+  }
+  if (monoCount >= 4) {
+    M.spark(document.getElementById('sparkLayer'), startX + (monoCount - 1) * gap, cy, { color: '#7c3aed' });
+    m1.hit(0);
+  }
+  if (curPoly === 'bakelite' || curPoly === 'melamine') m1.hit(2);
+}
+
+document.querySelectorAll('#polyTabs .tab-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#polyTabs .tab-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    curPoly = b.dataset.poly;
+    monoCount = Math.max(monoCount, 2);
+    L.pop();
+    renderChain();
+  });
+});
+
+document.getElementById('btnAddMono').addEventListener('click', () => {
+  if (monoCount < 6) { monoCount++; L.good(); } else { L.pop(); }
+  renderChain();
+});
+document.getElementById('btnResetMono').addEventListener('click', () => {
+  monoCount = 1; L.pop(); renderChain();
+});
+
+document.getElementById('btnCatO2').addEventListener('click', () => {
+  curCat = 'o2';
+  document.getElementById('btnCatO2').classList.add('on');
+  document.getElementById('btnCatTi').classList.remove('on');
+  document.getElementById('catNote').innerHTML = '<b>পলিথিন বিক্রিয়া (পুরনো উচ্চচাপ পদ্ধতি):</b> n (CH₂ = CH₂) —[১০০০–১২০০ atm, ২০০°C, O₂ প্রভাবক]→ [—CH₂—CH₂—]ₙ (ব্যয়বহুল, তাই এখন কম জনপ্রিয়)';
+  L.pop();
+});
+document.getElementById('btnCatTi').addEventListener('click', () => {
+  curCat = 'ti';
+  document.getElementById('btnCatTi').classList.add('on');
+  document.getElementById('btnCatO2').classList.remove('on');
+  document.getElementById('catNote').innerHTML = '<b>পলিথিন বিক্রিয়া (আধুনিক সাশ্রয়ী পদ্ধতি):</b> n (CH₂ = CH₂) —[<b>TiCl₃ (টাইটেনিয়াম ট্রাইক্লোরাইড) প্রভাবক</b>, সাধারণ বায়ুমণ্ডলীয় চাপ!]→ পলিথিন ✅';
+  L.good();
+  m1.hit(1);
+});
+
+renderChain();
+
+// Sort Game
+L.sort(document.getElementById('sortBox1'), {
+  buckets: [
+    { id: 'nat', label: '🌿 প্রাকৃতিক পলিমার' },
+    { id: 'syn', label: '🏭 কৃত্রিম পলিমার' }
+  ],
+  items: [
+    { text: 'পাট ও সুতি কাপড়', bucket: 'nat' },
+    { text: 'সিল্ক ও প্রাকৃতিক রাবার', bucket: 'nat' },
+    { text: 'পলিথিন ও পিভিসি পাইপ', bucket: 'syn' },
+    { text: 'ব্যাকেলাইট ও মেলামাইন রেজিন', bucket: 'syn' }
+  ]
+}, 'l1-sort', 'প্রাকৃতিক ও কৃত্রিম বাছাই');
+
+// Solve
+L.solve(document.getElementById('solveBox1'), [
+  {
+    q: '১) পুরনো পদ্ধতিতে ইথিলিন থেকে পলিথিন তৈরিতে কত °C তাপমাত্রা লাগে? (শুধু সংখ্যা লেখো)',
+    ans: 200,
+    unit: '°C',
+    hint: '১০০০–১২০০ বায়ুমণ্ডলীয় চাপের সাথে ২০০°C তাপমাত্রা লাগে!'
+  },
+  {
+    q: '২) ৩টি মনোমার একসাথে যুক্ত হয়ে যে যৌগ গঠন করে, তার সংখ্যা (মনোমার)ₙ-এ n-এর মান কত?',
+    ans: 3,
+    hint: 'ডাইমারে ২টি, আর ট্রাইমারে কয়টি মনোমার থাকে?'
+  }
+], 'l1-solve', 'পলিমার হিসাব');
+
+// Quiz
+L.quiz(document.getElementById('quizBox1'), [
+  [
+    'পিভিসি (PVC) পাইপ কোন মনোমার থেকে তৈরি হয়?',
+    ['ভিনাইল ক্লোরাইড', 'ইথিলিন', 'ফেনল ও ফরমালডিহাইড', 'মেলামাইন'],
+    'ভিনাইল ক্লোরাইড নামের মনোমার থেকে পিভিসি (Poly Vinyl Chloride) পলিমার তৈরি হয়।',
+    'PVC-এর V এবং C দিয়ে কোন মনোমারের নাম শুরু হয় ভাবো!'
+  ],
+  [
+    'বৈদ্যুতিক সুইচ বোর্ডে ব্যবহৃত ব্যাকেলাইট কোন দুটি মনোমার থেকে তৈরি?',
+    ['ফেনল ও ফরমালডিহাইড', 'মেলামাইন ও ফরমালডিহাইড', 'ইথিলিন ও অক্সিজেন', 'ভিনাইল ক্লোরাইড ও ইথিলিন'],
+    'ব্যাকেলাইট তৈরি হয় ফেনল এবং ফরমালডিহাইড নামের দুটি ভিন্ন মনোমারের পলিমারকরণে।',
+    'থালা-বাসনে মেলামাইন + ফরমালডিহাইড, আর সুইচ বোর্ডের ব্যাকেলাইটে ফরমালডিহাইডের সঙ্গী ফেনল!'
+  ],
+  [
+    'বর্তমানে বায়ুমণ্ডলীয় চাপেই পলিথিন তৈরিতে কোন প্রভাবক ব্যবহার করা হয়?',
+    ['টাইটেনিয়াম ট্রাইক্লোরাইড (TiCl₃)', 'অক্সিজেন (O₂)', 'সালফিউরিক এসিড', 'নাইট্রোজেন (N₂)'],
+    'TiCl₃ প্রভাবক ব্যবহার করলে ১০০০–১২০০ atm উচ্চচাপের দরকার হয় না, সাধারণ বায়ুমণ্ডলীয় চাপেই পলিথিন তৈরি হয়।',
+    'পুরনো পদ্ধতিতে O₂ লাগতো, আধুনিক পদ্ধতিতে টাইটেনিয়ামের একটি ক্লোরাইড লবণ ব্যবহৃত হয়।'
+  ]
+], 'l1-quiz', 'পলিমার কুইজ');
+
+// Teach-back
+document.getElementById('teachBtn1').addEventListener('click', () => {
+  L.win('l1-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('দারুণ! তুমি পলিমারকরণ সহজ ভাষায় বোঝাতে পেরেছ।');
+});
+</script>
+</body>
+</html>
