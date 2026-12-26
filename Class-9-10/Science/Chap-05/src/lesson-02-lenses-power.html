@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: উত্তল-অবতল লেন্স ও ক্ষমতা (P = 1/f) ল্যাব — বিজ্ঞান অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #78350f; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #d97706; background: #fef3c7; color: #78350f; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #78350f; }
+  .ln-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .ln-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #fcd34d; background: #fff; color: #78350f; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .ln-btn.on, .ln-btn.on:hover:not(:disabled) { background: #d97706; border-color: #d97706; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fde68a; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #78350f; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fcd34d; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🔎 উত্তল ও অবতল লেন্স এবং লেন্সের ক্ষমতা (`P = 1/f`)</h2>
+    <div class="coach">
+      <div class="coach-av">👓</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> দুটি গোলীয় পৃষ্ঠ দিয়ে সীমাবদ্ধ স্বচ্ছ প্রতিসারক মাধ্যমকে <strong>লেন্স (Lens)</strong> বলে (কাচ, কোয়ার্টজ বা প্লাস্টিক দিয়ে তৈরি)। <strong>উত্তল (অভিসারী) লেন্সের</strong> মধ্যভাগ মোটা ও প্রান্ত সরু—এটি সমান্তরাল রশ্মিগুচ্ছকে একটি বিন্দুতে (ফোকাস <code>F</code>) মিলিত করে এবং এর ক্ষমতা <strong>ধনাত্মক (+)</strong>! আর <strong>অবতল (অপসারী) লেন্সের</strong> মধ্যভাগ সরু ও প্রান্ত মোটা—এটি রশ্মি ছড়িয়ে দেয় এবং এর ক্ষমতা <strong>ঋণাত্মক (−)</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">একটি উত্তল লেন্সের ফোকাস দূরত্ব <strong>২ মিটার</strong> হলে লেন্সটির ক্ষমতা কত ডায়াপ্টার?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">+২ ডায়াপ্টার</button>
+        <button type="button" class="pred-btn" data-ok="1">+০.৫ ডায়াপ্টার (+1/2 D)</button>
+        <button type="button" class="pred-btn" data-ok="0">−০.৫ ডায়াপ্টার</button>
+        <button type="button" class="pred-btn" data-ok="0">−২ ডায়াপ্টার</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+
+    <p><strong>লেন্সের ক্ষমতা (Power of Lens, পৃষ্ঠা ১২২):</strong> ফোকাস দূরত্ব <code>f</code> (অবশ্যই <strong>মিটারে</strong>!) দিয়ে ১-কে ভাগ করলে লেন্সের ক্ষমতা পাওয়া যায়: <strong><code>P = 1 / f</code></strong>, একক = <strong>ডায়াপ্টার (D)</strong>! যেমন কোনো লেন্সের ক্ষমতা <strong><code>−2 D</code></strong> বলতে বোঝায়: লেন্সটি <strong>অবতল (অপসারী)</strong> এবং এটি প্রধান অক্ষের সমান্তরাল রশ্মিগুচ্ছকে এমনভাবে অপসারিত করে যেন সেগুলো লেন্স থেকে <code>1/2 মিটার = ৫০ সেমি</code> দূরের কোনো বিন্দু থেকে আসছে বলে মনে হয়!</p>
+  </section>
+
+  <section>
+    <h2>🔬 লাইভ উত্তল-অবতল রশ্মিচিত্র ও ডায়াপ্টার (`P = 1/f`) ল্যাব</h2>
+    <p>উত্তল ও অবতল লেন্সের মাঝে বদল করে দেখো সমান্তরাল রশ্মি কীভাবে মিলিত বা অপসারিত হয়, এবং ফোকাস দূরত্ব স্লাইডার বদলে <code>+0.5 D</code> ও <code>−2.0 D</code> পরীক্ষা করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="ln-bar">
+      <button type="button" class="ln-btn on" id="btnConv">🔍 উত্তল লেন্স (+D, অভিসারী)</button>
+      <button type="button" class="ln-btn" id="btnConc">🔎 অবতল লেন্স (−D, অপসারী)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="lensSvg" viewBox="0 0 680 215" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="215" rx="16" fill="#0f172a"/>
+        <!-- Principal Axis -->
+        <line x1="20" y1="108" x2="660" y2="108" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <!-- Incoming Parallel Rays -->
+        <line x1="40" y1="62" x2="310" y2="62" stroke="#fde047" stroke-width="3"/>
+        <line x1="40" y1="154" x2="310" y2="154" stroke="#fde047" stroke-width="3"/>
+        <!-- Lens Shape -->
+        <path id="lensPath" d="M 310 38 Q 338 108 310 178 Q 282 108 310 38 Z" fill="rgba(56,189,248,0.35)" stroke="#38bdf8" stroke-width="2.5"/>
+        <!-- Outgoing Rays -->
+        <line id="outR1" x1="310" y1="62" x2="510" y2="108" stroke="#34d399" stroke-width="3"/>
+        <line id="outR2" x1="310" y1="154" x2="510" y2="108" stroke="#34d399" stroke-width="3"/>
+        <line id="virtR1" x1="310" y1="62" x2="210" y2="108" stroke="#f87171" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+        <line id="virtR2" x1="310" y1="154" x2="210" y2="108" stroke="#f87171" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+        <circle id="fDot" cx="510" cy="108" r="6" fill="#fde047"/>
+        <text id="fLbl" x="510" y="132" fill="#fde047" font-size="13" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">F (2.0 m)</text>
+
+        <rect x="20" y="16" width="235" height="32" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+        <text id="powRead" x="137" y="37" fill="#fde047" font-size="14" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">P = +0.50 D (উত্তল)</text>
+      </svg>
+    </div>
+
+    <div style="margin-top:10px;padding:12px;background:#fff;border:1.5px solid #fde68a;border-radius:14px">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#78350f">
+        📏 ফোকাস দূরত্ব (f): <span id="fVal">2.00</span> মিটার (<span id="fCm">200</span> সেমি)
+        <input id="fSl" type="range" min="25" max="250" value="200" style="width:100%;margin-top:5px">
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন বৈশিষ্ট্য উত্তল লেন্সের, আর কোনটি অবতল লেন্সের?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 লেন্সের ক্ষমতা শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ১-সেকেন্ড ফর্মুলা: <strong><code>P (ডায়াপ্টার) = 1 / f (মিটার)</code></strong> অথবা সেমিতে দেওয়া থাকলে <strong><code>P = 100 / f (সেমি)</code></strong>! · উত্তল = <strong><code>+</code> (অভিসারী)</strong> · অবতল = <strong><code>−</code> (অপসারী)</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">👓 ‘একটি লেন্সের ক্ষমতা −2 D’ বলতে কী বোঝায়? (চাপো)</div>
+        <div class="flip-a">লেন্সটি <strong>অবতল (অপসারী)</strong> এবং এটি প্রধান অক্ষের সমান্তরাল রশ্মিগুচ্ছকে এমনভাবে ছড়িয়ে দেয় যেন সেগুলো লেন্স থেকে <code>1/2 মিটার = ৫০ সেমি</code> দূরের ফোকাস বিন্দু থেকে আসছে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📏 ‘একটি লেন্সের ফোকাস দূরত্ব ২ মিটার’ বলতে কী বোঝায়? (চাপো)</div>
+        <div class="flip-a">লেন্সের আলোককেন্দ্র থেকে এর প্রধান ফোকাস বিন্দুর দূরত্ব ২ মিটার—অর্থাৎ এর ক্ষমতা <code>P = 1 / 2 = 0.5 ডায়াপ্টার</code>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔍 কাচ ছাড়া আজকাল আর কী কী দিয়ে লেন্স তৈরি হয়? (চাপো)</div>
+        <div class="flip-a"><strong>কোয়ার্টজ ও স্বচ্ছ প্লাস্টিক</strong> (হালকা ও ভাঙার ঝুঁকি কম বলে প্লাস্টিক চশমার লেন্সের ব্যবহার দিন দিন বাড়ছে)!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚠️</div>
+      <div class="coach-txt">
+        <strong>বোর্ড ফাঁদ সাবধান!</strong> অনুশীলনী ২ নম্বর MCQ-তে লেখা আছে “(ii) উত্তল লেন্সের মধ্যভাগ সরু ও প্রান্ত মোটা”—এটি <strong>মিথ্যা</strong>! উত্তল লেন্সের মধ্যভাগ মোটা ও প্রান্ত সরু; মধ্যভাগ সরু হয় অবতল লেন্সের!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ডায়াপ্টার অঙ্ক-সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — লেন্সের সূত্র (`1/u + 1/v = 1/f`) ও ক্যামেরা</summary>
+      <div class="bridge-body">
+        <p>পদার্থবিজ্ঞানে তুমি শিখবে <strong><code>1/u + 1/v = 1/f</code></strong>, যা দিয়ে বস্তু কোথায় রাখলে প্রতিবিম্ব ঠিক কত দূরে ও কত গুণ বড় হবে তা নিখুঁতভাবে হিসাব করা যায়—অণুবীক্ষণ যন্ত্র, দূরবীক্ষণ যন্ত্র ও স্মার্টফোন ক্যামেরা এই সূত্রেই কাজ করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">উত্তল ও অবতল লেন্সের গঠন ও ক্ষমতার চিহ্নের পার্থক্য কী, এবং <code>−2 D</code> ক্ষমতার লেন্স বলতে কী বোঝায়? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: উত্তল-অবতল লেন্স ও ক্ষমতা (P = 1/f) ল্যাব',
+  tag: 'অধ্যায় ৫ · পাঠ ২',
+  color: '#d97706',
+  maxStars: 5,
+  next: { href: 'lesson-03-eye-defects-care.html', label: 'পাঠ ৩: চোখের ক্রিয়া ও ত্রুটি সংশোধন →' }
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! উত্তল লেন্সের ক্ষমতা ধনাত্মক এবং P = 1 / 2 = +0.5 ডায়াপ্টার!'
+      : '💡 সঠিক উত্তর +0.5 ডায়াপ্টার! সূত্র: P = 1 / f (মিটারে) = 1 / 2 = +0.5 D।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+let isConv = true;
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'l1', text: 'উত্তল লেন্সে ফোকাস দূরত্ব বদলে ধনাত্মক ক্ষমতা (+D) পরিবর্তন দেখো' },
+  { id: 'l2', text: 'অবতল লেন্স চালু করে সমান্তরাল রশ্মির অপসারী হওয়া দেখো' },
+  { id: 'l3', text: 'অবতল লেন্সে ফোকাস দূরত্ব 0.50 m (50 সেমি) সেট করে −2.00 D বানাও!' }
+], 'l2-mission', 'লেন্স ও ডায়াপ্টার ক্ষমতা ল্যাব জয় করেছ!');
+
+const fSl = document.getElementById('fSl');
+function updateLens() {
+  const fCm = Number(fSl.value);
+  const fM = fCm / 100;
+  const p = (1 / fM) * (isConv ? 1 : -1);
+  document.getElementById('fVal').textContent = fM.toFixed(2);
+  document.getElementById('fCm').textContent = fCm;
+  document.getElementById('powRead').textContent = `P = ${p > 0 ? '+' : ''}${p.toFixed(2)} D (${isConv ? 'উত্তল' : 'অবতল'})`;
+
+  const fxPx = Math.round(60 + (fCm / 250) * 200);
+  if (isConv) {
+    document.getElementById('lensPath').setAttribute('d', 'M 310 38 Q 338 108 310 178 Q 282 108 310 38 Z');
+    const fx = 310 + fxPx;
+    document.getElementById('outR1').setAttribute('x2', fx); document.getElementById('outR1').setAttribute('y2', 108);
+    document.getElementById('outR2').setAttribute('x2', fx); document.getElementById('outR2').setAttribute('y2', 108);
+    document.getElementById('virtR1').setAttribute('opacity', '0');
+    document.getElementById('virtR2').setAttribute('opacity', '0');
+    document.getElementById('fDot').setAttribute('cx', fx);
+    document.getElementById('fLbl').setAttribute('x', fx);
+    document.getElementById('fLbl').textContent = `F (+${fM.toFixed(2)} m)`;
+  } else {
+    document.getElementById('lensPath').setAttribute('d', 'M 294 38 L 326 38 Q 312 108 326 178 L 294 178 Q 308 108 294 38 Z');
+    const fx = 310 - fxPx;
+    document.getElementById('outR1').setAttribute('x2', 580); document.getElementById('outR1').setAttribute('y2', 20);
+    document.getElementById('outR2').setAttribute('x2', 580); document.getElementById('outR2').setAttribute('y2', 196);
+    document.getElementById('virtR1').setAttribute('opacity', '1');
+    document.getElementById('virtR2').setAttribute('opacity', '1');
+    document.getElementById('virtR1').setAttribute('x2', fx);
+    document.getElementById('virtR2').setAttribute('x2', fx);
+    document.getElementById('fDot').setAttribute('cx', fx);
+    document.getElementById('fLbl').setAttribute('x', fx);
+    document.getElementById('fLbl').textContent = `F (−${fM.toFixed(2)} m)`;
+    if (fCm >= 45 && fCm <= 55) mApi.done('l3');
+  }
+}
+
+document.getElementById('btnConv').addEventListener('click', () => {
+  isConv = true;
+  document.getElementById('btnConv').classList.add('on');
+  document.getElementById('btnConc').classList.remove('on');
+  updateLens(); L.pop();
+});
+document.getElementById('btnConc').addEventListener('click', () => {
+  isConv = false;
+  document.getElementById('btnConc').classList.add('on');
+  document.getElementById('btnConv').classList.remove('on');
+  updateLens(); L.pop(); mApi.done('l2');
+});
+fSl.addEventListener('input', () => { updateLens(); if (isConv) mApi.done('l1'); });
+updateLens();
+
+L.sort(document.getElementById('sortBox'), ['উত্তল / অভিসারী লেন্স (+)', 'অবতল / অপসারী লেন্স (−)'], [
+  ['ক্ষমতা ধনাত্মক (+D)', 0],
+  ['সমান্তরাল আলোকরশ্মিকে একটি বিন্দুতে মিলিত করে', 0],
+  ['মধ্যভাগ মোটা ও প্রান্ত সরু', 0],
+  ['ক্ষমতা ঋণাত্মক (−D)', 1],
+  ['সমান্তরাল রশ্মিকে পরস্পর থেকে ছড়িয়ে দেয়', 1],
+  ['মধ্যভাগ সরু ও প্রান্ত মোটা', 1]
+], 'l2-sort', 'উত্তল ও অবতল লেন্সের সব পার্থক্য নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'একটি উত্তল লেন্সের ফোকাস দূরত্ব ২ মিটার হলে এর ক্ষমতা কত ডায়াপ্টার?', ans: 0.5, tol: 0.02, unit: 'D', hint: 'P = 1 / 2 = 0.5!' },
+  { q: 'কোনো অবতল লেন্সের ক্ষমতা −2 D হলে এর ফোকাস দূরত্ব কত সেমি?', ans: 50, unit: 'সেমি', hint: '1/2 মিটার = কত সেমি?' }
+], 'solve', 'লেন্সের ক্ষমতার সব অঙ্ক নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'উত্তল লেন্সের ক্ষেত্রে কোনগুলো প্রযোজ্য? (i) এটির ক্ষমতা ধনাত্মক (ii) এটির মধ্যভাগ সরু ও প্রান্ত মোটা (iii) সমান্তরাল রশ্মিগুলোকে একটি বিন্দুতে মিলিত করে।',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'উত্তল লেন্সের ক্ষমতা ধনাত্মক (i) এবং এটি সমান্তরাল রশ্মি মিলিত করে (iii); এর মধ্যভাগ মোটা হয়, সরু নয়।',
+    'অনুশীলনী ৫-এর ২ নম্বর MCQ!'
+  ],
+  [
+    'লেন্সের ক্ষমতার আন্তর্জাতিক একক কী?',
+    ['ডায়াপ্টার (D)', 'নিউটন', 'ওয়াট', 'মিটার'],
+    'লেন্সের ক্ষমতার একক হলো ডায়াপ্টার (D), যেখানে P = 1 / f (মিটারে)।',
+    'চশমার পাওয়ার কী এককে মাপা হয়?'
+  ],
+  [
+    'একটি লেন্সের ক্ষমতা +1 D বলতে কী বোঝায়?',
+    ['লেন্সটি উত্তল এবং প্রধান অক্ষের ১ মিটার দূরে রশ্মি মিলিত করে', 'লেন্সটি অবতল', 'ফোকাস দূরত্ব ১০ মিটার', 'এটি একটি সমতল দর্পণ'],
+    '+ চিহ্ন মানে উত্তল লেন্স, আর 1/1 = ১ মিটার দূরে সমান্তরাল রশ্মি মিলিত করে।',
+    'পৃষ্ঠা ১২২-এর প্রথম প্যারা!'
+  ],
+  [
+    'কোনো অবতল লেন্সের ক্ষমতা −4 D হলে এর ফোকাস দূরত্ব কত সেমি?',
+    ['২৫ সেমি', '৪০০ সেমি', '১০০ সেমি', '৫০ সেমি'],
+    'f = 1 / 4 মিটার = 0.25 মিটার = ২৫ সেমি।',
+    '100 ÷ 4 = কত সেমি?'
+  ]
+], 'quiz', 'পাঠ ২ লেন্স মাস্টার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—উত্তল/অবতল পার্থক্য ও −2 D লেন্স ব্যাখ্যা করো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! চশমার পাওয়ার ও লেন্সের সূত্র তোমার একদম পরিষ্কার!';
+  L.win('l2-teach', 'পাঠ ২ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

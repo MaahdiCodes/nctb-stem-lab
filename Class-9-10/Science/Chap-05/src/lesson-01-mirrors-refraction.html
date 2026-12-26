@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: নিরাপদ ড্রাইভিংয়ে দর্পণ ও আলোর প্রতিসরণ ল্যাব — বিজ্ঞান অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #78350f; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #d97706; background: #fef3c7; color: #78350f; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #78350f; }
+  .opt-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .o-btn { padding: 8px 13px; border-radius: 11px; border: 1.5px solid #fcd34d; background: #fff; color: #78350f; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .o-btn.on, .o-btn.on:hover:not(:disabled) { background: #d97706; border-color: #d97706; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fde68a; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #78350f; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fcd34d; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🚗 নিরাপদ ড্রাইভিংয়ে দর্পণ ও আলোর প্রতিসরণ</h2>
+    <div class="coach">
+      <div class="coach-av">🔦</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> গাড়ির দুই পাশে (<code>P</code> ও <code>R</code>) এবং ভেতরে (<code>Q</code>) থাকা ৩টি আয়না কিন্তু সাধারণ সমতল আয়না নয়—এগুলো বাঁকা <strong>উত্তল গোলীয় দর্পণ</strong>! এতে পেছনের গাড়ি একটু ছোট দেখায় ঠিকই, কিন্তু অনেক বেশি প্রশস্ত এলাকা একনজরে দেখা যায়! ঠিক একইভাবে পাহাড়ি রাস্তার <strong>৯০° অদৃশ্য বাঁকে</strong> বড় গোলীয় দর্পণ বসানো থাকে যাতে দুই দিকের ড্রাইভার আগেই সামনের গাড়ি দেখে গতি কমাতে পারেন!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">আলোকরশ্মি যখন হালকা মাধ্যম (বাতাস) থেকে ঘন মাধ্যম (পানি বা স্বচ্ছ মধু)-এ তির্যকভাবে প্রবেশ করে, তখন রশ্মিটি কোন দিকে বেঁকে যায়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="1">অভিলম্বের দিকে (কাছে) বেঁকে যায়</button>
+        <button type="button" class="pred-btn" data-ok="0">অভিলম্ব থেকে দূরে সরে যায়</button>
+        <button type="button" class="pred-btn" data-ok="0">একদম সোজা চলে যায়</button>
+        <button type="button" class="pred-btn" data-ok="0">পেছনে ফিরে আসে</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>আলোর প্রতিসরণের ২টি সূত্র (পৃষ্ঠা ১২০):</strong> (১) আপতিত রশ্মি, আপতন বিন্দুতে বিভেদ তলের ওপর আঁকা অভিলম্ব এবং প্রতিসরিত রশ্মি একই সমতলে থাকে; (২) এক জোড়া নির্দিষ্ট মাধ্যম ও নির্দিষ্ট রঙের আলোর জন্য আপতন কোণের সাইন ও প্রতিসরণ কোণের সাইনের অনুপাত সর্বদা ধ্রুব থাকে: <strong><code>sin θ / sin θ' = n</code></strong> (প্রতিসরাঙ্ক)। বাতাসের প্রতিসরাঙ্ক ≈ <strong><code>1</code></strong> এবং পানির প্রতিসরাঙ্ক = <strong><code>1.33</code></strong>!</p>
+  </section>
+
+  <section>
+    <h2>🌈 লাইভ আলোর প্রতিসরণ (Snell's Law) সিমুলেটর</h2>
+    <p>দ্বিতীয় মাধ্যম হিসেবে <strong>পানি (n = 1.33)</strong>, <strong>মধু/কাচ (n = 1.50)</strong> বা <strong>হীরা (n = 2.42)</strong> বেছে নাও এবং আপতন কোণ <code>θ</code> স্লাইডার নাড়িয়ে দেখো আলোকরশ্মি কীভাবে অভিলম্বের দিকে বেঁকে যায়!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="opt-bar" id="medBtns"></div>
+
+    <div class="lab-stage">
+      <svg id="refSvg" viewBox="0 0 680 230" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="115" fill="#0f172a"/>
+        <rect id="med2Bg" x="0" y="115" width="680" height="115" fill="#0c4a6e"/>
+        <line x1="0" y1="115" x2="680" y2="115" stroke="#38bdf8" stroke-width="2"/>
+        <!-- Normal -->
+        <line x1="340" y1="18" x2="340" y2="212" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="348" y="34" fill="#cbd5e1" font-size="11.5" font-family="Hind Siliguri, sans-serif">অভিলম্ব</text>
+        <text x="24" y="34" fill="#bae6fd" font-size="13" font-weight="700" font-family="Hind Siliguri, sans-serif">১ম মাধ্যম: বাতাস (n = 1.00)</text>
+        <text id="med2Lbl" x="24" y="140" fill="#fef08a" font-size="13" font-weight="700" font-family="Hind Siliguri, sans-serif">২য় মাধ্যম: পানি (n = 1.33)</text>
+
+        <!-- Incident & Refracted Rays -->
+        <line id="incRay" x1="250" y1="25" x2="340" y2="115" stroke="#fde047" stroke-width="3.5"/>
+        <line id="refRay" x1="340" y1="115" x2="405" y2="205" stroke="#34d399" stroke-width="3.5"/>
+        <circle cx="340" cy="115" r="5" fill="#fff"/>
+
+        <rect x="445" y="18" width="215" height="82" rx="10" fill="rgba(15,23,42,0.85)" stroke="#fbbf24"/>
+        <text id="angTxt1" x="460" y="44" fill="#fde047" font-size="13" font-weight="700" font-family="monospace">আপতন কোণ θ = 45°</text>
+        <text id="angTxt2" x="460" y="66" fill="#34d399" font-size="13" font-weight="700" font-family="monospace">প্রতিসরণ θ' = 32.1°</text>
+        <text id="angTxt3" x="460" y="88" fill="#bae6fd" font-size="12.5" font-weight="700" font-family="monospace">sinθ/sinθ' = 1.33</text>
+      </svg>
+    </div>
+
+    <div style="margin-top:10px;padding:12px;background:#fff;border:1.5px solid #fde68a;border-radius:14px">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#78350f">
+        📐 আপতন কোণ (θ): <span id="thLbl">45</span>°
+        <input id="thSl" type="range" min="15" max="75" value="45" style="width:100%;margin-top:5px">
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: আলো, দর্পণ ও প্রতিসরণের বাস্তব ঘটনা মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 প্রতিসরণ শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ২ গোল্ডেন নিয়ম: <strong>হালকা → ঘন</strong> (বাতাস → পানি/মধু) = রশ্মি <strong>অভিলম্বের দিকে বাঁকে</strong> · <strong>ঘন → হালকা</strong> (পানি → বাতাস) = রশ্মি <strong>অভিলম্ব থেকে দূরে সরে</strong> (এই কারণেই পানির মাছকে প্রকৃত অবস্থানের চেয়ে ওপরে দেখায়!)
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🐟 পানির মাছকে প্রকৃত অবস্থান থেকে ওপরে দেখা যায় কেন? (চাপো)</div>
+        <div class="flip-a">মাছ থেকে আসা আলোকরশ্মি ঘন মাধ্যম (পানি) থেকে হালকা মাধ্যম (বাতাস)-এ আসার সময় অভিলম্ব থেকে দূরে সরে বাঁকে। চোখে এই রশ্মি পেছনে বাড়ালে মাছটিকে প্রকৃত অবস্থানের চেয়ে একটু ওপরে দেখা যায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">💧 ‘পানির প্রতিসরাঙ্ক ১.৩৩’ কথাটির অর্থ কী? (চাপো)</div>
+        <div class="flip-a">শূন্য মাধ্যম (বা বাতাস) থেকে কোনো আলোকরশ্মি তির্যকভাবে পানিতে প্রবেশ করলে আপতন কোণের সাইন ও প্রতিসরণ কোণের সাইনের অনুপাত (<code>sin θ / sin θ'</code>) সর্বদা <strong>১.৩৩</strong> হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🍯 বাতাস থেকে আলো স্বচ্ছ মধুর মধ্য দিয়ে প্রবেশ করলে কী ঘটবে? (চাপো)</div>
+        <div class="flip-a">মধু বাতাসের চেয়ে অনেক বেশি ঘন মাধ্যম; তাই আলোকরশ্মি বিভেদ তলে <strong>অভিলম্বের দিকে</strong> বেশ খানিকটা বেঁকে যাবে (প্রতিসরণ কোণ আপতন কোণের চেয়ে ছোট হবে)!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🛣️</div>
+      <div class="coach-txt">
+        <strong>সৃজনশীল ২ টিপস:</strong> গাড়িতে পেছনে যাওয়া বা লেন পরিবর্তনের আগে চালক ৩টি দর্পণেই (বাম ও ডান পাশের <code>P, R</code> এবং ভেতরের <code>Q</code>) চোখ বুলিয়ে পেছনের ও দুই পাশের গাড়ির অবস্থান নিশ্চিত করেন!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — অপটিক্যাল ফাইবার ও পূর্ণ অভ্যন্তরীণ প্রতিফলন</summary>
+      <div class="bridge-body">
+        <p>আজকের এই প্রতিসরণের সূত্র থেকেই উচ্চতর পদার্থবিজ্ঞানে তৈরি হয়েছে <strong>অপটিক্যাল ফাইবার</strong>—যেখানে আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন ব্যবহার করে সেকেন্ডে গিগাবাইট গতিতে সারা পৃথিবীতে ইন্টারনেট ডেটা পাঠানো হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">পাহাড়ি রাস্তার ৯০° বাঁকে কেন বড় গোলীয় দর্পণ বসানো হয়, এবং পানির মাছকে কেন প্রকৃত অবস্থানের চেয়ে ওপরে দেখায়? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: নিরাপদ ড্রাইভিংয়ে দর্পণ ও আলোর প্রতিসরণ ল্যাব',
+  tag: 'অধ্যায় ৫ · পাঠ ১',
+  color: '#d97706',
+  maxStars: 5,
+  next: { href: 'lesson-02-lenses-power.html', label: 'পাঠ ২: লেন্স ও ক্ষমতা (P = 1/f) →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! হালকা মাধ্যম (বাতাস) থেকে ঘন মাধ্যমে (পানি/মধু) ঢুকলে আলোকরশ্মি অভিলম্বের দিকে বেঁকে যায়!'
+      : '💡 সঠিক উত্তর: অভিলম্বের দিকে (কাছে) বেঁকে যায়! আর ঘন থেকে হালকায় গেলে অভিলম্ব থেকে দূরে সরে।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const MEDS = [
+  { id: 'w', btn: '💧 পানি (n = 1.33)', n: 1.33, lbl: '২য় মাধ্যম: পানি (n = 1.33)', col: '#0c4a6e' },
+  { id: 'h', btn: '🍯 মধু / কাচ (n = 1.50)', n: 1.50, lbl: '২য় মাধ্যম: স্বচ্ছ মধু / কাচ (n = 1.50)', col: '#78350f' },
+  { id: 'd', btn: '💎 হীরা (n = 2.42)', n: 2.42, lbl: '২য় মাধ্যম: হীরা (n = 2.42)', col: '#312e81' }
+];
+let curMed = MEDS[0];
+const seenMed = new Set(['w']);
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'r1', text: 'আপতন কোণ (θ) স্লাইডার বদলে প্রতিসরণ কোণ (θ′) পরিবর্তন দেখো' },
+  { id: 'r2', text: 'পানি (1.33) থেকে মধু/কাচ (1.50) মাধ্যমে আলো বাঁকার পার্থক্য দেখো' },
+  { id: 'r3', text: 'সব ৩টি ঘন মাধ্যমই (পানি, মধু/কাচ, হীরা) পরীক্ষা করো' }
+], 'l1-mission', 'আলোর প্রতিসরণ ল্যাব জয় করেছ!');
+
+const thSl = document.getElementById('thSl');
+function updateRay() {
+  const thDeg = Number(thSl.value);
+  const thRad = thDeg * Math.PI / 180;
+  const sinR = Math.sin(thRad) / curMed.n;
+  const rRad = Math.asin(Math.min(1, sinR));
+  const rDeg = (rRad * 180 / Math.PI).toFixed(1);
+
+  document.getElementById('thLbl').textContent = thDeg;
+  const L1 = 105;
+  const x1 = 340 - L1 * Math.sin(thRad), y1 = 115 - L1 * Math.cos(thRad);
+  const x2 = 340 + L1 * Math.sin(rRad), y2 = 115 + L1 * Math.cos(rRad);
+  document.getElementById('incRay').setAttribute('x1', x1.toFixed(1));
+  document.getElementById('incRay').setAttribute('y1', y1.toFixed(1));
+  document.getElementById('refRay').setAttribute('x2', x2.toFixed(1));
+  document.getElementById('refRay').setAttribute('y2', y2.toFixed(1));
+  document.getElementById('angTxt1').textContent = `আপতন কোণ θ = ${thDeg}°`;
+  document.getElementById('angTxt2').textContent = `প্রতিসরণ θ' = ${rDeg}°`;
+  document.getElementById('angTxt3').textContent = `sinθ/sinθ' = ${curMed.n.toFixed(2)}`;
+}
+thSl.addEventListener('input', () => { updateRay(); mApi.done('r1'); });
+
+const medBtns = document.getElementById('medBtns');
+MEDS.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'o-btn' + (i === 0 ? ' on' : ''); b.textContent = m.btn;
+  b.addEventListener('click', () => {
+    curMed = m;
+    medBtns.querySelectorAll('.o-btn').forEach((x, idx) => x.classList.toggle('on', idx === i));
+    document.getElementById('med2Bg').setAttribute('fill', m.col);
+    document.getElementById('med2Lbl').textContent = m.lbl;
+    updateRay(); seenMed.add(m.id); L.pop();
+    if (seenMed.has('h')) mApi.done('r2');
+    if (seenMed.size >= 3) mApi.done('r3');
+  });
+  medBtns.appendChild(b);
+});
+updateRay();
+
+L.match(document.getElementById('matchBox'), [
+  ['পাহাড়ি রাস্তার ৯০° অদৃশ্য বাঁক', 'বড় গোলীয় দর্পণ বসিয়ে বিপরীত গাড়ি দেখা'],
+  ['গাড়ির সাইড ও রিয়ার-ভিউ দর্পণ', 'উত্তল দর্পণে ছোট প্রতিবিম্বে বড় এলাকা দেখা'],
+  ['বাতাস → পানি / স্বচ্ছ মধু', 'আলোকরশ্মি অভিলম্বের দিকে বেঁকে যায়'],
+  ['পানির মাছ ওপরে দেখা যাওয়া', 'পানি থেকে বাতাসে আলোর প্রতিসরণ'],
+  ['পানির প্রতিসরাঙ্ক ১.৩৩', 'sin θ / sin θ′ = ১.৩৩ (ধ্রুবক)']
+], 'l1-match', 'দর্পণ ও আলোর প্রতিসরণের সব ধারণা নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'পাঠ্যবই অনুযায়ী পানির প্রতিসরাঙ্ক (n) কত?', ans: 1.33, tol: 0.02, unit: '', hint: '১.৩৩!' },
+  { q: 'বাতাসের প্রতিসরাঙ্ক প্রায় কত ধরা হয়?', ans: 1, unit: '', hint: '১-এর খুব কাছাকাছি, তাই ১!' }
+], 'solve', 'প্রতিসরাঙ্কের মানগুলো নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'পাহাড়ি রাস্তার ৯০° অদৃশ্য বাঁকে দুর্ঘটনা এড়াতে কোন ধরনের দর্পণ স্ট্যান্ডে দাঁড় করে রাখা হয়?',
+    ['বড় আকারের গোলীয় (উত্তল) দর্পণ', 'অবতল লেন্স', 'পানির পাত্র', 'প্রিজম'],
+    'গোলীয় (উত্তল) দর্পণে প্রশস্ত এলাকা দেখা যায় বলে পাহাড়ি রাস্তার অদৃশ্য বাঁকে এটি ব্যবহার করা হয়।',
+    'পৃষ্ঠা ১১৮-এর চিত্র ৫.০৩!'
+  ],
+  [
+    'আলোর প্রতিসরণের দ্বিতীয় সূত্র (স্নেলের সূত্র) কোনটি?',
+    ['sin θ / sin θ′ = n (ধ্রুবক)', 'θ + θ′ = 180°', 'P = 1/f', 'F = ma'],
+    'এক জোড়া নির্দিষ্ট মাধ্যম ও নির্দিষ্ট রঙের আলোর জন্য sin θ / sin θ′ = n (ধ্রুবক)।',
+    'পৃষ্ঠা ১২০-এর প্রতিসরণের সূত্র!'
+  ],
+  [
+    'কোনো আলোকরশ্মি বাতাস থেকে তির্যকভাবে পানিতে প্রবেশ করলে কী ঘটে?',
+    ['প্রতিসরণ কোণ আপতন কোণের চেয়ে ছোট হয় (অভিলম্বের দিকে বাঁকে)', 'অভিলম্ব থেকে দূরে সরে', 'কোনো দিক পরিবর্তন হয় না', 'সম্পূর্ণ শোষিত হয়'],
+    'হালকা মাধ্যম (বাতাস) থেকে ঘন মাধ্যমে (পানি) ঢুকলে আলোকরশ্মি অভিলম্বের দিকে বেঁকে যায়।',
+    'হালকা → ঘন = অভিলম্বের কাছে!'
+  ],
+  [
+    'গাড়ির সাইড মিররে সবকিছু একটু ছোট দেখায় কেন?',
+    ['এগুলো বাঁকা গোলীয় (উত্তল) দর্পণ বলে অনেক বেশি এলাকা একসাথে দেখাতে পারে', 'এগুলো সমতল আয়না', 'কাচে ময়লা জমে', 'আলো প্রতিসরিত হয়'],
+    'উত্তল গোলীয় দর্পণের দৃষ্টিক্ষেত্র অনেক বড় হওয়ায় পেছনের বিস্তৃত রাস্তা ছোট প্রতিবিম্বে ধরা পড়ে।',
+    'পৃষ্ঠা ১১৮-এর “নিজে করো” বক্স মনে করো!'
+  ]
+], 'quiz', 'পাঠ ১ অপটিক্স এক্সপ্লোরার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—গোলীয় দর্পণ ও পানির মাছের প্রতিসরণ দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! দর্পণ ও আলোর প্রতিসরণ তুমি চমৎকারভাবে বুঝেছ!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
