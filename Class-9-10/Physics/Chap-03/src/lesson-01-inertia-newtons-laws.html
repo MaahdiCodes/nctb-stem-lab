@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: জড়তা, নিউটনের ৩ সূত্র, মৌলিক বল ও F = ma — পদার্থবিজ্ঞান অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #ffedd5; color: #c2410c; border-color: #ea580c; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #9a3412; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #ea580c; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">💥</div>
+      <div class="coach-txt">
+        <b>চলন্ত বাস হঠাৎ ব্রেক কষলে তুমি সামনের দিকে ঝুঁকে পড়ো কেন?</b> কারণ তোমার শরীরের <b>গতি জড়তা</b>! মহাবিশ্বের সব গতির পেছনে যে “কারণ” লুকিয়ে আছে, তা-ই হলো <b>বল (Force)</b>। আজ আমরা নিউটনের ৩ সূত্র আর <b>লব্ধিবল (<span class="m">F_net = ma</span>)</b> হাতে-কলমে পরীক্ষা করব!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি গাড়ির ইঞ্জিন সামনের দিকে <b>800 N</b> বল দিচ্ছে, আর রাস্তার ঘর্ষণ বল পেছনের দিকে <b>50 N</b>। গাড়িটির ওজন <b>1960 N</b> (ভর 200 kg)। গাড়িটির ওপর ক্রিয়াশীল <b>লব্ধিবল</b> কত? (অফিশিয়াল নমুনা ৬!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">850 N</button>
+        <button class="pred-btn" data-ok="1">750 N — কারণ বিপরীতমুখী ঘর্ষণ 50 N বিয়োগ হয় (800 − 50 = 750 N)!</button>
+        <button class="pred-btn" data-ok="0">1960 N</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive F = ma & Balanced/Unbalanced Force Car Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: লব্ধিবল (F_net = ma) ও সাম্য-অসাম্য বল সিমুলেটর</h2>
+    <div id="mission1"></div>
+
+    <div class="sbar">
+      <button class="sbtn on" id="preMcq" type="button">🚗 নমুনা ৬–৭ গাড়ি (F=800, f=50, m=200)</button>
+      <button class="sbtn" id="preEq" type="button">⚖️ সাম্য বল (F = f ⇒ a = 0)</button>
+      <button class="sbtn" id="preCq1" type="button">📦 সৃজনশীল ১ বাক্স (F=9.5, f=1.5, m=10)</button>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-box">
+        <label><span>প্রযুক্ত বল F (N):</span><b id="fRead">800 N</b></label>
+        <input id="fSl" type="range" min="0" max="1000" step="10" value="800">
+      </div>
+      <div class="sl-box">
+        <label><span>বাধাদানকারী ঘর্ষণ f (N):</span><b id="frRead">50 N</b></label>
+        <input id="frSl" type="range" min="0" max="500" step="10" value="50">
+      </div>
+      <div class="sl-box">
+        <label><span>বস্তুর ভর m (kg):</span><b id="mRead">200 kg</b></label>
+        <input id="mSl" type="range" min="10" max="400" step="10" value="200">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="fSvg" viewBox="0 0 640 270" width="100%" aria-label="লব্ধিবল ও F=ma সিমুলেটর">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fff7ed"/>
+        <g id="fLayer"></g>
+        <g id="fFx"></g>
+      </svg>
+    </div>
+
+    <p id="fNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Newton's 3 Laws, Fundamental Forces, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 নিউটনের ৩ সূত্র ও ৪টি মৌলিক বলের তুলনা (পৃ. ৬৪–৮৭)</h2>
+    <div class="card">
+      <p>• <b>জড়তা ও ১ম সূত্র:</b> বস্তু যে অবস্থায় আছে চিরকাল সে অবস্থায় থাকতে চাওয়ার প্রবণতাই <b>জড়তা</b> (ভর যত বেশি, জড়তা তত বেশি!)।</p>
+      <p>• <b>সাম্য বনাম অসাম্য বল:</b> একাধিক বলের লব্ধি <b>শূন্য</b> হলে <b>সাম্য বল</b> (<span class="m">a = 0</span>); লব্ধি অশূন্য হলে <b>অসাম্য বল</b>, যা ত্বরণ সৃষ্টি করে: <b><span class="m">F_net = F − f = ma</span></b>!</p>
+      <p>• <b>৩য় সূত্র (পৃ. ৮৭ উদাহরণ):</b> ঘর্ষণহীন বরফে ৫০ kg মানুষ ১০০ kg পাথরকে ৫০ N বলে ধাক্কা দিলে পাথরও মানুষকে ৫০ N পাল্টা ধাক্কা দেয় ⇒ পাথরের ত্বরণ <span class="m">0.5 m/s²</span> (ডানে) এবং মানুষের ত্বরণ <span class="m">1 m/s²</span> (বামে)!</p>
+      <p>• <b>৪ মৌলিক বলের শক্তি তুলনা (পৃ. ৬৮–৬৯):</b> মহাকর্ষ (<span class="m">1</span>, অসীম পাল্লা) &lt; দুর্বল নিউক্লিয় (<span class="m">10²⁵</span>, <span class="m">10⁻¹⁸ m</span>) &lt; বিদ্যুৎ-চৌম্বক (<span class="m">10³⁶</span>, অসীম পাল্লা) &lt; <b>সবল নিউক্লিয় (<span class="m">10⁴¹</span>, <span class="m">10⁻¹⁵ m</span>)</b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>নিউটনের ৩ সূত্র এক ছন্দে:</b><br>
+      <i>"<b>১ম সূত্র</b> বলে—<b>জড়তা</b> মানে ভর,<br>
+      <b>২য় সূত্র</b> বলে—<b><span class="m">F = ma</span></b> ত্বরণের ঘর!<br>
+      <b>৩য় সূত্র</b> বলে—যেমন <b>ক্রিয়া</b> তেমন <b>প্রতিক্রিয়া</b> সমান ও উল্টো পর!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৬৮</div>
+        <div class="f-q">চিরুনি দিয়ে ছোটো কাগজ তোলার সময় চিরুনি কীভাবে পুরো পৃথিবীর মহাকর্ষকে হারায়?</div>
+        <div class="f-a">কারণ চিরুনির <b>তড়িৎ-চৌম্বক বল</b> মহাকর্ষ বলের তুলনায় প্রায় <b><span class="m">10³⁶</span> গুণ</b> (ট্রিলিয়ন ট্রিলিয়ন ট্রিলিয়ন গুণ!) শক্তিশালী!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · নমুনা ৭ (পৃ. ৯৬)</div>
+        <div class="f-q">ওজন 1960 N, ডানে 800 N, বামে 50 N — গাড়ির ভর ও ত্বরণ কত?</div>
+        <div class="f-a">ভর <span class="m">m = 1960 / 9.8 = <b>200 kg</b></span>; লব্ধিবল <span class="m">750 N</span> ⇒ ত্বরণ <span class="m">a = 750 / 200 = <b>3.75 m/s²</b></span> (2.25 নয়!)।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২খ (পৃ. ৯৭)</div>
+        <div class="f-q">1000 kg প্রাইভেট কার ও 6000 kg ট্রাকের মধ্যে কার জড়তা বেশি এবং কেন?</div>
+        <div class="f-a"><b>ট্রাকের জড়তা ৬ গুণ বেশি!</b> কারণ জড়তার পরিমাপ হলো ভর—যার ভর বেশি, তার গতি বা স্থিতির অবস্থা বদলানো তত কঠিন!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: নিউটনের কোন সূত্র কাজ করছে আলাদা করো!</h2>
+    <div class="coach">
+      <div class="coach-av">🗂️</div>
+      <div class="coach-txt">প্রতিটি বাস্তব ঘটনা কি <b>১ম সূত্র (জড়তা)</b>, <b>২য় সূত্র (F = ma)</b>, নাকি <b>৩য় সূত্র (ক্রিয়া-প্রতিক্রিয়া)</b>? সঠিক ঝুড়িতে সাজাও!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (নমুনা ৪, ৬, উদাহরণ পৃ. ৭৮ ও সৃজনশীল ১–২)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ১, ২, ৪, ৬, ৭)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: F = dp/dt — নিউটনের আসল ২য় সূত্র!</summary>
+      <div class="bridge-body">
+        <p>নিউটন আসলে তাঁর ২য় সূত্রটি লিখেছিলেন <b><span class="m">F = Δp / Δt</span></b> (ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমানুপাতিক)। রকেট চলার সময় জ্বালানি পুড়ে ভর কমে—তখন <span class="m">F = ma</span> নয়, <span class="m">F = d(mv)/dt</span> ব্যবহার করে রকেটের ধাক্কা (Thrust) বের করা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একটি চলন্ত গাড়ি যখন সমবেগে চলছে, তখন কি গাড়ির ওপর লব্ধিবল শূন্য নাকি অশূন্য? এবং ঘর্ষণযুক্ত মেঝে থেকে ঘর্ষণবিহীন মেঝেতে গেলে একই বলে ত্বরণ কেন বেড়ে যায় (সৃজনশীল ১ঘ)? লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: সমবেগে ত্বরণ শূন্য হওয়ায় লব্ধিবল F_net = ma = 0 (ইঞ্জিনের বল ও ঘর্ষণ সমান ও বিপরীত)। ঘর্ষণবিহীন মেঝেতে বিপরীতমুখী ঘর্ষণ থাকে না বলে পুরো প্রযুক্ত বলই ত্বরণ সৃষ্টি করে, তাই ত্বরণ বাড়ে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'জড়তা, নিউটনের ৩ সূত্র, মৌলিক বল ও F = ma',
+  tag: 'পদার্থবিজ্ঞান ৩ · পাঠ ১',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-02-momentum-collisions.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg1');
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> ওজন <span class="m">1960 N</span> ও রাস্তার প্রতিক্রিয়া পরস্পরকে নাকচ করে; অনুভূমিক দিকে লব্ধিবল = <span class="m">800 − 50 = <b>750 N</b></span>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>দিক দেখো:</b> <span class="m">800 N</span> ডানে আর <span class="m">50 N</span> বামে (বিপরীত দিকে) কাজ করছে ⇒ লব্ধিবল = <span class="m">800 − 50 = <b>750 N</b></span>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission1'), [
+  { id: 'eq',  text: '“সাম্য বল (F = f)” প্রিসেট চালিয়ে দেখো লব্ধিবল 0 ও ত্বরণ 0 হয়!' },
+  { id: 'cq1', text: '“সৃজনশীল ১ বাক্স (F=9.5, f=1.5, m=10)” চালিয়ে a = 0.80 m/s² যাচাই করো' },
+  { id: 'sl',  text: 'প্রযুক্ত বল বা ভরের স্লাইডার বদলে ত্বরণের পরিবর্তন দেখো' }
+], 'l1-mission', 'লব্ধিবল ও F = ma ল্যাব জয় করেছ!');
+
+const fLayer = document.getElementById('fLayer');
+const fFx = document.getElementById('fFx');
+const fNote = document.getElementById('fNote');
+
+let fEng = 800, fFric = 50, mass = 200;
+let isCq1 = false;
+
+function drawArrow(x1, y1, x2, y2, col, label) {
+  fLayer.appendChild(el('line', { x1, y1, x2, y2, stroke: col, 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
+  const dir = x2 >= x1 ? 1 : -1;
+  fLayer.appendChild(el('polygon', {
+    points: `${x2},${y2} ${x2 - dir * 10},${y2 - 6} ${x2 - dir * 10},${y2 + 6}`,
+    fill: col
+  }));
+  fLayer.appendChild(el('text', {
+    x: (x1 + x2) / 2, y: y1 - 10, 'text-anchor': 'middle',
+    fill: col, 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif'
+  }, label));
+}
+
+function renderForce() {
+  fLayer.innerHTML = '';
+  const fNet = fEng - fFric;
+  const acc = fNet / mass;
+  const wt = (mass * 9.8).toFixed(0);
+  const balanced = Math.abs(fNet) < 0.001;
+
+  // Road
+  fLayer.appendChild(el('rect', { x: 30, y: 158, width: 580, height: 18, rx: 6, fill: '#475569' }));
+
+  // Car / Box in center
+  const cx = 320, cy = 122;
+  fLayer.appendChild(el('rect', { x: cx - 56, y: cy - 28, width: 112, height: 54, rx: 12, fill: balanced ? '#64748b' : '#ea580c', stroke: '#7c2d12', 'stroke-width': 2.4 }));
+  fLayer.appendChild(el('circle', { cx: cx - 32, cy: 152, r: 10, fill: '#1e293b' }));
+  fLayer.appendChild(el('circle', { cx: cx + 32, cy: 152, r: 10, fill: '#1e293b' }));
+  fLayer.appendChild(el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': 15, 'font-weight': 700 }, `m = ${mass} kg`));
+
+  // Vertical weight & normal arrows (balanced vertically)
+  fLayer.appendChild(el('line', { x1: cx, y1: cy - 30, x2: cx, y2: 42, stroke: '#0284c7', 'stroke-width': 2.5, 'stroke-dasharray': '4 3' }));
+  fLayer.appendChild(el('text', { x: cx, y: 34, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 11.5, 'font-weight': 700 }, `প্রতিক্রিয়া N = ${wt} N ↑`));
+  fLayer.appendChild(el('text', { x: cx, y: 194, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11.5, 'font-weight': 700 }, `ওজন W = mg = ${wt} N ↓`));
+
+  // Engine Force right arrow
+  const rLen = Math.min(185, Math.max(28, (fEng / (isCq1 ? 15 : 1000)) * 185));
+  if (fEng > 0) drawArrow(cx + 60, cy, cx + 60 + rLen, cy, '#16a34a', `প্রযুক্ত বল ${fEng} N →`);
+
+  // Friction Force left arrow
+  const lLen = Math.min(185, Math.max(28, (fFric / (isCq1 ? 15 : 1000)) * 185));
+  if (fFric > 0) drawArrow(cx - 60, cy, cx - 60 - lLen, cy, '#dc2626', `← ঘর্ষণ ${fFric} N`);
+
+  // Bottom readout card
+  fLayer.appendChild(el('rect', { x: 30, y: 206, width: 580, height: 50, rx: 12, fill: '#fff', stroke: balanced ? '#64748b' : '#ea580c', 'stroke-width': 2 }));
+  fLayer.appendChild(el('text', { x: 320, y: 236, 'text-anchor': 'middle', fill: balanced ? '#334155' : '#9a3412', 'font-size': 15, 'font-weight': 700 },
+    balanced
+      ? `⚖️ সাম্য বল! লব্ধিবল F_net = 0 N ⇒ ত্বরণ a = 0 m/s² (স্থির বা সমবেগ)`
+      : `লব্ধিবল F_net = ${fEng} − ${fFric} = ${fNet.toFixed(1)} N   |   ত্বরণ a = F_net / m = ${acc.toFixed(2)} m/s²`));
+
+  fNote.innerHTML = balanced
+    ? '⚖️ <b>সাম্য বল:</b> প্রযুক্ত বল ও ঘর্ষণ বল সমান ও বিপরীত ⇒ লব্ধিবল <b>0 N</b>, কোনো ত্বরণ নেই!'
+    : `💥 <b>অসাম্য বল:</b> কার্যকর লব্ধিবল = <b><span class="m">${fNet.toFixed(1)} N</span></b> ⇒ ত্বরণ <span class="m">a = ${fNet.toFixed(1)} / ${mass} = <b>${acc.toFixed(2)} m/s²</b></span>!`;
+}
+
+function syncSl() {
+  isCq1 = false;
+  fEng = Number(document.getElementById('fSl').value);
+  fFric = Number(document.getElementById('frSl').value);
+  mass = Number(document.getElementById('mSl').value);
+  document.getElementById('fRead').textContent = `${fEng} N`;
+  document.getElementById('frRead').textContent = `${fFric} N`;
+  document.getElementById('mRead').textContent = `${mass} kg`;
+  renderForce();
+}
+['fSl', 'frSl', 'mSl'].forEach(id => document.getElementById(id).addEventListener('input', () => { mCtrl.done('sl'); syncSl(); }));
+
+document.getElementById('preMcq').addEventListener('click', () => {
+  isCq1 = false; fEng = 800; fFric = 50; mass = 200;
+  document.getElementById('fSl').value = 800; document.getElementById('frSl').value = 50; document.getElementById('mSl').value = 200;
+  document.getElementById('fRead').textContent = '800 N'; document.getElementById('frRead').textContent = '50 N'; document.getElementById('mRead').textContent = '200 kg';
+  renderForce(); L.pop();
+});
+document.getElementById('preEq').addEventListener('click', () => {
+  isCq1 = false; fEng = 200; fFric = 200; mass = 100;
+  document.getElementById('fSl').value = 200; document.getElementById('frSl').value = 200; document.getElementById('mSl').value = 100;
+  document.getElementById('fRead').textContent = '200 N'; document.getElementById('frRead').textContent = '200 N'; document.getElementById('mRead').textContent = '100 kg';
+  mCtrl.done('eq'); renderForce(); L.good();
+});
+document.getElementById('preCq1').addEventListener('click', () => {
+  isCq1 = true; fEng = 9.5; fFric = 1.5; mass = 10;
+  document.getElementById('fRead').textContent = '9.5 N'; document.getElementById('frRead').textContent = '1.5 N'; document.getElementById('mRead').textContent = '10 kg';
+  mCtrl.done('cq1'); renderForce(); L.good();
+});
+
+renderForce();
+
+/* Sort Mini-Game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'n1', title: '🛑 ১ম সূত্র (জড়তা)' },
+  { id: 'n2', title: '🚀 ২য় সূত্র (F = ma)' },
+  { id: 'n3', title: '↔️ ৩য় সূত্র (ক্রিয়া-প্রতিক্রিয়া)' }
+], [
+  { text: 'চলন্ত বাস হঠাৎ ব্রেক কষলে যাত্রী সামনের দিকে ঝুঁকে পড়া', bucket: 'n1' },
+  { text: '5 kg বস্তুতে 50 N বল প্রয়োগে 10 m/s² ত্বরণ সৃষ্টি', bucket: 'n2' },
+  { text: 'নৌকা থেকে লাফ দিলে নৌকা পেছনের দিকে সরে যাওয়া', bucket: 'n3' },
+  { text: 'কম্বল ঝাড়লে ধুলোবালি ঝরে পড়া', bucket: 'n1' },
+  { text: 'রকেট থেকে গ্যাস নিচে বের হয়ে রকেট ওপরে ওঠা', bucket: 'n3' },
+  { text: 'একই বলে হালকা বস্তুর ত্বরণ ভারী বস্তুর চেয়ে বেশি হওয়া', bucket: 'n2' }
+], 'l1-sort', 'নিউটনের ৩ সূত্রের সব বাস্তব উদাহরণ নিখুঁতভাবে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(নমুনা ৪, পৃ. ৯৫) 5 kg ভরের একটি বস্তুর ওপর 50 N বল প্রয়োগ করলে এর ত্বরণ কত m/s²?',
+    ans: 10,
+    hint: 'a = F / m = 50 / 5 = 10 m/s²।'
+  },
+  {
+    q: '(উদাহরণ পৃ. ৭৮) স্থির অবস্থান থেকে 10 s-এ একটি বস্তু 100 m দূরত্ব অতিক্রম করতে 20 N বল দিতে হয়েছে। বস্তুটির ভর কত kg?',
+    ans: 10,
+    hint: '100 = ½a(100) ⇒ a = 2 m/s² ⇒ m = F / a = 20 / 2 = 10 kg!'
+  },
+  {
+    q: '(সৃজনশীল ১গ, পৃ. ৯৭) 10 kg বাক্সে ঘর্ষণ বল 1.5 N এবং ত্বরণ 0.8 m/s² হলে প্রযুক্ত বল কত N?',
+    ans: 9.5, tol: 0.05,
+    hint: 'F = ma + f = 10 × 0.8 + 1.5 = 8 + 1.5 = 9.5 N।'
+  },
+  {
+    q: '(সৃজনশীল ২গ, পৃ. ৯৭) 1000 kg প্রাইভেট কারে প্রযুক্ত বল 1000 N এবং রাস্তার ঘর্ষণ বল 200 N হলে ত্বরণ কত m/s²?',
+    ans: 0.8, tol: 0.02,
+    hint: 'F_net = 1000 − 200 = 800 N ⇒ a = 800 / 1000 = 0.8 m/s²।'
+  }
+], 'solve', 'নিউটনের ২য় সূত্রের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ৯৪) বস্তু যে অবস্থায় আছে চিরকাল সে অবস্থায় থাকতে চাওয়ার প্রবণতা বা ধর্মকে কী বলে?',
+    ['জড়তা', 'বল', 'ত্বরণ', 'বেগ'],
+    'বস্তুর স্থির বা গতিশীল অবস্থা বজায় রাখার প্রবণতাকেই জড়তা (Inertia) বলে।',
+    'নিউটনের ১ম সূত্র কোন ধর্মের কথা বলে?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ৯৫) বলের মাত্রা কোনটি?',
+    ['MLT⁻²', 'MLT⁻¹', 'ML⁻²T²', 'M⁻¹LT⁻²'],
+    'বল F = ভর × ত্বরণ = M × LT⁻² = MLT⁻²।',
+    'ভর M আর ত্বরণ LT⁻² গুণ করো!'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৬, পৃ. ৯৬) গাড়িতে ডানে 800 N ও বামে 50 N ঘর্ষণ কাজ করলে লব্ধিবল কত?',
+    ['750 N', '800 N', '850 N', '1960 N'],
+    'বিপরীতমুখী বল হওয়ায় লব্ধিবল = 800 − 50 = 750 N।',
+    '800 N থেকে বিপরীতমুখী 50 N বিয়োগ করো!'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৭, পৃ. ৯৬) ঐ গাড়ির (ওজন 1960 N, লব্ধিবল 750 N, ঘর্ষণ 50 N) ক্ষেত্রে: (i) ভর 200 kg (ii) ত্বরণ 2.25 m/s² (iii) ঘর্ষণ শূন্য। কোনটি সঠিক?',
+    ['শুধু i', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'ভর = 1960/9.8 = 200 kg (সঠিক!); ত্বরণ = 750/200 = 3.75 m/s² (2.25 নয়!); ঘর্ষণ 50 N (শূন্য নয়!)। তাই শুধু i সঠিক!',
+    '750 ÷ 200 হিসাব করে দেখো — 2.25 আসে নাকি 3.75!'
+  ]
+], 'quiz', 'পাঠ ১-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — সমবেগে লব্ধিবল ০ এবং ঘর্ষণহীন ত্বরণ ব্যাখ্যা করো!';
+    return;
+  }
+  L.win('l1-teach', 'চমৎকার ব্যাখ্যা! নিউটনের সূত্র ও লব্ধিবলের ধারণা একদম মজবুত হয়েছে!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

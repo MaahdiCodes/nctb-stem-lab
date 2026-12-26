@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: ঘর্ষণ বল, প্রকারভেদ ও ঢালু বই পরীক্ষা (μ = tan θ) — পদার্থবিজ্ঞান অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #ffedd5; color: #c2410c; border-color: #ea580c; }
+
+  .sl-box { background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #9a3412; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #ea580c; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🛞</div>
+      <div class="coach-txt">
+        <b>ঘর্ষণ না থাকলে কী হতো?</b> তুমি এক পা-ও হাঁটতে পারতে না, কাগজে কলমের কালি লাগত না, এমনকি চলন্ত গাড়ি ব্রেক কষলেও থামত না! আবার অতিরিক্ত ঘর্ষণে ইঞ্জিন গরম হয় ও জ্বালানি নষ্ট হয়—তাই ঘর্ষণকে বলা হয় <b>“একটি প্রয়োজনীয় উপদ্রব (An Essential Hazard)”</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি ঢালু বইয়ের ওপর একটি ম্যাচের বাক্স রাখলে ধরি <span class="m">25°</span> কোণে বাক্সটি গড়িয়ে পড়তে শুরু করল (চিত্র ৩.১৮)। এখন ঐ বাক্সটির ওপর আরও দুটি ম্যাচ বাক্স চাপিয়ে ভর <b>৩ গুণ</b> করলে কত কোণে বাক্সগুলো পিছলাবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">অনেক বেশি কোণে (প্রায় 60°)</button>
+        <button class="pred-btn" data-ok="1">একই 25° কোণে — কারণ ভর বাড়ালে ঘর্ষণ ও ঢাল-বরাবর বল উভয়ই সমান হারে বাড়ে (μ_s = tan θ)!</button>
+        <button class="pred-btn" data-ok="0">অনেক কম কোণে (প্রায় 10°)</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Inclined Book Friction Experiment (Fig 3.18) -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ঢালু বইয়ে স্থিতি ঘর্ষণ সহগ (μ_s = tan θ) পরীক্ষা (চিত্র ৩.১৮)</h2>
+    <div id="mission4"></div>
+
+    <div class="sbar" id="surfBar">
+      <button class="sbtn" data-s="ice">🧊 বরফ (μ_s = 0.15 · কোণ ~8.5°)</button>
+      <button class="sbtn on" data-s="book">📘 বই ও ম্যাচবাক্স (μ_s = 0.45 · কোণ ~24.2°)</button>
+      <button class="sbtn" data-s="rubber">🛞 রাবার ও পিচ (μ_s = 0.80 · কোণ ~38.7°)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>বইটির ঢাল কোণ θ ধীরে ধীরে বাড়াও (0° থেকে 50°):</span><b id="angRead">θ = 18° (স্থির আছে!)</b></label>
+      <input id="angSl" type="range" min="0" max="50" step="1" value="18">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="frSvg" viewBox="0 0 640 270" width="100%" aria-label="ঢালু তলে স্থিতি ঘর্ষণ সহগ পরীক্ষা">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fff7ed"/>
+        <g id="frLayer"></g>
+        <g id="frFx"></g>
+      </svg>
+    </div>
+
+    <p id="frNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Types of Friction, Control Methods, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ঘর্ষণের ৪ প্রকার, সৃষ্টি ও নিয়ন্ত্রণের উপায় (পৃ. ৮৯–৯৪)</h2>
+    <div class="card">
+      <p>• <b>ঘর্ষণের উৎস (চিত্র ৩.১৬):</b> আপাতদৃষ্টিতে মসৃণ যেকোনো তলেই অণুবীক্ষণের নিচে সূক্ষ্ম <b>খাঁজ বা উঁচু-নিচু ঢেউ</b> থাকে—দুটি তল স্পর্শে এলে এই খাঁজগুলো আটকে গিয়ে গতির বিপরীতে বাধা সৃষ্টি করে।</p>
+      <p>• <b>ঘর্ষণের প্রকারভেদ:</b> (১) <b>স্থিতি ঘর্ষণ</b> (<span class="m">f_s = μ_s N</span>, হাঁটতে সাহায্য করে) · (২) <b>গতি/পিছলানো ঘর্ষণ</b> (ঘষে চলার সময়) · (৩) <b>আবর্ত ঘর্ষণ</b> (চাকা/বল গড়িয়ে চলার সময় — <b>সবচেয়ে কম!</b>) · (৪) <b>প্রবাহী ঘর্ষণ</b> (তরল বা বাতাসে — প্যারাস্যুট, প্লেন)।</p>
+      <p>• <b>ঘর্ষণ কমানোর উপায়:</b> তল মসৃণ করা, পিচ্ছিলকারক (তেল/গ্রিজ) ব্যবহার, <b>চাকা ও বল-বিয়ারিং</b> লাগানো, বিমান/গাড়ির <b>স্ট্রিমলাইনড</b> (মাছের মতো) আকার দেওয়া।</p>
+      <p>• <b>ঘর্ষণ বাড়ানোর উপায় (সংক্ষিপ্ত ৩):</b> গাড়ির টায়ার ও জুতার তলায় <b>খাঁজ কাটা</b> (যাতে পিচ্ছিল রাস্তায় পানি খাঁজে ঢুকে টায়ার রাস্তা আঁকড়ে ধরতে পারে!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ঘর্ষণের ক্রম ও টায়ার মন্ত্র:</b><br>
+      <i>"<b>স্থিতি &gt; পিছলানো &gt; আবর্ত</b> — চাকা লাগালেই ঘর্ষণ কমে ঝটপট!<br>
+      ঢালু বইয়ে <b><span class="m">μ_s = tan θ</span></b> — ভর বাড়ালেও কোণ থাকে ঠিকঠাক!<br>
+      টায়ারে <b>খাঁজ কাটলে</b> পানি সরে, <b>গ্রিপ</b> বাড়ে একদম পাক!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত ৩ (পৃ. ৯৭)</div>
+        <div class="f-q">গাড়ির টায়ারে খাঁজ কাটা থাকে কেন?</div>
+        <div class="f-a">খাঁজগুলো রাস্তাকে ভালোভাবে আঁকড়ে ধরে <b>ঘর্ষণ বাড়ায়</b> এবং ভেজা রাস্তায় পানি খাঁজ দিয়ে বের হয়ে যায়—ফলে গাড়ি পিছলে (skid) যায় না ও সহজে ব্রেক ধরে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২ক (পৃ. ৯৭)</div>
+        <div class="f-q">আবর্ত ঘর্ষণ (Rolling Friction) কাকে বলে?</div>
+        <div class="f-a">কোনো বস্তু যখন অন্য তলের ওপর দিয়ে <b>গড়িয়ে (ঘুরতে ঘুরতে)</b> চলে (যেমন সাইকেলের চাকা, মার্বেল, ট্রলি ব্যাগের চাকা), তখন যে ক্ষুদ্র ঘর্ষণ কাজ করে তাকে আবর্ত ঘর্ষণ বলে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৯৪</div>
+        <div class="f-q">প্যারাস্যুট দিয়ে আকাশ থেকে নিরাপদে নামতে কোন ঘর্ষণ সাহায্য করে?</div>
+        <div class="f-a"><b>প্রবাহী ঘর্ষণ (বাতাসের বাধা)!</b> প্যারাস্যুটের বড় ক্ষেত্রফলের কারণে বাতাসের ঊর্ধ্বমুখী ঘর্ষণ বল বেগকে নিরাপদ সীমায় কমিয়ে আনে!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ঘর্ষণ কমানোর উপায় বনাম বাড়ানোর উপায় আলাদা করো!</h2>
+    <div class="coach">
+      <div class="coach-av">🗂️</div>
+      <div class="coach-txt">প্রতিটি কৌশল কি <b>ঘর্ষণ কমানোর</b> নাকি <b>ঘর্ষণ বাড়ানোর</b> জন্য ব্যবহার করা হয়? সঠিক ঝুড়িতে সাজাও!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (ঘর্ষণ বল ও সহগের অঙ্ক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ম্যাগলেভ ট্রেন — ঘর্ষণহীন ভাসমান গতির ভবিষ্যৎ!</summary>
+      <div class="bridge-body">
+        <p>জাপান ও চীনের <b>ম্যাগলেভ (Maglev)</b> ট্রেন শক্তিশালী চুম্বকের সাহায্যে লাইনের ওপর শূন্যে ভেসে চলে—কোনো চাকা লাইন স্পর্শ করে না! ফলে কঠিন ঘর্ষণ শূন্য, থাকে শুধু বাতাসের প্রবাহী ঘর্ষণ, তাই এই ট্রেন ঘণ্টায় <b>600 km/h</b>-এর বেশি বেগে ছুটতে পারে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>“ঘর্ষণ একটি প্রয়োজনীয় উপদ্রব (Essential Hazard)”—ঘর্ষণের দুটি উপকারিতা এবং দুটি অসুবিধা উল্লেখ করে বন্ধুকে নিজের ভাষায় ব্যাখ্যা করো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: উপকারিতা—ঘর্ষণের কারণে আমরা হাঁটতে পারি, কলমে লিখতে পারি ও গাড়ি ব্রেক করে থামাতে পারি। অসুবিধা—ঘর্ষণের ফলে ইঞ্জিন গরম হয়ে শক্তির অপচয় হয় ও যন্ত্রাংশ ক্ষয় হয়। তাই এটি প্রয়োজনীয় উপদ্রব..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'ঘর্ষণ বল, প্রকারভেদ ও ঢালু বই পরীক্ষা (μ = tan θ)',
+  tag: 'পদার্থবিজ্ঞান ৩ · পাঠ ৪',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg4');
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>চমৎকার!</b> <span class="m">mg sin θ = μ_s mg cos θ</span> থেকে <span class="m">mg</span> কাটাকাটি হয়ে <b><span class="m">μ_s = tan θ</span></b>! তাই ভর ৩ গুণ করলেও পিছলানোর কোণ ঠিক <span class="m">25°</span>-ই থাকবে!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>পৃ. ৯১-এর পরীক্ষাটি মনে করো!</b> ভর বাড়ালে ঘর্ষণও বাড়ে, আবার নিচে নামার বলও একই অনুপাতে বাড়ে—তাই ঠিক একই <span class="m">25°</span> কোণেই পিছলাবে!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission4'), [
+  { id: 'slide',  text: 'বইয়ের কোণ θ বাড়িয়ে ২৫° বা তার বেশি করে ম্যাচবাক্সটিকে পিছলে নামতে দেখো!' },
+  { id: 'ice',    text: '“বরফ (μ_s = 0.15)” তল বেছে নিয়ে দেখো মাত্র ৯° কোণেই বাক্স পিছলে যায়' },
+  { id: 'rubber', text: '“রাবার ও পিচ (μ_s = 0.80)” বেছে নিয়ে দেখো ৩৮° পর্যন্ত বাক্স আটকে থাকে!' }
+], 'l4-mission', 'ঘর্ষণ ও ঢাল কোণ ল্যাব জয় করেছ!');
+
+const frLayer = document.getElementById('frLayer');
+const frFx = document.getElementById('frFx');
+const frNote = document.getElementById('frNote');
+
+const SURFS = {
+  ice:    { name: 'বরফ তল', mu: 0.15, col: '#0284c7', plank: '#bae6fd' },
+  book:   { name: 'বই ও ম্যাচবাক্স', mu: 0.45, col: '#ea580c', plank: '#fed7aa' },
+  rubber: { name: 'রাবার ও পিচ', mu: 0.80, col: '#334155', plank: '#cbd5e1' }
+};
+let surfKey = 'book';
+let angleDeg = 18;
+
+function renderFr() {
+  frLayer.innerHTML = '';
+  const sf = SURFS[surfKey];
+  const rad = (angleDeg * Math.PI) / 180;
+  const tanVal = Math.tan(rad);
+  const critDeg = (Math.atan(sf.mu) * 180) / Math.PI;
+  const sliding = tanVal > sf.mu;
+
+  document.getElementById('angRead').textContent = `θ = ${angleDeg}° (tan θ = ${tanVal.toFixed(2)} · ${sliding ? 'পিছলে পড়ছে! 💨' : 'স্থিতি ঘর্ষণে স্থির! 🛑'})`;
+
+  // Pivot at left-bottom (78, 224)
+  const px = 78, py = 224, len = 290;
+  const ex = px + len * Math.cos(rad);
+  const ey = py - len * Math.sin(rad);
+
+  // Horizontal table base
+  frLayer.appendChild(el('line', { x1: 42, y1: py, x2: 390, y2: py, stroke: '#475569', 'stroke-width': 4 }));
+
+  // Angle arc
+  if (angleDeg > 2) {
+    const ax = px + 62 * Math.cos(rad), ay = py - 62 * Math.sin(rad);
+    frLayer.appendChild(el('path', { d: `M ${px + 62} ${py} A 62 62 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`, fill: 'none', stroke: sf.col, 'stroke-width': 2.5 }));
+    frLayer.appendChild(el('text', { x: px + 76, y: py - 10, fill: sf.col, 'font-size': 12.5, 'font-weight': 700 }, `θ = ${angleDeg}°`));
+  }
+
+  // Tilted book plank
+  frLayer.appendChild(el('line', { x1: px, y1: py, x2: ex, y2: ey, stroke: sf.col, 'stroke-width': 12, 'stroke-linecap': 'round' }));
+
+  // Matchbox on plank (shifts down toward pivot if sliding!)
+  const distAlong = sliding ? 92 : 196;
+  const bx = px + distAlong * Math.cos(rad);
+  const by = py - distAlong * Math.sin(rad);
+  const boxG = el('g', { transform: `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${-angleDeg})` });
+  boxG.appendChild(el('rect', { x: -24, y: -32, width: 48, height: 26, rx: 5, fill: sliding ? '#dc2626' : '#16a34a', stroke: '#fff', 'stroke-width': 2 }));
+  boxG.appendChild(el('text', { x: 0, y: -15, 'text-anchor': 'middle', fill: '#fff', 'font-size': 10.5, 'font-weight': 700 }, 'ম্যাচ'));
+  frLayer.appendChild(boxG);
+
+  // Right metrics card
+  frLayer.appendChild(el('rect', { x: 406, y: 24, width: 210, height: 220, rx: 16, fill: '#fff', stroke: sliding ? '#dc2626' : '#16a34a', 'stroke-width': 2 }));
+  frLayer.appendChild(el('text', { x: 511, y: 52, 'text-anchor': 'middle', fill: sf.col, 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, sf.name));
+  frLayer.appendChild(el('text', { x: 422, y: 84, fill: '#334155', 'font-size': 13, 'font-weight': 700 }, `স্থিতি ঘর্ষণ সহগ μ_s = ${sf.mu.toFixed(2)}`));
+  frLayer.appendChild(el('text', { x: 422, y: 110, fill: '#334155', 'font-size': 13, 'font-weight': 700 }, `সংকট কোণ θ_c = ${critDeg.toFixed(1)}°`));
+  frLayer.appendChild(el('text', { x: 422, y: 136, fill: '#0f172a', 'font-size': 13.5, 'font-weight': 700 }, `বর্তমান tan(${angleDeg}°) = ${tanVal.toFixed(2)}`));
+  frLayer.appendChild(el('rect', { x: 422, y: 158, width: 178, height: 66, rx: 12, fill: sliding ? '#fee2e2' : '#dcfce7' }));
+  frLayer.appendChild(el('text', { x: 511, y: 186, 'text-anchor': 'middle', fill: sliding ? '#b91c1c' : '#15803d', 'font-size': 14, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    sliding ? '💨 পিছলে নামছে!' : '🛑 স্থির আটকে আছে'));
+  frLayer.appendChild(el('text', { x: 511, y: 210, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11.5, 'font-weight': 700 },
+    sliding ? 'tan θ > μ_s (গতি ঘর্ষণ)' : 'tan θ ≤ μ_s (স্থিতি ঘর্ষণ)'));
+
+  frNote.innerHTML = sliding
+    ? `💨 <b>পিছলে নামছে!</b> <span class="m">tan(${angleDeg}°) = ${tanVal.toFixed(2)} &gt; μ_s (${sf.mu})</span> — ঢাল বরাবর অভিকর্ষের উপাংশ সর্বোচ্চ স্থিতি ঘর্ষণকে ছাড়িয়ে গেছে!`
+    : `🛑 <b>স্থির আছে!</b> <span class="m">tan(${angleDeg}°) = ${tanVal.toFixed(2)} ≤ μ_s (${sf.mu})</span> — স্থিতি ঘর্ষণ বাক্সটিকে ধরে রেখেছে!`;
+}
+
+document.querySelectorAll('#surfBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#surfBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    surfKey = b.dataset.s;
+    if (surfKey === 'ice') mCtrl.done('ice');
+    if (surfKey === 'rubber') mCtrl.done('rubber');
+    L.pop();
+    renderFr();
+  });
+});
+
+document.getElementById('angSl').addEventListener('input', (e) => {
+  angleDeg = Number(e.target.value);
+  if (surfKey === 'book' && angleDeg >= 25) mCtrl.done('slide');
+  renderFr();
+});
+
+renderFr();
+
+/* Sort Mini-Game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'dec', title: '🧊 ঘর্ষণ কমানোর উপায়' },
+  { id: 'inc', title: '🛞 ঘর্ষণ বাড়ানোর উপায়' }
+], [
+  { text: 'চাকা ও বল-বিয়ারিং ব্যবহার করা', bucket: 'dec' },
+  { text: 'গাড়ির টায়ার ও জুতার তলায় খাঁজ কাটা', bucket: 'inc' },
+  { text: 'যন্ত্রাংশে তেল বা গ্রিজ (পিচ্ছিলকারক) দেওয়া', bucket: 'dec' },
+  { text: 'বিমান ও স্পোর্টস কারের স্ট্রিমলাইনড আকার', bucket: 'dec' },
+  { text: 'পিচ্ছিল বরফের রাস্তায় বালি বা নুড়ি ছিটানো', bucket: 'inc' },
+  { text: 'প্যারাস্যুটের ক্ষেত্রফল বড় করে বাতাসের বাধা বাড়ানো', bucket: 'inc' }
+], 'l4-sort', 'ঘর্ষণ কমানো ও বাড়ানোর সব উপায় নিখুঁতভাবে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'একটি 5 kg বাক্সের অভিলম্ব প্রতিক্রিয়া N = 49 N এবং স্থিতি ঘর্ষণ সহগ μ_s = 0.2 হলে সর্বোচ্চ স্থিতি ঘর্ষণ বল f_s কত N?',
+    ans: 9.8, tol: 0.1,
+    hint: 'f_s = μ_s N = 0.2 × 49 = 9.8 N।'
+  },
+  {
+    q: 'একটি ঢালু বই 45° কোণে কাত করলে ম্যাচবাক্স পিছলাতে শুরু করে। স্থিতি ঘর্ষণ সহগ μ_s (= tan 45°) কত?',
+    ans: 1,
+    hint: 'μ_s = tan 45° = 1!'
+  },
+  {
+    q: '(সৃজনশীল ১ঘ, পৃ. ৯৭) 10 kg বাক্সে 9.5 N বল ঘর্ষণবিহীন মেঝেতে প্রয়োগ করলে ত্বরণ কত m/s² হবে?',
+    ans: 0.95, tol: 0.02,
+    hint: 'ঘর্ষণ শূন্য হলে a = F / m = 9.5 / 10 = 0.95 m/s²!'
+  },
+  {
+    q: 'একটি বাক্সকে 50 N বলে টানায় ঘর্ষণ 14 N বাধা দিল। বাক্সটির ভর 6 kg হলে এর ত্বরণ কত m/s²?',
+    ans: 6,
+    hint: 'F_net = 50 − 14 = 36 N ⇒ a = 36 / 6 = 6 m/s²।'
+  }
+], 'solve', 'ঘর্ষণ বলের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'নিচের কোন ঘর্ষণটির মান সবচেয়ে কম?',
+    ['আবর্ত ঘর্ষণ (Rolling Friction)', 'স্থিতি ঘর্ষণ', 'পিছলানো ঘর্ষণ', 'সবগুলো সমান'],
+    'চাকা বা বল গড়িয়ে চললে আবর্ত ঘর্ষণ সবচেয়ে কম হয়—তাই ভারী বাক্সে চাকা লাগানো হয়!',
+    'ট্রলি ব্যাগে চাকা লাগালে টানা এত সহজ হয় কেন?'
+  ],
+  [
+    'ঘর্ষণ বল সবসময় কোন দিকে ক্রিয়া করে?',
+    ['প্রযুক্ত বল বা গতির বিপরীত দিকে', 'গতির একই দিকে', 'খাড়া উপরের দিকে', 'খাড়া নিচের দিকে'],
+    'ঘর্ষণ একটি বাধাদানকারী বল—তাই এটি সর্বদা গতির বা গতির চেষ্টার বিপরীত দিকে কাজ করে!',
+    'ঘর্ষণ গতিকে বাড়ায় নাকি বাধা দেয়?'
+  ],
+  [
+    'বই ঢালু করার পরীক্ষায় (চিত্র ৩.১৮) θ কোণে বস্তু পিছলাতে শুরু করলে স্থিতি ঘর্ষণ সহগ μ_s সমান কী?',
+    ['tan θ', 'sin θ', 'cos θ', 'cot θ'],
+    'mg sin θ = μ_s mg cos θ ⇒ μ_s = sin θ / cos θ = tan θ!',
+    'sin θ-কে cos θ দিয়ে ভাগ করলে কোন ত্রিকোণমিতিক অনুপাত পাওয়া যায়?'
+  ],
+  [
+    'দুটি আপাত মসৃণ তলের মধ্যে ঘর্ষণ বল উৎপন্ন হওয়ার মূল কারণ কী? (সৃজনশীল ১খ)',
+    ['তল দুটির আণুবীক্ষণিক খাঁজ ও অমসৃণতা পরস্পর আটকে যাওয়া', 'বস্তুর রং', 'বাতাসের তাপমাত্রা', 'চুম্বকত্ব'],
+    'অণুবীক্ষণে সব তলেই উঁচু-নিচু খাঁজ দেখা যায়—এরা একে অপরের খাঁজে আটকে গিয়ে ঘর্ষণ সৃষ্টি করে!',
+    'চিত্র ৩.১৬-এর অণুবীক্ষণ জুমের ছবিটি মনে করো!'
+  ]
+], 'quiz', 'পাঠ ৪-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — উপকারিতা ও অসুবিধা দুটোই লেখো!';
+    return;
+  }
+  L.win('l4-teach', 'দারুণ ব্যাখ্যা! ঘর্ষণের বিজ্ঞান ও বাস্তব প্রয়োগ সুন্দরভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: মহাকর্ষ বল, অভিকর্ষজ ত্বরণ (g) ও কপিকল ব্যবস্থা — পদার্থবিজ্ঞান অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #ffedd5; color: #c2410c; border-color: #ea580c; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #9a3412; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #ea580c; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🌍</div>
+      <div class="coach-txt">
+        <b>একই মহাকর্ষ বল গাছের আপেলকে মাটিতে ফেলে, আবার চাঁদকে পৃথিবীর চারপাশে ঘোরায়!</b> নিউটনের মহাকর্ষ সূত্র <b><span class="m">F = G m₁m₂ / r²</span></b> আমাদের বলে দূরত্ব বাড়ালে আকর্ষণ বল বর্গ-ব্যস্তানুপাতিক হারে কমে। আর টেবিল-কপিকল ল্যাবে দেখব কীভাবে এক বস্তুর ওজন আরেক বস্তুকে টেনে নিয়ে যায়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>দুটি গ্রহের মধ্যবর্তী দূরত্ব (<span class="m">r</span>) যদি ঠিক <b>দ্বিগুণ (<span class="m">2r</span>)</b> করা হয় (ভর অপরিবর্তিত রেখে), তবে তাদের মধ্যকার মহাকর্ষ বল কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">অর্ধেক (½ গুণ) হবে</button>
+        <button class="pred-btn" data-ok="1">এক-চতুর্থাংশ (¼ গুণ) হবে — কারণ F ∝ 1 / r² (2² = 4)!</button>
+        <button class="pred-btn" data-ok="0">দ্বিগুণ (2 গুণ) হবে</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Gravity (1/r²) & Pulley Tension Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: মহাকর্ষ বল (1/r²) ও টেবিল-কপিকল (চিত্র ৩.০৯) সিমুলেটর</h2>
+    <div id="mission3"></div>
+
+    <div class="sbar" id="tabBar">
+      <button class="sbtn on" data-t="grav">🌍 মহাকর্ষ বল ল্যাব (F = Gm₁m₂/r²)</button>
+      <button class="sbtn" data-t="pul">⚙️ টেবিল-কপিকল ল্যাব (a = Mg / (M + m))</button>
+    </div>
+
+    <div id="gravCtrl">
+      <div class="sl-grid">
+        <div class="sl-box">
+          <label><span>দূরত্ব r (একক: 1 থেকে 4 গুণ):</span><b id="rRead">r = 1 গুণ</b></label>
+          <input id="rSl" type="range" min="1" max="4" step="0.5" value="1">
+        </div>
+        <div class="sl-box">
+          <label><span>ভরের গুণফল m₁×m₂ (আপেক্ষিক):</span><b id="mmRead">1×</b></label>
+          <input id="mmSl" type="range" min="1" max="4" step="1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <div id="pulCtrl" style="display:none">
+      <div class="sl-grid">
+        <div class="sl-box">
+          <label><span>টেবিলের ওপর ভর m (kg):</span><b id="pmRead">6 kg</b></label>
+          <input id="pmSl" type="range" min="2" max="16" step="2" value="6">
+        </div>
+        <div class="sl-box">
+          <label><span>ঝুলন্ত ভর M (kg):</span><b id="pMRead">4 kg</b></label>
+          <input id="pMSl" type="range" min="2" max="16" step="2" value="4">
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="gpSvg" viewBox="0 0 640 270" width="100%" aria-label="মহাকর্ষ ও কপিকল সিমুলেটর">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fff7ed"/>
+        <g id="gpLayer"></g>
+        <g id="gpFx"></g>
+      </svg>
+    </div>
+
+    <p id="gpNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 মহাকর্ষ, অভিকর্ষজ ত্বরণ (g) ও কপিকলের মূল সূত্র (পৃ. ৭৯–৮৩)</h2>
+    <div class="card">
+      <p>• <b>নিউটনের মহাকর্ষ সূত্র:</b> <b><span class="m">F = G m₁m₂ / r²</span></b>, যেখানে সর্বজনীন মহাকর্ষীয় ধ্রুবক <b><span class="m">G = 6.67 × 10⁻¹¹ N m² kg⁻²</span></b>।</p>
+      <p>• <b>অভিকর্ষজ ত্বরণ (<span class="m">g</span>):</b> <span class="m">mg = GMm / R² ⇒ <b>g = GM / R²</b></span>! পৃথিবীর ভর <span class="m">M = 5.98 × 10²⁴ kg</span> ও ব্যাসার্ধ <span class="m">R = 6.37 × 10⁶ m</span> বসালে <b><span class="m">g ≈ 9.8 m/s²</span></b>! লক্ষ্য করো: <span class="m">g</span> বস্তুর ভর <span class="m">m</span>-এর ওপর নির্ভর করে না!</p>
+      <p>• <b>টেবিল-কপিকল ব্যবস্থা (চিত্র ৩.০৯, পৃ. ৮১):</b> ঘর্ষণহীন টেবিলে ভর <span class="m">m</span> ও ঝুলন্ত ভর <span class="m">M</span>-কে সুতায় বাঁধলে: <span class="m">T = ma</span> এবং <span class="m">Mg − T = Ma</span> ⇒ ত্বরণ <b><span class="m">a = Mg / (M + m)</span></b> এবং সুতার টান <b><span class="m">T = mMg / (M + m)</span></b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>মহাকর্ষ ও কপিকল মন্ত্র:</b><br>
+      <i>"<b>দূরত্ব ২ গুণ</b> হলে বল হয় <b>¼</b> (<span class="m">1/r²</span>),<br>
+      <b><span class="m">g = GM/R²</span></b> — বস্তুর ভর <span class="m">m</span> নেই এ সূত্রে আর!<br>
+      কপিকলে ত্বরণ <b>ঝুলন্ত ওজন ভাগ মোট ভর</b> — <b><span class="m">a = Mg / (M + m)</span></b> তার!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৭৯</div>
+        <div class="f-q">পৃথিবীর ব্যাসার্ধ (R) মেরু বনাম বিষুব অঞ্চলে কেমন—আর কোথায় g বেশি?</div>
+        <div class="f-a">পৃথিবী মেরু অঞ্চলে সামান্য চাপা (<span class="m">R</span> কম) এবং বিষুব অঞ্চলে স্ফীত (<span class="m">R</span> বেশি)। যেহেতু <span class="m">g ∝ 1/R²</span>, তাই <b>মেরু অঞ্চলে g সর্বোচ্চ (~9.83 m/s²)</b> এবং বিষুব অঞ্চলে সর্বনিম্ন (~9.78 m/s²)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৮৩</div>
+        <div class="f-q">রাবার ব্যান্ডের স্প্রিং ব্যালেন্সে (চিত্র ৩.১১) প্রতিটি ৫ টাকার কয়েনের ভর কত ধরা হয়েছে?</div>
+        <div class="f-a">প্রতিটি ৫ টাকার কয়েনের ভর <b>8 gm</b> ⇒ ৫টি কয়েনে মোট <b>40 gm</b> ধরে স্কেল দাগ কাটা যায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · ভর বনাম ওজন</div>
+        <div class="f-q">চাঁদে নিয়ে গেলে 60 kg মানুষের ভর ও ওজন কত হবে? (চাঁদে g ≈ 1.63 m/s²)</div>
+        <div class="f-a">ভর সর্বত্র ধ্রুব ⇒ চাঁদেও ভর <b>60 kg</b>! কিন্তু ওজন পৃথিবীতে <span class="m">60×9.8 = 588 N</span> হলেও চাঁদে প্রায় ১/৬ ভাগ অর্থাৎ <b>~98 N</b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Order Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: মহাকর্ষ বলের মান বড় থেকে ছোটো ক্রমে সাজাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🔢</div>
+      <div class="coach-txt">একই দুটি ভরের মধ্যে দূরত্ব <span class="m">r, 2r, 3r, 4r</span> হলে মহাকর্ষ বল <span class="m">F</span>-এর মান সবচেয়ে <b>বেশি থেকে সবচেয়ে কম</b> ক্রমে সাজাও!</div>
+    </div>
+    <div id="orderBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (ওজন, মহাকর্ষ ও কপিকলের অঙ্ক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: পৃথিবীর কেন্দ্রে ওজন শূন্য ও কৃত্রিম উপগ্রহের কক্ষবেগ!</summary>
+      <div class="bridge-body">
+        <p>পৃথিবীর পৃষ্ঠ থেকে গভীরে গেলে <span class="m">g′ = g(1 − h/R)</span> — অর্থাৎ <b>পৃথিবীর কেন্দ্রে <span class="m">g = 0</span></b>, তাই সেখানে তোমার ওজন শূন্য! আর কৃত্রিম উপগ্রহ পৃথিবীকে ঘিরে ভাসে কারণ অভিকর্ষ বলই এর কেন্দ্রমুখী বল জোগায় (<span class="m">mv²/r = GMm/r² ⇒ v = √(GM/r)</span>)!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>ভূপৃষ্ঠের কাছে থাকা একটি <span class="m">1 kg</span> পাথর আর একটি <span class="m">100 kg</span> পাথর—পৃথিবী ১০০ কেজি পাথরকে ১০০ গুণ বেশি বলে টানে, তবুও দুটি একই ত্বরণে (<span class="m">g = 9.8 m/s²</span>) নিচে পড়ে কেন? <span class="m">F = ma</span> ও <span class="m">F = GMm/R²</span> দিয়ে বন্ধুকে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: পৃথিবীর আকর্ষণ বল F = GMm/R² বস্তুর ভর m-এর সমানুপাতিক, আবার ত্বরণ a = F/m = GM/R² হওয়ায় লব ও হর থেকে m কাটাকাটি হয়ে যায়। তাই g ভরের ওপর নির্ভর করে না..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'মহাকর্ষ বল, অভিকর্ষজ ত্বরণ (g) ও কপিকল ব্যবস্থা',
+  tag: 'পদার্থবিজ্ঞান ৩ · পাঠ ৩',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-04-friction-safe-travel.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg3');
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> মহাকর্ষ বল দূরত্বের বর্গের ব্যস্তানুপাতিক (<span class="m">F ∝ 1/r²</span>)। তাই <span class="m">r</span> দ্বিগুণ হলে <span class="m">F</span> হয় <b>1 / 2² = ¼ গুণ</b>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>বর্গের সূত্র মনে রাখো!</b> <span class="m">F = G m₁m₂ / r²</span> ⇒ নিচে <span class="m">r</span>-এর বর্গ আছে, তাই ২ গুণ দূরত্বে বল হবে <b>¼ গুণ</b>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission3'), [
+  { id: 'r2',  text: 'মহাকর্ষ ল্যাবে দূরত্ব r = 2 গুণ করে বল ¼ (0.25×) হতে দেখো' },
+  { id: 'pul', text: '“টেবিল-কপিকল ল্যাব” ট্যাবে যাও' },
+  { id: 'eqm', text: 'কপিকলে টেবিল ভর m ও ঝুলন্ত ভর M সমান করে দেখো ত্বরণ ঠিক g/2 = 4.9 m/s² হয়!' }
+], 'l3-mission', 'মহাকর্ষ ও কপিকল ল্যাব জয় করেছ!');
+
+const gpLayer = document.getElementById('gpLayer');
+const gpFx = document.getElementById('gpFx');
+const gpNote = document.getElementById('gpNote');
+
+let tab = 'grav';
+let rMul = 1, mmMul = 1;
+let pMass = 6, hangM = 4;
+
+function renderGp() {
+  gpLayer.innerHTML = '';
+  gpFx.innerHTML = '';
+
+  if (tab === 'grav') {
+    const fRel = mmMul / (rMul * rMul);
+    document.getElementById('rRead').textContent = `r = ${rMul} গুণ`;
+    document.getElementById('mmRead').textContent = `${mmMul}×`;
+
+    const cx = 320, cy = 112;
+    const sep = 58 + rMul * 54;
+    const x1 = cx - sep / 2, x2 = cx + sep / 2;
+
+    // Distance dashed line
+    gpLayer.appendChild(el('line', { x1, y1: cy, x2, y2: cy, stroke: '#94a3b8', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
+    gpLayer.appendChild(el('text', { x: cx, y: cy - 36, 'text-anchor': 'middle', fill: '#475569', 'font-size': 13, 'font-weight': 700 }, `দূরত্ব r = ${rMul}×`));
+
+    // Force inward arrows
+    const arrowL = Math.max(18, Math.min(82, fRel * 42));
+    gpLayer.appendChild(el('line', { x1: x1 + 26, y1: cy, x2: x1 + 26 + arrowL, y2: cy, stroke: '#dc2626', 'stroke-width': 4 }));
+    gpLayer.appendChild(el('line', { x1: x2 - 26, y1: cy, x2: x2 - 26 - arrowL, y2: cy, stroke: '#dc2626', 'stroke-width': 4 }));
+
+    // Masses
+    const rad = 22 + mmMul * 3;
+    gpLayer.appendChild(el('circle', { cx: x1, cy, r: rad, fill: '#2563eb', stroke: '#1e3a8a', 'stroke-width': 2.4 }));
+    gpLayer.appendChild(el('text', { x: x1, y: cy + 5, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 700 }, 'm₁'));
+    gpLayer.appendChild(el('circle', { cx: x2, cy, r: rad, fill: '#ea580c', stroke: '#9a3412', 'stroke-width': 2.4 }));
+    gpLayer.appendChild(el('text', { x: x2, y: cy + 5, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 700 }, 'm₂'));
+
+    // Readout card
+    gpLayer.appendChild(el('rect', { x: 40, y: 184, width: 560, height: 66, rx: 14, fill: '#fff', stroke: '#ea580c', 'stroke-width': 2 }));
+    gpLayer.appendChild(el('text', { x: 320, y: 210, 'text-anchor': 'middle', fill: '#9a3412', 'font-size': 15.5, 'font-weight': 700 },
+      `আপেক্ষিক মহাকর্ষ বল F = (${mmMul}) / (${rMul})² = ${fRel.toFixed(3)} F₀`));
+    gpLayer.appendChild(el('text', { x: 320, y: 236, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-family': 'Hind Siliguri, sans-serif' },
+      'নিউটনের ৩য় সূত্র: m₁ যে বলে m₂-কে টানে, m₂-ও ঠিক একই বলে m₁-কে টানে!'));
+
+    gpNote.innerHTML = `🌍 <b>মহাকর্ষ বল:</b> ভর গুণফল <span class="m">${mmMul}×</span> ও দূরত্ব <span class="m">${rMul}×</span> ⇒ বল হলো মূল বলের <b><span class="m">${fRel.toFixed(3)} গুণ</span></b>!`;
+  } else {
+    const g = 9.8;
+    const acc = (hangM * g) / (hangM + pMass);
+    const tens = pMass * acc;
+    document.getElementById('pmRead').textContent = `${pMass} kg`;
+    document.getElementById('pMRead').textContent = `${hangM} kg`;
+
+    // Table
+    gpLayer.appendChild(el('rect', { x: 48, y: 112, width: 280, height: 18, rx: 4, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 }));
+    gpLayer.appendChild(el('rect', { x: 64, y: 130, width: 16, height: 110, fill: '#94a3b8' }));
+    gpLayer.appendChild(el('rect', { x: 300, y: 130, width: 16, height: 110, fill: '#94a3b8' }));
+
+    // Pulley wheel at corner (332, 110)
+    gpLayer.appendChild(el('circle', { cx: 334, cy: 108, r: 16, fill: '#fef08a', stroke: '#ca8a04', 'stroke-width': 2.5 }));
+    gpLayer.appendChild(el('circle', { cx: 334, cy: 108, r: 4, fill: '#854d0e' }));
+
+    // Block m on table
+    gpLayer.appendChild(el('rect', { x: 140, y: 66, width: 68, height: 46, rx: 8, fill: '#2563eb', stroke: '#1e3a8a', 'stroke-width': 2.2 }));
+    gpLayer.appendChild(el('text', { x: 174, y: 94, 'text-anchor': 'middle', fill: '#fff', 'font-size': 14, 'font-weight': 700 }, `m=${pMass}kg`));
+
+    // String
+    gpLayer.appendChild(el('line', { x1: 208, y1: 92, x2: 334, y2: 92, stroke: '#dc2626', 'stroke-width': 3 }));
+    gpLayer.appendChild(el('line', { x1: 350, y1: 108, x2: 350, y2: 178, stroke: '#dc2626', 'stroke-width': 3 }));
+    gpLayer.appendChild(el('text', { x: 270, y: 82, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 12.5, 'font-weight': 700 }, `টান T = ${tens.toFixed(1)} N →`));
+
+    // Hanging mass M
+    gpLayer.appendChild(el('rect', { x: 324, y: 178, width: 52, height: 44, rx: 8, fill: '#ea580c', stroke: '#9a3412', 'stroke-width': 2.2 }));
+    gpLayer.appendChild(el('text', { x: 350, y: 205, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 700 }, `M=${hangM}kg`));
+    gpLayer.appendChild(el('text', { x: 350, y: 242, 'text-anchor': 'middle', fill: '#9a3412', 'font-size': 12, 'font-weight': 700 }, `Mg = ${(hangM * g).toFixed(1)} N ↓`));
+
+    // Right readout panel
+    gpLayer.appendChild(el('rect', { x: 408, y: 36, width: 204, height: 196, rx: 16, fill: '#fff', stroke: '#ea580c', 'stroke-width': 2 }));
+    gpLayer.appendChild(el('text', { x: 510, y: 66, 'text-anchor': 'middle', fill: '#9a3412', 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'কপিকলের হিসাব (পৃ. ৮১)'));
+    gpLayer.appendChild(el('text', { x: 510, y: 102, 'text-anchor': 'middle', fill: '#334155', 'font-size': 13, 'font-weight': 700 }, `a = Mg / (M + m)`));
+    gpLayer.appendChild(el('text', { x: 510, y: 132, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 19, 'font-weight': 700 }, `a = ${acc.toFixed(2)} m/s²`));
+    gpLayer.appendChild(el('line', { x1: 426, y1: 152, x2: 594, y2: 152, stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+    gpLayer.appendChild(el('text', { x: 510, y: 180, 'text-anchor': 'middle', fill: '#334155', 'font-size': 13, 'font-weight': 700 }, `সুতার টান T = ma`));
+    gpLayer.appendChild(el('text', { x: 510, y: 208, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 18, 'font-weight': 700 }, `T = ${tens.toFixed(1)} N`));
+
+    gpNote.innerHTML = `⚙️ <b>কপিকল ফল:</b> ঝুলন্ত ওজন <span class="m">Mg = ${(hangM * g).toFixed(1)} N</span>, মোট ভর <span class="m">${pMass + hangM} kg</span> ⇒ ত্বরণ <b><span class="m">${acc.toFixed(2)} m/s²</span></b> ও সুতার টান <b><span class="m">${tens.toFixed(1)} N</span></b>!`;
+  }
+}
+
+document.querySelectorAll('#tabBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#tabBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    tab = b.dataset.t;
+    document.getElementById('gravCtrl').style.display = tab === 'grav' ? '' : 'none';
+    document.getElementById('pulCtrl').style.display = tab === 'pul' ? '' : 'none';
+    if (tab === 'pul') mCtrl.done('pul');
+    L.pop();
+    renderGp();
+  });
+});
+
+document.getElementById('rSl').addEventListener('input', (e) => {
+  rMul = Number(e.target.value);
+  if (rMul >= 2) mCtrl.done('r2');
+  renderGp();
+});
+document.getElementById('mmSl').addEventListener('input', (e) => { mmMul = Number(e.target.value); renderGp(); });
+document.getElementById('pmSl').addEventListener('input', (e) => {
+  pMass = Number(e.target.value);
+  if (pMass === hangM) mCtrl.done('eqm');
+  renderGp();
+});
+document.getElementById('pMSl').addEventListener('input', (e) => {
+  hangM = Number(e.target.value);
+  if (pMass === hangM) mCtrl.done('eqm');
+  renderGp();
+});
+
+renderGp();
+
+/* Order Mini-Game */
+L.order(document.getElementById('orderBox'), [
+  'দূরত্ব r হলে মহাকর্ষ বল সর্বোচ্চ: F = 1.00 F₀',
+  'দূরত্ব 2r হলে মহাকর্ষ বল: F = 0.25 F₀ (¼ গুণ)',
+  'দূরত্ব 3r হলে মহাকর্ষ বল: F = 0.11 F₀ (1/9 গুণ)',
+  'দূরত্ব 4r হলে মহাকর্ষ বল সর্বনিম্ন: F = 0.0625 F₀ (1/16 গুণ)'
+], 'l3-order', 'বর্গ-ব্যস্তানুপাতিক সূত্র অনুযায়ী মহাকর্ষ বলের ক্রম নিখুঁতভাবে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'একটি বস্তুর ওজন 1960 N হলে পৃথিবীতে এর ভর কত kg? (g = 9.8 m/s²)',
+    ans: 200,
+    hint: 'm = W / g = 1960 / 9.8 = 200 kg।'
+  },
+  {
+    q: 'দুটি বস্তুর মধ্যবর্তী মহাকর্ষ বল 36 N। দূরত্ব ৩ গুণ করলে নতুন মহাকর্ষ বল কত N হবে?',
+    ans: 4,
+    hint: 'দূরত্ব ৩ গুণ ⇒ বল 3² = 9 ভাগ হবে ⇒ 36 / 9 = 4 N।'
+  },
+  {
+    q: '(চিত্র ৩.০৯, পৃ. ৮১) ঘর্ষণহীন টেবিলে m = 6 kg এবং ঝুলন্ত ভর M = 4 kg হলে ব্যবস্থাটির ত্বরণ কত m/s²? (g = 9.8 m/s²)',
+    ans: 3.92, tol: 0.05,
+    hint: 'a = Mg / (M + m) = (4 × 9.8) / (4 + 6) = 39.2 / 10 = 3.92 m/s²।'
+  },
+  {
+    q: '60 kg ভরের একজন মানুষের পৃথিবীপৃষ্ঠে ওজন কত N? (g = 9.8 m/s²)',
+    ans: 588,
+    hint: 'W = mg = 60 × 9.8 = 588 N।'
+  }
+], 'solve', 'মহাকর্ষ, ওজন ও কপিকলের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'সর্বজনীন মহাকর্ষীয় ধ্রুবক G-এর মান কত? (পৃ. ৭৯)',
+    ['6.67 × 10⁻¹¹ N m² kg⁻²', '9.8 N m² kg⁻²', '6.67 × 10¹¹ N m² kg⁻²', '6.02 × 10²³ N m² kg⁻²'],
+    'G = 6.67 × 10⁻¹¹ N m² kg⁻² — এর মান মহাবিশ্বের সর্বত্র সমান!',
+    'সূচকটি ঋণাত্মক (10⁻¹¹) এবং মান 6.67!'
+  ],
+  [
+    'পৃথিবীর কোন অঞ্চলে অভিকর্ষজ ত্বরণ g-এর মান সবচেয়ে বেশি?',
+    ['মেরু অঞ্চলে', 'বিষুব অঞ্চলে', 'পাহাড়ের চূড়ায়', 'পৃথিবীর কেন্দ্রে'],
+    'মেরু অঞ্চলে পৃথিবীর ব্যাসার্ধ R সবচেয়ে কম, আর g = GM/R² হওয়ায় সেখানে g সর্বোচ্চ!',
+    'g ∝ 1/R² — যেখানে ব্যাসার্ধ R সবচেয়ে কম, সেখানে g সবচেয়ে বেশি!'
+  ],
+  [
+    'অভিকর্ষজ ত্বরণ g = GM / R² সূত্রটি নিচের কোনটির ওপর নির্ভর করে না?',
+    ['পতনশীল বস্তুর ভর (m)', 'পৃথিবীর ভর (M)', 'পৃথিবীর ব্যাসার্ধ (R)', 'মহাকর্ষীয় ধ্রুবক (G)'],
+    'সূত্রে কেবল G, M ও R আছে — বস্তুর ভর m নেই!',
+    'g = GM / R² সূত্রে কোন প্রতীকটি অনুপস্থিত?'
+  ],
+  [
+    'ঘর্ষণহীন টেবিলে m ভরের বস্তু ও ঝুলন্ত M ভরের কপিকল ব্যবস্থার ত্বরণ কত? (পৃ. ৮১)',
+    ['a = Mg / (M + m)', 'a = mg / (M + m)', 'a = (M + m)g / M', 'a = g'],
+    'সমাধান করলে পাওয়া যায় a = Mg / (M + m) — যা সর্বদা g-এর চেয়ে কম!',
+    'মোট চালক বল Mg-কে মোট ভর (M + m) দিয়ে ভাগ করো!'
+  ]
+], 'quiz', 'পাঠ ৩-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — ভর m কাটাকাটি হওয়ার যুক্তি দেখাও!';
+    return;
+  }
+  L.win('l3-teach', 'চমৎকার ব্যাখ্যা! মহাকর্ষ ও অভিকর্ষজ ত্বরণের রহস্য দারুণভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ভরবেগ, ভরবেগের সংরক্ষণ ও মুখোমুখি সংঘর্ষ ল্যাব — পদার্থবিজ্ঞান অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7c2d12; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fdba74; background: #fff; color: #9a3412;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; color: #7c2d12; border-color: #ea580c; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; align-items: center; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #ffedd5; color: #c2410c; border-color: #ea580c; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #9a3412; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #ea580c; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #c2410c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fed7aa; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🎱</div>
+      <div class="coach-txt">
+        <b>একই বেগে আসা একটি সাইকেল আর একটি পাথরবোঝাই ট্রাকের মধ্যে কোনটিকে থামানো কঠিন?</b> অবশ্যই ট্রাক! কারণ <b>ভরবেগ <span class="m">p = mv</span></b> — ভর আর বেগের গুণফল। আর কোনো বাহ্যিক বল না থাকলে সংঘর্ষের আগে ও পরে মোট ভরবেগ সর্বদা <b>সমান (সংরক্ষিত)</b> থাকে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>সমান ভরের দুটি মার্বেলের মধ্যে একটি স্থির আছে (<span class="m">u₂ = 0</span>) এবং অন্যটি <span class="m">6 m/s</span> বেগে এসে সোজা ধাক্কা দিল (স্থিতিস্থাপক সংঘর্ষ, পৃ. ৭৩–৭৪)। ধাক্কার পর কী ঘটবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">দুটিই একসাথে 3 m/s বেগে চলতে থাকবে</button>
+        <button class="pred-btn" data-ok="1">ধাক্কা দেওয়া মার্বেলটি স্থির হয়ে যাবে (v₁ = 0) আর স্থির মার্বেলটি 6 m/s বেগে ছুটবে!</button>
+        <button class="pred-btn" data-ok="0">দুটিই উল্টো দিকে ফিরে যাবে</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Head-On Collision & Momentum Conservation Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ভরবেগের সংরক্ষণ ও মুখোমুখি সংঘর্ষ সিমুলেটর</h2>
+    <div id="mission2"></div>
+
+    <div class="sbar">
+      <button class="btn" id="crashBtn" type="button">💥 সংঘর্ষ ঘটাও</button>
+      <button class="sbtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+      <button class="sbtn on" id="preMarble" type="button">🎱 সমান ভর মার্বেল (পৃ. ৭৪)</button>
+      <button class="sbtn" id="preTruck" type="button">🚚 কার বনাম ট্রাক (সৃজনশীল ২)</button>
+      <button class="sbtn" id="preStick" type="button">🧲 মিলিত সংঘর্ষ (একসাথে জুড়ে যাওয়া)</button>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-box">
+        <label><span>ভর m₁ (kg):</span><b id="m1R">2 kg</b></label>
+        <input id="m1S" type="range" min="1" max="10" step="1" value="2">
+      </div>
+      <div class="sl-box">
+        <label><span>আদি বেগ u₁ (m/s):</span><b id="u1R">+6 m/s</b></label>
+        <input id="u1S" type="range" min="1" max="10" step="1" value="6">
+      </div>
+      <div class="sl-box">
+        <label><span>ভর m₂ (kg):</span><b id="m2R">2 kg</b></label>
+        <input id="m2S" type="range" min="1" max="12" step="1" value="2">
+      </div>
+      <div class="sl-box">
+        <label><span>আদি বেগ u₂ (m/s):</span><b id="u2R">0 m/s</b></label>
+        <input id="u2S" type="range" min="-8" max="4" step="1" value="0">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="colSvg" viewBox="0 0 640 270" width="100%" aria-label="ভরবেগের সংরক্ষণ ও সংঘর্ষ ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fff7ed"/>
+        <g id="colLayer"></g>
+        <g id="colFx"></g>
+      </svg>
+    </div>
+
+    <p id="colNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Safe Travel, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ভরবেগ, সংরক্ষণ সূত্র ও নিরাপদ ভ্রমণ (পৃ. ৭১–৭৫)</h2>
+    <div class="card">
+      <p>• <b>ভরবেগ (<span class="m">p</span>):</b> ভর ও বেগের গুণফল <b><span class="m">p = mv</span></b> (ভেক্টর রাশি, একক <b><span class="m">kg m s⁻¹</span></b>, মাত্রা <b><span class="m">[MLT⁻¹]</span></b>)।</p>
+      <p>• <b>ভরবেগের সংরক্ষণ নীতি:</b> বাহ্যিক বল শূন্য হলে সংঘর্ষের আগে ও পরের মোট ভরবেগ সমান: <b><span class="m">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</span></b>।</p>
+      <p>• <b>স্থিতিস্থাপক সংঘর্ষের বেগ (পৃ. ৭৩):</b> <span class="m">v₁ = [(m₁−m₂)u₁ + 2m₂u₂] / (m₁+m₂)</span> এবং <span class="m">v₂ = [(m₂−m₁)u₂ + 2m₁u₁] / (m₁+m₂)</span>।</p>
+      <p>• <b>নিরাপদ ভ্রমণ (পৃ. ৭৪):</b> গতিশক্তি <span class="m">½mv²</span> বেগের বর্গের সমানুপাতিক — বেগ দ্বিগুণ করলে দুর্ঘটনার শক্তি <b>৪ গুণ</b> বেড়ে যায়! তাই দুর্ঘটনা এড়ানোর প্রথম ধাপ হলো <b>গতি নিয়ন্ত্রণ</b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>সংঘর্ষ ও ভরবেগ মন্ত্র:</b><br>
+      <i>"<b>আগের ভরবেগ = পরের ভরবেগ</b> (<span class="m">m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</span>),<br>
+      <b>উল্টো দিকের বেগে মাইনাস (−)</b> চিহ্ন দিতে ভুলো না রে!<br>
+      <b>সমান ভরের</b> ধাক্কায় দুজনে <b>বেগ বদলে নেয়</b> চমৎকারে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৭৪ (ভারী ট্রাক বনাম ছোটো গাড়ি)</div>
+        <div class="f-q">ভারী ট্রাক (u) আর ছোটো গাড়ি (−u) মুখোমুখি ধাক্কা খেলে ছোটো গাড়ির বেগ কত হয়?</div>
+        <div class="f-a">ট্রাকের বেগ প্রায় অপরিবর্তিত (<span class="m">v₁ ≈ u</span>), কিন্তু ছোটো গাড়িটি উল্টো দিকে <b><span class="m">3u</span></b> (তিনগুণ!) বেগে ছিটকে পড়ে—তাই ছোটো গাড়িই সবচেয়ে বেশি ক্ষতিগ্রস্ত হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · বন্দুকের পশ্চাৎ বেগ</div>
+        <div class="f-q">স্থির বন্দুক (M) থেকে গুলি (m) v বেগে বের হলে বন্দুক পেছনে কত বেগে ধাক্কা দেয়?</div>
+        <div class="f-a">আদি ভরবেগ <span class="m">0 ⇒ MV + mv = 0 ⇒ <b>V = −mv / M</b></span>! মাইনাস চিহ্ন দেখায় বন্দুক উল্টো দিকে (পেছনে) ধাক্কা দেয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৭১</div>
+        <div class="f-q">আলোর কণা বা ফোটনের কোনো ভর নেই—তবু কি এর ভরবেগ আছে?</div>
+        <div class="f-a"><b>হ্যাঁ!</b> ফোটনের স্থির ভর শূন্য হলেও এর ভরবেগ আছে—এ কারণেই ভরবেগকে ভর ও বেগের চেয়েও মৌলিক রাশি ধরা হয়!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: সংঘর্ষের পরিস্থিতির সাথে সঠিক ফলাফল মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">ভরবেগ ও সংঘর্ষের ৫টি গুরুত্বপূর্ণ ক্ষেত্রের সাথে সঠিক গাণিতিক ফল মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (ভরবেগ, বন্দুক ও সংঘর্ষের অঙ্ক — নমুনা ৫ সহ)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ৩ ও ৫ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বলের ঘাত (Impulse J = FΔt = Δp) ও এয়ারব্যাগ!</summary>
+      <div class="bridge-body">
+        <p>গাড়ির এয়ারব্যাগ ও ক্রিকেট ক্যাচ নেওয়ার সময় হাত পেছনে টেনে নেওয়া—দুটোতেই একই পদার্থবিজ্ঞান! ভরবেগের পরিবর্তন <span class="m">Δp</span> নির্দিষ্ট হলে সংঘর্ষের সময় <span class="m">Δt</span> বাড়ালে আঘাতের বল <b><span class="m">F = Δp / Δt</span></b> অনেক কমে যায়—ফলে আঘাত লাগে না!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সৃজনশীল ২(ঘ)-এর মূল যুক্তি: 1000 kg প্রাইভেট কার আর 6000 kg ট্রাকের মুখোমুখি সংঘর্ষে উভয়ের ওপর ক্রিয়া-প্রতিক্রিয়া বল সমান হওয়া সত্ত্বেও কেন প্রাইভেট কারটিই অনেক বেশি ক্ষতিগ্রস্ত হয়? বন্ধুকে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: নিউটনের ৩য় সূত্র অনুযায়ী সংঘর্ষে উভয়ের ওপর বল সমান, কিন্তু প্রাইভেট কারের ভর ট্রাকের তুলনায় ৬ গুণ কম হওয়ায় কারের মন্দন/বেগ পরিবর্তন ট্রাকের চেয়ে ৬ গুণ বেশি ঘটে ও গাড়িটি ছিটকে যায়..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'ভরবেগ, ভরবেগের সংরক্ষণ ও মুখোমুখি সংঘর্ষ ল্যাব',
+  tag: 'পদার্থবিজ্ঞান ৩ · পাঠ ২',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-03-gravity-pulley-weight.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg2');
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>অসাধারণ!</b> সমান ভরের স্থিতিস্থাপক সংঘর্ষে (<span class="m">m₁ = m₂</span>) দুটি মার্বেল পরস্পরের বেগ হুবহু বদলে নেয়: <span class="m">v₁ = u₂ = 0</span> এবং <span class="m">v₂ = u₁ = 6 m/s</span>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>পৃ. ৭৩–৭৪-এর পরীক্ষা মনে করো!</b> সমান ভরের দুটি মার্বেল স্থিতিস্থাপক সংঘর্ষে বেগ বিনিময় করে—প্রথমটি থেমে যায় আর দ্বিতীয়টি <span class="m">6 m/s</span> বেগে ছুটে যায়!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission2'), [
+  { id: 'marble', text: '“সমান ভর মার্বেল” সংঘর্ষ চালিয়ে বেগ বিনিময় (v₁ = 0, v₂ = 6) দেখো' },
+  { id: 'truck',  text: '“কার বনাম ট্রাক” প্রিসেটে সংঘর্ষ ঘটিয়ে হালকা কারের ছিটকে যাওয়া দেখো' },
+  { id: 'stick',  text: '“মিলিত সংঘর্ষ” চালিয়ে দেখো আগের ও পরের মোট ভরবেগ ঠিক সমান থাকে!' }
+], 'l2-mission', 'ভরবেগ সংরক্ষণ ও সংঘর্ষ ল্যাব জয় করেছ!');
+
+const colLayer = document.getElementById('colLayer');
+const colFx = document.getElementById('colFx');
+const colNote = document.getElementById('colNote');
+
+let m1 = 2, u1 = 6, m2 = 2, u2 = 0;
+let sticky = false;
+let isSlow = false;
+let animRaf = null;
+
+function computeAfter() {
+  const pBefore = m1 * u1 + m2 * u2;
+  let v1, v2;
+  if (sticky) {
+    v1 = v2 = pBefore / (m1 + m2);
+  } else {
+    v1 = ((m1 - m2) * u1 + 2 * m2 * u2) / (m1 + m2);
+    v2 = ((m2 - m1) * u2 + 2 * m1 * u1) / (m1 + m2);
+  }
+  return { pBefore, v1, v2, pAfter: m1 * v1 + m2 * v2 };
+}
+
+function drawCollision(phase) {
+  // phase in [0..1]: 0..0.5 approach to impact at x=320, 0.5..1.0 separate with v1, v2
+  colLayer.innerHTML = '';
+  const { pBefore, v1, v2, pAfter } = computeAfter();
+  const r1 = 16 + Math.min(18, m1 * 1.4);
+  const r2 = 16 + Math.min(18, m2 * 1.4);
+
+  // Track
+  colLayer.appendChild(el('line', { x1: 30, y1: 158, x2: 610, y2: 158, stroke: '#475569', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+
+  const hitX1 = 320 - r1;
+  const hitX2 = 320 + r2;
+  let x1, x2;
+  if (phase <= 0.5) {
+    const k = 1 - phase * 2; // 1 -> 0
+    x1 = hitX1 - k * Math.max(40, u1 * 20);
+    x2 = hitX2 - k * (u2 * 20);
+    if (x2 < hitX2 + 25) x2 = hitX2 + k * 90;
+  } else {
+    const k = (phase - 0.5) * 2; // 0 -> 1
+    x1 = hitX1 + k * v1 * 18;
+    x2 = hitX2 + k * v2 * 18;
+  }
+  x1 = Math.max(40, Math.min(580, x1));
+  x2 = Math.max(40, Math.min(600, x2));
+
+  // Ball 1
+  colLayer.appendChild(el('circle', { cx: x1, cy: 158 - r1, r: r1, fill: '#2563eb', stroke: '#1e3a8a', 'stroke-width': 2.5 }));
+  colLayer.appendChild(el('text', { x: x1, y: 158 - r1 + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12, 'font-weight': 700 }, `${m1}kg`));
+  const spd1 = phase < 0.5 ? `u₁=${u1}` : `v₁=${v1.toFixed(1)}`;
+  colLayer.appendChild(el('text', { x: x1, y: 158 - 2 * r1 - 10, 'text-anchor': 'middle', fill: '#1d4ed8', 'font-size': 12, 'font-weight': 700 }, `${spd1} m/s`));
+
+  // Ball 2
+  colLayer.appendChild(el('circle', { cx: x2, cy: 158 - r2, r: r2, fill: '#ea580c', stroke: '#9a3412', 'stroke-width': 2.5 }));
+  colLayer.appendChild(el('text', { x: x2, y: 158 - r2 + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12, 'font-weight': 700 }, `${m2}kg`));
+  const spd2 = phase < 0.5 ? `u₂=${u2}` : `v₂=${v2.toFixed(1)}`;
+  colLayer.appendChild(el('text', { x: x2, y: 158 - 2 * r2 - 10, 'text-anchor': 'middle', fill: '#c2410c', 'font-size': 12, 'font-weight': 700 }, `${spd2} m/s`));
+
+  // Top status
+  colLayer.appendChild(el('rect', { x: 30, y: 16, width: 580, height: 42, rx: 12, fill: '#fff', stroke: '#fdba74', 'stroke-width': 1.8 }));
+  colLayer.appendChild(el('text', { x: 320, y: 42, 'text-anchor': 'middle', fill: '#7c2d12', 'font-size': 14, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    `${sticky ? '🧲 মিলিত সংঘর্ষ' : '🎱 স্থিতিস্থাপক সংঘর্ষ'} · ${phase < 0.5 ? 'সংঘর্ষের আগে' : 'সংঘর্ষের পরের অবস্থা!'}`));
+
+  // Bottom momentum conservation proof box
+  colLayer.appendChild(el('rect', { x: 30, y: 184, width: 580, height: 70, rx: 14, fill: '#fff', stroke: '#16a34a', 'stroke-width': 2 }));
+  colLayer.appendChild(el('text', { x: 320, y: 210, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 14.5, 'font-weight': 700 },
+    `আগের মোট ভরবেগ = ${m1}×(${u1}) + ${m2}×(${u2}) = ${pBefore.toFixed(1)} kg m/s`));
+  colLayer.appendChild(el('text', { x: 320, y: 238, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 14.5, 'font-weight': 700 },
+    `পরের মোট ভরবেগ = ${m1}×(${v1.toFixed(2)}) + ${m2}×(${v2.toFixed(2)}) = ${pAfter.toFixed(1)} kg m/s ✅ সমান!`));
+
+  colNote.innerHTML = `🎱 <b>সংঘর্ষ ফল:</b> <span class="m">v₁ = <b>${v1.toFixed(2)} m/s</b></span>, <span class="m">v₂ = <b>${v2.toFixed(2)} m/s</b></span> — মোট ভরবেগ সংরক্ষিত = <b><span class="m">${pBefore.toFixed(1)} kg m/s</span></b>!`;
+}
+
+function runCrash() {
+  if (animRaf) cancelAnimationFrame(animRaf);
+  const dur = isSlow ? 3200 : 1600;
+  const start = performance.now();
+  let sparked = false;
+  L.pop();
+  function tick(now) {
+    const f = Math.min(1, (now - start) / dur);
+    drawCollision(f);
+    if (f >= 0.5 && !sparked) {
+      sparked = true;
+      M.spark(colFx, 320, 130, '#ea580c');
+      L.good();
+    }
+    if (f < 1) animRaf = requestAnimationFrame(tick);
+    else animRaf = null;
+  }
+  animRaf = requestAnimationFrame(tick);
+}
+
+function syncCol() {
+  m1 = Number(document.getElementById('m1S').value);
+  u1 = Number(document.getElementById('u1S').value);
+  m2 = Number(document.getElementById('m2S').value);
+  u2 = Number(document.getElementById('u2S').value);
+  document.getElementById('m1R').textContent = `${m1} kg`;
+  document.getElementById('u1R').textContent = `${u1 >= 0 ? '+' : ''}${u1} m/s`;
+  document.getElementById('m2R').textContent = `${m2} kg`;
+  document.getElementById('u2R').textContent = `${u2 >= 0 ? '+' : ''}${u2} m/s`;
+  drawCollision(0.05);
+}
+['m1S', 'u1S', 'm2S', 'u2S'].forEach(id => document.getElementById(id).addEventListener('input', syncCol));
+
+document.getElementById('preMarble').addEventListener('click', () => {
+  sticky = false;
+  document.getElementById('m1S').value = 2; document.getElementById('u1S').value = 6;
+  document.getElementById('m2S').value = 2; document.getElementById('u2S').value = 0;
+  syncCol(); mCtrl.done('marble'); runCrash();
+});
+document.getElementById('preTruck').addEventListener('click', () => {
+  sticky = false;
+  document.getElementById('m1S').value = 1; document.getElementById('u1S').value = 2;
+  document.getElementById('m2S').value = 6; document.getElementById('u2S').value = -6;
+  syncCol(); mCtrl.done('truck'); runCrash();
+});
+document.getElementById('preStick').addEventListener('click', () => {
+  sticky = true;
+  document.getElementById('m1S').value = 4; document.getElementById('u1S').value = 5;
+  document.getElementById('m2S').value = 6; document.getElementById('u2S').value = 0;
+  syncCol(); mCtrl.done('stick'); runCrash();
+});
+document.getElementById('crashBtn').addEventListener('click', runCrash);
+document.getElementById('slowBtn').addEventListener('click', (e) => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+
+drawCollision(0.05);
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['ভরবেগের একক ও মাত্রা', 'kg m s⁻¹ এবং [MLT⁻¹]'],
+  ['সমান ভরের দুটি মার্বেলের স্থিতিস্থাপক সংঘর্ষ', 'বস্তু দুটি পরস্পরের বেগ বদলে নেয়'],
+  ['একই বেগে ট্রাক ও ছোটো গাড়ির মুখোমুখি ধাক্কা (পৃ. ৭৪)', 'ছোটো গাড়িটি প্রায় 3u বেগে উল্টো দিকে ছিটকে পড়ে'],
+  ['গাড়ির বেগ দ্বিগুণ করলে দুর্ঘটনার গতিশক্তি (½mv²)', '৪ গুণ বেড়ে যায়!'],
+  ['স্থির বন্দুক থেকে গুলি ছুড়লে মোট ভরবেগ', 'আগে ও পরে উভয় ক্ষেত্রেই 0']
+], 'l2-match', 'ভরবেগ ও সংঘর্ষের ৫টি গুরুত্বপূর্ণ ধারণা নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(নমুনা ৫, পৃ. ৯৫) 10 kg ভরের কোনো বস্তু 10 m s⁻¹ বেগে গতিশীল হলে এর ভরবেগ কত kg m s⁻¹?',
+    ans: 100,
+    hint: 'p = mv = 10 × 10 = 100 kg m s⁻¹।'
+  },
+  {
+    q: '4 kg ভরের একটি বস্তু 5 m/s বেগে গিয়ে স্থির থাকা 6 kg ভরের বস্তুকে ধাক্কা দিয়ে একসাথে জুড়ে গেল। তাদের মিলিত বেগ কত m/s?',
+    ans: 2,
+    hint: 'm₁u₁ + m₂u₂ = (m₁ + m₂)v ⇒ 4×5 + 0 = 10v ⇒ v = 2 m/s।'
+  },
+  {
+    q: '5 kg ভরের একটি স্থির বন্দুক থেকে 0.02 kg (20 g) ভরের গুলি 500 m/s বেগে বের হলে বন্দুকের পশ্চাৎ বেগের মান কত m/s?',
+    ans: 2,
+    hint: 'V = mv / M = (0.02 × 500) / 5 = 10 / 5 = 2 m/s!'
+  },
+  {
+    q: '3 kg বস্তু +4 m/s বেগে এবং 2 kg বস্তু বিপরীত দিকে (−3 m/s) চললে তাদের মোট ভরবেগ কত kg m/s?',
+    ans: 6,
+    hint: 'p = 3×4 + 2×(−3) = 12 − 6 = 6 kg m/s।'
+  }
+], 'solve', 'ভরবেগ ও সংঘর্ষের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ৯৫) ভরবেগের SI একক কোনটি?',
+    ['kg m s⁻¹', 'kg m', 'kg m² s⁻¹', 'kg m s⁻²'],
+    'ভরবেগ p = mv ⇒ একক kg × m s⁻¹ = kg m s⁻¹।',
+    'ভর (kg) আর বেগ (m s⁻¹) গুণ করো!'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ৯৫) 10 kg ভরের বস্তু 10 m s⁻¹ বেগে চললে ভরবেগ কত?',
+    ['100 kg m s⁻¹', '10 kg m s⁻¹', '120 kg m s⁻¹', '1 kg m s⁻¹'],
+    'p = mv = 10 × 10 = 100 kg m s⁻¹।',
+    '10 × 10 কত হয়?'
+  ],
+  [
+    'কোন শর্তে দুটি বস্তুর সংঘর্ষে মোট ভরবেগ সংরক্ষিত থাকে?',
+    ['বাহ্যিক কোনো বল ক্রিয়া না করলে', 'উভয়ের ভর সমান হলে', 'বেগ সমান হলে', 'ঘর্ষণ বেশি থাকলে'],
+    'বাহ্যিক কোনো বল প্রয়োগ না করলে মোট ভরবেগের কোনো পরিবর্তন হয় না!',
+    'ভরবেগের সংরক্ষণ নীতির প্রথম শর্তটি কী?'
+  ],
+  [
+    'রাস্তায় দুর্ঘটনা এড়ানোর সবচেয়ে কার্যকর প্রথম ধাপ কোনটি? (সংক্ষিপ্ত ৪, পৃ. ৯৭)',
+    ['গাড়ির গতি নিয়ন্ত্রণ করা', 'গাড়ির ভর বাড়ানো', 'টায়ার মসৃণ করা', 'ব্রেক বাদ দেওয়া'],
+    'কারণ গতিশক্তি ½mv² বেগের বর্গের সমানুপাতিক—বেগ কমালে দুর্ঘটনার তীব্রতা অনেক কমে ও নিয়ন্ত্রণ সহজ হয়!',
+    '½mv²-এ কোন রাশিটির ওপর বর্গ (square) আছে?'
+  ]
+], 'quiz', 'পাঠ ২-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — ভর কম হওয়ায় বেগ পরিবর্তন বেশি হওয়ার কথা লেখো!';
+    return;
+  }
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! ভরবেগের সংরক্ষণ ও সংঘর্ষের পদার্থবিজ্ঞান চমৎকারভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>
