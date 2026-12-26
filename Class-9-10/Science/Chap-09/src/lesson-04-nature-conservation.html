@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: মানসম্মত পরিবেশ ও প্রকৃতি সংরক্ষণ — বিজ্ঞান অধ্যায় ৯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #ea580c; --accent-soft: #ffedd5; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #9a3412; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #fdba74; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .p-btn { padding: 8px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .p-btn.on, .p-btn.on:hover:not(:disabled) { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+  .mn { background: #fff7ed; border: 1.5px dashed #f97316; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #9a3412; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #ea580c; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #9a3412; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>🌿 ১. মানসম্মত পরিবেশ কেন আমাদের অস্তিত্বের শর্ত?</h2>
+    <div class="coach">
+      <span class="coach-ico">🫁</span>
+      <div><b>অক্সিজেন ছাড়া মাত্র ২–৩ মিনিট!</b> আমাদের বেঁচে থাকার প্রধান উপাদান বাতাস যদি <b>CO, SO₂, SO₃, NO₂</b> ও সূক্ষ্ম ধুলাবালিতে দূষিত হয়, তবে তা ফুসফুসের ক্যান্সারসহ মারাত্মক রোগ সৃষ্টি করে। বায়ুদূষণে পৃথিবীর প্রথম ১০০টি শহরের মধ্যে <b>বাংলাদেশের ৮টি শহরের</b> নাম রয়েছে!</div>
+    </div>
+
+    <div id="predBox4" class="card">
+      <p><b>আগে অনুমান করো:</b> অফিস-আদালতে <b>‘কাগজবিহীন অফিস’ (Paperless Office)</b> চালু করলে প্রকৃতির কোন বিশাল সম্পদটি সরাসরি রক্ষা পায়?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="tree">বনজ সম্পদ ও গাছপালা! কারণ কাগজ তৈরি হয় গাছপালা থেকেই!</button>
+        <button class="pred-btn" data-p="iron">খনিজ লোহা ও কয়লা</button>
+      </div>
+      <div id="predOut4" style="margin-top:10px;font-weight:600;color:#9a3412"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: 5-Pillar Nature Conservation Interactive Hub -->
+  <section>
+    <h2>♻️ ২. প্রকৃতি সংরক্ষণশীলতার ৫টি কৌশল ল্যাব (পৃষ্ঠা ২০৮–২০৯)</h2>
+    <p>প্রতিটি কৌশলে চাপ দিয়ে দেখো কীভাবে দৈনন্দিন ছোট ছোট অভ্যাসে আমরা পুরো পৃথিবী ও সুন্দরবনকে বাঁচাতে পারি!</p>
+
+    <div class="lab-controls" id="pilTabs">
+      <button class="p-btn on" data-p="p1">১. ব্যবহার কমানো (Reduce)</button>
+      <button class="p-btn" data-p="p2">২. দূষণ থেকে রক্ষা</button>
+      <button class="p-btn" data-p="p3">৩. বারবার ব্যবহার (Reuse)</button>
+      <button class="p-btn" data-p="p4">৪. নতুন জিনিস তৈরি (Upcycle)</button>
+      <button class="p-btn" data-p="p5">৫. পুরোপুরি রক্ষা (Protect)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="pilSvg" viewBox="0 0 680 240" width="100%" aria-label="প্রকৃতি সংরক্ষণের ৫ কৌশল">
+        <rect x="0" y="0" width="680" height="240" rx="18" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+        <g id="pilArt"></g>
+        <rect x="296" y="20" width="364" height="200" rx="16" fill="#ffffff"/>
+        <text id="pilTitle" x="314" y="50" font-family="Hind Siliguri" font-weight="700" font-size="16.5" fill="#065f46">১. সম্পদের ব্যবহার কমানো (Reduce)</text>
+        <foreignObject x="312" y="62" width="334" height="148">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="pilDesc" style="font-family:'Noto Sans Bengali',sans-serif;font-size:13.8px;line-height:1.58;color:#334155"></div>
+        </foreignObject>
+      </svg>
+    </div>
+
+    <div id="mission4"></div>
+  </section>
+
+  <!-- Section 3: Conservation Match & Flip Cards -->
+  <section>
+    <h2>🧩 ৩. দৈনন্দিন জীবনের সাথে ৫ কৌশলের মিল খোঁজো</h2>
+    <div class="coach">
+      <span class="coach-ico">🧵</span>
+      <div><b>আমাদের ঐতিহ্যই সেরা পরিবেশবান্ধব!</b> পুরাতন শাড়ি বা কাপড় ফেলে না দিয়ে <b>নকশি কাঁথা</b> তৈরি করা হলো ‘ব্যবহৃত জিনিস থেকে নতুন জিনিস তৈরি’ করার শতবর্ষী বাংলা উদাহরণ!</div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 ৫টি কৌশল এক লাইনে মনে রাখো</h4>
+      <p style="margin:0"><b>১) কমানো:</b> টিস্যু-ন্যাপকিন-প্যাকেট কমানো, কাগজবিহীন অফিস · <b>২) দূষণরোধ:</b> বুড়িগঙ্গার পানি ও বায়ুদূষণ (৮ শহর) রোধ · <b>৩) বারবার ব্যবহার:</b> কাগজের দুই পিঠ, ব্যানার পলিথিন, বোতল রিসাইকেল · <b>৪) নতুন জিনিস:</b> পুরাতন শাড়ি→কাঁথা, কাগজ→ঠোঙা, টায়ার→স্যান্ডেল, বর্জ্য→জৈব সার · <b>৫) পুরোপুরি রক্ষা:</b> সুন্দরবনে বাঘ-হরিণ-গাছ-শীতের পাখি রক্ষা, অপরিকল্পিত জাহাজ ভাঙা ও কলকারখানা বন্ধ!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ সুন্দরবনের খুব কাছে কলকারখানা বসালে কী ক্ষতি হয়?</b>
+        <div class="ans">কলকারখানার ধোঁয়া ও বর্জ্যে <b>বায়ু ও পানি দূষিত</b> হয়ে সুন্দরবনের অমূল্য জীববৈচিত্র্য ও ম্যানগ্রোভ বাস্তুতন্ত্র মারাত্মকভাবে ধ্বংস হয়ে যায়।</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ অফিসের প্রিন্টারে কাগজ কীভাবে বারবার ব্যবহার করা যায়?</b>
+        <div class="ans">অনেক সময় প্রিন্ট বা ফটোকপিতে শুধু এক পৃষ্ঠা ব্যবহৃত হয় — সচেতন হয়ে কাগজের <b>অন্য পৃষ্ঠাও</b> খসড়া বা লেখার কাজে ব্যবহার করলে অর্ধেক কাগজ ও বহু গাছ বাঁচানো যায়!</div>
+      </div>
+    </div>
+
+    <h3>🎮 মিল করো: সংরক্ষণের কৌশল বনাম বাস্তব উদাহরণ</h3>
+    <div id="matchBox4"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox4"></div>
+    <div id="quizBox4" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সার্কুলার ইকোনমি (Circular Economy) ও সাসটেইনেবিলিটি</summary>
+      <div class="bridge-body">
+        <p>আধুনিক পরিবেশ বিজ্ঞানে এই ৫টি কৌশলকেই বলা হয় <b>সার্কুলার ইকোনমি</b> — যেখানে কোনো বর্জ্যই ‘আবর্জনা’ নয়, বরং পরবর্তী পণ্যের কাঁচামাল! জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রা (SDG 12 &amp; 13) অর্জনে এটিই প্রধান পথ।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>নিজেকে প্রশ্ন করো: আজ থেকে তোমার দৈনন্দিন জীবনে তুমি কোন ৩টি সম্পদের (প্যাকেট, টিস্যু, কাগজ, বিদ্যুৎ/পানি) ব্যবহার কমিয়ে প্রকৃতি সংরক্ষণ শুরু করবে?</p>
+      <button class="btn" id="teachBtn4">✅ প্রকৃতি সংরক্ষণের ৫টি কৌশলই আমি প্রয়োগ করব!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'মানসম্মত পরিবেশ ও প্রকৃতি সংরক্ষণ',
+  tag: 'অধ্যায় ৯ · পাঠ ৪',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut4');
+  if (btn.dataset.p === 'tree') {
+    L.good();
+    out.textContent = '🌟 একদম সঠিক! কাগজ তৈরি হয় গাছপালা থেকে — তাই কাগজবিহীন অফিস মানেই কম গাছ কাটা ও বনজ সম্পদ রক্ষা!';
+  } else {
+    L.pop();
+    out.textContent = '💡 কাগজ আসে গাছ থেকে! তাই কাগজ কমালে সরাসরি আমাদের বনজ সম্পদ ও গাছপালা বেঁচে যায়।';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+const PILS = {
+  p1: {
+    title: '১. সম্পদের ব্যবহার কমানো (Reduce)',
+    desc: 'বাজারে প্রতিবার নতুন প্যাকেট না নিয়ে একই প্যাকেট ব্যবহার করা, অপ্রয়োজনে টিস্যু-ন্যাপকিন না নেওয়া এবং কম্পিউটার ব্যবহার করে <b>‘কাগজবিহীন অফিস’</b> গড়া — এতে গাছপালা ও বনজ সম্পদ বাঁচে!',
+    art: `<circle cx="148" cy="112" r="56" fill="#047857" stroke="#6ee7b7" stroke-width="3"/><text x="148" y="124" text-anchor="middle" font-size="38">💻🌳</text><text x="148" y="198" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fef08a">কম কাগজ = বেশি গাছ!</text>`
+  },
+  p2: {
+    title: '২. দূষণ থেকে সম্পদ রক্ষা করা',
+    desc: 'দূষিত হলে সম্পদ ব্যবহার অনুপযোগী হয় — যেমন <b>বুড়িগঙ্গা নদীতে</b> আজ মাছ বা জলজ প্রাণী খুঁজে পাওয়া কঠিন! বায়ুদূষণে বিশ্বের শীর্ষ ১০০ শহরের মধ্যে বাংলাদেশের <b>৮টি শহর</b> রয়েছে। কলকারখানা ও গাড়ির ধোঁয়া নিয়ন্ত্রণ জরুরি।',
+    art: `<circle cx="148" cy="112" r="56" fill="#0369a1" stroke="#7dd3fc" stroke-width="3"/><text x="148" y="124" text-anchor="middle" font-size="38">💧🌬️</text><text x="148" y="198" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fde047">বুড়িগঙ্গা ও ৮ শহরের বায়ু বাঁচাও!</text>`
+  },
+  p3: {
+    title: '৩. একই জিনিস বারবার ব্যবহার (Reuse)',
+    desc: 'প্রিন্টার/ফটোকপি কাগজের <b>অন্য পৃষ্ঠা</b> ব্যবহার করা, ব্যানার-বিলবোর্ডের উন্নত পলিথিন সংগ্রহ করে ব্যাগ বানানো এবং প্লাস্টিকের বোতল পুনর্ব্যবহার বা <b>Recycle</b> করা।',
+    art: `<circle cx="148" cy="112" r="56" fill="#0f766e" stroke="#5eead4" stroke-width="3"/><text x="148" y="124" text-anchor="middle" font-size="38">♻️📄</text><text x="148" y="198" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#a7f3d0">দুই পৃষ্ঠা + ব্যানার ব্যাগ + রিসাইকেল</text>`
+  },
+  p4: {
+    title: '৪. ব্যবহৃত জিনিস থেকে নতুন জিনিস তৈরি',
+    desc: 'পুরাতন শাড়ি/কাপড় দিয়ে <b>কাঁথা</b> তৈরি, পুরাতন কাগজ দিয়ে <b>ঠোঙা</b>, পুরোনো টায়ার থেকে <b>স্যান্ডেল</b> এবং গৃহস্থালি বর্জ্য থেকে <b>জৈব সার</b> বানানো!',
+    art: `<circle cx="148" cy="112" r="56" fill="#b45309" stroke="#fde68a" stroke-width="3"/><text x="148" y="124" text-anchor="middle" font-size="38">🧵🩴</text><text x="148" y="198" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fef08a">শাড়ি→কাঁথা · টায়ার→স্যান্ডেল!</text>`
+  },
+  p5: {
+    title: '৫. প্রাকৃতিক সম্পদ পুরোপুরি রক্ষা করা',
+    desc: 'প্রকৃতিতে হস্তক্ষেপ বন্ধ করা — সুন্দরবনে বাঘ-হরিণ শিকার ও গাছ কাটা বন্ধ, শীতের পাখি ধরা বন্ধ, উপকূলে অপরিকল্পিত <b>জাহাজ ভাঙা শিল্প</b> ও সুন্দরবনের কাছে কলকারখানা নির্মাণ বন্ধ করা!',
+    art: `<circle cx="148" cy="112" r="56" fill="#15803d" stroke="#86efac" stroke-width="3"/><text x="148" y="124" text-anchor="middle" font-size="38">🐅🌿</text><text x="148" y="198" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#bbf7d0">সুন্দরবন ও বন্যপ্রাণী সংরক্ষণ!</text>`
+  }
+};
+
+const seenP = new Set(['p1']);
+const m4 = L.mission(document.getElementById('mission4'), [
+  'কৌশল ১ (কাগজবিহীন অফিস) ও ২ (দূষণ রোধ) দেখো',
+  'কৌশল ৩ (বারবার ব্যবহার) ও ৪ (কাঁথা/স্যান্ডেল/সার) দেখো',
+  'কৌশল ৫ (সুন্দরবন ও জাহাজ ভাঙা নিয়ন্ত্রণ) দেখো'
+], 'l4-lab', 'প্রকৃতি রক্ষক');
+
+function showPil(k) {
+  document.getElementById('pilTitle').textContent = PILS[k].title;
+  document.getElementById('pilDesc').innerHTML = PILS[k].desc;
+  document.getElementById('pilArt').innerHTML = PILS[k].art;
+  seenP.add(k);
+  if (seenP.has('p1') && seenP.has('p2')) m4.hit(0);
+  if (seenP.has('p3') && seenP.has('p4')) m4.hit(1);
+  if (seenP.has('p5')) m4.hit(2);
+}
+document.querySelectorAll('#pilTabs .p-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#pilTabs .p-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop(); showPil(b.dataset.p);
+}));
+showPil('p1');
+
+// Match Game
+L.match(document.getElementById('matchBox4'), [
+  ['সম্পদের ব্যবহার কমানো', 'কাগজবিহীন অফিস ও টিস্যু কমানো'],
+  ['দূষণ থেকে সম্পদ রক্ষা', 'বুড়িগঙ্গা নদী ও বায়ুদূষণ রোধ'],
+  ['একই জিনিস বারবার ব্যবহার', 'কাগজের অপর পৃষ্ঠা ও ব্যানার ব্যাগ'],
+  ['নতুন জিনিস তৈরি', 'পুরাতন শাড়িতে কাঁথা ও টায়ারে স্যান্ডেল'],
+  ['প্রাকৃতিক সম্পদ পুরোপুরি রক্ষা', 'সুন্দরবনে শিকার ও জাহাজ ভাঙা বন্ধ']
+], 'l4-match', 'সংরক্ষণ কৌশল মাস্টার');
+
+// Solve
+L.solve(document.getElementById('solveBox4'), [
+  {
+    q: '১) পাঠ্যবই অনুযায়ী বায়ুদূষণে পৃথিবীর প্রথম ১০০টি শহরের মধ্যে বাংলাদেশের কয়টি শহরের নাম রয়েছে?',
+    ans: 8,
+    unit: 'টি শহর',
+    hint: 'পৃষ্ঠা ২০৮: পৃথিবীর প্রথম ১০০ শহরের মধ্যে বাংলাদেশের ৮টি শহর!'
+  },
+  {
+    q: '২) বাতাস বা অক্সিজেন ছাড়া মানুষ সর্বোচ্চ কত মিনিট বাঁচতে পারে? (২–৩ মিনিটের মধ্যে বড় সংখ্যা)',
+    ans: 3,
+    unit: 'মিনিট',
+    hint: 'পৃষ্ঠা ২০৭: খুব বেশি হলে দুই কিংবা তিন মিনিট!'
+  }
+], 'l4-solve', 'পরিবেশ তথ্য যাচাই');
+
+// Quiz
+L.quiz(document.getElementById('quizBox4'), [
+  [
+    'পুরাতন শাড়ি দিয়ে কাঁথা এবং পুরোনো টায়ার দিয়ে স্যান্ডেল তৈরি করা প্রকৃতি সংরক্ষণের কোন কৌশল?',
+    ['ব্যবহৃত জিনিস ফেলে না দিয়ে নতুন জিনিস তৈরি করা', 'দূষণ থেকে রক্ষা', 'কাগজবিহীন অফিস', 'হস্তক্ষেপ বন্ধ করা'],
+    'পৃষ্ঠা ২০৯ অনুযায়ী পুরাতন কাপড়ে কাঁথা, কাগজে ঠোঙা, টায়ারে স্যান্ডেল ও বর্জ্যে জৈব সার বানানো ৪র্থ কৌশল।',
+    'পুরাতন জিনিস রূপান্তর করে একদম ভিন্ন একটি নতুন পণ্য তৈরি করা হচ্ছে!'
+  ],
+  [
+    'সমুদ্র উপকূলে কোন অপরিকল্পিত শিল্পটি সমুদ্রের পানিকে মারাত্মকভাবে দূষিত করছে?',
+    ['জাহাজ ভাঙা শিল্প', 'কাঁথা সেলাই শিল্প', 'বেকারি শিল্প', 'মৃৎশিল্প'],
+    'পৃষ্ঠা ২০৯ অনুযায়ী সমুদ্র উপকূলে অনিয়ন্ত্রিত ও অপরিকল্পিত জাহাজ ভাঙা শিল্প সমুদ্রের পানিকে দূষিত করে।',
+    'পুরোনো বিশাল জাহাজ কেটে তেল-রসায়ন সাগরে ফেলার শিল্প!'
+  ],
+  [
+    'বাতাসে CO, SO₂, SO₃ ও NO₂-এর মতো ক্ষতিকর গ্যাস নিঃশ্বাসের সাথে ঢুকে কোন প্রাণঘাতী রোগ ঘটাতে পারে?',
+    ['ফুসফুসের ক্যান্সার', 'রাতকানা', 'স্কার্ভি', 'গলগণ্ড'],
+    'পৃষ্ঠা ২০৭ অনুযায়ী দূষিত বাতাসের বিষাক্ত গ্যাস ও সূক্ষ্ম ধুলাবালি প্রাণঘাতী ফুসফুসের ক্যান্সার সৃষ্টি করতে পারে।',
+    'শ্বাস-প্রশ্বাসের প্রধান অঙ্গের মারাত্মক রোগ!'
+  ]
+], 'l4-quiz', 'প্রকৃতি সংরক্ষণ কুইজ');
+
+document.getElementById('teachBtn4').addEventListener('click', () => {
+  L.win('l4-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('দারুণ! তুমি এখন একজন সচেতন পরিবেশ-রক্ষক!');
+});
+</script>
+</body>
+</html>

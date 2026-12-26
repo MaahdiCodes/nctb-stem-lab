@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: বন্যা, খরা, সাইক্লোন ও টর্নেডো — বিজ্ঞান অধ্যায় ৯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #ea580c; --accent-soft: #ffedd5; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #9a3412; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #fdba74; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .d-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .d-btn.on, .d-btn.on:hover:not(:disabled) { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+  .mn { background: #fff7ed; border: 1.5px dashed #f97316; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #9a3412; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #ea580c; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #9a3412; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>🌪️ ১. বন্যা, খরা, সাইক্লোন ও টর্নেডোর বিজ্ঞান</h2>
+    <div class="coach">
+      <span class="coach-ico">🌀</span>
+      <div><b>শব্দের উৎস জানো?</b> <b>সাইক্লোন (Cyclone)</b> এসেছে গ্রিক শব্দ <b>Kyklos (সাপের কুণ্ডলী / Coil of Snakes)</b> থেকে — দক্ষিণ এশিয়ায় সাইক্লোন, আমেরিকায় <b>হ্যারিকেন</b>, আর দূরপ্রাচ্যে <b>টাইফুন</b>! আর <b>টর্নেডো</b> এসেছে স্প্যানিশ শব্দ <b>Tonada (বজ্রঝড়)</b> থেকে!</div>
+    </div>
+
+    <div id="predBox2" class="card">
+      <p><b>আগে অনুমান করো:</b> গভীর সমুদ্রে সাইক্লোন তৈরি হতে সাগরের পানির তাপমাত্রা কমপক্ষে কত °C-এর বেশি হতে হয়?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="27">২৭° সেলসিয়াসের বেশি (এবং বাতাসের বেগ ≥ ৬৩ কিমি/ঘণ্টা হলে সাইক্লোন!)</button>
+        <button class="pred-btn" data-p="10">১০° সেলসিয়াসের কম</button>
+      </div>
+      <div id="predOut2" style="margin-top:10px;font-weight:600;color:#9a3412"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Disaster Radar Lab -->
+  <section>
+    <h2>📡 ২. ইন্টারঅ্যাকটিভ দুর্যোগ রাডার ও তুলনামূলক ল্যাব</h2>
+    <p>চারটি দুর্যোগ বেছে নিয়ে প্রতিটির কারণ, বাংলাদেশের ঐতিহাসিক রেকর্ড এবং মোকাবিলার কৌশল পরীক্ষা করো!</p>
+
+    <div class="lab-controls" id="disTabs">
+      <button class="d-btn on" data-d="flood">🌊 বন্যা (Flood)</button>
+      <button class="d-btn" data-d="drought">🏜️ খরা (Drought)</button>
+      <button class="d-btn" data-d="cyclone">🌀 সাইক্লোন (Cyclone)</button>
+      <button class="d-btn" data-d="tornado">🌪️ কালবৈশাখী ও টর্নেডো</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="disSvg" viewBox="0 0 680 250" width="100%" aria-label="দুর্যোগ রাডার ল্যাব">
+        <rect x="0" y="0" width="680" height="250" rx="18" fill="#1e293b" stroke="#fdba74" stroke-width="2"/>
+        <g id="disArt"></g>
+        <rect x="316" y="20" width="344" height="210" rx="16" fill="#ffffff"/>
+        <text id="disTitle" x="334" y="50" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#9a3412">বন্যা: কারণ ও নদী শাসন</text>
+        <foreignObject x="332" y="62" width="314" height="156">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="disDesc" style="font-family:'Noto Sans Bengali',sans-serif;font-size:13.6px;line-height:1.58;color:#334155"></div>
+        </foreignObject>
+      </svg>
+    </div>
+
+    <div id="mission2"></div>
+  </section>
+
+  <!-- Section 3: Key Facts & Sort Game -->
+  <section>
+    <h2>📋 ৩. সাইক্লোন বনাম টর্নেডো এবং খরার মানদণ্ড</h2>
+    <div class="coach">
+      <span class="coach-ico">🛡️</span>
+      <div><b>সাফল্যের গল্প (পৃষ্ঠা ১৯৮):</b> ১৯৭০ সালের সাইক্লোনে প্রায় <b>৫ লক্ষ</b> ও ১৯৯১ সালে (বেগ ২২৫ কিমি/ঘণ্টা) ১ লক্ষ ৪০ হাজার প্রাণহানি হয়েছিল। কিন্তু বাংলাদেশ রেড ক্রিসেন্ট ও সরকারের যৌথ উদ্যোগে <b>৩২,০০০ স্বেচ্ছাসেবী</b> ও আগাম সতর্কবার্তার ফলে ২০১৭ সালের সাইক্লোন <b>‘মোরা’</b>-য় প্রাণহানি মাত্র <b>৭ জনে</b> নেমে আসে!</div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 পরীক্ষায় আসার মতো গুরুত্বপূর্ণ তথ্য</h4>
+      <p style="margin:0">• <b>বন্যা:</b> ১৯৭৪ সালে বন্যায় দুর্ভিক্ষ; ১৯৬০-এর পর <b>৮,০০০ কিমি বাঁধ</b>; <b>৫৮টি নদীর</b> উৎপত্তি ভারত, নেপাল ও ভুটানে! বন্যার পর পলি পড়ে জমি উর্বর হয়।<br>
+      • <b>খরা:</b> ব্রিটিশ (২ সপ্তাহ &lt;০.২৫ মিমি = পূর্ণ খরা; ৪ সপ্তাহ = আংশিক), রাশিয়া (১০ দিন &lt;৫ মিমি), আমেরিকা (৩০+ দিন কোনো ২৪ ঘন্টায় &lt;৬.২৪ মিমি)। পূর্ব প্রশান্ত মহাসাগরের <b>এল-নিনো (El-Nino)</b> দায়ী; ১৯৭৮–৭৯ সালের খরা ১৯৭৪-এর বন্যার চেয়েও ক্ষতিকর ছিল। খরাপ্রবণ জেলা: রাজশাহী, চাঁপাইনবাবগঞ্জ, দিনাজপুর, বগুড়া, কুষ্টিয়া, যশোর। কম পানির ফসল: <b>গম, পিঁয়াজ, কাউন</b> (ইরি ধান নিরুৎসাহিত)।<br>
+      • <b>সাইক্লোন বনাম টর্নেডো:</b> সাইক্লোন হয় <b>সাগরে</b> (উপকূলে আঘাত, আগাম পূর্বাভাস সম্ভব), আর টর্নেডো হয় <b>যেকোনো স্থানে/স্থলভাগে</b> (হঠাৎ আঘাত, পূর্বাভাস অসম্ভব, বিস্তার কয়েক মিটার ও দৈর্ঘ্য ৫–৩০ কিমি)। ১৯৬৯ ডেমরায় <b>৬৪৪ কিমি/ঘণ্টা</b> ও ১৯৮৯ মানিকগঞ্জের সাটুরিয়ায় ভয়াবহ টর্নেডো!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ ভৌগোলিক কারণে বাংলাদেশ কেন সাইক্লোন-কবলিত দেশ?</b>
+        <div class="ans">বাংলাদেশের উত্তরে <b>হিমালয় পর্বত</b>, দক্ষিণে <b>বঙ্গোপসাগর</b> (যেখানে প্রায় সারা বছরই তাপমাত্রা ২৭°C-এর বেশি থাকে) এবং মাঝখানে <b>ফানেল আকৃতির উপকূলীয় এলাকা</b> থাকায় ঘূর্ণিঝড় সহজেই উপকূলে ঢুকে পড়ে।</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ নদী শাসন বলতে কী বোঝায়?</b>
+        <div class="ans">নদীর পাড়ে পাথর, সিমেন্টের ব্লক, বালির বস্তা, কাঠ/বাঁশের ঢিবি তৈরি, পাড়ে গাছ লাগানো এবং পানিপ্রবাহের জন্য স্লুইস গেট নির্মাণ করে বন্যা ও নদীভাঙন প্রতিরোধ করাই <b>নদী শাসন</b>।</div>
+      </div>
+    </div>
+
+    <h3>🎮 বাছাই করো: সাইক্লোন, টর্নেডো নাকি খরা?</h3>
+    <div id="sortBox2"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox2"></div>
+    <div id="quizBox2" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বাষ্পীভবনের সুপ্ততাপ ও কোরিওলিস বল</summary>
+      <div class="bridge-body">
+        <p>সাগরের উষ্ণ পানি বাষ্প হয়ে উপরে উঠে যখন ঘনীভূত হয়, তখন প্রচুর <b>সুপ্ততাপ (Latent Heat)</b> বাতাসে ছেড়ে দেয় — এটাই সাইক্লোনের জ্বালানি! আর পৃথিবীর আহ্নিক গতির কারণে সৃষ্ট <b>কোরিওলিস বল</b> উত্তর গোলার্ধে (বঙ্গোপসাগরে) সাইক্লোনের বাতাসকে ঘড়ির কাঁটার বিপরীতে ঘুরিয়ে দেয়। আমেরিকায় সাইক্লোন দুর্বল করতে বাতাসে <b>সিলভার আয়োডাইড (AgI)</b> ছড়ানোর চেষ্টা করা হলেও তা সফল হয়নি।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ৩টি পার্থক্য বলো: <b>সাইক্লোন</b> আর <b>টর্নেডো</b> দেখতে ঘূর্ণিঝড়ের মতো হলেও এদের সৃষ্টিস্থল, আকার ও পূর্বাভাসের মধ্যে পার্থক্য কী?</p>
+      <button class="btn" id="teachBtn2">✅ তিনটি পার্থক্যই একদম স্পষ্টভাবে বলতে পারছি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'বন্যা, খরা, সাইক্লোন ও টর্নেডো',
+  tag: 'অধ্যায় ৯ · পাঠ ২',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-03-tsunami-acidrain-earthquake.html'
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut2');
+  if (btn.dataset.p === '27') {
+    L.good();
+    out.textContent = '🌟 নিখুঁত! সাগরের তাপমাত্রা ২৭°C-এর বেশি ও নিম্নচাপ থাকলে এবং বাতাসের বেগ ৬৩ কিমি/ঘণ্টা বা তার বেশি হলে তাকে সাইক্লোন বলে!';
+  } else {
+    L.pop();
+    out.textContent = '💡 ঠান্ডা সাগরে সাইক্লোন হয় না — উচ্চ তাপমাত্রা (২৭°C-এর বেশি) ও নিম্নচাপ দরকার!';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+const DIS = {
+  flood: {
+    title: 'বন্যা: কারণ, ৫৮ নদী ও নদী শাসন',
+    desc: 'নদ-নদী ভরাট হয়ে পানি ধারণক্ষমতা কমে যাওয়া, উজানের ঢল ও জোয়ারের বাধায় বন্যা হয়। বাংলাদেশের <b>৫৮টি নদীর</b> উৎপত্তি ভারত, নেপাল ও ভুটানে। ১৯৭৪ সালের বন্যায় দুর্ভিক্ষ হয়েছিল। করণীয়: নদী খনন, নদী শাসন, ৮,০০০ কিমি বাঁধ রক্ষণাবেক্ষণ, উঁচু আশ্রয়কেন্দ্র ও স্পিডবোট।',
+    art: `<text x="158" y="42" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#7dd3fc">🌊 বন্যার মূল তথ্য</text>
+      <rect x="34" y="68" width="248" height="42" rx="10" fill="#0284c7"/><text x="158" y="94" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fff">৫৮টি আন্তর্জাতিক নদী (ভারত/নেপাল/ভুটান)</text>
+      <rect x="34" y="122" width="248" height="42" rx="10" fill="#0369a1"/><text x="158" y="148" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fff">১৯৬০-এর পর ~৮,০০০ কিমি বাঁধ</text>
+      <rect x="34" y="176" width="248" height="42" rx="10" fill="#16a34a"/><text x="158" y="202" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#fff">পলি জমে → বন্যার পর ভালো ফসল!</text>`
+  },
+  drought: {
+    title: 'খরা (Drought): এল-নিনো ও ফসল ব্যবস্থাপনা',
+    desc: 'অপর্যাপ্ত বৃষ্টি, গভীর নলকূপে পানির স্তর নামা ও পূর্ব প্রশান্ত মহাসাগরের <b>এল-নিনো (El-Nino)</b> খরার কারণ। ১৯৭৮–৭৯ সালের খরা ১৯৭৪-এর বন্যার চেয়ে বেশি ক্ষতি করেছিল। প্রতিকার: পুকুর-খাল খনন, পানি সরবরাহ বাড়ানো এবং কম পানির ফসল (<b>গম, পিঁয়াজ, কাউন</b>) চাষ; ইরি ধান নিরুৎসাহিত করা।',
+    art: `<text x="158" y="42" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">🏜️ খরা মোকাবিলার ফসল</text>
+      <rect x="34" y="72" width="248" height="54" rx="10" fill="#15803d"/><text x="158" y="96" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fff">✅ উৎসাহিত (কম পানি লাগে):</text><text x="158" y="116" text-anchor="middle" font-family="Hind Siliguri" font-size="13" fill="#dcfce7">গম, পিঁয়াজ, কাউন</text>
+      <rect x="34" y="144" width="248" height="54" rx="10" fill="#b91c1c"/><text x="158" y="168" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fff">❌ নিরুৎসাহিত (অনেক পানি লাগে):</text><text x="158" y="188" text-anchor="middle" font-family="Hind Siliguri" font-size="13" fill="#fee2e2">ইরি ধান</text>`
+  },
+  cyclone: {
+    title: 'সাইক্লোন (>২৭°C সাগর + নিম্নচাপ)',
+    desc: 'উষ্ণ সাগরের বাষ্প উপরে উঠে সুপ্ততাপ ছাড়ায় নিম্নচাপ তৈরি হয় এবং বাতাস <b>≥৬৩ কিমি/ঘণ্টা</b> বেগে কুণ্ডলী পাকিয়ে ঘোরে! ১৯৭০ (৫ লক্ষ মৃত্যু), ১৯৯১ (<b>২২৫ কিমি/ঘণ্টা</b>), ২০০৭ সিডর, ২০০৯ আইলা, ২০২০ আম্ফান, ২০২৪ রেমাল। প্রতিকার: আশ্রয়কেন্দ্র, বাঁধ, উপকূলীয় বনায়ন ও ৩২,০০০ স্বেচ্ছাসেবী!',
+    art: `<circle cx="158" cy="120" r="64" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="14,8"/>
+      <circle cx="158" cy="120" r="38" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="10,6"/>
+      <circle cx="158" cy="120" r="14" fill="#ef4444"/><text x="158" y="124" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="11" fill="#fff">নিম্নচাপ</text>
+      <text x="158" y="212" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fde047">সাগর &gt; ২৭°C · বাতাস ≥ ৬৩ কিমি/ঘ.</text>`
+  },
+  tornado: {
+    title: 'কালবৈশাখী (৫৫–৮০) ও টর্নেডো (>১০০ কিমি/ঘ.)',
+    desc: 'এপ্রিল–মে মাসে ঈশান কোণে মেঘ জমে <b>কালবৈশাখী</b> (৫৫–৮০ কিমি/ঘণ্টা) হয়। বেগ <b>&gt;১০০ কিমি/ঘণ্টা</b> হলে <b>টর্নেডো</b>! সাইক্লোন সাগরে হয় কিন্তু টর্নেডো যেকোনো স্থানে হঠাৎ আঘাত হানে (পূর্বাভাস অসম্ভব)। ১৯৬৯ ডেমরায় <b>৬৪৪ কিমি/ঘণ্টা</b> ও ১৯৮৯ মানিকগঞ্জের সাটুরিয়ায় ভয়াবহ টর্নেডো হয়।',
+    art: `<polygon points="94,54 222,54 176,178 140,178" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2.5"/>
+      <text x="158" y="102" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#0f172a">টর্নেডো</text>
+      <text x="158" y="126" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12.5" fill="#1e293b">&gt; ১০০ কিমি/ঘ.</text>
+      <text x="158" y="210" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#fca5a5">১৯৬৯ ডেমরা: ৬৪৪ কিমি/ঘণ্টা!</text>`
+  }
+};
+
+const seenDis = new Set(['flood']);
+const m2 = L.mission(document.getElementById('mission2'), [
+  'বন্যা (৫৮ নদী ও নদী শাসন) এবং খরা (গম-পিঁয়াজ-কাউন) দেখো',
+  'সাইক্লোন (>২৭°C ও ৬৩ কিমি/ঘণ্টা) রাডার পরীক্ষা করো',
+  'কালবৈশাখী ও টর্নেডো (>১০০ কিমি/ঘণ্টা) পার্থক্য দেখে নাও'
+], 'l2-lab', 'দুর্যোগ বিশেষজ্ঞ');
+
+function showDis(k) {
+  document.getElementById('disTitle').textContent = DIS[k].title;
+  document.getElementById('disDesc').innerHTML = DIS[k].desc;
+  document.getElementById('disArt').innerHTML = DIS[k].art;
+  seenDis.add(k);
+  if (seenDis.has('flood') && seenDis.has('drought')) m2.hit(0);
+  if (seenDis.has('cyclone')) m2.hit(1);
+  if (seenDis.has('tornado')) m2.hit(2);
+}
+document.querySelectorAll('#disTabs .d-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#disTabs .d-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop(); showDis(b.dataset.d);
+}));
+showDis('flood');
+
+// Sort Game
+L.sort(document.getElementById('sortBox2'), {
+  buckets: [
+    { id: 'cyc', label: '🌀 সাইক্লোন' },
+    { id: 'tor', label: '🌪️ টর্নেডো' },
+    { id: 'dr', label: '🏜️ খরা' }
+  ],
+  items: [
+    { text: 'গভীর সাগরে (>২৭°C) সৃষ্টি হয়, পূর্বাভাস সম্ভব', bucket: 'cyc' },
+    { text: 'যেকোনো স্থানে হঠাৎ (>১০০ কিমি/ঘ.), পূর্বাভাস অসম্ভব', bucket: 'tor' },
+    { text: 'এল-নিনো ও বৃষ্টির অভাবে সৃষ্টি; গম-কাউন চাষ উপযোগী', bucket: 'dr' },
+    { text: 'আমেরিকায় হ্যারিকেন ও দূরপ্রাচ্যে টাইফুন নামে পরিচিত', bucket: 'cyc' }
+  ]
+}, 'l2-sort', 'দুর্যোগ বাছাই');
+
+// Solve
+L.solve(document.getElementById('solveBox2'), [
+  {
+    q: '১) বাতাসের বেগ ঘণ্টায় কমপক্ষে কত কিলোমিটার বা তার বেশি হলে তাকে সাইক্লোন বলে?',
+    ans: 63,
+    unit: 'কিমি/ঘণ্টা',
+    hint: 'পৃষ্ঠা ১৯৭: বাতাসের বেগ ঘণ্টায় ৬৩ কিলোমিটার বা তার বেশি হলে সাইক্লোন!'
+  },
+  {
+    q: '২) বাংলাদেশের কয়টি নদীর উৎপত্তিস্থল ভারত, নেপাল ও ভুটানে?',
+    ans: 58,
+    unit: 'টি নদী',
+    hint: 'পৃষ্ঠা ১৯৩: ৫৮টি আন্তর্জাতিক নদী!'
+  }
+], 'l2-solve', 'দুর্যোগ সংখ্যা হিসাব');
+
+// Quiz
+L.quiz(document.getElementById('quizBox2'), [
+  [
+    '১৯৯১ সালে বাংলাদেশে আঘাত হানা সবচেয়ে শক্তিশালী সাইক্লোনে বাতাসের বেগ ঘণ্টায় কত কিলোমিটার ছিল?',
+    ['২২৫ কিলোমিটার', '৬৩ কিলোমিটার', '১০০ কিলোমিটার', '৬৪৪ কিলোমিটার'],
+    'পৃষ্ঠা ১৯৭ অনুযায়ী ১৯৯১ সালের সাইক্লোনে বাতাসের বেগ ছিল ২২৫ কিমি/ঘণ্টা। (৬৪৪ কিমি/ঘণ্টা ছিল ১৯৬৯ সালের ডেমরা টর্নেডোতে!)',
+    'ডেমরায় টর্নেডো ছিল ৬৪৪ কিমি/ঘণ্টা, আর ১৯৯১ সালের সাইক্লোন ছিল ২০০-এর একটু বেশি!'
+  ],
+  [
+    'খরাপীড়িত এলাকায় কোন ফসল চাষে কৃষকদের নিরুৎসাহিত করা উচিত?',
+    ['ইরি ধান', 'গম', 'পিঁয়াজ', 'কাউন'],
+    'গম, পিঁয়াজ ও কাউন কম পানিতে জন্মে; কিন্তু ইরি ধান চাষে প্রচুর পানি লাগে বলে খরাপ্রবণ এলাকায় ইরি ধান নিরুৎসাহিত করা হয়।',
+    'তিনটি শুষ্ক-সহিষ্ণু ফসল, কিন্তু একটিতে প্রচুর সেচের পানি লাগে!'
+  ],
+  [
+    'আমেরিকায় ঝড়ের সময় বাতাসে কোন রাসায়নিক ছড়িয়ে সাইক্লোনের গতিবেগ কমানোর চেষ্টা করা হয়েছিল?',
+    ['সিলভার আয়োডাইড (AgI)', 'সোডিয়াম ক্লোরাইড', 'ভিনেগার', 'চুনাপাথর'],
+    'পৃষ্ঠা ১৯৭ অনুযায়ী আমেরিকায় সিলভার আয়োডাইড (AgI) বাতাসে ছড়িয়ে ঘূর্ণিঝড়ের গতিবেগ কমানোর চেষ্টা করা হলেও তা পুরোপুরি সফল হয়নি।',
+    'সিলভার ও আয়োডিনের যৌগ (AgI)!'
+  ]
+], 'l2-quiz', 'বন্যা-খরা-সাইক্লোন কুইজ');
+
+document.getElementById('teachBtn2').addEventListener('click', () => {
+  L.win('l2-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('অসাধারণ! বন্যা, খরা, সাইক্লোন ও টর্নেডোর পার্থক্য তোমার একদম পরিষ্কার।');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সুনামি, এসিড বৃষ্টি ও ভূমিকম্প — বিজ্ঞান অধ্যায় ৯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #ea580c; --accent-soft: #ffedd5; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #9a3412; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #fdba74; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .q-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .q-btn.on, .q-btn.on:hover:not(:disabled) { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+  .mn { background: #fff7ed; border: 1.5px dashed #f97316; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #9a3412; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #ea580c; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #9a3412; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .drill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+  .dr-card { background: #fff; border: 1.5px solid #fdba74; border-radius: 14px; padding: 12px; font-size: 13.8px; }
+  .dr-card b { display: block; color: #9a3412; font-family: 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>🌊 ১. সুনামি, এসিড বৃষ্টি ও রিখটার স্কেলের শক্তি!</h2>
+    <div class="coach">
+      <span class="coach-ico">🌏</span>
+      <div><b>সুনামি (Tsunami):</b> জাপানি শব্দ — <b>‘সু’ = বন্দর</b>, <b>‘নামি’ = ঢেউ</b> অর্থাৎ ‘বন্দরের ঢেউ’! সুনামি কেবল <b>সাগরেই</b> সংঘটিত হয় এবং এটি পৃথিবীর <b>তৃতীয় প্রাকৃতিক দুর্যোগ</b>। আর ভূমিকম্প সৃষ্টি হয় পৃথিবীর চলমান <b>টেকটনিক প্লেটের</b> সংঘর্ষে!</div>
+    </div>
+
+    <div id="predBox3" class="card">
+      <p><b>বিস্ময়কর গণিত — আগে অনুমান করো:</b> রিখটার স্কেলে ভূমিকম্পের মাত্রা যদি মাত্র <b>১ একক</b> বাড়ে (যেমন ৭ থেকে ৮), তবে এর শক্তি কত গুণ বেড়ে যায়?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="30">৩০ গুণ বেড়ে যায়!</button>
+        <button class="pred-btn" data-p="2">মাত্র ২ গুণ বেড়ে যায়</button>
+      </div>
+      <div id="predOut3" style="margin-top:10px;font-weight:600;color:#9a3412"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Tsunami, Acid Rain & Richter Lab -->
+  <section>
+    <h2>⚡ ২. সুনামি, এসিড বৃষ্টি ও রিখটার স্কেল ল্যাব</h2>
+    <p>তিনটি ভয়াবহ দুর্যোগের বিজ্ঞান এবং ২০১০ হাইতি বনাম ২০১৪ চিলির ভূমিকম্পের অবিশ্বাস্য তুলনা পরীক্ষা করো!</p>
+
+    <div class="lab-controls" id="qTabs">
+      <button class="q-btn on" data-t="tsunami">🌊 সুনামি (২০০৪ ও ১৭৬২)</button>
+      <button class="q-btn" data-t="acid">🌧️ এসিড বৃষ্টি (pH &lt; ৫)</button>
+      <button class="q-btn" data-t="richter">📈 রিখটার স্কেল (৩০× শক্তি)</button>
+      <button class="q-btn" data-t="chile">🏗️ হাইতি বনাম চিলি শিক্ষা</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="qSvg" viewBox="0 0 680 250" width="100%" aria-label="সুনামি ও ভূমিকম্প ল্যাব">
+        <rect x="0" y="0" width="680" height="250" rx="18" fill="#1e293b" stroke="#fdba74" stroke-width="2"/>
+        <g id="qArt"></g>
+        <rect x="318" y="20" width="342" height="210" rx="16" fill="#ffffff"/>
+        <text id="qTitle" x="336" y="50" font-family="Hind Siliguri" font-weight="700" font-size="16.5" fill="#9a3412">সুনামি: গভীর সাগর থেকে ১০০ ফুট জলোচ্ছ্বাস</text>
+        <foreignObject x="334" y="62" width="312" height="156">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="qDesc" style="font-family:'Noto Sans Bengali',sans-serif;font-size:13.6px;line-height:1.58;color:#334155"></div>
+        </foreignObject>
+      </svg>
+    </div>
+
+    <div id="mission3"></div>
+  </section>
+
+  <!-- Section 3: Earthquake Drill (Before, During, After) & Sort -->
+  <section>
+    <h2>🚨 ৩. ভূমিকম্পের আগে, সময় ও পরে করণীয় (পৃষ্ঠা ২০৪–২০৬)</h2>
+    <div class="coach">
+      <span class="coach-ico">⛑️</span>
+      <div><b>মাথা ঠান্ডা রাখাই জীবন বাঁচায়!</b> বড় ভূমিকম্প নদীর গতিপথও বদলে দিতে পারে — যেমন আমাদের <b>ব্রহ্মপুত্র নদীর</b> গতিপথ বদলে গিয়েছিল! ১৮৮৪ সালে মানিকগঞ্জে ৭ মাত্রা এবং ১৮৯৭ সালে শিলংয়ে ৮.৭ মাত্রার ভূমিকম্প হয়েছিল। তাই সবসময় প্রস্তুত থাকতে হবে!</div>
+    </div>
+
+    <div class="drill-grid">
+      <div class="dr-card">
+        <b>📦 ভূমিকম্পের আগে করণীয়</b>
+        • অগ্নিনির্বাপক, ফার্স্ট এইড কিট, ব্যাটারি রেডিও, টর্চ, শুকনো খাবার ও পানি রাখা।<br>
+        • গ্যাস, বিদ্যুৎ ও পানির মেইন সুইচ বন্ধ করা শেখা।<br>
+        • উঁচু শেলফে ভারী জিনিস না রাখা এবং স্কুল-কলেজে ‘ড্রিল’ করা!
+      </div>
+      <div class="dr-card">
+        <b>🛡️ ভূমিকম্পের সময় করণীয়</b>
+        • ঘরের ভেতরে থাকলে বাইরে দৌড়াবে না — <b>শক্ত টেবিলের নিচে</b> বা <b>ঘরের কোণায়</b> আশ্রয় নাও, কাচের জানালা থেকে দূরে থাকো।<br>
+        • <b>কখনই লিফট ব্যবহার করবে না</b> (নামতে হলে সিঁড়ি)।<br>
+        • বাইরে থাকলে খোলা জায়গায় থাকো; <b>ম্যাচ জ্বালিও না</b> (গ্যাস লিক হতে পারে!)।
+      </div>
+      <div class="dr-card">
+        <b>🚑 ভূমিকম্পের পরে করণীয়</b>
+        • গ্যাস/বিদ্যুৎ/পানি পরীক্ষা ও লিক হলে বন্ধ করা; খালি পায়ে হাঁটবে না (ভাঙা কাচ!)।<br>
+        • অযথা ফোনে নেটওয়ার্ক জ্যাম করবে না; সমুদ্র উপকূলে থাকলে সুনামি এড়াতে দূরে সরে যাও।<br>
+        • আটকা পড়লে শক্তি বাঁচিয়ে কোনো কিছুতে নিয়মিত আঘাত করে সংকেত দাও; <b>আফটার শকের</b> জন্য প্রস্তুত থাকো!
+      </div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 সুনামি ও এসিড বৃষ্টির মাস্ট-নো তথ্য</h4>
+      <p style="margin:0">• <b>২০০৪ সালের সুনামিতে বাংলাদেশ রক্ষা পেল কেন?</b> বঙ্গোপসাগরে বাংলাদেশের উপকূলে <b>১৬০ কিলোমিটার পর্যন্ত অগভীর পানি</b> থাকায় সুনামি শক্তি হারায়! (শুধু কুয়াকাটায় ২ জেলে নিহত)। তবে <b>১৭৬২ সালের ২ এপ্রিল</b> আরাকান সুনামিতে কক্সবাজার ও ঢাকার বুড়িগঙ্গায় ব্যাপক ক্ষতি হয়েছিল।<br>
+      • <b>এসিড বৃষ্টি:</b> মূলত <b>H₂SO₄ ও HNO₃</b> (অল্প HCl)। কয়লা ও ইটের ভাটার SO₂ ও NOₓ থেকে সৃষ্টি। পানির <b>pH ৫-এর কম হলে বেশির ভাগ মাছের ডিম নষ্ট</b> হয়! প্রতিকার: কয়লা পরিশোধন করে <b>সালফার ও নাইট্রোজেন মুক্ত করা</b> + মাটিতে চুনাপাথর (লাইমস্টোন) দেওয়া!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ ভূমিকম্পের সময় ম্যাচ জ্বালানো নিষেধ কেন?</b>
+        <div class="ans">ভূমিকম্পের ঝাঁকুনিতে বাসার <b>গ্যাসপাইপ ভেঙে</b> বাতাসে গ্যাস মিশে যেতে পারে। তখন ম্যাচ জ্বালালে ভয়াবহ বিস্ফোরণ ও অগ্নিকাণ্ড ঘটতে পারে!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ ২০০৪ সালের ২৬ ডিসেম্বর সুমাত্রা সুনামির শক্তি কত ছিল?</b>
+        <div class="ans">ইউরেশিয়ান ও অস্ট্রেলিয়ান প্লেটের সংঘর্ষে রিখটার স্কেলে <b>৯ মাত্রার</b> ভূমিকম্পে সৃষ্ট শক্তি ছিল <b>সাড়ে নয় হাজার পারমাণবিক বোমার</b> সমান — এতে ৩ লক্ষ মানুষ নিহত হয় এবং পৃথিবী অক্ষে ঘুরতে ঘুরতে কিছুটা নড়ে গিয়েছিল!</div>
+      </div>
+    </div>
+
+    <h3>🎮 বাছাই করো: ভূমিকম্পে কোনটি করা উচিত (✅) আর কোনটি নিষিদ্ধ (❌)?</h3>
+    <div id="sortBox3"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox3"></div>
+    <div id="quizBox3" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সুনামির তরঙ্গদৈর্ঘ্য ও ভূমিকম্প প্রতিরোধী ডিজাইন</summary>
+      <div class="bridge-body">
+        <p>গভীর সমুদ্রে সুনামির দুটি ঢেউয়ের মাথার দূরত্ব (তরঙ্গদৈর্ঘ্য) <b>১০০ মাইল পর্যন্ত</b> এবং বেগ <b>৫০০–৮০০ মাইল/ঘণ্টা</b> হয়, অথচ উচ্চতা মাত্র ২–৩ ফুট! কিন্তু অগভীর উপকূলে এসে ঘর্ষণে বেগ কমলেই শক্তির নিত্যতা অনুযায়ী বিশাল জলরাশি উপরে উঠে <b>১০০ ফুট পর্যন্ত</b> উঁচু জলোচ্ছ্বাসে রূপ নেয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>তোমার পরিবারের সবাইকে আজই ৩টি জরুরি নিয়ম বলো: ভূমিকম্প শুরু হলে ঘরের ভেতরে কী করবে, লিফট কেন ব্যবহার করবে না, এবং ভূমিকম্পের পর গ্যাসের গন্ধ পেলে কী করবে?</p>
+      <button class="btn" id="teachBtn3">✅ ভূমিকম্পের আগে-সময়-পরে সব নিয়ম স্পষ্টভাবে জানি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সুনামি, এসিড বৃষ্টি ও ভূমিকম্প',
+  tag: 'অধ্যায় ৯ · পাঠ ৩',
+  color: '#ea580c',
+  maxStars: 5,
+  next: 'lesson-04-nature-conservation.html'
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut3');
+  if (btn.dataset.p === '30') {
+    L.good();
+    out.textContent = '🌟 অসাধারণ! রিখটার স্কেলে মাত্র ১ মাত্রা বাড়লেই ভূমিকম্পের শক্তি ৩০ গুণ বেড়ে যায়! (৫ মাত্রার বেশি হলে আমরা অনুভব করতে পারি।)';
+  } else {
+    L.pop();
+    out.textContent = '💡 অনেক বেশি — রিখটার স্কেলে ১ মাত্রা বাড়া মানে শক্তি ৩০ গুণ বেড়ে যাওয়া!';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+const QDATA = {
+  tsunami: {
+    title: 'সুনামি: গভীর সাগরে ২–৩ ফুট → উপকূলে ১০০ ফুট!',
+    desc: 'সমুদ্রতলে ভূমিকম্পে সৃষ্ট। খোলা সমুদ্রে বেগ <b>৫০০–৮০০ মাইল/ঘণ্টা</b> ও উচ্চতা মাত্র ২–৩ ফুট; কিন্তু তীরে এসে <b>১০০ ফুট</b> পর্যন্ত উঁচু হতে পারে! ২০০৪ সালে ৯ মাত্রার সুমাত্রা সুনামিতে ৩ লক্ষ মানুষ মারা গেলেও বঙ্গোপসাগরের <b>১৬০ কিমি অগভীর পানির</b> কারণে বাংলাদেশ বড় ক্ষতি থেকে বাঁচে!',
+    art: `<path d="M24,180 Q95,172 155,152 Q215,122 250,62 Q278,108 295,180 Z" fill="#0ea5e9"/>
+      <text x="86" y="150" font-family="Hind Siliguri" font-weight="700" font-size="12" fill="#bae6fd">খোলা সাগর: ২–৩ ফুট</text>
+      <text x="235" y="54" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#fde047">উপকূল: ১০০ ফুট!</text>
+      <text x="158" y="216" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12.5" fill="#6ee7b7">১৬০ কিমি অগভীর সাগর বাংলাদেশকে বাঁচায়!</text>`
+  },
+  acid: {
+    title: 'এসিড বৃষ্টি (H₂SO₄, HNO₃ ও অল্প HCl)',
+    desc: 'কয়লা/গ্যাস বিদ্যুৎকেন্দ্র, ইটের ভাটা, যানবাহন ও আগ্নেয়গিরি থেকে <b>SO₂ ও NOₓ</b> বাতাসের অক্সিজেন ও বৃষ্টির পানিতে মিশে এসিড বৃষ্টি বানায়। এতে মাটির Ca ও Mg ধুয়ে যায়, পানির <b>pH &lt; ৫ হলে মাছের ডিম নষ্ট</b> হয় এবং মানুষের অ্যাজমা, ব্রঙ্কাইটিস ও হৃৎপিণ্ড-ফুসফুসের রোগ হয়!',
+    art: `<ellipse cx="158" cy="70" rx="88" ry="34" fill="#64748b"/>
+      <text x="158" y="75" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#fef08a">SO₂ + NO₂ + H₂O</text>
+      <text x="158" y="132" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fca5a5">🌧️ H₂SO₄ + HNO₃ বৃষ্টি!</text>
+      <rect x="40" y="158" width="236" height="44" rx="10" fill="#7f1d1d"/><text x="158" y="185" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#fecaca">pH &lt; ৫ → বেশির ভাগ মাছের ডিম নষ্ট!</text>`
+  },
+  richter: {
+    title: 'রিখটার স্কেল: +১ মাত্রা = ৩০ গুণ শক্তি!',
+    desc: 'ভূমিকম্প মাপা হয় <b>রিখটার স্কেলে</b>। ৫ মাত্রার বেশি হলে আমরা অনুভব করি। রিখটার স্কেলে ১ মাত্রা বাড়া মানে শক্তি <b>৩০ গুণ</b> বেড়ে যাওয়া! অর্থাৎ ৮ মাত্রার ভূমিকম্প ৬ মাত্রার চেয়ে <code>৩০ × ৩০ = ৯০০ গুণ</code> শক্তিশালী!',
+    art: `<text x="158" y="42" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">📈 রিখটার স্কেলে শক্তির লাফ</text>
+      <rect x="44" y="176" width="54" height="36" rx="6" fill="#38bdf8"/><text x="71" y="198" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12" fill="#0c4a6e">১×</text><text x="71" y="168" text-anchor="middle" font-family="Hind Siliguri" font-size="12" fill="#fff">মাত্রা ৬</text>
+      <rect x="130" y="124" width="54" height="88" rx="6" fill="#f59e0b"/><text x="157" y="174" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12" fill="#fff">৩০×</text><text x="157" y="116" text-anchor="middle" font-family="Hind Siliguri" font-size="12" fill="#fff">মাত্রা ৭</text>
+      <rect x="216" y="64" width="54" height="148" rx="6" fill="#dc2626"/><text x="243" y="142" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12.5" fill="#fff">৯০০×!</text><text x="243" y="56" text-anchor="middle" font-family="Hind Siliguri" font-size="12" fill="#fde047">মাত্রা ৮</text>`
+  },
+  chile: {
+    title: '২০১০ হাইতি (৭.০) বনাম ২০১৪ চিলি (৮.২)!',
+    desc: '২০১০ সালে <b>হাইতিতে ৭ মাত্রার</b> ভূমিকম্পে <b>৩ লক্ষ মানুষ</b> মারা গিয়েছিল। অথচ তার চেয়ে ৩০ গুণেরও বেশি শক্তিশালী <b>৮.২ মাত্রার</b> ভূমিকম্পে ২০১৪ সালে <b>চিলিতে মাত্র ৬ জন</b> মারা যায় — কারণ চিলি নিয়ম মেনে <b>ভূমিকম্প সহনীয় বিল্ডিং</b> তৈরি করেছিল!',
+    art: `<text x="158" y="42" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">🏗️ নিরাপদ বিল্ডিং জীবন বাঁচায়</text>
+      <rect x="34" y="72" width="114" height="128" rx="10" fill="#991b1b"/><text x="91" y="106" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fff">হাইতি ২০১০</text><text x="91" y="132" text-anchor="middle" font-family="Hind Siliguri" font-size="12.5" fill="#fecaca">মাত্রা ৭.০</text><text x="91" y="164" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="15" fill="#fde047">৩ লক্ষ মৃত্যু</text>
+      <rect x="166" y="72" width="114" height="128" rx="10" fill="#15803d"/><text x="223" y="106" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fff">চিলি ২০১৪</text><text x="223" y="132" text-anchor="middle" font-family="Hind Siliguri" font-size="12.5" fill="#dcfce7">মাত্রা ৮.২ (৩০×+)</text><text x="223" y="164" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="15" fill="#fef08a">মাত্র ৬ জন!</text>`
+  }
+};
+
+const seenQ = new Set(['tsunami']);
+const m3 = L.mission(document.getElementById('mission3'), [
+  'সুনামি ও এসিড বৃষ্টি (pH < ৫) উভয়ই পরীক্ষা করো',
+  'রিখটার স্কেলে ৩০× শক্তির লাফ দেখো',
+  'হাইতি বনাম চিলির ভূমিকম্প সহনীয় বিল্ডিংয়ের শিক্ষা জানো'
+], 'l3-lab', 'ভূমিকম্প ও সুনামি সুরক্ষক');
+
+function showQ(k) {
+  document.getElementById('qTitle').textContent = QDATA[k].title;
+  document.getElementById('qDesc').innerHTML = QDATA[k].desc;
+  document.getElementById('qArt').innerHTML = QDATA[k].art;
+  seenQ.add(k);
+  if (seenQ.has('tsunami') && seenQ.has('acid')) m3.hit(0);
+  if (seenQ.has('richter')) m3.hit(1);
+  if (seenQ.has('chile')) m3.hit(2);
+}
+document.querySelectorAll('#qTabs .q-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#qTabs .q-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop(); showQ(b.dataset.t);
+}));
+showQ('tsunami');
+
+// Sort Game
+L.sort(document.getElementById('sortBox3'), {
+  buckets: [
+    { id: 'do', label: '✅ ভূমিকম্পে করণীয়' },
+    { id: 'dont', label: '❌ সম্পূর্ণ নিষিদ্ধ / বিপজ্জনক' }
+  ],
+  items: [
+    { text: 'শক্ত টেবিলের নিচে বা ঘরের কোণায় আশ্রয় নেওয়া', bucket: 'do' },
+    { text: 'নামতে হলে সিঁড়ি ব্যবহার ও পরে গ্যাসলাইন পরীক্ষা', bucket: 'do' },
+    { text: 'দ্রুত নামার জন্য লিফট ব্যবহার করা', bucket: 'dont' },
+    { text: 'আলো দেখার জন্য ম্যাচ জ্বালানো ও খালি পায়ে হাঁটা', bucket: 'dont' }
+  ]
+}, 'l3-sort', 'ভূমিকম্প ড্রিল মাস্টার');
+
+// Solve
+L.solve(document.getElementById('solveBox3'), [
+  {
+    q: '১) পানির pH কত-এর কম হলে এসিড বৃষ্টির প্রভাবে বেশির ভাগ মাছের ডিম নষ্ট হয়ে যায়?',
+    ans: 5,
+    hint: 'পৃষ্ঠা ২০১: pH-এর মান ৫-এর কম হলে বেশির ভাগ মাছের ডিম নষ্ট হয়!'
+  },
+  {
+    q: '২) রিখটার স্কেলে ২ মাত্রা বেড়ে গেলে (যেমন ৬ থেকে ৮) ভূমিকম্পের শক্তি মোট কত গুণ বাড়বে? (৩০ × ৩০ = ?)',
+    ans: 900,
+    unit: 'গুণ',
+    hint: 'প্রতি ১ মাত্রায় ৩০ গুণ, তাই ২ মাত্রায় ৩০ × ৩০ = ৯০০ গুণ!'
+  }
+], 'l3-solve', 'সুনামি-ভূমিকম্প হিসাব');
+
+// Quiz
+L.quiz(document.getElementById('quizBox3'), [
+  [
+    '২০০৪ সালের সুনামিতে বাংলাদেশ বড় ধরনের ক্ষতি থেকে রক্ষা পাওয়ার প্রধান কারণ কী?',
+    ['বঙ্গোপসাগরে বাংলাদেশের উপকূলে ১৬০ কিমি পর্যন্ত অগভীর পানি', 'সুন্দরবনের অবস্থান', 'হিমালয় পর্বত', 'বাঁধ নির্মাণ'],
+    'পৃষ্ঠা ২০০ অনুযায়ী অগভীর পানিতে যাওয়ার সময় সুনামি শক্তি হারায়; বঙ্গোপসাগরে ১৬০ কিমি পর্যন্ত অগভীর পানি বাংলাদেশকে রক্ষা করে।',
+    'অগভীর পানিতে সুনামির শক্তি কমে যায় — বাংলাদেশের দক্ষিণে কত কিমি অগভীর পানি আছে?'
+  ],
+  [
+    'ভূমিকম্পের ফলে বাংলাদেশের কোন প্রধান নদীর গতিপথ বদলে গিয়েছিল?',
+    ['ব্রহ্মপুত্র নদ', 'বুড়িগঙ্গা নদী', 'হালদা নদী', 'কর্ণফুলী নদী'],
+    'পৃষ্ঠা ২০৩ অনুযায়ী বড় ভূমিকম্পের ফলে আমাদের অন্যতম প্রধান নদী ব্রহ্মপুত্রের গতিপথ বদলে গিয়েছিল।',
+    'বাংলাদেশের সবচেয়ে বড় নদটির নাম ভাবো!'
+  ],
+  [
+    'এসিড বৃষ্টি হলে মাটির অম্লত্ব কমাতে মাটিতে কোন পদার্থ প্রয়োগ করা হয়?',
+    ['লাইমস্টোন বা চুনাপাথর', 'সালফিউরিক এসিড', 'নাইট্রিক এসিড', 'খাবার লবণ'],
+    'পৃষ্ঠা ২০২ অনুযায়ী এসিড বৃষ্টিতে মাটির pH কমে গেলে লাইমস্টোন বা চুনাপাথর (CaCO₃) ব্যবহার করে এসিডিটি কমানো যায়।',
+    'অধ্যায় ৭-এও পড়েছি — ক্ষারীয় চুনাপাথর এসিডিক মাটি প্রশমিত করে!'
+  ]
+], 'l3-quiz', 'সুনামি-ভূমিকম্প কুইজ');
+
+document.getElementById('teachBtn3').addEventListener('click', () => {
+  L.win('l3-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('দারুণ! তুমি সুনামি, এসিড বৃষ্টি ও ভূমিকম্প সুরক্ষায় পুরোপুরি প্রস্তুত।');
+});
+</script>
+</body>
+</html>
