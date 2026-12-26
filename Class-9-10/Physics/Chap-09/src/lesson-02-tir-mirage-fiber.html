@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ক্রান্তি কোণ, পূর্ণ অভ্যন্তরীণ প্রতিফলন ও ফাইবার — পদার্থবিজ্ঞান অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 1.5px solid #5eead4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #115e59; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #14b8a6; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #5eead4;
+    background: #f0fdfa; color: #115e59; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #99f6e4; border-color: #0f766e; color: #134e4a; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #0f766e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #f0fdfa, #ffffff);
+    border: 1.5px solid #99f6e4; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #5eead4;
+    background: #fff; color: #0f766e; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ccfbf1; border-color: #0f766e; color: #134e4a; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #115e59; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #0d9488; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17px 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f766e; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #5eead4; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #115e59; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #99f6e4; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🌐</div>
+      <div class="coach-txt">
+        <b>তোমার হাই-স্পিড ইন্টারনেট কীভাবে সমুদ্রের তলদেশ দিয়ে হাজার কিলোমিটার ছুটে আসে?</b> কোনো আয়না নয়—স্বচ্ছ কাচের চুলের মতো সরু <b>অপটিক্যাল ফাইবারে</b> আলোর <b>পূর্ণ অভ্যন্তরীণ প্রতিফলন (Total Internal Reflection)</b> ঘটিয়ে! এই একই জাদুতেই আকাশে রংধনু আর মরুভূমিতে মরীচিকা সৃষ্টি হয়!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#115e59">🔮 অনুমান করো (চিত্র ৯.৩০ — অফিশিয়াল নমুনা ২ ও ৩!):</div>
+      <p style="margin:6px 0 0">ঘন মাধ্যম (কাচ) থেকে হালকা মাধ্যমে (বাতাস) যাওয়ার সময় আপতন কোণ যখন ঠিক <b>সংকট কোণ (<span class="m">θ_c</span>)</b>-এর সমান হয়, তখন প্রতিসরণ কোণ কত হয়? আর আপতন কোণ <span class="m">θ_c</span>-এর চেয়ে একটু বাড়ালেই কী ঘটে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="tir" type="button">প্রতিসরণ কোণ 90° (বিভেদতল ঘেঁষে) · আরও বাড়ালে পূর্ণ অভ্যন্তরীণ প্রতিফলন!</button>
+        <button class="pred-btn" data-p="zero" type="button">প্রতিসরণ কোণ 0° · আরও বাড়ালে আলো শোষিত হয়</button>
+        <button class="pred-btn" data-p="half" type="button">প্রতিসরণ কোণ 45° · আরও বাড়ালে প্রতিসরণ হয়</button>
+      </div>
+      <div class="pred-fb" id="predFb2">অনুমান করো, তারপর নিচের ক্রান্তি কোণ ও অপটিক্যাল ফাইবার ল্যাবে লেজার ঘুরিয়ে দেখো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>💎 ক্রান্তি কোণ (<span class="m">sin θ_c = n₁/n₂</span>) ও অপটিক্যাল ফাইবার ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnGlassAir" type="button">🪟 কাচ → বাতাস (θ_c = 41.8°)</button>
+        <button class="mode-btn" id="btnCritPreset" type="button">🎯 ঠিক ক্রান্তি কোণ (চিত্র ৯.৩০, 90°)</button>
+        <button class="mode-btn" id="btnFiber" type="button">🌐 অপটিক্যাল ফাইবার (Core 1.50 / Clad 1.45)</button>
+      </div>
+
+      <svg id="tirSvg" viewBox="0 0 640 265" width="100%" style="display:block;max-height:265px">
+        <!-- Mode 1: Denser -> Rarer TIR -->
+        <g id="gTir">
+          <rect x="0" y="0" width="640" height="132" fill="#f8fafc"/>
+          <rect x="0" y="132" width="640" height="133" fill="#cffafe"/>
+          <line x1="0" y1="132" x2="640" y2="132" stroke="#0f766e" stroke-width="2.5"/>
+          <line x1="320" y1="16" x2="320" y2="250" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="18" y="28" font-size="13" fill="#334155" font-weight="700">উপরের মাধ্যম: হালকা (বাতাস n₁ = 1.00)</text>
+          <text x="18" y="156" font-size="13" fill="#0f766e" font-weight="700">নিচের মাধ্যম: ঘন (কাচ n₂ = 1.52 · θ_c = 41.8°)</text>
+
+          <!-- Incident ray from bottom-left to center -->
+          <line id="tIn" x1="230" y1="242" x2="320" y2="132" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          <!-- Refracted ray in upper air -->
+          <line id="tRefr" x1="320" y1="132" x2="430" y2="35" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+          <!-- Internally reflected ray in bottom glass -->
+          <line id="tRefl" x1="320" y1="132" x2="410" y2="242" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity="0.25"/>
+          <circle cx="320" cy="132" r="5" fill="#0f172a"/>
+
+          <text id="tirStatus" x="320" y="256" text-anchor="middle" font-size="13.5" fill="#0f766e" font-weight="700">সাধারণ প্রতিসরণ হচ্ছে (θ_i &lt; 41.8°)</text>
+        </g>
+
+        <!-- Mode 2: Optical Fiber zigzag TIR -->
+        <g id="gFiber" style="display:none">
+          <rect x="0" y="0" width="640" height="265" fill="#0f172a"/>
+          <!-- Cladding outer -->
+          <rect x="30" y="52" width="580" height="160" rx="20" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <!-- Core inner -->
+          <rect x="30" y="88" width="580" height="88" fill="#0f766e" fill-opacity="0.45" stroke="#5eead4" stroke-width="2"/>
+          <text x="320" y="75" text-anchor="middle" font-size="12.5" fill="#bae6fd" font-weight="700">ক্ল্যাড (Cladding): n₁ = 1.45 (কম প্রতিসরণাঙ্ক)</text>
+          <text x="320" y="138" text-anchor="middle" font-size="13" fill="#99f6e4" font-weight="700">কোর (Core): n₂ = 1.50 (বেশি প্রতিসরণাঙ্ক · θ_c = 75°)</text>
+          <!-- Zigzag infrared laser bouncing inside core -->
+          <polyline points="35,132 130,90 250,174 370,90 490,174 605,94" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="320" y="238" text-anchor="middle" font-size="13" fill="#fde047" font-weight="700">ইনফ্রারেড আলো ≥ 75° কোণে আপতিত হয়ে বারবার পূর্ণ অভ্যন্তরীণ প্রতিফলনে শত শত কিমি ছোটে!</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="tirCtrl">
+        <div class="ctrl-box">
+          <label><span>ঘন মাধ্যমে আপতন কোণ θ_i</span><span id="lblTi">30.0°</span></label>
+          <input id="slTi" type="range" min="10" max="75" step="0.5" value="30">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">আপতন কোণ θ_i</div><div class="v" id="roTi">30.0°</div></div>
+        <div class="ro"><div class="k">ক্রান্তি কোণ θ_c</div><div class="v" id="roTc">41.8°</div></div>
+        <div class="ro"><div class="k">প্রতিসরণ কোণ θ_r</div><div class="v" id="roTr">49.5°</div></div>
+        <div class="ro"><div class="k">বর্তমান ঘটনা</div><div class="v" id="roEv">প্রতিসরণ</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🌈</div>
+      <div class="coach-txt">
+        <b>পূর্ণ অভ্যন্তরীণ প্রতিফলনের ২টি শর্ত (পৃ. ২৪৯):</b> (১) আলোকে অবশ্যই <b>ঘন মাধ্যম থেকে হালকা মাধ্যমে</b> যেতে হবে; (২) আপতন কোণ অবশ্যই <b>ক্রান্তি কোণের চেয়ে বড়</b> (<span class="m">θ_i &gt; θ_c</span>) হতে হবে!<br>
+        <b>৩টি চমৎকার উদাহরণ (পৃ. ২৫১–২৫৩):</b> (ক) <b>রংধনু</b>—বৃষ্টির কণায় পূর্ণ অভ্যন্তরীণ প্রতিফলন ও বিচ্ছুরণ (সবসময় সূর্যের বিপরীত আকাশে!); (খ) <b>মরীচিকা</b>—মরুভূমির উত্তপ্ত বালুর কাছের হালকা বাতাস ও উপরের শীতল ঘন বাতাসে পূর্ণ অভ্যন্তরীণ প্রতিফলন; (গ) <b>অপটিক্যাল ফাইবার</b>—কোরের প্রতিসরণাঙ্ক (<span class="m">1.50</span>) ক্ল্যাডের (<span class="m">1.45</span>) চেয়ে বেশি, আর কম শোষণের জন্য <b>ইনফ্রারেড (অবলোহিত) রশ্মি</b> ব্যবহৃত হয়!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "ঘন থেকে হালকায় গিয়ে কোণ পেরোলে θ_c, এক ফোঁটাও বেরোয় না আলো—১০০% ফেরে ঝিলিক-ঝি! রংধনু, মরীচিকা আর ফাইবারের তার—পূর্ণ অভ্যন্তরীণ প্রতিফলনেই সবার চমৎকার!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 মরীচিকা কীভাবে সৃষ্টি হয়? (সংক্ষিপ্ত প্রশ্ন ৩, পৃ. ২৬৯)</div>
+        <div class="flip-a">মরুভূমিতে উত্তপ্ত বালুর কাছের বাতাস গরম ও হালকা (প্রতিসরণাঙ্ক কম) এবং উপরের বাতাস শীতল ও ঘন (প্রতিসরণাঙ্ক বেশি) হয়। গাছ বা আকাশ থেকে নিচে আসা আলো ক্রমে অভিলম্ব থেকে দূরে সরে একসময় ক্রান্তি কোণ পেরিয়ে পূর্ণ অভ্যন্তরীণ প্রতিফলনে উপরের দিকে বেঁকে চোখে আসে—তাই বালুতে পানির ভ্রম হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 অপটিক্যাল ফাইবারে দৃশ্যমান আলোর বদলে ইনফ্রারেড ব্যবহার হয় কেন? (পৃ. ২৫৩)</div>
+        <div class="flip-a">কাচের তন্তুতে দৃশ্যমান আলোর শোষণ বেশি হয়, কিন্তু দীর্ঘ তরঙ্গদৈর্ঘ্যের <b>ইনফ্রারেড (অবলোহিত) রশ্মির শোষণ খুবই কম</b>—তাই শত শত কিলোমিটার সংকেত পাঠানো যায়!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: ক্রান্তি কোণের ৩টি ধাপ সঠিক ক্রমে সাজাও</h2>
+    <div id="orderBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ ক্রান্তি কোণের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ২ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: হীরার ঝলমলে দ্যুতি (θ_c = 24.4°) ও এন্ডোস্কোপি!</summary>
+      <div class="bridge-body">
+        <p>হীরার প্রতিসরণাঙ্ক এত বেশি (<span class="m">2.42</span>) যে এর ক্রান্তি কোণ মাত্র <span class="m">sin⁻¹(1/2.42) = 24.4°</span>! তাই হীরার ভেতরে ঢোকা আলো সহজে বেরোতে না পেরে বারবার পূর্ণ অভ্যন্তরীণ প্রতিফলনে ঝিলিক দেয়! আর চিকিৎসায় অপটিক্যাল ফাইবার দিয়ে <b>এন্ডোস্কোপি</b> করে পেটের ভেতরের ছবি দেখা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: হালকা মাধ্যম (বাতাস) থেকে ঘন মাধ্যমে (কাচ) আলো যাওয়ার সময় কখনো কি পূর্ণ অভ্যন্তরীণ প্রতিফলন হতে পারে? কেন না?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'ক্রান্তি কোণ, পূর্ণ অভ্যন্তরীণ প্রতিফলন ও ফাইবার',
+  tag: 'পদার্থবিজ্ঞান ৯ · পাঠ ২',
+  color: '#0d9488',
+  maxStars: 5,
+  next: 'lesson-03-convex-lens-rays.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb2');
+    if (btn.dataset.p === 'tir') {
+      L.good();
+      fb.textContent = '🎉 শতভাগ নিখুঁত! সংকট কোণে প্রতিসরণ কোণ ঠিক 90° (বিভেদতল ঘেঁষে), আর কোণ একটু বাড়ালেই হয় পূর্ণ অভ্যন্তরীণ প্রতিফলন!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 নিচের ল্যাবে স্লাইডার 42° এবং 55°-এ নিয়ে দেখো: θ_c-তে প্রতিসরণ কোণ 90°, আর θ_i > θ_c হলেই পূর্ণ অভ্যন্তরীণ প্রতিফলন!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'ঠিক ক্রান্তি কোণ (41.8°) প্রিসেট চালিয়ে প্রতিসরণ কোণ 90° (বিভেদতল ঘেঁষে) দেখো',
+  'আপতন কোণ 55° বা বেশি করে ১০০% পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটাও',
+  'অপটিক্যাল ফাইবার মোড চালু করে কোর (1.50) ও ক্ল্যাডের (1.45) ভেতরে আলোর পথ দেখো'
+], 'l2-mission', 'দারুণ! ক্রান্তি কোণ, পূর্ণ অভ্যন্তরীণ প্রতিফলন আর অপটিক্যাল ফাইবার সব পরিষ্কার!');
+
+const slTi = document.getElementById('slTi');
+let tMode = 'glass';
+
+function updateTir() {
+  if (tMode === 'fiber') {
+    document.getElementById('roTi').textContent = '≥ 75°';
+    document.getElementById('roTc').textContent = '75.0°';
+    document.getElementById('roTr').textContent = 'নেই (TIR)';
+    document.getElementById('roEv').textContent = 'ফাইবার TIR 🌐';
+    mission.done(2);
+    return;
+  }
+  const n2 = 1.52, tc = Math.asin(1 / n2) * 180 / Math.PI;
+  const ti = parseFloat(slTi.value);
+  const tiRad = ti * Math.PI / 180;
+  const rLen = 118;
+
+  document.getElementById('tIn').setAttribute('x1', (320 - rLen * Math.sin(tiRad)).toFixed(1));
+  document.getElementById('tIn').setAttribute('y1', (132 + rLen * Math.cos(tiRad)).toFixed(1));
+  document.getElementById('tRefl').setAttribute('x2', (320 + rLen * Math.sin(tiRad)).toFixed(1));
+  document.getElementById('tRefl').setAttribute('y2', (132 + rLen * Math.cos(tiRad)).toFixed(1));
+
+  document.getElementById('lblTi').textContent = ti.toFixed(1) + '°';
+  document.getElementById('roTi').textContent = ti.toFixed(1) + '°';
+  document.getElementById('roTc').textContent = tc.toFixed(1) + '°';
+
+  const sinTr = n2 * Math.sin(tiRad);
+  const tRefr = document.getElementById('tRefr');
+  const tRefl = document.getElementById('tRefl');
+  const st = document.getElementById('tirStatus');
+
+  if (Math.abs(ti - tc) <= 0.6) {
+    tRefr.setAttribute('opacity', '1');
+    tRefr.setAttribute('x2', '560');
+    tRefr.setAttribute('y2', '132');
+    tRefl.setAttribute('opacity', '0.35');
+    document.getElementById('roTr').textContent = '90.0° (সংকট!)';
+    document.getElementById('roEv').textContent = 'বিভেদতল ঘেঁষে (৯০°)';
+    st.textContent = '🎯 ঠিক ক্রান্তি কোণ (θ_c = 41.8°)! প্রতিসরিত রশ্মি বিভেদতল ঘেঁষে (90°) যাচ্ছে (চিত্র ৯.৩০)!';
+    st.setAttribute('fill', '#b45309');
+    mission.done(0);
+  } else if (sinTr < 1) {
+    const tr = Math.asin(sinTr);
+    const trDeg = tr * 180 / Math.PI;
+    tRefr.setAttribute('opacity', '1');
+    tRefr.setAttribute('x2', (320 + rLen * Math.sin(tr)).toFixed(1));
+    tRefr.setAttribute('y2', (132 - rLen * Math.cos(tr)).toFixed(1));
+    tRefl.setAttribute('opacity', '0.2');
+    document.getElementById('roTr').textContent = trDeg.toFixed(1) + '°';
+    document.getElementById('roEv').textContent = 'সাধারণ প্রতিসরণ';
+    st.textContent = `সাধারণ প্রতিসরণ হচ্ছে (θ_i = ${ti.toFixed(1)}° < 41.8°)`;
+    st.setAttribute('fill', '#0f766e');
+  } else {
+    tRefr.setAttribute('opacity', '0');
+    tRefl.setAttribute('opacity', '1');
+    document.getElementById('roTr').textContent = 'নেই (TIR!)';
+    document.getElementById('roEv').textContent = '১০০% TIR! ✨';
+    st.textContent = `✨ পূর্ণ অভ্যন্তরীণ প্রতিফলন! (θ_i = ${ti.toFixed(1)}° > 41.8° — কোনো আলোই বাতাসে বেরোয়নি!)`;
+    st.setAttribute('fill', '#dc2626');
+    if (ti >= 55) mission.done(1);
+  }
+}
+
+function setTMode(m) {
+  tMode = m;
+  document.getElementById('btnGlassAir').classList.toggle('on', m === 'glass');
+  document.getElementById('btnFiber').classList.toggle('on', m === 'fiber');
+  document.getElementById('btnCritPreset').classList.remove('on');
+  document.getElementById('gTir').style.display = m === 'glass' ? '' : 'none';
+  document.getElementById('gFiber').style.display = m === 'fiber' ? '' : 'none';
+  document.getElementById('tirCtrl').style.display = m === 'glass' ? '' : 'none';
+  updateTir();
+  L.pop();
+}
+
+document.getElementById('btnGlassAir').addEventListener('click', () => setTMode('glass'));
+document.getElementById('btnFiber').addEventListener('click', () => setTMode('fiber'));
+document.getElementById('btnCritPreset').addEventListener('click', () => {
+  setTMode('glass');
+  slTi.value = 42;
+  document.getElementById('btnCritPreset').classList.add('on');
+  updateTir();
+});
+slTi.addEventListener('input', updateTir);
+updateTir();
+
+/* Order mini-game */
+L.order(document.getElementById('orderBox'), [
+  '১. θ_i < θ_c: আলো ঘন থেকে হালকা মাধ্যমে গিয়ে অভিলম্ব থেকে দূরে সরে প্রতিসরিত হয়',
+  '২. θ_i = θ_c: প্রতিসরিত রশ্মি ঠিক 90° কোণে বিভেদতল ঘেঁষে চলে যায় (চিত্র ৯.৩০)',
+  '৩. θ_i > θ_c: আলো আর হালকা মাধ্যমে না ঢুকে ১০০% ঘন মাধ্যমেই ফিরে আসে (পূর্ণ অভ্যন্তরীণ প্রতিফলন!)'
+], 'l2-order', 'পূর্ণ অভ্যন্তরীণ প্রতিফলনের তিনটি ধাপ নিখুঁত ক্রমে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(পৃ. ২৪৯) কাচ (n₂ = 1.52) ও বাতাসের (n₁ = 1.00) ক্রান্তি কোণের জন্য sin θ_c = 1 / 1.52 ≈ কত? (২ দশমিক স্থান)',
+    ans: 0.66, tol: 0.02,
+    hint: '1.00 / 1.52 = 0.658 ≈ 0.66 (যা থেকে θ_c = 41.8°)।'
+  },
+  {
+    q: '(পৃ. ২৫৩ উদাহরণ) অপটিক্যাল ফাইবারের কোরের n₂ = 1.50 ও ক্ল্যাডের n₁ = 1.45 হলে ক্রান্তি কোণ θ_c প্রায় কত ডিগ্রি?',
+    ans: 75, tol: 1,
+    hint: 'sin θ_c = 1.45 / 1.50 = 0.967 ⇒ θ_c = sin⁻¹(0.967) ≈ 75°!'
+  },
+  {
+    q: '(চিত্র ৯.৩০, পৃ. ২৬৭) আপতন কোণ ক্রান্তি কোণের সমান হলে প্রতিসরণ কোণ কত ডিগ্রি হয়?',
+    ans: 90,
+    hint: 'ক্রান্তি কোণের সংজ্ঞা অনুযায়ী প্রতিসরণ কোণ ঠিক 90°!'
+  }
+], 'solve', 'ক্রান্তি কোণ আর অপটিক্যাল ফাইবারের সব অঙ্ক নির্ভুল হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ২৬৭) চিত্র ৯.৩০-এ (রশ্মি বিভেদতল OR বরাবর গেলে) প্রতিসরণ কোণ কত?',
+    ['90°', '180°', '45°', '0°'],
+    'বিভেদতল অভিলম্বের সাথে 90° কোণ তৈরি করে—তাই প্রতিসরণ কোণ 90°!',
+    'অভিলম্ব ON ও বিভেদতল OR-এর মধ্যবর্তী কোণ কত?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ২৬৮) চিত্র ৯.৩০-এ আপতন কোণটি আরও বড় হলে কী ঘটবে?',
+    ['পূর্ণ অভ্যন্তরীণ প্রতিফলন', 'পূর্ণ অভ্যন্তরীণ প্রতিসরণ', 'প্রতিসরণ এবং প্রতিফলন', 'সাধারণ প্রতিসরণ'],
+    'আপতন কোণ ক্রান্তি কোণের চেয়ে বড় হলে সম্পূর্ণ আলো ঘন মাধ্যমেই ফিরে আসে—পূর্ণ অভ্যন্তরীণ প্রতিফলন!',
+    'θ_i > θ_c হলে কোন বিশেষ প্রতিফলন ঘটে?'
+  ],
+  [
+    'অপটিক্যাল ফাইবারের কোর (Core) ও ক্ল্যাড (Clad)-এর প্রতিসরণাঙ্কের সম্পর্ক কী?',
+    ['কোরের প্রতিসরণাঙ্ক ক্ল্যাডের চেয়ে বেশি (n_core > n_clad)', 'ক্ল্যাডের প্রতিসরণাঙ্ক কোরের চেয়ে বেশি', 'দুটোর প্রতিসরণাঙ্ক সমান', 'কোরের প্রতিসরণাঙ্ক শূন্য'],
+    'কোর ঘন (1.50) ও ক্ল্যাড হালকা (1.45) হওয়ায় ভেতরের আলো পূর্ণ অভ্যন্তরীণ প্রতিফলনে আটকে থাকে!',
+    'পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটাতে ভেতরের অংশটিকে ঘন হতে হবে নাকি হালকা?'
+  ]
+], 'quiz', 'পাঠ ২ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l2-teach', 'দারুণ যুক্তি! হালকা থেকে ঘন মাধ্যমে গেলে আলো অভিলম্বের দিকে বাঁকে—তাই প্রতিসরণ কোণ কখনোই 90° পৌঁছাতে পারে না!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: প্রতিসরণের সূত্র ও প্রতিসরণাঙ্ক — পদার্থবিজ্ঞান অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 1.5px solid #5eead4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #115e59; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #14b8a6; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #5eead4;
+    background: #f0fdfa; color: #115e59; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #99f6e4; border-color: #0f766e; color: #134e4a; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #0f766e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #f0fdfa, #ffffff);
+    border: 1.5px solid #99f6e4; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #5eead4;
+    background: #fff; color: #0f766e; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ccfbf1; border-color: #0f766e; color: #134e4a; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #115e59; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #0d9488; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f766e; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #5eead4; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #115e59; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #99f6e4; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">💧</div>
+      <div class="coach-txt">
+        <b>স্বচ্ছ গ্লাসের পানিতে পেনসিল ডোবালে বাঁকা দেখায় কেন?</b> কারণ শূন্যস্থানে আলোর বেগ <span class="m">3 × 10⁸ m/s</span> হলেও পানিতে ঢুকলেই আলোর বেগ কমে <span class="m">2.26 × 10⁸ m/s</span> হয়ে যায়! বেগের এই পরিবর্তনের জন্যই এক স্বচ্ছ মাধ্যম থেকে অন্য স্বচ্ছ মাধ্যমে তির্যকভাবে ঢোকার সময় আলো বেঁকে যায়—এরই নাম <b>আলোর প্রতিসরণ</b>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#115e59">🔮 অনুমান করো (অফিশিয়াল নমুনা ১, পৃ. ২৬৭!):</div>
+      <p style="margin:6px 0 0">স্বচ্ছ পুকুরের পানির নিচে থাকা একটি কয়েন বা মাছকে ওপরের বাতাস (হালকা মাধ্যম) থেকে দেখলে এর প্রতিবিম্ব আসল অবস্থানের তুলনায় কোথায় দেখা যাবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="up" type="button">উপরের দিকে উঠে আসবে (অগভীর মনে হবে!)</button>
+        <button class="pred-btn" data-p="down" type="button">আরও নিচের দিকে সরে যাবে</button>
+        <button class="pred-btn" data-p="same" type="button">ঠিক একই জায়গায় থাকবে</button>
+      </div>
+      <div class="pred-fb" id="predFb1">তোমার অনুমান বেছে নাও, তারপর নিচের স্নেলের সূত্র ল্যাবে লেজার ঘুরিয়ে পরীক্ষা করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔬 ইন্টারঅ্যাকটিভ স্নেলের সূত্র (<span class="m">n₁ sin θ₁ = n₂ sin θ₂</span>) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="mWater" type="button">💧 বাতাস → পানি (n = 1.33)</button>
+        <button class="mode-btn" id="mGlass" type="button">🪟 বাতাস → কাচ (n = 1.52)</button>
+        <button class="mode-btn" id="mDiamond" type="button">💎 বাতাস → হীরা (n = 2.42)</button>
+        <button class="mode-btn" id="mFig94" type="button">📘 চিত্র ৯.০৪b (60° → 45°, n = 1.22)</button>
+      </div>
+
+      <svg id="snellSvg" viewBox="0 0 640 265" width="100%" style="display:block;max-height:265px">
+        <!-- Upper medium (Air) -->
+        <rect x="0" y="0" width="640" height="132" fill="#f8fafc"/>
+        <!-- Lower medium (Denser) -->
+        <rect id="med2Bg" x="0" y="132" width="640" height="133" fill="#cffafe"/>
+        <line x1="0" y1="132" x2="640" y2="132" stroke="#0f766e" stroke-width="2.5"/>
+        <!-- Normal -->
+        <line x1="320" y1="16" x2="320" y2="250" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="328" y="30" font-size="12" fill="#475569" font-weight="700">অভিলম্ব</text>
+        <text x="20" y="28" font-size="13" fill="#334155" font-weight="700">১ম মাধ্যম: বাতাস (n₁ = 1.00)</text>
+        <text id="med2Lbl" x="20" y="156" font-size="13" fill="#0f766e" font-weight="700">২য় মাধ্যম: পানি (n₂ = 1.33)</text>
+
+        <!-- Rays -->
+        <line id="rIn" x1="215" y1="26" x2="320" y2="132" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+        <line id="rOut" x1="320" y1="132" x2="395" y2="245" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+        <!-- Original straight path dashed -->
+        <line id="rOrig" x1="320" y1="132" x2="425" y2="238" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 5"/>
+        <circle cx="320" cy="132" r="5" fill="#0f172a"/>
+
+        <!-- Angle labels -->
+        <text id="lblT1" x="266" y="75" text-anchor="middle" font-size="14" fill="#b91c1c" font-weight="700">θ₁ = 45°</text>
+        <text id="lblT2" x="372" y="198" text-anchor="middle" font-size="14" fill="#0f766e" font-weight="700">θ₂ = 32.1°</text>
+        <text x="510" y="248" text-anchor="middle" font-size="12" fill="#475569" font-weight="700">হালকা → ঘন: অভিলম্বের দিকে বাঁকে!</text>
+      </svg>
+
+      <div class="ctrl-row">
+        <div class="ctrl-box">
+          <label><span>আপতন কোণ θ₁</span><span id="lblSlT1">45°</span></label>
+          <input id="slT1" type="range" min="0" max="80" step="5" value="45">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">প্রতিসরণ কোণ θ₂</div><div class="v" id="roT2">32.1°</div></div>
+        <div class="ro"><div class="k">প্রতিসরণাঙ্ক n₂</div><div class="v" id="roN2">1.33</div></div>
+        <div class="ro"><div class="k">২য় মাধ্যমে আলোর বেগ v</div><div class="v" id="roV">2.26×10⁸ m/s</div></div>
+        <div class="ro"><div class="k">বিচ্যুতি (θ₁ − θ₂)</div><div class="v" id="roDev">12.9°</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📐</div>
+      <div class="coach-txt">
+        <b>প্রতিসরণের দুটি সূত্র (পৃ. ২৪৪–২৪৭):</b><br>
+        (১) আপতিত রশ্মি, অভিলম্ব এবং প্রতিসরিত রশ্মি একই সমতলে থাকে।<br>
+        (২) <b>স্নেলের সূত্র:</b> <b><span class="m">n₁ sin θ₁ = n₂ sin θ₂</span></b>। আলো হালকা থেকে ঘন মাধ্যমে গেলে <b>অভিলম্বের দিকে</b> বাঁকে (<span class="m">θ₂ &lt; θ₁</span>); আর ঘন থেকে হালকা মাধ্যমে গেলে <b>অভিলম্ব থেকে দূরে</b> সরে যায় (<span class="m">θ₂ &gt; θ₁</span>)! পানির সাপেক্ষে কাচের আপেক্ষিক প্রতিসরণাঙ্ক = <span class="m">1.52 / 1.33 = 1.14</span>!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "হালকা থেকে ঘনে গেলে অভিলম্বের কাছে ঘেঁষে; ঘন থেকে হালকায় গেলে অভিলম্বের দূরে ভেসে! n = c / v — যত বড় n, আলোর বেগ ততই কম!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 পানি, কাচ ও হীরার প্রতিসরণাঙ্ক ও আলোর বেগ কত? (পৃ. ২৪৪)</div>
+        <div class="flip-a"><b>পানি:</b> <span class="m">n = 1.33, v = 2.26×10⁸ m/s</span> · <b>কাচ:</b> <span class="m">n = 1.52, v = 2×10⁸ m/s</span> · <b>হীরা:</b> <span class="m">n = 2.42, v = 1.24×10⁸ m/s</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 "আলোকীয় ঘন মাধ্যম" মানে কি ভরের ঘনত্ব বেশি? (পৃ. ২৪৫)</div>
+        <div class="flip-a">সবসময় নয়! এখানে ঘন বলতে বোঝানো হয় যার <b>প্রতিসরণাঙ্ক n বেশি</b> (যেমন কেরোসিন পানির চেয়ে হালকা হলেও এর প্রতিসরণাঙ্ক পানির চেয়ে বেশি)!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: মাধ্যম ও তার প্রতিসরণাঙ্ক (n) মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ স্নেলের সূত্র ও প্রতিসরণাঙ্কের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ১ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ফার্মার ন্যূনতম সময়ের নীতি (Fermat's Principle)!</summary>
+      <div class="bridge-body">
+        <p>আলো কেন বাঁকা পথে যায়? বিজ্ঞানী ফার্মা দেখিয়েছেন আলো দুটি বিন্দুর মাঝে <b>সর্বনিম্ন সময়ে</b> পৌঁছানোর পথ বেছে নেয়! ঠিক যেমন লাইফগার্ড বালুতে দ্রুত দৌড়ে পানিতে কম দূরত্ব সাঁতরে ডুবন্ত মানুষকে সবচেয়ে তাড়াতাড়ি উদ্ধার করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: পুকুরের তলায় থাকা কয়েনটি ওপর থেকে দেখলে কেন আসল গভীরতার চেয়ে ওপরে উঠে এসেছে বলে মনে হয়?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'প্রতিসরণের সূত্র ও প্রতিসরণাঙ্ক',
+  tag: 'পদার্থবিজ্ঞান ৯ · পাঠ ১',
+  color: '#0d9488',
+  maxStars: 5,
+  next: 'lesson-02-tir-mirage-fiber.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb1');
+    if (btn.dataset.p === 'up') {
+      L.good();
+      fb.textContent = '🎉 দারুণ! পানি থেকে বাতাসে বেরোনোর সময় আলোকরশ্মি অভিলম্ব থেকে দূরে সরে যায়—ফলে পেছনে বর্ধিত করলে বস্তুটি উপরের দিকে উঠে এসেছে মনে হয়!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মজার ঘটনা: ঘন মাধ্যম থেকে হালকা মাধ্যমে আলো বেরোনোর সময় অভিলম্ব থেকে দূরে বাঁকে, তাই প্রতিবিম্বটি উপরের দিকে উঠে আসে!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'হীরা (n = 2.42) বেছে নিয়ে দেখো আলোর বেগ কমে 1.24×10⁸ m/s হয় এবং আলো তীব্রভাবে বাঁকে',
+  'চিত্র ৯.০৪b প্রিসেট (60° → 45°) চালিয়ে n = 1.22 যাচাই করো',
+  'আপতন কোণ θ₁ = 0° করে দেখো লম্বভাবে পড়া আলো কোনো বাঁক ছাড়াই সোজা চলে যায়!'
+], 'l1-mission', 'অসাধারণ! স্নেলের সূত্র আর প্রতিসরণাঙ্ক তোমার হাতে-কলমে আয়ত্তে এসে গেছে!');
+
+const MEDS = {
+  water: { name: 'পানি', n: 1.33, fill: '#cffafe' },
+  glass: { name: 'সাধারণ কাচ', n: 1.52, fill: '#e0e7ff' },
+  diamond: { name: 'হীরা', n: 2.42, fill: '#fae8ff' },
+  fig94: { name: 'ভিন্ন মাধ্যম (চিত্র ৯.০৪b)', n: 1.2247, fill: '#fef3c7' }
+};
+let curMed = 'water';
+const slT1 = document.getElementById('slT1');
+
+function setMedBtn(id) {
+  ['mWater', 'mGlass', 'mDiamond', 'mFig94'].forEach(k => document.getElementById(k).classList.toggle('on', k === id));
+}
+
+function updateSnell() {
+  const m = MEDS[curMed];
+  const t1Deg = parseFloat(slT1.value);
+  const t1 = (t1Deg * Math.PI) / 180;
+  const sinT2 = Math.sin(t1) / m.n;
+  const t2 = Math.asin(Math.min(1, sinT2));
+  const t2Deg = (t2 * 180) / Math.PI;
+  const v = 3.0 / m.n;
+
+  const rLen = 122;
+  document.getElementById('rIn').setAttribute('x1', (320 - rLen * Math.sin(t1)).toFixed(1));
+  document.getElementById('rIn').setAttribute('y1', (132 - rLen * Math.cos(t1)).toFixed(1));
+  document.getElementById('rOut').setAttribute('x2', (320 + rLen * Math.sin(t2)).toFixed(1));
+  document.getElementById('rOut').setAttribute('y2', (132 + rLen * Math.cos(t2)).toFixed(1));
+  document.getElementById('rOrig').setAttribute('x2', (320 + rLen * Math.sin(t1)).toFixed(1));
+  document.getElementById('rOrig').setAttribute('y2', (132 + rLen * Math.cos(t1)).toFixed(1));
+
+  document.getElementById('med2Bg').setAttribute('fill', m.fill);
+  document.getElementById('med2Lbl').textContent = `২য় মাধ্যম: ${m.name} (n₂ = ${m.n.toFixed(2)})`;
+  document.getElementById('lblT1').textContent = `θ₁ = ${t1Deg}°`;
+  document.getElementById('lblT2').textContent = `θ₂ = ${t2Deg.toFixed(1)}°`;
+  document.getElementById('lblSlT1').textContent = `${t1Deg}°`;
+  document.getElementById('roT2').textContent = `${t2Deg.toFixed(1)}°`;
+  document.getElementById('roN2').textContent = m.n.toFixed(2);
+  document.getElementById('roV').textContent = `${v.toFixed(2)}×10⁸ m/s`;
+  document.getElementById('roDev').textContent = `${(t1Deg - t2Deg).toFixed(1)}°`;
+
+  if (curMed === 'diamond') mission.done(0);
+  if (curMed === 'fig94' && t1Deg === 60) mission.done(1);
+  if (t1Deg === 0) mission.done(2);
+}
+
+document.getElementById('mWater').addEventListener('click', () => { curMed = 'water'; setMedBtn('mWater'); updateSnell(); L.pop(); });
+document.getElementById('mGlass').addEventListener('click', () => { curMed = 'glass'; setMedBtn('mGlass'); updateSnell(); L.pop(); });
+document.getElementById('mDiamond').addEventListener('click', () => { curMed = 'diamond'; setMedBtn('mDiamond'); updateSnell(); L.pop(); });
+document.getElementById('mFig94').addEventListener('click', () => { curMed = 'fig94'; slT1.value = 60; setMedBtn('mFig94'); updateSnell(); L.pop(); });
+slT1.addEventListener('input', updateSnell);
+updateSnell();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['শূন্য মাধ্যম', 'n = 1.00 (v = 3 × 10⁸ m/s)'],
+  ['পানি', 'n = 1.33 (v = 2.26 × 10⁸ m/s)'],
+  ['সাধারণ কাচ', 'n = 1.52 (v ≈ 2 × 10⁸ m/s)'],
+  ['হীরা', 'n = 2.42 (v = 1.24 × 10⁸ m/s)'],
+  ['পানির সাপেক্ষে কাচ', '1.52 / 1.33 = 1.14']
+], 'l1-match', 'প্রতিসরণাঙ্ক আর আলোর বেগের সব মান নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(পৃ. ২৪৭ উদাহরণ) বাতাস (n₁ = 1) থেকে অন্য মাধ্যমে 60° কোণে আপতিত হয়ে 45° কোণে প্রতিসরিত হলে প্রতিসরণাঙ্ক n₂ কত? (২ দশমিক স্থান)',
+    ans: 1.22, tol: 0.02,
+    hint: 'n₂ = sin 60° / sin 45° = 0.866 / 0.707 = 1.22।'
+  },
+  {
+    q: 'কোনো মাধ্যমের প্রতিসরণাঙ্ক 1.5 হলে ওই মাধ্যমে আলোর বেগ x × 10⁸ m/s। x কত?',
+    ans: 2, tol: 0.05,
+    hint: 'v = c / n = (3 × 10⁸) / 1.5 = 2 × 10⁸ m/s!'
+  },
+  {
+    q: '(পৃ. ২৪৭) পানির প্রতিসরণাঙ্ক 1.33 ও কাচের 1.52 হলে পানির সাপেক্ষে কাচের আপেক্ষিক প্রতিসরণাঙ্ক কত? (২ দশমিক স্থান)',
+    ans: 1.14, tol: 0.02,
+    hint: 'n₂ / n₁ = 1.52 / 1.33 ≈ 1.14।'
+  }
+], 'solve', 'প্রতিসরণাঙ্ক আর স্নেলের সূত্রের সব অঙ্ক নির্ভুল হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ২৬৭) ঘন মাধ্যমের ভেতরের বস্তুকে উপরের হালকা মাধ্যম থেকে দেখলে এর প্রতিবিম্ব কোথায় হবে?',
+    ['উপরের দিকে উঠে আসবে', 'নিচের দিকে সরে যাবে', 'একই জায়গায় থাকবে', 'পাশে সরে যাবে'],
+    'ঘন মাধ্যম থেকে হালকা মাধ্যমে আলো বেরোনোর সময় অভিলম্ব থেকে দূরে সরে যায়, ফলে প্রতিবিম্ব উপরের দিকে উঠে আসে!',
+    'পুকুরের তলা কি আসলের চেয়ে অগভীর নাকি বেশি গভীর মনে হয়?'
+  ],
+  [
+    'আলো হালকা মাধ্যম থেকে ঘন মাধ্যমে তির্যকভাবে প্রবেশ করলে প্রতিসরিত রশ্মি কোন দিকে বাঁকে?',
+    ['অভিলম্বের দিকে সরে আসে', 'অভিলম্ব থেকে দূরে সরে যায়', 'একদম সোজা চলে যায়', 'পেছনে ফিরে আসে'],
+    'হালকা থেকে ঘন মাধ্যমে (n₂ > n₁) প্রতিসরণ কোণ θ₂ < θ₁ হয়—অর্থাৎ অভিলম্বের দিকে বাঁকে!',
+    'n₂ বড় হলে sin θ₂ ছোট হয়!'
+  ],
+  [
+    'পানি, কাচ ও হীরার মধ্যে কোন মাধ্যমে আলোর বেগ সবচেয়ে কম?',
+    ['হীরা (n = 2.42)', 'সাধারণ কাচ (n = 1.52)', 'পানি (n = 1.33)', 'বাতাস (n = 1.00)'],
+    'v = c / n; হীরার প্রতিসরণাঙ্ক সবচেয়ে বেশি (2.42) হওয়ায় আলোর বেগ সবচেয়ে কম (1.24×10⁸ m/s)!',
+    'যার প্রতিসরণাঙ্ক n সবচেয়ে বেশি, সেখানে আলো সবচেয়ে ধীর!'
+  ]
+], 'quiz', 'পাঠ ১ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l1-teach', 'দারুণ ব্যাখ্যা! কয়েন থেকে আসা আলো পানি (ঘন) থেকে বাতাসে (হালকা) ঢুকে অভিলম্ব থেকে দূরে সরে যায়—সেই রশ্মি পেছনে বর্ধিত করলে কয়েনের চেয়ে ওপরে মেলে!');
+});
+</script>
+</body>
+</html>

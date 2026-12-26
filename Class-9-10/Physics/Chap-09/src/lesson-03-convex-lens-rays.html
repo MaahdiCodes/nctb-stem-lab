@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: উত্তল লেন্স ও লাইভ রশ্মিচিত্র — পদার্থবিজ্ঞান অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 1.5px solid #5eead4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #115e59; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #14b8a6; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #5eead4;
+    background: #f0fdfa; color: #115e59; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #99f6e4; border-color: #0f766e; color: #134e4a; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #0f766e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #f0fdfa, #ffffff);
+    border: 1.5px solid #99f6e4; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #5eead4;
+    background: #fff; color: #0f766e; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ccfbf1; border-color: #0f766e; color: #134e4a; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #115e59; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #0d9488; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 16px 'Fredoka', 'Hind Siliguri', sans-serif; color: #0f766e; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #5eead4; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #115e59; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #99f6e4; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔍</div>
+      <div class="coach-txt">
+        <b>ম্যাগনিফাইং গ্লাস দিয়ে রোদে কাগজ পুড়িয়েছ কখনো?</b> মাঝখানটা মোটা ও প্রান্তটা সরু সেই কাচটিই হলো <b>উত্তল বা অভিসারী লেন্স (Convex Lens)</b>! এটি সমান্তরাল সূর্যরশ্মিকে এক বিন্দুতে (প্রধান ফোকাস <span class="m">F</span>) জড়ো করে! আর বস্তু ফোকাসের ভেতরে রাখলে বইয়ের লেখা বিশাল ও সোজা দেখায়!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#115e59">🔮 অনুমান করো (চিত্র ৯.২৩ ও ৯.২৫, পৃ. ২৬১–২৬৩!):</div>
+      <p style="margin:6px 0 0">উত্তল লেন্সের আলোককেন্দ্র <span class="m">O</span> ও ফোকাস <span class="m">F</span>-এর <b>ভেতরে</b> (<span class="m">u &lt; f</span>) একটি পেনসিল রাখলে প্রতিবিম্বটি কোথায় এবং কেমন হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="virt" type="button">বস্তুর একই দিকে · অবাস্তব, সোজা ও বস্তুর চেয়ে বড়!</button>
+        <button class="pred-btn" data-p="real" type="button">লেন্সের অন্য দিকে · বাস্তব, উল্টো ও ছোট</button>
+        <button class="pred-btn" data-p="none" type="button">কোনো প্রতিবিম্বই হবে না</button>
+      </div>
+      <div class="pred-fb" id="predFb3">উত্তর বেছে নাও, তারপর নিচের লাইভ উত্তল লেন্স রশ্মিচিত্র ল্যাবে পরীক্ষা করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔎 লাইভ উত্তল লেন্স রশ্মিচিত্র বিল্ডার (f = 10 cm, 2f = 20 cm)</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn" id="pGt2f" type="button">১. 2f-এর বাইরে (চিত্র ৯.২৬, u=30)</button>
+        <button class="mode-btn on" id="pAt2f" type="button">২. ঠিক 2f-এ (চিত্র ৯.২৫, u=20)</button>
+        <button class="mode-btn" id="pF2f" type="button">৩. f ও 2f-এর মাঝে (u=15)</button>
+        <button class="mode-btn" id="pInF" type="button">৪. f-এর ভেতরে (ম্যাগনিফায়ার, চিত্র ৯.২৩, u=6)</button>
+      </div>
+
+      <svg id="lensSvg" viewBox="0 0 640 265" width="100%" style="display:block;max-height:265px">
+        <rect x="0" y="0" width="640" height="265" rx="14" fill="#ffffff"/>
+        <!-- Principal axis -->
+        <line x1="15" y1="140" x2="625" y2="140" stroke="#94a3b8" stroke-width="1.8"/>
+        <!-- Convex lens at x = 320 -->
+        <path d="M 320 34 Q 346 140 320 246 Q 294 140 320 34 Z" fill="#ccfbf1" fill-opacity="0.72" stroke="#0d9488" stroke-width="3"/>
+        <line x1="320" y1="34" x2="320" y2="246" stroke="#14b8a6" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- Optical center O, F1=235, 2F1=150, F2=405, 2F2=490 (scale = 8.5 px/cm) -->
+        <circle cx="320" cy="140" r="3.5" fill="#0f766e"/>
+        <text x="320" y="158" text-anchor="middle" font-size="11.5" fill="#0f766e" font-weight="700">O</text>
+        <circle cx="235" cy="140" r="4" fill="#dc2626"/>
+        <text x="235" y="158" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">F</text>
+        <circle cx="150" cy="140" r="4" fill="#7c3aed"/>
+        <text x="150" y="158" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="700">2F</text>
+        <circle cx="405" cy="140" r="4" fill="#dc2626"/>
+        <text x="405" y="158" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">F'</text>
+        <circle cx="490" cy="140" r="4" fill="#7c3aed"/>
+        <text x="490" y="158" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="700">2F'</text>
+
+        <!-- Rays -->
+        <path id="lr1" d="" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+        <path id="lr1out" d="" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+        <path id="lr2" d="" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+        <path id="lrv1" d="" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+        <path id="lrv2" d="" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+
+        <!-- Object arrow -->
+        <line id="lObj" x1="150" y1="140" x2="150" y2="98" stroke="#dc2626" stroke-width="5"/>
+        <polygon id="lObjH" points="150,88 142,102 158,102" fill="#dc2626"/>
+        <text id="lObjLbl" x="150" y="80" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">বস্তু</text>
+
+        <!-- Image arrow -->
+        <line id="lImg" x1="490" y1="140" x2="490" y2="182" stroke="#7c3aed" stroke-width="5"/>
+        <polygon id="lImgH" points="490,192 482,178 498,178" fill="#7c3aed"/>
+        <text id="lImgLbl" x="490" y="210" text-anchor="middle" font-size="12" fill="#6d28d9" font-weight="700">প্রতিবিম্ব</text>
+
+        <text id="lBanner" x="320" y="22" text-anchor="middle" font-size="13.5" fill="#115e59" font-weight="700">বস্তু ঠিক 2F-এ → অন্য পাশে ঠিক 2F'-এ বাস্তব, উল্টো ও সমান বিম্ব!</text>
+      </svg>
+
+      <div class="ctrl-row">
+        <div class="ctrl-box">
+          <label><span>বস্তুর দূরত্ব u (স্লাইড করো!)</span><span id="lblLU">20.0 cm</span></label>
+          <input id="slLU" type="range" min="4" max="34" step="1" value="20">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">বিম্বের দূরত্ব v</div><div class="v" id="roLV">20.0 cm</div></div>
+        <div class="ro"><div class="k">বিবর্ধন |m| = |v/u|</div><div class="v" id="roLM">1.00×</div></div>
+        <div class="ro"><div class="k">অবস্থান</div><div class="v" id="roLPos">অন্য পাশে 2F'-এ</div></div>
+        <div class="ro"><div class="k">প্রকৃতি ও আকার</div><div class="v" id="roLNat">বাস্তব, উল্টো, সমান</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">✨</div>
+      <div class="coach-txt">
+        <b>লেন্সের রশ্মিচিত্রের ৩টি সর্বজনীন নিয়ম (চিত্র ৯.৩১, অফিশিয়াল নমুনা ৪!):</b><br>
+        (i) আলোককেন্দ্র <span class="m">O</span> দিয়ে যাওয়া রশ্মি কোনো দিক পরিবর্তন ছাড়াই <b>সোজা চলে যায়</b>।<br>
+        (ii) প্রধান ফোকাস <span class="m">F</span> দিয়ে উত্তল লেন্সে আপতিত রশ্মি প্রতিসরণের পর <b>প্রধান অক্ষের সমান্তরাল</b> হয়ে বের হয়।<br>
+        (iii) প্রধান অক্ষের সমান্তরাল রশ্মি উত্তল লেন্সে <b>ফোকাস F'</b> দিয়ে যায় (এবং অবতল লেন্সে ফোকাস থেকে অপসৃত হচ্ছে মনে হয়)!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "উত্তল লেন্স জাদু দেখায় ঠিক অবতল আয়নার মতো—2F-এ সমান, বাইরে ছোট, মাঝে বড় বাস্তব যত! ফোকাসের ভেতর ঢুকলেই কেবল ম্যাগনিফাইং গ্লাস—একই দিকে অবাস্তব, সোজা আর বড় হয় খাস!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 উত্তল লেন্সকে অভিসারী লেন্স বলা হয় কেন? (সংক্ষিপ্ত প্রশ্ন ২, পৃ. ২৬৯)</div>
+        <div class="flip-a">প্রধান অক্ষের সমান্তরাল আলোকরশ্মি গুচ্ছ উত্তল লেন্সের মধ্য দিয়ে প্রতিসরণের পর প্রধান ফোকাস নামক একটি নির্দিষ্ট বিন্দুতে মিলিত (অভিসারী) হয়—তাই একে অভিসারী লেন্স বলে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 লেন্স কাকে বলে? (সৃজনশীল ১ক, পৃ. ২৬৯)</div>
+        <div class="flip-a">দুটি বক্রতল অথবা একটি বক্রতল ও একটি সমতল দ্বারা আবদ্ধ কোনো স্বচ্ছ প্রতিসারক মাধ্যমকে লেন্স বলে!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: উত্তল লেন্সে বস্তুর অবস্থান বনাম প্রতিবিম্ব মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ উত্তল লেন্সের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৩ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মানুষের চোখের লেন্সও একটি জীবন্ত উত্তল লেন্স!</summary>
+      <div class="bridge-body">
+        <p>আমাদের চোখের ভেতরে সিলিয়ারি পেশি দিয়ে বাঁকানো যায় এমন একটি নমনীয় উত্তল লেন্স আছে, যা দূর ও কাছের বস্তুর বাস্তব ও উল্টো ছবি ঠিক <b>রেটিনায়</b> ফেলে—আর মস্তিষ্ক সেটাকে সোজা করে দেখায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: সূর্যের আলোর নিচে একটি উত্তল লেন্স ও একটি সাদা কাগজ নিয়ে তুমি কীভাবে সহজেই লেন্সটির ফোকাস দূরত্ব <span class="m">f</span> মেপে ফেলতে পারো (পৃ. ২৬৪-এর নিজে করো)?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'উত্তল লেন্স ও লাইভ রশ্মিচিত্র',
+  tag: 'পদার্থবিজ্ঞান ৯ · পাঠ ৩',
+  color: '#0d9488',
+  maxStars: 5,
+  next: 'lesson-04-concave-lens-power-eye.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb3');
+    if (btn.dataset.p === 'virt') {
+      L.good();
+      fb.textContent = '🎉 একদম ঠিক! ফোকাসের ভেতরে বস্তু রাখলে উত্তল লেন্স ম্যাগনিফাইং গ্লাস হয়ে যায়—একই দিকে অবাস্তব, সোজা ও বড় বিম্ব!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 নিচের প্রিসেট ৪ (f-এর ভেতরে) দেখো: রশ্মিগুলো অন্য পাশে না মিলে পেছনে বর্ধিত হয়ে বস্তুর দিকেই অবাস্তব, সোজা ও বড় বিম্ব বানায়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'বস্তু 2f-এর বাইরে (u ≥ 28 cm) নিয়ে ছোট, বাস্তব ও উল্টো বিম্ব দেখো (চিত্র ৯.২৬)',
+  'বস্তু f ও 2f-এর মাঝে (u = 15 cm) নিয়ে বড় বাস্তব বিম্ব দেখো',
+  'বস্তু f-এর ভেতরে (u ≤ 7 cm) এনে একই পাশে অবাস্তব ও বড় বিম্ব দেখো (চিত্র ৯.২৩)'
+], 'l3-mission', 'অসাধারণ! উত্তল লেন্সের সব কটি রশ্মিচিত্র এখন তোমার আয়ত্তে!');
+
+const slLU = document.getElementById('slLU');
+const fCm = 10, ox = 320, ay = 140, sc = 8.5, hObj = 42;
+
+function setLBtn(id) {
+  ['pGt2f', 'pAt2f', 'pF2f', 'pInF'].forEach(k => document.getElementById(k).classList.toggle('on', k === id));
+}
+
+function renderLens() {
+  const u = parseFloat(slLU.value);
+  const xObj = ox - u * sc;
+  const yTop = ay - hObj;
+
+  document.getElementById('lblLU').textContent = u.toFixed(1) + ' cm';
+  document.getElementById('lObj').setAttribute('x1', xObj.toFixed(1));
+  document.getElementById('lObj').setAttribute('x2', xObj.toFixed(1));
+  document.getElementById('lObj').setAttribute('y2', (yTop + 10).toFixed(1));
+  document.getElementById('lObjH').setAttribute('points', `${xObj.toFixed(1)},${yTop.toFixed(1)} ${(xObj - 7).toFixed(1)},${(yTop + 13).toFixed(1)} ${(xObj + 7).toFixed(1)},${(yTop + 13).toFixed(1)}`);
+  document.getElementById('lObjLbl').setAttribute('x', xObj.toFixed(1));
+
+  document.getElementById('lr1').setAttribute('d', `M ${xObj.toFixed(1)} ${yTop.toFixed(1)} L ${ox} ${yTop.toFixed(1)}`);
+
+  const lImg = document.getElementById('lImg');
+  const lImgH = document.getElementById('lImgH');
+  const lImgLbl = document.getElementById('lImgLbl');
+  const v1 = document.getElementById('lrv1');
+  const v2 = document.getElementById('lrv2');
+
+  if (Math.abs(u - fCm) < 0.2) {
+    document.getElementById('lr1out').setAttribute('d', `M ${ox} ${yTop.toFixed(1)} L 580 ${(yTop + (ay - yTop) * (260 / (fCm * sc))).toFixed(1)}`);
+    document.getElementById('lr2').setAttribute('d', `M ${xObj.toFixed(1)} ${yTop.toFixed(1)} L 580 ${(ay + hObj * (260 / (u * sc))).toFixed(1)}`);
+    v1.setAttribute('d', ''); v2.setAttribute('d', '');
+    lImg.setAttribute('opacity', '0'); lImgH.setAttribute('opacity', '0'); lImgLbl.setAttribute('opacity', '0');
+    document.getElementById('roLV').textContent = '∞ (অসীম)';
+    document.getElementById('roLM').textContent = 'অসীম';
+    document.getElementById('roLPos').textContent = 'অসীম দূরত্বে';
+    document.getElementById('roLNat').textContent = 'সমান্তরাল রশ্মি';
+    document.getElementById('lBanner').textContent = 'বস্তু ঠিক ফোকাস F-এ → প্রতিসরিত রশ্মি সমান্তরাল (বিম্ব অসীমে)!';
+    return;
+  }
+
+  const v = (u * fCm) / (u - fCm);
+  const mag = Math.abs(v / u);
+  lImg.setAttribute('opacity', '1'); lImgH.setAttribute('opacity', '1'); lImgLbl.setAttribute('opacity', '1');
+
+  if (v > 0) {
+    const xImg = Math.min(612, ox + v * sc);
+    const hImg = Math.min(102, Math.max(14, hObj * mag));
+    const yTip = ay + hImg;
+    lImg.setAttribute('x1', xImg.toFixed(1));
+    lImg.setAttribute('x2', xImg.toFixed(1));
+    lImg.setAttribute('y2', (yTip - 10).toFixed(1));
+    lImg.setAttribute('stroke-dasharray', '');
+    lImgH.setAttribute('points', `${xImg.toFixed(1)},${yTip.toFixed(1)} ${(xImg - 7).toFixed(1)},${(yTip - 13).toFixed(1)} ${(xImg + 7).toFixed(1)},${(yTip - 13).toFixed(1)}`);
+    lImgLbl.setAttribute('x', xImg.toFixed(1));
+    lImgLbl.setAttribute('y', Math.min(256, yTip + 16).toFixed(1));
+    lImgLbl.textContent = 'বাস্তব বিম্ব';
+
+    document.getElementById('lr1out').setAttribute('d', `M ${ox} ${yTop.toFixed(1)} L ${xImg.toFixed(1)} ${yTip.toFixed(1)}`);
+    document.getElementById('lr2').setAttribute('d', `M ${xObj.toFixed(1)} ${yTop.toFixed(1)} L ${xImg.toFixed(1)} ${yTip.toFixed(1)}`);
+    v1.setAttribute('d', ''); v2.setAttribute('d', '');
+
+    document.getElementById('roLV').textContent = v.toFixed(1) + ' cm';
+    document.getElementById('roLM').textContent = mag.toFixed(2) + '×';
+    if (Math.abs(u - 20) < 0.5) {
+      document.getElementById('roLPos').textContent = 'অন্য পাশে 2F\'-এ';
+      document.getElementById('roLNat').textContent = 'বাস্তব, উল্টো, সমান';
+      document.getElementById('lBanner').textContent = 'বস্তু ঠিক 2F-এ (চিত্র ৯.২৫) → অন্য পাশে 2F\'-এ বাস্তব, উল্টো ও সমান বিম্ব!';
+      setLBtn('pAt2f');
+    } else if (u > 20) {
+      document.getElementById('roLPos').textContent = 'F\' ও 2F\'-এর মাঝে';
+      document.getElementById('roLNat').textContent = 'বাস্তব, উল্টো, ছোট';
+      document.getElementById('lBanner').textContent = 'বস্তু 2F-এর বাইরে (চিত্র ৯.২৬) → F\' ও 2F\'-এর মাঝে ছোট, উল্টো ও বাস্তব বিম্ব!';
+      setLBtn('pGt2f');
+      if (u >= 28) mission.done(0);
+    } else {
+      document.getElementById('roLPos').textContent = '2F\'-এর বাইরে';
+      document.getElementById('roLNat').textContent = 'বাস্তব, উল্টো, বড়';
+      document.getElementById('lBanner').textContent = 'বস্তু F ও 2F-এর মাঝে → 2F\'-এর বাইরে বড়, উল্টো ও বাস্তব বিম্ব!';
+      setLBtn('pF2f');
+      if (Math.abs(u - 15) <= 1) mission.done(1);
+    }
+  } else {
+    const xImg = Math.max(26, ox + v * sc);
+    const hImg = Math.min(102, Math.max(20, hObj * mag));
+    const yTip = ay - hImg;
+    lImg.setAttribute('x1', xImg.toFixed(1));
+    lImg.setAttribute('x2', xImg.toFixed(1));
+    lImg.setAttribute('y2', (yTip + 10).toFixed(1));
+    lImg.setAttribute('stroke-dasharray', '6 4');
+    lImgH.setAttribute('points', `${xImg.toFixed(1)},${yTip.toFixed(1)} ${(xImg - 7).toFixed(1)},${(yTip + 13).toFixed(1)} ${(xImg + 7).toFixed(1)},${(yTip + 13).toFixed(1)}`);
+    lImgLbl.setAttribute('x', xImg.toFixed(1));
+    lImgLbl.setAttribute('y', Math.max(40, yTip - 8).toFixed(1));
+    lImgLbl.textContent = 'অবাস্তব বিম্ব';
+
+    document.getElementById('lr1out').setAttribute('d', `M ${ox} ${yTop.toFixed(1)} L 540 ${(yTop + (ay - yTop) * (220 / (fCm * sc))).toFixed(1)}`);
+    document.getElementById('lr2').setAttribute('d', `M ${xObj.toFixed(1)} ${yTop.toFixed(1)} L 540 ${(ay + hObj * (220 / (u * sc))).toFixed(1)}`);
+    v1.setAttribute('d', `M ${ox} ${yTop.toFixed(1)} L ${xImg.toFixed(1)} ${yTip.toFixed(1)}`);
+    v2.setAttribute('d', `M ${xObj.toFixed(1)} ${yTop.toFixed(1)} L ${xImg.toFixed(1)} ${yTip.toFixed(1)}`);
+
+    document.getElementById('roLV').textContent = Math.abs(v).toFixed(1) + ' cm (একই পাশে)';
+    document.getElementById('roLM').textContent = mag.toFixed(2) + '×';
+    document.getElementById('roLPos').textContent = 'বস্তুর একই পাশে';
+    document.getElementById('roLNat').textContent = 'অবাস্তব, সোজা, বড়';
+    document.getElementById('lBanner').textContent = 'বস্তু ফোকাসের ভেতরে (চিত্র ৯.২৩) → একই পাশে অবাস্তব, সোজা ও বড় বিম্ব (ম্যাগনিফায়ার)!';
+    setLBtn('pInF');
+    if (u <= 7) mission.done(2);
+  }
+}
+
+document.getElementById('pGt2f').addEventListener('click', () => { slLU.value = 30; renderLens(); L.pop(); });
+document.getElementById('pAt2f').addEventListener('click', () => { slLU.value = 20; renderLens(); L.pop(); });
+document.getElementById('pF2f').addEventListener('click', () => { slLU.value = 15; renderLens(); L.pop(); });
+document.getElementById('pInF').addEventListener('click', () => { slLU.value = 6; renderLens(); L.pop(); });
+slLU.addEventListener('input', renderLens);
+renderLens();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['বস্তু অসীম দূরত্বে', 'বিম্ব ঠিক প্রধান ফোকাস F\'-এ (বাস্তব ও বিন্দুবৎ)'],
+  ['বস্তু 2f-এর বাইরে (চিত্র ৯.২৬)', 'বিম্ব f\' ও 2f\'-এর মাঝে (বাস্তব, উল্টো ও ছোট)'],
+  ['বস্তু ঠিক 2f-এ (চিত্র ৯.২৫)', 'বিম্ব অন্য পাশে 2f\'-এ (বাস্তব, উল্টো ও সমান)'],
+  ['বস্তু f ও 2f-এর মাঝে', 'বিম্ব 2f\'-এর বাইরে (বাস্তব, উল্টো ও বড়)'],
+  ['বস্তু f-এর ভেতরে (চিত্র ৯.২৩)', 'বিম্ব একই পাশে (অবাস্তব, সোজা ও বড়)']
+], 'l3-match', 'উত্তল লেন্সের সব কটি অবস্থানের প্রতিবিম্ব নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'f = 15 cm ফোকাস দূরত্বের উত্তল লেন্স থেকে কত cm দূরে বস্তু রাখলে অন্য পাশে সমান আকারের বাস্তব বিম্ব হবে?',
+    ans: 30,
+    hint: 'ঠিক 2f দূরত্বে ⇒ 2 × 15 = 30 cm!'
+  },
+  {
+    q: 'f = 10 cm উত্তল লেন্স থেকে 15 cm দূরে বস্তু রাখলে বিম্বের দূরত্ব v কত cm? (1/u + 1/v = 1/f)',
+    ans: 30,
+    hint: '1/v = 1/10 − 1/15 = 1/30 ⇒ v = 30 cm!'
+  },
+  {
+    q: 'উপরের প্রশ্নে (u = 15 cm, v = 30 cm) প্রতিবিম্বের বিবর্ধন |m| = v / u কত?',
+    ans: 2,
+    hint: '|m| = 30 / 15 = 2 গুণ!'
+  }
+], 'solve', 'উত্তল লেন্সের সব অঙ্ক নিখুঁতভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ২৬৮) চিত্র ৯.৩১-এ লেন্সের রশ্মিচিত্র অঙ্কনে কোন রশ্মিগুলো সচরাচর ব্যবহৃত হয়? (i) O দিয়ে সোজা রশ্মি (ii) F\' দিয়ে গিয়ে সমান্তরাল রশ্মি (iii) অবতল লেন্সে সমান্তরাল রশ্মির F থেকে অপসরণ।',
+    ['i, ii ও iii', 'i', 'ii', 'i ও ii'],
+    'চিত্র ৯.৩১-এর তিনটি রশ্মিই লেন্সের রশ্মিচিত্র অঙ্কনের আদর্শ নিয়ম—তাই i, ii ও iii সঠিক!',
+    'তিনটি চিত্রের কোনটি কি ভুল? না, তিনটিই সঠিক রশ্মি নিয়ম!'
+  ],
+  [
+    'উত্তল লেন্সে ফোকাস দূরত্বের ভেতরে (u < f) বস্তু রাখলে প্রতিবিম্ব কেমন হয়?',
+    ['অবাস্তব, সোজা ও বিবর্ধিত', 'বাস্তব, উল্টো ও খর্বিত', 'বাস্তব, উল্টো ও সমান', 'অবাস্তব ও খর্বিত'],
+    'ফোকাসের ভেতরে বস্তু রাখলে উত্তল লেন্সে একই পাশে অবাস্তব, সোজা ও বড় প্রতিবিম্ব হয় (চিত্র ৯.২৩)!',
+    'ম্যাগনিফাইং গ্লাস দিয়ে ছোট লেখা কেমন দেখায়?'
+  ],
+  [
+    'উত্তল লেন্সের আলোককেন্দ্র O দিয়ে আপতিত আলোকরশ্মির কী হয়?',
+    ['কোনো দিক পরিবর্তন ছাড়াই সোজা চলে যায়', 'ফোকাস দিয়ে বেঁকে যায়', 'পেছনে প্রতিফলিত হয়', '90° কোণে বাঁকে'],
+    'আলোককেন্দ্র O দিয়ে যাওয়া রশ্মি সোজা চলে যায়!',
+    'চিত্র ৯.৩১(i) মনে করো!'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l3-teach', 'দারুণ! দূরের আলোর উৎস (অসীম) থেকে আসা সমান্তরাল রশ্মি কাগজে যেখানে সবচেয়ে উজ্জ্বল ও ক্ষুদ্র বিন্দু তৈরি করে, লেন্স থেকে কাগজের সেই দূরত্বই হলো ফোকাস দূরত্ব f!');
+});
+</script>
+</body>
+</html>
