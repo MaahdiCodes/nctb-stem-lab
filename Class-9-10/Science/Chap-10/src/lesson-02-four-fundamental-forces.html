@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: প্রকৃতির চারটি মৌলিক বল — বিজ্ঞান অধ্যায় ১০</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #2563eb; --accent-soft: #dbeafe; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1.5px solid #93c5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #1e40af; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #93c5fd; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .f-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .f-btn.on, .f-btn.on:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .mn { background: #eff6ff; border: 1.5px dashed #3b82f6; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #1e40af; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #2563eb; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #1e3a8a; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>⚛️ ১. মহাবিশ্বের সব বলের উৎস মাত্র ৪টি মৌলিক বল!</h2>
+    <div class="coach">
+      <span class="coach-ico">🌌</span>
+      <div><b>চমৎকার সত্য:</b> ধাক্কা, টানা, চুম্বক, বোমা, ঝড়, গ্রহ-নক্ষত্র — পৃথিবীর অসংখ্য বল বিশ্লেষণ করলে দেখা যায় সবই মাত্র <b>৪টি মৌলিক বলের</b> রূপ: <b>(১) মহাকর্ষ বল</b>, <b>(২) তড়িৎ চৌম্বক বল</b>, <b>(৩) দুর্বল নিউক্লীয় বল</b> এবং <b>(৪) সবল নিউক্লীয় বল</b>!</div>
+    </div>
+
+    <div id="predBox2" class="card">
+      <p><b>মাথা খাটাও — আগে অনুমান করো:</b> চিরুনি দিয়ে চুল আঁচড়ে এক টুকরো কাগজ উপরে তুললে চিরুনির সামান্য তড়িৎ আধান পুরো পৃথিবীর মাধ্যাকর্ষণকে হারিয়ে দেয়! মাধ্যাকর্ষণের তুলনায় <b>তড়িৎ চৌম্বক বল</b> কত গুণ শক্তিশালী?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="36">১০³⁶ গুণ (ট্রিলিয়ন ট্রিলিয়ন ট্রিলিয়ন গুণ) বেশি শক্তিশালী!</button>
+        <button class="pred-btn" data-p="10">মাত্র ১০ গুণ বেশি শক্তিশালী</button>
+      </div>
+      <div id="predOut2" style="margin-top:10px;font-weight:600;color:#1e3a8a"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive 4 Fundamental Forces Comparator -->
+  <section>
+    <h2>🔭 ২. চারটি মৌলিক বলের শক্তি ও পাল্লা (Range) ল্যাব</h2>
+    <p>প্রতিটি মৌলিক বলে চাপ দিয়ে এর শক্তি, কাজ করার দূরত্ব (পাল্লা) এবং মহাবিশ্বে এর চমকপ্রদ কাজ দেখে নাও!</p>
+
+    <div class="lab-controls" id="forceTabs">
+      <button class="f-btn on" data-f="grav">🌍 ১. মহাকর্ষ বল</button>
+      <button class="f-btn" data-f="em">🧲 ২. তড়িৎ চৌম্বক বল</button>
+      <button class="f-btn" data-f="weak">☢️ ৩. দুর্বল নিউক্লীয় বল</button>
+      <button class="f-btn" data-f="strong">☀️ ৪. সবল নিউক্লীয় বল</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="forceSvg" viewBox="0 0 680 245" width="100%" aria-label="চারটি মৌলিক বলের ল্যাব">
+        <rect x="0" y="0" width="680" height="245" rx="18" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+        <g id="fArt"></g>
+        <rect x="308" y="20" width="352" height="205" rx="16" fill="#ffffff"/>
+        <text id="fTitle" x="326" y="50" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#1e3a8a">মহাকর্ষ বল (Gravitational Force)</text>
+        <text id="fMeta" x="326" y="75" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#2563eb">পাল্লা: অসীম (যেকোনো দূরত্ব) · শক্তি: সবচেয়ে দুর্বল</text>
+        <foreignObject x="324" y="88" width="322" height="128">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="fDesc" style="font-family:'Noto Sans Bengali',sans-serif;font-size:13.8px;line-height:1.58;color:#334155"></div>
+        </foreignObject>
+      </svg>
+    </div>
+
+    <div id="mission2"></div>
+  </section>
+
+  <!-- Section 3: Unification, Flip Cards & Order Game -->
+  <section>
+    <h2>🧬 ৩. বলের ঐক্যতত্ত্ব (ইলেকট্রো-উইক) ও শক্তির ক্রম</h2>
+    <div class="coach">
+      <span class="coach-ico">🏆</span>
+      <div><b>তাত্ত্বিক পদার্থবিজ্ঞানের আকাশছোঁয়া সাফল্য (পৃষ্ঠা ২২২):</b> বিজ্ঞানীরা <b>তড়িৎ চৌম্বক বল</b> এবং <b>দুর্বল নিউক্লীয় বলকে</b> একই সূত্রে গেঁথে ফেলেছেন — এর নাম <b>ইলেকট্রো-উইক (Electro-weak) বল</b>! তাই কেউ চাইলে বলতে পারে মৌলিক বল ৩টি: মহাকর্ষ, ইলেকট্রো-উইক ও সবল নিউক্লীয় বল!</div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 ৪টি বলের পাল্লা ও শক্তির শর্টকাট</h4>
+      <p style="margin:0">• <b>অসীম পাল্লা (যেকোনো দূরত্ব):</b> মহাকর্ষ বল ও তড়িৎ চৌম্বক বল।<br>
+      • <b>অতি ক্ষুদ্র পাল্লা:</b> দুর্বল নিউক্লীয় = <b>১০⁻¹⁸ মিটার</b> (বিটা রশ্মি/ইলেকট্রন নিঃসরণ) · সবল নিউক্লীয় = <b>১০⁻¹⁵ মিটার</b> (প্রোটন-নিউট্রন ধরে রাখা, সূর্যের আলো ও তাপ!)।<br>
+      • <b>শক্তির তুলনা:</b> মহাকর্ষ &lt; দুর্বল নিউক্লীয় &lt; তড়িৎ চৌম্বক (মহাকর্ষের <b>১০³⁶ গুণ</b>) &lt; সবল নিউক্লীয় (তড়িৎ চৌম্বকেরও <b>১০০ গুণ</b>)!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ সূর্য থেকে আমরা আলো ও তাপ পাই কোন মৌলিক বলের কারণে?</b>
+        <div class="ans"><b>সবল নিউক্লীয় বলের (Strong Nuclear Force)</b> কারণে! প্রচণ্ড শক্তিশালী এই বলে আটকে থাকা ছোট নিউক্লিয়াস জোড়া লেগে (ফিউশন) সূর্যে বিপুল আলো ও তাপশক্তি তৈরি হয়!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ তেজস্ক্রিয় নিউক্লিয়াস থেকে বিটা (β) রশ্মি বা ইলেকট্রন বের হয় কোন বলের কারণে?</b>
+        <div class="ans"><b>দুর্বল নিউক্লীয় বলের (Weak Nuclear Force)</b> কারণে! এটি তড়িৎ চৌম্বক বলের চেয়ে প্রায় ট্রিলিয়ন গুণ দুর্বল হলেও মহাকর্ষের চেয়ে অনেক শক্তিশালী।</div>
+      </div>
+    </div>
+
+    <h3>🎮 ক্রমানুসারে সাজাও: সবচেয়ে দুর্বল থেকে সবচেয়ে শক্তিশালী মৌলিক বল!</h3>
+    <div id="orderBox2"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox2"></div>
+    <div id="quizBox2" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আবদুস সালামের ইলেকট্রো-উইক তত্ত্ব ও কণা পদার্থবিজ্ঞান</summary>
+      <div class="bridge-body">
+        <p>তড়িৎ চৌম্বক ও দুর্বল নিউক্লীয় বলকে একসূত্রে গাঁথার (Electro-weak Theory) জন্য ১৯৭৯ সালে শেলডন গ্ল্যাশো, <b>আবদুস সালাম</b> ও স্টিভেন ওয়াইনবার্গ পদার্থবিজ্ঞানে নোবেল পুরস্কার পান! আধুনিক কণা পদার্থবিজ্ঞানে ফোটন (EM), গ্লুয়ন (Strong) এবং W/Z বোসন (Weak) কণা এই বলগুলো বহন করে।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে বলো: <b>সবল নিউক্লীয় বল</b> যদি পৃথিবীর সবচেয়ে শক্তিশালী বল হয়, তবে আমরা আমাদের চারপাশে প্রতিদিন একে অনুভব করি না কেন?</p>
+      <button class="btn" id="teachBtn2">✅ ১০⁻¹⁵ মিটার অতি ক্ষুদ্র পাল্লা দিয়ে বুঝিয়ে বলতে পারছি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'প্রকৃতির চারটি মৌলিক বল',
+  tag: 'অধ্যায় ১০ · পাঠ ২',
+  color: '#2563eb',
+  maxStars: 5,
+  next: 'lesson-03-friction-types-control.html'
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut2');
+  if (btn.dataset.p === '36') {
+    L.good();
+    out.textContent = '🌟 অবিশ্বাস্য কিন্তু সত্য! মাধ্যাকর্ষণের তুলনায় তড়িৎ চৌম্বক বল ১০³⁶ গুণ (ট্রিলিয়ন ট্রিলিয়ন ট্রিলিয়ন গুণ) বেশি শক্তিশালী!';
+  } else {
+    L.pop();
+    out.textContent = '💡 ১০ গুণ নয় — পুরো ১০³⁶ গুণ বেশি শক্তিশালী বলেই চিরুনির সামান্য আধান পুরো পৃথিবীর মাধ্যাকর্ষণকে হারিয়ে কাগজ তুলে নেয়!';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+const FORCES = {
+  grav: {
+    title: '১. মহাকর্ষ বল (Gravitational Force)',
+    meta: 'পাল্লা: অসীম · শক্তি: সবচেয়ে দুর্বল (সর্বদা আকর্ষণধর্মী)',
+    desc: 'ভর আছে এমন যেকোনো দুটি বস্তু একে অপরকে যে বলে আকর্ষণ করে তা-ই মহাকর্ষ বল। এর ফলেই গ্যালাক্সিতে নক্ষত্র, সূর্যকে ঘিরে পৃথিবী ও পৃথিবীকে ঘিরে চাঁদ ঘোরে! পৃথিবীর মহাকর্ষ বলকেই <b>মাধ্যাকর্ষণ</b> বলে, যার কারণে আমরা ওজন অনুভব করি।',
+    art: `<circle cx="152" cy="122" r="28" fill="#fbbf24"/><ellipse cx="152" cy="122" rx="95" ry="44" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6,4"/><circle cx="236" cy="108" r="14" fill="#38bdf8"/><text x="152" y="212" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#93c5fd">ভর থাকলেই আকর্ষণ · অসীম পাল্লা</text>`
+  },
+  em: {
+    title: '২. তড়িৎ চৌম্বক বল (Electromagnetic Force)',
+    meta: 'পাল্লা: অসীম · শক্তি: মহাকর্ষের ১০³⁶ গুণ!',
+    desc: 'তড়িৎ ও চুম্বক আসলে একই বলের দুটি রূপ! চিরুনি দিয়ে কাগজ তোলা বা চুম্বকের আকর্ষণ-বিকর্ষণ এই বলের কাজ। এটি মহাকর্ষের চেয়ে <b>১০³⁶ গুণ</b> শক্তিশালী।',
+    art: `<rect x="58" y="88" width="76" height="40" rx="8" fill="#dc2626"/><text x="96" y="114" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#fff">N</text><rect x="134" y="88" width="76" height="40" rx="8" fill="#2563eb"/><text x="172" y="114" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#fff">S</text><text x="152" y="170" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#fde047">১০³⁶ × মহাকর্ষ!</text><text x="152" y="206" text-anchor="middle" font-family="Hind Siliguri" font-size="13" fill="#bae6fd">আকর্ষণ ও বিকর্ষণ উভয়ই করে</text>`
+  },
+  weak: {
+    title: '৩. দুর্বল নিউক্লীয় বল (Weak Nuclear Force)',
+    meta: 'পাল্লা: ১০⁻¹⁸ মিটার · কাজ: তেজস্ক্রিয় β-রশ্মি নিঃসরণ',
+    desc: 'তড়িৎ চৌম্বক বল থেকে প্রায় ট্রিলিয়ন গুণ দুর্বল, তবে মহাকর্ষের চেয়ে অনেক শক্তিশালী। কেবল অতি ক্ষুদ্র দূরত্বে (<b>১০⁻¹⁸ মিটার</b>) কাজ করে। তেজস্ক্রিয় নিউক্লিয়াস থেকে <b>বিটা (β) রশ্মি বা ইলেকট্রন</b> বের হওয়ার কারণ এই বল!',
+    art: `<circle cx="132" cy="118" r="38" fill="#7c3aed" stroke="#c4b5fd" stroke-width="3"/><text x="132" y="124" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fff">নিউক্লিয়াস</text><line x1="172" y1="118" x2="255" y2="95" stroke="#fbbf24" stroke-width="4"/><polygon points="255,88 270,91 258,102" fill="#fbbf24"/><text x="228" y="82" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#fde047">β (e⁻)</text><text x="152" y="206" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#ddd6fe">পাল্লা: মাত্র ১০⁻¹⁸ মিটার!</text>`
+  },
+  strong: {
+    title: '৪. সবল নিউক্লীয় বল (Strong Nuclear Force)',
+    meta: 'পাল্লা: ১০⁻¹⁵ মিটার · শক্তি: মহাবিশ্বের সবচেয়ে শক্তিশালী (১০০× EM)!',
+    desc: 'তড়িৎ চৌম্বক বলের চেয়েও <b>১০০ গুণ বেশি শক্তিশালী</b>! মাত্র <b>১০⁻¹⁵ মিটার</b> দূরত্বে নিউক্লিয়াসের প্রোটন ও নিউট্রনকে প্রচণ্ড বলে আটকে রাখে। নিউক্লিয়ার শক্তি ও <b>সূর্যের আলো-তাপ</b> এই বলেরই অবদান!',
+    art: `<circle cx="136" cy="108" r="22" fill="#ef4444"/><text x="136" y="114" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#fff">p⁺</text><circle cx="174" cy="112" r="22" fill="#94a3b8"/><text x="174" y="118" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#0f172a">n</text><circle cx="152" cy="144" r="22" fill="#ef4444"/><text x="152" y="150" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#fff">p⁺</text><text x="152" y="206" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#fde047">১০০× তড়িৎ চৌম্বক · পাল্লা ১০⁻¹⁵ মি.!</text>`
+  }
+};
+
+const seenF = new Set(['grav']);
+const m2 = L.mission(document.getElementById('mission2'), [
+  'মহাকর্ষ ও তড়িৎ চৌম্বক বল (১০³⁶×) তুলনা করো',
+  'দুর্বল নিউক্লীয় বলের পাল্লা (১০⁻¹⁸ মি) ও β-রশ্মি দেখো',
+  'সবল নিউক্লীয় বল (১০০× EM, ১০⁻¹⁵ মি) পরীক্ষা করো'
+], 'l2-lab', 'মৌলিক বল বিশারদ');
+
+function showForce(k) {
+  document.getElementById('fTitle').textContent = FORCES[k].title;
+  document.getElementById('fMeta').textContent = FORCES[k].meta;
+  document.getElementById('fDesc').innerHTML = FORCES[k].desc;
+  document.getElementById('fArt').innerHTML = FORCES[k].art;
+  seenF.add(k);
+  if (seenF.has('grav') && seenF.has('em')) m2.hit(0);
+  if (seenF.has('weak')) m2.hit(1);
+  if (seenF.has('strong')) m2.hit(2);
+}
+document.querySelectorAll('#forceTabs .f-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#forceTabs .f-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop(); showForce(b.dataset.f);
+}));
+showForce('grav');
+
+// Order Game
+L.order(document.getElementById('orderBox2'), [
+  '১. মহাকর্ষ বল (সবচেয়ে দুর্বল, অসীম পাল্লা)',
+  '২. দুর্বল নিউক্লীয় বল (পাল্লা ১০⁻¹⁸ মি., β রশ্মি)',
+  '৩. তড়িৎ চৌম্বক বল (মহাকর্ষের ১০³⁶ গুণ, অসীম পাল্লা)',
+  '৪. সবল নিউক্লীয় বল (সবচেয়ে শক্তিশালী, ১০০× তড়িৎ চৌম্বক!)'
+], 'l2-order', 'শক্তির ক্রম মাস্টার');
+
+// Solve
+L.solve(document.getElementById('solveBox2'), [
+  {
+    q: '১) সবল নিউক্লীয় বল তড়িৎ চৌম্বক বলের চেয়ে কত গুণ বেশি শক্তিশালী?',
+    ans: 100,
+    unit: 'গুণ',
+    hint: 'পৃষ্ঠা ২২২: তড়িৎ চৌম্বক বল থেকেও একশগুণ বেশি শক্তিশালী!'
+  },
+  {
+    q: '২) প্রকৃতিতে মৌলিক বলের সংখ্যা মোট কয়টি?',
+    ans: 4,
+    unit: 'টি',
+    hint: 'মহাকর্ষ, তড়িৎ চৌম্বক, দুর্বল নিউক্লীয় ও সবল নিউক্লীয়!'
+  }
+], 'l2-solve', 'মৌলিক বল হিসাব');
+
+// Quiz
+L.quiz(document.getElementById('quizBox2'), [
+  [
+    'ইলেকট্রো-উইক (Electro-weak) তত্ত্বে কোন দুটি মৌলিক বলকে একই সূত্রে ব্যাখ্যা করা হয়েছে?',
+    ['তড়িৎ চৌম্বক বল ও দুর্বল নিউক্লীয় বল', 'মহাকর্ষ বল ও সবল নিউক্লীয় বল', 'মহাকর্ষ বল ও তড়িৎ চৌম্বক বল', 'সবল ও দুর্বল নিউক্লীয় বল'],
+    'পৃষ্ঠা ২২২ অনুযায়ী তড়িৎ চৌম্বক (Electro) এবং দুর্বল নিউক্লীয় (Weak) বলকে একই সূত্রে ব্যাখ্যা করা সম্ভব হয়েছে।',
+    'ইলেকট্রো-উইক নামের দুটি অংশেই দুটি বলের নাম লুকিয়ে আছে!'
+  ],
+  [
+    'সবল নিউক্লীয় বল প্রধানত কত দূরত্বে কাজ করে?',
+    ['১০⁻¹⁵ মিটার', '১০⁻¹⁸ মিটার', 'অসীম দূরত্ব', '১ মিটার'],
+    'সবল নিউক্লীয় বল কাজ করে ১০⁻¹⁵ মিটার (নিউক্লিয়াসের ব্যাস) দূরত্বে, আর দুর্বল নিউক্লীয় বল কাজ করে ১০⁻¹⁸ মিটার দূরত্বে।',
+    'দুর্বল নিউক্লীয় ১০⁻¹⁸ মিটার, আর সবল নিউক্লীয় এর চেয়ে একটু বড় — ১০⁻¹⁵ মিটার!'
+  ],
+  [
+    'নিচের কোন বলটি কেবল আকর্ষণধর্মী এবং যেকোনো ভরবিশিষ্ট বস্তুর মধ্যে কাজ করে?',
+    ['মহাকর্ষ বল', 'তড়িৎ চৌম্বক বল', 'দুর্বল নিউক্লীয় বল', 'ঘর্ষণ বল'],
+    'ভর আছে এমন যেকোনো দুটি বস্তু একে অপরকে মহাকর্ষ বল দিয়ে আকর্ষণ করে।',
+    'পৃথিবী ও চাঁদের মাঝে কোন বল কাজ করে?'
+  ]
+], 'l2-quiz', 'মৌলিক বল কুইজ');
+
+document.getElementById('teachBtn2').addEventListener('click', () => {
+  L.win('l2-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('চমৎকার! চারটি মৌলিক বল ও ইলেকট্রো-উইক তত্ত্ব তোমার আয়ত্তে।');
+});
+</script>
+</body>
+</html>

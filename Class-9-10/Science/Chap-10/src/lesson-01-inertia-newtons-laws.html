@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: জড়তা, ভরবেগ ও নিউটনের ৩ গতিসূত্র — বিজ্ঞান অধ্যায় ১০</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #2563eb; --accent-soft: #dbeafe; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1.5px solid #93c5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #1e40af; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #93c5fd; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .sl-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .sl-item { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; }
+  .sl-item input { width: 100%; accent-color: #2563eb; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .d-btn { padding: 7px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .d-btn.on, .d-btn.on:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .mn { background: #eff6ff; border: 1.5px dashed #3b82f6; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #1e40af; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #2563eb; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #1e3a8a; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>🚀 ১. নিউটনের ৩ গতিসূত্র: ধাক্কা, জড়তা ও ক্রিয়া-প্রতিক্রিয়া</h2>
+    <div class="coach">
+      <span class="coach-ico">🍎</span>
+      <div><b>নিউটনের ৩টি সূত্র এক নজরে:</b><br>
+      • <b>১ম সূত্র (জড়তা ও বলের ধারণা):</b> বাইরে থেকে বল প্রয়োগ না করলে স্থির বস্তু স্থিরই থাকবে এবং সমবেগে চলতে থাকা বস্তু সমবেগে চলতে থাকবে। <b>ভর হলো জড়তার পরিমাপ!</b><br>
+      • <b>২য় সূত্র (বলের পরিমাপ):</b> ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমান: <code>F = m(v − u)/t = ma</code> (একক: <b>নিউটন, N</b>)।<br>
+      • <b>৩য় সূত্র (ক্রিয়া-প্রতিক্রিয়া):</b> প্রত্যেক ক্রিয়া বলেরই একটি সমান ও বিপরীত প্রতিক্রিয়া বল আছে।</div>
+    </div>
+
+    <div id="predBox1" class="card">
+      <p><b>পদার্থবিজ্ঞানের দারুণ ধাঁধা — আগে অনুমান করো:</b> ক্রিয়া ও প্রতিক্রিয়া বল সমান ও বিপরীত — তবুও এরা একে অপরকে বাতিল করে দেয় না কেন?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="diff">কারণ ক্রিয়া ও প্রতিক্রিয়া বল সবসময় দুটি ভিন্ন বস্তুর ওপর কাজ করে — কখনো একই বস্তুর ওপর নয়!</button>
+        <button class="pred-btn" data-p="same">কারণ ক্রিয়া বল সবসময় প্রতিক্রিয়া বলের চেয়ে বড় হয়</button>
+      </div>
+      <div id="predOut1" style="margin-top:10px;font-weight:600;color:#1e3a8a"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive F = ma Workbench & 3-Laws Simulator -->
+  <section>
+    <h2>⚙️ ২. লাইভ F = ma ওয়ার্কবেঞ্চ ও ৩ সূত্রের পরীক্ষাগার</h2>
+    <p>ভর (m) ও ত্বরণ (a) স্লাইডার ঘুরিয়ে তাৎক্ষণিক বল <b>F = ma</b> দেখো এবং নিচে নিউটনের ৩ সূত্রের বাস্তব ঘটনা পরীক্ষা করো!</p>
+
+    <div class="sl-box">
+      <div class="sl-item">
+        <label><b>ভর (m): <span id="mVal">২০</span> কেজি</b></label>
+        <input type="range" id="mSl" min="1" max="50" step="1" value="20">
+      </div>
+      <div class="sl-item">
+        <label><b>ত্বরণ (a): <span id="aVal">২</span> মি./সে.²</b></label>
+        <input type="range" id="aSl" min="1" max="10" step="1" value="2">
+      </div>
+    </div>
+
+    <div class="demo-row" id="lawDemos">
+      <button class="d-btn on" data-d="fma">⚡ F = ma গাড়ি</button>
+      <button class="d-btn" data-d="coin">🪙 কয়েন ও কার্ড (স্থিতি জড়তা)</button>
+      <button class="d-btn" data-d="belt">🚗 সিটবেল্ট (গতি জড়তা)</button>
+      <button class="d-btn" data-d="balloon">🎈 বেলুন-রকেট ও হাঁটা (৩য় সূত্র)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="lawSvg" viewBox="0 0 680 235" width="100%" aria-label="নিউটনের গতিসূত্র ল্যাব">
+        <rect x="0" y="0" width="680" height="235" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <g id="lawArt"></g>
+      </svg>
+    </div>
+
+    <div id="mission1"></div>
+  </section>
+
+  <!-- Section 3: Rules, Flip Cards & Sort Game -->
+  <section>
+    <h2>📋 ৩. ভরবেগ, ত্বরণ ও বাস্তব উদাহরণ</h2>
+    <div class="coach">
+      <span class="coach-ico">🚶</span>
+      <div><b>আমরা হাঁটি কীভাবে? (পৃষ্ঠা ২১৯):</b> হাঁটার সময় পা দিয়ে মাটিতে পেছন দিকে ধাক্কা (ক্রিয়া বল) দিই → মাটি আমাদের শরীরে সমান ও বিপরীত সামনের দিকে বল (প্রতিক্রিয়া) দেয়! পিচ্ছিল সাবান-পানির মেঝেতে বা ঝুরঝুরে বালুতে পেছনে ধাক্কা দেওয়া যায় না বলে প্রতিক্রিয়াও মেলে না — তাই হাঁটা কঠিন!</div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 সূত্র ৩টি মুখস্থ রাখো</h4>
+      <p style="margin:0">• <b>ভরবেগ:</b> <code>p = mv</code> · <b>ত্বরণ:</b> <code>a = (v − u) / t</code> · <b>বল:</b> <code>F = ma</code><br>
+      • <b>১ নিউটন (1 N) কাকে বলে?</b> যে পরিমাণ বল <b>১ কেজি</b> ভরের কোনো বস্তুর ওপর প্রযুক্ত হয়ে <b>১ মি./সে.²</b> ত্বরণ সৃষ্টি করে, তাকে <b>১ নিউটন</b> বলে!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ ওজন মাপার যন্ত্রের ওপর দাঁড়িয়ে লাফ দিলে কাঁটা মুহূর্তের জন্য বেশি ওজন দেখায় কেন?</b>
+        <div class="ans">উপরে ওঠার জন্য তুমি পা দিয়ে যন্ত্রের ওপর নিচের দিকে বাড়তি ক্রিয়া বল প্রয়োগ করো (যার ফলে কাঁটা বেশি দেখায়), আর তার বিপরীত প্রতিক্রিয়া বল হিসেবে যন্ত্র তোমাকে উপরের দিকে ঠেলে দেয়!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ চলন্ত বাস হঠাৎ বাঁক নিলে যাত্রীরা অন্য পাশে হেলে পড়েন কেন?</b>
+        <div class="ans">গতি জড়তার কারণে যাত্রীরা বাসের আগের সরল দিক বজায় রেখে চলতে চান। বাস হঠাৎ দিক বদলালেও শরীর মূল দিকেই যেতে চায় বলে বাসের সাপেক্ষে অন্য পাশে হেলে পড়েন!</div>
+      </div>
+    </div>
+
+    <h3>🎮 বাছাই করো: কোন ঘটনাটি নিউটনের কোন সূত্রের উদাহরণ?</h3>
+    <div id="sortBox1"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox1"></div>
+    <div id="quizBox1" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভরবেগের সংরক্ষণ সূত্র ও রকেটের গতি</summary>
+      <div class="bridge-body">
+        <p>নিউটনের ২য় ও ৩য় সূত্র একত্রিত করলেই পাওয়া যায় <b>ভরবেগের সংরক্ষণ সূত্র</b>: বাইরে থেকে বল প্রয়োগ না হলে দুটি বস্তুর মোট ভরবেগ সর্বদা ধ্রুবক থাকে (<code>m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</code>)। বন্দুক থেকে গুলি ছুড়লে বন্দুক পিছু হটে এবং মহাকাশে রকেট পেছনে গ্যাস ছুড়ে সামনে চলে ঠিক এই নীতিতেই!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে সহজ ভাষায় বোঝাও: ফোলানো বেলুনের মুখ ছেড়ে দিলে বেলুনটি উল্টো দিকে উড়ে যায় কেন? এখানে ক্রিয়া বল কোনটি আর প্রতিক্রিয়া বল কোনটি?</p>
+      <button class="btn" id="teachBtn1">✅ নিউটনের ৩টি গতিসূত্রই উদাহরণসহ বোঝাতে পারছি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'জড়তা, ভরবেগ ও নিউটনের ৩ গতিসূত্র',
+  tag: 'অধ্যায় ১০ · পাঠ ১',
+  color: '#2563eb',
+  maxStars: 5,
+  next: 'lesson-02-four-fundamental-forces.html'
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut1');
+  if (btn.dataset.p === 'diff') {
+    L.good();
+    out.textContent = '🌟 নিখুঁত! A বস্তু B-এর ওপর বল দিলে B বস্তু A-এর ওপর সমান ও বিপরীত বল দেয় — দুটি ভিন্ন বস্তুতে কাজ করে বলে এরা একে অপরকে বাতিল করে না!';
+  } else {
+    L.pop();
+    out.textContent = '💡 ক্রিয়া ও প্রতিক্রিয়া সর্বদা সমান — এরা বাতিল হয় না কারণ এরা কখনোই একই বস্তুর ওপর কাজ করে না, দুটি ভিন্ন বস্তুর ওপর কাজ করে!';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+let curDemo = 'fma';
+const m1 = L.mission(document.getElementById('mission1'), [
+  'স্লাইডার দিয়ে m = ৩০ কেজি ও a = ৪ মি/সে² (বা অন্য মান) সেট করে F = ma দেখো',
+  'কয়েন-কার্ড (স্থিতি জড়তা) ও সিটবেল্ট (গতি জড়তা) পরীক্ষা করো',
+  '🎈 বেলুন-রকেট (নিউটনের ৩য় সূত্র) দেখো'
+], 'l1-lab', 'নিউটন ল্যাব মাস্টার');
+
+let slMoved = false, gotCoin = false, gotBelt = false;
+
+function drawLaw() {
+  const m = Number(document.getElementById('mSl').value);
+  const a = Number(document.getElementById('aSl').value);
+  const F = m * a;
+  document.getElementById('mVal').textContent = L.BN(m);
+  document.getElementById('aVal').textContent = L.BN(a);
+
+  const g = document.getElementById('lawArt');
+  if (curDemo === 'fma') {
+    const arrowLen = Math.min(200, 40 + F * 0.45);
+    g.innerHTML = `
+      <rect x="30" y="168" width="620" height="10" rx="5" fill="#94a3b8"/>
+      <rect x="260" y="88" width="120" height="72" rx="14" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+      <text x="320" y="128" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#fff">m = ${L.BN(m)} কেজি</text>
+      <circle cx="290" cy="166" r="14" fill="#1e293b"/><circle cx="350" cy="166" r="14" fill="#1e293b"/>
+      <line x1="${255 - arrowLen}" y1="124" x2="245" y2="124" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+      <polygon points="245,114 260,124 245,134" fill="#dc2626"/>
+      <text x="${255 - arrowLen / 2}" y="106" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#dc2626">F = ${L.BN(F)} N</text>
+      <rect x="190" y="20" width="300" height="44" rx="12" fill="#1e3a8a"/>
+      <text x="340" y="48" text-anchor="middle" font-family="Fredoka, Hind Siliguri" font-weight="700" font-size="17" fill="#fef08a">F = m × a = ${L.BN(m)} × ${L.BN(a)} = ${L.BN(F)} নিউটন</text>
+      <text x="340" y="212" text-anchor="middle" font-family="Hind Siliguri" font-weight="600" font-size="14" fill="#1e40af">ত্বরণ a = ${L.BN(a)} মি./সে.² · পাঠ্যবইয়ের উদাহরণ: ২০ কেজি × ২ মি./সে.² = ৪০ N!</text>`;
+  } else if (curDemo === 'coin') {
+    gotCoin = true;
+    g.innerHTML = `
+      <path d="M270,118 L282,196 L358,196 L370,118 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+      <rect x="380" y="106" width="130" height="12" rx="4" fill="#fbbf24" stroke="#b45309"/>
+      <circle cx="320" cy="168" r="16" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+      <text x="320" y="173" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12" fill="#fff">কয়েন</text>
+      <text x="340" y="42" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#1e3a8a">🪙 স্থিতি জড়তার পরীক্ষা (চিত্র ১০.০১)</text>
+      <text x="340" y="70" text-anchor="middle" font-family="Hind Siliguri" font-size="14" fill="#334155">কার্ডে জোরে টোকা দিলে কার্ড ছিটকে সরে যায়, কিন্তু স্থিতি জড়তায় কয়েন সোজা গ্লাসে পড়ে!</text>
+      <text x="340" y="220" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#1d4ed8">একই কারণে থেমে থাকা বাস হঠাৎ চললে যাত্রী পেছনে হেলে পড়েন!</text>`;
+  } else if (curDemo === 'belt') {
+    gotBelt = true;
+    g.innerHTML = `
+      <rect x="190" y="76" width="300" height="104" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+      <circle cx="315" cy="112" r="18" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+      <rect x="298" y="132" width="34" height="38" rx="8" fill="#1d4ed8"/>
+      <line x1="296" y1="130" x2="334" y2="170" stroke="#dc2626" stroke-width="6"/>
+      <text x="340" y="42" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#1e3a8a">🚗 গতি জড়তা ও সিটবেল্ট (চিত্র ১০.০২)</text>
+      <text x="340" y="210" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#dc2626">হঠাৎ ব্রেক করলে গতি জড়তায় শরীর সামনে ঝুঁকে পড়ে — সিটবেল্ট উইন্ডস্ক্রিন থেকে রক্ষা করে!</text>`;
+  } else {
+    m1.hit(2);
+    g.innerHTML = `
+      <ellipse cx="375" cy="118" rx="68" ry="44" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+      <line x1="298" y1="118" x2="185" y2="118" stroke="#0284c7" stroke-width="6" stroke-dasharray="10,6"/>
+      <polygon points="185,108 165,118 185,128" fill="#0284c7"/>
+      <line x1="452" y1="118" x2="545" y2="118" stroke="#16a34a" stroke-width="6"/>
+      <polygon points="545,108 565,118 545,128" fill="#16a34a"/>
+      <text x="235" y="102" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#0369a1">ক্রিয়া: বাতাস পেছনে বের হয়</text>
+      <text x="505" y="102" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#15803d">প্রতিক্রিয়া: বেলুন সামনে ছোটে!</text>
+      <text x="340" y="42" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#1e3a8a">🎈 নিউটনের ৩য় সূত্র: বেলুন, হাঁটা ও নৌকার লগি (চিত্র ১০.০৩–০৫)</text>
+      <text x="340" y="210" text-anchor="middle" font-family="Hind Siliguri" font-weight="600" font-size="13.5" fill="#334155">মাঝি লগি দিয়ে নদীর তলায় ধাক্কা দেয় → মাটির পাল্টা প্রতিক্রিয়া বলে নৌকা সামনে এগোয়!</text>`;
+  }
+  if (gotCoin && gotBelt) m1.hit(1);
+}
+
+['mSl', 'aSl'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  curDemo = 'fma';
+  document.querySelectorAll('#lawDemos .d-btn').forEach(x => x.classList.toggle('on', x.dataset.d === 'fma'));
+  slMoved = true; m1.hit(0);
+  drawLaw();
+}));
+document.querySelectorAll('#lawDemos .d-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#lawDemos .d-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curDemo = b.dataset.d; L.pop(); drawLaw();
+}));
+drawLaw();
+
+// Sort Game
+L.sort(document.getElementById('sortBox1'), {
+  buckets: [
+    { id: 'n1', label: '১ম সূত্র (জড়তা)' },
+    { id: 'n2', label: '২য় সূত্র (F = ma)' },
+    { id: 'n3', label: '৩য় সূত্র (ক্রিয়া-প্রতিক্রিয়া)' }
+  ],
+  items: [
+    { text: 'হঠাৎ বাস ব্রেক করলে যাত্রী সামনে ঝুঁকে পড়া', bucket: 'n1' },
+    { text: '২০ কেজি ভরে ২ মি/সে² ত্বরণে ৪০ N বল', bucket: 'n2' },
+    { text: 'মাঝির লগি দিয়ে ঠেলে নৌকা এগিয়ে নেওয়া', bucket: 'n3' },
+    { text: 'বেলুনের মুখ ছাড়লে বিপরীত দিকে উড়ে যাওয়া', bucket: 'n3' }
+  ]
+}, 'l1-sort', 'নিউটন সূত্র বাছাই');
+
+// Solve
+L.solve(document.getElementById('solveBox1'), [
+  {
+    q: '১) (পাঠ্যবই উদাহরণ) ২০ কেজি ভরের বস্তুতে বল প্রয়োগে ত্বরণ ২ মি./সে.² হলে প্রযুক্ত বল F কত নিউটন?',
+    ans: 40,
+    unit: 'নিউটন',
+    hint: 'F = m × a = ২০ × ২!'
+  },
+  {
+    q: '২) ১০ কেজি ভরের বস্তু ৬ মি./সে. বেগে চললে এর ভরবেগ p = mv কত কেজি·মি./সে.?',
+    ans: 60,
+    unit: 'কেজি·মি./সে.',
+    hint: 'ভরবেগ p = m × v = ১০ × ৬!'
+  }
+], 'l1-solve', 'F = ma হিসাব');
+
+// Quiz
+L.quiz(document.getElementById('quizBox1'), [
+  [
+    'বস্তুর জড়তার পরিমাপ কী?',
+    ['ভর (Mass)', 'বেগ', 'আয়তন', 'তাপমাত্রা'],
+    'পৃষ্ঠা ২১৬ অনুযায়ী জড়তার পরিমাণ হচ্ছে ভর — যে বস্তুর ভর যত বেশি, তার জড়তা তত বেশি।',
+    'ভারী ট্রাককে থামাতে সাইকেলের চেয়ে অনেক বেশি বল লাগে — কোন রাশিটি বেশি?'
+  ],
+  [
+    'নিউটনের কোন সূত্র থেকে বলের পরিমাপ (F = ma) পাওয়া যায়?',
+    ['দ্বিতীয় গতিসূত্র', 'প্রথম গতিসূত্র', 'তৃতীয় গতিসূত্র', 'মহাকর্ষ সূত্র'],
+    'প্রথম সূত্র থেকে বল ও জড়তার ধারণা, দ্বিতীয় সূত্র থেকে বলের পরিমাপ (F = ma) এবং তৃতীয় সূত্র থেকে ক্রিয়া-প্রতিক্রিয়া জানা যায়।',
+    'ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমান — এটি কত নম্বর সূত্র?'
+  ],
+  [
+    'কাদামাটি বা সাবান-পানির পিচ্ছিল মেঝেতে হাঁটা কঠিন কেন?',
+    ['পা দিয়ে পেছনে যথেষ্ট ক্রিয়া বল প্রয়োগ করা যায় না, তাই প্রতিক্রিয়া বলও মেলে না', 'সেখানে অভিকর্ষ বল শূন্য হয়ে যায়', 'বাতাসের চাপ বেড়ে যায়', 'মানুষের ভর কমে যায়'],
+    'পৃষ্ঠা ২১৯ অনুযায়ী পিচ্ছিল তলে ঘর্ষণ কম থাকায় পেছনে ধাক্কা (ক্রিয়া বল) দেওয়া যায় না, ফলে সামনের দিকে প্রতিক্রিয়া বলও পাওয়া যায় না।',
+    'ক্রিয়া বল না দিতে পারলে নিউটনের ৩য় সূত্রের পাল্টা বলটি কি পাওয়া যাবে?'
+  ]
+], 'l1-quiz', 'নিউটন সূত্র কুইজ');
+
+document.getElementById('teachBtn1').addEventListener('click', () => {
+  L.win('l1-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('দারুণ! নিউটনের ৩টি গতিসূত্র এখন তোমার নখদর্পণে।');
+});
+</script>
+</body>
+</html>

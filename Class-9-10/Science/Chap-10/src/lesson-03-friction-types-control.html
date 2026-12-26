@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: ঘর্ষণ বল: ধরন ও নিয়ন্ত্রণ — বিজ্ঞান অধ্যায় ১০</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #2563eb; --accent-soft: #dbeafe; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1.5px solid #93c5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #1e40af; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #93c5fd; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .fr-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .fr-btn.on, .fr-btn.on:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+  .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+  .ctrl-card { background: #fff; border: 1.5px solid #93c5fd; border-radius: 16px; padding: 14px; font-size: 14.2px; }
+  .ctrl-card b { display: block; color: #1e3a8a; font-family: 'Hind Siliguri', sans-serif; margin-bottom: 6px; font-size: 15.5px; }
+  .mn { background: #eff6ff; border: 1.5px dashed #3b82f6; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #1e40af; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #2563eb; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #1e3a8a; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>🛞 ১. ঘর্ষণ কেন হয়? অমসৃণ তলের খাঁজ আটকে যাওয়া!</h2>
+    <div class="coach">
+      <span class="coach-ico">🔬</span>
+      <div><b>অণুবীক্ষণের নিচে সত্য:</b> আপাতদৃষ্টিতে মসৃণ মনে হলেও প্রতিটি তল অণুবীক্ষণের নিচে <b>অমসৃণ ও এবড়োখেবড়ো</b>! দুটি তল সংস্পর্শে এলে তাদের খাঁজগুলো একে অপরের সাথে আটকে গিয়ে গতির বিপরীতে বাধা সৃষ্টি করে — এটাই <b>ঘর্ষণ বল (Frictional Force)</b>! ওজন বা চাপ বাড়ালে খাঁজ আরও গভীরে ঢুকে ঘর্ষণ বেড়ে যায়।</div>
+    </div>
+
+    <div id="predBox3" class="card">
+      <p><b>আগে অনুমান করো:</b> চার প্রকার ঘর্ষণ — <b>স্থিতি, গতি, আবর্ত ও প্রবাহী ঘর্ষণ</b>-এর মধ্যে কোনটির মান সবচেয়ে ছোট বলে সুটকেস ও সব গাড়িতে চাকা লাগানো হয়?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="roll">আবর্ত ঘর্ষণ (Rolling Friction) — সবগুলোর মধ্যে সবচেয়ে ছোট!</button>
+        <button class="pred-btn" data-p="stat">স্থিতি ঘর্ষণ সবচেয়ে ছোট</button>
+      </div>
+      <div id="predOut3" style="margin-top:10px;font-weight:600;color:#1e3a8a"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive 4 Types of Friction Lab -->
+  <section>
+    <h2>🧪 ২. চার প্রকার ঘর্ষণ ও অণুবীক্ষণ তল ল্যাব</h2>
+    <p>চার প্রকার ঘর্ষণ বেছে নিয়ে প্রতিটির কাজ, বাস্তব উদাহরণ ও বলের দিক পরীক্ষা করো!</p>
+
+    <div class="lab-controls" id="frTabs">
+      <button class="fr-btn on" data-t="static">👟 স্থিতি ঘর্ষণ</button>
+      <button class="fr-btn" data-t="kinetic">🚲 গতি ঘর্ষণ</button>
+      <button class="fr-btn" data-t="rolling">🧳 আবর্ত ঘর্ষণ (ক্ষুদ্রতম!)</button>
+      <button class="fr-btn" data-t="fluid">🪂 প্রবাহী ঘর্ষণ (প্যারাসুট)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="frSvg" viewBox="0 0 680 245" width="100%" aria-label="ঘর্ষণ বলের ৪ ধরন ল্যাব">
+        <rect x="0" y="0" width="680" height="245" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+        <g id="frArt"></g>
+        <rect x="308" y="20" width="352" height="205" rx="16" fill="#ffffff" stroke="#bfdbfe"/>
+        <text id="frTitle" x="326" y="50" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#1e3a8a">১. স্থিতি ঘর্ষণ (Static Friction)</text>
+        <foreignObject x="324" y="64" width="322" height="148">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="frDesc" style="font-family:'Noto Sans Bengali',sans-serif;font-size:13.8px;line-height:1.58;color:#334155"></div>
+        </foreignObject>
+      </svg>
+    </div>
+
+    <div id="mission3"></div>
+  </section>
+
+  <!-- Section 3: Reducing vs Increasing Friction & Necessary Evil -->
+  <section>
+    <h2>🔧 ৩. ঘর্ষণ কমানো বনাম বাড়ানো ও ‘প্রয়োজনীয় উপদ্রব’</h2>
+    <div class="coach">
+      <span class="coach-ico">⚖️</span>
+      <div><b>ঘর্ষণ একটি প্রয়োজনীয় উপদ্রব (Necessary Evil):</b> একদিকে ঘর্ষণের কারণে অপ্রয়োজনীয় তাপ তৈরি হয় (ইঞ্জিন গরম হয়, অতিরিক্ত জ্বালানি লাগে ও শক্তির অপচয় হয়); অন্যদিকে ঘর্ষণ না থাকলে আমরা হাঁটতে, লিখতে, গাড়ি চালাতে, দালান গড়তে বা প্যারাসুটে নিরাপদে নামতে পারতাম না!</div>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="ctrl-card">
+        <b>⬇️ ঘর্ষণ কমানোর ৬টি উপায় (পৃষ্ঠা ২২৬)</b>
+        ১. পৃষ্ঠ যত সম্ভব <b>মসৃণ</b> করা।<br>
+        ২. তেল, মবিল বা গ্রিজ (<b>লুব্রিকেন্ট</b>) ব্যবহার।<br>
+        ৩. <b>চাকা ও বল বিয়ারিং</b> (আবর্ত ঘর্ষণ)।<br>
+        ৪. গাড়ি-বিমানের <b>স্ট্রিমলাইন (Streamlined)</b> ডিজাইন।<br>
+        ৫. দুটি তলের স্পর্শের ক্ষেত্রফল কমানো।<br>
+        ৬. তলের ওপর লম্বভাবে আরোপিত বল/ওজন কমানো।
+      </div>
+      <div class="ctrl-card">
+        <b>⬆️ ঘর্ষণ বাড়ানোর ৭টি উপায় (পৃষ্ঠা ২২৬)</b>
+        ১. পৃষ্ঠ <b>অমসৃণ বা খসখসে</b> করা।<br>
+        ২. দুটি তল আরও জোরে চেপে ধরা।<br>
+        ৩. গতি থামিয়ে স্থির করা (সর্বোচ্চ স্থিতি ঘর্ষণ &gt; গতি ঘর্ষণ!)।<br>
+        ৪. চাকা বা জুতার তলায় <b>খাঁজ কাটা / ঢেউ খেলানো</b> (পানি/কাদা খাঁজে ঢোকে)।<br>
+        ৫. বাতাস বা তরলের ঘনত্ব বাড়ানো।<br>
+        ৬. প্রবাহীর ভেতর ঘর্ষণরত পৃষ্ঠদেশ বাড়ানো (প্যারাসুট!)।<br>
+        ৭. চাকা বা বল বিয়ারিং সরিয়ে নেওয়া।
+      </div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 কাগজ বনাম দলামোচা কাগজ পরীক্ষা (পৃষ্ঠা ২২৫)</h4>
+      <p style="margin:0">একটি সমতল কাগজ আর দলামোচা করে বল বানানো কাগজ একসাথে উপর থেকে ছাড়লে <b>দলামোচা বলটি দ্রুত নিচে পড়ে</b>! কারণ সমতল কাগজের ক্ষেত্রফল বড় হওয়ায় তার ওপর বাতাসের <b>প্রবাহী ঘর্ষণ</b> অনেক বেশি কাজ করে — ঠিক যেভাবে <b>অ্যাপোলো ১৫</b>-এর ক্যাপসুল প্যারাসুট দিয়ে ধীরে নিরাপদে সমুদ্রে নেমেছিল!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ কাদায় আটকে যাওয়া গাড়ির চাকা ঘোরে কিন্তু গাড়ি এগোয় না কেন?</b>
+        <div class="ans">কাদায় ঘর্ষণ বল খুব কমে যাওয়ায় চাকা পিচ্ছিল হয়ে কেবল নিজের জায়গায় ঘুরতে থাকে কিন্তু পেছনে ধাক্কা দিতে পারে না। তখন ইট, বালু বা কাঠ দিয়ে চাকা ও কাদার মাঝে ঘর্ষণ বাড়াতে হয়!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ সর্বোচ্চ স্থিতি ঘর্ষণ নাকি গতি ঘর্ষণ — কোনটি বেশি?</b>
+        <div class="ans"><b>সর্বোচ্চ স্থিতি ঘর্ষণ</b> গতি ঘর্ষণের চেয়ে বেশি! তাই ভারী বাক্স শুরুতে নড়াতে বেশি বল লাগে, কিন্তু একবার চলতে শুরু করলে টেনে নিয়ে যাওয়া সহজ হয়।</div>
+      </div>
+    </div>
+
+    <h3>🎮 বাছাই করো: এই কাজটি ঘর্ষণ কমায় নাকি বাড়ায়?</h3>
+    <div id="sortBox3"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox3"></div>
+    <div id="quizBox3" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ঘর্ষণ গুণাঙ্ক (f = μN) ও অ্যারোডাইনামিকস</summary>
+      <div class="bridge-body">
+        <p>কলেজ পদার্থবিজ্ঞানে ঘর্ষণ বলের সূত্র হলো <code>f = μN</code>, যেখানে <code>N</code> হলো তলের লম্ব প্রতিক্রিয়া বল (ওজনের সমান) এবং <code>μ</code> হলো ঘর্ষণ গুণাঙ্ক। সর্বদা <code>μ_static &gt; μ_kinetic &gt; μ_rolling</code>! উড়োজাহাজ ও দ্রুতগামী রেসিং গাড়িতে স্ট্রিমলাইন ডিজাইন করে বাতাসের প্রবাহী ঘর্ষণ (Aerodynamic Drag) সর্বনিম্ন করা হয়।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ২টি পক্ষে ও ২টি বিপক্ষে যুক্তি দিয়ে বোঝাও: কেন বিজ্ঞানীরা ঘর্ষণকে <b>‘প্রয়োজনীয় উপদ্রব’ (Necessary Evil)</b> বলে থাকেন?</p>
+      <button class="btn" id="teachBtn3">✅ সুবিধা ও অসুবিধা দুটোই গুছিয়ে বলতে পারছি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'ঘর্ষণ বল: ধরন ও নিয়ন্ত্রণ',
+  tag: 'অধ্যায় ১০ · পাঠ ৩',
+  color: '#2563eb',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut3');
+  if (btn.dataset.p === 'roll') {
+    L.good();
+    out.textContent = '🌟 নিখুঁত! সব ঘর্ষণ বলের মধ্যে আবর্ত ঘর্ষণ (Rolling Friction) সবচেয়ে ছোট — তাই সব যানবাহনে চাকা ও বল বিয়ারিং ব্যবহার করা হয়!';
+  } else {
+    L.pop();
+    out.textContent = '💡 স্থিতি ঘর্ষণ বরং সবচেয়ে বড়! সবচেয়ে ছোট হলো আবর্ত ঘর্ষণ (চাকা গড়িয়ে চলা)।';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+const FR = {
+  static: {
+    title: '১. স্থিতি ঘর্ষণ (Static Friction)',
+    desc: 'দুটি বস্তু একে অপরের সাপেক্ষে স্থির অবস্থায় যে ঘর্ষণ বল কাজ করে, তা-ই <b>স্থিতি ঘর্ষণ</b>। আমাদের পা কিংবা জুতার তলা মাটিতে স্থিতি ঘর্ষণে আটকে থাকে বলেই আমরা পিছলে না পড়ে হাঁটতে পারি!',
+    art: `<rect x="44" y="158" width="220" height="12" rx="4" fill="#64748b"/>
+      <rect x="108" y="96" width="92" height="60" rx="8" fill="#2563eb"/>
+      <text x="154" y="131" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fff">স্থির বস্তু</text>
+      <line x1="204" y1="126" x2="255" y2="126" stroke="#16a34a" stroke-width="5"/><polygon points="255,119 268,126 255,133" fill="#16a34a"/>
+      <line x1="104" y1="150" x2="54" y2="150" stroke="#dc2626" stroke-width="5"/><polygon points="54,143 41,150 54,157" fill="#dc2626"/>
+      <text x="154" y="206" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#1e3a8a">পা ও মাটির স্থিতি ঘর্ষণেই আমরা হাঁটি!</text>`
+  },
+  kinetic: {
+    title: '২. গতি ঘর্ষণ (Kinetic Friction)',
+    desc: 'একটি বস্তুর সাপেক্ষে অন্য বস্তু চলমান অবস্থায় যে ঘর্ষণ বল তৈরি হয়, তা <b>গতি ঘর্ষণ</b>। সাইকেলের ব্রেক চেপে ধরলে তা ঘুরন্ত চাকাকে গতি ঘর্ষণের মাধ্যমে থামিয়ে দেয়। লম্ব বল (ওজন) যত বেশি, গতি ঘর্ষণও তত বেশি!',
+    art: `<circle cx="154" cy="116" r="46" fill="none" stroke="#1e293b" stroke-width="8"/>
+      <rect x="92" y="102" width="18" height="28" rx="4" fill="#dc2626"/>
+      <rect x="198" y="102" width="18" height="28" rx="4" fill="#dc2626"/>
+      <text x="154" y="121" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#1e3a8a">ব্রেক চাপা!</text>
+      <text x="154" y="206" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#dc2626">গতির বিপরীতে গতি ঘর্ষণ চাকা থামায়</text>`
+  },
+  rolling: {
+    title: '৩. আবর্ত ঘর্ষণ (Rolling Friction — সবচেয়ে ছোট!)',
+    desc: 'একটি তলের ওপর অন্য বস্তু গড়িয়ে বা ঘুরতে ঘুরতে চললে যে ঘর্ষণ হয় তা <b>আবর্ত ঘর্ষণ</b>। সব ঘর্ষণের মধ্যে এর মান <b>সবচেয়ে ছোট</b> — তাই চাকা লাগানো সুটকেস ও বল বিয়ারিংযুক্ত যন্ত্র খুব সহজে চলে!',
+    art: `<rect x="44" y="168" width="220" height="10" rx="4" fill="#64748b"/>
+      <rect x="104" y="88" width="100" height="58" rx="10" fill="#0284c7"/>
+      <text x="154" y="122" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fff">সুটকেস</text>
+      <circle cx="124" cy="158" r="12" fill="#0f172a"/><circle cx="184" cy="158" r="12" fill="#0f172a"/>
+      <text x="154" y="208" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#15803d">চাকা ও বল বিয়ারিং = সর্বনিম্ন ঘর্ষণ!</text>`
+  },
+  fluid: {
+    title: '৪. প্রবাহী ঘর্ষণ (Fluid Friction)',
+    desc: 'কোনো বস্তু তরল বা বায়বীয় পদার্থের (Fluid) ভেতর দিয়ে চললে যে ঘর্ষণ অনুভব করে তা <b>প্রবাহী ঘর্ষণ</b>। প্যারাসুট নিয়ে লাফ দিলে (যেমন মহাকাশযান <b>অ্যাপোলো ১৫</b>-এর ক্যাপসুল) বাতাসের প্রবাহী ঘর্ষণে ধীরে নিরাপদে নামা যায়!',
+    art: `<path d="M88,92 A66,52 0 0,1 220,92 Z" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/>
+      <line x1="98" y1="92" x2="146" y2="154" stroke="#475569" stroke-width="2"/>
+      <line x1="210" y1="92" x2="162" y2="154" stroke="#475569" stroke-width="2"/>
+      <polygon points="142,154 166,154 174,176 134,176" fill="#2563eb"/>
+      <text x="154" y="208" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#1e3a8a">বাতাসের প্রবাহী ঘর্ষণ → নিরাপদ অবতরণ!</text>`
+  }
+};
+
+const seenFr = new Set(['static']);
+const m3 = L.mission(document.getElementById('mission3'), [
+  'স্থিতি ঘর্ষণ ও গতি ঘর্ষণ উভয়ই পরীক্ষা করো',
+  'সবচেয়ে ছোট আবর্ত ঘর্ষণ (চাকা/বল বিয়ারিং) দেখো',
+  '🪂 প্রবাহী ঘর্ষণ (প্যারাসুট / অ্যাপোলো ১৫) দেখো'
+], 'l3-lab', 'ঘর্ষণ প্রকৌশলী');
+
+function showFr(k) {
+  document.getElementById('frTitle').textContent = FR[k].title;
+  document.getElementById('frDesc').innerHTML = FR[k].desc;
+  document.getElementById('frArt').innerHTML = FR[k].art;
+  seenFr.add(k);
+  if (seenFr.has('static') && seenFr.has('kinetic')) m3.hit(0);
+  if (seenFr.has('rolling')) m3.hit(1);
+  if (seenFr.has('fluid')) m3.hit(2);
+}
+document.querySelectorAll('#frTabs .fr-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#frTabs .fr-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop(); showFr(b.dataset.t);
+}));
+showFr('static');
+
+// Sort Game
+L.sort(document.getElementById('sortBox3'), {
+  buckets: [
+    { id: 'dec', label: '⬇️ ঘর্ষণ কমায়' },
+    { id: 'inc', label: '⬆️ ঘর্ষণ বাড়ায়' }
+  ],
+  items: [
+    { text: 'তেল, মবিল বা গ্রিজ (লুব্রিকেন্ট) প্রয়োগ', bucket: 'dec' },
+    { text: 'চাকা, বল বিয়ারিং ও স্ট্রিমলাইন ডিজাইন', bucket: 'dec' },
+    { text: 'গাড়ির টায়ার ও জুতার তলায় খাঁজ কাটা', bucket: 'inc' },
+    { text: 'প্যারাসুট খুলে বাতাসে পৃষ্ঠদেশ বাড়িয়ে দেওয়া', bucket: 'inc' }
+  ]
+}, 'l3-sort', 'ঘর্ষণ নিয়ন্ত্রণ মাস্টার');
+
+// Solve
+L.solve(document.getElementById('solveBox3'), [
+  {
+    q: '১) ঘর্ষণকে মোট কয়টি প্রধান ভাগে ভাগ করা যায়? (স্থিতি, গতি, আবর্ত, প্রবাহী)',
+    ans: 4,
+    unit: 'ভাগ',
+    hint: 'পৃষ্ঠা ২২৪: ঘর্ষণকে চারভাগে ভাগ করা যায়!'
+  },
+  {
+    q: '২) চিত্র ১০.০৮-এ কোন অ্যাপোলো মহাকাশযানের ক্যাপসুল প্যারাসুট দিয়ে সমুদ্রে নামানো হয়েছে? (সংখ্যা লেখো)',
+    ans: 15,
+    hint: 'অ্যাপোলো ১৫!'
+  }
+], 'l3-solve', 'ঘর্ষণ যাচাই');
+
+// Quiz
+L.quiz(document.getElementById('quizBox3'), [
+  [
+    'প্যারাসুট নিয়ে বিমান থেকে লাফ দিলে কোন ঘর্ষণের কারণে ধীরে নিরাপদে নামা যায়?',
+    ['প্রবাহী ঘর্ষণ', 'আবর্ত ঘর্ষণ', 'স্থিতি ঘর্ষণ', 'মহাকর্ষ বল'],
+    'বাতাস একটি প্রবাহী (Fluid) পদার্থ — প্যারাসুটের বিশাল ক্ষেত্রফলের ওপর বাতাসের প্রবাহী ঘর্ষণ ঊর্ধ্বমুখী বাধা দিয়ে পতনের বেগ কমিয়ে নিরাপদ করে।',
+    'তরল বা বায়বীয় পদার্থের ভেতর যে ঘর্ষণ কাজ করে!'
+  ],
+  [
+    'যন্ত্রের ঘুরন্ত চাকায় সরাসরি ঘর্ষণের বদলে আবর্ত ঘর্ষণ তৈরি করতে কী ব্যবহার করা হয়?',
+    ['বল বিয়ারিং', 'খাঁজ কাটা রাবার', 'বালু', 'চুনাপাথর'],
+    'পৃষ্ঠা ২২৬ অনুযায়ী ঘুরন্ত চাকায় বল বিয়ারিং (ছোট স্টিলের বল) ব্যবহার করে সরাসরি ঘর্ষণকে আবর্ত ঘর্ষণে রূপান্তর করে ঘর্ষণ অনেক কমানো হয়।',
+    'ছোট ছোট স্টিলের বল বসানো যন্ত্রাংশ!'
+  ],
+  [
+    'গাড়ির টায়ারের গায়ে খাঁজ কাটা বা ঢেউ খেলানো থাকে কেন?',
+    ['রাস্তার সাথে ঘর্ষণ বাড়িয়ে পিছলে যাওয়া রোধ করতে', 'গাড়ির ওজন কমাতে', 'টায়ারকে মসৃণ করতে', 'বাতাস কমাতে'],
+    'খাঁজ কাটা থাকলে টায়ার রাস্তাকে জোরে আঁকড়ে ধরে এবং বৃষ্টির পানি খাঁজে ঢুকে গিয়ে ঘর্ষণ বাড়ায়, ফলে গাড়ি পিছলে যায় না।',
+    'মসৃণ চাকা বৃষ্টির রাস্তায় পিছলে যাবে — খাঁজ কাটলে ঘর্ষণ বাড়ে নাকি কমে?'
+  ]
+], 'l3-quiz', 'ঘর্ষণ কুইজ');
+
+document.getElementById('teachBtn3').addEventListener('click', () => {
+  L.win('l3-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('দারুণ! ঘর্ষণ বলের ৪ ধরন ও নিয়ন্ত্রণ কৌশল তোমার নখদর্পণে।');
+});
+</script>
+</body>
+</html>
