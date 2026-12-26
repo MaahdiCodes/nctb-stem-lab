@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: ভেক্টরের সাহায্যে ৫টি জ্যামিতিক প্রমাণ — উচ্চতর গণিত অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+    border: 1.5px solid #d8b4fe; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #581c87; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #d8b4fe; background: #fff; color: #6b21a8;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #f3e8ff; color: #581c87; border-color: #9333ea; }
+
+  .pr-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+  .pbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #faf5ff; color: #7e22ce; border-color: #9333ea; }
+
+  .pr-panel {
+    background: #fff; border: 1.5px solid #e9d5ff; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #d8b4fe; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #7e22ce; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #e9d5ff; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🏛️</div>
+      <div class="coach-txt">
+        <b>এক পৃষ্ঠার জ্যামিতি প্রমাণ—ভেক্টরে মাত্র ৪ লাইনে!</b> সর্বসমতা আর অঙ্কন ছাড়াই ভেক্টর দিয়ে ত্রিভুজের মধ্যবিন্দু সংযোজক, সামান্তরিকের কর্ণ সমদ্বিখণ্ডন, চতুর্ভুজের মধ্যবিন্দুর সামান্তরিক এবং ট্রাপিজিয়ামের দুটি বিখ্যাত উপপাদ্য—সব ৫টিই আজ ধীরগতির অ্যানিমেশনে দেখব!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি ট্রাপিজিয়ামের দুটি সমান্তরাল বাহু <span class="m">AD</span> ও <span class="m">BC</span>। অসমান্তরাল বাহুদ্বয়ের মধ্যবিন্দুর সংযোজক <span class="m">PQ</span> হয় <b><span class="m">½(BC + AD)</span></b> (যোগফলের অর্ধেক)। তাহলে ট্রাপিজিয়ামের <b>কর্ণদ্বয়ের মধ্যবিন্দুর</b> সংযোজক <span class="m">MN</span> কী হবে? (অনু. ১২ নং ১০)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">সমান্তরাল বাহুদ্বয়ের বিয়োগফলের অর্ধেক: ½(BC − AD)!</button>
+        <button class="pred-btn" data-ok="0">যোগফলের অর্ধেক ½(BC + AD)</button>
+        <button class="pred-btn" data-ok="0">সমান্তরাল বাহুদ্বয়ের গুণফল</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Animated 5-Theorem Vector Proof Theater -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ৫টি জ্যামিতিক উপপাদ্যের ভেক্টর প্রমাণ থিয়েটার</h2>
+    <div id="mission3"></div>
+
+    <div class="pr-bar" id="prBar">
+      <button class="pbtn on" data-k="mid">১. ত্রিভুজ মধ্যবিন্দু (DE = ½BC)</button>
+      <button class="pbtn" data-k="diag">২. সামান্তরিক কর্ণ সমদ্বিখণ্ডন (উদা. ৪)</button>
+      <button class="pbtn" data-k="quad">৩. চতুর্ভুজ মধ্যবিন্দু = সামান্তরিক (উদা. ৫)</button>
+      <button class="pbtn" data-k="trap1">৪. ট্রাপিজিয়াম বাহু-মধ্যবিন্দু ½(BC+AD)</button>
+      <button class="pbtn" data-k="trap2">৫. ট্রাপিজিয়াম কর্ণ-মধ্যবিন্দু ½(BC−AD)</button>
+    </div>
+
+    <div class="pr-bar">
+      <button class="btn" id="playPr" type="button">▶ প্রমাণ অ্যানিমেশন চালাও</button>
+      <button class="pbtn" id="slowPr" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="prSvg" viewBox="0 0 640 275" width="100%" aria-label="ভেক্টর জ্যামিতিক প্রমাণ থিয়েটার">
+        <rect x="0" y="0" width="640" height="275" rx="16" fill="#faf5ff"/>
+        <g id="prLayer"></g>
+        <g id="prFx"></g>
+      </svg>
+    </div>
+
+    <div class="pr-panel" id="prPanel"></div>
+  </section>
+
+  <!-- 3. 5-Proof Cheat Sheet, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 বোর্ড পরীক্ষার ৫টি নিশ্চিত ভেক্টর প্রমাণের মূল লাইন</h2>
+    <div class="card">
+      <p><b>১. ত্রিভুজের দুই বাহুর মধ্যবিন্দু (উদা. ৩):</b> <span class="m">DE⃗ = DA⃗ + AE⃗ = ½BA⃗ + ½AC⃗ = ½(BA⃗ + AC⃗) = <b>½BC⃗</b></span> ⇒ <span class="m">DE ∥ BC</span> ও <span class="m">DE = ½BC</span>!</p>
+      <p><b>২. সামান্তরিকের কর্ণ (উদা. ৪):</b> <span class="m">AD⃗ = BC⃗ ⇒ a + d = b + c ⇒ a − c = b − d</span>। কিন্তু <span class="m">AC</span> ও <span class="m">BD</span> অসমান্তরাল ⇒ <span class="m">a − c = 0, b − d = 0 ⇒ <b>|a|=|c|, |b|=|d|</b></span>!</p>
+      <p><b>৩. যেকোনো চতুর্ভুজের মধ্যবিন্দু (উদা. ৫):</b> <span class="m">PQ⃗ = ½(a + b)</span> এবং <span class="m">a + b + c + d = 0 ⇒ a + b = −(c + d) ⇒ PQ⃗ = −½(c + d) = −RS⃗ = <b>SR⃗</b></span>!</p>
+      <p><b>৪. ট্রাপিজিয়াম বাহু-মধ্যবিন্দু (অনু. ১২ নং ৯):</b> দুই লুপ যোগ করো: <span class="m">PQ⃗ = PA⃗ + AD⃗ + DQ⃗</span> ও <span class="m">PQ⃗ = PB⃗ + BC⃗ + CQ⃗</span> ⇒ <span class="m">2PQ⃗ = BC⃗ + AD⃗ ⇒ <b>PQ⃗ = ½(BC⃗ + AD⃗)</b></span>!</p>
+      <p><b>৫. ট্রাপিজিয়াম কর্ণ-মধ্যবিন্দু (অনু. ১২ নং ১০):</b> <span class="m">MN⃗ = ½(BC⃗ − AD⃗)</span> (ভেতরের দুটি ত্রিভুজ লুপ যোগ করে!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ভেক্টর-প্রমাণ মন্ত্র:</b><br>
+      <i>"মধ্যবিন্দু দেখলেই <b>অর্ধেক ভেক্টর</b> টানো (<span class="m">½</span>),<br>
+      <b>সামান্তরিক কর্ণে</b> অসমান্তরাল <b>শূন্য-শর্ত</b> আনো!<br>
+      ট্রাপিজিয়ামে <b>বাহু-মধ্যবিন্দুতে যোগ (+)</b>, আর <b>কর্ণ-মধ্যবিন্দুতে বিয়োগ (−)</b> জানো!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রমাণ টিপস ১</div>
+        <div class="f-q">PQ⃗ = SR⃗ প্রমাণ করলেই কেন PQRS সামান্তরিক হয়?</div>
+        <div class="f-a">কারণ <span class="m">PQ⃗ = SR⃗</span> একসাথে দুটি কথা বলে: (১) দৈর্ঘ্য সমান <span class="m">PQ = SR</span>, এবং (২) তারা সমান্তরাল <span class="m">PQ ∥ SR</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রমাণ টিপস ২</div>
+        <div class="f-q">যেকোনো চতুর্ভুজে AB⃗ + BC⃗ + CD⃗ + DA⃗ = কত?</div>
+        <div class="f-a"><b>শূন্য ভেক্টর <span class="m">0</span></b>! (কারণ <span class="m">AC⃗ + CA⃗ = 0</span> — উদা. ৫-এর ঠিক মাঝের লাইন!)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রমাণ টিপস ৩</div>
+        <div class="f-q">AD⃗ + BE⃗ + CF⃗ = 0 (তিন মধ্যমা) কীভাবে ২ লাইনে প্রমাণ? (নমুনা ৬খ)</div>
+        <div class="f-a"><span class="m">2(AD⃗+BE⃗+CF⃗) = (AB⃗+AC⃗)+(BA⃗+BC⃗)+(CA⃗+CB⃗) = 0 + 0 + 0 = 0 ⇒ AD⃗+BE⃗+CF⃗ = 0</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: জ্যামিতিক প্রমাণের সাথে মূল ভেক্টর সমীকরণ মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">প্রতিটি জ্যামিতিক উপপাদ্যের সাথে তার চূড়ান্ত ভেক্টর সমীকরণটি মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (জ্যামিতিক প্রমাণের সংখ্যাগত প্রয়োগ)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভ্যারিগননের উপপাদ্য (Varignon's Theorem)!</summary>
+      <div class="bridge-body">
+        <p>উদাহরণ ৫-এ তুমি যেটি প্রমাণ করলে—"যেকোনো চতুর্ভুজের (এমনকি অবতল বা ত্রিমাত্রিক বাঁকানো চতুর্ভুজেরও!) বাহুগুলোর মধ্যবিন্দু যোগ করলে সবসময় একটি সামান্তরিক হয়"—এটি গণিতের ইতিহাসে বিখ্যাত <b>ভ্যারিগননের উপপাদ্য (১৭৩১)</b>! ভেক্টরের সাহায্যে এটি 3D স্থানেও একই ৪ লাইনে প্রমাণ হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ২ লাইনে বুঝিয়ে দাও: ট্রাপিজিয়ামের সমান্তরাল বাহুদ্বয়ের দৈর্ঘ্য <span class="m">14</span> সেমি ও <span class="m">8</span> সেমি হলে অসমান্তরাল বাহুর মধ্যবিন্দুর সংযোজক <span class="m">11</span> সেমি আর কর্ণের মধ্যবিন্দুর সংযোজক <span class="m">3</span> সেমি কেন হয়?</p>
+      <textarea id="teachTxt" placeholder="যেমন: বাহু-মধ্যবিন্দুর সংযোজক PQ = ½(14 + 8) = 11 সেমি (যোগফলের অর্ধেক), আর কর্ণ-মধ্যবিন্দুর সংযোজক MN = ½(14 − 8) = 3 সেমি (বিয়োগফলের অর্ধেক)..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'ভেক্টরের সাহায্যে ৫টি জ্যামিতিক প্রমাণ',
+  tag: 'উচ্চতর গণিত ১২',
+  color: '#9333ea',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> বাহু-মধ্যবিন্দুতে <b>যোগফলের অর্ধেক <span class="m">½(BC + AD)</span></b>, আর কর্ণ-মধ্যবিন্দুতে <b>বিয়োগফলের অর্ধেক <span class="m">½(BC − AD)</span></b>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> ট্রাপিজিয়ামের কর্ণের মধ্যবিন্দুদ্বয়ের সংযোজক = <b><span class="m">½(BC − AD)</span></b> (বিয়োগফলের অর্ধেক)!';
+    }
+  });
+});
+
+/* 2. 5-Theorem Vector Proof Theater */
+const miss3 = L.mission('#mission3', [
+  { id: 'mid',   text: 'ত্রিভুজ মধ্যবিন্দু প্রমাণ (DE = ½BC) পর্যবেক্ষণ করো' },
+  { id: 'diag',  text: 'সামান্তরিক কর্ণ সমদ্বিখণ্ডন বা চতুর্ভুজ মধ্যবিন্দু প্রমাণ দেখো' },
+  { id: 'trap',  text: 'ট্রাপিজিয়ামের যেকোনো একটি উপপাদ্য (৪ বা ৫) পর্যবেক্ষণ করো' }
+], 'l3-mission', 'ভেক্টর প্রমাণ থিয়েটার');
+
+const PROOFS = {
+  mid: {
+    title: '১. ত্রিভুজের দুই বাহুর মধ্যবিন্দু সংযোজক (উদা. ৩)',
+    draw: (st) => {
+      const A=[165,45], B=[65,225], C=[265,225], D=[115,135], E=[215,135];
+      let g = `<polygon points="${A} ${B} ${C}" fill="rgba(147,51,234,0.08)" stroke="#64748b" stroke-width="2.2"/>`;
+      if (st >= 1) g += `<line x1="${D[0]}" y1="${D[1]}" x2="${E[0]}" y2="${E[1]}" stroke="#9333ea" stroke-width="4"/>`;
+      if (st >= 2) g += `<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#16a34a" stroke-width="4.5"/>`;
+      g += `<text x="${A[0]}" y="${A[1]-10}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">A</text>`;
+      g += `<text x="${B[0]-12}" y="${B[1]+8}" font-size="13" font-weight="700" fill="#0f172a">B</text>`;
+      g += `<text x="${C[0]+8}" y="${C[1]+8}" font-size="13" font-weight="700" fill="#0f172a">C</text>`;
+      g += `<circle cx="${D[0]}" cy="${D[1]}" r="5" fill="#9333ea"/><text x="${D[0]-16}" y="${D[1]}" font-size="13" font-weight="700" fill="#7e22ce">D</text>`;
+      g += `<circle cx="${E[0]}" cy="${E[1]}" r="5" fill="#9333ea"/><text x="${E[0]+10}" y="${E[1]}" font-size="13" font-weight="700" fill="#7e22ce">E</text>`;
+      return g;
+    },
+    lines: [
+      'D ও E যথাক্রমে AB ও AC-এর মধ্যবিন্দু।',
+      'ΔADE-এ ত্রিভুজবিধি: DE⃗ = DA⃗ + AE⃗ = ½BA⃗ + ½AC⃗',
+      'বণ্টনবিধিতে: DE⃗ = ½(BA⃗ + AC⃗) = ½BC⃗ ✅ (তাই DE ∥ BC ও DE = ½BC!)'
+    ],
+    goal: 'mid'
+  },
+  diag: {
+    title: '২. সামান্তরিকের কর্ণদ্বয় পরস্পরকে সমদ্বিখণ্ডিত করে (উদা. ৪)',
+    draw: (st) => {
+      const A=[60,220], B=[210,220], C=[265,65], D=[115,65], O=[162.5,142.5];
+      let g = `<polygon points="${A} ${B} ${C} ${D}" fill="rgba(147,51,234,0.08)" stroke="#64748b" stroke-width="2.2"/>`;
+      if (st >= 1) g += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#9333ea" stroke-width="3"/><line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#0284c7" stroke-width="3"/>`;
+      if (st >= 2) g += `<circle cx="${O[0]}" cy="${O[1]}" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="2"/>`;
+      g += `<text x="${A[0]-12}" y="${A[1]+8}" font-size="13" font-weight="700">A</text><text x="${B[0]+8}" y="${B[1]+8}" font-size="13" font-weight="700">B</text><text x="${C[0]+8}" y="${C[1]-4}" font-size="13" font-weight="700">C</text><text x="${D[0]-14}" y="${D[1]-4}" font-size="13" font-weight="700">D</text><text x="${O[0]+10}" y="${O[1]+4}" font-size="13" font-weight="700" fill="#166534">O</text>`;
+      return g;
+    },
+    lines: [
+      'ধরি AO⃗ = a, BO⃗ = b, OC⃗ = c, OD⃗ = d।',
+      'AD⃗ = BC⃗ ⇒ a + d = b + c ⇒ a − c = b − d।',
+      'AC ও BD অসমান্তরাল ⇒ a − c = 0 ও b − d = 0 ⇒ |a|=|c|, |b|=|d| ✅!'
+    ],
+    goal: 'diag'
+  },
+  quad: {
+    title: '৩. চতুর্ভুজের মধ্যবিন্দু সংযোজক = সামান্তরিক (উদা. ৫)',
+    draw: (st) => {
+      const A=[60,210], B=[235,230], C=[265,65], D=[95,45];
+      const P=[(A[0]+B[0])/2,(A[1]+B[1])/2], Q=[(B[0]+C[0])/2,(B[1]+C[1])/2], R=[(C[0]+D[0])/2,(C[1]+D[1])/2], S=[(D[0]+A[0])/2,(D[1]+A[1])/2];
+      let g = `<polygon points="${A} ${B} ${C} ${D}" fill="rgba(148,163,184,0.08)" stroke="#64748b" stroke-width="2"/>`;
+      if (st >= 1) g += `<polygon points="${P} ${Q} ${R} ${S}" fill="rgba(147,51,234,0.18)" stroke="#9333ea" stroke-width="3.2"/>`;
+      if (st >= 2) g += `<line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="#16a34a" stroke-width="4"/><line x1="${S[0]}" y1="${S[1]}" x2="${R[0]}" y2="${R[1]}" stroke="#16a34a" stroke-width="4"/>`;
+      g += `<text x="${P[0]}" y="${P[1]+16}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7e22ce">P</text><text x="${Q[0]+12}" y="${Q[1]}" font-size="12.5" font-weight="700" fill="#7e22ce">Q</text><text x="${R[0]}" y="${R[1]-8}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7e22ce">R</text><text x="${S[0]-14}" y="${S[1]}" font-size="12.5" font-weight="700" fill="#7e22ce">S</text>`;
+      return g;
+    },
+    lines: [
+      'ধরি AB⃗=a, BC⃗=b, CD⃗=c, DA⃗=d; বদ্ধ লুপে a+b+c+d = 0।',
+      'PQ⃗ = ½(a + b) এবং RS⃗ = ½(c + d)।',
+      'যেহেতু a+b = −(c+d), তাই PQ⃗ = −RS⃗ = SR⃗ ⇒ PQRS সামান্তরিক ✅!'
+    ],
+    goal: 'diag'
+  },
+  trap1: {
+    title: '৪. ট্রাপিজিয়ামের অসমান্তরাল বাহুর মধ্যবিন্দু (অনু. ১২ নং ৯)',
+    draw: (st) => {
+      const A=[105,65], D=[215,65], B=[55,220], C=[275,220];
+      const P=[(A[0]+B[0])/2,(A[1]+B[1])/2], Q=[(C[0]+D[0])/2,(C[1]+D[1])/2];
+      let g = `<polygon points="${A} ${D} ${C} ${B}" fill="rgba(147,51,234,0.08)" stroke="#64748b" stroke-width="2.2"/>`;
+      if (st >= 1) g += `<line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="#9333ea" stroke-width="4"/>`;
+      if (st >= 2) g += `<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#16a34a" stroke-width="3.5"/><line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#16a34a" stroke-width="3.5"/>`;
+      g += `<text x="${A[0]-12}" y="${A[1]-4}" font-size="13" font-weight="700">A</text><text x="${D[0]+8}" y="${D[1]-4}" font-size="13" font-weight="700">D</text><text x="${B[0]-14}" y="${B[1]+8}" font-size="13" font-weight="700">B</text><text x="${C[0]+8}" y="${C[1]+8}" font-size="13" font-weight="700">C</text>`;
+      g += `<text x="${P[0]-16}" y="${P[1]+4}" font-size="13" font-weight="700" fill="#7e22ce">P</text><text x="${Q[0]+10}" y="${Q[1]+4}" font-size="13" font-weight="700" fill="#7e22ce">Q</text>`;
+      return g;
+    },
+    lines: [
+      'P ও Q অসমান্তরাল AB ও DC-এর মধ্যবিন্দু (AD ∥ BC)।',
+      'PQ⃗ = PA⃗+AD⃗+DQ⃗ এবং PQ⃗ = PB⃗+BC⃗+CQ⃗ যোগ করে (PA⃗+PB⃗=0, DQ⃗+CQ⃗=0):',
+      '2PQ⃗ = BC⃗ + AD⃗ ⇒ PQ⃗ = ½(BC⃗ + AD⃗) ✅ (যোগফলের অর্ধেক!)'
+    ],
+    goal: 'trap'
+  },
+  trap2: {
+    title: '৫. ট্রাপিজিয়ামের কর্ণদ্বয়ের মধ্যবিন্দু (অনু. ১২ নং ১০)',
+    draw: (st) => {
+      const A=[105,65], D=[215,65], B=[55,220], C=[275,220];
+      const M=[(A[0]+C[0])/2,(A[1]+C[1])/2], N=[(B[0]+D[0])/2,(B[1]+D[1])/2];
+      let g = `<polygon points="${A} ${D} ${C} ${B}" fill="rgba(147,51,234,0.08)" stroke="#64748b" stroke-width="2.2"/>`;
+      g += `<line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.8"/>`;
+      g += `<line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.8"/>`;
+      if (st >= 1) g += `<line x1="${M[0]}" y1="${M[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#dc2626" stroke-width="4.5"/>`;
+      if (st >= 2) g += `<circle cx="${M[0]}" cy="${M[1]}" r="5" fill="#dc2626"/><circle cx="${N[0]}" cy="${N[1]}" r="5" fill="#dc2626"/>`;
+      g += `<text x="${A[0]-12}" y="${A[1]-4}" font-size="13" font-weight="700">A</text><text x="${D[0]+8}" y="${D[1]-4}" font-size="13" font-weight="700">D</text><text x="${B[0]-14}" y="${B[1]+8}" font-size="13" font-weight="700">B</text><text x="${C[0]+8}" y="${C[1]+8}" font-size="13" font-weight="700">C</text>`;
+      g += `<text x="${M[0]+8}" y="${M[1]-6}" font-size="13" font-weight="700" fill="#dc2626">M</text><text x="${N[0]-18}" y="${N[1]-6}" font-size="13" font-weight="700" fill="#dc2626">N</text>`;
+      return g;
+    },
+    lines: [
+      'M ও N যথাক্রমে কর্ণ AC ও BD-এর মধ্যবিন্দু।',
+      'MN⃗ = ½(BC⃗ − AD⃗) ⇒ দুই লুপ (MA⃗+AD⃗+DN⃗ এবং MC⃗+CB⃗+BN⃗) যোগে:',
+      'MN ∥ BC ∥ AD এবং MN = ½(BC − AD) ✅ (বিয়োগফলের অর্ধেক!)'
+    ],
+    goal: 'trap'
+  }
+};
+
+let curPr = 'mid', prStep = 2, isSlow = false;
+const choreo = M.choreo(() => isSlow);
+const prLayer = document.getElementById('prLayer');
+const prFx = document.getElementById('prFx');
+const prPanel = document.getElementById('prPanel');
+
+function renderProof() {
+  const p = PROOFS[curPr];
+  let right = `<rect x="310" y="18" width="310" height="238" rx="16" fill="#fff" stroke="#e9d5ff" stroke-width="1.8"/>`;
+  right += `<text x="465" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6b21a8" font-family="'Hind Siliguri',sans-serif">${p.title}</text>`;
+  p.lines.forEach((ln, i) => {
+    const show = i <= prStep;
+    const y = 84 + i * 56;
+    right += `<rect x="326" y="${y-22}" width="278" height="44" rx="11" fill="${show ? (i===2?'#f0fdf4':'#faf5ff') : '#f8fafc'}" stroke="${show ? (i===2?'#16a34a':'#d8b4fe') : '#e2e8f0'}"/>`;
+    right += `<text x="338" y="${y+4}" font-size="12.2" font-weight="700" fill="${show ? '#0f172a' : '#cbd5e1'}" font-family="Fredoka,'Hind Siliguri',sans-serif">${i+1}. ${ln.slice(0, 42)}</text>`;
+  });
+  prLayer.innerHTML = p.draw(prStep) + right;
+  prPanel.innerHTML = p.lines.map((ln, i) => `${i <= prStep ? '✅' : '⏳'} <b>ধাপ ${L.BN(i+1)}:</b> ${ln}`).join('<br>');
+  if (prStep === 2) {
+    M.spark(prFx, 165, 140, '#16a34a');
+    miss3.hit(p.goal);
+  }
+}
+
+function playProof() {
+  choreo.clear();
+  prStep = 0; renderProof();
+  choreo.at(900, () => { prStep = 1; L.pop(); renderProof(); });
+  choreo.at(1800, () => { prStep = 2; L.good(); renderProof(); });
+}
+
+document.querySelectorAll('#prBar .pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    choreo.clear();
+    document.querySelectorAll('#prBar .pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curPr = btn.dataset.k;
+    prStep = 2;
+    L.pop();
+    renderProof();
+  });
+});
+document.getElementById('playPr').addEventListener('click', playProof);
+document.getElementById('slowPr').addEventListener('click', (e) => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+renderProof();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['ত্রিভুজের দুই বাহুর মধ্যবিন্দু সংযোজক DE', 'DE⃗ = ½ BC⃗'],
+  ['ট্রাপিজিয়ামের অসমান্তরাল বাহুর মধ্যবিন্দু PQ', 'PQ⃗ = ½(BC⃗ + AD⃗)'],
+  ['ট্রাপিজিয়ামের কর্ণদ্বয়ের মধ্যবিন্দু MN', 'MN⃗ = ½(BC⃗ − AD⃗)'],
+  ['চতুর্ভুজের ৪ বাহুর মধ্যবিন্দু PQRS', 'PQ⃗ = SR⃗ (সামান্তরিক!)'],
+  ['ত্রিভুজের তিনটি মধ্যমা AD, BE, CF', 'AD⃗ + BE⃗ + CF⃗ = 0']
+], 'l3-match', 'জ্যামিতিক প্রমাণ ম্যাচিং');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। ΔABC-এ BC = 16 সেমি এবং D, E যথাক্রমে AB ও AC-এর মধ্যবিন্দু হলে DE এর দৈর্ঘ্য কত সেমি?',
+    ans: 8,
+    hint: 'DE = ½ BC!',
+    exp: 'DE = ½ × 16 = 8 সেমি!'
+  },
+  {
+    q: '২। একটি ট্রাপিজিয়ামের সমান্তরাল বাহুদ্বয় 14 সেমি ও 8 সেমি। অসমান্তরাল বাহুর মধ্যবিন্দুদ্বয়ের সংযোজক PQ কত সেমি?',
+    ans: 11,
+    hint: 'PQ = ½(14 + 8)!',
+    exp: '½ × 22 = 11 সেমি!'
+  },
+  {
+    q: '৩। ওপরের একই ট্রাপিজিয়ামের (14 সেমি ও 8 সেমি) কর্ণদ্বয়ের মধ্যবিন্দুর সংযোজক MN কত সেমি?',
+    ans: 3,
+    hint: 'MN = ½(14 − 8)!',
+    exp: '½ × 6 = 3 সেমি!'
+  },
+  {
+    q: '৪। একটি চতুর্ভুজের দুই কর্ণ 12 সেমি ও 10 সেমি হলে, চার বাহুর মধ্যবিন্দু যোগে গঠিত সামান্তরিকের পরিসীমা কত সেমি?',
+    ans: 22,
+    hint: 'সামান্তরিকের বাহুগুলো কর্ণদ্বয়ের অর্ধেক (6 ও 5 সেমি) ⇒ পরিসীমা 2(6 + 5) = 12 + 10!',
+    exp: '12 + 10 = 22 সেমি!'
+  }
+], 'solve', 'ভেক্টর উপপাদ্য প্রয়োগ');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'ট্রাপিজিয়াম ABCD (AD ∥ BC)-এ AB ও DC-এর মধ্যবিন্দু P ও Q হলে PQ⃗ সমান কোনটি? (নমুনা MCQ ৪, পৃ. ২৮৬)',
+    ['½(BC⃗ + AD⃗)', '½(AD⃗ − BC⃗)', 'AD⃗ − BC⃗', 'BC⃗ + AD⃗'],
+    'অসমান্তরাল বাহুর মধ্যবিন্দুর সংযোজক সমান্তরাল বাহুদ্বয়ের যোগফলের অর্ধেক: ½(BC⃗ + AD⃗)।',
+    'বাহু-মধ্যবিন্দুতে যোগ (+), কর্ণ-মধ্যবিন্দুতে বিয়োগ (−)!'
+  ],
+  [
+    'যেকোনো চতুর্ভুজের সন্নিহিত বাহুগুলোর মধ্যবিন্দু যোগ করলে সবসময় কী তৈরি হয়? (উদা. ৫)',
+    ['একটি সামান্তরিক', 'সবসময় বর্গক্ষেত্র', 'সবসময় রম্বস', 'ট্রাপিজিয়াম'],
+    'ভেক্টর প্রমাণে PQ⃗ = SR⃗ ও QR⃗ = PS⃗ ⇒ সর্বদা একটি সামান্তরিক!',
+    'পাঠ্যবই উদাহরণ ৫ (পৃ. ২৮৩–২৮৪) মনে করো!'
+  ],
+  [
+    'ΔABC-এর AB ও AC-এর মধ্যবিন্দু D ও E হলে AD⃗ + DE⃗ কার সমান? (নমুনা সৃজনশীল ৫ক)',
+    ['½ AC⃗', 'AC⃗', 'BC⃗', '2 AC⃗'],
+    'ত্রিভুজবিধিতে AD⃗ + DE⃗ = AE⃗; যেহেতু E হলো AC-এর মধ্যবিন্দু, তাই AE⃗ = ½ AC⃗!',
+    'AD⃗ + DE⃗ = AE⃗, আর E হলো AC-এর মধ্যবিন্দু!'
+  ],
+  [
+    'ত্রিভুজের এক বাহুর মধ্যবিন্দু থেকে অপর বাহুর সমান্তরাল রেখা টানলে তা তৃতীয় বাহুকে কোথায় ছেদ করে? (অনু. ১২ নং ৭)',
+    ['মধ্যবিন্দুতে', 'এক-তৃতীয়াংশে', 'শীর্ষবিন্দুতে', 'বাইরে'],
+    'ভেক্টর উপপাদ্য (অনু. ১২ নং ৭ ও নমুনা ৬গ): তৃতীয় বাহুর ঠিক মধ্যবিন্দুগামী হয়!',
+    'অনুশীলনী ১২ নং ৭-এর বিবৃতিটি মনে করো!'
+  ]
+], 'quiz', 'জ্যামিতিক প্রমাণ কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! ট্রাপিজিয়ামের দুটি উপপাদ্য আর কখনো গোলাবে না।';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: স্কেলার, ভেক্টর ও যোগ-বিয়োগ বিধি — উচ্চতর গণিত অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+    border: 1.5px solid #d8b4fe; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #581c87; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #d8b4fe; background: #fff; color: #6b21a8;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #f3e8ff; color: #581c87; border-color: #9333ea; }
+
+  .mbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .mbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13.5px 'Hind Siliguri', sans-serif; padding: 7px 12px; border-radius: 10px; cursor: pointer;
+  }
+  .mbtn.on, .mbtn.on:hover:not(:disabled) { background: #faf5ff; color: #7e22ce; border-color: #9333ea; }
+
+  .sl-box { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 14px; padding: 10px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #6b21a8; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #9333ea; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #d8b4fe; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #7e22ce; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #e9d5ff; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧭</div>
+      <div class="coach-txt">
+        <b>৪ মিটার আর ৫ মিটার হাঁটলে কি সবসময় ৯ মিটার হয়?</b> না! আগে ৪ মিটার পূর্বে গিয়ে তারপর ৫ মিটার উত্তরে গেলে তোমার সরণ হবে মাত্র <span class="m">√(4²+5²) ≈ 6.4</span> মিটার! যেখানে <b>মান + দিক</b> দুটোই জরুরি—তাই হলো <b>ভেক্টর রাশি</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>অনুশীলনী ১২ নং ৩ (পৃ. ২৮৪): যেকোনো ত্রিভুজ <span class="m">ΔABC</span>-এর তিনটি বাহু একই ক্রমে চক্রাকারে যোগ করলে <b><span class="m">AB⃗ + BC⃗ + CA⃗</span></b> সমান কী হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">শূন্য ভেক্টর 0! (কারণ A থেকে শুরু করে ঘুরে আবার A-তেই ফিরে এলে সরণ শূন্য!)</button>
+        <button class="pred-btn" data-ok="0">2 AC⃗</button>
+        <button class="pred-btn" data-ok="0">AC⃗</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Tip-to-Tail Vector Adder & Subtractor Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: জীবন্ত ভেক্টর যোগ (<span class="m">u+v</span>), বিয়োগ (<span class="m">u−v</span>) ও শূন্য লুপ</h2>
+    <div id="mission1"></div>
+
+    <div class="mbar" id="mbar">
+      <button class="mbtn on" data-m="tri">🔺 ত্রিভুজ যোগবিধি (AB⃗ + BC⃗ = AC⃗)</button>
+      <button class="mbtn" data-m="para">🔷 সামান্তরিক বিধি (u + v)</button>
+      <button class="mbtn" data-m="sub">➖ বিয়োগবিধি (AB⃗ − AC⃗ = CB⃗)</button>
+      <button class="mbtn" data-m="loop">⭕ বদ্ধ ত্রিভুজ লুপ (= 0!)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>ভেক্টর v-এর কোণ ঘোরাও (20° থেকে 150°):</span><b id="vAngRead">60°</b></label>
+      <input id="vAngSl" type="range" min="20" max="150" step="5" value="60">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="vecSvg" viewBox="0 0 640 275" width="100%" aria-label="ভেক্টর যোগ ও বিয়োগ ল্যাব">
+        <defs>
+          <marker id="arrP" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9333ea"/></marker>
+          <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0284c7"/></marker>
+          <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#16a34a"/></marker>
+          <marker id="arrR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#dc2626"/></marker>
+        </defs>
+        <rect x="0" y="0" width="640" height="275" rx="16" fill="#faf5ff"/>
+        <g id="vecLayer"></g>
+        <g id="vecFx"></g>
+      </svg>
+    </div>
+
+    <p id="vecNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ভেক্টর সমতা, বিপরীত, শূন্য ও একক ভেক্টর</h2>
+    <div class="card">
+      <p>• <b>সমান ভেক্টর (<span class="m">u = v</span>):</b> ৩টি শর্ত — (ক) মান সমান <span class="m">|u| = |v|</span>, (খ) ধারক রেখা অভিন্ন বা সমান্তরাল, (গ) দিক একই!</p>
+      <p>• <b>বিপরীত ভেক্টর (<span class="m">v = −u</span>):</b> মান সমান, ধারক অভিন্ন/সমান্তরাল, কিন্তু দিক <b>বিপরীত</b>! (নমুনা ৭ঘ: <span class="m">BA⃗ = −AB⃗</span>)।</p>
+      <p>• <b>একক ভেক্টর (উদা. ১গ):</b> <span class="m">a ≠ 0</span> হলে <b><span class="m">â = (1/|a|) a</span></b> হলো <span class="m">a</span>-এর দিকে একক ভেক্টর (যার দৈর্ঘ্য <span class="m">|â| = 1</span>)! </p>
+      <p>• <b>বিয়োগবিধির শর্টকাট (পৃ. ২৭৫):</b> একই আদিবিন্দু <span class="m">A</span> থেকে দুটি ভেক্টর <span class="m">AB⃗</span> ও <span class="m">AC⃗</span> নিলে <b><span class="m">AB⃗ − AC⃗ = CB⃗</span></b> (২য়টির মাথা থেকে ১মটির মাথা!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ভেক্টর-যোগ-বিয়োগ মন্ত্র:</b><br>
+      <i>"<b>মাথায় লেজ</b> জুড়ে দাও—প্রথম লেজ থেকে শেষ মাথায় <b>যোগফল</b> (<span class="m">AB⃗+BC⃗=AC⃗</span>),<br>
+      ঘুরে <b>আবার শুরুতে</b> ফিরলে—বদ্ধ লুপের যোগফল <b>শূন্য</b> (<span class="m">0</span>) সফল!<br>
+      একই শুরুতে <b>বিয়োগ</b> মানে—<b>উল্টো মাথার</b> তীর (<span class="m">AB⃗ − AC⃗ = CB⃗</span>)!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">শূন্য ভেক্টর (0)-এর দিক কোন দিকে? (পৃ. ২৭৫)</div>
+        <div class="f-a">শূন্য ভেক্টরের দৈর্ঘ্য ০ এবং এর আদিবিন্দু ও প্রান্তবিন্দু একই বিন্দু (<span class="m">AA⃗</span>)—তাই এর <b>কোনো নির্দিষ্ট দিক নির্ণয় করা যায় না</b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">−(a + b) = −a − b কীভাবে প্রমাণ হয়? (অনু. ১২ নং ৫ক)</div>
+        <div class="f-a"><span class="m">(a + b) + (−a − b) = (a − a) + (b − b) = 0 + 0 = 0</span>! অতএব <span class="m">a + b</span>-এর বিপরীত ভেক্টরই হলো <span class="m">−a − b</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">দুটি সমান্তরাল ভেক্টরের যোগে সামান্তরিক বিধি প্রযোজ্য কি? (অনু. ১২ নং ১)</div>
+        <div class="f-a"><b>না!</b> সমান্তরাল ভেক্টর দিয়ে সামান্তরিক আঁকা যায় না, তবে ত্রিভুজবিধি (<span class="m">AB⃗ + BC⃗ = AC⃗</span>) ঠিকই প্রযোজ্য!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: স্কেলার রাশি নাকি ভেক্টর রাশি?</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">কোনটির শুধু মান আছে (স্কেলার) আর কোনটির মান + দিক দুটোই আছে (ভেক্টর)—ঝটপট আলাদা করো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (ভেক্টর মান ও যোগফল)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ৩ডি ভেক্টর (î, ĵ, k̂) ও পদার্থবিজ্ঞানের বল!</summary>
+      <div class="bridge-body">
+        <p>এই সমতলীয় ভেক্টরই একাদশ শ্রেণির পদার্থবিজ্ঞান (বল, বেগ, ত্বরণ, প্রক্ষেপক) এবং 3D গেম ইঞ্জিনের প্রাণ! সেখানে প্রতিটি ভেক্টরকে একক ভেক্টর <span class="m">î, ĵ, k̂</span>-এর মাধ্যমে <span class="m">a = aₓî + aᵧĵ + a_z k̂</span> আকারে লেখা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ২ লাইনে বুঝিয়ে দাও: একই আদিবিন্দু <span class="m">A</span> থেকে <span class="m">AB⃗ − AC⃗</span> কেন <span class="m">BC⃗</span> না হয়ে <b><span class="m">CB⃗</span></b> হয়?</p>
+      <textarea id="teachTxt" placeholder="যেমন: AB⃗ − AC⃗ = AB⃗ + (−AC⃗) = AB⃗ + CA⃗ = CA⃗ + AB⃗। ত্রিভুজবিধিতে C থেকে A হয়ে B-তে গেলে লব্ধি হয় CB⃗..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'স্কেলার, ভেক্টর ও যোগ-বিয়োগ বিধি',
+  tag: 'উচ্চতর গণিত ১২',
+  color: '#9333ea',
+  maxStars: 5,
+  next: 'lesson-02-scalar-mult-position.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox1');
+const predMsg = document.getElementById('predMsg1');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">AB⃗ + BC⃗ = AC⃗</span>, তার সাথে <span class="m">CA⃗ = −AC⃗</span> যোগ করলে <span class="m">AC⃗ − AC⃗ = 0</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>যাচাই করো:</b> <span class="m">(AB⃗ + BC⃗) + CA⃗ = AC⃗ + CA⃗ = AA⃗ = <b>0</b></span> (শূন্য ভেক্টর)!';
+    }
+  });
+});
+
+/* 2. Interactive Vector Lab */
+const miss1 = L.mission('#mission1', [
+  { id: 'para', text: 'সামান্তরিক বিধি খুলে কর্ণ u + v দেখো' },
+  { id: 'sub',  text: 'বিয়োগবিধি খুলে AB⃗ − AC⃗ = CB⃗ তীর দেখো' },
+  { id: 'loop', text: 'বদ্ধ ত্রিভুজ লুপ AB⃗ + BC⃗ + CA⃗ = 0 দেখো' }
+], 'l1-mission', 'ভেক্টর যোগ-বিয়োগ ল্যাব');
+
+let vMode = 'tri';
+const vAngSl = document.getElementById('vAngSl');
+const vAngRead = document.getElementById('vAngRead');
+const vecLayer = document.getElementById('vecLayer');
+const vecFx = document.getElementById('vecFx');
+const vecNote = document.getElementById('vecNote');
+
+function renderVec() {
+  const deg = Number(vAngSl.value);
+  const rad = deg * Math.PI / 180;
+  vAngRead.textContent = `${deg}°`;
+
+  const ax = 175, ay = 215;
+  const uLen = 170, vLen = 125;
+  const bx = ax + uLen, by = ay;
+  const vx = vLen * Math.cos(rad), vy = -vLen * Math.sin(rad);
+
+  let s = '';
+  if (vMode === 'tri') {
+    const cx = bx + vx, cy = by + vy;
+    s += `<line x1="${ax}" y1="${ay}" x2="${bx-6}" y2="${by}" stroke="#9333ea" stroke-width="4" marker-end="url(#arrP)"/>`;
+    s += `<line x1="${bx}" y1="${by}" x2="${(cx - vx*0.05).toFixed(1)}" y2="${(cy - vy*0.05).toFixed(1)}" stroke="#0284c7" stroke-width="4" marker-end="url(#arrB)"/>`;
+    s += `<line x1="${ax}" y1="${ay}" x2="${(cx - (cx-ax)*0.04).toFixed(1)}" y2="${(cy - (cy-ay)*0.04).toFixed(1)}" stroke="#16a34a" stroke-width="4.5" marker-end="url(#arrG)"/>`;
+    s += `<text x="${ax-14}" y="${ay+6}" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">A</text>`;
+    s += `<text x="${bx+10}" y="${by+6}" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">B</text>`;
+    s += `<text x="${cx+8}" y="${cy-8}" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">C</text>`;
+    s += `<text x="${(ax+bx)/2}" y="${ay+22}" text-anchor="middle" font-size="14" font-weight="700" fill="#9333ea" font-family="Fredoka,sans-serif">u = AB⃗</text>`;
+    s += `<text x="${(bx+cx)/2+16}" y="${(by+cy)/2}" font-size="14" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">v = BC⃗</text>`;
+    s += `<text x="${(ax+cx)/2-24}" y="${(ay+cy)/2-8}" font-size="15" font-weight="700" fill="#16a34a" font-family="Fredoka,sans-serif">u + v = AC⃗</text>`;
+    vecNote.innerHTML = `✅ <b>ত্রিভুজ যোগবিধি:</b> <span class="m">u</span>-এর মাথায় (B) <span class="m">v</span>-এর লেজ বসিয়ে A থেকে C-তে টানলেই <b><span class="m">u + v = AC⃗</span></b>!`;
+  } else if (vMode === 'para') {
+    const cx = ax + vx, cy = ay + vy;
+    const dx = bx + vx, dy = by + vy;
+    s += `<polygon points="${ax},${ay} ${bx},${by} ${dx.toFixed(1)},${dy.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}" fill="rgba(147,51,234,0.10)"/>`;
+    s += `<line x1="${bx}" y1="${by}" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}" stroke="#cbd5e1" stroke-dasharray="5 4" stroke-width="2"/>`;
+    s += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}" stroke="#cbd5e1" stroke-dasharray="5 4" stroke-width="2"/>`;
+    s += `<line x1="${ax}" y1="${ay}" x2="${bx-6}" y2="${by}" stroke="#9333ea" stroke-width="4" marker-end="url(#arrP)"/>`;
+    s += `<line x1="${ax}" y1="${ay}" x2="${(cx - vx*0.05).toFixed(1)}" y2="${(cy - vy*0.05).toFixed(1)}" stroke="#0284c7" stroke-width="4" marker-end="url(#arrB)"/>`;
+    s += `<line x1="${ax}" y1="${ay}" x2="${(dx - (dx-ax)*0.04).toFixed(1)}" y2="${(dy - (dy-ay)*0.04).toFixed(1)}" stroke="#16a34a" stroke-width="4.5" marker-end="url(#arrG)"/>`;
+    s += `<text x="${(ax+bx)/2}" y="${ay+22}" text-anchor="middle" font-size="14" font-weight="700" fill="#9333ea" font-family="Fredoka,sans-serif">u</text>`;
+    s += `<text x="${(ax+cx)/2-18}" y="${(ay+cy)/2}" font-size="14" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">v</text>`;
+    s += `<text x="${dx+10}" y="${dy}" font-size="15" font-weight="700" fill="#16a34a" font-family="Fredoka,sans-serif">কর্ণ = u + v</text>`;
+    vecNote.innerHTML = `✅ <b>সামান্তরিক বিধি:</b> একই বিন্দু থেকে <span class="m">u</span> ও <span class="m">v</span> আঁকলে সামান্তরিকের কর্ণটিই <b><span class="m">u + v</span></b>!`;
+    miss1.hit('para');
+  } else if (vMode === 'sub') {
+    const cx = ax + vx, cy = ay + vy;
+    s += `<line x1="${ax}" y1="${ay}" x2="${bx-6}" y2="${by}" stroke="#9333ea" stroke-width="4" marker-end="url(#arrP)"/>`;
+    s += `<line x1="${ax}" y1="${ay}" x2="${(cx - vx*0.05).toFixed(1)}" y2="${(cy - vy*0.05).toFixed(1)}" stroke="#0284c7" stroke-width="4" marker-end="url(#arrB)"/>`;
+    s += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(bx - (bx-cx)*0.05).toFixed(1)}" y2="${(by - (by-cy)*0.05).toFixed(1)}" stroke="#dc2626" stroke-width="4.5" marker-end="url(#arrR)"/>`;
+    s += `<text x="${ax-14}" y="${ay+6}" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">A</text>`;
+    s += `<text x="${bx+10}" y="${by+6}" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">B</text>`;
+    s += `<text x="${cx-6}" y="${cy-10}" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">C</text>`;
+    s += `<text x="${(cx+bx)/2+14}" y="${(cy+by)/2-4}" font-size="15" font-weight="700" fill="#dc2626" font-family="Fredoka,sans-serif">u − v = CB⃗</text>`;
+    vecNote.innerHTML = `✅ <b>বিয়োগবিধি (পৃ. ২৭৫):</b> <span class="m">AB⃗ − AC⃗ = CB⃗</span> — লাল তীরটি <b>C (২য়টির মাথা) থেকে B (১মটির মাথা)</b>-এর দিকে যাচ্ছে!`;
+    miss1.hit('sub');
+  } else {
+    const cx = bx + vx, cy = by + vy;
+    s += `<line x1="${ax}" y1="${ay}" x2="${bx-6}" y2="${by}" stroke="#9333ea" stroke-width="4" marker-end="url(#arrP)"/>`;
+    s += `<line x1="${bx}" y1="${by}" x2="${(cx - vx*0.05).toFixed(1)}" y2="${(cy - vy*0.05).toFixed(1)}" stroke="#0284c7" stroke-width="4" marker-end="url(#arrB)"/>`;
+    s += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(ax + (cx-ax)*0.05).toFixed(1)}" y2="${(ay + (cy-ay)*0.05).toFixed(1)}" stroke="#dc2626" stroke-width="4" marker-end="url(#arrR)"/>`;
+    s += `<rect x="400" y="30" width="215" height="60" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>`;
+    s += `<text x="507" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#166534" font-family="Fredoka,sans-serif">AB⃗ + BC⃗ + CA⃗ = 0</text>`;
+    s += `<text x="507" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d" font-family="'Hind Siliguri',sans-serif">বদ্ধ চক্র = শূন্য ভেক্টর!</text>`;
+    vecNote.innerHTML = `⭐ <b>অনুসিদ্ধান্ত ১ (পৃ. ২৭৭):</b> ত্রিভুজের তিনটি বাহু একই ক্রমে চক্রাকারে যোগ করলে ফলাফল সর্বদা <b>শূন্য ভেক্টর 0</b>!`;
+    miss1.hit('loop');
+  }
+  vecLayer.innerHTML = s;
+}
+
+document.querySelectorAll('#mbar .mbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#mbar .mbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    vMode = btn.dataset.m;
+    L.pop();
+    renderVec();
+    M.spark(vecFx, 320, 140, '#9333ea');
+  });
+});
+vAngSl.addEventListener('input', renderVec);
+renderVec();
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'sc',  title: '📏 স্কেলার রাশি (শুধু মান)' },
+    { id: 'vec', title: '➡️ ভেক্টর রাশি (মান + দিক)' }
+  ],
+  items: [
+    { text: 'ভর (Mass)', bucket: 'sc' },
+    { text: 'সরণ (Displacement)', bucket: 'vec' },
+    { text: 'তাপমাত্রা (Temperature)', bucket: 'sc' },
+    { text: 'বেগ (Velocity)', bucket: 'vec' },
+    { text: 'দ্রুতি (Speed)', bucket: 'sc' },
+    { text: 'বল (Force)', bucket: 'vec' }
+  ]
+}, 'l1-sort', 'স্কেলার বনাম ভেক্টর');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। একজন ব্যক্তি পূর্বে 3 মিটার এবং তারপর উত্তরে 4 মিটার গেলেন। তাঁর লব্ধি সরণের মান কত মিটার?',
+    ans: 5,
+    hint: 'সমকোণী ত্রিভুজে অতিভুজ √(3² + 4²)।',
+    exp: '√(9 + 16) = 5 মিটার!'
+  },
+  {
+    q: '২। কোনো ভেক্টর a এর মান |a| = 7 হলে, একক ভেক্টর â = a / |a| এর দৈর্ঘ্য কত একক? (উদা. ১গ)',
+    ans: 1,
+    hint: 'যেকোনো একক ভেক্টরের মান সবসময় কত হয়?',
+    exp: '|â| = |a| / |a| = 1 একক!'
+  },
+  {
+    q: '৩। ΔABC-এ |AB⃗ + BC⃗ + CA⃗| এর মান কত?',
+    ans: 0,
+    hint: 'বদ্ধ ত্রিভুজ লুপের ভেক্টর যোগফল শূন্য ভেক্টর 0!',
+    exp: '|0| = 0!'
+  },
+  {
+    q: '৪। দুটি বিপরীত ভেক্টর u ও (−u) এর যোগফলের মান |u + (−u)| কত?',
+    ans: 0,
+    hint: 'u + (−u) = 0 (শূন্য ভেক্টর)!',
+    exp: '0!'
+  }
+], 'solve', 'ভেক্টর মৌলিক সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'ΔABC এর ক্ষেত্রে নিচের কোনটি সঠিক? (অনু. ১২ নং ৩, পৃ. ২৮৪)',
+    ['AB⃗ + BC⃗ + CA⃗ = 0', 'AB⃗ + BC⃗ = CA⃗', 'AB⃗ + AC⃗ = BC⃗', 'CB⃗ + BA⃗ + CA⃗ = 0'],
+    'একই ক্রমে A → B → C → A ঘুরে এলে AB⃗ + BC⃗ + CA⃗ = 0।',
+    'তীরগুলো একই চক্রে (A→B→C→A) ঘুরছে কোন অপশনে?'
+  ],
+  [
+    'AB = CD এবং AB ∥ CD (একই দিকে) হলে নিচের কোনটি সঠিক? (অনু. ১২ নং ২, পৃ. ২৮৪)',
+    ['AB⃗ = CD⃗', 'AB⃗ = m·CD⃗ (m > 1)', 'AB⃗ + DC⃗ < 0', 'AB⃗ + mCD⃗ = 0 (m > 1)'],
+    'মান সমান, ধারক সমান্তরাল ও দিক এক ⇒ সমান ভেক্টর AB⃗ = CD⃗।',
+    'সমান ভেক্টরের ৩টি শর্ত মনে করো!'
+  ],
+  [
+    'দুটি ভেক্টর সমান্তরাল হলে: (i) সামান্তরিক বিধি প্রযোজ্য  (ii) ত্রিভুজবিধি প্রযোজ্য  (iii) দৈর্ঘ্য সর্বদা সমান। কোনটি সঠিক? (অনু. ১২ নং ১)',
+    ['শুধু ii', 'শুধু i', 'i ও ii', 'i, ii ও iii'],
+    'সমান্তরাল ভেক্টরে সামান্তরিক হয় না ও দৈর্ঘ্য সমান হওয়া জরুরি নয়; শুধু ত্রিভুজবিধি (ii) প্রযোজ্য।',
+    'সমান্তরাল দুটি রেখা দিয়ে কি সামান্তরিক আঁকা যায়?'
+  ],
+  [
+    'ABCD সামান্তরিকের কর্ণ AC ও BD হলে AC⃗ − BD⃗ কার সমান? (অনু. ১২ নং ৪)',
+    ['2 AB⃗', '2 BC⃗', 'AB⃗', '0'],
+    'AC⃗ = AB⃗ + BC⃗ এবং BD⃗ = BC⃗ − AB⃗ (যেহেতু AD⃗ = BC⃗) ⇒ AC⃗ − BD⃗ = 2 AB⃗!',
+    'AC⃗ = AB⃗ + AD⃗ এবং BD⃗ = AD⃗ − AB⃗ বিয়োগ করে দেখো!'
+  ]
+], 'quiz', 'ভেক্টর যোগবিধি কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l1-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! ভেক্টর বিয়োগবিধি আর কখনো গুলিয়ে ফেলবে না।';
+});
+</script>
+</body>
+</html>

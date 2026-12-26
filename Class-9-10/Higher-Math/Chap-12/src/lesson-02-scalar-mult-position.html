@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: স্কেলার গুণিতক ও অবস্থান ভেক্টর — উচ্চতর গণিত অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+    border: 1.5px solid #d8b4fe; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #581c87; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #d8b4fe; background: #fff; color: #6b21a8;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #f3e8ff; color: #581c87; border-color: #9333ea; }
+
+  .sl-box { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #6b21a8; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #9333ea; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #d8b4fe; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #7e22ce; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #e9d5ff; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔭</div>
+      <div class="coach-txt">
+        <b>একটি ভেক্টরকে সংখ্যা দিয়ে গুণ করলে কী হয়?</b> ধনাত্মক সংখ্যা <span class="m">m &gt; 0</span> দিয়ে গুণ করলে তীরটি একই দিকে <span class="m">m</span> গুণ লম্বা (বা ছোট) হয়; আর ঋণাত্মক <span class="m">m &lt; 0</span> দিয়ে গুণ করলে তীরটি <b>১৮০° ঘুরে বিপরীত দিকে</b> হয়ে যায়! এই এক ধারণাই সমান্তরাল ও সমরেখ প্রমাণের মূল চাবি!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নমুনা MCQ ১ (পৃ. ২৮৫): <span class="m">a</span> ও <span class="m">b</span> দুটি অশূন্য <b>অসমান্তরাল</b> ভেক্টর এবং <b><span class="m">m·a + n·b = 0</span></b> হলে নিচের কোনটি অবশ্যই সত্য?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">m = n = 0! (অসমান্তরাল দুটি ভেক্টর কখনো একে অপরকে কাটতে পারে না!)</button>
+        <button class="pred-btn" data-ok="0">m = n ≠ 0</button>
+        <button class="pred-btn" data-ok="0">a = b</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Scalar Stretcher & Position Vector Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: স্কেলার গুণিতক (<span class="m">m·u</span>) ও মধ্যবিন্দু অবস্থান ভেক্টর</h2>
+    <div id="mission2"></div>
+
+    <div class="sl-box">
+      <label><span>স্কেলার m ঘোরাও (−2.0 থেকে +2.0):</span><b id="mRead">m = 1.5 (একই দিকে ১.৫ গুণ!)</b></label>
+      <input id="mSl" type="range" min="-2" max="2" step="0.5" value="1.5">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="scSvg" viewBox="0 0 640 265" width="100%" aria-label="স্কেলার গুণিতক ও অবস্থান ভেক্টর ল্যাব">
+        <defs>
+          <marker id="aP" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9333ea"/></marker>
+          <marker id="aG" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#16a34a"/></marker>
+          <marker id="aR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#dc2626"/></marker>
+          <marker id="aB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0284c7"/></marker>
+        </defs>
+        <rect x="0" y="0" width="640" height="265" rx="16" fill="#faf5ff"/>
+        <g id="scLayer"></g>
+        <g id="scFx"></g>
+      </svg>
+    </div>
+
+    <p id="scNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Position Vector Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 অবস্থান ভেক্টর, মধ্যবিন্দু ও সামান্তরিক শর্ত</h2>
+    <div class="card">
+      <p>• <b>অবস্থান ভেক্টর (Position Vector):</b> মূলবিন্দু <span class="m">O</span>-এর সাপেক্ষে <span class="m">A</span> বিন্দুর অবস্থান ভেক্টর <span class="m">OA⃗ = a</span> এবং <span class="m">B</span>-এর অবস্থান ভেক্টর <span class="m">OB⃗ = b</span> হলে:</p>
+      <p>• <b>সংযোজক ভেক্টর:</b> <b><span class="m">AB⃗ = OB⃗ − OA⃗ = b − a</span></b> (শেষ বিন্দু − শুরু বিন্দু!)।</p>
+      <p>• <b>মধ্যবিন্দু সূত্র (নমুনা MCQ ৩):</b> <span class="m">AB</span>-এর মধ্যবিন্দু <span class="m">P</span>-এর অবস্থান ভেক্টর <b><span class="m">OP⃗ = (a + b) / 2</span></b>!</p>
+      <p>• <b>সামান্তরিক শর্ত (নমুনা ৭খ):</b> <span class="m">A, B, C, D</span>-এর অবস্থান ভেক্টর <span class="m">a, b, c, d</span> হলে <span class="m">ABCD</span> সামান্তরিক ⟺ <span class="m">AB⃗ = DC⃗ ⟺ <b>b − a = c − d</b></span>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>অবস্থান-ভেক্টর মন্ত্র:</b><br>
+      <i>"<b>AB⃗</b> মানেই <b>শেষ বিয়োগ শুরু</b> (<span class="m">b − a</span>),<br>
+      <b>মধ্যবিন্দু</b> মানেই দুটির <b>গড়</b>—<b><span class="m">(a + b) / 2</span></b>!<br>
+      <b>m·a + n·b = 0</b> (অসমান্তরাল) ⇒ <b>m = 0, n = 0</b> জেনো খাঁটি সত্য!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">a = m·b হলে a ও b-এর সম্পর্ক কী? (নমুনা ৭ক)</div>
+        <div class="f-a">উভয়ই অশূন্য হলে <span class="m">a</span> ও <span class="m">b</span> অবশ্যই <b>সমান্তরাল (বা একই ধারক রেখায়)</b>! (<span class="m">m &gt; 0</span> হলে সদৃশ ভেক্টর।)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">তিনটি বিন্দু A, B, C সমরেখ হওয়ার ভেক্টর শর্ত কী? (পৃ. ২৭৯)</div>
+        <div class="f-a">যদি ও কেবল যদি <span class="m">AC⃗</span>, <span class="m">AB⃗</span>-এর একটি স্কেলার গুণিতক হয় (অর্থাৎ <b><span class="m">AC⃗ = m · AB⃗</span></b>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">ΔABC-এ BC-এর মধ্যবিন্দু D হলে AB⃗ + AC⃗ = 2AD⃗ কীভাবে? (নমুনা ৭গ)</div>
+        <div class="f-a"><span class="m">AB⃗ = AD⃗ + DB⃗</span> এবং <span class="m">AC⃗ = AD⃗ + DC⃗</span>। যোগ করে <span class="m">DB⃗ + DC⃗ = 0</span> (সমান ও বিপরীত!) ⇒ <b><span class="m">AB⃗ + AC⃗ = 2AD⃗</span></b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ভেক্টর সম্পর্কের সাথে সঠিক সূত্র মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">অবস্থান ভেক্টর ও স্কেলার গুণিতকের ৫টি গুরুত্বপূর্ণ সূত্র ঝটপট মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (স্কেলার গুণিতক ও অবস্থান ভেক্টর)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভরকেন্দ্র (Centroid) = (a + b + c) / 3!</summary>
+      <div class="bridge-body">
+        <p>যেমন দুই বিন্দুর মধ্যবিন্দু <span class="m">(a + b)/2</span>, তেমনি <span class="m">ΔABC</span>-এর শীর্ষত্রয়ের অবস্থান ভেক্টর <span class="m">a, b, c</span> হলে তার <b>ভরকেন্দ্র G</b>-এর অবস্থান ভেক্টর হলো হুবহু তিনটির গড়: <b><span class="m">OG⃗ = (a + b + c) / 3</span></b>! রোবোটিক্স ও মহাকাশযানের ভারসাম্য নির্ণয়ে এটিই মূল সূত্র!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">a</span> ও <span class="m">b</span> অশূন্য অসমান্তরাল ভেক্টর এবং <span class="m">m·a + n·b = 0</span> হলে কেন <span class="m">m ≠ 0</span> হতে পারে না—পরোক্ষ যুক্তিতে ২ লাইনে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: যদি m ≠ 0 হতো তবে a = (−n/m)·b লেখা যেত, যার মানে a ও b সমান্তরাল! কিন্তু শর্তমতে তারা অসমান্তরাল — তাই অবশ্যই m = 0 এবং n = 0 হতে হবে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'স্কেলার গুণিতক ও অবস্থান ভেক্টর',
+  tag: 'উচ্চতর গণিত ১২',
+  color: '#9333ea',
+  maxStars: 5,
+  next: 'lesson-03-geometric-vector-proofs.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">m ≠ 0</span> হলে <span class="m">a = (−n/m)b</span> হয়ে সমান্তরাল হয়ে যেত—যা অসম্ভব! তাই <b><span class="m">m = n = 0</span></b>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>গুরুত্বপূর্ণ উপপাদ্য:</b> অসমান্তরাল দুটি অশূন্য ভেক্টরের যোগফল শূন্য হওয়ার একমাত্র উপায় <b><span class="m">m = 0</span> ও <span class="m">n = 0</span></b>!';
+    }
+  });
+});
+
+/* 2. Scalar Stretcher & Midpoint Position Vector Lab */
+const miss2 = L.mission('#mission2', [
+  { id: 'pos',  text: 'ধনাত্মক স্কেলার (m = +2) দিয়ে ভেক্টর দ্বিগুণ করো' },
+  { id: 'zero', text: 'm = 0 সেট করে শূন্য ভেক্টর (0) দেখো' },
+  { id: 'neg',  text: 'ঋণাত্মক স্কেলার (m < 0) দিয়ে দিক ১৮০° উল্টে দাও' }
+], 'l2-mission', 'স্কেলার গুণিতক ল্যাব');
+
+const mSl = document.getElementById('mSl');
+const mRead = document.getElementById('mRead');
+const scLayer = document.getElementById('scLayer');
+const scFx = document.getElementById('scFx');
+const scNote = document.getElementById('scNote');
+
+function renderSc() {
+  const m = Number(mSl.value);
+  const label = m > 0 ? `একই দিকে ${m} গুণ` : m < 0 ? `বিপরীত দিকে ${Math.abs(m)} গুণ!` : 'শূন্য ভেক্টর 0!';
+  mRead.textContent = `m = ${m} (${label})`;
+
+  // Left half: Scalar multiplier on u
+  const ox = 175, oy = 115, baseL = 70;
+  let s = `
+    <rect x="20" y="16" width="310" height="232" rx="14" fill="#fff" stroke="#e9d5ff" stroke-width="1.6"/>
+    <text x="175" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#6b21a8" font-family="'Hind Siliguri',sans-serif">স্কেলার গুণিতক: u বনাম m·u</text>
+    <line x1="${ox}" y1="78" x2="${ox + baseL}" y2="78" stroke="#9333ea" stroke-width="4" marker-end="url(#aP)"/>
+    <text x="${ox + baseL/2}" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9333ea" font-family="Fredoka,sans-serif">মূল ভেক্টর u</text>
+  `;
+  if (m === 0) {
+    s += `<circle cx="${ox}" cy="145" r="8" fill="#dc2626"/><text x="${ox}" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626" font-family="Fredoka,'Hind Siliguri',sans-serif">0·u = 0 (বিন্দু!)</text>`;
+    miss2.hit('zero');
+  } else {
+    const endX = ox + m * baseL;
+    const col = m > 0 ? '#16a34a' : '#dc2626';
+    const mk = m > 0 ? 'url(#aG)' : 'url(#aR)';
+    s += `<line x1="${ox}" y1="145" x2="${endX}" y2="145" stroke="${col}" stroke-width="4.5" marker-end="${mk}"/>`;
+    s += `<text x="${(ox+endX)/2}" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="${col}" font-family="Fredoka,'Hind Siliguri',sans-serif">${m}·u (${m>0?'একই দিক':'বিপরীত দিক!'})</text>`;
+    if (m === 2) { miss2.hit('pos'); M.spark(scFx, endX, 145, '#16a34a'); }
+    if (m < 0) { miss2.hit('neg'); M.spark(scFx, endX, 145, '#dc2626'); }
+  }
+  s += `<text x="175" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Fredoka,'Hind Siliguri',sans-serif">|m·u| = |${m}|·|u| = ${Math.abs(m)}|u|</text>`;
+
+  // Right half: Position Vector Midpoint OP = (a+b)/2
+  const O = [390, 215], A = [445, 78], B = [585, 138], P = [(A[0]+B[0])/2, (A[1]+B[1])/2];
+  s += `
+    <rect x="348" y="16" width="272" height="232" rx="14" fill="#fff" stroke="#e9d5ff" stroke-width="1.6"/>
+    <text x="484" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#0284c7" font-family="'Hind Siliguri',sans-serif">মধ্যবিন্দুর অবস্থান ভেক্টর</text>
+    <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="${O[0]}" y1="${O[1]}" x2="${A[0]}" y2="${A[1]}" stroke="#9333ea" stroke-width="3" marker-end="url(#aP)"/>
+    <line x1="${O[0]}" y1="${O[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#0284c7" stroke-width="3" marker-end="url(#aB)"/>
+    <line x1="${O[0]}" y1="${O[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#16a34a" stroke-width="3.6" marker-end="url(#aG)"/>
+    <circle cx="${P[0]}" cy="${P[1]}" r="5.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+    <text x="${O[0]-14}" y="${O[1]+6}" font-size="13" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">O</text>
+    <text x="${A[0]-12}" y="${A[1]-6}" font-size="13" font-weight="700" fill="#9333ea" font-family="Fredoka,sans-serif">A(a)</text>
+    <text x="${B[0]+6}" y="${B[1]+4}" font-size="13" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">B(b)</text>
+    <text x="${P[0]+8}" y="${P[1]-8}" font-size="13" font-weight="700" fill="#166534" font-family="Fredoka,sans-serif">P = (a+b)/2</text>
+    <text x="484" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" font-family="Fredoka,sans-serif">AB⃗ = b − a  ·  OP⃗ = (a + b)/2</text>
+  `;
+  scLayer.innerHTML = s;
+  scNote.innerHTML = `বামে: <b><span class="m">m = ${m}</span></b> (${label})। ডানে: মূলবিন্দু <span class="m">O</span>-এর সাপেক্ষে <span class="m">AB</span>-এর মধ্যবিন্দু <span class="m">P</span>-এর অবস্থান ভেক্টর সবসময় <b><span class="m">(a + b)/2</span></b>!`;
+}
+
+mSl.addEventListener('input', renderSc);
+renderSc();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['A(a), B(b) এর সংযোজক ভেক্টর AB⃗', 'b − a'],
+  ['AB এর মধ্যবিন্দু P এর অবস্থান ভেক্টর', '(a + b) / 2'],
+  ['AB ∥ DC হওয়ার ভেক্টর শর্ত', 'AB⃗ = m · DC⃗'],
+  ['অসমান্তরাল a, b এ ma + nb = 0', 'm = n = 0'],
+  ['ABCD সামান্তরিক হওয়ার শর্ত', 'b − a = c − d']
+], 'l2-match', 'অবস্থান ভেক্টর ম্যাচিং');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। একটি ভেক্টর u এর দৈর্ঘ্য |u| = 4 হলে |−3u| এর মান কত একক?',
+    ans: 12,
+    hint: '|m·u| = |m| · |u| = |−3| × 4।',
+    exp: '3 × 4 = 12 একক (দৈর্ঘ্য সর্বদা ধনাত্মক)!'
+  },
+  {
+    q: '২। দুটি অশূন্য অসমান্তরাল ভেক্টর a ও b এর জন্য (m − 5)a + (n + 3)b = 0 হলে m এর মান কত?',
+    ans: 5,
+    hint: 'm − 5 = 0 এবং n + 3 = 0 হতে হবে!',
+    exp: 'm = 5 (এবং n = −3)!'
+  },
+  {
+    q: '৩। পৃষ্ঠা ২৭৭ চিত্র অনুযায়ী AB⃗ = BC⃗ = CD⃗ = DE⃗ = EF⃗ = FG⃗ = u হলে AG⃗ = k·u; এখানে k কত?',
+    ans: 6,
+    hint: '৬টি সমান ভেক্টর u যোগ হচ্ছে!',
+    exp: 'AG⃗ = 6u ⇒ k = 6!'
+  },
+  {
+    q: '৪। ΔABC-এ BC-এর মধ্যবিন্দু D এবং AB⃗ + AC⃗ = k·AD⃗ হলে k কত? (নমুনা ৭গ)',
+    ans: 2,
+    hint: 'AB⃗ + AC⃗ = (AD⃗+DB⃗) + (AD⃗+DC⃗) = 2AD⃗!',
+    exp: 'k = 2!'
+  }
+], 'solve', 'স্কেলার ও অবস্থান ভেক্টর সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'a, b অশূন্য অসমান্তরাল ভেক্টর এবং ma + nb = 0 হলে নিচের কোনটি সঠিক? (নমুনা MCQ ১, পৃ. ২৮৫)',
+    ['m = n = 0', 'm = n ≠ 0', 'ma = 0 (শুধু)', 'mb = 0 (শুধু)'],
+    'অসমান্তরাল দুটি ভেক্টরের রৈখিক সমষ্টি শূন্য হলে উভয় সহগই শূন্য: m = n = 0।',
+    'যদি m ≠ 0 হতো তবে a ও b সমান্তরাল হয়ে যেত!'
+  ],
+  [
+    'AB ∥ DC হলে নিচের কোনটি সর্বদা সঠিক? (i) AB⃗ = m·DC⃗ (m স্কেলার)  (ii) AB⃗ = DC⃗  (iii) AB⃗ = CD⃗ (নমুনা MCQ ২, পৃ. ২৮৫)',
+    ['শুধু i', 'শুধু ii', 'i ও ii', 'i, ii ও iii'],
+    'শুধু সমান্তরাল বলা আছে, দৈর্ঘ্য সমান বলা নেই! তাই কেবল AB⃗ = m·DC⃗ (i) সর্বদা সত্য।',
+    'সমান্তরাল দুটি বাহুর দৈর্ঘ্য কি সবসময় সমান হয়?'
+  ],
+  [
+    'A ও B বিন্দুর অবস্থান ভেক্টর a ও b এবং P হলো AB-এর মধ্যবিন্দু হলে P-এর অবস্থান ভেক্টর কোনটি? (নমুনা MCQ ৩, পৃ. ২৮৬)',
+    ['(a + b) / 2', '(a − b) / 2', '(b − a) / 2', '(a + b − c) / 2'],
+    'OP⃗ = OA⃗ + ½AB⃗ = a + ½(b − a) = (a + b) / 2।',
+    'দুই প্রান্তবিন্দুর অবস্থান ভেক্টরের গড়!'
+  ],
+  [
+    'm(u + v) = mu + mv — এটি ভেক্টরের কোন বিধি? (পৃ. ২৭৯)',
+    ['বণ্টনবিধি (Distributive Law)', 'বিনিময়বিধি', 'সংযোগবিধি', 'বর্জনবিধি'],
+    'স্কেলার m ভেক্টরের যোগের ওপর বণ্টন হয়ে যায় — এটিই বণ্টনবিধি।',
+    'বন্ধনীর বাইরে থেকে m ভেতরের দুটি পদে ভাগ হয়ে গেছে!'
+  ]
+], 'quiz', 'অবস্থান ভেক্টর কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ যুক্তি! এটিই পরের পাঠের সামান্তরিক কর্ণ প্রমাণের মূল অস্ত্র।';
+});
+</script>
+</body>
+</html>

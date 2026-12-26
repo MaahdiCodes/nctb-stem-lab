@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: অনুশীলনী ১২ ও বোর্ড সৃজনশীল — উচ্চতর গণিত অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+    border: 1.5px solid #d8b4fe; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #581c87; }
+
+  .cq-card {
+    background: #fff; border: 1.5px solid #e9d5ff; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .cq-head { font: 700 17px 'Hind Siliguri', sans-serif; color: #7e22ce; margin-bottom: 6px; }
+  .cq-card details { margin-top: 10px; background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 12px; padding: 9px 12px; }
+  .cq-card summary { cursor: pointer; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #581c87; }
+
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .fc { background: #fff; border: 1.5px solid #d8b4fe; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .fc .fc-q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .fc .fc-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #e9d5ff; font-size: 14.5px; color: #166534; }
+  .fc.flipped { background: #faf5ff; border-color: #9333ea; }
+  .fc.flipped .fc-a { display: block; }
+
+  .cert-box {
+    background: linear-gradient(135deg, #faf5ff, #f3e8ff); border: 2px solid #9333ea;
+    border-radius: 22px; padding: 22px; text-align: center; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Rapid 3-Minute Check -->
+  <section id="rapid">
+    <div class="coach">
+      <div class="coach-av">🏆</div>
+      <div class="coach-txt">
+        <b>অধ্যায় ১২ সমতলীয় ভেক্টর ফাইনাল বোর্ড প্রস্তুতি!</b> আগে <b>⚡ ৩-মিনিট বেসিক চেক</b> দিয়ে ভেক্টরের সব নিয়ম ও ৫টি উপপাদ্যের মূল লাইন ঝালাই করে নাও!
+      </div>
+    </div>
+    <div id="rapidBox"></div>
+  </section>
+
+  <!-- 2. Board Exam Trap-Catcher -->
+  <section>
+    <h2>🛡️ বোর্ড পরীক্ষার ফাঁদ-শিকারি (Trap-Catcher)</h2>
+    <div class="coach">
+      <div class="coach-av">🚨</div>
+      <div class="coach-txt">ভেক্টর অঙ্কে ছাত্ররা যে ৫টি ভুলে নম্বর কাটায়, তার সাথে সঠিক নিয়ম মেলাও!</div>
+    </div>
+    <div id="trapMatch"></div>
+  </section>
+
+  <!-- 3. Verified Solve Problems -->
+  <section>
+    <h2>✍️ চূড়ান্ত গাণিতিক চ্যালেঞ্জ (অনুশীলনী ১২)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- 4. Official NCTB MCQs -->
+  <section>
+    <h2>🧠 পাঠ্যবইয়ের অফিশিয়াল MCQ (অনুশীলনী ১২ ও নমুনা প্রশ্ন)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 5. Worked Creative Questions -->
+  <section>
+    <h2>📝 বোর্ড স্ট্যান্ডার্ড সৃজনশীল প্রশ্ন (নমুনা ৫–৬ ও অনু. ১২ নং ৪)</h2>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ১ (নমুনা প্রশ্ন ৫, পৃ. ২৮৬): <span class="m">ΔABC</span> ও ট্রাপিজিয়াম <span class="m">BCED</span></div>
+      <p><span class="m">ΔABC</span>-এর <span class="m">AB</span> ও <span class="m">AC</span> বাহুর মধ্যবিন্দু যথাক্রমে <span class="m">D</span> ও <span class="m">E</span>।</p>
+      <p><b>ক)</b> <span class="m">(AD⃗ + DE⃗)</span> কে <span class="m">AC⃗</span> ভেক্টরের মাধ্যমে প্রকাশ করো।<br>
+      <b>খ)</b> ভেক্টরের সাহায্যে প্রমাণ করো যে, <span class="m">BC ∥ DE</span> এবং <span class="m">DE = ½BC</span>।<br>
+      <b>গ)</b> <span class="m">BCED</span> ট্রাপিজিয়ামের কর্ণদ্বয়ের মধ্যবিন্দু <span class="m">M</span> ও <span class="m">N</span> হলে প্রমাণ করো <span class="m">MN ∥ DE ∥ BC</span> এবং <span class="m">MN = ½(BC − DE)</span>।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> ত্রিভুজবিধিতে <span class="m">AD⃗ + DE⃗ = AE⃗</span>। যেহেতু <span class="m">E</span> হলো <span class="m">AC</span>-এর মধ্যবিন্দু, তাই <b><span class="m">AD⃗ + DE⃗ = ½AC⃗</span></b>।</p>
+        <p><b>খ)</b> <span class="m">DE⃗ = DA⃗ + AE⃗ = ½BA⃗ + ½AC⃗ = ½(BA⃗ + AC⃗) = ½BC⃗</span> ⇒ <span class="m">DE ∥ BC</span> এবং <span class="m">DE = ½BC</span>।</p>
+        <p><b>গ)</b> <span class="m">M</span> (<span class="m">BE</span>-এর) ও <span class="m">N</span> (<span class="m">CD</span>-এর) মধ্যবিন্দু হলে দুটি লুপ <span class="m">MN⃗ = MD⃗ + DE⃗ + EN⃗</span> ও <span class="m">MN⃗ = MB⃗ + BC⃗ + CN⃗</span> (অবস্থান ভেক্টরে <span class="m">m = (b+e)/2, n = (c+d)/2</span>) থেকে <b><span class="m">MN⃗ = ½(BC⃗ − DE⃗)</span></b> ⇒ <span class="m">MN ∥ DE ∥ BC</span> এবং <span class="m">MN = ½(BC − DE)</span>!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ২ (নমুনা প্রশ্ন ৬, পৃ. ২৮৬): ত্রিভুজের তিন মধ্যমা <span class="m">AD, BE, CF</span></div>
+      <p><span class="m">ΔABC</span>-এর <span class="m">BC, CA, AB</span> বাহুর মধ্যবিন্দু যথাক্রমে <span class="m">D, E, F</span>।</p>
+      <p><b>ক)</b> <span class="m">AB⃗</span> ভেক্টরকে <span class="m">BE⃗</span> ও <span class="m">CF⃗</span> ভেক্টরের মাধ্যমে প্রকাশ করো।<br>
+      <b>খ)</b> প্রমাণ করো যে, <span class="m">AD⃗ + BE⃗ + CF⃗ = 0</span>।<br>
+      <b>গ)</b> প্রমাণ করো যে, <span class="m">F</span> বিন্দু দিয়ে অঙ্কিত <span class="m">BC</span>-এর সমান্তরাল রেখা অবশ্যই <span class="m">E</span> বিন্দুগামী হবে।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> <span class="m">BE⃗ = BA⃗ + AE⃗ = −AB⃗ + ½AC⃗</span> এবং <span class="m">CF⃗ = CA⃗ + AF⃗ = −AC⃗ + ½AB⃗</span>। এবার <span class="m">2BE⃗ + CF⃗ = (−2 + ½)AB⃗ = −(3/2)AB⃗ ⇒ <b>AB⃗ = −(2/3)(2BE⃗ + CF⃗)</b></span>!</p>
+        <p><b>খ)</b> <span class="m">2(AD⃗ + BE⃗ + CF⃗) = (AB⃗+AC⃗) + (BA⃗+BC⃗) + (CA⃗+CB⃗) = 0 + 0 + 0 = 0 ⇒ <b>AD⃗ + BE⃗ + CF⃗ = 0</b></span>!</p>
+        <p><b>গ)</b> ধরি <span class="m">F</span> থেকে <span class="m">BC</span>-এর সমান্তরাল রেখা <span class="m">AC</span>-কে <span class="m">E'</span> বিন্দুতে কাটে (<span class="m">FE'⃗ = m·BC⃗</span>, <span class="m">AE'⃗ = n·AC⃗</span>)। <span class="m">½AB⃗ + m(AC⃗ − AB⃗) = n·AC⃗ ⇒ (½ − m)AB⃗ + (m − n)AC⃗ = 0</span>। অসমান্তরাল বলে <span class="m">m = ½, n = ½</span> ⇒ <span class="m">E'</span>-ই মধ্যবিন্দু <span class="m">E</span>!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ৩ (অনুশীলনী ১২ নং ৪, পৃ. ২৮৫): সামান্তরিকের কর্ণ <span class="m">AC⃗</span> ও <span class="m">BD⃗</span></div>
+      <p><span class="m">ABCD</span> সামান্তরিকের কর্ণদ্বয় <span class="m">AC⃗</span> ও <span class="m">BD⃗</span> হলে দেখাও যে, <span class="m">AC⃗ + BD⃗ = 2BC⃗</span> এবং <span class="m">AC⃗ − BD⃗ = 2AB⃗</span>।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><span class="m">ΔABC</span>-এ <span class="m">AC⃗ = AB⃗ + BC⃗</span> এবং <span class="m">ΔABD</span>-এ <span class="m">BD⃗ = BA⃗ + AD⃗ = −AB⃗ + BC⃗</span> (যেহেতু <span class="m">AD⃗ = BC⃗</span>)।<br>
+        যোগ করে: <span class="m">AC⃗ + BD⃗ = <b>2BC⃗</b></span>; বিয়োগ করে: <span class="m">AC⃗ − BD⃗ = <b>2AB⃗</b></span>!</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. 12 Flashcards -->
+  <section>
+    <h2>🃏 ১২টি দ্রুত রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <!-- 7. Bridge & Certificate -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ডট গুণন (a·b) ও ক্রস গুণন (a×b)!</summary>
+      <div class="bridge-body">
+        <p>নবম–দশম শ্রেণির এই ভেক্টর যোগ-বিয়োগ ও স্কেলার গুণিতকের পরপরই একাদশ শ্রেণির পদার্থবিজ্ঞান ও গণিতে তুমি শিখবে <b>ডট গুণন (কাজ = F·s)</b> এবং <b>ক্রস গুণন (টর্ক = r × F)</b>—যা দিয়ে 3D স্পেসশিপ থেকে শুরু করে গেম ফিজিক্স সব নিয়ন্ত্রিত হয়!</p>
+      </div>
+    </details>
+
+    <div class="cert-box">
+      <h3>🏅 অধ্যায় ১২ সমতলীয় ভেক্টর মাস্টার সার্টিফিকেট</h3>
+      <p>তুমি ভেক্টর যোগ-বিয়োগ, অবস্থান ভেক্টর ও ৫টি জ্যামিতিক উপপাদ্যের প্রমাণ—সব জয় করেছ!</p>
+      <button class="btn" id="certBtn" type="button">🎖️ অধ্যায় ১২ সার্টিফিকেট সংগ্রহ করো (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'অনুশীলনী ১২ ও বোর্ড সৃজনশীল',
+  tag: 'অধ্যায় ১২ প্র্যাকটিস',
+  color: '#9333ea',
+  maxStars: 4,
+  next: 'index.html'
+});
+
+/* 1. Rapid Check */
+L.rapidCheck('#rapidBox', [
+  '<b>ত্রিভুজবিধি ও বদ্ধ লুপ:</b> <span class="m">AB⃗ + BC⃗ = AC⃗</span> · <span class="m">AB⃗ + BC⃗ + CA⃗ = 0</span> · <span class="m">BA⃗ = −AB⃗</span>।',
+  '<b>বিয়োগ ও অবস্থান ভেক্টর:</b> <span class="m">AB⃗ − AC⃗ = CB⃗</span> · <span class="m">AB⃗ = b − a</span> · মধ্যবিন্দু = <b><span class="m">(a + b)/2</span></b>।',
+  '<b>সমান্তরাল বনাম অসমান্তরাল:</b> <span class="m">AB ∥ DC ⇔ AB⃗ = m·DC⃗</span>; অসমান্তরাল <span class="m">ma + nb = 0 ⇒ m = n = 0</span>!',
+  '<b>ত্রিভুজ মধ্যবিন্দু ও মধ্যমা:</b> <span class="m">DE⃗ = ½BC⃗</span> · <span class="m">AB⃗ + AC⃗ = 2AD⃗</span> · <span class="m">AD⃗ + BE⃗ + CF⃗ = 0</span>।',
+  '<b>ট্রাপিজিয়াম দুই সূত্র:</b> বাহু-মধ্যবিন্দু <span class="m">PQ⃗ = ½(BC⃗ + AD⃗)</span>; কর্ণ-মধ্যবিন্দু <span class="m">MN⃗ = ½(BC⃗ − AD⃗)</span>!'
+], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ১২ সমতলীয় ভেক্টর');
+
+/* 2. Trap-Catcher Match */
+L.match('#trapMatch', [
+  ['AB⃗ − AC⃗ কে BC⃗ লেখা', 'ভুল! ২য় মাথা থেকে ১ম মাথায় CB⃗ হবে!'],
+  ['AB⃗ কে a − b লেখা', 'ভুল! শেষ বিয়োগ শুরু = b − a হবে!'],
+  ['AB ∥ DC দেখেই AB⃗ = DC⃗ লেখা', 'ভুল! দৈর্ঘ্য ভিন্ন হতে পারে ⇒ AB⃗ = m·DC⃗!'],
+  ['ট্রাপিজিয়ামের কর্ণ-মধ্যবিন্দু ½(BC+AD)', 'ভুল! কর্ণে বিয়োগফল ½(BC − AD)!'],
+  ['অসমান্তরাল ma+nb=0 এ m=n≠0 লেখা', 'ভুল! অবশ্যই m = n = 0 হবে!']
+], 'l4-match', 'বোর্ড ফাঁদ-শিকারি');
+
+/* 3. Verified Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। একটি ট্রাপিজিয়ামের সমান্তরাল বাহু দুটি 18 সেমি ও 10 সেমি হলে, অসমান্তরাল বাহুর মধ্যবিন্দুদ্বয়ের সংযোজকের দৈর্ঘ্য কত সেমি?',
+    ans: 14,
+    hint: '½(18 + 10)।',
+    exp: '½ × 28 = 14 সেমি!'
+  },
+  {
+    q: '২। ওপরের একই ট্রাপিজিয়ামের (18 সেমি ও 10 সেমি) কর্ণদ্বয়ের মধ্যবিন্দুর সংযোজক কত সেমি?',
+    ans: 4,
+    hint: '½(18 − 10)।',
+    exp: '½ × 8 = 4 সেমি!'
+  },
+  {
+    q: '৩। সামান্তরিক ABCD-এ AC⃗ + BD⃗ = k·BC⃗ হলে k এর মান কত? (অনু. ১২ নং ৪)',
+    ans: 2,
+    hint: '(AB⃗ + BC⃗) + (−AB⃗ + BC⃗) = কত BC⃗?',
+    exp: '2BC⃗ ⇒ k = 2!'
+  },
+  {
+    q: '৪। অশূন্য অসমান্তরাল ভেক্টর a ও b এর জন্য (2m − 6)a + (n + 4)b = 0 হলে m এর মান কত?',
+    ans: 3,
+    hint: '2m − 6 = 0 সমাধান করো!',
+    exp: 'm = 3!'
+  }
+], 'solve', 'অধ্যায় ১২ ফাইনাল সল্ভ');
+
+/* 4. Official NCTB MCQs */
+L.quiz('#quizBox', [
+  [
+    'a, b অশূন্য অসমান্তরাল ভেক্টর এবং ma + nb = 0 হলে নিচের কোনটি সঠিক? (নমুনা MCQ ১)',
+    ['m = n = 0', 'm = n ≠ 0', 'ma = 0', 'mb = 0'],
+    'অসমান্তরাল ভেক্টরে কেবল m = n = 0 হলেই ma + nb = 0 হয়।',
+    'অসমান্তরাল দুটি ভেক্টর কখনো পরস্পরকে বাতিল করতে পারে না!'
+  ],
+  [
+    'ΔABC এর ক্ষেত্রে কোনটি সঠিক? (অনু. ১২ নং ৩)',
+    ['AB⃗ + BC⃗ + CA⃗ = 0', 'AB⃗ + BC⃗ = CA⃗', 'AB⃗ + AC⃗ = BC⃗', 'CB⃗ + BA⃗ + CA⃗ = 0'],
+    'বদ্ধ ত্রিভুজ চক্রে একই ক্রমে ভেক্টরের যোগফল শূন্য ভেক্টর 0।',
+    'A → B → C → A বদ্ধ পথটি খুঁজো!'
+  ],
+  [
+    'ট্রাপিজিয়াম ABCD (AD ∥ BC)-এ AB ও DC-এর মধ্যবিন্দু P ও Q হলে PQ⃗ কত? (নমুনা MCQ ৪)',
+    ['½(BC⃗ + AD⃗)', '½(AD⃗ − BC⃗)', 'AD⃗ − BC⃗', 'BC⃗ + AD⃗'],
+    'অসমান্তরাল বাহুর মধ্যবিন্দু সংযোজক = ½(BC⃗ + AD⃗)।',
+    'অনুশীলনী ১২ নং ৯-এর উপপাদ্যটি মনে করো!'
+  ],
+  [
+    'P, AB-এর মধ্যবিন্দু এবং A, B-এর অবস্থান ভেক্টর a, b হলে P-এর অবস্থান ভেক্টর কোনটি? (নমুনা MCQ ৩)',
+    ['(a + b) / 2', '(a − b) / 2', '(b − a) / 2', '(a + b − c) / 2'],
+    'মধ্যবিন্দুর অবস্থান ভেক্টর সর্বদা (a + b) / 2।',
+    'দুটি অবস্থান ভেক্টরের গড়!'
+  ]
+], 'quiz', 'বোর্ড MCQ মাস্টার');
+
+/* 5. 12 Flashcards */
+const CARDS = [
+  ['ভেক্টর রাশির দুটি অপরিহার্য উপাদান কী?', 'মান (Magnitude) এবং দিক (Direction)।'],
+  ['সমান ভেক্টরের ৩টি শর্ত কী?', 'মান সমান, ধারক অভিন্ন বা সমান্তরাল এবং দিক একই।'],
+  ['বিপরীত ভেক্টর কী?', 'মান সমান ও ধারক সমান্তরাল, কিন্তু দিক বিপরীত (−u)।'],
+  ['শূন্য ভেক্টরের দিক কোনটি?', 'দৈর্ঘ্য ০, এর কোনো নির্দিষ্ট দিক নির্ণয় করা যায় না।'],
+  ['একক ভেক্টরের সূত্র কী?', 'â = (1/|a|)·a, যার মান |â| = 1।'],
+  ['ত্রিভুজ যোগবিধি কী?', 'AB⃗ + BC⃗ = AC⃗ (এবং AB⃗ + BC⃗ + CA⃗ = 0)।'],
+  ['একই আদিবিন্দুতে ভেক্টর বিয়োগবিধি?', 'AB⃗ − AC⃗ = CB⃗।'],
+  ['A(a), B(b) থেকে AB⃗ এবং মধ্যবিন্দু P?', 'AB⃗ = b − a এবং OP⃗ = (a + b)/2।'],
+  ['অসমান্তরাল a, b-এ ma + nb = 0 হলে?', 'm = 0 এবং n = 0।'],
+  ['ΔABC-এর তিন মধ্যমার ভেক্টর যোগফল?', 'AD⃗ + BE⃗ + CF⃗ = 0।'],
+  ['ট্রাপিজিয়ামের বাহু-মধ্যবিন্দু সংযোজক?', 'PQ⃗ = ½(BC⃗ + AD⃗) (যোগফলের অর্ধেক)।'],
+  ['ট্রাপিজিয়ামের কর্ণ-মধ্যবিন্দু সংযোজক?', 'MN⃗ = ½(BC⃗ − AD⃗) (বিয়োগফলের অর্ধেক)।']
+];
+const fcGrid = document.getElementById('fcGrid');
+CARDS.forEach(([q, a], i) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="fc-q">${L.BN(i+1)}. ${q}</div><div class="fc-a">💡 ${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+/* 6. Certificate */
+document.getElementById('certBtn').addEventListener('click', () => {
+  L.win('l4-cert', 'অধ্যায় ১২ সমতলীয় ভেক্টর চ্যাম্পিয়ন!');
+  L.confetti();
+});
+</script>
+</body>
+</html>
