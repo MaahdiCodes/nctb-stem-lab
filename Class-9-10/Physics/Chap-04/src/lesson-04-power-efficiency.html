@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: ক্ষমতা (P = W/t) ও মোটরের কর্মদক্ষতা (η) ল্যাব — পদার্থবিজ্ঞান অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #064e3b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #6ee7b7; background: #fff; color: #065f46;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; color: #064e3b; border-color: #059669; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #d1fae5; color: #047857; border-color: #059669; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #065f46; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #059669; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #047857; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a7f3d0; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">
+        <b>একই কাজ যদি একটি মোটর ১০ সেকেন্ডে করে আর আরেকটি ২০ সেকেন্ডে করে—কার ক্ষমতা বেশি?</b> যে কম সময়ে করে! কাজ করার হারই হলো <b>ক্ষমতা (<span class="m">P = W / t</span>)</b>। আর যন্ত্রে আমরা যতটুকু শক্তি দিই তার কত শতাংশ আসল কাজে লাগে, তা-ই <b>কর্মদক্ষতা (<span class="m">η</span>)</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি যন্ত্রের প্রতিটি ধাপে <b>10%</b> শক্তি অপচয় হলে (অর্থাৎ প্রতি ধাপে দক্ষতা 90% বা 0.9), এরকম পরপর <b>৪টি ধাপ</b> শেষে মোট কর্মদক্ষতা কত শতাংশে নেমে আসবে? (উদাহরণ পৃ. ১২১!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">90% থাকবে</button>
+        <button class="pred-btn" data-ok="1">65.6% — কারণ প্রতি ধাপের দক্ষতা গুণ হয়: 0.9⁴ = 0.6561 = 65.6%!</button>
+        <button class="pred-btn" data-ok="0">60%</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Water-Pump Motor Power & Efficiency Simulator -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: পানির পাম্প মোটরের ক্ষমতা ও কর্মদক্ষতা (η) সিমুলেটর</h2>
+    <div id="mission4"></div>
+
+    <div class="sbar">
+      <button class="sbtn on" id="preEx" type="button">📌 উদাহরণ পৃ. ১২১ (1000W, 100kg, 10m, 15s)</button>
+      <button class="sbtn" id="preM1" type="button">💧 সৃজনশীল ২: ১ম মোটর (1kW, 2000L, 20m, 10m)</button>
+      <button class="sbtn" id="preM2" type="button">💧 সৃজনশীল ২: ২য় মোটর (2kW, 3000L, 40m, 15m)</button>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-box">
+        <label><span>মোটর ক্ষমতা P (W):</span><b id="pRead">1000 W</b></label>
+        <input id="pSl" type="range" min="500" max="3000" step="100" value="1000">
+      </div>
+      <div class="sl-box">
+        <label><span>পানির ভর m (kg):</span><b id="mRead">100 kg</b></label>
+        <input id="mSl" type="range" min="50" max="3000" step="50" value="100">
+      </div>
+      <div class="sl-box">
+        <label><span>উচ্চতা h (m):</span><b id="hRead">10 m</b></label>
+        <input id="hSl" type="range" min="5" max="40" step="5" value="10">
+      </div>
+      <div class="sl-box">
+        <label><span>সময় t (s):</span><b id="tRead">15 s</b></label>
+        <input id="tSl" type="range" min="10" max="900" step="5" value="15">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="motSvg" viewBox="0 0 640 270" width="100%" aria-label="মোটরের ক্ষমতা ও কর্মদক্ষতা সিমুলেটর">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#ecfdf5"/>
+        <g id="motLayer"></g>
+        <g id="motFx"></g>
+      </svg>
+    </div>
+
+    <p id="motNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ক্ষমতা ও কর্মদক্ষতার মূল সূত্র (পৃ. ১২০–১২২)</h2>
+    <div class="card">
+      <p>• <b>ক্ষমতা (<span class="m">P</span>):</b> প্রতি সেকেন্ডে কাজ করার হার: <b><span class="m">P = W / t = mgh / t = Fv</span></b>। SI একক <b>ওয়াট (<span class="m">W = J/s</span>)</b>, মাত্রা <b><span class="m">[ML²T⁻³]</span></b>! মনে রেখো: <span class="m">1 kW = 1000 W</span> এবং <b><span class="m">1 HP (অশ্বক্ষমতা) = 746 W</span></b>।</p>
+      <p>• <b>কর্মদক্ষতা (<span class="m">η</span> — সৃজনশীল ১ক):</b> কোনো যন্ত্র থেকে প্রাপ্ত কার্যকর শক্তি ও প্রদত্ত মোট শক্তির অনুপাত: <b><span class="m">η = (কার্যকর কাজ / প্রদত্ত শক্তি) × 100% = (mgh / Pt) × 100%</span></b>।</p>
+      <p>• <b>শক্তির অপচয়:</b> <span class="m">অপচয় = প্রদত্ত শক্তি (Pt) − কার্যকর কাজ (mgh)</span>। বাস্তব কোনো যন্ত্রের কর্মদক্ষতা কখনো <b>100% হতে পারে না</b> (ঘর্ষণ ও তাপে অপচয় হয়!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ক্ষমতা ও কর্মদক্ষতা মন্ত্র:</b><br>
+      <i>"কাজ ভাগ সময় — <b>ক্ষমতা <span class="m">P = W / t</span></b> (একক ওয়াট জানো!),<br>
+      <b>কার্যকর কাজ (<span class="m">mgh</span>) ভাগ প্রদত্ত শক্তি (<span class="m">Pt</span>)</b> × ১০০% ⇒ <b>কর্মদক্ষতা</b> টানো!<br>
+      ১ লিটার পানির ভর = <b>১ কেজি</b> — এ সূত্র মনে রাখো প্রাণে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত ২ (পৃ. ১২৬)</div>
+        <div class="f-q">“একটি বৈদ্যুতিক বাতির কর্মদক্ষতা 70%” বলতে কী বোঝায়?</div>
+        <div class="f-a">বাতিটিতে প্রতি <b>100 J</b> তড়িৎ শক্তি সরবরাহ করলে তার মধ্যে <b>70 J</b> কার্যকর আলোক শক্তিতে পরিণত হয় এবং বাকি <b>30 J</b> তাপশক্তি হিসেবে অপচয় হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২ঘ (পৃ. ১২৫–১২৬)</div>
+        <div class="f-q">১ম মোটর (1kW, 2000L, 20m, 10min) ও ২য় মোটর (2kW, 3000L, 40m, 15min) — কোনটি বেশি সাশ্রয়ী?</div>
+        <div class="f-a">দুটিরই কর্মদক্ষতা হুবহু সমান: <span class="m">η₁ = 392000/600000 = <b>65.33%</b></span> এবং <span class="m">η₂ = 1176000/1800000 = <b>65.33%</b></span>! তাই দুটি মোটরই সমান সাশ্রয়ী!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · ১ লিটার পানি</div>
+        <div class="f-q">পাম্পের অঙ্কে “2000 লিটার পানি” দেওয়া থাকলে ভর m কত kg নেবে?</div>
+        <div class="f-a">বিশুদ্ধ পানির ঘনত্ব <span class="m">1 kg/L</span>, তাই <b>2000 লিটার পানি = 2000 kg</b>! (কখনো লিটার থেকে কেজি বানাতে ভুলবে না!)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: রাশি ও এককের সঠিক জোড়া মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">অধ্যায় ৪-এর কাজ, ক্ষমতা ও কর্মদক্ষতার ৫টি মূল একক ও সূত্র মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ পৃ. ১২১ ও সৃজনশীল ২গ–ঘ)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: 1 kWh (১ ইউনিট বিদ্যুৎ) = 3.6 × 10⁶ J!</summary>
+      <div class="bridge-body">
+        <p>বাসার বিদ্যুৎ বিলে যে “ইউনিট” লেখা থাকে তা আসলে ক্ষমতার নয়, <b>শক্তির একক</b>: <span class="m">1 kWh = 1000 W × 3600 s = <b>3.6 × 10⁶ J</b></span>! অধ্যায় ১১ (চল বিদ্যুৎ)-এ আমরা এই সূত্র দিয়ে আসল বিদ্যুৎ বিল হিসাব করব!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সৃজনশীল ১(ঘ): 40 kg ভরের বালক ও 60 kg ভরের যুবক একসাথে দৌড়ে একই সময়ে একই ছাদে পৌঁছাল। দুজনের ক্ষমতা কি সমান ছিল? গাণিতিক যুক্তি দিয়ে বন্ধুকে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: ক্ষমতা P = mgh / t। এখানে উচ্চতা h এবং সময় t দুজনের জন্যই সমান। কিন্তু যুবকের ভর 60 kg বালকের ভর 40 kg-এর ১.৫ গুণ, তাই যুবকের ক্ষমতাও বালকের ১.৫ গুণ বেশি..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'ক্ষমতা (P = W/t) ও মোটরের কর্মদক্ষতা (η) ল্যাব',
+  tag: 'পদার্থবিজ্ঞান ৪ · পাঠ ৪',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg4');
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>অসাধারণ!</b> প্রতি ধাপে 0.9 গুণ হতে থাকে ⇒ <span class="m">0.9 × 0.9 × 0.9 × 0.9 = 0.6561 = <b>65.6%</b></span>! এ কারণেই বিদ্যুৎকেন্দ্রের মোট দক্ষতা ৩০–৪০%-এ নেমে আসে।';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>গুণ করে দেখো!</b> ৪টি ধাপে প্রতিবার ১০% কমলে বাকি থাকে <span class="m">0.9⁴ = 0.6561 = <b>65.6%</b></span>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission4'), [
+  { id: 'm1', text: '“সৃজনশীল ২: ১ম মোটর” প্রিসেট চালিয়ে η = 65.33% যাচাই করো' },
+  { id: 'm2', text: '“সৃজনশীল ২: ২য় মোটর” প্রিসেট চালিয়ে দেখো এটিরও দক্ষতা হুবহু 65.33%!' },
+  { id: 'sl', text: 'যেকোনো স্লাইডার বদলে কার্যকর শক্তি ও অপচয়ের পরিবর্তন দেখো' }
+], 'l4-mission', 'মোটরের ক্ষমতা ও কর্মদক্ষতা ল্যাব জয় করেছ!');
+
+const motLayer = document.getElementById('motLayer');
+const motFx = document.getElementById('motFx');
+const motNote = document.getElementById('motNote');
+
+let pIn = 1000, wMass = 100, bH = 10, tSec = 15;
+
+function renderMot() {
+  motLayer.innerHTML = '';
+  const g = 9.8;
+  const eIn = pIn * tSec;
+  const eOut = wMass * g * bH;
+  const waste = eIn - eOut;
+  const eta = (eOut / Math.max(1, eIn)) * 100;
+  const impossible = eta > 100;
+
+  // Left: Building + Tank + Pump
+  motLayer.appendChild(el('rect', { x: 46, y: 224, width: 170, height: 18, rx: 4, fill: '#475569' }));
+  const bldH = Math.min(160, 40 + bH * 3);
+  motLayer.appendChild(el('rect', { x: 112, y: 224 - bldH, width: 82, height: bldH, rx: 6, fill: '#cbd5e1', stroke: '#475569', 'stroke-width': 2 }));
+  // Water tank on roof
+  motLayer.appendChild(el('rect', { x: 124, y: 194 - bldH, width: 58, height: 30, rx: 6, fill: '#38bdf8', stroke: '#0284c7', 'stroke-width': 2 }));
+  motLayer.appendChild(el('text', { x: 153, y: 213 - bldH, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 10.5, 'font-weight': 700 }, `${wMass} kg`));
+  // Pump motor at bottom
+  motLayer.appendChild(el('rect', { x: 54, y: 196, width: 42, height: 28, rx: 6, fill: '#059669', stroke: '#064e3b', 'stroke-width': 2 }));
+  motLayer.appendChild(el('text', { x: 75, y: 214, 'text-anchor': 'middle', fill: '#fff', 'font-size': 10, 'font-weight': 700 }, 'মোটর'));
+  // Pipe
+  motLayer.appendChild(el('path', { d: `M 96 206 L 106 206 L 106 ${208 - bldH} L 124 ${208 - bldH}`, fill: 'none', stroke: '#0284c7', 'stroke-width': 4 }));
+  motLayer.appendChild(el('text', { x: 153, y: 256, 'text-anchor': 'middle', fill: '#064e3b', 'font-size': 12, 'font-weight': 700 }, `উচ্চতা h = ${bH} m · সময় ${tSec} s`));
+
+  // Right: Sankey / Efficiency breakdown card
+  motLayer.appendChild(el('rect', { x: 244, y: 22, width: 370, height: 226, rx: 16, fill: '#fff', stroke: impossible ? '#dc2626' : '#059669', 'stroke-width': 2 }));
+  motLayer.appendChild(el('text', { x: 264, y: 50, fill: '#064e3b', 'font-size': 15, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    `প্রদত্ত শক্তি (Pt) = ${(eIn / 1000).toFixed(1)} kJ`));
+  motLayer.appendChild(el('text', { x: 264, y: 78, fill: '#047857', 'font-size': 14, 'font-weight': 700 },
+    `✅ কার্যকর কাজ (mgh) = ${(eOut / 1000).toFixed(2)} kJ`));
+  motLayer.appendChild(el('text', { x: 264, y: 104, fill: '#dc2626', 'font-size': 14, 'font-weight': 700 },
+    impossible ? '⚠️ অসম্ভব! প্রদত্ত শক্তির চেয়ে কাজ বেশি হতে পারে না!' : `🔥 শক্তির অপচয় = ${(waste / 1000).toFixed(2)} kJ`));
+
+  // Stacked bar
+  const barW = 328;
+  const effW = Math.min(barW, Math.max(8, (Math.min(100, eta) / 100) * barW));
+  motLayer.appendChild(el('rect', { x: 264, y: 124, width: barW, height: 28, rx: 8, fill: '#fee2e2', stroke: '#fca5a5', 'stroke-width': 1.5 }));
+  motLayer.appendChild(el('rect', { x: 264, y: 124, width: effW, height: 28, rx: 8, fill: impossible ? '#dc2626' : '#059669' }));
+
+  motLayer.appendChild(el('text', { x: 428, y: 186, 'text-anchor': 'middle', fill: impossible ? '#dc2626' : '#047857', 'font-size': 24, 'font-weight': 700 },
+    impossible ? 'কর্মদক্ষতা > 100% (অসম্ভব!)' : `কর্মদক্ষতা η = ${eta.toFixed(2)}%`));
+  motLayer.appendChild(el('text', { x: 428, y: 214, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-weight': 700 },
+    `কার্যকর ক্ষমতা P_out = ${(eOut / tSec).toFixed(1)} W  /  প্রদত্ত ক্ষমতা ${pIn} W`));
+
+  motNote.innerHTML = impossible
+    ? '⚠️ <b>শক্তির নিত্যতা লঙ্ঘিত!</b> কার্যকর কাজ কখনো প্রদত্ত শক্তির চেয়ে বেশি হতে পারে না—মোটর ক্ষমতা বা সময় বাড়াও!'
+    : `⚡ <b>হিসাব:</b> প্রদত্ত শক্তি <span class="m">${eIn.toFixed(0)} J</span>, কার্যকর কাজ <span class="m">${eOut.toFixed(0)} J</span>, অপচয় <span class="m">${waste.toFixed(0)} J</span> ⇒ কর্মদক্ষতা <b><span class="m">${eta.toFixed(2)}%</span></b>!`;
+}
+
+function syncMot() {
+  pIn = Number(document.getElementById('pSl').value);
+  wMass = Number(document.getElementById('mSl').value);
+  bH = Number(document.getElementById('hSl').value);
+  tSec = Number(document.getElementById('tSl').value);
+  document.getElementById('pRead').textContent = `${pIn} W`;
+  document.getElementById('mRead').textContent = `${wMass} kg`;
+  document.getElementById('hRead').textContent = `${bH} m`;
+  document.getElementById('tRead').textContent = `${tSec} s`;
+  renderMot();
+}
+['pSl', 'mSl', 'hSl', 'tSl'].forEach(id => document.getElementById(id).addEventListener('input', () => { mCtrl.done('sl'); syncMot(); }));
+
+document.getElementById('preEx').addEventListener('click', () => {
+  document.getElementById('pSl').value = 1000; document.getElementById('mSl').value = 100; document.getElementById('hSl').value = 10; document.getElementById('tSl').value = 15;
+  syncMot(); L.pop();
+});
+document.getElementById('preM1').addEventListener('click', () => {
+  document.getElementById('pSl').value = 1000; document.getElementById('mSl').value = 2000; document.getElementById('hSl').value = 20; document.getElementById('tSl').value = 600;
+  mCtrl.done('m1'); syncMot(); L.good();
+});
+document.getElementById('preM2').addEventListener('click', () => {
+  document.getElementById('pSl').value = 2000; document.getElementById('mSl').value = 3000; document.getElementById('hSl').value = 40; document.getElementById('tSl').value = 900;
+  mCtrl.done('m2'); syncMot(); L.good();
+});
+
+renderMot();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['ক্ষমতার SI একক ও মাত্রা', 'ওয়াট (W = J/s) এবং [ML²T⁻³]'],
+  ['1 অশ্বক্ষমতা (1 HP)', '746 W'],
+  ['কর্মদক্ষতা (η) এর একক', 'এককবিহীন (শতকরা % হিসেবে প্রকাশিত)'],
+  ['1 kWh (১ ইউনিট বিদ্যুৎ শক্তি)', '3.6 × 10⁶ J'],
+  ['2000 লিটার পানির ভর', '2000 kg']
+], 'l4-match', 'ক্ষমতা ও কর্মদক্ষতার ৫টি গুরুত্বপূর্ণ একক ও তথ্য নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(উদাহরণ পৃ. ১২১) 1000 W মোটর 15 s-এ 100 kg বস্তুকে 10 m উপরে তুললে শক্তির অপচয় কত J? (g = 9.8 m/s²)',
+    ans: 5200,
+    hint: 'প্রদত্ত শক্তি = 1000×15 = 15000 J; কাজ = 100×9.8×10 = 9800 J ⇒ অপচয় = 15000 − 9800 = 5200 J।'
+  },
+  {
+    q: '(উদাহরণ পৃ. ১২১) ঐ মোটরের কর্মদক্ষতা কত শতাংশ (%)? (১ দশমিক স্থান)',
+    ans: 65.3, tol: 0.2,
+    hint: '(9800 / 15000) × 100% = 65.33% ≈ 65.3%।'
+  },
+  {
+    q: '(সৃজনশীল ২গ, পৃ. ১২৬) ২য় তলার ছাদের ট্যাংকে (h = 20 m) উত্তোলিত 2000 লিটার (2000 kg) পানির বিভবশক্তি কত কিলোজুল (kJ)?',
+    ans: 392,
+    hint: 'mgh = 2000 × 9.8 × 20 = 392,000 J = 392 kJ!'
+  },
+  {
+    q: 'একটি ক্রেন 500 kg বোঝাকে 10 s-এ 8 m উপরে তুলল। ক্রেনটির কার্যকর ক্ষমতা কত ওয়াট (W)? (g = 9.8 m/s²)',
+    ans: 3920,
+    hint: 'P = mgh / t = (500 × 9.8 × 8) / 10 = 3920 W।'
+  }
+], 'solve', 'ক্ষমতা ও কর্মদক্ষতার ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'ক্ষমতার মাত্রা সমীকরণ কোনটি?',
+    ['[ML²T⁻³]', '[ML²T⁻²]', '[MLT⁻²]', '[MLT⁻³]'],
+    'ক্ষমতা = কাজ / সময় = [ML²T⁻²] / [T] = [ML²T⁻³]!',
+    'কাজের মাত্রা ML²T⁻²-কে আরেকবার সময় T দিয়ে ভাগ করো!'
+  ],
+  [
+    '১ অশ্বক্ষমতা (1 Horse Power) সমান কত ওয়াট?',
+    ['746 W', '1000 W', '736 W', '500 W'],
+    '1 HP = 746 W!',
+    '৭৪৬ সংখ্যাটি মনে করো!'
+  ],
+  [
+    'একটি বাস্তব ইঞ্জিনের কর্মদক্ষতা কখনো ১০০% হতে পারে না কেন?',
+    ['ঘর্ষণ ও তাপের কারণে কিছু শক্তি অপচয় হয়', 'শক্তির নিত্যতা কাজ করে না', 'সময় শূন্য হয়', 'অভিকর্ষজ ত্বরণ শূন্য'],
+    'প্রতিটি বাস্তব যন্ত্রে ঘর্ষণ, শব্দ ও তাপ হিসেবে কিছু না কিছু শক্তি অপচয় হয়, তাই কার্যকর কাজ < প্রদত্ত শক্তি!',
+    'যন্ত্র চললে গরম হয়ে যায়—এতে শক্তির কী ঘটে?'
+  ],
+  [
+    'একটি মোটর 800 J প্রদত্ত শক্তি থেকে 600 J কার্যকর কাজ করে। মোটরটির কর্মদক্ষতা কত?',
+    ['75%', '80%', '60%', '25%'],
+    'η = (600 / 800) × 100% = 75%।',
+    '600-কে 800 দিয়ে ভাগ করে 100% দিয়ে গুণ করো!'
+  ]
+], 'quiz', 'পাঠ ৪-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — ভর ৬০ বনাম ৪০ এবং ১.৫ গুণ ক্ষমতা উল্লেখ করো!';
+    return;
+  }
+  L.win('l4-teach', 'দারুণ ব্যাখ্যা! ক্ষমতা ও কর্মদক্ষতার হিসাব একদম ঝকঝকে হয়েছে!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: কাজ (W = Fs), গতিশক্তি (½mv²) ও বিভবশক্তি (mgh) — পদার্থবিজ্ঞান অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #064e3b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #6ee7b7; background: #fff; color: #065f46;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; color: #064e3b; border-color: #059669; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #d1fae5; color: #047857; border-color: #059669; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #065f46; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #059669; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #047857; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a7f3d0; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔨</div>
+      <div class="coach-txt">
+        <b>একটি ভারী দেয়াল সারাদিন ঠেললেও যদি দেয়াল ১ মিলিমিটারও না সরে, পদার্থবিজ্ঞানের ভাষায় তোমার কাজের পরিমাণ কত?</b> <b>শূন্য (0 J)!</b> কারণ বল প্রয়োগে <b>সরণ (<span class="m">s</span>)</b> ঘটলেই তবেই কাজ হয় (<span class="m">W = Fs</span>)—আর কাজ করার সামর্থ্যই হলো <b>শক্তি (Energy)</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি চলমান গাড়ির বেগ যদি ঠিক <b>দ্বিগুণ (<span class="m">2v</span>)</b> করা হয়, তবে গাড়িটির <b>গতিশক্তি (<span class="m">½mv²</span>)</b> কত গুণ হবে? (সংক্ষিপ্ত প্রশ্ন ৩!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">২ গুণ হবে</button>
+        <button class="pred-btn" data-ok="1">৪ গুণ হবে — কারণ গতিশক্তি বেগের বর্গের সমানুপাতিক (2² = 4)!</button>
+        <button class="pred-btn" data-ok="0">অর্ধেক হবে</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Work (+W / -W) & Height-Drop Energy Bar Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ধনাত্মক-ঋণাত্মক কাজ ও বিভব-গতিশক্তি ল্যাব</h2>
+    <div id="mission1"></div>
+
+    <div class="sbar" id="modeBar">
+      <button class="sbtn on" data-m="work">🔨 কাজ ল্যাব (ধনাত্মক বনাম ঋণাত্মক কাজ · পৃ. ১০২)</button>
+      <button class="sbtn" data-m="drop">🍎 পতনশীল বস্তুর E_p ও E_k বার ল্যাব</button>
+    </div>
+
+    <div id="workCtrl">
+      <div class="sl-grid">
+        <div class="sl-box">
+          <label><span>প্রযুক্ত বল F (N):</span><b id="wfR">100 N</b></label>
+          <input id="wfS" type="range" min="20" max="200" step="10" value="100">
+        </div>
+        <div class="sl-box">
+          <label><span>বিপরীত ঘর্ষণ f (N):</span><b id="wfrR">10 N</b></label>
+          <input id="wfrS" type="range" min="0" max="80" step="5" value="10">
+        </div>
+        <div class="sl-box">
+          <label><span>সরণ s (m):</span><b id="wsR">10 m</b></label>
+          <input id="wsS" type="range" min="0" max="20" step="1" value="10">
+        </div>
+      </div>
+    </div>
+
+    <div id="dropCtrl" style="display:none">
+      <div class="sl-grid">
+        <div class="sl-box">
+          <label><span>ভর m (kg):</span><b id="dmR">5 kg</b></label>
+          <input id="dmS" type="range" min="2" max="10" step="1" value="5">
+        </div>
+        <div class="sl-box">
+          <label><span>মোট উচ্চতা H (m):</span><b id="dHR">40 m</b></label>
+          <input id="dHS" type="range" min="10" max="50" step="5" value="40">
+        </div>
+        <div class="sl-box">
+          <label><span>বর্তমান উচ্চতা h (উপর→নিচে নামাও):</span><b id="dhR">40 m</b></label>
+          <input id="dhS" type="range" min="0" max="40" step="2" value="40">
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="weSvg" viewBox="0 0 640 270" width="100%" aria-label="কাজ গতিশক্তি ও বিভবশক্তি ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#ecfdf5"/>
+        <g id="weLayer"></g>
+        <g id="weFx"></g>
+      </svg>
+    </div>
+
+    <p id="weNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 কাজ, গতিশক্তি ও বিভবশক্তির মূল সূত্র (পৃ. ১০০–১০৯)</h2>
+    <div class="card">
+      <p>• <b>কাজ (<span class="m">W = Fs</span>):</b> বলের দিকে সরণ হলে <b>ধনাত্মক কাজ</b> (বস্তুতে শক্তি দেওয়া হয়); বলের বিপরীতে সরণ হলে <b>ঋণাত্মক কাজ</b> (বস্তু থেকে শক্তি সরিয়ে নেওয়া হয়—যেমন ঘর্ষণের কাজ <span class="m">−100 J</span>, পৃ. ১০২)। একক <b>জুল (<span class="m">J = N m</span>)</b>, মাত্রা <b><span class="m">[ML²T⁻²]</span></b>।</p>
+      <p>• <b>গতিশক্তি (<span class="m">E_k = ½mv²</span>):</b> গতির কারণে সঞ্চিত শক্তি। উদাহরণ (পৃ. ১০৫): <span class="m">10 kg</span> স্থির বস্তুতে <span class="m">10 N</span> বল <span class="m">10 s</span> দিলে <span class="m">v = 10 m/s ⇒ E_k = ½×10×10² = <b>500 J</b></span>; <span class="m">20 s</span> বল দিলে <span class="m">v = 20 m/s ⇒ E_k = <b>2000 J</b></span> (৪ গুণ!)।</p>
+      <p>• <b>বিভবশক্তি (<span class="m">E_p = mgh</span>):</b> অবস্থান বা আকৃতি পরিবর্তনের কারণে সঞ্চিত শক্তি (যেমন উপরে তোলা পাথর বা টানটান করা স্প্রিং <span class="m">½kx²</span>)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>কাজ-শক্তি সোনার ছন্দ:</b><br>
+      <i>"বল × সরণ = <b>কাজ (<span class="m">W = Fs</span>)</b>, সরণ শূন্যে কাজ ০!<br>
+      <b><span class="m">½mv²</span></b> হলো গতিশক্তি — বেগ ২ গুণে ৪ গুণ পূর্ণ!<br>
+      <b><span class="m">mgh</span></b> হলো বিভবশক্তি — যত উঁচু তত শক্তি চূর্ণ নয়, অক্ষুণ্ণ!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত ১ (পৃ. ১২৬)</div>
+        <div class="f-q">মাটি থেকে কোনো বস্তুকে উপরে তুললে বলের ও অভিকর্ষের দ্বারা কী কাজ হয়?</div>
+        <div class="f-a">আমাদের প্রযুক্ত ঊর্ধ্বমুখী বল ও সরণ একই দিকে হওয়ায় আমাদের কাজ <b>ধনাত্মক (<span class="m">+mgh</span>)</b>; কিন্তু অভিকর্ষ বল নিচের দিকে ও সরণ উপরের দিকে হওয়ায় অভিকর্ষ বলের বিরুদ্ধে কাজ বা অভিকর্ষ বল দ্বারা <b>ঋণাত্মক কাজ (<span class="m">−mgh</span>)</b> হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ১খ (পৃ. ১২৫)</div>
+        <div class="f-q">“50 J কাজ” বলতে কী বোঝায়?</div>
+        <div class="f-a">কোনো বস্তুর ওপর <span class="m">50 N</span> বল প্রয়োগে বলের দিকে <span class="m">1 m</span> সরণ (অথবা <span class="m">1 N</span> বলে <span class="m">50 m</span> সরণ) ঘটলে সম্পাদিত কাজের পরিমাণ <b>50 J</b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ১০৫</div>
+        <div class="f-q">10 kg ভরের বস্তুর গতিশক্তি 80 J হলে এর বেগ কত?</div>
+        <div class="f-a"><span class="m">½ × 10 × v² = 80 ⇒ 5v² = 80 ⇒ v² = 16 ⇒ <b>v = 4 m/s</b></span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ধনাত্মক কাজ, ঋণাত্মক কাজ নাকি শূন্য কাজ আলাদা করো!</h2>
+    <div class="coach">
+      <div class="coach-av">🗂️</div>
+      <div class="coach-txt">প্রতিটি ঘটনায় কাজের চিহ্ন কী হবে—সঠিক ঝুড়িতে সাজাও!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ পৃ. ১০২–১০৮, নমুনা ৫ ও সৃজনশীল ১গ)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ১, ২, ৩, ৫)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: W = F · s cos θ — কোণে বল প্রয়োগে কাজ!</summary>
+      <div class="bridge-body">
+        <p>সুটকেস টানার সময় বল যদি সরণের সাথে <span class="m">θ</span> কোণে থাকে, তবে কাজ = <b><span class="m">W = F s cos θ</span></b>! এখানে <span class="m">θ = 90°</span> হলে <span class="m">cos 90° = 0 ⇒ W = 0</span>! এজন্য মাথায় ভারী বোঝা নিয়ে সমতল রাস্তায় হাঁটলে অভিকর্ষের বিরুদ্ধে কাজের মান <b>শূন্য</b> হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সৃজনশীল ১(গ): <span class="m">60 kg</span> ভরের একজন যুবক <span class="m">30 m/min</span> বেগে দৌড়ালে তার গতিশক্তি কীভাবে <span class="m">7.5 J</span> বের হবে—একক রূপান্তরসহ বন্ধুকে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: প্রথমে বেগ 30 m/min-কে 60 দিয়ে ভাগ করে m/s-এ নিতে হবে ⇒ v = 30/60 = 0.5 m/s। তারপর E_k = ½mv² = 0.5 × 60 × (0.5)² = 30 × 0.25 = 7.5 J..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'কাজ (W = Fs), গতিশক্তি (½mv²) ও বিভবশক্তি (mgh)',
+  tag: 'পদার্থবিজ্ঞান ৪ · পাঠ ১',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-02-conservation-transformation.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg1');
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> <span class="m">E_k = ½m(2v)² = 4(½mv²)</span> — বেগ ২ গুণ করলে গতিশক্তি <b>৪ গুণ</b> (আর বেগ ৩ গুণ করলে ৯ গুণ!) বেড়ে যায়!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>সূত্রে বসিয়ে দেখো!</b> <span class="m">E_k = ½mv²</span> — এখানে <span class="m">v</span>-এর ওপর বর্গ (square) আছে, তাই <span class="m">2² = <b>৪ গুণ</b></span> হবে!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission1'), [
+  { id: 'wzero', text: 'কাজ ল্যাবে সরণ s = 0 m করে দেখো বল থাকলেও কাজ 0 J হয়!' },
+  { id: 'drop',  text: '“পতনশীল বস্তুর E_p ও E_k বার ল্যাব” ট্যাবে যাও' },
+  { id: 'mid',   text: 'বর্তমান উচ্চতা h অর্ধেক বা ০ নামিয়ে দেখো E_p + E_k সর্বদা সমান থাকে!' }
+], 'l1-mission', 'কাজ, গতিশক্তি ও বিভবশক্তি ল্যাব জয় করেছ!');
+
+const weLayer = document.getElementById('weLayer');
+const weFx = document.getElementById('weFx');
+const weNote = document.getElementById('weNote');
+
+let mode = 'work';
+let wF = 100, wFr = 10, wS = 10;
+let dM = 5, dH = 40, dCurH = 40;
+
+function renderWe() {
+  weLayer.innerHTML = '';
+  if (mode === 'work') {
+    const wPos = wF * wS;
+    const wNeg = -wFr * wS;
+    const wNet = wPos + wNeg;
+
+    // Ground & Box moving by wS
+    weLayer.appendChild(el('rect', { x: 32, y: 146, width: 576, height: 14, rx: 5, fill: '#475569' }));
+    const startX = 76;
+    const boxX = startX + wS * 21;
+    // Start ghost outline
+    weLayer.appendChild(el('rect', { x: startX, y: 102, width: 52, height: 44, rx: 8, fill: 'none', stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+    // Displacement arrow
+    if (wS > 0) {
+      weLayer.appendChild(el('line', { x1: startX + 26, y1: 174, x2: boxX + 26, y2: 174, stroke: '#059669', 'stroke-width': 3 }));
+      weLayer.appendChild(el('text', { x: (startX + boxX) / 2 + 26, y: 192, 'text-anchor': 'middle', fill: '#047857', 'font-size': 12.5, 'font-weight': 700 }, `সরণ s = ${wS} m`));
+    }
+    // Box
+    weLayer.appendChild(el('rect', { x: boxX, y: 102, width: 52, height: 44, rx: 8, fill: '#059669', stroke: '#064e3b', 'stroke-width': 2.2 }));
+    weLayer.appendChild(el('text', { x: boxX + 26, y: 129, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 700 }, 'বস্তু'));
+    // Applied & friction arrows
+    weLayer.appendChild(el('text', { x: boxX + 58, y: 120, fill: '#15803d', 'font-size': 12.5, 'font-weight': 700 }, `F = ${wF} N →`));
+    if (wFr > 0) weLayer.appendChild(el('text', { x: boxX - 8, y: 92, 'text-anchor': 'end', fill: '#dc2626', 'font-size': 12, 'font-weight': 700 }, `← ঘর্ষণ ${wFr} N`));
+
+    // Readout cards
+    weLayer.appendChild(el('rect', { x: 32, y: 204, width: 184, height: 50, rx: 12, fill: '#fff', stroke: '#16a34a', 'stroke-width': 1.8 }));
+    weLayer.appendChild(el('text', { x: 124, y: 224, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'তোমার ধনাত্মক কাজ (+Fs)'));
+    weLayer.appendChild(el('text', { x: 124, y: 245, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 16, 'font-weight': 700 }, `+${wPos} J`));
+
+    weLayer.appendChild(el('rect', { x: 228, y: 204, width: 184, height: 50, rx: 12, fill: '#fff', stroke: '#dc2626', 'stroke-width': 1.8 }));
+    weLayer.appendChild(el('text', { x: 320, y: 224, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'ঘর্ষণের ঋণাত্মক কাজ (−fs)'));
+    weLayer.appendChild(el('text', { x: 320, y: 245, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 16, 'font-weight': 700 }, `${wNeg} J`));
+
+    weLayer.appendChild(el('rect', { x: 424, y: 204, width: 184, height: 50, rx: 12, fill: '#fff', stroke: '#0284c7', 'stroke-width': 1.8 }));
+    weLayer.appendChild(el('text', { x: 516, y: 224, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'লব্ধি কাজ (সঞ্চিত গতিশক্তি)'));
+    weLayer.appendChild(el('text', { x: 516, y: 245, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 16, 'font-weight': 700 }, `${wNet} J`));
+
+    weNote.innerHTML = wS === 0
+      ? '🛑 <b>সরণ শূন্য (s = 0):</b> যতই বল প্রয়োগ করো, সরণ না হলে পদার্থবিজ্ঞানে কাজ = <b>0 J</b>!'
+      : `🔨 <b>কাজের হিসাব (পৃ. ১০২):</b> তোমার কাজ = <b><span class="m">+${wPos} J</span></b> · ঘর্ষণের কাজ = <b><span class="m">${wNeg} J</span></b> · বস্তুতে সঞ্চিত নিট শক্তি = <b><span class="m">${wNet} J</span></b>!`;
+  } else {
+    const g = 9.8;
+    const eTot = dM * g * dH;
+    const eP = dM * g * dCurH;
+    const eK = Math.max(0, eTot - eP);
+    const vel = Math.sqrt(2 * g * (dH - dCurH));
+
+    // Left: Tower & falling ball
+    weLayer.appendChild(el('rect', { x: 44, y: 26, width: 140, height: 220, rx: 14, fill: '#fff', stroke: '#a7f3d0', 'stroke-width': 2 }));
+    weLayer.appendChild(el('line', { x1: 60, y1: 228, x2: 168, y2: 228, stroke: '#065f46', 'stroke-width': 4 }));
+    const ballY = 228 - (dCurH / Math.max(1, dH)) * 172;
+    weLayer.appendChild(el('line', { x1: 114, y1: ballY, x2: 114, y2: 228, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+    weLayer.appendChild(el('circle', { cx: 114, cy: ballY, r: 13, fill: '#ea580c', stroke: '#9a3412', 'stroke-width': 2.2 }));
+    weLayer.appendChild(el('text', { x: 114, y: 242, 'text-anchor': 'middle', fill: '#064e3b', 'font-size': 11.5, 'font-weight': 700 }, `h = ${dCurH} m · v = ${vel.toFixed(1)} m/s`));
+
+    // Right: 3 Live Energy Bars (Ep, Ek, Total)
+    weLayer.appendChild(el('rect', { x: 204, y: 26, width: 408, height: 220, rx: 16, fill: '#fff', stroke: '#059669', 'stroke-width': 2 }));
+    weLayer.appendChild(el('text', { x: 408, y: 50, 'text-anchor': 'middle', fill: '#064e3b', 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `লাইভ শক্তি বার (m = ${dM} kg · মোট E = ${eTot.toFixed(0)} J)`));
+
+    const maxBarH = 136;
+    const cols = [
+      { x: 252, lbl: 'বিভবশক্তি E_p', val: eP, col: '#059669' },
+      { x: 374, lbl: 'গতিশক্তি E_k',  val: eK, col: '#ea580c' },
+      { x: 496, lbl: 'মোট E_p + E_k', val: eTot, col: '#2563eb' }
+    ];
+    cols.forEach(c => {
+      const bh = Math.max(3, (c.val / Math.max(1, eTot)) * maxBarH);
+      weLayer.appendChild(el('rect', { x: c.x, y: 206 - maxBarH, width: 72, height: maxBarH, rx: 8, fill: '#f1f5f9' }));
+      weLayer.appendChild(el('rect', { x: c.x, y: 206 - bh, width: 72, height: bh, rx: 8, fill: c.col }));
+      weLayer.appendChild(el('text', { x: c.x + 36, y: 200 - bh, 'text-anchor': 'middle', fill: c.col, 'font-size': 11.5, 'font-weight': 700 }, `${c.val.toFixed(0)} J`));
+      weLayer.appendChild(el('text', { x: c.x + 36, y: 226, 'text-anchor': 'middle', fill: '#334155', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, c.lbl));
+    });
+
+    weNote.innerHTML = `🍎 <b>উচ্চতা ${dCurH} m:</b> বিভবশক্তি <span class="m">E_p = <b>${eP.toFixed(0)} J</b></span> + গতিশক্তি <span class="m">E_k = <b>${eK.toFixed(0)} J</b></span> = মোট <b><span class="m">${eTot.toFixed(0)} J</span></b> (সর্বদা ধ্রুব)!`;
+  }
+}
+
+document.querySelectorAll('#modeBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#modeBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    mode = b.dataset.m;
+    document.getElementById('workCtrl').style.display = mode === 'work' ? '' : 'none';
+    document.getElementById('dropCtrl').style.display = mode === 'drop' ? '' : 'none';
+    if (mode === 'drop') mCtrl.done('drop');
+    L.pop();
+    renderWe();
+  });
+});
+
+['wfS', 'wfrS', 'wsS'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  wF = Number(document.getElementById('wfS').value);
+  wFr = Number(document.getElementById('wfrS').value);
+  wS = Number(document.getElementById('wsS').value);
+  document.getElementById('wfR').textContent = `${wF} N`;
+  document.getElementById('wfrR').textContent = `${wFr} N`;
+  document.getElementById('wsR').textContent = `${wS} m`;
+  if (wS === 0) mCtrl.done('wzero');
+  renderWe();
+}));
+
+['dmS', 'dHS', 'dhS'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  dM = Number(document.getElementById('dmS').value);
+  dH = Number(document.getElementById('dHS').value);
+  const dhEl = document.getElementById('dhS');
+  dhEl.max = dH;
+  if (Number(dhEl.value) > dH) dhEl.value = dH;
+  dCurH = Number(dhEl.value);
+  document.getElementById('dmR').textContent = `${dM} kg`;
+  document.getElementById('dHR').textContent = `${dH} m`;
+  document.getElementById('dhR').textContent = `${dCurH} m`;
+  if (dCurH <= dH / 2) mCtrl.done('mid');
+  renderWe();
+}));
+
+renderWe();
+
+/* Sort Mini-Game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'pos',  title: '➕ ধনাত্মক কাজ' },
+  { id: 'neg',  title: '➖ ঋণাত্মক কাজ' },
+  { id: 'zero', title: '⭕ শূন্য কাজ (0 J)' }
+], [
+  { text: 'বাক্সকে ঠেলে বলের দিকে 5 m সরিয়ে নেওয়া', bucket: 'pos' },
+  { text: 'চলন্ত গাড়ির চাকার গতির বিপরীতে ঘর্ষণ বলের কাজ', bucket: 'neg' },
+  { text: 'শক্ত দেয়াল সারাদিন ধাক্কা দেওয়া কিন্তু দেয়াল না নড়া', bucket: 'zero' },
+  { text: 'গাছ থেকে আম অভিকর্ষ বলের টানে নিচে পড়া', bucket: 'pos' },
+  { text: 'পাথর উপরে তোলার সময় অভিকর্ষ বল দ্বারা কৃত কাজ', bucket: 'neg' },
+  { text: 'মাথায় বোঝা নিয়ে সমতল পথে হাঁটলে অভিকর্ষের বিরুদ্ধে কাজ', bucket: 'zero' }
+], 'l1-sort', 'ধনাত্মক, ঋণাত্মক ও শূন্য কাজ নিখুঁতভাবে আলাদা করেছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(সৃজনশীল ১গ, পৃ. ১২৫) 60 kg ভরের যুবক 30 m/min (0.5 m/s) বেগে দৌড়ালে তার গতিশক্তি কত J?',
+    ans: 7.5, tol: 0.05,
+    hint: 'v = 30/60 = 0.5 m/s ⇒ E_k = ½ × 60 × 0.5² = 30 × 0.25 = 7.5 J।'
+  },
+  {
+    q: '(নমুনা ৫, পৃ. ১২৪) 1000 kg ভরের গাড়ির সর্বোচ্চ বেগ 10 m/s হলে সর্বোচ্চ গতিশক্তি কত J?',
+    ans: 50000,
+    hint: 'E_k = ½ × 1000 × 10² = 50,000 J (5.0 × 10⁴ J)!'
+  },
+  {
+    q: '(উদাহরণ পৃ. ১০৫) 10 kg ভরের বস্তুর গতিশক্তি 80 J হলে বস্তুটির বেগ কত m/s?',
+    ans: 4,
+    hint: '½ × 10 × v² = 80 ⇒ v² = 16 ⇒ v = 4 m/s।'
+  },
+  {
+    q: '5 kg ভরের একটি বস্তুকে মাটি থেকে 2 m উপরে তুললে এর বিভবশক্তি কত J হবে? (g = 9.8 m/s²)',
+    ans: 98,
+    hint: 'E_p = mgh = 5 × 9.8 × 2 = 98 J।'
+  }
+], 'solve', 'কাজ, গতিশক্তি ও বিভবশক্তির ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ১২৩) কাজের SI একক কোনটি?',
+    ['জুল (J)', 'নিউটন (N)', 'কেলভিন (K)', 'ওয়াট (W)'],
+    'কাজ ও শক্তি উভয়েরই একক জুল (J = N m) এবং মাত্রা [ML²T⁻²]।',
+    'বল × সরণ = N m-কে সংক্ষেপে কী বলে?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ১২৩) 5 kg ভরের বস্তুকে 20 cm, 30 cm, 40 cm ও 50 cm উপরে রাখা হলো। কোথায় বিভবশক্তি সবচেয়ে বেশি?',
+    ['50 cm', '40 cm', '30 cm', '20 cm'],
+    'E_p = mgh ⇒ উচ্চতা h যত বেশি, বিভবশক্তি তত বেশি (50 cm-এ সর্বোচ্চ)!',
+    'E_p = mgh — উচ্চতা সর্বোচ্চ কোথায়?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ১২৩) একটি স্প্রিংকে টানটান করলে এর মধ্যে কোন শক্তি জমা থাকে?',
+    ['বিভবশক্তি', 'গতিশক্তি', 'তাপশক্তি', 'রাসায়নিক শক্তি'],
+    'আকৃতি পরিবর্তনের কারণে স্প্রিংয়ের ভেতরে স্থিতিস্থাপক বিভবশক্তি (½kx²) সঞ্চিত হয়!',
+    'ছেড়ে দেওয়ার আগে স্প্রিংয়ে কোন সঞ্চিত শক্তি থাকে?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ১২৪) 1000 kg গাড়ির সর্বোচ্চ বেগ 10 m/s হলে সর্বোচ্চ গতিশক্তি কত?',
+    ['5.0 × 10⁴ J', '1.25 × 10⁵ J', '1.25 × 10⁴ J', '6.2 × 10³ J'],
+    'E_k = ½ × 1000 × 10² = 50,000 J = 5.0 × 10⁴ J!',
+    '½ × 1000 × 100 হিসাব করো!'
+  ]
+], 'quiz', 'পাঠ ১-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — 30 m/min = 0.5 m/s এবং 7.5 J দেখাও!';
+    return;
+  }
+  L.win('l1-teach', 'চমৎকার ব্যাখ্যা! কাজ, গতিশক্তি ও বিভবশক্তির মূল ধারণা দারুণভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

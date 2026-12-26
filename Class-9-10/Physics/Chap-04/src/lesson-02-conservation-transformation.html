@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: শক্তির নিত্যতা সূত্র ও দোলকের শক্তি রূপান্তর — পদার্থবিজ্ঞান অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #064e3b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #6ee7b7; background: #fff; color: #065f46;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; color: #064e3b; border-color: #059669; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; align-items: center; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #d1fae5; color: #047857; border-color: #059669; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #047857; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a7f3d0; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔄</div>
+      <div class="coach-txt">
+        <b>একটা পাথর ছাদ থেকে পড়ে মাটিতে আঘাত করে থেমে গেল—তার শক্তি কি ধ্বংস হয়ে গেল?</b> কখনোই না! মাটিতে আঘাতের মুহূর্তে সেই গতিশক্তি রূপান্তরিত হয়েছে <b>শব্দ ও তাপশক্তিতে</b>! মহাবিশ্বের মোট শক্তির পরিমাণ সর্বদা <b>নির্দিষ্ট ও অপরিবর্তনীয়</b> — এটাই <b>শক্তির নিত্যতা সূত্র</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি সরল দোলক (পেন্ডুলাম) দোলার সময় ঠিক <b>মাঝখানের সর্বনিম্ন বিন্দুতে (সাম্যবিন্দু)</b> এর শক্তির অবস্থা কেমন থাকে? (পৃ. ১১৫)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">বিভবশক্তি সর্বোচ্চ, গতিশক্তি শূন্য</button>
+        <button class="pred-btn" data-ok="1">বিভবশক্তি শূন্য (সর্বনিম্ন), কিন্তু গতিশক্তি সর্বোচ্চ (১০০% রূপান্তরিত!)</button>
+        <button class="pred-btn" data-ok="0">উভয় শক্তিই শূন্য</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Swinging Pendulum Energy Conservation Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: দোলকের বিভব ↔ গতিশক্তি নিত্যতা সিমুলেটর (চিত্র ৪.০৪)</h2>
+    <div id="mission2"></div>
+
+    <div class="sbar">
+      <button class="btn" id="togBtn" type="button">⏸️ থামাও / চালাও</button>
+      <button class="sbtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+      <button class="sbtn" id="snapTop" type="button">📌 প্রান্ত বিন্দু (১০০% E_p)</button>
+      <button class="sbtn" id="snapMid" type="button">📌 মাঝপথ (৫০% E_p + ৫০% E_k)</button>
+      <button class="sbtn" id="snapBot" type="button">📌 সাম্যবিন্দু (১০০% E_k)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="penSvg" viewBox="0 0 640 270" width="100%" aria-label="দোলকের শক্তির নিত্যতা ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#ecfdf5"/>
+        <g id="penLayer"></g>
+        <g id="penFx"></g>
+      </svg>
+    </div>
+
+    <p id="penNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Energy Transformations, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 শক্তির নিত্যতা ও দৈনন্দিন রূপান্তর (পৃ. ১১৫–১১৮)</h2>
+    <div class="card">
+      <p>• <b>শক্তির নিত্যতা সূত্র:</b> শক্তির সৃষ্টি বা বিনাশ নেই—শক্তি কেবল এক রূপ থেকে অন্য রূপে রূপান্তরিত হতে পারে; মহাবিশ্বের মোট শক্তির পরিমাণ সর্বদা ধ্রুব।</p>
+      <p>• <b>যন্ত্রপাতিতে শক্তির রূপান্তর (পৃ. ১১৫):</b> বৈদ্যুতিক পাখা/মোটর (তড়িৎ → চুম্বক → যান্ত্রিক) · ইস্ত্রি/হিটার (তড়িৎ → তাপ) · বাল্ব/LED (তড়িৎ → আলো + তাপ) · জেনারেটর (যান্ত্রিক → তড়িৎ) · সোলার সেল (আলোক → তড়িৎ) · দৌড়ানো (খাদ্যের রাসায়নিক → গতি + তাপ, সৃজনশীল ২খ!)।</p>
+      <p>• <b>পড়ন্ত বস্তুর যেকোনো উচ্চতায় শক্তির সমতা:</b> <span class="m">h</span> উচ্চতা থেকে <span class="m">x</span> নিচে নামলে: <span class="m">E_p = mg(h − x)</span>, <span class="m">E_k = ½m(2gx) = mgx</span> ⇒ <b><span class="m">E_p + E_k = mgh = ধ্রুবক!</span></b></p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>দোলক ও নিত্যতা ছন্দ:</b><br>
+      <i>"দুই <b>প্রান্তে উঠে থামে</b> — পুরোটাই <b>বিভব (<span class="m">E_p</span>)</b> হয়,<br>
+      <b>মাঝে নামে তীব্র বেগে</b> — পুরোটাই <b>গতি (<span class="m">E_k</span>)</b> রয়!<br>
+      প্রতি মুহূর্তে <b>যোগফল সমান</b> — শক্তি কখনো <b>নয় ক্ষয়</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · বোর্ডের প্রিয় প্রশ্ন!</div>
+        <div class="f-q">60 m উচ্চতা থেকে বস্তু ছেড়ে দিলে ভূমি থেকে কত উচ্চতায় E_k = 2 E_p হবে?</div>
+        <div class="f-a">মোট শক্তি <span class="m">E_p + 2E_p = 3E_p = mg(60) ⇒ h′ = 60 / 3 = <b>20 m</b></span> উচ্চতায়! (মজাদার শর্টকাট: <span class="m">E_k = n E_p</span> হলে <span class="m">h′ = H / (n + 1)</span>!)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২খ (পৃ. ১২৬)</div>
+        <div class="f-q">তুমি যখন দৌড় দাও তখন শক্তির কোন ধরনের রূপান্তর ঘটে?</div>
+        <div class="f-a">আমাদের শরীরে সঞ্চিত খাদ্যের <b>রাসায়নিক শক্তি</b> পেশির মাধ্যমে <b>যান্ত্রিক/গতিশক্তিতে</b> রূপান্তরিত হয় এবং কিছু অংশ ঘাম ও শরীর গরম হওয়ায় <b>তাপশক্তিতে</b> পরিণত হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · নমুনা ৪ (পৃ. ১২৪)</div>
+        <div class="f-q">v-t গ্রাফের কোন অংশে গতিশক্তি সময়ের বর্গের সমানুপাতে (t²) বৃদ্ধি পায়?</div>
+        <div class="f-a">মূলবিন্দু থেকে সমত্বরণের <b>OA অংশে</b>! কারণ <span class="m">v = at ⇒ E_k = ½m(at)² = (½ma²)t² ∝ t²</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: যন্ত্রের সাথে সঠিক শক্তি রূপান্তর মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">প্রতিটি যন্ত্র বা প্রক্রিয়া কোন শক্তিকে কোন শক্তিতে রূপান্তরিত করে তা মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (শক্তির নিত্যতা ও উচ্চতার অঙ্ক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ৪ ও ৬ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: তাপগতিবিদ্যার ১ম সূত্র ও এনট্রপি (Entropy)!</summary>
+      <div class="bridge-body">
+        <p>শক্তির নিত্যতা সূত্রই তাপগতিবিদ্যায় হয়ে ওঠে <b>১ম সূত্র (<span class="m">dQ = dU + dW</span>)</b>! কিন্তু ঘর্ষণে তৈরি হওয়া তাপশক্তিকে আবার ১০০% যান্ত্রিক শক্তিতে ফেরানো যায় না—এটাই তাপগতিবিদ্যার ২য় সূত্র ও <b>এনট্রপি</b>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">40 m</span> উচ্চতা থেকে একটি বল ছেড়ে দিলে ভূমি থেকে ঠিক কত উচ্চতায় এর গতিশক্তি বিভবশক্তির ৩ গুণ (<span class="m">E_k = 3 E_p</span>) হবে? শক্তির নিত্যতা সূত্র দিয়ে বন্ধুকে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: ধরি ভূমি থেকে h উচ্চতায় E_k = 3 E_p। শক্তির নিত্যতা অনুসারে E_p + E_k = mg(40) ⇒ 4 mgh = 40 mg ⇒ h = 40 / 4 = 10 m উচ্চতায়..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'শক্তির নিত্যতা সূত্র ও দোলকের শক্তি রূপান্তর',
+  tag: 'পদার্থবিজ্ঞান ৪ · পাঠ ২',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-03-energy-sources-nuclear.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg2');
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> সর্বনিম্ন সাম্যবিন্দুতে উচ্চতা শূন্য ⇒ বিভবশক্তি শূন্য, আর পুরো শক্তিই <b>সর্বোচ্চ গতিশক্তিতে</b> পরিণত হয়!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>দোলনা ভাবো!</b> একদম নিচে নামার মুহূর্তে দোলনা সবচেয়ে দ্রুত ছোটে (গতিশক্তি সর্বোচ্চ) আর উচ্চতা সর্বনিম্ন (বিভবশক্তি ০)!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission2'), [
+  { id: 'top', text: '“প্রান্ত বিন্দু (১০০% E_p)” বোতামে ক্লিক করে বিভবশক্তি 100 J ও গতিশক্তি 0 J দেখো' },
+  { id: 'mid', text: '“মাঝপথ (৫০% + ৫০%)” বোতামে ক্লিক করে দুটি শক্তি সমান হতে দেখো' },
+  { id: 'bot', text: '“সাম্যবিন্দু (১০০% E_k)” বোতামে ক্লিক করে গতিশক্তি 100 J যাচাই করো' }
+], 'l2-mission', 'দোলকের শক্তি নিত্যতা ল্যাব জয় করেছ!');
+
+const penLayer = document.getElementById('penLayer');
+const penFx = document.getElementById('penFx');
+const penNote = document.getElementById('penNote');
+
+let playing = true;
+let isSlow = false;
+let phase = 0; // angle = maxAng * sin(phase)
+const maxAng = 0.72;
+let lastTs = performance.now();
+
+function drawPendulum(ang) {
+  penLayer.innerHTML = '';
+  const ox = 165, oy = 42, len = 158;
+  const bx = ox + len * Math.sin(ang);
+  const by = oy + len * Math.cos(ang);
+
+  // Height ratio relative to max height (1 - cos(ang)) / (1 - cos(maxAng))
+  const hMax = 1 - Math.cos(maxAng);
+  const epFrac = Math.min(1, Math.max(0, (1 - Math.cos(ang)) / hMax));
+  const ekFrac = 1 - epFrac;
+  const eTot = 100;
+  const eP = eTot * epFrac;
+  const eK = eTot * ekFrac;
+
+  // Support & arc path
+  penLayer.appendChild(el('line', { x1: 88, y1: oy, x2: 242, y2: oy, stroke: '#334155', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+  penLayer.appendChild(el('line', { x1: ox, y1: oy, x2: ox, y2: oy + len + 20, stroke: '#cbd5e1', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }));
+  penLayer.appendChild(el('line', { x1: ox, y1: oy, x2: bx, y2: by, stroke: '#059669', 'stroke-width': 3.2 }));
+  penLayer.appendChild(el('circle', { cx: bx, cy: by, r: 17, fill: '#ea580c', stroke: '#9a3412', 'stroke-width': 2.5 }));
+  penLayer.appendChild(el('text', { x: ox, y: 244, 'text-anchor': 'middle', fill: '#064e3b', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    'মোট যান্ত্রিক শক্তি = 100 J (ঘর্ষণহীন)'));
+
+  // Right: 3 live energy bars
+  penLayer.appendChild(el('rect', { x: 298, y: 24, width: 314, height: 222, rx: 16, fill: '#fff', stroke: '#6ee7b7', 'stroke-width': 2 }));
+  penLayer.appendChild(el('text', { x: 455, y: 48, 'text-anchor': 'middle', fill: '#064e3b', 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'শক্তি রূপান্তর (E_p + E_k = 100 J)'));
+
+  const maxH = 136;
+  const bars = [
+    { x: 326, lbl: 'বিভব E_p', val: eP, col: '#059669' },
+    { x: 422, lbl: 'গতি E_k',  val: eK, col: '#ea580c' },
+    { x: 518, lbl: 'মোট E',    val: eTot, col: '#2563eb' }
+  ];
+  bars.forEach(br => {
+    const bh = Math.max(3, (br.val / 100) * maxH);
+    penLayer.appendChild(el('rect', { x: br.x, y: 204 - maxH, width: 62, height: maxH, rx: 8, fill: '#f1f5f9' }));
+    penLayer.appendChild(el('rect', { x: br.x, y: 204 - bh, width: 62, height: bh, rx: 8, fill: br.col }));
+    penLayer.appendChild(el('text', { x: br.x + 31, y: 198 - bh, 'text-anchor': 'middle', fill: br.col, 'font-size': 11.5, 'font-weight': 700 }, `${br.val.toFixed(0)} J`));
+    penLayer.appendChild(el('text', { x: br.x + 31, y: 226, 'text-anchor': 'middle', fill: '#334155', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, br.lbl));
+  });
+
+  penNote.innerHTML = `🔄 <b>মুহূর্তের হিসাব:</b> বিভবশক্তি <span class="m">E_p = <b>${eP.toFixed(0)} J</b></span> + গতিশক্তি <span class="m">E_k = <b>${eK.toFixed(0)} J</b></span> = মোট <b><span class="m">100 J</span></b>!`;
+}
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if (playing) {
+    phase += dt * (isSlow ? 0.9 : 2.2);
+    drawPendulum(maxAng * Math.sin(phase));
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+document.getElementById('togBtn').addEventListener('click', () => { playing = !playing; L.pop(); });
+document.getElementById('slowBtn').addEventListener('click', (e) => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+document.getElementById('snapTop').addEventListener('click', () => {
+  playing = false; phase = Math.PI / 2; drawPendulum(maxAng); mCtrl.done('top'); L.good();
+});
+document.getElementById('snapMid').addEventListener('click', () => {
+  playing = false;
+  const targetCos = 1 - 0.5 * (1 - Math.cos(maxAng));
+  drawPendulum(Math.acos(targetCos));
+  mCtrl.done('mid'); L.good();
+});
+document.getElementById('snapBot').addEventListener('click', () => {
+  playing = false; phase = 0; drawPendulum(0); mCtrl.done('bot'); L.good();
+});
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['বৈদ্যুতিক পাখা ও মোটর', 'তড়িৎ শক্তি → যান্ত্রিক শক্তি'],
+  ['বৈদ্যুতিক ইস্ত্রি বা হিটার', 'তড়িৎ শক্তি → তাপশক্তি'],
+  ['সোলার প্যানেল (ফটোভোল্টাইক)', 'আলোক শক্তি → তড়িৎ শক্তি'],
+  ['জলবিদ্যুৎ কেন্দ্রের টারবাইন ও জেনারেটর', 'বিভব/যান্ত্রিক শক্তি → তড়িৎ শক্তি'],
+  ['মানুষের দৌড়ানো (সৃজনশীল ২খ)', 'খাদ্যের রাসায়নিক শক্তি → গতি ও তাপশক্তি']
+], 'l2-match', 'সব ৫টি শক্তি রূপান্তর নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '60 m উচ্চতা থেকে একটি বল ছেড়ে দিলে ভূমি থেকে কত মিটার (m) উচ্চতায় এর গতিশক্তি বিভবশক্তির ২ গুণ (E_k = 2 E_p) হবে?',
+    ans: 20,
+    hint: 'E_p + 2E_p = 3E_p = mg(60) ⇒ h = 60 / 3 = 20 m!'
+  },
+  {
+    q: '40 m উচ্চতা থেকে একটি পাথর ছেড়ে দিলে ভূমি থেকে কত মিটার (m) উচ্চতায় এর গতিশক্তি ও বিভবশক্তি ঠিক সমান (E_k = E_p) হবে?',
+    ans: 20,
+    hint: 'ঠিক অর্ধেক উচ্চতায় (40 / 2 = 20 m) E_p = E_k!'
+  },
+  {
+    q: '2 kg ভরের একটি পাথর 10 m উঁচু থেকে মাটিতে পড়ার ঠিক পূর্ব মুহূর্তে এর গতিশক্তি কত J হবে? (g = 9.8 m/s²)',
+    ans: 196,
+    hint: 'মাটিতে স্পর্শের মুহূর্তে পুরো বিভবশক্তিই গতিশক্তি হয়: E_k = mgh = 2 × 9.8 × 10 = 196 J!'
+  },
+  {
+    q: 'একটি বস্তুকে 100 m/s বেগে খাড়া উপরে ছুড়লে কত মিটার (m) উপরে উঠবে? (উদাহরণ পৃ. ১০৮, g = 9.8 m/s², ১ দশমিক স্থান)',
+    ans: 510.2, tol: 1.5,
+    hint: 'h = v² / (2g) = 10000 / 19.6 ≈ 510.2 m!'
+  }
+], 'solve', 'শক্তির নিত্যতার ৪টি বোর্ড অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ১২৪) চিত্র ৪.০৭-এর v-t লেখচিত্রে কোন অংশে গতিশক্তি সময়ের বর্গের সমানুপাতে (t²) বৃদ্ধি পায়?',
+    ['OA অংশে (মূলবিন্দু থেকে সমত্বরণ)', 'AB অংশে (সমবেগ)', 'CD অংশে', 'DE অংশে'],
+    'OA অংশে সমত্বরণ থাকায় v = at ⇒ E_k = ½m(at)² ∝ t²!',
+    'কোন অংশে v = at (শূন্য থেকে সমান হারে বেগ বাড়ছে)?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৬, পৃ. ১২৫) শক্তির সংরক্ষণশীলতা নীতি থেকে সরাসরি কোনটি পাওয়া যায়?',
+    ['শক্তির সৃষ্টি ও বিনাশ নেই, মহাবিশ্বের মোট শক্তি নির্দিষ্ট ও অপরিবর্তনীয় (i)', 'শুধু ii', 'ii ও iii', 'কোনোটিই নয়'],
+    'শক্তির সংরক্ষণশীলতা নীতি হলো (i): মহাবিশ্বে শক্তির সৃষ্টি বা বিনাশ নেই, মোট শক্তি সর্বদা নির্দিষ্ট ও অপরিবর্তনীয়!',
+    'পদার্থবিজ্ঞানের মৌলিক নিত্যতা সূত্রটি সরাসরি কোন বাক্যে লেখা আছে?'
+  ],
+  [
+    'একটি দোলক যখন সর্বোচ্চ প্রান্তে উঠে এক মুহূর্ত থামে, তখন তার—',
+    ['গতিশক্তি শূন্য এবং বিভবশক্তি সর্বোচ্চ', 'গতিশক্তি সর্বোচ্চ এবং বিভবশক্তি শূন্য', 'দুটোই শূন্য', 'দুটোই সমান'],
+    'সর্বোচ্চ প্রান্তে v = 0 হওয়ায় E_k = 0 এবং উচ্চতা সর্বোচ্চ হওয়ায় E_p সর্বোচ্চ!',
+    'থামার মুহূর্তে বেগ v = 0 হলে গতিশক্তি কত?'
+  ],
+  [
+    'মুক্তভাবে পড়ন্ত বস্তুর ক্ষেত্রে কোন সম্পর্কটি শক্তির নিত্যতা থেকে সরাসরি পাওয়া যায়? (পৃ. ১০৮)',
+    ['½mv² = mgh ⇒ v² = 2gh', 'v = gh', 'mgh = mv', 'v² = gh'],
+    'হ্রাসপ্রাপ্ত বিভবশক্তি mgh = প্রাপ্ত গতিশক্তি ½mv² ⇒ v² = 2gh!',
+    '½mv² এবং mgh সমান ধরে m কেটে দাও!'
+  ]
+], 'quiz', 'পাঠ ২-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — 4 E_p = mg(40) ⇒ h = 10 m দেখাও!';
+    return;
+  }
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! শক্তির নিত্যতা সূত্রের বোর্ড শর্টকাট তুমি পুরোপুরি রপ্ত করেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

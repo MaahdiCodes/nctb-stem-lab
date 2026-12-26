@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: নবায়নযোগ্য-অনবায়নযোগ্য শক্তি, E = mc² ও নিউক্লীয় ফিশন — পদার্থবিজ্ঞান অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #064e3b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #6ee7b7; background: #fff; color: #065f46;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; color: #064e3b; border-color: #059669; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; align-items: center; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #d1fae5; color: #047857; border-color: #059669; }
+
+  .sl-box { background: #fff; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #065f46; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #059669; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #047857; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a7f3d0; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">☢️</div>
+      <div class="coach-txt">
+        <b>মাত্র ১ গ্রাম ভরকে পুরোপুরি শক্তিতে রূপান্তর করলে কতটুকু শক্তি পাওয়া যাবে জানো?</b> আইনস্টাইনের <b><span class="m">E = mc²</span></b> বলছে <span class="m">9 × 10¹³</span> জুল—যা দিয়ে একটা বড় শহর কয়েকদিন চালানো যাবে! আর এই শক্তিরই বাস্তব প্রয়োগ হলো বাংলাদেশের রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্রের <b>নিউক্লীয় ফিশন চেইন রিঅ্যাকশন</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নিউক্লীয় বিদ্যুৎকেন্দ্রে ইউরেনিয়াম-২৩৫ (<span class="m">²³⁵U</span>) ভেঙে তৈরি হওয়া বাড়তি নিউট্রনগুলোকে শোষণ করে চেইন রিঅ্যাকশন নিয়ন্ত্রণে রাখতে কোনটি ব্যবহার করা হয়? (পৃ. ১১৯)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">তামার তার</button>
+        <button class="pred-btn" data-ok="1">কন্ট্রোল রড (Control Rod) — বাড়তি নিউট্রন শোষণ করে রিঅ্যাক্টর নিরাপদ রাখে!</button>
+        <button class="pred-btn" data-ok="0">কয়লার স্তর</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Nuclear Fission Chain-Reaction & E=mc² Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: নিউক্লীয় ফিশন চেইন রিঅ্যাকশন (চিত্র ৪.০৬) ও E = mc²</h2>
+    <div id="mission3"></div>
+
+    <div class="sbar">
+      <button class="btn" id="fireBtn" type="button">⚡ নিউট্রন নিক্ষেপ করো (²³⁵U ফিশন!)</button>
+      <button class="sbtn on" id="rodBtn" type="button">🛡️ কন্ট্রোল রড: চালু (নিরাপদ বিদ্যুৎকেন্দ্র)</button>
+      <button class="sbtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>E = mc² ভর-থেকে-শক্তি ক্যালকুলেটর (1 থেকে 10 গ্রাম ভর):</span><b id="emcRead">m = 1 g ⇒ E = 9.0 × 10¹³ J</b></label>
+      <input id="emcSl" type="range" min="1" max="10" step="1" value="1">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="nucSvg" viewBox="0 0 640 275" width="100%" aria-label="নিউক্লীয় ফিশন ও কন্ট্রোল রড ল্যাব">
+        <rect x="0" y="0" width="640" height="275" rx="16" fill="#0f172a"/>
+        <g id="nucLayer"></g>
+        <g id="nucFx"></g>
+      </svg>
+    </div>
+
+    <p id="nucNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Energy Sources, Fission vs Fusion, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 শক্তির উৎস, E = mc² ও নিউক্লীয় চেইন বিক্রিয়া (পৃ. ১১০–১১৯)</h2>
+    <div class="card">
+      <p>• <b>অনবায়নযোগ্য শক্তি (Non-renewable):</b> ব্যবহার করলে নিঃশেষ হয়ে যায়—যেমন তেল, প্রাকৃতিক গ্যাস, কয়লা ও ইউরেনিয়াম (বর্তমান হারে ব্যবহার করলে বড়জোর ~২০০ বছর চলবে, পৃ. ১১১)।</p>
+      <p>• <b>নবায়নযোগ্য শক্তি (Renewable — সৃজনশীল ২ক):</b> যে শক্তি অফুরন্ত ও পুনরায় নবায়ন করা যায়—সৌরশক্তি, জলবিদ্যুৎ, বায়ুশক্তি, বায়োমাস, ভূতাপীয় শক্তি, জোয়ার-ভাটা (পৃথিবীর মোট শক্তির প্রায় <b>১/৫ ভাগ</b> নবায়নযোগ্য!)।</p>
+      <p>• <b>নিউক্লীয় ফিশন ও চেইন বিক্রিয়া (চিত্র ৪.০৬, পৃ. ১১৯):</b> <b><span class="m">²³⁵₉₂U + n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3n + বিপুল শক্তি</span></b>! উৎপন্ন ৩টি নিউট্রনের গতি কমিয়ে অন্য <span class="m">²³⁵U</span>-কে ভাঙলে অবিরাম <b>চেইন রিঅ্যাকশন</b> চলে; বাড়তি নিউট্রন শোষণ করতে <b>কন্ট্রোল রড</b> ব্যবহৃত হয়।</p>
+      <p>• <b>ভর-শক্তি সমীকরণ:</b> <b><span class="m">E = mc²</span></b> (<span class="m">c = 3 × 10⁸ m/s</span>)—বিক্রিয়ার পর যে সামান্য ভর কমে (<span class="m">Δm</span>), তা-ই প্রচণ্ড শক্তিতে পরিণত হয়!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ফিশন বনাম ফিউশন ও শক্তির উৎস মন্ত্র:</b><br>
+      <i>"<b>ফিশন</b> মানে <b>ভাঙা</b> (<span class="m">²³⁵U → Ba + Kr + 3n</span>), <b>কন্ট্রোল রডে</b> নিয়ন্ত্রিত হয়,<br>
+      <b>ফিউশন</b> মানে <b>জোড়া</b> (হাইড্রোজেন → হিলিয়াম) — সূর্যে যা প্রতিদিন জ্বলে রয়!<br>
+      <b>তেল-গ্যাস-কয়লা ফুরোবে</b>, কিন্তু <b>সূর্য-বাতাস-জল</b> চিরকাল নবায়নযোগ্য হয়!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১১১</div>
+        <div class="f-q">সূর্য ও নক্ষত্রগুলো কোন নিউক্লীয় বিক্রিয়ার মাধ্যমে শক্তি তৈরি করে?</div>
+        <div class="f-a"><b>নিউক্লীয় ফিউশন (Fusion)</b>—হাইড্রোজেনের আইসোটোপ জোড়া লেগে হিলিয়াম তৈরি হয় ও প্রচণ্ড শক্তি বের হয়! ভবিষ্যতে পৃথিবীতেও ফিউশন জ্বালানি পানির হাইড্রোজেন থেকেই মিলবে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১১৯</div>
+        <div class="f-q">নিউক্লীয় বিদ্যুৎকেন্দ্রে ইউরেনিয়ামের তাপশক্তি থেকে কীভাবে বিদ্যুৎ তৈরি হয়?</div>
+        <div class="f-a">ফিশনের তাপে <b>পানিকে বাষ্পীভূত</b> করা হয় → সেই বাষ্প <b>টারবাইন</b> ঘোরায় → টারবাইন <b>জেনারেটর</b> ঘুরিয়ে হাজার মেগাওয়াট বিদ্যুৎ তৈরি করে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১১১</div>
+        <div class="f-q">জলবিদ্যুতের পর নবায়নযোগ্য শক্তির ২য় বৃহত্তম উৎস কোনটি?</div>
+        <div class="f-a"><b>বায়োমাস (Biomass)</b>—লাকড়ি, খড়কুটো ও জৈব বর্জ্য!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: নবায়নযোগ্য বনাম অনবায়নযোগ্য শক্তির উৎস আলাদা করো!</h2>
+    <div class="coach">
+      <div class="coach-av">🗂️</div>
+      <div class="coach-txt">প্রতিটি শক্তির উৎস কি <b>নবায়নযোগ্য (অফুরন্ত)</b> নাকি <b>অনবায়নযোগ্য (ফুরিয়ে যাবে)</b>? সঠিক ঝুড়িতে সাজাও!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (E = mc² ও ফিশন সমীকরণ গণনা)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভর ত্রুটি (Mass Defect) ও ১টি ইউরেনিয়াম পরমাণুর ২০০ MeV!</summary>
+      <div class="bridge-body">
+        <p>মাত্র ১টি <span class="m">²³⁵U</span> নিউক্লিয়াস ভাঙলে প্রায় <b>200 MeV</b> (<span class="m">3.2 × 10⁻¹¹ J</span>) শক্তি বের হয়—যা কয়লা পোড়ানোর রাসায়নিক বিক্রিয়ার তুলনায় কয়েক <b>কোটি গুণ</b> বেশি! তাই ১ কেজি ইউরেনিয়াম প্রায় ২,৫০০ টন কয়লার সমান শক্তি দেয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সংক্ষিপ্ত প্রশ্ন ৪ (পৃ. ১২৬): নিউক্লীয় চেইন বিক্রিয়া (Chain Reaction) উদাহরণসহ ব্যাখ্যা করো এবং বিদ্যুৎকেন্দ্রে কন্ট্রোল রড না থাকলে কী বিপদ হতো তা লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: একটি নিউট্রন ²³⁵U নিউক্লিয়াসকে আঘাত করলে Ba ও Kr তৈরি হওয়ার সাথে সাথে ৩টি নতুন নিউট্রন ও বিপুল শক্তি বের হয়। ঐ ৩টি নিউট্রন আরও ৩টি ²³⁵U ভেঙে ৯টি নিউট্রন তৈরি করে—এভাবে অবিরাম শৃঙ্খল বিক্রিয়াই চেইন রিঅ্যাকশন। কন্ট্রোল রড বাড়তি নিউট্রন শোষণ না করলে বিস্ফোরণ ঘটত..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'নবায়নযোগ্য-অনবায়নযোগ্য শক্তি, E = mc² ও নিউক্লীয় ফিশন',
+  tag: 'পদার্থবিজ্ঞান ৪ · পাঠ ৩',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-04-power-efficiency.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg3');
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> <b>কন্ট্রোল রড</b> (সাধারণত বোরন বা ক্যাডমিয়াম) বাড়তি নিউট্রন শোষণ করে চেইন রিঅ্যাকশনকে নিয়ন্ত্রিত ও নিরাপদ রাখে!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>পৃ. ১১৯-এর শেষ লাইন মনে করো!</b> বাড়তি নিউট্রন শোষণ করে রিঅ্যাক্টর নিয়ন্ত্রণ করার বিশেষ রডের নাম <b>কন্ট্রোল রড (Control Rod)</b>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission3'), [
+  { id: 'fire', text: '“নিউট্রন নিক্ষেপ করো” বোতামে চাপ দিয়ে ²³⁵U → ¹⁴¹Ba + ⁹²Kr + 3n ফিশন দেখো' },
+  { id: 'rod',  text: 'কন্ট্রোল রড বন্ধ করে অনিয়ন্ত্রিত চেইন রিঅ্যাকশন বনাম নিরাপদ রিঅ্যাক্টরের পার্থক্য দেখো' },
+  { id: 'emc',  text: 'E = mc² স্লাইডার সরিয়ে ৫ গ্রাম বা তার বেশি ভরের শক্তি হিসাব করো' }
+], 'l3-mission', 'নিউক্লীয় ফিশন ও E = mc² ল্যাব জয় করেছ!');
+
+const nucLayer = document.getElementById('nucLayer');
+const nucFx = document.getElementById('nucFx');
+const nucNote = document.getElementById('nucNote');
+
+let rodOn = true;
+let isSlow = false;
+let splitDone = false;
+const ch = M.choreo(() => isSlow);
+
+function drawNucBase() {
+  nucLayer.innerHTML = '';
+  nucFx.innerHTML = '';
+  // Control rods if active
+  if (rodOn) {
+    nucLayer.appendChild(el('rect', { x: 356, y: 18, width: 16, height: 86, rx: 4, fill: '#94a3b8', stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+    nucLayer.appendChild(el('rect', { x: 356, y: 172, width: 16, height: 86, rx: 4, fill: '#94a3b8', stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+    nucLayer.appendChild(el('text', { x: 364, y: 14, 'text-anchor': 'middle', fill: '#94a3b8', 'font-size': 10.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'কন্ট্রোল রড'));
+  }
+
+  // Secondary U-235 targets on right
+  const targets = [{ x: 525, y: 72 }, { x: 525, y: 138 }, { x: 525, y: 204 }];
+  targets.forEach((tg, i) => {
+    const shielded = rodOn && i !== 1;
+    nucLayer.appendChild(el('circle', { cx: tg.x, cy: tg.y, r: 22, fill: shielded ? '#334155' : '#059669', stroke: '#6ee7b7', 'stroke-width': 2 }));
+    nucLayer.appendChild(el('text', { x: tg.x, y: tg.y + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 700 }, '²³⁵U'));
+  });
+
+  if (!splitDone) {
+    // Primary U-235 in middle-left
+    nucLayer.appendChild(el('circle', { cx: 210, cy: 138, r: 34, fill: '#10b981', stroke: '#a7f3d0', 'stroke-width': 2.6 }));
+    nucLayer.appendChild(el('text', { x: 210, y: 143, 'text-anchor': 'middle', fill: '#064e3b', 'font-size': 16, 'font-weight': 700 }, '²³⁵U'));
+    // Incoming neutron waiting on left
+    nucLayer.appendChild(el('circle', { cx: 64, cy: 138, r: 9, fill: '#facc15', stroke: '#fff', 'stroke-width': 1.8 }));
+    nucLayer.appendChild(el('text', { x: 64, y: 162, 'text-anchor': 'middle', fill: '#fde047', 'font-size': 11.5, 'font-weight': 700 }, 'নিউট্রন (n)'));
+  } else {
+    // Split products Ba-141 + Kr-92 + Energy star
+    nucLayer.appendChild(el('circle', { cx: 245, cy: 74, r: 24, fill: '#38bdf8', stroke: '#e0f2fe', 'stroke-width': 2 }));
+    nucLayer.appendChild(el('text', { x: 245, y: 78, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 12.5, 'font-weight': 700 }, '¹⁴¹Ba'));
+    nucLayer.appendChild(el('circle', { cx: 245, cy: 202, r: 21, fill: '#fb923c', stroke: '#ffedd5', 'stroke-width': 2 }));
+    nucLayer.appendChild(el('text', { x: 245, y: 206, 'text-anchor': 'middle', fill: '#7c2d12', 'font-size': 12, 'font-weight': 700 }, '⁹²Kr'));
+    nucLayer.appendChild(el('text', { x: 210, y: 144, 'text-anchor': 'middle', fill: '#fde047', 'font-size': 15, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, '⚡ বিপুল শক্তি!'));
+  }
+
+  nucLayer.appendChild(el('text', { x: 24, y: 256, fill: rodOn ? '#6ee7b7' : '#fca5a5', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    rodOn
+      ? '🛡️ কন্ট্রোল রড চালু: ২টি বাড়তি নিউট্রন শোষিত, মাত্র ১টি এগিয়ে নিয়ন্ত্রিত বিদ্যুৎ উৎপাদন!'
+      : '🔥 কন্ট্রোল রড বন্ধ: ৩টি নিউট্রনই নতুন ²³⁵U ভাঙছে ⇒ দ্রুত বিস্ফোরক চেইন রিঅ্যাকশন!'));
+
+  nucNote.innerHTML = rodOn
+    ? '🛡️ <b>নিয়ন্ত্রিত বিদ্যুৎকেন্দ্র:</b> কন্ট্রোল রড ৩টি নিউট্রনের মধ্যে ২টি শোষণ করায় বিক্রিয়াটি স্থির ও নিরাপদ হারে চলে!'
+    : '🔥 <b>অনিয়ন্ত্রিত চেইন বিক্রিয়া:</b> ১ → ৩ → ৯ → ২৭ নিউট্রন দ্রুত গুণোত্তর হারে বেড়ে প্রচণ্ড বিস্ফোরণ ঘটায়!';
+}
+
+function fireNeutron() {
+  ch.clear();
+  splitDone = false;
+  drawNucBase();
+  mCtrl.done('fire');
+  L.pop();
+
+  const dur = isSlow ? 950 : 480;
+  const nIn = el('circle', { cx: 64, cy: 138, r: 9, fill: '#facc15', stroke: '#fff', 'stroke-width': 1.8 });
+  nucFx.appendChild(nIn);
+  const c1 = M.flyArc(nIn, { x: 64, y: 138 }, { x: 210, y: 138 }, {
+    duration: dur, arc: 0, trail: nucFx, color: '#facc15', slow: isSlow,
+    onDone: () => {
+      splitDone = true;
+      drawNucBase();
+      M.spark(nucFx, 210, 138, '#fde047');
+      L.good();
+      const targets = [
+        { x: rodOn ? 356 : 525, y: 72 },
+        { x: 525, y: 138 },
+        { x: rodOn ? 356 : 525, y: 204 }
+      ];
+      targets.forEach((tg, i) => {
+        const nd = el('circle', { cx: 210, cy: 138, r: 7.5, fill: '#facc15', stroke: '#fff', 'stroke-width': 1.5 });
+        nucFx.appendChild(nd);
+        const c2 = M.flyArc(nd, { x: 210, y: 138 }, tg, {
+          duration: dur * 1.15, arc: (i - 1) * 18, trail: nucFx, color: '#38bdf8', slow: isSlow,
+          onDone: () => { M.spark(nucFx, tg.x, tg.y, (rodOn && i !== 1) ? '#94a3b8' : '#ef4444'); }
+        });
+        ch.track(c2);
+      });
+    }
+  });
+  ch.track(c1);
+}
+
+document.getElementById('fireBtn').addEventListener('click', fireNeutron);
+document.getElementById('rodBtn').addEventListener('click', (e) => {
+  rodOn = !rodOn;
+  e.target.classList.toggle('on', rodOn);
+  e.target.textContent = rodOn ? '🛡️ কন্ট্রোল রড: চালু (নিরাপদ বিদ্যুৎকেন্দ্র)' : '🔥 কন্ট্রোল রড: বন্ধ (অনিয়ন্ত্রিত চেইন)';
+  if (!rodOn) mCtrl.done('rod');
+  splitDone = false;
+  drawNucBase();
+  L.pop();
+});
+document.getElementById('slowBtn').addEventListener('click', (e) => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+document.getElementById('emcSl').addEventListener('input', (e) => {
+  const g = Number(e.target.value);
+  const eVal = (g * 9).toFixed(1);
+  document.getElementById('emcRead').textContent = `m = ${g} g (${(g/1000).toFixed(3)} kg) ⇒ E = ${eVal} × 10¹³ J`;
+  if (g >= 5) mCtrl.done('emc');
+});
+
+drawNucBase();
+
+/* Sort Mini-Game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'ren', title: '☀️ নবায়নযোগ্য শক্তি (অফুরন্ত)' },
+  { id: 'non', title: '⛽ অনবায়নযোগ্য শক্তি (ফুরিয়ে যাবে)' }
+], [
+  { text: 'সৌরশক্তি ও বায়ুশক্তি', bucket: 'ren' },
+  { text: 'কয়লা ও খনিজ তেল', bucket: 'non' },
+  { text: 'জলবিদ্যুৎ ও জোয়ার-ভাটা', bucket: 'ren' },
+  { text: 'প্রাকৃতিক গ্যাস', bucket: 'non' },
+  { text: 'বায়োমাস ও ভূতাপীয় শক্তি', bucket: 'ren' },
+  { text: 'ইউরেনিয়াম-২৩৫ (নিউক্লীয় জ্বালানি)', bucket: 'non' }
+], 'l3-sort', 'নবায়নযোগ্য ও অনবায়নযোগ্য শক্তির উৎস নিখুঁতভাবে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'ইউরেনিয়াম-২৩৫ ফিশন বিক্রিয়ায় (²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + k·n) প্রতি ধাপে মোট কয়টি নতুন নিউট্রন (k) বের হয়?',
+    ans: 3,
+    hint: 'ভর সংখ্যার সমতা: 235 + 1 = 236 = 141 + 92 + 3 ⇒ k = 3টি নিউট্রন!'
+  },
+  {
+    q: 'E = mc² সূত্রে m = 1 kg ভর পুরোপুরি শক্তিতে রূপান্তর হলে E = x × 10¹⁶ J হয় (c = 3×10⁸ m/s)। x-এর মান কত?',
+    ans: 9,
+    hint: 'E = 1 × (3×10⁸)² = 9 × 10¹⁶ J ⇒ x = 9!'
+  },
+  {
+    q: 'নিউক্লীয় চেইন বিক্রিয়ার ৩য় ধাপে (১ম ধাপে ৩টি, ২য় ধাপে ৯টি) অনিয়ন্ত্রিত অবস্থায় মোট কয়টি নিউট্রন তৈরি হবে?',
+    ans: 27,
+    hint: '3³ = 3 × 3 × 3 = 27টি!'
+  },
+  {
+    q: 'বর্তমানে পৃথিবীতে ব্যবহৃত মোট শক্তির শতকরা কত ভাগ (প্রায় ১/৫ ভাগ) নবায়নযোগ্য শক্তি থেকে আসে? (পৃ. ১১১)',
+    ans: 20,
+    hint: '১/৫ ভাগ = (1/5) × 100% = 20%!'
+  }
+], 'solve', 'নিউক্লীয় শক্তি ও E = mc²-এর ৪টি অঙ্ক নিখুঁতভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'নিউক্লীয় বিদ্যুৎকেন্দ্রে বাড়তি নিউট্রন শোষণ করে বিক্রিয়া নিয়ন্ত্রণে কোনটি ব্যবহৃত হয়? (পৃ. ১১৯)',
+    ['কন্ট্রোল রড', 'সোলার সেল', 'টারবাইন', 'ক্যাপাসিটর'],
+    'কন্ট্রোল রড বাড়তি নিউট্রন শোষণ করে চেইন রিঅ্যাকশনকে নিয়ন্ত্রিত রাখে।',
+    'পৃ. ১১৯-এ নিউট্রন শোষণকারী বিশেষ রডের নাম কী?'
+  ],
+  [
+    'নিচের কোনটি অনবায়নযোগ্য শক্তির উদাহরণ? (পৃ. ১১১)',
+    ['ইউরেনিয়াম', 'বায়োমাস', 'ভূতাপীয় শক্তি', 'জোয়ার-ভাটা'],
+    'তেল, গ্যাস, কয়লা ও ইউরেনিয়াম — এই চারটিই মাটির নিচে সীমিত, তাই অনবায়নযোগ্য!',
+    'কোন জ্বালানিটি মাটির নিচে সীমিত এবং ব্যবহারে শেষ হয়ে যাবে?'
+  ],
+  [
+    'সূর্য ও নক্ষত্রগুলো কোন নিউক্লীয় প্রক্রিয়ায় বিপুল শক্তি উৎপন্ন করে?',
+    ['নিউক্লীয় ফিউশন (Fusion)', 'নিউক্লীয় ফিশন', 'দহন বিক্রিয়া', 'তড়িৎ বিশ্লেষণ'],
+    'সূর্যে হাইড্রোজেন নিউক্লিয়াস জোড়া লেগে (ফিউশন) হিলিয়াম ও প্রচণ্ড শক্তি তৈরি হয়!',
+    'ছোটো নিউক্লিয়াস জোড়া লাগার প্রক্রিয়াকে কী বলে?'
+  ],
+  [
+    'ভর-শক্তি সমীকরণ E = mc²-এ c কী নির্দেশ করে?',
+    ['শূন্য মাধ্যমে আলোর বেগ (3 × 10⁸ m/s)', 'বস্তুর আপেক্ষিক তাপ', 'অভিকর্ষজ ত্বরণ', 'বস্তুর ঘনত্ব'],
+    'c হলো শূন্য মাধ্যমে আলোর বেগ (≈ 3 × 10⁸ m/s)।',
+    'আইনস্টাইনের সমীকরণে ধ্রুবক c কোন বেগ বোঝায়?'
+  ]
+], 'quiz', 'পাঠ ৩-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — ৩টি নিউট্রন ও কন্ট্রোল রডের ভূমিকা লেখো!';
+    return;
+  }
+  L.win('l3-teach', 'চমৎকার ব্যাখ্যা! নিউক্লীয় চেইন বিক্রিয়া ও শক্তির উৎস দারুণভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>
