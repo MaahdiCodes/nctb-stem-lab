@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: তড়িৎ বিশ্লেষণ, প্রলেপন ও ধাতু শোধন — বিজ্ঞান অধ্যায় ১১</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #4f46e5; --accent-soft: #e0e7ff; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #3730a3; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #a5b4fc; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4f46e5; color: #312e81; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .e-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .e-btn.on, .e-btn.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4f46e5; color: #312e81; }
+  .mn { background: #eef2ff; border: 1.5px dashed #6366f1; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #3730a3; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #4f46e5; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #312e81; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>⚗️ ১. তড়িৎ বিশ্লেষণ ও তড়িৎ প্রলেপনের জাদু!</h2>
+    <div class="coach">
+      <span class="coach-ico">⚡</span>
+      <div><b>আরহেনিয়াস তত্ত্ব (১৮৮১):</b> কোনো দ্রবণের মধ্য দিয়ে তড়িৎ প্রবাহিত করে এর অণুগুলোকে ধনাত্মক (+) ও ঋণাত্মক (−) আয়নে বিভক্ত করার পদ্ধতিই <b>তড়িৎ বিশ্লেষণ (Electrolysis)</b>! ধনাত্মক আয়ন যায় ঋণাত্মক <b>ক্যাথোডে (−)</b>, আর ঋণাত্মক আয়ন যায় ধনাত্মক <b>অ্যানোডে (+)</b>! (তড়িৎ দ্রব: H₂SO₄, HNO₃, CuSO₄, AgNO₃, NaOH)।</div>
+    </div>
+
+    <div id="predBox2" class="card">
+      <p><b>বোর্ডের ক্লাসিক প্রশ্ন — আগে অনুমান করো:</b> একটি কাঁটা চামচের ওপর <b>রূপার প্রলেপ (Electroplating)</b> দিতে হলে চামচটিকে ব্যাটারির কোন প্রান্তে (ইলেকট্রোডে) যুক্ত করতে হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="cath">ক্যাথোডে (−)! যাতে ধনাত্মক Ag⁺ আয়ন আকৃষ্ট হয়ে চামচে জমা হয়!</button>
+        <button class="pred-btn" data-p="an">অ্যানোডে (+)</button>
+      </div>
+      <div id="predOut2" style="margin-top:10px;font-weight:600;color:#312e81"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Electrolysis & Electroplating Tank -->
+  <section>
+    <h2>🧪 ২. ইন্টারঅ্যাকটিভ তড়িৎ বিশ্লেষণ ও প্রলেপন ট্যাংক</h2>
+    <p>চারটি পরীক্ষায় চাপ দিয়ে অ্যানোড, ক্যাথোড ও আয়নের চলাচল সরাসরি দেখে নাও!</p>
+
+    <div class="lab-controls" id="elTabs">
+      <button class="e-btn on" data-e="cu">🔵 তুঁতে + তামার পাত</button>
+      <button class="e-btn" data-e="inert">🫧 তুঁতে + নিষ্ক্রিয় পাত (O₂!)</button>
+      <button class="e-btn" data-e="plate">🍴 রূপার প্রলেপন (AgNO₃)</button>
+      <button class="e-btn" data-e="type">🖨️ তড়িৎ মুদ্রণ ও ধাতু শোধন</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="elSvg" viewBox="0 0 680 250" width="100%" aria-label="তড়িৎ বিশ্লেষণ ট্যাংক">
+        <rect x="0" y="0" width="680" height="250" rx="18" fill="#eef2ff" stroke="#a5b4fc" stroke-width="2"/>
+        <g id="elArt"></g>
+        <rect x="318" y="20" width="342" height="210" rx="16" fill="#ffffff" stroke="#c7d2fe"/>
+        <text id="elTitle" x="336" y="50" font-family="Hind Siliguri" font-weight="700" font-size="16.5" fill="#312e81">তুঁতের (CuSO₄) দ্রবণে তামার তড়িৎদ্বার</text>
+        <foreignObject x="334" y="62" width="312" height="156">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="elDesc" style="font-family:'Noto Sans Bengali',sans-serif;font-size:13.6px;line-height:1.58;color:#334155"></div>
+        </foreignObject>
+      </svg>
+    </div>
+
+    <div id="mission2"></div>
+  </section>
+
+  <!-- Section 3: Rules, Flip Cards & Match Game -->
+  <section>
+    <h2>📋 ৩. তড়িৎ বিশ্লেষণের ৩টি বাস্তব প্রয়োগ (পৃষ্ঠা ২৩৯–২৪০)</h2>
+    <div class="coach">
+      <span class="coach-ico">🏅</span>
+      <div><b>সব সময় দামি ধাতুর প্রলেপ দেওয়া হয় কম দামি ধাতুর ওপর!</b> যেমন তামা, লোহা বা ব্রোঞ্জকে মরিচা/জলবায়ু থেকে বাঁচাতে ও সুন্দর করতে এদের ওপর <b>সোনা, রূপা বা নিকেলের</b> প্রলেপ দেওয়া হয় (যেমন: লোহার ওপর নিকেল, তামার ওপর সোনা)!</div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 অ্যানোড (+) বনাম ক্যাথোড (−) গোল্ডেন রুল</h4>
+      <p style="margin:0">• <b>তড়িৎ প্রলেপন:</b> যে ধাতুর প্রলেপ দেবে = <b>অ্যানোড (+)</b> · যে বস্তুতে প্রলেপ দেবে (চামচ) = <b>ক্যাথোড (−)</b> · ওই ধাতুর লবণের দ্রবণ (AgNO₃) = তড়িৎ দ্রব!<br>
+      • <b>তড়িৎ মুদ্রণ (Electrotyping):</b> মোমের ছাঁচে <b>গ্রাফাইট গুঁড়ো</b> মেখে তড়িৎ পরিবাহী করে = <b>ক্যাথোড (−)</b>, তামার পাত = <b>অ্যানোড (+)</b>, দ্রবণ = CuSO₄!<br>
+      • <b>ধাতু নিষ্কাশন ও শোধন:</b> খনির অবিশুদ্ধ <b>আকরিক = অ্যানোড (+)</b>, বিশুদ্ধ ধাতুর ছোট পাত = <b>ক্যাথোড (−)</b>!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ তড়িৎ মুদ্রণে মোমের ছাঁচের ওপর গ্রাফাইট গুঁড়ো ছড়ানো হয় কেন?</b>
+        <div class="ans">মোম বিদ্যুৎ অপরিবাহী। তাই মোমের ছাঁচের ওপর <b>গ্রাফাইট গুঁড়ো</b> ছড়িয়ে একে তড়িৎ পরিবাহী করা হয়, যাতে ক্যাথোড হিসেবে কাজ করে তামার প্রলেপ জমা হতে পারে!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ তুঁতে দ্রবণে তামার বদলে নিষ্ক্রিয় তড়িৎদ্বার ব্যবহার করলে কী ঘটে?</b>
+        <div class="ans">ক্যাথোডে আগের মতোই তামা জমা হয়, কিন্তু নিষ্ক্রিয় অ্যানোড থেকে নতুন Cu আসে না — বরং পানির সাথে বিক্রিয়ায় <b>H₂SO₄ তৈরি হয় ও O₂ গ্যাস বুদবুদ</b> আকারে বের হয় এবং দ্রবণের ঘনত্ব ধীরে ধীরে কমে যায়!</div>
+      </div>
+    </div>
+
+    <h3>🎮 মিল করো: তড়িৎ বিশ্লেষণে কোনটি কী হিসেবে ব্যবহৃত হয়?</h3>
+    <div id="matchBox2"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox2"></div>
+    <div id="quizBox2" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ফ্যারাডের তড়িৎ বিশ্লেষণ সূত্র (W = ZIt)</summary>
+      <div class="bridge-body">
+        <p>কলেজ রসায়নে তুমি শিখবে, ক্যাথোডে কী পরিমাণ ধাতু জমা হবে তা নির্ভর করে প্রবাহিত চার্জের ওপর (<code>W = ZIt</code>)। ইলেকট্রনিকস সার্কিট বোর্ড ও আধুনিক জুয়েলারি শিল্পে তড়িৎ প্রলেপনের পুরুত্ব মাইক্রোমিটার পর্যায়ে নিয়ন্ত্রণ করা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ৩টি উপাদান বলো: একটি লোহার চামচে <b>রূপার প্রলেপ</b> দিতে হলে অ্যানোডে কী রাখবে, ক্যাথোডে কী রাখবে, আর বিকারে কোন দ্রবণ নেবে?</p>
+      <button class="btn" id="teachBtn2">✅ খাঁটি রূপা (অ্যানোড), চামচ (ক্যাথোড) ও AgNO₃ দ্রবণ — একদম স্পষ্ট!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'তড়িৎ বিশ্লেষণ, প্রলেপন ও ধাতু শোধন',
+  tag: 'অধ্যায় ১১ · পাঠ ২',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-03-power-bill-ips-systemloss.html'
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut2');
+  if (btn.dataset.p === 'cath') {
+    L.good();
+    out.textContent = '🌟 নিখুঁত! ধনাত্মক ধাতব আয়ন (Ag⁺) সবসময় ঋণাত্মক ক্যাথোডের দিকে ছুটে যায় — তাই যে বস্তুতে প্রলেপ দিতে হবে সেটিকে ক্যাথোড (−) বানাতে হয়!';
+  } else {
+    L.pop();
+    out.textContent = '💡 অ্যানোডে থাকে খাঁটি রূপার দণ্ড! চামচকে রাখতে হবে ক্যাথোডে (−), যাতে Ag⁺ গিয়ে চামচে জমা হয়।';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+const EL = {
+  cu: {
+    title: 'তুঁতের (CuSO₄) দ্রবণে দুটি তামার পাত (চিত্র ১১.০৮)',
+    desc: '<code>CuSO₄ → Cu²⁺ + SO₄²⁻</code>। ধনাত্মক <b>Cu²⁺</b> ক্যাথোডে গিয়ে ২টি ইলেকট্রন নিয়ে তামা হয়ে জমা হয়। ঋণাত্মক <b>SO₄²⁻</b> অ্যানোডে গিয়ে অ্যানোডের তামা নিয়ে নতুন CuSO₄ বানায় → <b>দ্রবণের ঘনত্ব অপরিবর্তিত থাকে</b> (অ্যানোডের ভর কমে, ক্যাথোডের ভর সমান বাড়ে)!',
+    art: `<path d="M54,78 L54,204 Q54,218 68,218 L244,218 Q258,218 258,204 L258,78" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+      <rect x="86" y="54" width="22" height="128" rx="4" fill="#b45309"/><text x="97" y="44" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#dc2626">অ্যানোড (+)</text>
+      <rect x="204" y="54" width="22" height="128" rx="4" fill="#b45309"/><text x="215" y="44" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#1d4ed8">ক্যাথোড (−)</text>
+      <text x="156" y="114" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1e3a8a">Cu²⁺ →</text>
+      <text x="156" y="152" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#991b1b">← SO₄²⁻</text>
+      <text x="156" y="202" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12.5" fill="#0369a1">ঘনত্ব অপরিবর্তিত (CuSO₄)</text>`
+  },
+  inert: {
+    title: 'তুঁতে দ্রবণে নিষ্ক্রিয় ধাতুর তড়িৎদ্বার (পৃষ্ঠা ২৩৯!)',
+    desc: 'ইলেকট্রোড দুটি তামার বদলে নিষ্ক্রিয় ধাতুর হলে ক্যাথোডে ঠিকই তামা জমা হয়, কিন্তু অ্যানোড থেকে Cu না পাওয়ায় SO₄²⁻ পানির সাথে বিক্রিয়া করে <b>H₂SO₄</b> উৎপন্ন করে এবং অ্যানোডে <b>O₂ গ্যাসের বুদবুদ</b> বের হয়! ফলে দ্রবণের ঘনত্ব ধীরে ধীরে <b>কমে আসে</b>!',
+    art: `<path d="M54,78 L54,204 Q54,218 68,218 L244,218 Q258,218 258,204 L258,78" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+      <rect x="86" y="54" width="22" height="128" rx="4" fill="#475569"/><text x="97" y="44" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12.5" fill="#dc2626">নিষ্ক্রিয় (+)</text>
+      <rect x="204" y="54" width="22" height="128" rx="4" fill="#475569"/><text x="215" y="44" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12.5" fill="#1d4ed8">নিষ্ক্রিয় (−)</text>
+      <circle cx="118" cy="112" r="7" fill="#fff" stroke="#0284c7"/><circle cx="122" cy="92" r="6" fill="#fff" stroke="#0284c7"/><text x="148" y="104" font-family="Fredoka" font-weight="700" font-size="14" fill="#dc2626">O₂↑ + H₂SO₄</text>
+      <text x="156" y="202" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12.5" fill="#b91c1c">দ্রবণের ঘনত্ব ধীরে ধীরে কমে!</text>`
+  },
+  plate: {
+    title: 'তড়িৎ প্রলেপন: কাঁটা চামচে রূপার প্রলেপ (চিত্র ১১.০৯)',
+    desc: '<b>খাঁটি সিলভারের দণ্ড = অ্যানোড (+)</b> · <b>কাঁটা চামচ = ক্যাথোড (−)</b> · <b>AgNO₃ = তড়িৎ দ্রব</b>। বিদ্যুৎ চালনা করলে ধনাত্মক <b>Ag⁺</b> আয়ন ক্যাথোডে থাকা চামচের গায়ে চকচকে রূপার প্রলেপ ফেলে!',
+    art: `<path d="M54,78 L54,204 Q54,218 68,218 L244,218 Q258,218 258,204 L258,78" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/>
+      <rect x="86" y="54" width="22" height="128" rx="4" fill="#cbd5e1" stroke="#475569"/><text x="97" y="44" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12" fill="#4c1d95">খাঁটি Ag (+)</text>
+      <rect x="208" y="64" width="12" height="114" rx="5" fill="#334155"/><text x="214" y="44" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12" fill="#1d4ed8">🍴 চামচ (−)</text>
+      <text x="156" y="122" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#6d28d9">Ag⁺ →→</text>
+      <text x="156" y="202" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12.5" fill="#5b21b6">তড়িৎ দ্রব: AgNO₃</text>`
+  },
+  type: {
+    title: 'তড়িৎ মুদ্রণ ও আকরিক থেকে ধাতু শোধন (পৃষ্ঠা ২৪০)',
+    desc: '<b>তড়িৎ মুদ্রণ:</b> মোমের ছাঁচে গ্রাফাইট গুঁড়ো (ক্যাথোড) + তামার পাত (অ্যানোড) + CuSO₄ → হরফ/ব্লক তৈরি!<br><b>ধাতু শোধন:</b> খনির অবিশুদ্ধ <b>আকরিক (অ্যানোড)</b> থেকে বিশুদ্ধ ধাতু এসে <b>ক্যাথোডের</b> বিশুদ্ধ পাতে জমা হয়!',
+    art: `<rect x="34" y="52" width="244" height="72" rx="12" fill="#312e81"/><text x="156" y="82" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">🖨️ তড়িৎ মুদ্রণ (Electrotyping)</text><text x="156" y="106" text-anchor="middle" font-family="Hind Siliguri" font-size="12.5" fill="#e0e7ff">মোম + গ্রাফাইট গুঁড়ো = ক্যাথোড</text>
+      <rect x="34" y="140" width="244" height="72" rx="12" fill="#065f46"/><text x="156" y="170" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">⛏️ ধাতু নিষ্কাশন ও শোধন</text><text x="156" y="194" text-anchor="middle" font-family="Hind Siliguri" font-size="12.5" fill="#d1fae5">আকরিক = অ্যানোড · বিশুদ্ধ ধাতু = ক্যাথোড</text>`
+  }
+};
+
+const seenE = new Set(['cu']);
+const m2 = L.mission(document.getElementById('mission2'), [
+  'তুঁতে দ্রবণে তামার পাত বনাম নিষ্ক্রিয় পাতের পার্থক্য দেখো',
+  '🍴 রূপার প্রলেপন (AgNO₃ + চামচ ক্যাথোড) পরীক্ষা করো',
+  '🖨️ তড়িৎ মুদ্রণ ও ধাতু শোধন দেখে নাও'
+], 'l2-lab', 'তড়িৎ-রসায়নবিদ');
+
+function showEl(k) {
+  document.getElementById('elTitle').textContent = EL[k].title;
+  document.getElementById('elDesc').innerHTML = EL[k].desc;
+  document.getElementById('elArt').innerHTML = EL[k].art;
+  seenE.add(k);
+  if (seenE.has('cu') && seenE.has('inert')) m2.hit(0);
+  if (seenE.has('plate')) m2.hit(1);
+  if (seenE.has('type')) m2.hit(2);
+}
+document.querySelectorAll('#elTabs .e-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#elTabs .e-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop(); showEl(b.dataset.e);
+}));
+showEl('cu');
+
+// Match Game
+L.match(document.getElementById('matchBox2'), [
+  ['যে চামচে রূপার প্রলেপ দেওয়া হবে', 'ক্যাথোড (−)'],
+  ['খাঁটি রূপার দণ্ড (প্রলেপের উৎস)', 'অ্যানোড (+)'],
+  ['তড়িৎ মুদ্রণে মোমকে পরিবাহী করে', 'গ্রাফাইট গুঁড়ো'],
+  ['ধাতু শোধনে অবিশুদ্ধ আকরিক রাখা হয়', 'অ্যানোড (+) হিসেবে'],
+  ['তুঁতে দ্রবণে নিষ্ক্রিয় অ্যানোডে নির্গত গ্যাস', 'অক্সিজেন (O₂)']
+], 'l2-match', 'তড়িৎ বিশ্লেষণ মাস্টার');
+
+// Solve
+L.solve(document.getElementById('solveBox2'), [
+  {
+    q: '১) বিজ্ঞানী আরহেনিয়াস কত সালে তড়িৎ বিশ্লেষণের ব্যাখ্যা দেন?',
+    ans: 1881,
+    unit: 'সাল',
+    hint: 'পৃষ্ঠা ২৩৮: বিখ্যাত বিজ্ঞানী আরহেনিয়াস ১৮৮১ সালে তড়িৎ বিশ্লেষণের ব্যাখ্যা দেন!'
+  },
+  {
+    q: '২) ক্যাথোডে প্রতিটি Cu²⁺ আয়ন কয়টি ইলেকট্রন গ্রহণ করে আধানহীন তামায় পরিণত হয়?',
+    ans: 2,
+    unit: 'টি ইলেকট্রন',
+    hint: 'Cu²⁺-এ +২ আধান আছে — নিরপেক্ষ হতে কয়টি ইলেকট্রন লাগবে?'
+  }
+], 'l2-solve', 'আয়ন হিসাব');
+
+// Quiz
+L.quiz(document.getElementById('quizBox2'), [
+  [
+    'তড়িৎ বিশ্লেষণের সময় ধনাত্মক আয়নগুলো কোন তড়িৎদ্বারের দিকে প্রবাহিত হয়?',
+    ['ঋণাত্মক ক্যাথোডের দিকে', 'ধনাত্মক অ্যানোডের দিকে', 'মাটির দিকে', 'বাইরের তারে'],
+    'বিপরীত আধান পরস্পরকে আকর্ষণ করে বলে ধনাত্মক আয়ন (যেমন Cu²⁺, Ag⁺) ঋণাত্মক ক্যাথোডের দিকে এবং ঋণাত্মক আয়ন ধনাত্মক অ্যানোডের দিকে যায়।',
+    'বিপরীত আধান পরস্পরকে আকর্ষণ করে — ধনাত্মক (+) যাবে কোন প্রান্তে?'
+  ],
+  [
+    'তামার পাতের ওপর রূপার প্রলেপ দিতে নিচের কোনটিকে তড়িৎ দ্রব হিসেবে ব্যবহার করতে হবে?',
+    ['সিলভার নাইট্রেট (AgNO₃)', 'কপার সালফেট (CuSO₄)', 'হাইড্রোক্লোরিক এসিড (HCl)', 'খাবার লবণ'],
+    'পৃষ্ঠা ২৩৯ অনুযায়ী যে ধাতুর প্রলেপ দিতে হয়, তার একটি লবণের দ্রবণ তড়িৎ দ্রব হিসেবে নিতে হয় — রূপার প্রলেপের জন্য AgNO₃!',
+    'রূপার প্রলেপের জন্য রূপার (Ag) একটি লবণের দ্রবণ লাগবে!'
+  ],
+  [
+    'কোনো পরমাণু বা অণুতে স্বাভাবিকের চেয়ে ইলেকট্রনের সংখ্যা কম হলে তাকে কী বলে?',
+    ['ধনাত্মক আয়ন', 'ঋণাত্মক আয়ন', 'নিরপেক্ষ অণু', 'ইলেকট্রোলাইট'],
+    'পৃষ্ঠা ২৩৭ অনুযায়ী ইলেকট্রন (ঋণাত্মক) কম হলে প্রোটনের আধিক্যে ধনাত্মক আয়ন, আর ইলেকট্রন বেশি হলে ঋণাত্মক আয়ন তৈরি হয়।',
+    'ঋণাত্মক ইলেকট্রন কমে গেলে চার্জ কী হবে?'
+  ]
+], 'l2-quiz', 'তড়িৎ বিশ্লেষণ কুইজ');
+
+document.getElementById('teachBtn2').addEventListener('click', () => {
+  L.win('l2-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('চমৎকার! তড়িৎ বিশ্লেষণ, প্রলেপন ও শোধন তোমার একদম পরিষ্কার।');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: তড়িৎ ক্ষমতা, বিল, IPS/UPS ও সিস্টেম লস — বিজ্ঞান অধ্যায় ১১</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #4f46e5; --accent-soft: #e0e7ff; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #3730a3; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #a5b4fc; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4f46e5; color: #312e81; }
+  .bill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .b-item { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .b-item input { width: 100%; accent-color: #4f46e5; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pr-btn { padding: 7px 12px; border-radius: 12px; border: 1.5px solid #c7d2fe; background: #fff; color: #312e81; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pr-btn.on, .pr-btn.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4f46e5; color: #1e1b4b; }
+  .mn { background: #eef2ff; border: 1.5px dashed #6366f1; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #3730a3; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #4f46e5; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #312e81; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+  .cmp-card { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 16px; padding: 14px; font-size: 14.2px; }
+  .cmp-card b { display: block; color: #3730a3; font-family: 'Hind Siliguri', sans-serif; margin-bottom: 5px; font-size: 15.5px; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>💡 ১. তড়িৎ ক্ষমতা, কিলোওয়াট-ঘণ্টা ও সিস্টেম লস</h2>
+    <div class="coach">
+      <span class="coach-ico">⚡</span>
+      <div><b>মূল এককসমূহ:</b> কাজ ও শক্তির একক <b>জুল (J)</b>, ক্ষমতার একক <b>ওয়াট (W)</b> (<code>1 W = 1 V × 1 A</code>)। <code>1 kW = 10³ W</code>, <code>1 MW = 10⁶ W</code>। আন্তর্জাতিক বাণিজ্যিক একক হলো <b>কিলোওয়াট-ঘণ্টা (kWh) বা BOT ইউনিট</b>: <code>1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J (৩.৬ মেগা জুল)</code>!</div>
+    </div>
+
+    <div id="predBox3" class="card">
+      <p><b>বিদ্যুৎ গ্রিডের সেরা প্রশ্ন — আগে অনুমান করো:</b> পরিবাহী তারে তাপীয় সিস্টেম লস (<code>I²R</code>) কমাতে বিদ্যুৎকেন্দ্র থেকে দূর-দূরান্তে কোন ভোল্টেজে বিদ্যুৎ পাঠানো হয়?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="high">স্টেপ-আপ ট্রান্সফর্মার দিয়ে উচ্চ ভোল্টেজে! (প্রবাহ I কমে → I²R লস কমে!)</button>
+        <button class="pred-btn" data-p="low">খুব নিম্ন ভোল্টেজে পাঠানো হয়</button>
+      </div>
+      <div id="predOut3" style="margin-top:10px;font-weight:600;color:#312e81"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Bangladesh Electricity Bill Calculator -->
+  <section>
+    <h2>🧾 ২. লাইভ বাংলাদেশ বিদ্যুৎ বিল ও এনার্জি সেভিং ক্যালকুলেটর</h2>
+    <p>স্লাইডার ঘুরিয়ে অথবা পাঠ্যবইয়ের প্রিসেট চেপে তাৎক্ষণিক <b>ব্যয়িত ইউনিট (E = P × t / 1000)</b> ও <b>মাসিক বিদ্যুৎ বিল</b> হিসাব করো!</p>
+
+    <div class="preset-row" id="billPresets">
+      <button class="pr-btn on" data-pr="book">📘 পাঠ্যবই উদাহরণ (১×৬০W, ৫ঘ., ৮ টাকা = ৭২৳)</button>
+      <button class="pr-btn" data-pr="cqOld">🔥 সৃজনশীল (আগে): ৫×১০০W, ৬ঘ., ৫ টাকা</button>
+      <button class="pr-btn" data-pr="cqNew">🌿 সৃজনশীল (LED): ৫×২০W, ৬ঘ., ৫ টাকা (৮০% সাশ্রয়!)</button>
+    </div>
+
+    <div class="bill-grid">
+      <div class="b-item"><label><b>বাল্বের সংখ্যা: <span id="nVal">১</span>টি</b></label><input type="range" id="nSl" min="1" max="10" value="1"></div>
+      <div class="b-item"><label><b>প্রতিটির ক্ষমতা (P): <span id="wVal">৬০</span>W</b></label><input type="range" id="wSl" min="10" max="150" step="5" value="60"></div>
+      <div class="b-item"><label><b>দৈনিক সময়: <span id="hVal">৫</span> ঘণ্টা (৩০ দিন)</b></label><input type="range" id="hSl" min="1" max="12" value="5"></div>
+      <div class="b-item"><label><b>প্রতি ইউনিট মূল্য: <span id="rVal">৮</span> টাকা</b></label><input type="range" id="rSl" min="4" max="12" value="8"></div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="billSvg" viewBox="0 0 680 210" width="100%" aria-label="বিদ্যুৎ বিল মিটার">
+        <rect x="0" y="0" width="680" height="210" rx="18" fill="#1e1b4b" stroke="#a5b4fc" stroke-width="2"/>
+        <rect x="24" y="24" width="296" height="162" rx="14" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+        <text x="172" y="54" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#c7d2fe">⚡ ডিজিটাল kWh মিটার (৩০ দিন)</text>
+        <text id="svgUnit" x="172" y="106" text-anchor="middle" font-family="Fredoka, Hind Siliguri" font-weight="700" font-size="34" fill="#fef08a">৯.০ ইউনিট</text>
+        <text id="svgFormula" x="172" y="142" text-anchor="middle" font-family="Fredoka, Hind Siliguri" font-size="13.5" fill="#e0e7ff">E = (১×৬০ × ১৫০) ÷ ১০০০</text>
+        <text id="svgJoule" x="172" y="168" text-anchor="middle" font-family="Hind Siliguri" font-size="12.5" fill="#a5b4fc">দৈনিক ব্যয়: ০.৩০ ইউনিট</text>
+
+        <rect x="340" y="24" width="316" height="162" rx="14" fill="#ffffff"/>
+        <text x="498" y="54" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="15" fill="#4338ca">🧾 মাসিক বিদ্যুৎ বিল (৩০ দিন)</text>
+        <text id="svgBill" x="498" y="108" text-anchor="middle" font-family="Fredoka, Hind Siliguri" font-weight="700" font-size="36" fill="#059669">৭২ টাকা</text>
+        <text id="svgNote" x="498" y="146" text-anchor="middle" font-family="Hind Siliguri" font-weight="600" font-size="13" fill="#475569">প্রতি ইউনিট ৮ টাকা হিসাবে</text>
+        <text x="498" y="170" text-anchor="middle" font-family="Hind Siliguri" font-size="12" fill="#6366f1">CFL/LED বাল্ব ২০–৮০% বিদ্যুৎ সাশ্রয় করে!</text>
+      </svg>
+    </div>
+
+    <div id="mission3"></div>
+  </section>
+
+  <!-- Section 3: IPS vs UPS, System Loss & Energy Development -->
+  <section>
+    <h2>🔋 ৩. আইপিএস (IPS) বনাম ইউপিএস (UPS), সিস্টেম লস ও লোড শেডিং</h2>
+    <div class="coach">
+      <span class="coach-ico">💻</span>
+      <div><b>সব যন্ত্রেই ব্যাটারি (DC) → ইনভার্টার (AC):</b> মূল বিদ্যুৎ চালু থাকলে IPS ও UPS-এর ব্যাটারি চার্জ হয়। বিদ্যুৎ চলে গেলে কন্ট্রোলার সার্কিট ব্যাটারি ও <b>ইনভার্টার</b> চালু করে ডিসিকে এসিতে রূপান্তর করে বিদ্যুৎ সরবরাহ করে!</div>
+    </div>
+
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <b>🏠 আইপিএস (IPS)</b>
+        • চালু হতে সময় নেয়: <b>১–২ সেকেন্ড</b>।<br>
+        • ব্যবহার: বাসাবাড়ির লাইট-ফ্যান।<br>
+        • সুবিধা: বেশ <b>অনেকক্ষণ</b> যথেষ্ট পরিমাণ বিদ্যুৎ দিতে পারে!
+      </div>
+      <div class="cmp-card">
+        <b>🖥️ ইউপিএস (UPS)</b>
+        • চালু হতে সময় নেয়: মাত্র <b>১০ মিলিসেকেন্ড</b> (বিদ্যুৎ বন্ধ হয় না!)।<br>
+        • ব্যবহার: ডেস্কটপ কম্পিউটার ও সূক্ষ্ম যন্ত্রপাতি।<br>
+        • সুবিধা: ফাইল সেভ করে নিরাপদে কম্পিউটার বন্ধ করার সুযোগ দেয় (ব্যাকআপ সময় কম)।
+      </div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 এনার্জি সেভিং বাল্ব ও জাতীয় গ্রিডের জরুরি তথ্য</h4>
+      <p style="margin:0">• <b>CFL</b> (Compact Fluorescent Lamp) ও <b>LED</b> (Light Emitting Diode) বাল্বে <b>২০–৮০%</b> বিদ্যুৎ বাঁচে এবং সাধারণ বাল্বের চেয়ে <b>৩–২৫ গুণ</b> বেশি টিকে! প্রতি পরিবারে ১টি করে বাল্ব বদলালে প্রতিবছর <b>৩০ লক্ষ নতুন পরিবারে</b> বিদ্যুৎ দেওয়া সম্ভব!<br>
+      • <b>সিস্টেম লস (I²R):</b> বিদ্যুৎকেন্দ্রে <b>স্টেপ-আপ ট্রান্সফর্মার</b> দিয়ে উচ্চ ভোল্টেজে পাঠানো হয় এবং গ্রাহক পর্যায়ে <b>স্টেপ-ডাউন ট্রান্সফর্মার</b> দিয়ে ২২০V-এ নামানো হয়!<br>
+      • <b>লোড শেডিং:</b> চাহিদা উৎপাদনের চেয়ে বেশি হলে সাব-স্টেশনগুলো চক্রাকারে বিভিন্ন এলাকায় বিদ্যুৎ বন্ধ রাখে। আর একটি দেশ কতটুকু উন্নত তা বোঝার প্রথম মাপকাঠি হলো <b>শক্তির ব্যবহার</b> (শিক্ষা, কৃষি সেচ/সার, স্বাস্থ্যসেবা ও শিল্প)!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ একটি বাল্বের গায়ে ‘220V–60W’ লেখা থাকার অর্থ কী?</b>
+        <div class="ans">বাল্বটিকে <b>২২০ ভোল্ট</b> বিভব পার্থক্যে সংযুক্ত করলে এটি সবচেয়ে উজ্জ্বলভাবে জ্বলবে এবং তখন <b>প্রতি সেকেন্ডে ৬০ জুল</b> তড়িৎ শক্তি আলো ও তাপশক্তিতে রূপান্তরিত হবে!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ IPS ও UPS-এ ইনভার্টারের (Inverter) কাজ কী?</b>
+        <div class="ans">ব্যাটারি থেকে সরাসরি <b>ডিসি (DC)</b> বিদ্যুৎ পাওয়া যায়, কিন্তু বাসার লাইট-ফ্যান ও কম্পিউটার চলে <b>এসি (AC)</b> বিদ্যুতে। ইনভার্টার ব্যাটারির ডিসি বিদ্যুৎকে এসি বিদ্যুতে রূপান্তর করে!</div>
+      </div>
+    </div>
+
+    <h3>🎮 বাছাই করো: কোন বৈশিষ্ট্যটি IPS, UPS নাকি ট্রান্সফর্মারের?</h3>
+    <div id="sortBox3"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox3"></div>
+    <div id="quizBox3" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: উচ্চ ভোল্টেজে I²R লস কীভাবে ১০০ গুণ কমে?</summary>
+      <div class="bridge-body">
+        <p>ধরো নির্দিষ্ট ক্ষমতা <code>P = VI</code> পাঠাতে হবে। ভোল্টেজ <code>V</code> ১০ গুণ বাড়ালে প্রবাহ <code>I</code> ১০ গুণ কমে যায়! আর যেহেতু তাপীয় অপচয় <code>P_loss = I²R</code>, তাই <code>I</code> ১০ গুণ কমলে <code>I²R</code> অপচয় <b>১০² = ১০০ গুণ কমে যায়</b>! এজন্যই বাংলাদেশে জাতীয় গ্রিডে 132 kV, 230 kV ও 400 kV উচ্চ ভোল্টেজে বিদ্যুৎ সঞ্চালন করা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে সহজ ভাষায় বোঝাও: কেন ডেস্কটপ কম্পিউটারে <b>IPS</b>-এর বদলে <b>UPS</b> লাগাতে হয়, আর ১০০W সাধারণ বাল্ব বদলে ২০W LED লাগালে কত % বিল কমে?</p>
+      <button class="btn" id="teachBtn3">✅ ১০ মিলিসেকেন্ড বনাম ১–২ সেকেন্ড ও ৮০% সাশ্রয় দুটোই বোঝাতে পারছি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'তড়িৎ ক্ষমতা, বিল, IPS/UPS ও সিস্টেম লস',
+  tag: 'অধ্যায় ১১ · পাঠ ৩',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut3');
+  if (btn.dataset.p === 'high') {
+    L.good();
+    out.textContent = '🌟 নিখুঁত! স্টেপ-আপ ট্রান্সফর্মারে উচ্চ ভোল্টেজে বিদ্যুৎ পাঠালে তড়িৎ প্রবাহ I কমে যায়, ফলে রোধজনিত তাপীয় লস (I²R) অনেক কমে যায়!';
+  } else {
+    L.pop();
+    out.textContent = '💡 নিম্ন ভোল্টেজে প্রবাহ I বেড়ে গিয়ে তার গরম হয়ে প্রচুর I²R লস হয়! তাই উচ্চ ভোল্টেজে পাঠানো হয়।';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+const m3 = L.mission(document.getElementById('mission3'), [
+  'পাঠ্যবই উদাহরণ (১×৬০W, ৫ঘ., ৮ টাকা = ৭২ টাকা) যাচাই করো',
+  'সৃজনশীল (আগে: ৫×১০০W) ও (LED: ৫×২০W) তুলনা করে ৮০% সাশ্রয় দেখো',
+  'স্লাইডার ঘুরিয়ে নিজের বাড়ির একটি কাস্টম বিদ্যুৎ বিল হিসাব করো'
+], 'l3-lab', 'বিদ্যুৎ বিল বিশারদ');
+
+let gotOld = false, gotNew = false;
+
+function calcBill() {
+  const n = Number(document.getElementById('nSl').value);
+  const w = Number(document.getElementById('wSl').value);
+  const h = Number(document.getElementById('hSl').value);
+  const r = Number(document.getElementById('rSl').value);
+  document.getElementById('nVal').textContent = L.BN(n);
+  document.getElementById('wVal').textContent = L.BN(w);
+  document.getElementById('hVal').textContent = L.BN(h);
+  document.getElementById('rVal').textContent = L.BN(r);
+
+  const dayU = (n * w * h) / 1000;
+  const monU = dayU * 30;
+  const bill = monU * r;
+  document.getElementById('svgUnit').textContent = L.BN(monU.toFixed(1)) + ' ইউনিট';
+  document.getElementById('svgFormula').textContent = `E = (${L.BN(n)}×${L.BN(w)} × ${L.BN(h * 30)}) ÷ ১০০০`;
+  document.getElementById('svgJoule').textContent = `দৈনিক ব্যয়: ${L.BN(dayU.toFixed(2))} ইউনিট (${L.BN((dayU * r).toFixed(1))} টাকা)`;
+  document.getElementById('svgBill').textContent = L.BN(Math.round(bill)) + ' টাকা';
+  document.getElementById('svgNote').textContent = `প্রতি ইউনিট ${L.BN(r)} টাকা হিসাবে (৩০ দিনে)`;
+  if (n === 1 && w === 60 && h === 5 && r === 8) m3.hit(0);
+}
+
+['nSl', 'wSl', 'hSl', 'rSl'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  m3.hit(2); calcBill();
+}));
+
+document.querySelectorAll('#billPresets .pr-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#billPresets .pr-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  if (b.dataset.pr === 'book') {
+    nSl.value = 1; wSl.value = 60; hSl.value = 5; rSl.value = 8;
+  } else if (b.dataset.pr === 'cqOld') {
+    nSl.value = 5; wSl.value = 100; hSl.value = 6; rSl.value = 5; gotOld = true;
+  } else {
+    nSl.value = 5; wSl.value = 20; hSl.value = 6; rSl.value = 5; gotNew = true;
+  }
+  if (gotOld && gotNew) m3.hit(1);
+  L.good(); calcBill();
+}));
+calcBill();
+
+// Sort Game
+L.sort(document.getElementById('sortBox3'), {
+  buckets: [
+    { id: 'ips', label: '🏠 আইপিএস (IPS)' },
+    { id: 'ups', label: '🖥️ ইউপিএস (UPS)' },
+    { id: 'tr', label: '⚡ ট্রান্সফর্মার' }
+  ],
+  items: [
+    { text: 'চালু হতে ১–২ সেকেন্ড লাগে, লাইট-ফ্যান অনেকক্ষণ চালায়', bucket: 'ips' },
+    { text: '১০ মিলিসেকেন্ডে চালু হয়, কম্পিউটারের তথ্য রক্ষা করে', bucket: 'ups' },
+    { text: 'স্টেপ-আপ করে উচ্চ ভোল্টেজে I²R লস কমায়', bucket: 'tr' },
+    { text: 'স্টেপ-ডাউন করে গ্রাহকের ব্যবহারযোগ্য ভোল্টেজে নামায়', bucket: 'tr' }
+  ]
+}, 'l3-sort', 'তড়িৎ যন্ত্র বাছাই');
+
+// Solve
+L.solve(document.getElementById('solveBox3'), [
+  {
+    q: '১) ১০০ ওয়াটের ৫টি বাল্ব প্রতিদিন ৬ ঘণ্টা জ্বললে ৩০ দিনে মোট কত ইউনিট (kWh) বিদ্যুৎ খরচ হবে?',
+    ans: 90,
+    unit: 'ইউনিট',
+    hint: 'E = (৫ × ১০০ × ৬ × ৩০) ÷ ১০০০ = ৯০,০০০ ÷ ১০০০!'
+  },
+  {
+    q: '২) ১ কিলোওয়াট-ঘণ্টা = কত মেগাজুল (MJ)? (দশমিক সংখ্যা লেখো)',
+    ans: 3.6,
+    tol: 0.05,
+    unit: 'মেগাজুল',
+    hint: 'পৃষ্ঠা ২৪১: ১ kWh = ৩.৬ × ১০⁶ জুল = ৩.৬ মেগাজুল!'
+  }
+], 'l3-solve', 'বিদ্যুৎ বিল গণনা');
+
+// Quiz
+L.quiz(document.getElementById('quizBox3'), [
+  [
+    'বিদ্যুৎ প্রবাহ বন্ধ হওয়ার কত সময়ের মধ্যে ইউপিএস (UPS) বিদ্যুৎ প্রবাহ নিশ্চিত করে?',
+    ['১০ মিলিসেকেন্ড', '১ থেকে ২ সেকেন্ড', '১০ সেকেন্ড', '১ মিনিট'],
+    'পৃষ্ঠা ২৪৩ অনুযায়ী UPS মাত্র ১০ মিলিসেকেন্ডের মধ্যে বিদ্যুৎ প্রবাহ নিশ্চিত করে বলে কম্পিউটার বন্ধ হয় না। (IPS নেয় ১–২ সেকেন্ড!)',
+    'কম্পিউটার বন্ধ হওয়ার আগেই এক সেকেন্ডের একশ ভাগের এক ভাগ সময়ে!'
+  ],
+  [
+    'পরিবাহী তারের রোধ R এবং তড়িৎ প্রবাহ I হলে তাপ হিসেবে সিস্টেম লসের সূত্র কোনটি?',
+    ['I²R', 'I/R', 'R/I', 'I + R'],
+    'পৃষ্ঠা ২৪৪ অনুযায়ী একটি রোধ R-এর ভেতর দিয়ে I প্রবাহ চললে সবসময় I²R পরিমাণ তাপ উৎপন্ন হয়ে বিদ্যুৎ শক্তির লস হয়।',
+    'প্রবাহের বর্গের সাথে রোধের গুণফল!'
+  ],
+  [
+    'প্রতিটি পরিবার একটি করে সাধারণ বাল্বের বদলে এনার্জি সেভিং বাল্ব ব্যবহার করলে যে বিদ্যুৎ বাঁচবে, তা দিয়ে প্রতিবছর কত লক্ষ পরিবারে সংযোগ দেওয়া সম্ভব?',
+    ['৩০ লক্ষ পরিবারে', '৫ লক্ষ পরিবারে', '১০ লক্ষ পরিবারে', '১ লক্ষ পরিবারে'],
+    'পৃষ্ঠা ২৪২-এর পরিসংখ্যান অনুযায়ী প্রতিবছর ৩০ লক্ষ পরিবারে নতুন বিদ্যুৎ সংযোগ দেওয়া সম্ভব!',
+    'পৃষ্ঠা ২৪২-এ ৩০ লক্ষের কথা বলা হয়েছে!'
+  ]
+], 'l3-quiz', 'ক্ষমতা ও বিল কুইজ');
+
+document.getElementById('teachBtn3').addEventListener('click', () => {
+  L.win('l3-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('অসাধারণ! তুমি বিদ্যুৎ বিল, IPS/UPS ও সিস্টেম লসে পুরোপুরি দক্ষ!');
+});
+</script>
+</body>
+</html>
