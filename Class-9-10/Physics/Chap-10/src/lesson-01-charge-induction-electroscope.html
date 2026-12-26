@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: আধান, ঘর্ষণ, আবেশ ও তড়িৎবীক্ষণ যন্ত্র — পদার্থবিজ্ঞান অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #312e81; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #6366f1; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #a5b4fc;
+    background: #eef2ff; color: #312e81; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #c7d2fe; border-color: #4338ca; color: #1e1b4b; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #3730a3; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #eef2ff, #ffffff);
+    border: 1.5px solid #c7d2fe; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #a5b4fc;
+    background: #fff; color: #3730a3; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4338ca; color: #1e1b4b; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 16.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #4338ca; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #c7d2fe; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🪮</div>
+      <div class="coach-txt">
+        <b>সৃজনশীল ১ (পৃ. ২৯৭) — রিমা বনাম সীমার তর্ক!</b> শীতকালে শুষ্ক চুল আঁচড়ানোর পর রিমার চিরুনি কাগজের টুকরো টেনে নিচ্ছে! সীমা বলল চিরুনিটা ধনাত্মক (`+`), আর রিমা বলল ঋণাত্মক (`−`)! পদার্থবিজ্ঞানের গবেষণাগারে <b>তড়িৎবীক্ষণ যন্ত্র (Electroscope)</b> দিয়ে চলো আজ সত্যিটা প্রমাণ করি!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#312e81">🔮 অনুমান করো (তড়িৎবীক্ষণ যন্ত্রের নিয়ম!):</div>
+      <p style="margin:6px 0 0">ধনাত্মক (`+`) চার্জে চার্জিত একটি তড়িৎবীক্ষণ যন্ত্রের চাকতির কাছে রিমার ঋণাত্মক (`−`) চিরুনি আনলে ভেতরের সোনার পাত দুটির ফাঁকের কী হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="shrink" type="button">ফাঁক কমে (সংকুচিত হয়ে) যাবে!</button>
+        <button class="pred-btn" data-p="wider" type="button">ফাঁক আরও অনেক বেড়ে যাবে</button>
+        <button class="pred-btn" data-p="same" type="button">একদমই নড়বে না</button>
+      </div>
+      <div class="pred-fb" id="predFb1">তোমার উত্তর বেছে নাও, তারপর নিচের গোল্ড-লিফ তড়িৎবীক্ষণ ল্যাবে নিজে পরীক্ষা চালাও!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔬 ইন্টারঅ্যাকটিভ তড়িৎবীক্ষণ যন্ত্র (Electroscope) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnInitPos" type="button">➕ যন্ত্রটিকে ধনাত্মক (+) চার্জ করো</button>
+        <button class="mode-btn" id="btnReset" type="button">⚪ চার্জশূন্য (নিরপেক্ষ) করো</button>
+      </div>
+      <div class="mode-row">
+        <button class="mode-btn" id="btnBringNone" type="button">🚫 কোনো দণ্ড নেই</button>
+        <button class="mode-btn" id="btnBringGlass" type="button">🧪 সিল্কে ঘষা কাচদণ্ড (+ +) কাছে আনো</button>
+        <button class="mode-btn" id="btnBringComb" type="button">🪮 রিমার চিরুনি (− −) কাছে আনো (CQ #1)</button>
+      </div>
+
+      <svg id="elecSvg" viewBox="0 0 640 265" width="100%" style="display:block;max-height:265px">
+        <rect x="0" y="0" width="640" height="265" rx="14" fill="#ffffff"/>
+        <!-- Glass jar -->
+        <rect x="200" y="95" width="240" height="150" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+        <!-- Cork insulator -->
+        <rect x="292" y="86" width="56" height="20" rx="4" fill="#b45309"/>
+        <!-- Metal rod -->
+        <line x1="320" y1="54" x2="320" y2="168" stroke="#475569" stroke-width="5"/>
+        <!-- Metal disc -->
+        <ellipse cx="320" cy="54" rx="44" ry="10" fill="#64748b" stroke="#334155" stroke-width="2"/>
+        <!-- Gold leaves -->
+        <line id="leafL" x1="320" y1="168" x2="294" y2="220" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <line id="leafR" x1="320" y1="168" x2="346" y2="220" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <text id="leafSignL" x="284" y="216" font-size="14" fill="#dc2626" font-weight="700">+</text>
+        <text id="leafSignR" x="352" y="216" font-size="14" fill="#dc2626" font-weight="700">+</text>
+        <text id="discSign" x="320" y="58" text-anchor="middle" font-size="12" fill="#fde047" font-weight="700">+ + +</text>
+
+        <!-- Test rod brought near disc -->
+        <g id="testRodGrp" style="display:none">
+          <rect id="rodRect" x="385" y="14" width="140" height="24" rx="8" fill="#4f46e5"/>
+          <text id="rodLbl" x="455" y="30" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="700">রিমার চিরুনি (− − −)</text>
+        </g>
+
+        <text id="elBanner" x="320" y="256" text-anchor="middle" font-size="13" fill="#312e81" font-weight="700">ধনাত্মক চার্জে পাত দুটি পরস্পরকে বিকর্ষণ করে ফাঁক হয়ে আছে!</text>
+      </svg>
+
+      <div class="readout">
+        <div class="ro"><div class="k">যন্ত্রের প্রাথমিক চার্জ</div><div class="v" id="roBase">ধনাত্মক (+)</div></div>
+        <div class="ro"><div class="k">কাছে আনা বস্তু</div><div class="v" id="roObj">কোনোটিই নয়</div></div>
+        <div class="ro"><div class="k">সোনার পাতের ফাঁক</div><div class="v" id="roGap">মাঝারি (28°)</div></div>
+        <div class="ro"><div class="k">সিদ্ধান্ত</div><div class="v" id="roVerdict">পরীক্ষার জন্য প্রস্তুত</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚛️</div>
+      <div class="coach-txt">
+        <b>ঘর্ষণ ও আবেশের আসল বিজ্ঞান (পৃ. ২৭৪–২৭৮):</b><br>
+        • স্বাভাবিক পরমাণুতে সমান সংখ্যক প্রোটন (`+`) ও ইলেকট্রন (`−`) থাকে—তাই চার্জ নিরপেক্ষ!<br>
+        • ঘর্ষণে শুধু <b>ইলেকট্রন</b> এক বস্তু থেকে অন্য বস্তুতে যায়: <b>সিল্কে ঘষা কাচদণ্ড = ধনাত্মক (`+`)</b> (ইলেকট্রন হারায়), আর <b>শুষ্ক চুলে ঘষা চিরুনি = ঋণাত্মক (`−`)</b> (ইলেকট্রন গ্রহণ করে)!<br>
+        • <b>আবেশ (Induction):</b> ঋণাত্মক চিরুনি নিরপেক্ষ কাগজের কাছে আনলে কাছের প্রান্তে `+` আবেশিত হয় বলে আকর্ষণ ঘটে; ছুঁয়ে ফেললে কাগজও `−` হয়ে বিকর্ষিত হয়ে ছিটকে পড়ে!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "ঘর্ষণে নড়ে শুধু ইলেকট্রন—প্রোটন থাকে ঘরে! কাচ-সিল্কে কাচ হয় (+), চুল-চিরুনিতে চিরুনি (−) ধরে! ইলেকট্রোস্কোপে একই চার্জে ফাঁক বাড়ে, বিপরীতে কমে ধীরে!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 শিশু হামাগুড়ি দেওয়ার সময় মাথার চুল খাড়া হয়ে যায় কেন? (সংক্ষিপ্ত প্রশ্ন ৩)</div>
+        <div class="flip-a">মেঝে বা কার্পেটের সাথে ঘর্ষণে শিশুর শরীরে স্থির চার্জ জমা হয় এবং প্রতিটি চুলে একই ধর্মী চার্জ ছড়িয়ে পড়ে। সমধর্মী চার্জ পরস্পরকে বিকর্ষণ করে বলে চুলগুলো খাড়া হয়ে যায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 ইলেকট্রন ও প্রোটনের চার্জের মান কত? (পৃ. ২৮০)</div>
+        <div class="flip-a">ইলেকট্রনের চার্জ = <span class="m">−1.6 × 10⁻¹⁹ C</span> এবং প্রোটনের চার্জ = <span class="m">+1.6 × 10⁻¹⁹ C</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: স্থির বিদ্যুতের ঘটনা ও কারণ মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ চার্জ ও ইলেকট্রন সংখ্যার অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ১ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: আধানের কোয়ান্টায়ন Q = n·e!</summary>
+      <div class="bridge-body">
+        <p>প্রকৃতিতে কোনো বস্তুর চার্জ কখনোই ভগ্নাংশ ইলেকট্রন হতে পারে না—সবসময় ইলেকট্রনের চার্জের পূর্ণ গুণিতক (<span class="m">Q = ±n × 1.6 × 10⁻¹⁹ C</span>)! মাত্র <span class="m">1 C</span> চার্জ বানাতে প্রায় <span class="m">6.25 × 10¹⁸</span>টি ইলেকট্রন সরাতে হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে বোঝাও: চিরুনির সাথে কাগজের টুকরো লাফিয়ে লেগে যাওয়ার একটু পরই আবার কেন নিজে নিজে ছিটকে পড়ে যায় (পৃ. ২৭৬)?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'আধান, ঘর্ষণ, আবেশ ও তড়িৎবীক্ষণ যন্ত্র',
+  tag: 'পদার্থবিজ্ঞান ১০ · পাঠ ১',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-02-coulombs-law.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb1');
+    if (btn.dataset.p === 'shrink') {
+      L.good();
+      fb.textContent = '🎉 একদম নিখুঁত! বিপরীত (−) চিরুনি কাছে আনলে পাতের (+) চার্জ চাকতিতে উঠে আসে, ফলে পাতের ফাঁক কমে যায়!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 নিচের ল্যাবে এখনই রিমার চিরুনি (−) কাছে এনে দেখো: বিপরীত চার্জ আনলে সোনার পাতের ফাঁক কমে যাবে!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'ধনাত্মক (+) যন্ত্রে সিল্কে ঘষা কাচদণ্ড (+) এনে পাতের ফাঁক আরও বাড়তে (52°) দেখো',
+  'ধনাত্মক (+) যন্ত্রে রিমার চিরুনি (−) এনে পাতের ফাঁক কমতে (10°) দেখো — প্রমাণ হলো রিমা ঠিক!',
+  'যন্ত্রটি চার্জশূন্য (নিরপেক্ষ) করে যেকোনো চার্জিত দণ্ড এনে আবেশের কারণে পাত ফাঁক হতে দেখো'
+], 'l1-mission', 'চমৎকার! তুমি তড়িৎবীক্ষণ যন্ত্র দিয়ে আধানের অস্তিত্ব ও প্রকৃতি দুটোই প্রমাণ করেছ!');
+
+let baseCharge = 'pos', rod = 'none';
+
+function renderElec() {
+  let deg = 0, discTxt = '', leafTxt = '', banner = '', verdict = '';
+  const rodGrp = document.getElementById('testRodGrp');
+  const rodRect = document.getElementById('rodRect');
+  const rodLbl = document.getElementById('rodLbl');
+
+  if (rod === 'none') {
+    rodGrp.style.display = 'none';
+    if (baseCharge === 'pos') {
+      deg = 28; discTxt = '+ + +'; leafTxt = '+';
+      banner = 'ধনাত্মক (+) চার্জে পাত দুটি পরস্পরকে বিকর্ষণ করে মাঝারি ফাঁক (28°) হয়ে আছে!';
+      verdict = 'পরিচিত ধনাত্মক (+) চার্জ';
+    } else {
+      deg = 2; discTxt = 'নিরপেক্ষ'; leafTxt = '';
+      banner = 'যন্ত্রটি চার্জশূন্য: সোনার পাত দুটি গায়ে গায়ে লেগে আছে!';
+      verdict = 'চার্জশূন্য (0°)';
+    }
+  } else if (rod === 'glass') {
+    rodGrp.style.display = '';
+    rodRect.setAttribute('fill', '#dc2626');
+    rodLbl.textContent = 'কাচদণ্ড (+ + +)';
+    if (baseCharge === 'pos') {
+      deg = 52; discTxt = '+'; leafTxt = '++';
+      banner = '🔥 সমধর্মী কাচদণ্ড (+) আনায় আরও (+) চার্জ পাতে নেমে গেছে ⇒ ফাঁক বেড়ে 52°!';
+      verdict = 'সমধর্মী (+) আধান নিশ্চিত!';
+      mission.done(0);
+    } else {
+      deg = 26; discTxt = '− − −'; leafTxt = '+';
+      banner = 'আবেশের ফলে চাকতিতে (−) ও পাতে (+) চার্জ জমা হওয়ায় পাত ফাঁক হয়েছে!';
+      verdict = 'চার্জের অস্তিত্ব প্রমাণিত!';
+      mission.done(2);
+    }
+  } else {
+    rodGrp.style.display = '';
+    rodRect.setAttribute('fill', '#4f46e5');
+    rodLbl.textContent = 'রিমার চিরুনি (− − −)';
+    if (baseCharge === 'pos') {
+      deg = 10; discTxt = '++++'; leafTxt = '+';
+      banner = '✅ রিমার চিরুনি (−) আনায় পাতের (+) চার্জ চাকতিতে টেনে নিয়েছে ⇒ ফাঁক কমে 10°! রিমা সঠিক!';
+      verdict = 'বিপরীত (−) আধান নিশ্চিত!';
+      mission.done(1);
+    } else {
+      deg = 26; discTxt = '+ + +'; leafTxt = '−';
+      banner = 'আবেশের ফলে চাকতিতে (+) ও পাতে (−) চার্জ জমা হওয়ায় পাত ফাঁক হয়েছে!';
+      verdict = 'চার্জের অস্তিত্ব প্রমাণিত!';
+      mission.done(2);
+    }
+  }
+
+  const rad = (deg * Math.PI) / 180;
+  const len = 58;
+  document.getElementById('leafL').setAttribute('x2', (320 - len * Math.sin(rad)).toFixed(1));
+  document.getElementById('leafL').setAttribute('y2', (168 + len * Math.cos(rad)).toFixed(1));
+  document.getElementById('leafR').setAttribute('x2', (320 + len * Math.sin(rad)).toFixed(1));
+  document.getElementById('leafR').setAttribute('y2', (168 + len * Math.cos(rad)).toFixed(1));
+  document.getElementById('leafSignL').textContent = leafTxt;
+  document.getElementById('leafSignR').textContent = leafTxt;
+  document.getElementById('discSign').textContent = discTxt;
+  document.getElementById('elBanner').textContent = banner;
+
+  document.getElementById('roBase').textContent = baseCharge === 'pos' ? 'ধনাত্মক (+)' : 'চার্জশূন্য (০)';
+  document.getElementById('roObj').textContent = rod === 'none' ? 'কোনোটিই নয়' : (rod === 'glass' ? 'কাচদণ্ড (+)' : 'রিমার চিরুনি (−)');
+  document.getElementById('roGap').textContent = deg + '°';
+  document.getElementById('roVerdict').textContent = verdict;
+}
+
+document.getElementById('btnInitPos').addEventListener('click', () => { baseCharge = 'pos'; document.getElementById('btnInitPos').classList.add('on'); document.getElementById('btnReset').classList.remove('on'); renderElec(); L.pop(); });
+document.getElementById('btnReset').addEventListener('click', () => { baseCharge = 'zero'; document.getElementById('btnReset').classList.add('on'); document.getElementById('btnInitPos').classList.remove('on'); renderElec(); L.pop(); });
+document.getElementById('btnBringNone').addEventListener('click', () => { rod = 'none'; renderElec(); L.pop(); });
+document.getElementById('btnBringGlass').addEventListener('click', () => { rod = 'glass'; renderElec(); L.pop(); });
+document.getElementById('btnBringComb').addEventListener('click', () => { rod = 'comb'; renderElec(); L.pop(); });
+renderElec();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['তড়িৎবীক্ষণ যন্ত্র (Electroscope)', 'আধানের অস্তিত্ব ও প্রকৃতি নির্ণয় করে'],
+  ['সিল্ক দিয়ে কাচদণ্ড ঘষলে', 'কাচ ইলেকট্রন হারিয়ে ধনাত্মক (+) হয়'],
+  ['শুষ্ক চুল বা ফ্লানেলে চিরুনি ঘষলে', 'চিরুনি ইলেকট্রন পেয়ে ঋণাত্মক (−) হয়'],
+  ['চার্জবিহীন কাগজের কাছে চিরুনি আনলে', 'আবেশের কারণে বিপরীত চার্জ কাছে এসে আকর্ষণ হয়'],
+  ['হামাগুড়িতে শিশুর চুল খাড়া হওয়া', 'সমধর্মী চার্জের বিকর্ষণের কারণে ঘটে']
+], 'l1-match', 'ঘর্ষণ, আবেশ ও ইলেকট্রোস্কোপের সব ঘটনা নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'কোনো নিরপেক্ষ বস্তু থেকে 5 × 10¹⁹টি ইলেকট্রন সরিয়ে নিলে বস্তুটির ধনাত্মক চার্জ কত কুলম্ব (C)? (e = 1.6 × 10⁻¹⁹ C)',
+    ans: 8, tol: 0.1,
+    hint: 'Q = n × e = (5 × 10¹⁹) × (1.6 × 10⁻¹⁹) = 5 × 1.6 = 8 C!'
+  },
+  {
+    q: '1 A তড়িৎ প্রবাহ 12 সেকেন্ড ধরে চললে মোট কত কুলম্ব (C) চার্জ প্রবাহিত হয়? (Q = I t)',
+    ans: 12,
+    hint: 'Q = 1 × 12 = 12 C।'
+  },
+  {
+    q: 'কোনো বস্তুতে +6 C এবং −2 C আধান একত্রিত হলে নিট চার্জ কত কুলম্ব (C)?',
+    ans: 4,
+    hint: '+6 + (−2) = +4 C।'
+  }
+], 'solve', 'আধানের সব অঙ্ক নির্ভুলভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ২৯৫) কোনো বস্তুতে আধানের অস্তিত্ব নির্ণয়ের যন্ত্র হলো—',
+    ['তড়িৎবীক্ষণ যন্ত্র', 'অ্যামিটার', 'ভোল্টমিটার', 'অণুবীক্ষণ যন্ত্র'],
+    'তড়িৎবীক্ষণ যন্ত্র (Electroscope) দিয়ে কোনো বস্তুতে আধানের অস্তিত্ব ও প্রকৃতি নির্ণয় করা হয়!',
+    'সোনার পাতযুক্ত কাচের বোতলের যন্ত্রটির নাম কী?'
+  ],
+  [
+    'ধনাত্মক চার্জে আহিত তড়িৎবীক্ষণ যন্ত্রের কাছে একটি চার্জিত চিরুনি আনায় পাতের ফাঁক কমে গেল। চিরুনিটির চার্জ কী?',
+    ['ঋণাত্মক (−)', 'ধনাত্মক (+)', 'নিরপেক্ষ', 'কোনোটিই নয়'],
+    'বিপরীত চার্জ আনলেই পাতের ফাঁক কমে যায়—তাই চিরুনিটি ঋণাত্মক (−)!',
+    'সমধর্মী আনলে ফাঁক বাড়ে, আর বিপরীত আনলে ফাঁক কমে!'
+  ],
+  [
+    'ঘর্ষণের ফলে বস্তু আহিত হওয়ার সময় পরমাণুর কোন কণাটি এক বস্তু থেকে অন্য বস্তুতে যায়?',
+    ['ইলেকট্রন', 'প্রোটন', 'নিউট্রন', 'নিউক্লিয়াস'],
+    'প্রোটন নিউক্লিয়াসে দৃঢ়ভাবে বাঁধা থাকে—তাই ঘর্ষণে কেবল বাইরের ইলেকট্রনই স্থানান্তরিত হয়!',
+    'পরমাণুর বাইরে কোন কণাটি মুক্তভাবে ঘোরে?'
+  ]
+], 'quiz', 'পাঠ ১ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l1-teach', 'দারুণ ব্যাখ্যা! কাগজটি চিরুনি ছোঁয়ার সাথে সাথেই চিরুনি থেকে ঋণাত্মক চার্জ পেয়ে নিজেও ঋণাত্মক হয়ে যায়—ফলে সমধর্মী বিকর্ষণে ছিটকে পড়ে!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: কুলম্বের সূত্র ও ত্রি-আধান সাম্যাবস্থা — পদার্থবিজ্ঞান অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #312e81; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #6366f1; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #a5b4fc;
+    background: #eef2ff; color: #312e81; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #c7d2fe; border-color: #4338ca; color: #1e1b4b; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #3730a3; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #eef2ff, #ffffff);
+    border: 1.5px solid #c7d2fe; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #a5b4fc;
+    background: #fff; color: #3730a3; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4338ca; color: #1e1b4b; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 165px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #312e81; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #4f46e5; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17px 'Fredoka', 'Hind Siliguri', sans-serif; color: #4338ca; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #c7d2fe; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧲</div>
+      <div class="coach-txt">
+        <b>নিউটনের মহাকর্ষ সূত্রের যমজ ভাই হলো কুলম্বের সূত্র!</b> মহাকর্ষে <span class="m">F = G m₁m₂/r²</span>, আর কুলম্বের সূত্রে শুধু ভর বদলে চার্জ আর <span class="m">G</span> বদলে <span class="m">k = 9 × 10⁹ N m² C⁻²</span>: <b><span class="m">F = k q₁q₂ / r²</span></b>! পার্থক্য হলো মহাকর্ষ কেবল আকর্ষণ করে, কিন্তু তড়িৎ বল <b>আকর্ষণ ও বিকর্ষণ উভয়ই</b> করে!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#312e81">🔮 অনুমান করো (সৃজনশীল ২ঘ, চিত্র ১০.১৮-এর চ্যালেঞ্জ!):</div>
+      <p style="margin:6px 0 0">একই সরলরেখায় <span class="m">1 m</span> পরপর <span class="m">q₁ = +2 C</span>, <span class="m">q₂ = −1 C</span> এবং <span class="m">q₃ = +1 C</span> রাখা আছে। <span class="m">q₁</span>-এর মান বাড়িয়ে ঠিক কত করলে <span class="m">q₃</span> আধানটি <b>কোনো নিট বল অনুভব করবে না</b>?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="4" type="button">+4 C (কারণ q₁ থেকে দূরত্ব ২ গুণ = 2 m ⇒ 2² = 4 গুণ চার্জ লাগবে!)</button>
+        <button class="pred-btn" data-p="2" type="button">+2 C-ই যথেষ্ট</button>
+        <button class="pred-btn" data-p="1" type="button">+1 C</button>
+      </div>
+      <div class="pred-fb" id="predFb2">উত্তর বেছে নাও, তারপর নিচের কুলম্ব ও ত্রি-আধান ব্যালান্স ল্যাবে পরীক্ষা করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚖️ ইন্টারঅ্যাকটিভ কুলম্ব বল ও সৃজনশীল ২ (চিত্র ১০.১৮) সাম্যাবস্থা ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnCQ2" type="button">⚖️ সৃজনশীল ২: ৩-আধান সাম্যাবস্থা (চিত্র ১০.১৮)</button>
+        <button class="mode-btn" id="btnPair" type="button">⚡ ২-আধান কুলম্ব এক্সপ্লোরার (চিত্র ১০.১০a)</button>
+      </div>
+
+      <svg id="coulSvg" viewBox="0 0 640 230" width="100%" style="display:block;max-height:230px">
+        <rect x="0" y="0" width="640" height="230" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: CQ2 3-charge collinear balance -->
+        <g id="gCQ2">
+          <line x1="60" y1="120" x2="580" y2="120" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+          <!-- q1 at x=120, q2 at x=310 (1m), q3 at x=500 (1m) -->
+          <circle cx="120" cy="120" r="26" fill="#dc2626"/>
+          <text id="q1Lbl" x="120" y="125" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+2 C</text>
+          <text x="120" y="164" text-anchor="middle" font-size="12.5" fill="#b91c1c" font-weight="700">q₁ (r₁₃ = 2 m)</text>
+
+          <circle cx="310" cy="120" r="24" fill="#2563eb"/>
+          <text x="310" y="125" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">−1 C</text>
+          <text x="310" y="164" text-anchor="middle" font-size="12.5" fill="#1d4ed8" font-weight="700">q₂ (r₂₃ = 1 m)</text>
+
+          <circle cx="500" cy="120" r="24" fill="#059669"/>
+          <text x="500" y="125" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+1 C</text>
+          <text x="500" y="164" text-anchor="middle" font-size="12.5" fill="#047857" font-weight="700">q₃ (পরীক্ষা আধান)</text>
+
+          <!-- Distance brackets -->
+          <text x="215" y="108" text-anchor="middle" font-size="12" fill="#475569" font-weight="700">← 1 m →</text>
+          <text x="405" y="108" text-anchor="middle" font-size="12" fill="#475569" font-weight="700">← 1 m →</text>
+
+          <!-- Force arrows on q3 -->
+          <line id="arrLeft" x1="472" y1="74" x2="392" y2="74" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="384,74 396,67 396,81" fill="#2563eb"/>
+          <text x="430" y="62" text-anchor="middle" font-size="11.5" fill="#1d4ed8" font-weight="700">F₂₃ = 1.00 k (বামে)</text>
+
+          <line id="arrRight" x1="528" y1="74" x2="568" y2="74" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          <polygon id="arrRightH" points="576,74 564,67 564,81" fill="#dc2626"/>
+          <text id="txtRight" x="560" y="62" text-anchor="middle" font-size="11.5" fill="#b91c1c" font-weight="700">F₁₃ = 0.50 k (ডানে)</text>
+
+          <rect id="balBg" x="145" y="184" width="350" height="34" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+          <text id="balTxt" x="320" y="206" text-anchor="middle" font-size="13.5" fill="#991b1b" font-weight="700">নিট বল ≠ 0 (বামে 0.50 k টানছে!) — q₁ বাড়াও!</text>
+        </g>
+
+        <!-- Mode 2: 2-charge Coulomb Explorer -->
+        <g id="gPair" style="display:none">
+          <circle id="pQ1" cx="200" cy="115" r="28" fill="#dc2626"/>
+          <text id="pQ1T" x="200" y="120" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+2 C</text>
+          <circle id="pQ2" cx="440" cy="115" r="28" fill="#2563eb"/>
+          <text id="pQ2T" x="440" y="120" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">−2 C</text>
+          <line id="pDistLine" x1="230" y1="168" x2="410" y2="168" stroke="#475569" stroke-width="2"/>
+          <text id="pDistTxt" x="320" y="188" text-anchor="middle" font-size="13" fill="#334155" font-weight="700">দূরত্ব r = 2.0 m</text>
+          <text id="pForceTxt" x="320" y="42" text-anchor="middle" font-size="14.5" fill="#4338ca" font-weight="700">আকর্ষণ বল: F = 9.00 × 10⁹ N</text>
+          <text x="320" y="214" text-anchor="middle" font-size="12.5" fill="#64748b" font-weight="700">দূরত্ব দ্বিগুণ করলে বল চার ভাগের এক ভাগ (1/4) হয়ে যায়!</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="ctrlCQ2">
+        <div class="ctrl-box">
+          <label><span>q₁-এর মান বদলাও (সাম্যাবস্থা খোঁজো!)</span><span id="lblQ1">+2.0 C</span></label>
+          <input id="slQ1" type="range" min="1" max="6" step="0.5" value="2">
+        </div>
+      </div>
+
+      <div class="ctrl-row" id="ctrlPair" style="display:none">
+        <div class="ctrl-box">
+          <label><span>চার্জ q₁</span><span id="lblPQ1">+2 C</span></label>
+          <input id="slPQ1" type="range" min="-4" max="4" step="1" value="2">
+        </div>
+        <div class="ctrl-box">
+          <label><span>চার্জ q₂</span><span id="lblPQ2">−2 C</span></label>
+          <input id="slPQ2" type="range" min="-4" max="4" step="1" value="-2">
+        </div>
+        <div class="ctrl-box">
+          <label><span>দূরত্ব r</span><span id="lblPR">2.0 m</span></label>
+          <input id="slPR" type="range" min="1" max="4" step="0.5" value="2">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">কুলম্ব ধ্রুবক k</div><div class="v">9×10⁹ N m²/C²</div></div>
+        <div class="ro"><div class="k">ডানের বল F₁₃</div><div class="v" id="roF13">0.50 k</div></div>
+        <div class="ro"><div class="k">বামের বল F₂₃</div><div class="v" id="roF23">1.00 k</div></div>
+        <div class="ro"><div class="k">বলের প্রকৃতি</div><div class="v" id="roNat">অসাম্য</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📐</div>
+      <div class="coach-txt">
+        <b>কুলম্বের বল কিসের ওপর নির্ভর করে (অফিশিয়াল নমুনা ২!)?</b><br>
+        ১. আধান দুটির গুণফলের সমানুপাতিক (<span class="m">q₁q₂</span>)<br>
+        ২. মধ্যবর্তী দূরত্বের বর্গের ব্যস্তানুপাতিক (<span class="m">1 / r²</span>)<br>
+        ৩. আধান দুটি যে মাধ্যমে অবস্থিত তার প্রকৃতির ওপর!<br>
+        ⚠️ <b>সাবধান!</b> তড়িৎ বল কখনোই <b>আধান দুটির ভরের (mass)</b> ওপর নির্ভর করে না!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "F = k q₁q₂ / r² — দূরত্বের বর্গ নিচে! দূরত্ব করলে দ্বিগুণ, বল হয়ে যায় চার ভাগের এক—ভরের ওপর নির্ভর করে না মোটেও এই কুলম্বের ট্রেক!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 পাঠ্যবই পৃ. ২৮১-এর উদাহরণ: +9C ও +16C (1m দূরে)-এর শূন্য বল বিন্দু?</div>
+        <div class="flip-a"><span class="m">9/x² = 16/(1−x)² ⇒ 3/x = 4/(1−x) ⇒ 7x = 3 ⇒ x = 3/7 ≈ 0.43 m</span> (ছোট চার্জ <span class="m">+9C</span>-এর কাছাকাছি)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 F-এর মান ধনাত্মক ও ঋণাত্মক হলে কী বোঝায়? (পৃ. ২৮০)</div>
+        <div class="flip-a"><span class="m">F &gt; 0</span> (সমধর্মী চার্জ) ⇒ <b>বিকর্ষণ বল</b>; <span class="m">F &lt; 0</span> (বিপরীতধর্মী চার্জ) ⇒ <b>আকর্ষণ বল</b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: কুলম্বের সূত্রের পরিবর্তন ও ফলাফল মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ কুলম্বের সূত্রের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ২ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: k = 1 / (4πε₀) এবং মাধ্যমের পরাবৈদ্যুতিক ধ্রুবক!</summary>
+      <div class="bridge-body">
+        <p>শূন্যস্থানে <span class="m">k = 1/(4πε₀) = 9 × 10⁹ N m² C⁻²</span>। দুটি চার্জকে বাতাসের বদলে পানিতে ডোবালে পানির পরাবৈদ্যুতিক ধ্রুবক (~80) থাকায় তড়িৎ বল প্রায় ৮০ গুণ কমে যায়—এজন্যই পানিতে লবণ (<span class="m">Na⁺Cl⁻</span>) সহজে ভেঙে গলে যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ১ লাইনে বোঝাও: সৃজনশীল ২ঘ-এ <span class="m">q₂ = −1 C</span>-এর সমান বল দিতে <span class="m">q₁</span>-কে কেন <span class="m">+2 C</span> না হয়ে ঠিক <b><span class="m">+4 C</span></b> হতে হলো?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'কুলম্বের সূত্র ও ত্রি-আধান সাম্যাবস্থা',
+  tag: 'পদার্থবিজ্ঞান ১০ · পাঠ ২',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-03-electric-field-potential.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb2');
+    if (btn.dataset.p === '4') {
+      L.good();
+      fb.textContent = '🎉 দারুণ! r₁₃ = 2 m হওয়ায় হরে 2² = 4 আছে ⇒ q₁ / 4 = 1 / 1 ⇒ q₁ = +4 C হলেই নিট বল শূন্য!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 নিচের ল্যাবে q₁ স্লাইডার সরিয়ে +4.0 C করে দেখো—ঠিক +4 C হলেই F₁₃ = F₂₃ = 1.00 k হয়ে সাম্যাবস্থা আসে!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'সৃজনশীল ২ ল্যাবে q₁ = +4.0 C করে q₃-এর ওপর নিট বল ঠিক শূন্য (সাম্যাবস্থা) করো!',
+  '২-আধান এক্সপ্লোরারে দুটিই ধনাত্মক চার্জ নিয়ে বিকর্ষণ বল দেখো',
+  '২-আধান এক্সপ্লোরারে দূরত্ব r = 4.0 m করে বল ৪ ভাগের ১ ভাগ হতে দেখো'
+], 'l2-mission', 'অসাধারণ! কুলম্বের সূত্র আর ৩-আধান সাম্যাবস্থা তোমার নখদর্পণে!');
+
+let cMode = 'cq2';
+const slQ1 = document.getElementById('slQ1');
+const slPQ1 = document.getElementById('slPQ1');
+const slPQ2 = document.getElementById('slPQ2');
+const slPR = document.getElementById('slPR');
+
+function updateCoul() {
+  if (cMode === 'cq2') {
+    const q1 = parseFloat(slQ1.value);
+    const f13 = q1 / 4;
+    const f23 = 1.0;
+    const net = f13 - f23;
+
+    document.getElementById('lblQ1').textContent = '+' + q1.toFixed(1) + ' C';
+    document.getElementById('q1Lbl').textContent = '+' + q1.toFixed(1) + ' C';
+    const rLen = Math.min(96, 20 + f13 * 60);
+    const xEnd = 528 + rLen;
+    document.getElementById('arrRight').setAttribute('x2', xEnd.toFixed(1));
+    document.getElementById('arrRightH').setAttribute('points', `${(xEnd + 8).toFixed(1)},74 ${(xEnd - 4).toFixed(1)},67 ${(xEnd - 4).toFixed(1)},81`);
+    document.getElementById('txtRight').textContent = `F₁₃ = ${f13.toFixed(2)} k (ডানে)`;
+    document.getElementById('roF13').textContent = f13.toFixed(2) + ' k';
+    document.getElementById('roF23').textContent = '1.00 k';
+
+    const bg = document.getElementById('balBg');
+    const bt = document.getElementById('balTxt');
+    if (Math.abs(net) < 0.01) {
+      bg.setAttribute('fill', '#ecfdf5'); bg.setAttribute('stroke', '#10b981');
+      bt.setAttribute('fill', '#065f46');
+      bt.textContent = '✅ সাম্যাবস্থা অর্জিত! q₁ = +4.0 C হলে F₁₃ = F₂₃ = 1.00 k ⇒ নিট বল = 0!';
+      document.getElementById('roNat').textContent = 'সাম্যাবস্থা (F=0) ✅';
+      mission.done(0);
+    } else {
+      bg.setAttribute('fill', '#fef2f2'); bg.setAttribute('stroke', '#fca5a5');
+      bt.setAttribute('fill', '#991b1b');
+      bt.textContent = net < 0
+        ? `নিট বল বামে ${Math.abs(net).toFixed(2)} k — q₁ বাড়িয়ে +4 C করো!`
+        : `নিট বল ডানে ${net.toFixed(2)} k — q₁ একটু কমিয়ে +4 C করো!`;
+      document.getElementById('roNat').textContent = 'অসাম্য (F ≠ 0)';
+    }
+  } else {
+    let q1 = parseInt(slPQ1.value, 10); if (q1 === 0) q1 = 1;
+    let q2 = parseInt(slPQ2.value, 10); if (q2 === 0) q2 = -1;
+    const r = parseFloat(slPR.value);
+    const fVal = (9 * Math.abs(q1 * q2)) / (r * r);
+    const rep = (q1 * q2) > 0;
+    const dx = 65 + r * 35;
+
+    document.getElementById('lblPQ1').textContent = (q1 > 0 ? '+' : '') + q1 + ' C';
+    document.getElementById('lblPQ2').textContent = (q2 > 0 ? '+' : '') + q2 + ' C';
+    document.getElementById('lblPR').textContent = r.toFixed(1) + ' m';
+    document.getElementById('pQ1').setAttribute('cx', (320 - dx).toFixed(1));
+    document.getElementById('pQ1').setAttribute('fill', q1 > 0 ? '#dc2626' : '#2563eb');
+    document.getElementById('pQ1T').setAttribute('x', (320 - dx).toFixed(1));
+    document.getElementById('pQ1T').textContent = (q1 > 0 ? '+' : '') + q1 + ' C';
+    document.getElementById('pQ2').setAttribute('cx', (320 + dx).toFixed(1));
+    document.getElementById('pQ2').setAttribute('fill', q2 > 0 ? '#dc2626' : '#2563eb');
+    document.getElementById('pQ2T').setAttribute('x', (320 + dx).toFixed(1));
+    document.getElementById('pQ2T').textContent = (q2 > 0 ? '+' : '') + q2 + ' C';
+    document.getElementById('pDistLine').setAttribute('x1', (320 - dx + 30).toFixed(1));
+    document.getElementById('pDistLine').setAttribute('x2', (320 + dx - 30).toFixed(1));
+    document.getElementById('pDistTxt').textContent = `দূরত্ব r = ${r.toFixed(1)} m`;
+    document.getElementById('pForceTxt').textContent = `${rep ? 'বিকর্ষণ বল (↔)' : 'আকর্ষণ বল (→←)'}: F = ${fVal.toFixed(2)} × 10⁹ N`;
+
+    document.getElementById('roF13').textContent = `${fVal.toFixed(2)}×10⁹ N`;
+    document.getElementById('roF23').textContent = `r² = ${(r * r).toFixed(1)}`;
+    document.getElementById('roNat').textContent = rep ? 'বিকর্ষণ ↔' : 'আকর্ষণ →←';
+
+    if (q1 > 0 && q2 > 0) mission.done(1);
+    if (r >= 4.0) mission.done(2);
+  }
+}
+
+function setCMode(m) {
+  cMode = m;
+  document.getElementById('btnCQ2').classList.toggle('on', m === 'cq2');
+  document.getElementById('btnPair').classList.toggle('on', m === 'pair');
+  document.getElementById('gCQ2').style.display = m === 'cq2' ? '' : 'none';
+  document.getElementById('gPair').style.display = m === 'pair' ? '' : 'none';
+  document.getElementById('ctrlCQ2').style.display = m === 'cq2' ? '' : 'none';
+  document.getElementById('ctrlPair').style.display = m === 'pair' ? '' : 'none';
+  updateCoul();
+  L.pop();
+}
+
+document.getElementById('btnCQ2').addEventListener('click', () => setCMode('cq2'));
+document.getElementById('btnPair').addEventListener('click', () => setCMode('pair'));
+[slQ1, slPQ1, slPQ2, slPR].forEach(el => el.addEventListener('input', updateCoul));
+updateCoul();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['দূরত্ব r দ্বিগুণ করলে', 'তড়িৎ বল ১/৪ গুণ (এক-চতুর্থাংশ) হয়'],
+  ['দূরত্ব r অর্ধেক করলে', 'তড়িৎ বল ৪ গুণ বেড়ে যায়'],
+  ['উভয় চার্জ দ্বিগুণ করলে', 'তড়িৎ বল ৪ গুণ বেড়ে যায়'],
+  ['আধান দুটির ভর দ্বিগুণ করলে', 'তড়িৎ বলের কোনো পরিবর্তন হয় না!'],
+  ['একটি চার্জ (+) ও অন্যটি (−) হলে', 'তড়িৎ বল ঋণাত্মক (আকর্ষণধর্মী) হয়']
+], 'l2-match', 'কুলম্বের সূত্রের সব সমানুপাতিক-ব্যস্তানুপাতিক সম্পর্ক দারুণভাবে আয়ত্ত করেছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(সৃজনশীল ২ঘ, পৃ. ২৯৭) চিত্র ১০.১৮-এ q₁, q₂(−1 C), q₃(+1 C) পরস্পর 1 m দূরে থাকলে q₁ কত কুলম্ব হলে q₃-এর ওপর বল শূন্য হবে?',
+    ans: 4,
+    hint: 'q₁ / 2² = 1 / 1² ⇒ q₁ = +4 C!'
+  },
+  {
+    q: '(পৃ. ২৮১ উদাহরণ) +1 C ও −1 C আধান 10 cm (= 0.1 m) দূরে থাকলে আকর্ষণ বলের মান x × 10¹¹ N। x কত?',
+    ans: 9,
+    hint: 'F = 9×10⁹ × 1 × 1 / (0.1)² = 9×10⁹ / 0.01 = 9 × 10¹¹ N!'
+  },
+  {
+    q: '(পৃ. ২৮১ উদাহরণ) 1 m দূরে থাকা +9 C ও +16 C-এর মাঝে +9 C থেকে কত মিটার দূরে শূন্য বল বিন্দু? (২ দশমিক স্থান)',
+    ans: 0.43, tol: 0.02,
+    hint: '3/x = 4/(1−x) ⇒ 7x = 3 ⇒ x = 3/7 ≈ 0.43 m।'
+  }
+], 'solve', 'কুলম্বের সূত্রের সব অঙ্ক নির্ভুল হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ২৯৫) দুটি আধানের মধ্যকার তড়িৎ বল নিচের কোনটির ওপর নির্ভর করে না? (i) মধ্যবর্তী দূরত্ব (ii) মাধ্যমের প্রকৃতি (iii) আধান দুটির ভর।',
+    ['iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'কুলম্বের তড়িৎ বল দূরত্ব ও মাধ্যমের ওপর নির্ভর করে, কিন্তু ভরের (iii) ওপর নির্ভর করে না!',
+    'F = k q₁q₂/r² সূত্রে কি কোথাও ভর m আছে?'
+  ],
+  [
+    'শূন্যস্থানে কুলম্বের ধ্রুবক k-এর মান ও একক কোনটি?',
+    ['9 × 10⁹ N m² C⁻²', '6.67 × 10⁻¹¹ N m² kg⁻²', '9 × 10⁻⁹ N m² C⁻²', '3 × 10⁸ m/s'],
+    'শূন্যস্থানে k = 9 × 10⁹ N m² C⁻²!',
+    'মহাকর্ষ ধ্রুবক G নয়—কুলম্ব ধ্রুবক k!'
+  ],
+  [
+    'দুটি বিন্দু আধানের মধ্যবর্তী দূরত্ব অর্ধেক করলে তাদের মধ্যকার তড়িৎ বল কত গুণ হবে?',
+    ['৪ গুণ', '২ গুণ', 'অর্ধেক', 'এক-চতুর্থাংশ'],
+    'F ∝ 1/r² ⇒ দূরত্ব ১/২ গুণ হলে বল = 1 / (1/2)² = 4 গুণ!',
+    'নিচে r² থাকায় (1/2)² = 1/4 দিয়ে ভাগ করতে হয়!'
+  ]
+], 'quiz', 'পাঠ ২ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l2-teach', 'দারুণ যুক্তি! q₁ থেকে q₃-এর দূরত্ব ২ গুণ (2 m) হওয়ায় r²-এর কারণে বল ৪ গুণ কমে—তাই সমান বল দিতে চার্জ ৪ গুণ (+4 C) করতে হয়!');
+});
+</script>
+</body>
+</html>

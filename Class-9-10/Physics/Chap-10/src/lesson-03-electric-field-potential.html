@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: তড়িৎক্ষেত্র, বিভব ও চার্জ প্রবাহ — পদার্থবিজ্ঞান অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #312e81; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #6366f1; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #a5b4fc;
+    background: #eef2ff; color: #312e81; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #c7d2fe; border-color: #4338ca; color: #1e1b4b; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #3730a3; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #eef2ff, #ffffff);
+    border: 1.5px solid #c7d2fe; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #a5b4fc;
+    background: #fff; color: #3730a3; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4338ca; color: #1e1b4b; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #312e81; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #4f46e5; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 16.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #4338ca; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #c7d2fe; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🐦</div>
+      <div class="coach-txt">
+        <b>হাই-ভোল্টেজ বৈদ্যুতিক তারে বসে থাকা কাক শক খায় না কেন (পৃ. ২৮৮)?</b> কারণ চার্জ প্রবাহিত হয় <b>বিভব পার্থক্যের</b> জন্য, শুধু ভোল্টেজের মানের জন্য নয়! কাকের দুই পা একই তারে থাকায় বিভব পার্থক্য শূন্য! ঠিক তেমনি দুটি গোলকের মধ্যে কোন দিক থেকে কোন দিকে চার্জ যাবে তা ঠিক করে <b>বিভব (V)</b>—চার্জের পরিমাণ নয়!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#312e81">🔮 অনুমান করো (চিত্র ১০.১৭ — অফিশিয়াল নমুনা ৪, পৃ. ২৯৬!):</div>
+      <p style="margin:6px 0 0">গোলক <b>A</b>-তে বিভব <span class="m">5 V</span> (আধান <span class="m">6 C</span>) এবং গোলক <b>B</b>-তে বিভব <span class="m">3 V</span> (আধান <span class="m">9 C</span>)। তার দিয়ে জোড়া দিলে ধনাত্মক আধান কোন দিক থেকে কোন দিকে যাবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="AtoB" type="button">A (5 V) থেকে B (3 V)-এ যাবে (বেশি বিভব → কম বিভব!)</button>
+        <button class="pred-btn" data-p="BtoA" type="button">B (9 C) থেকে A (6 C)-এ যাবে (বেশি আধান → কম আধান)</button>
+        <button class="pred-btn" data-p="none" type="button">কোনো দিকেই যাবে না</button>
+      </div>
+      <div class="pred-fb" id="predFb3">ভেবে উত্তর দাও—এটাই স্থির বিদ্যুতের সবচেয়ে দারুণ ফাঁদ!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔋 চিত্র ১০.১৭ বিভব-প্রবাহ ও ডাইপোল (<span class="m">V = 0, E ≠ 0</span>) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnSpheres" type="button">🔵 চিত্র ১০.১৭: A(5V, 6C) ↔ B(3V, 9C)</button>
+        <button class="mode-btn" id="btnDipole" type="button">⚡ ডাইপোল মধ্যবিন্দু: V = 0 অথচ E ≠ 0 (CQ #1খ)</button>
+      </div>
+
+      <svg id="fldSvg" viewBox="0 0 640 240" width="100%" style="display:block;max-height:240px">
+        <rect x="0" y="0" width="640" height="240" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: Two Spheres Fig 10.17 -->
+        <g id="gSph">
+          <!-- Sphere A (smaller radius -> higher potential 5V with 6C) -->
+          <circle cx="180" cy="115" r="44" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3.5"/>
+          <text x="180" y="106" text-anchor="middle" font-size="16" fill="#312e81" font-weight="700">গোলক A</text>
+          <text id="sAV" x="180" y="126" text-anchor="middle" font-size="15" fill="#dc2626" font-weight="700">5.0 V</text>
+          <text id="sAQ" x="180" y="145" text-anchor="middle" font-size="13" fill="#4338ca" font-weight="700">6.0 C (+)</text>
+
+          <!-- Sphere B (larger radius -> lower potential 3V with 9C) -->
+          <circle cx="460" cy="115" r="58" fill="#dbeafe" stroke="#2563eb" stroke-width="3.5"/>
+          <text x="460" y="104" text-anchor="middle" font-size="16" fill="#1e3a8a" font-weight="700">গোলক B</text>
+          <text id="sBV" x="460" y="125" text-anchor="middle" font-size="15" fill="#059669" font-weight="700">3.0 V</text>
+          <text id="sBQ" x="460" y="146" text-anchor="middle" font-size="13" fill="#1d4ed8" font-weight="700">9.0 C (+)</text>
+
+          <!-- Switch / Wire -->
+          <line id="wireLine" x1="224" y1="115" x2="402" y2="115" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 6"/>
+          <text id="flowTxt" x="313" y="96" text-anchor="middle" font-size="13" fill="#4f46e5" font-weight="700">তার যুক্ত করো → চার্জ কোন দিকে যাবে দেখো!</text>
+
+          <!-- Moving charge dot -->
+          <circle id="flowDot" cx="240" cy="115" r="7" fill="#dc2626" opacity="0"/>
+
+          <text id="sphNote" x="320" y="218" text-anchor="middle" font-size="13" fill="#312e81" font-weight="700">বিভব পার্থক্য ΔV = 5 − 3 = 2 V → ধনাত্মক আধান সর্বদা উচ্চ বিভব (A) থেকে নিম্ন বিভবে (B) যায়!</text>
+        </g>
+
+        <!-- Mode 2: Dipole V=0, E!=0 -->
+        <g id="gDip" style="display:none">
+          <line x1="80" y1="120" x2="560" y2="120" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="140" cy="120" r="28" fill="#dc2626"/>
+          <text x="140" y="126" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">+q</text>
+          <circle cx="500" cy="120" r="28" fill="#2563eb"/>
+          <text x="500" y="126" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−q</text>
+
+          <!-- Test probe at slider x -->
+          <circle id="probeDot" cx="320" cy="120" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+          <line id="probeArr" x1="320" y1="88" x2="395" y2="88" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          <polygon id="probeArrH" points="404,88 392,81 392,95" fill="#dc2626"/>
+          <text x="360" y="74" text-anchor="middle" font-size="12.5" fill="#b91c1c" font-weight="700">নিট তড়িৎক্ষেত্র E → (ডানে, শূন্য নয়!)</text>
+          <text id="dipBanner" x="320" y="205" text-anchor="middle" font-size="13.5" fill="#312e81" font-weight="700">ঠিক মধ্যবিন্দুতে (r = 1 m): V = (+kq − kq) = 0 V, কিন্তু E = E₁ + E₂ ≠ 0!</text>
+        </g>
+      </svg>
+
+      <div class="mode-row" id="sphBtns" style="margin-top:10px">
+        <button class="mode-btn on" id="btnConnect" type="button">🔌 তার দিয়ে A ও B যুক্ত করো!</button>
+        <button class="mode-btn" id="btnResetSph" type="button">🔄 পুনরায় শুরু করো</button>
+      </div>
+
+      <div class="ctrl-row" id="dipCtrl" style="display:none">
+        <div class="ctrl-box">
+          <label><span>পরীক্ষা বিন্দুর অবস্থান (+q থেকে দূরত্ব x)</span><span id="lblDipX">1.00 m (মধ্যবিন্দু)</span></label>
+          <input id="slDipX" type="range" min="0.4" max="1.6" step="0.1" value="1.0">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">তড়িৎ তীব্রতা E</div><div class="v" id="roE">E = F/q (N C⁻¹)</div></div>
+        <div class="ro"><div class="k">তড়িৎ বিভব V</div><div class="v" id="roV">V = W/q (J C⁻¹)</div></div>
+        <div class="ro"><div class="k">রাশির ধরন</div><div class="v" id="roVec">E ভেক্টর · V স্কেলার</div></div>
+        <div class="ro"><div class="k">পৃথিবীর বিভব</div><div class="v">0 V (আর্থিং)</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📏</div>
+      <div class="coach-txt">
+        <b>তড়িৎক্ষেত্র (E) ও তড়িৎ বিভব (V)-এর মূল পার্থক্য (সৃজনশীল ২খ):</b><br>
+        • <b>তড়িৎ তীব্রতা:</b> একক ধনাত্মক আধানে প্রযুক্ত বল (<span class="m">E = F/q = kq/r²</span>) — এটি <b>ভেক্টর রাশি</b>, একক <b><span class="m">N C⁻¹</span></b>।<br>
+        • <b>তড়িৎ বিভব:</b> অসীম থেকে একক ধনাত্মক আধান আনতে কৃতকাজ (<span class="m">V = W/q = kq/r</span>) — এটি <b>স্কেলার রাশি</b>, একক <b>ভোল্ট (<span class="m">V = J C⁻¹</span>)</b>!<br>
+        • <b>বলরেখা:</b> ধনাত্মক (`+`) আধান থেকে বের হয় এবং ঋণাত্মক (`−`) আধানে ঢোকে; দুটি ধনাত্মক গোলকের বলরেখা কখনোই এক গোলক থেকে অন্য গোলকে যায় না!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "তীব্রতা E হলো বল প্রতি চার্জ (N/C — ভেক্টর), বিভব V হলো কাজ প্রতি চার্জ (ভোল্ট — স্কেলার)! চার্জ ছুটে যায় বেশি ভোল্ট থেকে কম ভোল্টে—বেশি চার্জ থেকে নয়, মনে রেখো উল্টে!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 দুই বিন্দুর বিভব পার্থক্য 2 V বলতে কী বোঝায়? (সংক্ষিপ্ত প্রশ্ন ৪)</div>
+        <div class="flip-a">এক বিন্দু থেকে অন্য বিন্দুতে <span class="m">1 C</span> ধনাত্মক আধান স্থানান্তর করতে <span class="m">2 J</span> কাজ সম্পন্ন করতে হয় (<span class="m">1 V = 1 J/C</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 ভারী বৈদ্যুতিক যন্ত্রে আর্থিং (Earthing) করা হয় কেন? (পৃ. ২৮৯)</div>
+        <div class="flip-a">পৃথিবীর বিভব শূন্য (<span class="m">0 V</span>) ও বিশাল ধারণক্ষমতা আছে—দুর্ঘটনাবশত যন্ত্রের গায়ে চার্জ এলে আর্থিং তার দিয়ে তা নিরাপদে মাটিতে চলে যায়, ফলে মানুষ শক খায় না!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: রাশি, সূত্র ও SI একক মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ তড়িৎক্ষেত্র ও বিভবের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৩ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বিভব ও তড়িৎক্ষেত্রের সম্পর্ক E = −dV/dx!</summary>
+      <div class="bridge-body">
+        <p>কলেজের ক্যালকুলাসে তুমি দেখবে তড়িৎ তীব্রতা হলো বিভবের ঋণাত্মক ঢাল (<span class="m">E = −dV/dx</span>)—তাই কোনো বিন্দুতে <span class="m">V = 0</span> হলেও যদি সেখানে বিভবের পরিবর্তনের হার অশূন্য হয় (যেমন ডাইপোলের মধ্যবিন্দু!), তবে <span class="m">E ≠ 0</span> হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: সমান ও বিপরীত দুটি চার্জ <span class="m">+q</span> ও <span class="m">−q</span>-এর ঠিক মাঝখানে বিভব <span class="m">V = 0</span> হওয়া সত্ত্বেও তড়িৎক্ষেত্র <span class="m">E</span> শূন্য হয় না কেন?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'তড়িৎক্ষেত্র, বিভব ও চার্জ প্রবাহ',
+  tag: 'পদার্থবিজ্ঞান ১০ · পাঠ ৩',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-04-capacitor-lightning-uses.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb3');
+    if (btn.dataset.p === 'AtoB') {
+      L.good();
+      fb.textContent = '🎉 দারুণ! আধান প্রবাহের দিক ঠিক করে বিভব (5 V > 3 V), আধানের পরিমাণ (6 C vs 9 C) নয়—তাই আধান A থেকে B-তে যাবে!';
+    } else {
+      L.pop();
+      fb.textContent = '⚠️ সাবধান! B-তে 9 C বেশি চার্জ থাকলেও এর বিভব কম (3 V); ধনাত্মক আধান সর্বদা উচ্চ বিভব (5 V) থেকে নিম্ন বিভবে (3 V) অর্থাৎ A থেকে B-তে যায়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'চিত্র ১০.১৭-এ তার যুক্ত করে দেখো ধনাত্মক আধান A(5V) থেকে B(3V)-এ গিয়ে বিভব সমান করে!',
+  'ডাইপোল মোডে গিয়ে ঠিক মধ্যবিন্দুতে (x = 1.00 m) V = 0 অথচ E ≠ 0 যাচাই করো',
+  'ডাইপোল পরীক্ষা বিন্দুকে +q-এর কাছে (x ≤ 0.6 m) এনে বিভব ধনাত্মক হতে দেখো'
+], 'l3-mission', 'অসাধারণ! বিভব পার্থক্য, চার্জ প্রবাহ আর ডাইপোলের সব রহস্য বুঝে গেছ!');
+
+let connected = false, animId = null, stepProg = 0;
+
+function resetSpheres() {
+  connected = false; stepProg = 0;
+  if (animId) cancelAnimationFrame(animId);
+  document.getElementById('wireLine').setAttribute('stroke', '#94a3b8');
+  document.getElementById('wireLine').setAttribute('stroke-dasharray', '8 6');
+  document.getElementById('sAV').textContent = '5.0 V';
+  document.getElementById('sAQ').textContent = '6.0 C (+)';
+  document.getElementById('sBV').textContent = '3.0 V';
+  document.getElementById('sBQ').textContent = '9.0 C (+)';
+  document.getElementById('flowDot').setAttribute('opacity', '0');
+  document.getElementById('flowTxt').textContent = 'তার যুক্ত করো → চার্জ কোন দিকে যাবে দেখো!';
+}
+
+function connectSpheres() {
+  if (connected) return;
+  connected = true;
+  L.pop();
+  document.getElementById('wireLine').setAttribute('stroke', '#dc2626');
+  document.getElementById('wireLine').setAttribute('stroke-dasharray', '');
+  document.getElementById('flowDot').setAttribute('opacity', '1');
+  document.getElementById('flowTxt').textContent = '⚡ ধনাত্মক আধান A (5 V) → B (3 V)-এ প্রবাহিত হচ্ছে!';
+  mission.done(0);
+
+  function step() {
+    stepProg = Math.min(1, stepProg + 0.015);
+    /* C_A = 6/5 = 1.2, C_B = 9/3 = 3.0 -> V_final = 15 / 4.2 = 3.57 V, Q_A = 4.29 C, Q_B = 10.71 C */
+    const vA = 5.0 - 1.43 * stepProg;
+    const vB = 3.0 + 0.57 * stepProg;
+    const qA = 6.0 - 1.71 * stepProg;
+    const qB = 9.0 + 1.71 * stepProg;
+    document.getElementById('sAV').textContent = vA.toFixed(2) + ' V';
+    document.getElementById('sBV').textContent = vB.toFixed(2) + ' V';
+    document.getElementById('sAQ').textContent = qA.toFixed(2) + ' C (+)';
+    document.getElementById('sBQ').textContent = qB.toFixed(2) + ' C (+)';
+    const cx = 232 + ((stepProg * 3) % 1) * 162;
+    document.getElementById('flowDot').setAttribute('cx', cx.toFixed(1));
+    if (stepProg < 1) {
+      animId = requestAnimationFrame(step);
+    } else {
+      document.getElementById('flowDot').setAttribute('opacity', '0');
+      document.getElementById('flowTxt').textContent = '✅ বিভব সমান (3.57 V = 3.57 V)! প্রবাহ থেমে গেছে!';
+    }
+  }
+  animId = requestAnimationFrame(step);
+}
+
+const slDipX = document.getElementById('slDipX');
+function updateDip() {
+  const x = parseFloat(slDipX.value);
+  const r1 = x, r2 = 2 - x;
+  const vNet = (1 / r1) - (1 / r2);
+  const eNet = (1 / (r1 * r1)) + (1 / (r2 * r2));
+  const px = 140 + (x / 2) * 360;
+  document.getElementById('probeDot').setAttribute('cx', px.toFixed(1));
+  document.getElementById('probeArr').setAttribute('x1', px.toFixed(1));
+  document.getElementById('probeArr').setAttribute('x2', (px + 65).toFixed(1));
+  document.getElementById('probeArrH').setAttribute('points', `${(px + 74).toFixed(1)},88 ${(px + 62).toFixed(1)},81 ${(px + 62).toFixed(1)},95`);
+  document.getElementById('lblDipX').textContent = x.toFixed(2) + ' m' + (Math.abs(x - 1) < 0.05 ? ' (মধ্যবিন্দু!)' : '');
+  document.getElementById('dipBanner').textContent = Math.abs(x - 1) < 0.05
+    ? '✅ মধ্যবিন্দুতে V = 0.00 kq, কিন্তু E = +2.00 kq (শূন্য নয়!) — V = 0 হলেই E = 0 হয় না!'
+    : `x = ${x.toFixed(1)} m-এ V = ${vNet > 0 ? '+' : ''}${vNet.toFixed(2)} kq · E = +${eNet.toFixed(2)} kq (ডানে)`;
+  document.getElementById('roE').textContent = eNet.toFixed(2) + ' kq';
+  document.getElementById('roV').textContent = (vNet > 0 ? '+' : '') + vNet.toFixed(2) + ' kq';
+  if (Math.abs(x - 1) < 0.05) mission.done(1);
+  if (x <= 0.6) mission.done(2);
+}
+
+document.getElementById('btnSpheres').addEventListener('click', () => {
+  document.getElementById('btnSpheres').classList.add('on');
+  document.getElementById('btnDipole').classList.remove('on');
+  document.getElementById('gSph').style.display = '';
+  document.getElementById('gDip').style.display = 'none';
+  document.getElementById('sphBtns').style.display = '';
+  document.getElementById('dipCtrl').style.display = 'none';
+  document.getElementById('roE').textContent = 'E = F/q (N C⁻¹)';
+  document.getElementById('roV').textContent = 'V = W/q (J C⁻¹)';
+  L.pop();
+});
+document.getElementById('btnDipole').addEventListener('click', () => {
+  document.getElementById('btnDipole').classList.add('on');
+  document.getElementById('btnSpheres').classList.remove('on');
+  document.getElementById('gSph').style.display = 'none';
+  document.getElementById('gDip').style.display = '';
+  document.getElementById('sphBtns').style.display = 'none';
+  document.getElementById('dipCtrl').style.display = '';
+  updateDip();
+  L.pop();
+});
+document.getElementById('btnConnect').addEventListener('click', connectSpheres);
+document.getElementById('btnResetSph').addEventListener('click', resetSpheres);
+slDipX.addEventListener('input', updateDip);
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['তড়িৎ তীব্রতা (E)', 'E = F / q = kq / r² · একক N C⁻¹ (ভেক্টর)'],
+  ['তড়িৎ বিভব (V)', 'V = W / q = kq / r · একক Volt বা J C⁻¹ (স্কেলার)'],
+  ['চার্জ প্রবাহের শর্ত', 'বিভব পার্থক্য ΔV ≠ 0 (উচ্চ বিভব → নিম্ন বিভব)'],
+  ['পৃথিবীর তড়িৎ বিভব', '0 V (শূন্য বিভব, আর্থিং-এর ভিত্তি)'],
+  ['বলরেখার দিক', 'ধনাত্মক (+) চার্জ থেকে বের হয়, ঋণাত্মক (−) চার্জে ঢোকে']
+], 'l3-match', 'তড়িৎক্ষেত্র ও বিভবের সব মূল সূত্র ও একক নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(পৃ. ২৮৬ উদাহরণ) 3 C চার্জের বস্তু 10 N বল অনুভব করলে ওই স্থানে তড়িৎ তীব্রতা E কত N/C? (২ দশমিক স্থান)',
+    ans: 3.33, tol: 0.05,
+    hint: 'E = F / q = 10 / 3 = 3.33 N/C!'
+  },
+  {
+    q: '(পৃ. ২৮৬ উদাহরণ) 5 C চার্জ থেকে 10 m দূরে তড়িৎ তীব্রতা E = x × 10⁸ N/C। x কত?',
+    ans: 4.5, tol: 0.05,
+    hint: 'E = (9×10⁹ × 5) / 10² = 45×10⁹ / 100 = 4.5 × 10⁸ N/C।'
+  },
+  {
+    q: 'কোনো বিন্দুতে 4 C আধান আনতে 24 J কাজ হলে ওই বিন্দুর তড়িৎ বিভব V কত ভোল্ট?',
+    ans: 6,
+    hint: 'V = W / q = 24 / 4 = 6 V।'
+  }
+], 'solve', 'তড়িৎ তীব্রতা আর বিভবের সব অঙ্ক একদম নিখুঁত হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ২৯৫) তড়িৎ তীব্রতার একক হচ্ছে—',
+    ['N C⁻¹', 'N', 'N m', 'N m⁻¹'],
+    'তড়িৎ তীব্রতা E = F / q ⇒ একক নিউটন প্রতি কুলম্ব (N C⁻¹)!',
+    'বল (N) ভাগ আধান (C) = ?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ২৯৬) চিত্র ১০.১৭-এ A(5V, 6C) ও B(3V, 9C) দুটি ধনাত্মক গোলক যুক্ত করলে: (i) A থেকে কিছু আধান B-তে যাবে (ii) A-এর বলরেখা B-তে যাবে (iii) আধান পার্থক্য সমান থাকবে। কোনটি সঠিক?',
+    ['i', 'ii', 'i ও iii', 'i, ii ও iii'],
+    'উচ্চ বিভব A (5V) থেকে নিম্ন বিভব B (3V)-এ আধান যাবে (i সঠিক); উভয়ই ধনাত্মক বলে বলরেখা A→B যাবে না (ii ভুল) এবং আধান বদলাবে (iii ভুল)!',
+    'দুটি ধনাত্মক গোলকের বলরেখা কি পরস্পরকে বিকর্ষণ করে নাকি একে অপরের দিকে যায়?'
+  ],
+  [
+    'হাই-ভোল্টেজ তারে বসে থাকা কাক শক খায় না কেন?',
+    ['কাকের শরীর ও তারের মধ্যে কোনো বিভব পার্থক্য থাকে না', 'কাকের পা প্লাস্টিকের তৈরি', 'তারে কোনো বিদ্যুৎ থাকে না', 'কাকের ভর খুব কম'],
+    'চার্জ প্রবাহের জন্য বিভব পার্থক্য প্রয়োজন; একই তারে বসে থাকায় বিভব পার্থক্য শূন্য!',
+    'চার্জ প্রবাহের আসল কারণ কি ভোল্টেজ নাকি ভোল্টেজের পার্থক্য?'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l3-teach', 'চমৎকার ব্যাখ্যা! বিভব স্কেলার বলে (+kq/r) ও (−kq/r) যোগ হয়ে 0 হয়, কিন্তু তড়িৎক্ষেত্র ভেক্টর হওয়ায় দুটি ক্ষেত্রই −q-এর দিকে মুখ করে যোগ হয়ে E = 2kq/r² ≠ 0 হয়!');
+});
+</script>
+</body>
+</html>

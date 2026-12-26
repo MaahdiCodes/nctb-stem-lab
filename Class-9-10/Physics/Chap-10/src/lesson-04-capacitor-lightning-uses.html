@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: ধারক (½CV²), বজ্রনিরোধক ও ব্যবহার — পদার্থবিজ্ঞান অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #312e81; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #6366f1; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #a5b4fc;
+    background: #eef2ff; color: #312e81; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #c7d2fe; border-color: #4338ca; color: #1e1b4b; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #3730a3; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #eef2ff, #ffffff);
+    border: 1.5px solid #c7d2fe; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #a5b4fc;
+    background: #fff; color: #3730a3; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #e0e7ff; border-color: #4338ca; color: #1e1b4b; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 180px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #312e81; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #4f46e5; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17px 'Fredoka', 'Hind Siliguri', sans-serif; color: #4338ca; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #c7d2fe; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔋</div>
+      <div class="coach-txt">
+        <b>সিলিং ফ্যানের ভেতরে সাদা ছোট্ট সিলিন্ডারটা দেখেছ?</b> ওটাই হলো <b>ধারক বা ক্যাপাসিটর (Capacitor)</b>! পাশাপাশি দুটি ধাতব পাতে বিপরীত চার্জ জমিয়ে এটি তড়িৎক্ষেত্রের ভেতরে শক্তি সঞ্চয় করে রাখে: <b><span class="m">শক্তি = ½ C V²</span></b>! আর এর একক হলো <b>ফ্যারাড (F)</b>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#312e81">🔮 অনুমান করো (অফিশিয়াল নমুনা ৫, পৃ. ২৯৬!):</div>
+      <p style="margin:6px 0 0">একটি <span class="m">10 μF</span> (<span class="m">10 × 10⁻⁶ F</span>) ধারককে <span class="m">12 V</span> বিভব পার্থক্যে যুক্ত করলে ধারকে সঞ্চিত শক্তি <span class="m">½ C V²</span> কত জুল হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="72" type="button">7.2 × 10⁻⁴ J (কারণ ½ × 10×10⁻⁶ × 144 = 720×10⁻⁶ J!)</button>
+        <button class="pred-btn" data-p="144" type="button">1.44 × 10⁻³ J</button>
+        <button class="pred-btn" data-p="6" type="button">6 × 10⁻⁵ J</button>
+      </div>
+      <div class="pred-fb" id="predFb4">হিসাব করে উত্তর দাও, তারপর নিচের ধারক ও বজ্রনিরোধক ল্যাবে যাচাই করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚡ ক্যাপাসিটর শক্তি (<span class="m">½CV²</span>) ও বজ্রনিরোধক ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnMCQ5" type="button">📘 নমুনা ৫ প্রিসেট (10 μF, 12 V)</button>
+        <button class="mode-btn" id="btnBookCap" type="button">📗 পৃ. ২৯০ উদাহরণ (20 μF, 10 V = 1 mJ)</button>
+        <button class="mode-btn" id="btnBolt" type="button">🌩️ বজ্রপাত ও বজ্রনিরোধক (পৃ. ২৯২–২৯৩)</button>
+      </div>
+
+      <svg id="capSvg" viewBox="0 0 640 235" width="100%" style="display:block;max-height:235px">
+        <rect x="0" y="0" width="640" height="235" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: Parallel Plate Capacitor -->
+        <g id="gCap">
+          <!-- Top + plate -->
+          <rect x="130" y="54" width="240" height="18" rx="4" fill="#dc2626"/>
+          <text x="250" y="68" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">+ + + + + + + +</text>
+          <!-- Bottom - plate -->
+          <rect x="130" y="160" width="240" height="18" rx="4" fill="#2563eb"/>
+          <text x="250" y="174" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">− − − − − − − −</text>
+          <!-- Electric field arrows -->
+          <g id="capField" stroke="#4f46e5" stroke-width="2.5">
+            <line x1="160" y1="76" x2="160" y2="154"/>
+            <line x1="205" y1="76" x2="205" y2="154"/>
+            <line x1="250" y1="76" x2="250" y2="154"/>
+            <line x1="295" y1="76" x2="295" y2="154"/>
+            <line x1="340" y1="76" x2="340" y2="154"/>
+          </g>
+          <text x="250" y="38" text-anchor="middle" font-size="13.5" fill="#312e81" font-weight="700">সমান্তরাল পাত ধারক (চিত্র ১০.১৫): শক্তি = ½ C V²</text>
+          <!-- Energy gauge bar on right -->
+          <rect x="440" y="48" width="160" height="145" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="520" y="70" text-anchor="middle" font-size="13" fill="#4338ca" font-weight="700">সঞ্চিত শক্তি</text>
+          <rect x="492" y="82" width="56" height="84" rx="8" fill="#e0e7ff"/>
+          <rect id="eBar" x="492" y="130" width="56" height="36" rx="8" fill="#4f46e5"/>
+          <text id="eBarTxt" x="520" y="184" text-anchor="middle" font-size="13" fill="#312e81" font-weight="700">0.72 mJ</text>
+          <text x="250" y="212" text-anchor="middle" font-size="12.5" fill="#475569" font-weight="700">ভোল্টেজ V দ্বিগুণ করলে সঞ্চিত শক্তি ঠিক ৪ গুণ (V²) বেড়ে যায়!</text>
+        </g>
+
+        <!-- Mode 2: Lightning & Arrester -->
+        <g id="gBolt" style="display:none">
+          <rect x="0" y="0" width="640" height="235" fill="#0f172a"/>
+          <!-- Thundercloud -->
+          <ellipse cx="220" cy="48" rx="120" ry="30" fill="#475569"/>
+          <text x="220" y="42" text-anchor="middle" font-size="12" fill="#f87171" font-weight="700">+ + + (উপরের মেঘ)</text>
+          <text x="220" y="64" text-anchor="middle" font-size="12" fill="#60a5fa" font-weight="700">− − − − − (নিচের মেঘ)</text>
+          <!-- Lightning bolt -->
+          <polyline points="235,76 210,115 245,118 220,158" fill="none" stroke="#facc15" stroke-width="5" stroke-linejoin="round"/>
+          <!-- Tall building + lightning arrester rod -->
+          <rect x="175" y="158" width="90" height="65" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="220" y1="130" x2="220" y2="158" stroke="#fbbf24" stroke-width="4"/>
+          <line x1="265" y1="158" x2="285" y2="225" stroke="#38bdf8" stroke-width="4"/>
+          <text x="220" y="232" text-anchor="middle" font-size="11.5" fill="#bae6fd" font-weight="700">মোটা তারে নিরাপদে মাটিতে (Earthing)!</text>
+
+          <!-- Info panel -->
+          <rect x="355" y="26" width="265" height="186" rx="14" fill="#1e293b" stroke="#475569"/>
+          <text x="488" y="54" text-anchor="middle" font-size="14" fill="#fde047" font-weight="700">🌩️ বজ্রপাতের চমকপ্রদ তথ্য</text>
+          <text x="488" y="84" text-anchor="middle" font-size="12.5" fill="#e2e8f0">তাপমাত্রা: ২০,০০০ – ৩০,০০০°C!</text>
+          <text x="488" y="110" text-anchor="middle" font-size="12.5" fill="#e2e8f0">(সূর্যপৃষ্ঠের চেয়েও বেশি উত্তপ্ত!)</text>
+          <text x="488" y="140" text-anchor="middle" font-size="12.5" fill="#93c5fd">দূরত্ব মাপার সহজ সূত্র:</text>
+          <text x="488" y="164" text-anchor="middle" font-size="13.5" fill="#34d399" font-weight="700">প্রতি 3 সেকেন্ড দেরি = 1 km দূরত্ব!</text>
+          <text x="488" y="192" text-anchor="middle" font-size="11.5" fill="#cbd5e1">বজ্রনিরোধকের সূচালো মাথায় চার্জ নিষ্ক্রিয় হয়</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="capCtrl">
+        <div class="ctrl-box">
+          <label><span>ধারকত্ব C (মাইক্রোফ্যারাড μF)</span><span id="lblC">10 μF</span></label>
+          <input id="slC" type="range" min="5" max="40" step="5" value="10">
+        </div>
+        <div class="ctrl-box">
+          <label><span>ভোল্টেজ V (ভোল্ট)</span><span id="lblV">12 V</span></label>
+          <input id="slV" type="range" min="4" max="24" step="2" value="12">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">সঞ্চিত চার্জ Q = CV</div><div class="v" id="roQ">120 μC</div></div>
+        <div class="ro"><div class="k">সঞ্চিত শক্তি (mJ)</div><div class="v" id="roEmJ">0.72 mJ</div></div>
+        <div class="ro"><div class="k">বৈজ্ঞানিক রূপ (J)</div><div class="v" id="roESci">7.2×10⁻⁴ J</div></div>
+        <div class="ro"><div class="k">ধারকত্বের একক</div><div class="v">ফ্যারাড (F)</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🖨️</div>
+      <div class="coach-txt">
+        <b>দৈনন্দিন জীবনে স্থির বিদ্যুতের ৬টি দারুণ ব্যবহার ও সতর্কতা (পৃ. ২৯১–২৯৪):</b><br>
+        (১) <b>ফটোকপি মেশিন</b> (চার্জিত রোলারে কালি আটকানো), (২) <b>ভ্যান ডি গ্রাফ জেনারেটর</b> (ধাতব গোলকে উচ্চ বিভব সৃষ্টি), (৩) <b>জ্বালানি ট্রাকের শিকল</b> (রাস্তার ঘর্ষণে সৃষ্ট চার্জ মাটিতে পাঠিয়ে বিস্ফোরণ রোধ!), (৪) <b>ইলেকট্রনিকস আইসি</b> (হাতে আর্থিং স্ট্র্যাপ), (৫) <b>বজ্রনিরোধক দণ্ড</b> (সূচালো মাথা + আর্থিং), (৬) <b>স্থির বৈদ্যুতিক রং স্প্রে</b> (গাড়ি/আলমারির অপ্রকাশ্য কোণেও মসৃণ রং!)।
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "ধারকত্ব C = Q / V — একক ফ্যারাড (F)! শক্তি ½ C V² — ভোল্ট দ্বিগুণে শক্তি চারগুণ! জ্বালানি ট্রাকে শিকল ঝোলে, বজ্রনিরোধকে সূচালো মাথা—স্থির বিদ্যুতের সব গোপন কথা!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 জ্বালানি তেলের ট্রাকের পেছনে লোহার শিকল রাস্তায় ঘষে চলে কেন? (পৃ. ২৯২)</div>
+        <div class="flip-a">চাকার সাথে রাস্তার ঘর্ষণে ট্যাংকে স্থির বিদ্যুৎ জমলে স্ফুলিঙ্গ হয়ে জ্বালানিতে ভয়াবহ বিস্ফোরণ ঘটতে পারে! তাই শিকল দিয়ে সব স্থির চার্জ সাথে সাথে মাটিতে পাঠিয়ে দেওয়া হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 আলোর ঝলকানি দেখার 6 সেকেন্ড পর বজ্রপাতের শব্দ শুনলে বজ্রপাত কত দূরে? (পৃ. ২৯৩)</div>
+        <div class="flip-a">বাতাসে শব্দের বেগ ≈ <span class="m">330 m/s</span> ⇒ প্রতি <span class="m">3 s</span>-এ প্রায় <span class="m">1 km</span>! তাই <span class="m">6 s</span> মানে প্রায় <b>2 km</b> দূরে!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: স্থির বিদ্যুতের যন্ত্র ও কাজ মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ ধারকের শক্তি (½CV²) ও বজ্রপাত দূরত্বের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৪ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সমান্তরাল পাত ধারক C = ε₀ A / d!</summary>
+      <div class="bridge-body">
+        <p>কলেজে তুমি দেখবে সমান্তরাল পাত ধারকের ধারকত্ব পাতের ক্ষেত্রফল <span class="m">A</span>-এর সমানুপাতিক ও মধ্যবর্তী দূরত্ব <span class="m">d</span>-এর ব্যস্তানুপাতিক (<span class="m">C = ε₀ A / d</span>), আর ভেতরে পরাবৈদ্যুতিক পদার্থ ঢোকালে ধারকত্ব আরও বেড়ে যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: উঁচু দালানের ছাদে লাগানো বজ্রনিরোধকের মাথাটি ভোঁতা না করে কেন <b>সূচালো</b> করা হয়?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'ধারক (½CV²), বজ্রনিরোধক ও ব্যবহার',
+  tag: 'পদার্থবিজ্ঞান ১০ · পাঠ ৪',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb4');
+    if (btn.dataset.p === '72') {
+      L.good();
+      fb.textContent = '🎉 শতভাগ নিখুঁত! E = ½ × 10×10⁻⁶ × 12² = 5×10⁻⁶ × 144 = 720×10⁻⁶ = 7.2 × 10⁻⁴ J!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মনে রেখো সূত্রের সামনে ½ আছে! ½ × 10×10⁻⁶ × 144 = 7.2 × 10⁻⁴ J!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'পৃ. ২৯০ উদাহরণ (20 μF, 10 V) চালিয়ে সঞ্চিত শক্তি ঠিক 1.00 mJ যাচাই করো',
+  'ভোল্টেজ 20 V (দ্বিগুণ) করে দেখো সঞ্চিত শক্তি ৪ গুণ (4.00 mJ) হয়ে যায়!',
+  'বজ্রপাত ও বজ্রনিরোধক মোড চালু করে দূরত্ব নির্ণয়ের নিয়ম দেখো'
+], 'l4-mission', 'অসাধারণ! ধারক, ½CV² আর বজ্রনিরোধকের সব কৌশল তোমার আয়ত্তে!');
+
+const slC = document.getElementById('slC');
+const slV = document.getElementById('slV');
+
+function updateCap() {
+  const cUf = parseFloat(slC.value);
+  const v = parseFloat(slV.value);
+  const qUc = cUf * v;
+  const eJ = 0.5 * (cUf * 1e-6) * v * v;
+  const eMj = eJ * 1000;
+
+  document.getElementById('lblC').textContent = cUf + ' μF';
+  document.getElementById('lblV').textContent = v + ' V';
+  document.getElementById('roQ').textContent = qUc.toFixed(0) + ' μC';
+  document.getElementById('roEmJ').textContent = eMj.toFixed(2) + ' mJ';
+  document.getElementById('roESci').textContent = eJ.toExponential(2).replace('e-0', '×10⁻').replace('e-', '×10⁻') + ' J';
+
+  const h = Math.min(82, Math.max(8, (eMj / 10) * 82));
+  document.getElementById('eBar').setAttribute('y', (166 - h).toFixed(1));
+  document.getElementById('eBar').setAttribute('height', h.toFixed(1));
+  document.getElementById('eBarTxt').textContent = eMj.toFixed(2) + ' mJ';
+
+  if (cUf === 20 && v === 10) mission.done(0);
+  if (cUf === 20 && v === 20) mission.done(1);
+}
+
+function showBolt(yes) {
+  document.getElementById('gCap').style.display = yes ? 'none' : '';
+  document.getElementById('gBolt').style.display = yes ? '' : 'none';
+  document.getElementById('capCtrl').style.display = yes ? 'none' : '';
+  document.getElementById('btnBolt').classList.toggle('on', yes);
+  if (yes) mission.done(2);
+}
+
+document.getElementById('btnMCQ5').addEventListener('click', () => { showBolt(false); slC.value = 10; slV.value = 12; updateCap(); L.pop(); });
+document.getElementById('btnBookCap').addEventListener('click', () => { showBolt(false); slC.value = 20; slV.value = 10; updateCap(); L.pop(); });
+document.getElementById('btnBolt').addEventListener('click', () => { showBolt(true); L.pop(); });
+[slC, slV].forEach(el => el.addEventListener('input', updateCap));
+updateCap();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['ফটোকপি মেশিন', 'চার্জিত রোলারে সূক্ষ্ম কালি আটকে কাগজে ছাপ তোলে'],
+  ['ভ্যান ডি গ্রাফ জেনারেটর', 'অপরিবাহী বেল্ট ঘুরিয়ে ধাতব গোলকে অতি উচ্চ বিভব বানায়'],
+  ['জ্বালানি ট্রাকের শিকল', 'ঘর্ষণে সৃষ্ট স্থির বিদ্যুৎ মাটিতে পাঠিয়ে বিস্ফোরণ রোধ করে'],
+  ['বজ্রনিরোধক দণ্ড', 'সূচালো মাথায় মেঘের চার্জ নিষ্ক্রিয় করে ও বজ্র মাটিতে পাঠায়'],
+  ['স্থির বৈদ্যুতিক রং স্প্রে', 'চার্জিত রঙের কণা অপ্রকাশ্য স্থানেও সমানভাবে বসে যায়']
+], 'l4-match', 'স্থির বিদ্যুতের সব আধুনিক ব্যবহার নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(পৃ. ২৯০ উদাহরণ) 20 μF ধারকে 10 V বিভব দিলে সঞ্চিত শক্তি কত মিলিজুল (mJ)?',
+    ans: 1, tol: 0.02,
+    hint: 'E = ½ × 20×10⁻⁶ × 100 = 10⁻³ J = 1 mJ!'
+  },
+  {
+    q: '(অফিশিয়াল নমুনা ৫, পৃ. ২৯৬) 10 μF ধারকে 12 V দিলে সঞ্চিত শক্তি x × 10⁻⁴ J। x কত?',
+    ans: 7.2, tol: 0.05,
+    hint: 'E = ½ × 10×10⁻⁶ × 144 = 7.2 × 10⁻⁴ J!'
+  },
+  {
+    q: 'বজ্রপাতের আলো দেখার 9 সেকেন্ড পর শব্দ শোনা গেলে বজ্রপাত প্রায় কত কিলোমিটার দূরে হয়েছে?',
+    ans: 3,
+    hint: 'প্রতি 3 সেকেন্ডে ~1 km ⇒ 9 / 3 = 3 km!'
+  }
+], 'solve', 'ধারক ও বজ্রপাতের সব অঙ্ক একদম নিখুঁত হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ২৯৬) একটি 10 μF ধারককে 12 V বিভব পার্থক্যে যুক্ত করলে ধারকে কী পরিমাণ শক্তি সঞ্চিত হবে?',
+    ['7.2 × 10⁻⁴ J', '6 × 10⁻¹⁰ J', '6 × 10⁻⁵ J', '1.44 × 10⁻³ J'],
+    'শক্তি = ½ C V² = ½ × 10×10⁻⁶ × 12² = 7.2 × 10⁻⁴ J!',
+    'সূত্র ½ C V²-এর সামনে ½ দিয়ে গুণ করতে ভুলো না!'
+  ],
+  [
+    'ধারকত্বের (Capacitance) SI একক কী?',
+    ['ফ্যারাড (F)', 'কুলম্ব (C)', 'ভোল্ট (V)', 'ওহম (Ω)'],
+    'ধারকত্ব C = Q / V-এর SI একক ফ্যারাড (F = C V⁻¹)!',
+    'মাইকেল ফ্যারাডের নামে এই এককের নাম!'
+  ],
+  [
+    'জ্বালানি বহনকারী ট্রাকের পেছনে মাটি ছুঁয়ে লোহার শিকল ঝুলিয়ে রাখা হয় কেন?',
+    ['ঘর্ষণে সৃষ্ট স্থির বিদ্যুৎ মাটিতে পাঠিয়ে স্ফুলিঙ্গ ও বিস্ফোরণ রোধ করতে', 'ট্রাকের গতি কমাতে', 'ট্রাকের ওজন বাড়াতে', 'চাকা ঠান্ডা রাখতে'],
+    'রাস্তার সাথে চাকার ঘর্ষণে তৈরি স্থির বিদ্যুৎ শিকল দিয়ে মাটিতে চলে যায়!',
+    'পেট্রোল ট্যাংকে স্থির বিদ্যুতের স্ফুলিঙ্গ হলে কী বিপদ হতে পারে?'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l4-teach', 'দারুণ ব্যাখ্যা! সূচালো মাথায় চার্জের ঘনত্ব ও তড়িৎক্ষেত্র অনেক তীব্র হয়—ফলে আশেপাশের বাতাস আয়নিত হয়ে মেঘের বিপরীত চার্জকে নিষ্ক্রিয় করে বজ্রপাতের ঝুঁকি কমায়!');
+});
+</script>
+</body>
+</html>
