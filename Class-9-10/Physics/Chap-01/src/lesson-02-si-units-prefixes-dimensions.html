@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ৭টি SI মৌলিক রাশি, উপসর্গ ও মাত্রা সমীকরণ — পদার্থবিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1.5px solid #93c5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e3a8a; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #93c5fd; background: #fff; color: #1e3a8a;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #dbeafe; color: #1e3a8a; border-color: #2563eb; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #eff6ff; color: #1d4ed8; border-color: #2563eb; }
+
+  .sl-box { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #1e3a8a; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #2563eb; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #93c5fd; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #1d4ed8; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #bfdbfe; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🌍</div>
+      <div class="coach-txt">
+        <b>মহাবিশ্বে হাজারো ভৌত রাশি আছে—কিন্তু মাত্র ৭টি মৌলিক রাশি জানলেই বাকি সবগুলো তৈরি করা যায়!</b> আজ আমরা SI পদ্ধতির ৭টি মৌলিক একক, প্রোটন থেকে গ্যালাক্সি পর্যন্ত উপসর্গ এবং <b>[M L T] মাত্রা সমীকরণ</b> হাতে-কলমে আবিষ্কার করব!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নিচের ৪টি রাশির মধ্যে কোনটি <b>মৌলিক রাশি নয়</b> (বরং একটি লব্ধ রাশি)? (অফিশিয়াল নমুনা ৩!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">ভর (kg)</button>
+        <button class="pred-btn" data-ok="1">তাপ — কারণ তাপ এক প্রকার শক্তি (লব্ধ রাশি); মৌলিক রাশি হলো তাপমাত্রা (K)!</button>
+        <button class="pred-btn" data-ok="0">তড়িৎ প্রবাহ (A)</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive SI Prefix Scale Zoomer & Dimension Builder -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: SI উপসর্গ জুমার ও [M L T] মাত্রা নির্মাতা</h2>
+    <div id="mission2"></div>
+
+    <div class="sbar" id="tabBar">
+      <button class="sbtn on" data-tab="pfx">🔬 উপসর্গ ও মহাবিশ্বের স্কেল জুমার</button>
+      <button class="sbtn" data-tab="dim">🧱 [M L T] মাত্রা নির্মাতা ল্যাব</button>
+    </div>
+
+    <div id="pfxCtrl">
+      <div class="sl-box">
+        <label><span>দশের সূচক স্লাইডার (10⁻¹⁸ এটো থেকে 10¹⁸ এক্সা):</span><b id="pfxRead">10⁰ (মূল একক: 1 m)</b></label>
+        <input id="pfxSl" type="range" min="0" max="16" step="1" value="8">
+      </div>
+    </div>
+
+    <div id="dimCtrl" style="display:none">
+      <div class="sbar" id="dimBar">
+        <button class="sbtn on" data-d="vel">বেগ (v)</button>
+        <button class="sbtn" data-d="acc">ত্বরণ (a)</button>
+        <button class="sbtn" data-d="force">বল (F = ma)</button>
+        <button class="sbtn" data-d="work">কাজ/শক্তি (W = Fs)</button>
+        <button class="sbtn" data-d="press">চাপ (P = F/A)</button>
+        <button class="sbtn" data-d="dens">ঘনত্ব (ρ = m/V)</button>
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="siSvg" viewBox="0 0 640 270" width="100%" aria-label="SI উপসর্গ ও মাত্রা সমীকরণ ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#eff6ff"/>
+        <g id="siLayer"></g>
+        <g id="siFx"></g>
+      </svg>
+    </div>
+
+    <p id="siNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ৭টি SI মৌলিক রাশি, মাত্রা ও প্রতীক লেখার নিয়ম (পৃ. ১৪–১৯)</h2>
+    <div class="card">
+      <p>• <b>৭টি মৌলিক রাশি ও একক:</b> দৈর্ঘ্য (<span class="m">m</span>), ভর (<span class="m">kg</span>), সময় (<span class="m">s</span>), বৈদ্যুতিক প্রবাহ (<span class="m">A</span>), তাপমাত্রা (<span class="m">K</span>), পদার্থের পরিমাণ (<span class="m">mol</span>), দীপন তীব্রতা (<span class="m">cd</span>)।</p>
+      <p>• <b>মাত্রা (Dimension):</b> কোনো ভৌত রাশিতে মৌলিক রাশিগুলো যে সূচকে থাকে, তা-ই তার মাত্রা—তৃতীয় বন্ধনী <span class="m">[ ]</span>-তে লেখা হয়: <b><span class="m">[v] = LT⁻¹</span></b>, <b><span class="m">[a] = LT⁻²</span></b>, <b><span class="m">[F] = MLT⁻²</span></b>, <b><span class="m">[W] = ML²T⁻²</span></b>।</p>
+      <p>• <b>বৈজ্ঞানিক প্রতীক লেখার নিয়ম (পৃ. ১৯):</b> সংখ্যা ও এককের মাঝে ফাঁকা জায়গা থাকে (<span class="m">25 kg</span>, কখনো <span class="m">25 kgs</span> নয় এবং শেষে ডট <span class="m">.</span> বসে না); বিজ্ঞানীর নামের একক বড় হাতের অক্ষর (<span class="m">N, Pa, J</span>); কিলো (<span class="m">k</span>)-র ওপরের উপসর্গ বড় হাতের (<span class="m">M, G, T, P, E</span>)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>৭টি মৌলিক রাশি মনে রাখার মজার সূত্র:</b><br>
+      <i>"<b>দৈ-ভ-স-ত-তা-প-দী</b> — ৭টি রাশি রাখো মনে,<br>
+      <b>দৈ</b>র্ঘ্য, <b>ভ</b>র, <b>স</b>ময়, <b>ত</b>ড়িৎ, <b>তা</b>পমাত্রা, <b>প</b>দার্থের পরিমাণ, <b>দী</b>পন তীব্রতা গুনে!<br>
+      মনে রেখো <b>তাপ</b> নয়—<b>তাপমাত্রা (K)</b> মৌলিক সনে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১৬</div>
+        <div class="f-q">২০১৯ সালের মে মাস থেকে সব ৭টি SI একক কিসের মাধ্যমে সংজ্ঞায়িত?</div>
+        <div class="f-a">প্রকৃতির ৭টি <b>মৌলিক ধ্রুবকের</b> মাধ্যমে (যেমন আলোর বেগ <span class="m">c</span>, প্ল্যাঙ্কের ধ্রুবক <span class="m">h</span>, ইলেকট্রনের চার্জ <span class="m">e</span>, অ্যাভোগাড্রো ধ্রুবক <span class="m">N_A</span>)—যাতে পৃথিবীর যেকোনো ল্যাবে নিখুঁতভাবে পরিমাপ করা যায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১৮</div>
+        <div class="f-q">মাইক্রো (μ), ন্যানো (n) ও পিকো (p) মানে ১০-এর কত সূচক?</div>
+        <div class="f-a">মাইক্রো <span class="m">μ = 10⁻⁶</span> · ন্যানো <span class="m">n = 10⁻⁹</span> · পিকো <span class="m">p = 10⁻¹²</span> (আর ফেমটো <span class="m">f = 10⁻¹⁵</span>, এটো <span class="m">a = 10⁻¹⁸</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১৯</div>
+        <div class="f-q">“25 kgs.” লেখাটিতে কয়টি বৈজ্ঞানিক নিয়ম ভঙ্গ হয়েছে?</div>
+        <div class="f-a"><b>২টি!</b> (১) এককের প্রতীক কখনো বহুবচন হয় না (<span class="m">kgs</span> ভুল, হবে <span class="m">kg</span>); (২) প্রতীকের শেষে যতিচিহ্ন/ডট (<span class="m">.</span>) বসে না! সঠিক: <b><span class="m">25 kg</span></b>।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: লব্ধ রাশির সাথে তার [M L T] মাত্রা মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">প্রতিটি ভৌত রাশির সঠিক মাত্রা সমীকরণটি মিলিয়ে নাও—এসএসসি MCQ-তে এই ৫টি সবচেয়ে বেশি আসে!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (একক রূপান্তর ও উপসর্গ গণনা)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ৩ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মাত্রা বিশ্লেষণ (Dimensional Analysis) দিয়ে সূত্র যাচাই!</summary>
+      <div class="bridge-body">
+        <p>যেকোনো পদার্থবিজ্ঞান সমীকরণের বামপক্ষ ও ডানপক্ষের মাত্রা অবশ্যই সমান হতে হবে! যেমন <span class="m">s = ut + ½at²</span>-এ বামপক্ষ <span class="m">[L]</span>, <span class="m">[ut] = (LT⁻¹)(T) = [L]</span> এবং <span class="m">[at²] = (LT⁻²)(T²) = [L]</span> — একদম মিলে গেছে! উচ্চমাধ্যমিকে এই পদ্ধতিতেই অজানা সূত্রের সত্যতা যাচাই করা হয়।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বল <span class="m">F = ভর × ত্বরণ</span>—মৌলিক রাশি <span class="m">M, L, T</span> ব্যবহার করে কীভাবে প্রমাণ করবে যে বলের মাত্রা <b><span class="m">[F] = MLT⁻²</span></b>? ধাপে ধাপে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: বেগ = দূরত্ব/সময় = L/T = LT⁻¹। ত্বরণ = বেগ/সময় = LT⁻²। তাই বল F = ভর × ত্বরণ = M × LT⁻² = MLT⁻²..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: '৭টি SI মৌলিক রাশি, উপসর্গ ও মাত্রা সমীকরণ',
+  tag: 'পদার্থবিজ্ঞান ১ · পাঠ ২',
+  color: '#2563eb',
+  maxStars: 5,
+  next: 'lesson-03-vernier-screw-gauge.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg2');
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>অসাধারণ!</b> এটি বোর্ডের সবচেয়ে জনপ্রিয় ফাঁদ! <b>তাপমাত্রা (K)</b> মৌলিক রাশি, কিন্তু <b>তাপ (J)</b> হলো শক্তি — অর্থাৎ একটি <b>লব্ধ রাশি</b>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>সতর্ক হও!</b> ভর, তড়িৎ প্রবাহ, পদার্থের পরিমাণ — এগুলো ৭টি মৌলিক রাশির ভেতরে আছে। কিন্তু <b>তাপ</b> (একক জুল) একটি লব্ধ রাশি!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission2'), [
+  { id: 'micro', text: 'উপসর্গ স্লাইডার বামে নিয়ে মাইক্রো/ন্যানো/ফেমটো (10⁻⁶ থেকে 10⁻¹⁵) দেখো' },
+  { id: 'mega',  text: 'উপসর্গ স্লাইডার ডানে নিয়ে মেগা/গিগা/টেরা (10⁶ থেকে 10¹²) দেখো' },
+  { id: 'dim',   text: '[M L T] মাত্রা নির্মাতা ট্যাবে গিয়ে বল বা চাপের মাত্রা দেখো' }
+], 'l2-mission', 'SI উপসর্গ ও মাত্রা ল্যাব জয় করেছ!');
+
+const siLayer = document.getElementById('siLayer');
+const siFx = document.getElementById('siFx');
+const siNote = document.getElementById('siNote');
+
+const PREFIXES = [
+  { exp: -18, sym: 'a',  bn: 'এটো',   col: '#7c3aed', ex: 'অতি ক্ষুদ্র কোয়ার্ক স্কেল (~10⁻¹⁸ m)' },
+  { exp: -15, sym: 'f',  bn: 'ফেমটো', col: '#6d28d9', ex: 'প্রোটনের ব্যাসার্ধ ≈ 1 × 10⁻¹⁵ m (টেবিল ১.০২)' },
+  { exp: -12, sym: 'p',  bn: 'পিকো',  col: '#4f46e5', ex: 'গামা রশ্মির তরঙ্গদৈর্ঘ্য (~10⁻¹² m)' },
+  { exp: -9,  sym: 'n',  bn: 'ন্যানো', col: '#2563eb', ex: 'DNA হেলিক্স ও ন্যানো-চিপ (~10⁻⁹ m)' },
+  { exp: -6,  sym: 'μ',  bn: 'মাইক্রো', col: '#0284c7', ex: 'ধূলিকণা ও ব্যাকটেরিয়ার আকার (~10⁻⁶ m)' },
+  { exp: -3,  sym: 'm',  bn: 'মিলি',  col: '#0891b2', ex: 'সাধারণ স্কেলের ক্ষুদ্রতম দাগ = 1 mm' },
+  { exp: -2,  sym: 'c',  bn: 'সেন্টি', col: '#0d9488', ex: 'একটি আঙুলের প্রস্থ ≈ 1 cm = 10⁻² m' },
+  { exp: -1,  sym: 'd',  bn: 'ডেসি',  col: '#059669', ex: 'হাতের তালুর প্রস্থ ≈ 1 dm = 10⁻¹ m' },
+  { exp: 0,   sym: '—',  bn: 'মূল একক', col: '#16a34a', ex: 'মানুষের উচ্চতা ~1.7 m, হৃৎস্পন্দন ~1 s' },
+  { exp: 1,   sym: 'da', bn: 'ডেকা',  col: '#65a30d', ex: 'তিনতলা বাড়ির উচ্চতা ≈ 1 dam = 10 m' },
+  { exp: 2,   sym: 'h',  bn: 'হেক্টো', col: '#ca8a04', ex: 'ফুটবল মাঠের দৈর্ঘ্য ≈ 1 hm = 100 m' },
+  { exp: 3,   sym: 'k',  bn: 'কিলো',  col: '#d97706', ex: 'এভারেস্টের উচ্চতা ≈ 9 km = 9 × 10³ m (টেবিল ১.০২)' },
+  { exp: 6,   sym: 'M',  bn: 'মেগা',  col: '#ea580c', ex: 'পৃথিবীর ব্যাসার্ধ ≈ 6.4 Mm = 6.4 × 10⁶ m' },
+  { exp: 9,   sym: 'G',  bn: 'গিগা',  col: '#dc2626', ex: 'সূর্যের ব্যাসার্ধ ≈ 0.7 Gm (10⁹ m)' },
+  { exp: 12,  sym: 'T',  bn: 'টেরা',  col: '#be123c', ex: 'সৌরজগতের ব্যাসার্ধ ≈ 6 Tm = 6 × 10¹² m (টেবিল ১.০২)' },
+  { exp: 15,  sym: 'P',  bn: 'পেটা',  col: '#9f1239', ex: 'আলোকবর্ষের স্কেল (~10¹⁵–10¹⁶ m)' },
+  { exp: 18,  sym: 'E',  bn: 'এক্সা',  col: '#881337', ex: 'নিকটতম নক্ষত্র ও মিল্কিওয়ে স্কেল (10¹⁸ m)' }
+];
+
+const DIMS = {
+  vel:   { name: 'বেগ (v)', formula: 'সরণ / সময়', m: 0, len: 1, t: -1, str: 'LT⁻¹', unit: 'm s⁻¹', col: '#2563eb' },
+  acc:   { name: 'ত্বরণ (a)', formula: 'বেগ / সময় = সরণ / সময়²', m: 0, len: 1, t: -2, str: 'LT⁻²', unit: 'm s⁻²', col: '#0284c7' },
+  force: { name: 'বল (F)', formula: 'ভর × ত্বরণ = m × a', m: 1, len: 1, t: -2, str: 'MLT⁻²', unit: 'kg m s⁻² (N)', col: '#ea580c' },
+  work:  { name: 'কাজ/শক্তি (W)', formula: 'বল × সরণ = F × s', m: 1, len: 2, t: -2, str: 'ML²T⁻²', unit: 'N m (J)', col: '#059669' },
+  press: { name: 'চাপ (P)', formula: 'বল / ক্ষেত্রফল = F / A', m: 1, len: -1, t: -2, str: 'ML⁻¹T⁻²', unit: 'N m⁻² (Pa)', col: '#7c3aed' },
+  dens:  { name: 'ঘনত্ব (ρ)', formula: 'ভর / আয়তন = m / V', m: 1, len: -3, t: 0, str: 'ML⁻³', unit: 'kg m⁻³', col: '#0891b2' }
+};
+
+let tab = 'pfx';
+let pfxIdx = 8;
+let dimKey = 'vel';
+
+function renderSi() {
+  siLayer.innerHTML = '';
+  siFx.innerHTML = '';
+
+  if (tab === 'pfx') {
+    const p = PREFIXES[pfxIdx];
+    const expTxt = p.exp === 0 ? '10⁰ = 1' : `10^${p.exp}`;
+    document.getElementById('pfxRead').textContent = `${p.bn} (${p.sym}) · ${expTxt}`;
+
+    // Scale bar from -18 to +18
+    siLayer.appendChild(el('line', { x1: 42, y1: 68, x2: 598, y2: 68, stroke: '#cbd5e1', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+    const px = 42 + (pfxIdx / 16) * 556;
+    siLayer.appendChild(el('circle', { cx: px, cy: 68, r: 12, fill: p.col, stroke: '#fff', 'stroke-width': 3 }));
+    siLayer.appendChild(el('text', { x: 42, y: 46, fill: '#6d28d9', 'font-size': 11.5, 'font-weight': 700 }, '10⁻¹⁸ (এটো)'));
+    siLayer.appendChild(el('text', { x: 320, y: 46, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 11.5, 'font-weight': 700 }, '10⁰ (মূল)'));
+    siLayer.appendChild(el('text', { x: 598, y: 46, 'text-anchor': 'end', fill: '#881337', 'font-size': 11.5, 'font-weight': 700 }, '10¹⁸ (এক্সা)'));
+
+    // Big highlight badge card
+    siLayer.appendChild(el('rect', { x: 42, y: 102, width: 170, height: 136, rx: 18, fill: p.col }));
+    siLayer.appendChild(el('text', { x: 127, y: 152, 'text-anchor': 'middle', fill: '#fff', 'font-size': 42, 'font-weight': 700 }, p.sym));
+    siLayer.appendChild(el('text', { x: 127, y: 186, 'text-anchor': 'middle', fill: '#fff', 'font-size': 17, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, p.bn));
+    siLayer.appendChild(el('text', { x: 127, y: 214, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.92)', 'font-size': 15, 'font-weight': 700 }, expTxt));
+
+    // Info card on right
+    siLayer.appendChild(el('rect', { x: 230, y: 102, width: 368, height: 136, rx: 18, fill: '#fff', stroke: p.col, 'stroke-width': 2 }));
+    siLayer.appendChild(el('text', { x: 250, y: 134, fill: '#0f172a', 'font-size': 15, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `উপসর্গ: ${p.bn} (${p.sym}) = ${expTxt}`));
+    siLayer.appendChild(el('text', { x: 250, y: 166, fill: '#334155', 'font-size': 13.5, 'font-family': 'Noto Sans Bengali, sans-serif' },
+      `বাস্তব উদাহরণ:`));
+    siLayer.appendChild(el('text', { x: 250, y: 192, fill: p.col, 'font-size': 13.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, p.ex));
+    siLayer.appendChild(el('text', { x: 250, y: 222, fill: '#64748b', 'font-size': 12.5, 'font-family': 'Hind Siliguri, sans-serif' },
+      p.exp >= 6 ? 'নিয়ম (পৃ. ১৯): কিলো (k)-র বড় সব উপসর্গ বড় হাতের অক্ষর!' : 'নিয়ম: উপসর্গ ও এককের মাঝে কোনো ফাঁকা জায়গা বসে না (যেমন km, μm)।'));
+
+    siNote.innerHTML = `🔬 <b>${p.bn} (${p.sym}):</b> গুণিতক <span class="m"><b>${expTxt}</b></span> — ${p.ex}`;
+  } else {
+    const dm = DIMS[dimKey];
+    siLayer.appendChild(el('text', { x: 320, y: 32, 'text-anchor': 'middle', fill: '#1e3a8a', 'font-size': 16, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `${dm.name} = ${dm.formula}`));
+
+    // 3 fundamental blocks M, L, T
+    const blocks = [
+      { sym: 'M', lbl: 'ভর', pow: dm.m, col: '#ea580c' },
+      { sym: 'L', lbl: 'দৈর্ঘ্য', pow: dm.len, col: '#2563eb' },
+      { sym: 'T', lbl: 'সময়', pow: dm.t, col: '#059669' }
+    ];
+    blocks.forEach((bk, i) => {
+      const bx = 66 + i * 190;
+      const active = bk.pow !== 0;
+      siLayer.appendChild(el('rect', {
+        x: bx, y: 54, width: 132, height: 92, rx: 16,
+        fill: active ? '#fff' : '#f1f5f9',
+        stroke: active ? bk.col : '#cbd5e1', 'stroke-width': active ? 2.6 : 1.5
+      }));
+      siLayer.appendChild(el('text', { x: bx + 66, y: 92, 'text-anchor': 'middle', fill: active ? bk.col : '#94a3b8', 'font-size': 28, 'font-weight': 700 },
+        `${bk.sym}${bk.pow === 0 ? '⁰' : (bk.pow === 1 ? '¹' : (bk.pow === 2 ? '²' : (bk.pow === -1 ? '⁻¹' : (bk.pow === -2 ? '⁻²' : '⁻³'))))}`));
+      siLayer.appendChild(el('text', { x: bx + 66, y: 122, 'text-anchor': 'middle', fill: '#475569', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+        `${bk.lbl} (সূচক: ${bk.pow})`));
+    });
+
+    // Result box
+    siLayer.appendChild(el('rect', { x: 86, y: 168, width: 468, height: 76, rx: 16, fill: dm.col }));
+    siLayer.appendChild(el('text', { x: 320, y: 200, 'text-anchor': 'middle', fill: '#fff', 'font-size': 22, 'font-weight': 700 },
+      `মাত্রা = [${dm.str}]`));
+    siLayer.appendChild(el('text', { x: 320, y: 228, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.94)', 'font-size': 14, 'font-weight': 700 },
+      `SI একক: ${dm.unit}`));
+
+    siNote.innerHTML = `🧱 <b>${dm.name}:</b> সূত্র <span class="m">${dm.formula}</span> ⇒ মাত্রা <b><span class="m">[${dm.str}]</span></b> এবং SI একক <b><span class="m">${dm.unit}</span></b>!`;
+  }
+}
+
+document.getElementById('pfxSl').addEventListener('input', (e) => {
+  pfxIdx = Number(e.target.value);
+  const ex = PREFIXES[pfxIdx].exp;
+  if (ex <= -6) mCtrl.done('micro');
+  if (ex >= 6) mCtrl.done('mega');
+  renderSi();
+});
+
+document.querySelectorAll('#tabBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#tabBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    tab = b.dataset.tab;
+    document.getElementById('pfxCtrl').style.display = tab === 'pfx' ? '' : 'none';
+    document.getElementById('dimCtrl').style.display = tab === 'dim' ? '' : 'none';
+    L.pop();
+    renderSi();
+  });
+});
+
+document.querySelectorAll('#dimBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#dimBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    dimKey = b.dataset.d;
+    if (dimKey === 'force' || dimKey === 'press') mCtrl.done('dim');
+    L.pop();
+    renderSi();
+    M.spark(siFx, 320, 200, DIMS[dimKey].col);
+  });
+});
+
+renderSi();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['বেগ (v = দূরত্ব / সময়)', '[LT⁻¹]'],
+  ['ত্বরণ (a = বেগ / সময়)', '[LT⁻²]'],
+  ['বল (F = ভর × ত্বরণ)', '[MLT⁻²]'],
+  ['কাজ বা শক্তি (W = বল × সরণ)', '[ML²T⁻²]'],
+  ['চাপ (P = বল / ক্ষেত্রফল)', '[ML⁻¹T⁻²]']
+], 'l2-match', 'সব ৫টি ভৌত রাশির মাত্রা সমীকরণ নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'SI পদ্ধতিতে মোট কয়টি মৌলিক রাশি ও মৌলিক একক রয়েছে?',
+    ans: 7,
+    hint: 'দৈর্ঘ্য, ভর, সময়, তড়িৎ প্রবাহ, তাপমাত্রা, পদার্থের পরিমাণ ও দীপন তীব্রতা — মোট ৭টি!'
+  },
+  {
+    q: '১ ইঞ্চি সমান কত সেন্টিমিটার (cm)? (পৃ. ২০)',
+    ans: 2.54, tol: 0.01,
+    hint: 'পৃ. ২০ দেখো: ১ ইঞ্চি = 2.54 cm।'
+  },
+  {
+    q: '১ মেগাওয়াট (1 MW) সমান কত কিলোওয়াট (kW)?',
+    ans: 1000,
+    hint: 'মেগা = 10⁶ এবং কিলো = 10³ ⇒ 10⁶ / 10³ = 10³ = 1000 kW।'
+  },
+  {
+    q: '১ মিলিমিটার (1 mm) সমান কত মাইক্রোমিটার (μm)?',
+    ans: 1000,
+    hint: 'মিলি = 10⁻³ এবং মাইক্রো = 10⁻⁶ ⇒ 10⁻³ / 10⁻⁶ = 1000 μm।'
+  }
+], 'solve', 'একক ও উপসর্গ রূপান্তরের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ২৯) নিচের কোনটি মৌলিক রাশি নয়?',
+    ['তাপ', 'ভর', 'তড়িৎ প্রবাহ', 'পদার্থের পরিমাণ'],
+    'তাপ এক প্রকার শক্তি (লব্ধ রাশি, একক জুল); মৌলিক রাশি হলো তাপমাত্রা (কেলভিন K)!',
+    'তাপ আর তাপমাত্রা কিন্তু এক নয়!'
+  ],
+  [
+    'দীপন তীব্রতার (Luminous Intensity) SI একক কোনটি? (টেবিল ১.০১)',
+    ['ক্যান্ডেলা (cd)', 'মোল (mol)', 'অ্যাম্পিয়ার (A)', 'কেলভিন (K)'],
+    'দীপন তীব্রতার SI একক ক্যান্ডেলা (cd)।',
+    'আলোর উজ্জ্বলতা (Candle থেকে এসেছে) মাপার একক কোনটি?'
+  ],
+  [
+    '১ পিকোমিটার (1 pm) সমান কত মিটার? (টেবিল ১.০৫)',
+    ['10⁻¹² m', '10⁻⁹ m', '10⁻¹⁵ m', '10⁻⁶ m'],
+    'মাইক্রো 10⁻⁶, ন্যানো 10⁻⁹, পিকো 10⁻¹², ফেমটো 10⁻¹⁵।',
+    'ন্যানো (10⁻⁹)-র ঠিক পরের ৩-ঘর ছোট উপসর্গ হলো পিকো!'
+  ],
+  [
+    'নিচের কোন একক লেখাটি SI বৈজ্ঞানিক নিয়ম (পৃ. ১৯) অনুযায়ী সম্পূর্ণ সঠিক?',
+    ['25 kg', '25 kgs', '25kg.', '25 Kg'],
+    'সংখ্যা ও এককের মাঝে space থাকে, একক ছোট হাতের (বিজ্ঞানীর নাম ছাড়া), বহুবচন হয় না এবং শেষে ডট বসে না!',
+    'space, ছোট হাতের অক্ষর, বহুবচন নেই, ডট নেই — চারটি নিয়ম মেলাও!'
+  ]
+], 'quiz', 'পাঠ ২-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — বেগ → ত্বরণ → বলের মাত্রা দেখাও!';
+    return;
+  }
+  L.win('l2-teach', 'চমৎকার ব্যাখ্যা! SI একক ও মাত্রা সমীকরণ দারুণভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

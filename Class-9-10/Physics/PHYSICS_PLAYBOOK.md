@@ -1,0 +1,46 @@
+# Class 9–10 Physics (`পদার্থবিজ্ঞান`) — Complete 13-Chapter Master Playbook
+
+This playbook enables **any new chat or session** to build Class 9–10 Physics chapters autonomously directly to the **Playful STEM 2.0 Standard**.
+
+---
+
+## 1. Source Textbook & Page Offset
+- **PDF Path (outside git):** `Source-Docs/Class-9-10/Secondary (BV)-2026_Class 9-10_Physics_compressed.pdf` (366 total PDF pages, image-based — render with `pymupdf` at `dpi=120`, then inspect with `read_file`).
+- **Exact Page Offset:** `pdf_idx = textbook_page + 4`
+  - Example: Chapter 1 textbook pages `1..31` → `pdf_idx 5..35`.
+  - Final page of textbook: Page `360` (`pdf_idx = 364`).
+- **One-liner to render any chapter range to scratch PNGs:**
+  ```powershell
+  python -c "import pymupdf, os; doc=pymupdf.open('Source-Docs/Class-9-10/Secondary (BV)-2026_Class 9-10_Physics_compressed.pdf'); out='<SCRATCH_DIR>/physics_chXX'; os.makedirs(out, exist_ok=True); [doc[p+4].get_pixmap(dpi=120).save(f'{out}/p_{p:03d}.png') for p in range(START_PAGE, END_PAGE+1)]; print('Rendered', END_PAGE-START_PAGE+1, 'pages')"
+  ```
+
+---
+
+## 2. Complete 13-Chapter Physics Master Blueprint
+
+| # | Status | Folder & Prefix | Bangla Title | Textbook Pages | Accent Color | Planned Interactive Labs & Core Coverage |
+|---|---|---|---|---|---|---|
+| **1** | ✅ Live | `Chap-01`<br>`nctb:c9-10:phys:ch01:` | ভৌত রাশি এবং তাদের পরিমাপ | 1–31 | `#2563eb` | History & Scope Timeline (Bose-Einstein, Planck, JC Bose, 4 Fundamental Forces), 7 SI Base Quantities & Cosmic-to-Quantum Prefix Zoomer (`10⁻¹⁸..10¹⁸`), Dimensional Builder (`[M L T]`), Live Interactive **Vernier Caliper & Screw Gauge Simulator**, 3D Box Error Propagation Lab; Sample MCQs 1–6 & CQs 1–2 (5 lessons, 24★). |
+| **2** | ⏳ Pending | `Chap-02`<br>`nctb:c9-10:phys:ch02:` | গতি | 32–61 | `#0284c7` | Rest/Motion & 5 Types of Motion, Scalar vs Vector, Distance vs Displacement, Live **Kinematics Motion Simulator** (`v=u+at`, `s=ut+½at²`, `v²=u²+2as`) with synchronized `s-t` & `v-t` Graphs, Free-Fall Gravity Drop Lab (`g = 9.8 m/s²`); Sample MCQs & CQs. |
+| **3** | ⏳ Pending | `Chap-03`<br>`nctb:c9-10:phys:ch03:` | বল | 62–97 | `#ea580c` | Inertia & Newton's 3 Laws, Live **`F = ma` Dynamics Cart**, Fundamental Forces of Nature, Momentum Conservation **Collision Lab** (`m₁u₁+m₂u₂ = m₁v₁+m₂v₂`), Gravity (`F = Gm₁m₂/r²`), Friction Slider (Static/Kinetic/Rolling/Fluid); Sample MCQs & CQs. |
+| **4** | ⏳ Pending | `Chap-04`<br>`nctb:c9-10:phys:ch04:` | কাজ, ক্ষমতা ও শক্তি | 98–126 | `#059669` | Work (`W = Fs`), Kinetic & Potential Energy Roller-Coaster / Free-Fall Energy Bar Lab (`Eₖ + Eₚ = const`), Renewable & Non-Renewable Energy + Nuclear `E = mc²`, Power (`P = W/t`) & Motor Efficiency (`η`) Lab; Sample MCQs & CQs. |
+| **5** | ⏳ Pending | `Chap-05`<br>`nctb:c9-10:phys:ch05:` | পদার্থের অবস্থা ও চাপ | 127–158 | `#0891b2` | Pressure (`P = F/A`) & Density (`ρ = m/V`), Liquid Pressure `P = hρg` & Atmospheric Pressure (Torricelli Barometer), **Pascal's Hydraulic Press** (`F₂/F₁ = A₂/A₁`), **Archimedes Buoyancy & Float/Sink Tank**, Hooke's Law Stress-Strain (`Y`); Sample MCQs & CQs. |
+| **6** | ⏳ Pending | `Chap-06`<br>`nctb:c9-10:phys:ch06:` | বস্তুর ওপর তাপের প্রভাব | 159–185 | `#dc2626` | Heat vs Temperature, **Celsius–Fahrenheit–Kelvin Live Converter**, Thermal Expansion (`α, β = 2α, γ = 3α`), Specific Heat (`Q = msΔT`) & Calorimetry Mixing Lab, Latent Heat & Phase-Change Heating Curve (`L_f, L_v`); Sample MCQs & CQs. |
+| **7** | ⏳ Pending | `Chap-07`<br>`nctb:c9-10:phys:ch07:` | তরঙ্গ ও শব্দ | 186–209 | `#7c3aed` | Simple Harmonic Motion & Transverse vs Longitudinal Wave Animator, Live **`v = fλ` Wave Lab** (Amplitude, Frequency, Period), Sound Speed in Air/Water/Iron, **Echo Cliff Simulator** (`d = vt/2`, min `16.6 m`), Pitch/Loudness/Timbre & Noise Pollution; Sample MCQs & CQs. |
+| **8** | ⏳ Pending | `Chap-08`<br>`nctb:c9-10:phys:ch08:` | আলোর প্রতিফলন | 210–240 | `#d97706` | Laws of Reflection (`i = r`), Plane Mirror Virtual Image, **Interactive Concave & Convex Mirror Ray-Diagram Builder** (drag object across `∞, C, F, P` to watch real/virtual image & magnification `m = -v/u`!), Mirror Formula (`1/u + 1/v = 1/f`); Sample MCQs & CQs. |
+| **9** | ⏳ Pending | `Chap-09`<br>`nctb:c9-10:phys:ch09:` | আলোর প্রতিসরণ | 241–269 | `#0d9488` | Snell's Law (`n₁ sin i = n₂ sin r`), Critical Angle & **Total Internal Reflection / Optical Fiber Lab**, **Convex & Concave Lens Interactive Ray-Diagram Explorer** & Power (`P = 1/f` diopter), Human Eye Myopia/Hypermetropia Spectacle Fixer; Sample MCQs & CQs. |
+| **10** | ⏳ Pending | `Chap-10`<br>`nctb:c9-10:phys:ch10:` | স্থির বিদ্যুৎ | 270–297 | `#4f46e5` | Friction Charging & Electroscope, **Coulomb's Law Interactive Charge Explorer** (`F = k q₁q₂/r²`), Electric Field Lines (`E = F/q`) & Potential (`V = W/q`), Capacitor (`C = Q/V`) & Lightning Arrester Safety; Sample MCQs & CQs. |
+| **11** | ⏳ Pending | `Chap-11`<br>`nctb:c9-10:phys:ch11:` | চল বিদ্যুৎ | 298–328 | `#ca8a04` | EMF & Potential Difference, **Interactive Ohm's Law (`V = IR`) & Series/Parallel Resistor Circuit Builder** with live Ammeter/Voltmeter, Specific Resistance (`R = ρL/A`), Electric Power (`P = VI = I²R`), Unit/kWh Electricity Bill Calculator & Fuse Safety; Sample MCQs & CQs. |
+| **12** | ⏳ Pending | `Chap-12`<br>`nctb:c9-10:phys:ch12:` | বিদ্যুতের চৌম্বক ক্রিয়া | 329–345 | `#be123c` | Oersted's Experiment & Solenoid Electromagnet, Fleming's Left-Hand Rule & **DC Electric Motor Animator**, Electromagnetic Induction & **AC Generator**, **Step-Up / Step-Down Transformer Calculator** (`Vₚ/Vₛ = Nₚ/Nₛ = Iₛ/Iₚ`); Sample MCQs & CQs. |
+| **13** | ⏳ Pending | `Chap-13`<br>`nctb:c9-10:phys:ch13:` | তেজস্ক্রিয়তা ও ইলেকট্রনিকস | 346–360 | `#475569` | Alpha/Beta/Gamma Radiation Deflection Lab, **Radioactive Half-Life Decay Simulator** (`N = N₀/2ⁿ`), Analog vs Digital & Binary Converter, Semiconductor `p-n` Junction Diode/Rectifier, Transistor Amplifier & Logic/ICT Devices; Sample MCQs & CQs. |
+
+---
+
+## 3. Playful STEM 2.0 Build Standards (Mandatory From Day 1!)
+Every Physics chapter is authored **directly to Playful STEM 2.0**:
+- `mode: 'math'`, `drawerIcon: '⚡'`, `storagePrefix: 'nctb:c9-10:phys:chXX:'`
+- Concept lessons: `maxStars: 5` (`lX-mission`, `lX-(sort|match|order)`, `solve`, `quiz`, `lX-teach`), `>= 2` `.coach` blocks, locked `#predBoxX` prediction gate (`.pred-btn`), `L.mission` with 3 explicit goals, tactile mini-game (`L.sort` / `L.match` / `L.order`), `.mn` rhythmic Bangla mnemonic + `>= 2` `.flip` cards, `<div class="bridge-body">` inside `<details class="bridge">`, `#teachBtn` awarding `L.win('lX-teach', ...)`, zero stray `L.star()`.
+- Practice lesson: `maxStars: 4` (`lN-match` Board Trap-Catcher right after `L.rapidCheck`, `solve`, `quiz`, `lN-cert`), `>= 2` `.coach` blocks, `.fc.flipped` flashcards (never `.fc.flip`), `<div class="bridge-body">`, all official textbook MCQs + CQs + Short Qs.
+- Hub (`src/index.html`): `Array.isArray(arr)`, exact star budget (`5*concepts + 4`), `✅ ` prefix on completed lessons.
+- NEVER name any JS variable or object property `L` (avoids false-positive `validate-chapter.mjs` scan on `L.*`).
+- Always run `node build.mjs`, `node Platform\tools\validate-chapter.mjs Class-9-10/Physics/Chap-XX` (`Errors: 0`), programmatic Playful STEM 2.0 audit (`issues: 0`), update `Physics/index.html`, `Platform/catalog.json`, `Platform/index.html`, `PHYSICS_PLAYBOOK.md`, and commit & push after EVERY chapter!

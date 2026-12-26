@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: পদার্থবিজ্ঞানের পরিসর, ক্রমবিকাশ ও বাঙালি বিজ্ঞানী — পদার্থবিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1.5px solid #93c5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e3a8a; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #93c5fd; background: #fff; color: #1e3a8a;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #dbeafe; color: #1e3a8a; border-color: #2563eb; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #eff6ff; color: #1d4ed8; border-color: #2563eb; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #93c5fd; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #1d4ed8; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #bfdbfe; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔭</div>
+      <div class="coach-txt">
+        <b>পদার্থবিজ্ঞানের রোমাঞ্চকর জগতে স্বাগতম!</b> বিজ্ঞানের যে প্রাচীনতম ও সবচেয়ে মৌলিক শাখা <b>পদার্থ ও শক্তি</b> এবং এদের মধ্যকার মিথস্ক্রিয়া ব্যাখ্যা করে, তা-ই <b>পদার্থবিজ্ঞান</b>! আর মজার ব্যাপার—বিশ্বের অর্ধেক মৌলিক কণার (“বোজন”) নাম রাখা হয়েছে আমাদের ঢাকা বিশ্ববিদ্যালয়ের অধ্যাপক <b>সত্যেন্দ্রনাথ বসু</b>-র নামে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>কোয়ান্টাম পদার্থবিজ্ঞানের পরিচিত কণা <b>“বোজন (Boson)”</b>—এমনকি ২০১৩ সালে আবিষ্কৃত হিগস বোজনও—কার নামের অংশ থেকে এসেছে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">আচার্য জগদীশচন্দ্র বসু</button>
+        <button class="pred-btn" data-ok="1">অধ্যাপক সত্যেন্দ্রনাথ বসু (বোস-আইনস্টাইন পরিসংখ্যানের জনক!)</button>
+        <button class="pred-btn" data-ok="0">অ্যালবার্ট আইনস্টাইন</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Physics Timeline & Force Unification Explorer -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: পদার্থবিজ্ঞানের টাইমলাইন ও মৌলিক বল এক্সপ্লোরার</h2>
+    <div id="mission1"></div>
+
+    <div class="sbar" id="eraBar">
+      <button class="sbtn on" data-era="ancient">🏛️ আদি ও চিরায়ত যুগ</button>
+      <button class="sbtn" data-era="modern">⚛️ আধুনিক ও কোয়ান্টাম যুগ</button>
+      <button class="sbtn" data-era="bengal">🇧🇩 বাঙালি বিজ্ঞানীদের অবদান</button>
+      <button class="sbtn" data-era="forces">⚡ প্রকৃতির ৪ মৌলিক বল</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="tlSvg" viewBox="0 0 640 275" width="100%" aria-label="পদার্থবিজ্ঞানের ক্রমবিকাশ ও মৌলিক বল ল্যাব">
+        <rect x="0" y="0" width="640" height="275" rx="16" fill="#eff6ff"/>
+        <g id="tlLayer"></g>
+        <g id="tlFx"></g>
+      </svg>
+    </div>
+
+    <p id="tlNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Key Concepts, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 পদার্থবিজ্ঞানের ২ মূল শাখা ও স্মরণীয় আবিষ্কার (পৃ. ৩–১২)</h2>
+    <div class="card">
+      <p>• <b>চিরায়ত পদার্থবিজ্ঞান (Classical Physics):</b> বলবিজ্ঞান, শব্দবিজ্ঞান, তাপ ও তাপগতিবিজ্ঞান, বিদ্যুৎ ও চুম্বকবিজ্ঞান এবং আলোকবিজ্ঞান।</p>
+      <p>• <b>আধুনিক পদার্থবিজ্ঞান (Modern Physics):</b> কোয়ান্টাম বলবিজ্ঞান ও আপেক্ষিকতা তত্ত্বভিত্তিক — আণবিক ও পারমাণবিক পদার্থবিজ্ঞান, নিউক্লীয়, কঠিন অবস্থা ও কণা পদার্থবিজ্ঞান।</p>
+      <p>• <b>স্মরণীয় যুগান্তকারী আবিষ্কার:</b> ম্যাক্স প্ল্যাঙ্ক (কোয়ান্টাম তত্ত্ব, ১৯০০) · আইনস্টাইন (আপেক্ষিকতা ও <span class="m">E = mc²</span>) · রন্টজেন (এক্স-রে, ১৮৯৫) · বেকেরেল (তেজস্ক্রিয়তা, ১৮৯৬) · পিয়েরে ও মেরি কুরি (রেডিয়াম, ১৮৯৯) · ডিরাক (প্রতিকণা, ১৯৩১) · হিগস বোজন শনাক্ত (২০১৩)।</p>
+      <p>• <b>বাঙালি গৌরব:</b> <b>সত্যেন্দ্রনাথ বসু</b> (বোস-আইনস্টাইন পরিসংখ্যান ও বোজন কণা) এবং <b>আচার্য জগদীশচন্দ্র বসু</b> (১৮৯৫ সালে প্রথম বেতারে রেডিও সংকেত প্রেরণ, মাইক্রোওয়েভ গবেষণা, ক্রেস্কোগ্রাফ ও বসু বিজ্ঞান মন্দির, ১৯১৭)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>বিজ্ঞানী ও আবিষ্কার ছন্দ:</b><br>
+      <i>"<b>প্ল্যাঙ্ক</b> দিলেন কোয়ান্টাম আর <b>আইনস্টাইন</b> <span class="m">E = mc²</span>,<br>
+      <b>সত্যেন বসু</b> দিলেন বোজন—বিশ্বজুড়ে গর্ব মোদের!<br>
+      <b>জগদীশ বসু</b> রেডিও-তরঙ্গ পাঠালেন তার ছাড়াই ১৮৯৫-এ,<br>
+      <b>কুরি দম্পতি</b> রেডিয়াম আর <b>রন্টজেন</b> এক্স-রে আনেন পাশে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১২</div>
+        <div class="f-q">বিদ্যুৎ-চৌম্বক বল ও দুর্বল নিউক্লিয় বলকে একত্র করে কী নাম দেওয়া হয়েছে?</div>
+        <div class="f-a"><b>ইলেকট্রোউইক ফোর্স (Electroweak Force)</b>! প্রকৃতির সব ৪টি মৌলিক বলকে (মহাকর্ষ, বিদ্যুৎ-চৌম্বক, দুর্বল ও সবল নিউক্লিয়) একই সূত্রে আনাই আধুনিক পদার্থবিজ্ঞানের স্বপ্ন।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১১</div>
+        <div class="f-q">IEEE কেন আচার্য জগদীশচন্দ্র বসুকে রেডিও বিজ্ঞানের অন্যতম জনক বলে?</div>
+        <div class="f-a">১৮৯৫ সালে তিনি প্রথম বেতারে রেডিও সংকেত পাঠান, মিলিমিটার (~5 mm) তরঙ্গদৈর্ঘ্যের মাইক্রোওয়েভ তৈরি করেন এবং অর্ধপরিবাহী জংশন শনাক্তকারী আবিষ্কার করে তা পেটেন্ট না করে সবার জন্য উন্মুক্ত করে দেন!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৪</div>
+        <div class="f-q">“প্রযুক্তি ভালো বা খারাপ হতে পারে, কিন্তু জ্ঞান কখনো খারাপ নয়”—এর অর্থ কী?</div>
+        <div class="f-a">একই নিউক্লীয় পদার্থবিজ্ঞানের জ্ঞান দিয়ে বিদ্যুৎকেন্দ্র ও ক্যান্সার চিকিৎসাও হয়, আবার পারমাণবিক বোমাও তৈরি হতে পারে। তাই জ্ঞান নিরপেক্ষ—ভালো বা মন্দ নির্ভর করে মানুষের ব্যবহারের ওপর।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: চিরায়ত বনাম আধুনিক পদার্থবিজ্ঞান আলাদা করো!</h2>
+    <div class="coach">
+      <div class="coach-av">🗂️</div>
+      <div class="coach-txt">পাঠ্যবইয়ের পৃ. ৪ অনুযায়ী প্রতিটি শাখাকে <b>চিরায়ত পদার্থবিজ্ঞান</b> নাকি <b>আধুনিক পদার্থবিজ্ঞান</b>—সঠিক ঝুড়িতে সাজাও!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (গুরুত্বপূর্ণ সাল ও তথ্য যাচাই)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ১–২ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: স্ট্যান্ডার্ড মডেল (Standard Model) ও কোয়ার্ক-লেপ্টন</summary>
+      <div class="bridge-body">
+        <p>প্রোটন ও নিউট্রন মৌলিক কণা নয়—তারা তৈরি হয় <b>কোয়ার্ক (Quark)</b> দিয়ে! আর ইলেকট্রন একটি মৌলিক <b>লেপ্টন</b>। পদার্থের সব কণা (ফার্মিয়ন) আর বলবাহক কণা (<b>বোজন</b>, যার নাম সত্যেন্দ্রনাথ বসুর নামে!) মিলে তৈরি হয় পদার্থবিজ্ঞানের বিখ্যাত <b>Standard Model</b>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>চিরায়ত পদার্থবিজ্ঞান ও আধুনিক পদার্থবিজ্ঞানের মূল পার্থক্য কী, এবং আচার্য জগদীশচন্দ্র বসু ও সত্যেন্দ্রনাথ বসুর একটি করে যুগান্তকারী অবদান নিজের ভাষায় লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: চিরায়ত পদার্থবিজ্ঞানে বল, শব্দ, তাপ, আলো ও বিদ্যুৎ-চুম্বক আলোচিত হয়; আধুনিক পদার্থবিজ্ঞান কোয়ান্টাম ও আপেক্ষিকতা ভিত্তিক। সত্যেন্দ্রনাথ বসুর নামে বোজন কণা এবং জগদীশচন্দ্র বসু ১৮৯৫ সালে রেডিও তরঙ্গ ও ক্রেস্কোগ্রাফ আবিষ্কার করেন..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পদার্থবিজ্ঞানের পরিসর, ক্রমবিকাশ ও বাঙালি বিজ্ঞানী',
+  tag: 'পদার্থবিজ্ঞান ১ · পাঠ ১',
+  color: '#2563eb',
+  maxStars: 5,
+  next: 'lesson-02-si-units-prefixes-dimensions.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg1');
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> ঢাকা বিশ্ববিদ্যালয়ে কর্মরত অবস্থায় <b>সত্যেন্দ্রনাথ বসু</b> কোয়ান্টাম পরিসংখ্যান (বোস-আইনস্টাইন পরিসংখ্যান) আবিষ্কার করেন—তাঁর সম্মানার্থে অর্ধেক মৌলিক কণার নাম <b>বোজন (Boson)</b>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> বোজন (Boson) নামটি এসেছে <b>সত্যেন্দ্রনাথ বসু</b>-র নাম থেকে! (আর আচার্য জগদীশচন্দ্র বসু বিখ্যাত বেতার রেডিও তরঙ্গ ও ক্রেস্কোগ্রাফের জন্য।)';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission1'), [
+  { id: 'modern', text: '“আধুনিক ও কোয়ান্টাম যুগ” ট্যাবে গিয়ে যেকোনো একটি মাইলফলকে ক্লিক করো' },
+  { id: 'bengal', text: '“বাঙালি বিজ্ঞানীদের অবদান” ট্যাব খুলে সত্যেন্দ্রনাথ ও জগদীশচন্দ্র বসুর তথ্য দেখো' },
+  { id: 'forces', text: '“প্রকৃতির ৪ মৌলিক বল” ট্যাবে গিয়ে বলগুলোর তুলনা দেখো' }
+], 'l1-mission', 'পদার্থবিজ্ঞানের টাইমলাইন ও মৌলিক বল ল্যাব জয় করেছ!');
+
+const tlLayer = document.getElementById('tlLayer');
+const tlFx = document.getElementById('tlFx');
+const tlNote = document.getElementById('tlNote');
+
+const ERAS = {
+  ancient: {
+    title: '🏛️ আদি ও চিরায়ত পদার্থবিজ্ঞান (ক্লিক করে বিস্তারিত দেখো)',
+    nodes: [
+      { yr: '624 BC', name: 'থেলিস', col: '#2563eb', desc: 'প্রথম যুক্তি ও কার্যকারণ দিয়ে সূর্যগ্রহণ ও লোডস্টোনের চুম্বকত্ব ব্যাখ্যা করেন।' },
+      { yr: '460 BC', name: 'ডেমোক্রিটাস', col: '#0891b2', desc: 'প্রথম অবিভাজ্য কণা “অ্যাটম (Atom)”-এর ধারণা দেন।' },
+      { yr: '1600s',  name: 'গ্যালিলিও', col: '#059669', desc: 'পরীক্ষা-নিরীক্ষা ও গাণিতিক সূত্র দিয়ে আধুনিক বিজ্ঞানের সূচনা করেন।' },
+      { yr: '1687',   name: 'নিউটন', col: '#d97706', desc: 'গতির ৩ সূত্র, মহাকর্ষ সূত্র ও ক্যালকুলাস আবিষ্কার করে চিরায়ত বলবিজ্ঞানের ভিত্তি গড়েন।' }
+    ]
+  },
+  modern: {
+    title: '⚛️ আধুনিক ও কোয়ান্টাম যুগ (ক্লিক করে বিস্তারিত দেখো)',
+    nodes: [
+      { yr: '1895–99', name: 'রন্টজেন ও কুরি', col: '#dc2626', desc: '১৮৯৫-এ রন্টজেন এক্স-রে, ১৮৯৬-এ বেকেরেল তেজস্ক্রিয়তা, ১৮৯৯-এ পিয়েরে ও মেরি কুরি রেডিয়াম আবিষ্কার করেন।' },
+      { yr: '1900',    name: 'ম্যাক্স প্ল্যাঙ্ক', col: '#7c3aed', desc: 'প্রথম কোয়ান্টাম তত্ত্ব প্রদান করেন—আধুনিক কোয়ান্টাম পদার্থবিজ্ঞানের সূচনা!' },
+      { yr: '1905',    name: 'আইনস্টাইন', col: '#ea580c', desc: 'আপেক্ষিকতা তত্ত্ব ও E = mc² সূত্র দেন—ভরকে শক্তিতে রূপান্তর সম্ভব!' },
+      { yr: '2013',    name: 'হিগস বোজন', col: '#0d9488', desc: 'পরীক্ষাগারে হিগস বোজন শনাক্ত হয়—যা কণাগুলোর ভরের উৎস ব্যাখ্যা করে!' }
+    ]
+  },
+  bengal: {
+    title: '🇧🇩 বাংলার দুই বিশ্ববরেণ্য পদার্থবিজ্ঞানী (ক্লিক করো)',
+    nodes: [
+      { yr: '1895', name: 'জগদীশচন্দ্র (রেডিও)', col: '#16a34a', desc: 'প্রথম বেতারে রেডিও সংকেত পাঠান ও ~5 mm তরঙ্গদৈর্ঘ্যের মাইক্রোওয়েভ নিয়ে গবেষণা করেন!' },
+      { yr: '1917', name: 'ক্রেস্কোগ্রাফ', col: '#059669', desc: 'উদ্ভিদের সূক্ষ্ম বৃদ্ধি মাপার যন্ত্র ক্রেস্কোগ্রাফ আবিষ্কার ও কলকাতায় বসু বিজ্ঞান মন্দির প্রতিষ্ঠা করেন।' },
+      { yr: '1924', name: 'সত্যেন্দ্রনাথ বসু', col: '#2563eb', desc: 'ঢাকা বিশ্ববিদ্যালয়ে বোস-আইনস্টাইন পরিসংখ্যান আবিষ্কার করেন; তাঁর নামেই অর্ধেক কণার নাম “বোজন”!' },
+      { yr: 'বই',   name: 'অব্যক্ত', col: '#7c3aed', desc: 'আচার্য জগদীশচন্দ্র বসুর বাংলা রচনাবলি “অব্যক্ত” এবং বিখ্যাত গ্রন্থ “Response in the Living and Nonliving”।' }
+    ]
+  },
+  forces: {
+    title: '⚡ প্রকৃতির ৪টি মৌলিক বল (পৃ. ১২ — ক্লিক করে দেখো)',
+    nodes: [
+      { yr: 'বল ১', name: 'মহাকর্ষ বল', col: '#475569', desc: 'ভরযুক্ত যেকোনো দুটি বস্তুর মধ্যে আকর্ষণ—গ্রহ-নক্ষত্রের কক্ষপথ ধরে রাখে (সবচেয়ে দুর্বল কিন্তু অসীম পাল্লা)।' },
+      { yr: 'বল ২', name: 'বিদ্যুৎ-চৌম্বক', col: '#2563eb', desc: 'বিদ্যুৎ ও চুম্বকত্ব একই বলের দুটি রূপ—অণু-পরমাণু, আলো ও দৈনন্দিন ঘর্ষণের উৎস!' },
+      { yr: 'বল ৩', name: 'দুর্বল নিউক্লিয়', col: '#d97706', desc: 'তেজস্ক্রিয় বিটা ক্ষয় ঘটায়; বিদ্যুৎ-চৌম্বক বলের সাথে মিলে “ইলেকট্রোউইক ফোর্স” গঠন করে!' },
+      { yr: 'বল ৪', name: 'সবল নিউক্লিয়', col: '#dc2626', desc: 'প্রকৃতির সবচেয়ে শক্তিশালী বল—নিউক্লিয়াসে প্রোটন ও নিউট্রনকে একত্রে আটকে রাখে!' }
+    ]
+  }
+};
+
+let activeEra = 'ancient';
+let activeNode = 0;
+
+function renderTimeline() {
+  tlLayer.innerHTML = '';
+  tlFx.innerHTML = '';
+  const era = ERAS[activeEra];
+
+  tlLayer.appendChild(el('text', { x: 24, y: 30, fill: '#1e3a8a', 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, era.title));
+
+  // Horizontal timeline spine
+  tlLayer.appendChild(el('line', { x1: 75, y1: 105, x2: 565, y2: 105, stroke: '#93c5fd', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+
+  era.nodes.forEach((nd, idx) => {
+    const cx = 92 + idx * 152;
+    const cy = 105;
+    const isSel = idx === activeNode;
+    const g = el('g', { style: 'cursor:pointer' });
+    g.appendChild(el('circle', {
+      cx, cy, r: isSel ? 30 : 23,
+      fill: isSel ? nd.col : '#ffffff',
+      stroke: nd.col, 'stroke-width': isSel ? 3.5 : 2.2
+    }));
+    g.appendChild(el('text', {
+      x: cx, y: cy + 4, 'text-anchor': 'middle',
+      fill: isSel ? '#ffffff' : nd.col, 'font-size': 11, 'font-weight': 700
+    }, nd.yr));
+    g.appendChild(el('text', {
+      x: cx, y: cy + 48, 'text-anchor': 'middle',
+      fill: isSel ? '#0f172a' : '#475569', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif'
+    }, nd.name));
+    g.addEventListener('click', () => {
+      activeNode = idx;
+      if (activeEra === 'modern') mCtrl.done('modern');
+      if (activeEra === 'bengal') mCtrl.done('bengal');
+      if (activeEra === 'forces') mCtrl.done('forces');
+      L.pop();
+      renderTimeline();
+      M.spark(tlFx, cx, cy, nd.col);
+    });
+    tlLayer.appendChild(g);
+  });
+
+  // Detail card at bottom of SVG
+  const cur = era.nodes[activeNode];
+  tlLayer.appendChild(el('rect', { x: 24, y: 174, width: 592, height: 82, rx: 14, fill: '#ffffff', stroke: cur.col, 'stroke-width': 2 }));
+  tlLayer.appendChild(el('text', { x: 42, y: 200, fill: cur.col, 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, `${cur.name} (${cur.yr})`));
+  const words = cur.desc.split(' ');
+  let line1 = '', line2 = '';
+  words.forEach(w => {
+    if ((line1 + ' ' + w).length <= 58) line1 += (line1 ? ' ' : '') + w;
+    else line2 += (line2 ? ' ' : '') + w;
+  });
+  tlLayer.appendChild(el('text', { x: 42, y: 224, fill: '#1e293b', 'font-size': 13, 'font-family': 'Noto Sans Bengali, sans-serif' }, line1));
+  if (line2) tlLayer.appendChild(el('text', { x: 42, y: 244, fill: '#1e293b', 'font-size': 13, 'font-family': 'Noto Sans Bengali, sans-serif' }, line2));
+
+  tlNote.innerHTML = `🔭 <b>${cur.name} (${cur.yr}):</b> ${cur.desc}`;
+}
+
+document.querySelectorAll('#eraBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#eraBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    activeEra = b.dataset.era;
+    activeNode = 0;
+    if (activeEra === 'bengal') mCtrl.done('bengal');
+    if (activeEra === 'forces') mCtrl.done('forces');
+    L.pop();
+    renderTimeline();
+  });
+});
+
+renderTimeline();
+
+/* Sort Mini-Game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'cls', title: '🏛️ চিরায়ত পদার্থবিজ্ঞান' },
+  { id: 'mod', title: '⚛️ আধুনিক পদার্থবিজ্ঞান' }
+], [
+  { text: 'বলবিজ্ঞান ও শব্দবিজ্ঞান', bucket: 'cls' },
+  { text: 'কোয়ান্টাম বলবিজ্ঞান', bucket: 'mod' },
+  { text: 'তাপ ও তাপগতিবিজ্ঞান', bucket: 'cls' },
+  { text: 'নিউক্লীয় ও কণা পদার্থবিজ্ঞান', bucket: 'mod' },
+  { text: 'আলোকবিজ্ঞান ও বিদ্যুৎ-চুম্বক', bucket: 'cls' },
+  { text: 'আপেক্ষিকতা তত্ত্ব ও কঠিন অবস্থার পদার্থবিজ্ঞান', bucket: 'mod' }
+], 'l1-sort', 'চিরায়ত ও আধুনিক পদার্থবিজ্ঞানের শাখাগুলো নিখুঁতভাবে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'আচার্য জগদীশচন্দ্র বসু কত সালে প্রথম বেতারে দূরবর্তী স্থানে রেডিও সংকেত পাঠিয়ে দেখান? (পৃ. ১১)',
+    ans: 1895,
+    hint: 'একই বছর (১৮৯৫) রন্টজেন এক্স-রে আবিষ্কার করেন এবং জগদীশচন্দ্র বসু বেতারে রেডিও সংকেত পাঠান!'
+  },
+  {
+    q: 'পরীক্ষাগারে কণাগুলোর ভরের উৎস “হিগস বোজন (Higgs Boson)” কত সালে শনাক্ত করা হয়? (পৃ. ৯)',
+    ans: 2013,
+    hint: 'পৃ. ৯ দেখো: ২০১৩ সালে পরীক্ষাগারে হিগস বোজন শনাক্ত করা হয়।'
+  },
+  {
+    q: 'বিজ্ঞানী পিয়েরে ও মেরি কুরি কত সালে রেডিয়াম আবিষ্কার করেন? (পৃ. ৯)',
+    ans: 1899,
+    hint: '১৮৯৬ সালে বেকেরেল তেজস্ক্রিয়তা দেখান, তার ৩ বছর পর ১৮৯৯ সালে কুরি দম্পতি রেডিয়াম আবিষ্কার করেন।'
+  },
+  {
+    q: 'প্রকৃতিতে মোট কয়টি মৌলিক বল রয়েছে (মহাকর্ষ, বিদ্যুৎ-চৌম্বক, দুর্বল ও সবল নিউক্লিয়)?',
+    ans: 4,
+    hint: 'মহাকর্ষ, বিদ্যুৎ-চৌম্বক, দুর্বল নিউক্লিয় এবং সবল নিউক্লিয় — মোট ৪টি!'
+  }
+], 'solve', 'পদার্থবিজ্ঞানের ইতিহাসের গুরুত্বপূর্ণ তথ্যগুলো নিখুঁতভাবে দিয়েছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ২৯) কোয়ান্টাম তত্ত্ব প্রথম কে প্রদান করেন?',
+    ['প্ল্যাঙ্ক', 'আইনস্টাইন', 'রাদারফোর্ড', 'হাইজেনবার্গ'],
+    'ম্যাক্স প্ল্যাঙ্ক সর্বপ্রথম কোয়ান্টাম তত্ত্ব প্রদান করেন!',
+    'প্ল্যাঙ্কের ধ্রুবক h-এর কথা মনে করো!'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ২৯) বোজন (Boson) কার নাম থেকে এসেছে?',
+    ['সত্যেন্দ্রনাথ বসু', 'জগদীশচন্দ্র বসু', 'সুভাষচন্দ্র বসু', 'শরৎচন্দ্র বসু'],
+    'অধ্যাপক সত্যেন্দ্রনাথ বসুর নাম থেকে “বোজন” কণার নামকরণ করা হয়েছে।',
+    'বোস-আইনস্টাইন পরিসংখ্যানের বাঙালি বিজ্ঞানীর নাম কী?'
+  ],
+  [
+    'উদ্ভিদের বৃদ্ধি রেকর্ড করার জন্য “ক্রেস্কোগ্রাফ” যন্ত্রটি কে আবিষ্কার করেন? (পৃ. ১১)',
+    ['আচার্য জগদীশচন্দ্র বসু', 'সত্যেন্দ্রনাথ বসু', 'গ্যালিলিও', 'নিউটন'],
+    'আচার্য জগদীশচন্দ্র বসু ক্রেস্কোগ্রাফ আবিষ্কার করেন এবং কলকাতায় বসু বিজ্ঞান মন্দির প্রতিষ্ঠা করেন।',
+    'পৃ. ১১-এ উদ্ভিদ শারীরতত্ত্ব নিয়ে গবেষণাকারী বাঙালি বিজ্ঞানীর কথা মনে করো!'
+  ],
+  [
+    'কোয়ান্টাম তত্ত্ব ও আপেক্ষিকতা তত্ত্ব ব্যবহার করে ১৯৩১ সালে প্রতিকণা (Anti-particle)-র অস্তিত্ব কে ঘোষণা করেন? (পৃ. ৯)',
+    ['পল ডিরাক', 'হেনরি বেকেরেল', 'রন্টজেন', 'ডেমোক্রিটাস'],
+    'ডিরাক ১৯৩১ সালে প্রতিকণার ভবিষ্যদ্বাণী করেন, যা পরের বছরই (১৯৩২) আবিষ্কৃত হয়!',
+    'পৃ. ৯-এ আইনস্টাইনের ছবির নিচের লাইনটি মনে করো!'
+  ]
+], 'quiz', 'পাঠ ১-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — চিরায়ত/আধুনিক পার্থক্য ও দুই বাঙালি বিজ্ঞানীর কথা লেখো!';
+    return;
+  }
+  L.win('l1-teach', 'চমৎকার ব্যাখ্যা! পদার্থবিজ্ঞানের পরিসর ও ইতিহাস সুন্দরভাবে আয়ত্ত করেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

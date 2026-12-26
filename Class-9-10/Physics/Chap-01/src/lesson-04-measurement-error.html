@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: পরিমাপের ত্রুটি, নির্ভুলতা ও আপেক্ষিক ত্রুটি — পদার্থবিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1.5px solid #93c5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e3a8a; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #93c5fd; background: #fff; color: #1e3a8a;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #dbeafe; color: #1e3a8a; border-color: #2563eb; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #eff6ff; color: #1d4ed8; border-color: #2563eb; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #1e3a8a; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #2563eb; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #93c5fd; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #1d4ed8; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #bfdbfe; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">
+        <b>কোনো যন্ত্রই শতভাগ নিখুঁত নয়—প্রতিটি পরিমাপেই সূক্ষ্ম অনিশ্চয়তা থাকে!</b> কিন্তু মজার নিয়ম হলো: দৈর্ঘ্য মাপায় যদি <b>১০%</b> ত্রুটি থাকে, তবে বর্গক্ষেত্রের ক্ষেত্রফলে তা লাফিয়ে হয় <b>২১% (~দ্বিগুণ)</b>, আর ঘনকের আয়তনে প্রায় <b>তিনগুণ</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি বর্গাকার বইয়ের বাহু <span class="m">10 cm</span> মাপায় <span class="m">10%</span> (±1 cm) আপেক্ষিক ত্রুটি হলে বইটির ক্ষেত্রফল <span class="m">100 cm²</span>-এ আপেক্ষিক ত্রুটি কত হবে? (পাঠ্যবই পৃ. ২৭–২৮!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">একই থাকবে — 10%</button>
+        <button class="pred-btn" data-ok="1">21% — কারণ সর্বোচ্চ ক্ষেত্রফল 11² = 121 cm², চূড়ান্ত ত্রুটি 21 cm²!</button>
+        <button class="pred-btn" data-ok="0">100%</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Error Propagation Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ৩ডি বাক্সের আয়তনে ত্রুটি বিস্তার (Error Propagation) ক্যালকুলেটর</h2>
+    <div id="mission4"></div>
+
+    <div class="sbar">
+      <button class="sbtn on" id="preEx" type="button">📦 পাঠ্যবই উদাহরণ (10×5×4 cm, ±0.5)</button>
+      <button class="sbtn" id="preCq" type="button">📝 সৃজনশীল ২ (20×15×10 cm, ±0.5)</button>
+      <button class="sbtn" id="preFine" type="button">📏 সূক্ষ্ম মিমি স্কেল (10×5×4 cm, ±0.05)</button>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-box">
+        <label><span>দৈর্ঘ্য a (cm):</span><b id="aRead">10 cm</b></label>
+        <input id="aSl" type="range" min="4" max="24" step="1" value="10">
+      </div>
+      <div class="sl-box">
+        <label><span>প্রস্থ b (cm):</span><b id="bRead">5 cm</b></label>
+        <input id="bSl" type="range" min="3" max="18" step="1" value="5">
+      </div>
+      <div class="sl-box">
+        <label><span>উচ্চতা c (cm):</span><b id="cRead">4 cm</b></label>
+        <input id="cSl" type="range" min="2" max="14" step="1" value="4">
+      </div>
+    </div>
+
+    <div class="sbar" id="errBar">
+      <button class="sbtn on" data-e="0.5">চূড়ান্ত ত্রুটি ±0.5 cm (cm রুলার)</button>
+      <button class="sbtn" data-e="0.05">চূড়ান্ত ত্রুটি ±0.05 cm (mm রুলার)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="errSvg" viewBox="0 0 640 270" width="100%" aria-label="পরিমাপের ত্রুটি ও আপেক্ষিক ত্রুটি ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#eff6ff"/>
+        <g id="errLayer"></g>
+        <g id="errFx"></g>
+      </svg>
+    </div>
+
+    <p id="errNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 চূড়ান্ত ও আপেক্ষিক ত্রুটি নির্ণয়ের সঠিক পদ্ধতি (পৃ. ২৬–২৮)</h2>
+    <div class="card">
+      <p>• <b>স্কেলের অর্ধ-ভাগ নিয়ম:</b> যে স্কেলে ক্ষুদ্রতম দাগ <span class="m">1 cm</span>, তাতে অনিশ্চয়তা <b><span class="m">±0.5 cm</span></b>; যে স্কেলে ক্ষুদ্রতম দাগ <span class="m">1 mm</span>, তাতে অনিশ্চয়তা <b><span class="m">±0.5 mm</span></b>।</p>
+      <p>• <b>সর্বনিম্ন ও সর্বোচ্চ মান (বাক্সের আয়তন):</b> <span class="m">V_min = (a−Δ)(b−Δ)(c−Δ)</span> এবং <span class="m">V_max = (a+Δ)(b+Δ)(c+Δ)</span>।</p>
+      <p>• <b>চূড়ান্ত ত্রুটি (Absolute Error):</b> <span class="m">|V_meas − V_min|</span> এবং <span class="m">|V_max − V_meas|</span> — এই দুটির মধ্যে <b>বড়টি</b> চূড়ান্ত ত্রুটি হিসেবে নিতে হয়!</p>
+      <p>• <b>আপেক্ষিক ত্রুটি (Relative Error %):</b> <b><span class="m">(চূড়ান্ত ত্রুটি / পরিমাপ করা মান) × 100%</span></b>।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ত্রুটি বের করার ৩-ধাপ মন্ত্র:</b><br>
+      <i>"আগে বের করো <b>সবচেয়ে কম (<span class="m">V_min</span>)</b> আর <b>সবচেয়ে বেশি (<span class="m">V_max</span>)</b>,<br>
+      মাপা মানের সাথে পার্থক্যে <b>বড়টিই চূড়ান্ত ত্রুটি</b> বেশ!<br>
+      মাপা মান দিয়ে ভাগ করে <b>১০০% গুণ</b> — আপেক্ষিক ত্রুটি শেষ!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ২৮</div>
+        <div class="f-q">10 × 5 × 4 cm বাক্সে (±0.5 cm) আপেক্ষিক ত্রুটি কীভাবে প্রায় 30% হলো?</div>
+        <div class="f-a"><span class="m">V = 200 cm³</span>; <span class="m">V_min = 149.625</span> (পার্থক্য 50.375); <span class="m">V_max = 259.875</span> (পার্থক্য <b>59.875</b>)। বড়টি নিয়ে <span class="m">59.875/200 × 100% = <b>29.94% ≈ 30%</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · নমুনা ৫ (পৃ. ৩০)</div>
+        <div class="f-q">রফিক 15 cm পেনসিল মাপল (চূড়ান্ত ত্রুটি 0.5 cm) — আপেক্ষিক ত্রুটি কত?</div>
+        <div class="f-a"><span class="m">(0.5 / 15) × 100% = <b>3.33%</b></span>! (নমুনা ৫-এর সঠিক উত্তর <b>ঘ) 3.33%</b>!)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২ঘ (পৃ. ৩১)</div>
+        <div class="f-q">শুধু cm-দাগাঙ্কিত ছোটো রুলার বইয়ের জন্য ঠিক হলেও ঘরের জন্য নয় কেন?</div>
+        <div class="f-a">বইয়ের দৈর্ঘ্য একটানা এক মাপেই নেওয়া যায়। কিন্তু বড় ঘর মাপতে ছোটো রুলার বহুবার বসাতে হয়—প্রতিবার বসানোয় ত্রুটি জমতে জমতে বড় ভুল হয়, তাই ঘরের জন্য ফিতা (measuring tape) দরকার!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: পরিমাপের পরিস্থিতির সাথে সঠিক আপেক্ষিক ত্রুটি মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">পাঠ্যবইয়ের উদাহরণ ও নমুনা প্রশ্নের ৫টি পরিমাপের সাথে তাদের সঠিক আপেক্ষিক ত্রুটি মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (পাঠ্যবই উদাহরণ, নমুনা ৫–৬ ও সৃজনশীল ২গ)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ৫–৬ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ক্যালকুলাস দিয়ে ত্রুটির সূত্র ΔV/V ≈ Δa/a + Δb/b + Δc/c!</summary>
+      <div class="bridge-body">
+        <p>আয়তন <span class="m">V = a·b·c</span>-এ ক্ষুদ্র ত্রুটির জন্য উভয় পক্ষে লগারিদম ও অন্তরকলন নিলে পাওয়া যায়: <b><span class="m">ΔV/V ≈ Δa/a + Δb/b + Δc/c</span></b>! তাই ঘনকের (<span class="m">V = a³</span>) ক্ষেত্রে <span class="m">ΔV/V ≈ 3(Δa/a)</span> — অর্থাৎ দৈর্ঘ্যের ত্রুটি আয়তনে ঠিক <b>৩ গুণ</b> হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একই <span class="m">±0.5 mm</span> ত্রুটি দিয়ে একটি <span class="m">1 mm</span> পাতলা তার মাপা আর একটি <span class="m">1 m (1000 mm)</span> রড মাপার মধ্যে কোনটি বেশি নির্ভুল এবং কেন? বন্ধুকে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: 1 mm তারে আপেক্ষিক ত্রুটি 0.5/1 = 50% (খুব বেশি!), কিন্তু 1000 mm রডে আপেক্ষিক ত্রুটি মাত্র 0.5/1000 = 0.05%। তাই আপেক্ষিক ত্রুটি যত কম, পরিমাপ তত নির্ভুল..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'পরিমাপের ত্রুটি, নির্ভুলতা ও আপেক্ষিক ত্রুটি',
+  tag: 'পদার্থবিজ্ঞান ১ · পাঠ ৪',
+  color: '#2563eb',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg4');
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>চমৎকার!</b> <span class="m">9² = 81</span> (পার্থক্য 19) আর <span class="m">11² = 121</span> (পার্থক্য <b>21</b>)। বড়টি নিলে আপেক্ষিক ত্রুটি = <span class="m">21/100 = <b>21%</b></span> (দৈর্ঘ্যের ১০%-এর প্রায় দ্বিগুণ)!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>হিসাব করে দেখো!</b> বাহু 9 থেকে 11 cm হতে পারে ⇒ ক্ষেত্রফল 81 থেকে 121 cm²! 100-এর সাথে বড় পার্থক্য 21 ⇒ <b>21%</b>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission4'), [
+  { id: 'cq',   text: '“সৃজনশীল ২ (20×15×10 cm)” প্রিসেটে ক্লিক করে 11.21% আপেক্ষিক ত্রুটি যাচাই করো' },
+  { id: 'fine', text: '“সূক্ষ্ম মিমি স্কেল (±0.05 cm)” চালিয়ে দেখো ত্রুটি কীভাবে ১০ গুণ কমে যায়' },
+  { id: 'sl',   text: 'যেকোনো বাহুর স্লাইডার বদলে বড় ও ছোটো আয়তনের পার্থক্য দেখো' }
+], 'l4-mission', 'পরিমাপের ত্রুটি ও নির্ভুলতা ল্যাব জয় করেছ!');
+
+const errLayer = document.getElementById('errLayer');
+const errFx = document.getElementById('errFx');
+const errNote = document.getElementById('errNote');
+
+let dimA = 10, dimB = 5, dimC = 4, dErr = 0.5;
+
+function renderErr() {
+  errLayer.innerHTML = '';
+  errFx.innerHTML = '';
+
+  const vMeas = dimA * dimB * dimC;
+  const vMin = (dimA - dErr) * (dimB - dErr) * (dimC - dErr);
+  const vMax = (dimA + dErr) * (dimB + dErr) * (dimC + dErr);
+  const diffLow = vMeas - vMin;
+  const diffHigh = vMax - vMeas;
+  const absErr = Math.max(diffLow, diffHigh);
+  const relPct = (absErr / vMeas) * 100;
+
+  const pctA = (dErr / dimA) * 100;
+  const pctB = (dErr / dimB) * 100;
+  const pctC = (dErr / dimC) * 100;
+
+  // Left: 3D nested boxes showing V_min, V_meas, V_max
+  const cx = 148, cy = 148;
+  // Outer red dashed (V_max)
+  errLayer.appendChild(el('rect', { x: cx - 82, y: cy - 66, width: 140, height: 108, rx: 10, fill: '#fee2e2', stroke: '#dc2626', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+  // Middle blue (V_meas)
+  errLayer.appendChild(el('rect', { x: cx - 64, y: cy - 48, width: 104, height: 74, rx: 8, fill: '#dbeafe', stroke: '#2563eb', 'stroke-width': 2.5 }));
+  // Inner green (V_min)
+  errLayer.appendChild(el('rect', { x: cx - 46, y: cy - 32, width: 68, height: 44, rx: 6, fill: '#dcfce7', stroke: '#16a34a', 'stroke-width': 2 }));
+
+  errLayer.appendChild(el('text', { x: cx - 12, y: 34, 'text-anchor': 'middle', fill: '#1e3a8a', 'font-size': 13.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    `বাক্স: ${dimA} × ${dimB} × ${dimC} cm (±${dErr})`));
+  errLayer.appendChild(el('text', { x: cx - 12, y: cy - 6, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 11, 'font-weight': 700 }, `V_min = ${vMin.toFixed(1)}`));
+  errLayer.appendChild(el('text', { x: cx - 12, y: cy + 16, 'text-anchor': 'middle', fill: '#1d4ed8', 'font-size': 11.5, 'font-weight': 700 }, `V = ${vMeas} cm³`));
+  errLayer.appendChild(el('text', { x: cx - 12, y: cy + 56, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 11.5, 'font-weight': 700 }, `V_max = ${vMax.toFixed(1)} cm³`));
+
+  // Right panel: Error comparison bars!
+  errLayer.appendChild(el('rect', { x: 274, y: 20, width: 344, height: 230, rx: 16, fill: '#fff', stroke: '#bfdbfe', 'stroke-width': 2 }));
+  errLayer.appendChild(el('text', { x: 292, y: 46, fill: '#0f172a', 'font-size': 14, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'আপেক্ষিক ত্রুটির তুলনা (বাহু বনাম আয়তন):'));
+
+  const bars = [
+    { lbl: `দৈর্ঘ্য a (${dimA} cm)`, pct: pctA, col: '#2563eb' },
+    { lbl: `প্রস্থ b (${dimB} cm)`, pct: pctB, col: '#0891b2' },
+    { lbl: `উচ্চতা c (${dimC} cm)`, pct: pctC, col: '#0d9488' },
+    { lbl: `মোট আয়তন V`, pct: relPct, col: '#dc2626' }
+  ];
+  const scaleMax = Math.max(35, relPct);
+  bars.forEach((br, i) => {
+    const y = 74 + i * 38;
+    const bw = Math.max(8, (br.pct / scaleMax) * 190);
+    errLayer.appendChild(el('text', { x: 292, y, fill: '#334155', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, br.lbl));
+    errLayer.appendChild(el('rect', { x: 404, y: y - 12, width: 196, height: 14, rx: 7, fill: '#f1f5f9' }));
+    errLayer.appendChild(el('rect', { x: 404, y: y - 12, width: bw, height: 14, rx: 7, fill: br.col }));
+    errLayer.appendChild(el('text', { x: 604, y, 'text-anchor': 'end', fill: br.col, 'font-size': 12, 'font-weight': 700 }, `${br.pct.toFixed(2)}%`));
+  });
+
+  errLayer.appendChild(el('text', { x: 292, y: 236, fill: '#b91c1c', 'font-size': 13, 'font-weight': 700 },
+    `চূড়ান্ত ত্রুটি = max(${diffLow.toFixed(2)}, ${diffHigh.toFixed(2)}) = ${absErr.toFixed(3)} cm³`));
+
+  errNote.innerHTML = `🎯 <b>ফলাফল:</b> মাপা আয়তন = <b><span class="m">${vMeas} cm³</span></b> · চূড়ান্ত ত্রুটি = <b><span class="m">${absErr.toFixed(3)} cm³</span></b> ⇒ আপেক্ষিক ত্রুটি = <b><span class="m">${relPct.toFixed(2)}%</span></b>!`;
+}
+
+function syncErr() {
+  dimA = Number(document.getElementById('aSl').value);
+  dimB = Number(document.getElementById('bSl').value);
+  dimC = Number(document.getElementById('cSl').value);
+  document.getElementById('aRead').textContent = `${dimA} cm`;
+  document.getElementById('bRead').textContent = `${dimB} cm`;
+  document.getElementById('cRead').textContent = `${dimC} cm`;
+  renderErr();
+}
+['aSl', 'bSl', 'cSl'].forEach(id => document.getElementById(id).addEventListener('input', () => { mCtrl.done('sl'); syncErr(); }));
+
+document.querySelectorAll('#errBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#errBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    dErr = Number(b.dataset.e);
+    if (dErr < 0.1) mCtrl.done('fine');
+    L.pop();
+    renderErr();
+  });
+});
+
+document.getElementById('preEx').addEventListener('click', () => {
+  document.getElementById('aSl').value = 10; document.getElementById('bSl').value = 5; document.getElementById('cSl').value = 4;
+  dErr = 0.5; syncErr(); L.pop();
+});
+document.getElementById('preCq').addEventListener('click', () => {
+  document.getElementById('aSl').value = 20; document.getElementById('bSl').value = 15; document.getElementById('cSl').value = 10;
+  dErr = 0.5; mCtrl.done('cq'); syncErr(); L.good();
+});
+document.getElementById('preFine').addEventListener('click', () => {
+  document.getElementById('aSl').value = 10; document.getElementById('bSl').value = 5; document.getElementById('cSl').value = 4;
+  dErr = 0.05; mCtrl.done('fine'); syncErr(); L.good();
+});
+
+renderErr();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['দৈর্ঘ্য 7 mm, চূড়ান্ত ত্রুটি 0.5 mm (চিত্র ১.১২, পৃ. ২৭)', '7.1%'],
+  ['পেনসিল 15 cm, চূড়ান্ত ত্রুটি 0.5 cm (নমুনা ৫, পৃ. ৩০)', '3.33%'],
+  ['10×10 cm বর্গাকার বইয়ে বাহুর ত্রুটি 10% (পৃ. ২৭–২৮)', '21%'],
+  ['10×5×4 cm বাক্স, ত্রুটি ±0.5 cm (উদাহরণ পৃ. ২৮)', '29.94% (≈ 30%)'],
+  ['20×15×10 cm বাক্স, ত্রুটি ±0.5 cm (সৃজনশীল ২গ, পৃ. ৩১)', '11.21%']
+], 'l4-match', 'সব ৫টি পরিমাপের আপেক্ষিক ত্রুটি নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(নমুনা ৫, পৃ. ৩০) রফিক একটি পেনসিলের দৈর্ঘ্য 15 cm মাপল (চূড়ান্ত ত্রুটি 0.5 cm)। আপেক্ষিক ত্রুটি কত শতাংশ (%)? (দশমিকের পর ২ ঘর)',
+    ans: 3.33, tol: 0.05,
+    hint: '(0.5 / 15) × 100% = 3.33%।'
+  },
+  {
+    q: '(সৃজনশীল ২গ, পৃ. ৩১) 20 cm × 15 cm × 10 cm বাক্স (ত্রুটি ±0.5 cm)-এর আয়তন পরিমাপে আপেক্ষিক ত্রুটি কত শতাংশ (%)? (২ দশমিক স্থান)',
+    ans: 11.21, tol: 0.1,
+    hint: 'V = 3000; V_max = 20.5×15.5×10.5 = 3336.375; চূড়ান্ত ত্রুটি = 336.375 ⇒ (336.375/3000)×100% = 11.21%।'
+  },
+  {
+    q: '(নমুনা ৬, পৃ. ৩০) 7 cm × 4 cm × 6 cm আয়তাকার ব্লকের আয়তন কত ঘন সেমি (cm³)?',
+    ans: 168,
+    hint: 'আয়তন = 7 × 4 × 6 = 168 cm³।'
+  },
+  {
+    q: 'একটি বর্গাকার খাতার বাহু 10 cm মাপায় ±1 cm ত্রুটি হলে ক্ষেত্রফলের চূড়ান্ত ত্রুটি কত cm²?',
+    ans: 21,
+    hint: '11² − 10² = 121 − 100 = 21 cm² (যা 100 − 81 = 19-এর চেয়ে বড়)।'
+  }
+], 'solve', 'পরিমাপের ত্রুটি ও আয়তনের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ৩০) 15 cm পেনসিল মাপায় চূড়ান্ত ত্রুটি 0.5 cm হলে আপেক্ষিক ত্রুটি কত?',
+    ['3.33%', '15.5%', '14.5%', '3.44%'],
+    'আপেক্ষিক ত্রুটি = (0.5 / 15) × 100% = 3.33%।',
+    '0.5-কে 15 দিয়ে ভাগ করে 100% দিয়ে গুণ করো!'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৬, পৃ. ৩০) 7×4×6 cm ব্লক (ক) এবং r = 3 cm গোলক (খ)-এর আয়তনের অনুপাত কত?',
+    ['1 : 0.673', '1 : 0.0673', '1 : 0.763', '1 : 0.637'],
+    'ব্লকের আয়তন = 168 cm³; গোলকের আয়তন = (4/3)π(3³) = 36π ≈ 113.097 cm³ ⇒ 113.097 / 168 = 0.673 ⇒ অনুপাত 1 : 0.673!',
+    'গোলকের আয়তন (4/3)πr³ = 36π ≈ 113.1-কে ব্লকের আয়তন 168 দিয়ে ভাগ করো!'
+  ],
+  [
+    'যদি পরিমাপকৃত মানের সাথে সর্বোচ্চ মানের পার্থক্য 59.875 এবং সর্বনিম্ন মানের পার্থক্য 50.375 হয়, তবে চূড়ান্ত ত্রুটি কোনটি?',
+    ['59.875 (দুটির মধ্যে বড়টি)', '50.375 (ছোটোটি)', 'দুটির গড়', 'দুটির যোগফল'],
+    'পাঠ্যবই পৃ. ২৮-এর নিয়ম: সর্বোচ্চ ও সর্বনিম্ন পার্থক্যের মধ্যে সবচেয়ে বড় সম্ভাব্য ত্রুটিটিই চূড়ান্ত ত্রুটি হিসেবে নেওয়া হয়!',
+    'সবচেয়ে নিরাপদ সীমা দিতে আমরা ছোটোটি নিই নাকি বড়টি?'
+  ],
+  [
+    'দৈর্ঘ্য পরিমাপে 10% আপেক্ষিক ত্রুটি থাকলে ক্ষেত্রফল ও আয়তনে আপেক্ষিক ত্রুটি প্রায় কতগুণ হয়?',
+    ['ক্ষেত্রফলে প্রায় ২ গুণ, আয়তনে প্রায় ৩ গুণ', 'দুটোতেই একই থাকে', 'ক্ষেত্রফলে অর্ধেক হয়', 'আয়তনে ৯ গুণ হয়'],
+    'ক্ষেত্রফল দৈর্ঘ্যের বর্গ (L²) হওয়ায় ~২ গুণ এবং আয়তন ঘন (L³) হওয়ায় ~৩ গুণ হয়!',
+    'ক্ষেত্রফলের মাত্রা L² আর আয়তনের মাত্রা L³ মনে করো!'
+  ]
+], 'quiz', 'পাঠ ৪-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — আপেক্ষিক ত্রুটির তুলনা দেখাও!';
+    return;
+  }
+  L.win('l4-teach', 'দারুণ ব্যাখ্যা! নির্ভুলতা ও আপেক্ষিক ত্রুটির ধারণা একদম স্পষ্ট হয়েছে!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

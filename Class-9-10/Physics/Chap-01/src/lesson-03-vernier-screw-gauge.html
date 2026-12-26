@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: স্লাইড ক্যালিপার্স (ভার্নিয়ার) ও স্ক্রু-গেইজ ল্যাব — পদার্থবিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1.5px solid #93c5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e3a8a; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #93c5fd; background: #fff; color: #1e3a8a;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #dbeafe; color: #1e3a8a; border-color: #2563eb; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #eff6ff; color: #1d4ed8; border-color: #2563eb; }
+
+  .sl-box { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #1e3a8a; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #2563eb; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #93c5fd; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #1d4ed8; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #bfdbfe; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">📏</div>
+      <div class="coach-txt">
+        <b>সাধারণ মিটার স্কেলে ১ মিলিমিটারের (1 mm) চেয়ে সূক্ষ্ম দৈর্ঘ্য মাপা যায় না!</b> কিন্তু বিজ্ঞানীরা এর সমাধান করেছেন দুটি দারুণ যন্ত্রে—<b>স্লাইড ক্যালিপার্স (ভার্নিয়ার স্কেল)</b> দিয়ে <span class="m">0.1 mm</span> এবং <b>স্ক্রু-গেইজ</b> দিয়ে <span class="m">0.01 mm</span> (একটি চুলের প্রস্থ!) পর্যন্ত নিখুঁতভাবে মাপা যায়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>স্লাইড ক্যালিপার্সে প্রধান স্কেল পাঠ <span class="m">M = 4 cm</span>, ভার্নিয়ার সমপাতন <span class="m">V = 7</span> এবং ভার্নিয়ার ধ্রুবক <span class="m">VC = 0.1 mm</span> হলে দণ্ডটির দৈর্ঘ্য কত? (অফিশিয়াল নমুনা ৪!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">4.7 cm</button>
+        <button class="pred-btn" data-ok="1">4.07 cm — কারণ 0.1 mm = 0.01 cm, তাই 4 + 7 × 0.01 = 4.07 cm!</button>
+        <button class="pred-btn" data-ok="0">4.7 mm</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Live Vernier Caliper & Screw Gauge Simulator -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: লাইভ স্লাইড ক্যালিপার্স ও স্ক্রু-গেইজ সিমুলেটর</h2>
+    <div id="mission3"></div>
+
+    <div class="sbar" id="instBar">
+      <button class="sbtn on" data-inst="vernier">📏 স্লাইড ক্যালিপার্স (ভার্নিয়ার · VC = 0.1 mm)</button>
+      <button class="sbtn" data-inst="screw">🔩 স্ক্রু-গেইজ (ন্যূনাঙ্ক · LC = 0.01 mm)</button>
+    </div>
+
+    <div id="vernCtrl">
+      <div class="sbar">
+        <button class="sbtn" id="preFig" type="button">📌 চিত্র ১.০৬ (1.03 cm)</button>
+        <button class="sbtn" id="preMcq" type="button">📌 নমুনা ৪ (4.07 cm)</button>
+        <button class="sbtn" id="preMid" type="button">📌 অনুশীলন (2.35 cm)</button>
+      </div>
+      <div class="sl-box">
+        <label><span>ভার্নিয়ার চোয়াল সরাও (0.0 mm থেকে 45.0 mm):</span><b id="vRead">10.3 mm = 1.03 cm</b></label>
+        <input id="vSl" type="range" min="0" max="450" step="1" value="103">
+      </div>
+    </div>
+
+    <div id="scrCtrl" style="display:none">
+      <div class="sl-box">
+        <label><span>মূল রৈখিক স্কেল M (0 থেকে 10 mm):</span><b id="smRead">3 mm</b></label>
+        <input id="smSl" type="range" min="0" max="10" step="1" value="3">
+      </div>
+      <div class="sl-box">
+        <label><span>বৃত্তাকার থিম্বল ঘোরাও C (0 থেকে 99 ভাগ):</span><b id="scRead">42 ভাগ (0.42 mm)</b></label>
+        <input id="scSl" type="range" min="0" max="99" step="1" value="42">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="instSvg" viewBox="0 0 640 275" width="100%" aria-label="স্লাইড ক্যালিপার্স ও স্ক্রু-গেইজ সিমুলেটর">
+        <rect x="0" y="0" width="640" height="275" rx="16" fill="#eff6ff"/>
+        <g id="instLayer"></g>
+        <g id="instFx"></g>
+      </svg>
+    </div>
+
+    <p id="instNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 স্লাইড ক্যালিপার্স ও স্ক্রু-গেইজের সূত্রমালা (পৃ. ২০–২৩)</h2>
+    <div class="card">
+      <p>• <b>ভার্নিয়ার ধ্রুবক (Vernier Constant, VC):</b> মূল স্কেলের ক্ষুদ্রতম ১ ভাগ (<span class="m">s</span>) ও ভার্নিয়ার স্কেলের ১ ভাগের পার্থক্য: <b><span class="m">VC = s / n</span></b>। যেমন <span class="m">s = 1 mm, n = 10</span> হলে <b><span class="m">VC = 0.1 mm = 0.01 cm</span></b> (ভার্নিয়ারের ১০ ভাগ = মূল স্কেলের ৯ ভাগ)।</p>
+      <p>• <b>স্লাইড ক্যালিপার্সের দৈর্ঘ্য পাঠ:</b> <b><span class="m">দৈর্ঘ্য = M + V × VC</span></b> (যেখানে <span class="m">M</span> = প্রধান স্কেল পাঠ, <span class="m">V</span> = ভার্নিয়ার সমপাতন)।</p>
+      <p>• <b>স্ক্রু-গেইজের পিচ ও ন্যূনাঙ্ক (LC):</b> বৃত্তাকার স্কেল ১ বার পূর্ণ ঘোরালে রৈখিক স্কেলে যতটুকু সরে তা <b>পিচ</b> (সাধারণত <span class="m">1 mm</span>)। <b><span class="m">ন্যূনাঙ্ক (LC) = পিচ / বৃত্তাকার স্কেলের ভাগসংখ্যা</span></b> = <span class="m">1 mm / 100 = <b>0.01 mm</b></span>।</p>
+      <p>• <b>স্ক্রু-গেইজের ব্যাস/পুরুত্ব পাঠ:</b> <b><span class="m">ব্যাস = M + C × LC</span></b>।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ভার্নিয়ার-স্ক্রু মন্ত্র:</b><br>
+      <i>"<b>M + V × VC</b> — স্লাইড ক্যালিপার্সে একক রাখো সমান,<br>
+      <span class="m">0.1 mm</span> মানে <b><span class="m">0.01 cm</span></b> — এখানেই ছাত্রের পরীক্ষা-মান!<br>
+      <b>স্ক্রু-গেইজে পিচ ভাগ ১০০</b> ⇒ ন্যূনাঙ্ক <b><span class="m">0.01 mm</span></b> জান!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ১ (পৃ. ৩১)</div>
+        <div class="f-q">s = 1 mm এবং VC = 0.005 cm হলে ভার্নিয়ার স্কেলের ভাগসংখ্যা n কত?</div>
+        <div class="f-a"><span class="m">VC = 0.005 cm = 0.05 mm</span>। তাই <span class="m">n = s / VC = 1 / 0.05 = <b>20 ভাগ</b></span>! এবং ভার্নিয়ারের ১ ভাগ = মূল স্কেলের <span class="m">19/20 = <b>0.95 ভাগ</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ২৩</div>
+        <div class="f-q">আমরা সাধারণত ভর কীভাবে মাপি—আর থামা ঘড়ির (Stop Watch) সীমাবদ্ধতা কী?</div>
+        <div class="f-a">ভর সরাসরি মাপা যায় না—নিক্তি বা ডিজিটাল ব্যালেন্সে ওজন তুলনা করে ভর বের করা হয়। আর থামা ঘড়ি খুব সূক্ষ্ম হলেও আমাদের হাতের প্রতিক্রিয়া সময়ের (reaction time) কারণে ঠিক মুহূর্তে চালু/বন্ধ করা কঠিন।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত প্রশ্ন ৪</div>
+        <div class="f-q">“ভার্নিয়ার ধ্রুবক 0.1 mm” বলতে কী বোঝায়?</div>
+        <div class="f-a">মূল স্কেলের ক্ষুদ্রতম ১ ভাগের (1 mm) চেয়ে ভার্নিয়ার স্কেলের ক্ষুদ্রতম ১ ভাগ <span class="m">0.1 mm</span> ছোটো—অর্থাৎ এই যন্ত্র দিয়ে সর্বনিম্ন <span class="m">0.1 mm</span> (বা <span class="m">0.01 cm</span>) পর্যন্ত সূক্ষ্ম দৈর্ঘ্য মাপা যায়!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Order Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: স্লাইড ক্যালিপার্সে দৈর্ঘ্য মাপার ৪ ধাপ সাজাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🔢</div>
+      <div class="coach-txt">ল্যাব পরীক্ষায় একটি ধাতব দণ্ডের দৈর্ঘ্য মাপার সঠিক ৪টি ধাপ পরপর সাজিয়ে নাও!</div>
+    </div>
+    <div id="orderBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (ভার্নিয়ার ও স্ক্রু-গেইজ গণনা — পৃ. ২১–৩১)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ৪ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: যান্ত্রিক ত্রুটি (±e) ও লেজার ইন্টারফেরোমিটার!</summary>
+      <div class="bridge-body">
+        <p>কলেজ ল্যাবে চোয়াল দুটি মেলানোর পর ভার্নিয়ারের 0 দাগ প্রধান স্কেলের 0 দাগের ডানে বা বামে থাকলে <b>যান্ত্রিক ত্রুটি (Zero Error, e)</b> হয়, তখন প্রকৃত দৈর্ঘ্য = <span class="m">M + V × VC − (±e)</span>। আর আধুনিক পদার্থবিজ্ঞানে <b>LIGO লেজার ইন্টারফেরোমিটার</b> প্রোটনের ব্যাসের চেয়েও ১০,০০০ গুণ ছোটো দৈর্ঘ্য (<span class="m">10⁻¹⁹ m</span>) মাপতে পারে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>স্লাইড ক্যালিপার্সের প্রধান স্কেল পাঠ <span class="m">4 cm</span>, ভার্নিয়ার সমপাতন <span class="m">7</span> এবং ভার্নিয়ার ধ্রুবক <span class="m">0.1 mm</span>। অনেক শিক্ষার্থী ভুল করে উত্তর <span class="m">4.7 cm</span> লিখে ফেলে! কেন সঠিক উত্তর <span class="m">4.07 cm</span> হবে তা বন্ধুকে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: এখানে M সেন্টিমিটারে (4 cm) কিন্তু VC মিলিমিটারে (0.1 mm = 0.01 cm) আছে। একই এককে নিলে দৈর্ঘ্য = 4 cm + 7 × 0.01 cm = 4.07 cm..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'স্লাইড ক্যালিপার্স (ভার্নিয়ার) ও স্ক্রু-গেইজ ল্যাব',
+  tag: 'পদার্থবিজ্ঞান ১ · পাঠ ৩',
+  color: '#2563eb',
+  maxStars: 5,
+  next: 'lesson-04-measurement-error.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg3');
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম নিখুঁত!</b> <span class="m">VC = 0.1 mm = 0.01 cm</span>। তাই <span class="m">4 cm + 7 × 0.01 cm = <b>4.07 cm</b></span>! একক না বদলালে 4.7 cm-এর ফাঁদে পড়ে যেতে!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>এককের ফাঁদ!</b> <span class="m">M = 4 cm</span> আর <span class="m">VC = 0.1 mm = 0.01 cm</span>! এবার <span class="m">4 + 7 × 0.01</span> হিসাব করো → <b>4.07 cm</b>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission3'), [
+  { id: 'mcq',  text: 'ভার্নিয়ার স্কেলে “নমুনা ৪ (4.07 cm)” প্রিসেট চালিয়ে ৭ নম্বর দাগের সমপাতন দেখো' },
+  { id: 'drag', text: 'ভার্নিয়ার স্লাইডার টেনে অন্য যেকোনো দৈর্ঘ্য পরিমাপ করো' },
+  { id: 'scr',  text: '“স্ক্রু-গেইজ” ট্যাবে গিয়ে থিম্বল ঘুরিয়ে 0.01 mm সূক্ষ্ম পাঠ দেখো' }
+], 'l3-mission', 'স্লাইড ক্যালিপার্স ও স্ক্রু-গেইজ ল্যাব জয় করেছ!');
+
+const instLayer = document.getElementById('instLayer');
+const instFx = document.getElementById('instFx');
+const instNote = document.getElementById('instNote');
+
+let inst = 'vernier';
+let valTenth = 103; // in 0.1 mm units (103 = 10.3 mm = 1.03 cm)
+let sMain = 3;      // mm
+let sCirc = 42;     // 0..99
+
+function renderInst() {
+  instLayer.innerHTML = '';
+  instFx.innerHTML = '';
+
+  if (inst === 'vernier') {
+    const mMm = Math.floor(valTenth / 10);
+    const vDiv = valTenth % 10;
+    const totalMm = (valTenth / 10).toFixed(1);
+    const totalCm = (valTenth / 100).toFixed(2);
+    document.getElementById('vRead').textContent = `${totalMm} mm = ${totalCm} cm (M=${mMm} mm, V=${vDiv})`;
+
+    // Viewport centers around main scale region so ticks are super clear & zoomed!
+    // Show a 24 mm window starting at startMm
+    const startMm = Math.max(0, Math.min(28, mMm - 4));
+    const pxPerMm = 23; // crisp zoomed mm spacing
+    const ox = 54;
+
+    // Clamped object preview bar on top
+    const objW = Math.min(260, Math.max(24, valTenth * 0.55));
+    instLayer.appendChild(el('rect', { x: 54, y: 18, width: 12, height: 32, rx: 3, fill: '#334155' }));
+    instLayer.appendChild(el('rect', { x: 66, y: 22, width: objW, height: 24, rx: 5, fill: '#3b82f6', stroke: '#1d4ed8', 'stroke-width': 1.8 }));
+    instLayer.appendChild(el('rect', { x: 66 + objW, y: 18, width: 12, height: 32, rx: 3, fill: '#0d9488' }));
+    instLayer.appendChild(el('text', { x: 66 + objW / 2, y: 38, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11.5, 'font-weight': 700 }, `${totalCm} cm`));
+    instLayer.appendChild(el('text', { x: 616, y: 38, 'text-anchor': 'end', fill: '#1e3a8a', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `জুম করা স্কেল (${startMm}–${startMm + 23} mm)`));
+
+    // Main Scale bar
+    instLayer.appendChild(el('rect', { x: 32, y: 66, width: 576, height: 54, rx: 8, fill: '#ffffff', stroke: '#475569', 'stroke-width': 2 }));
+    instLayer.appendChild(el('text', { x: 42, y: 82, fill: '#475569', 'font-size': 11, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'মূল স্কেল (mm)'));
+
+    for (let mm = startMm; mm <= startMm + 23; mm++) {
+      const x = ox + (mm - startMm) * pxPerMm;
+      if (x > 598) continue;
+      const isCm = mm % 10 === 0;
+      const is5 = mm % 5 === 0;
+      const tickH = isCm ? 24 : (is5 ? 18 : 12);
+      instLayer.appendChild(el('line', {
+        x1: x, y1: 120 - tickH, x2: x, y2: 120,
+        stroke: isCm ? '#1e3a8a' : '#475569', 'stroke-width': isCm ? 2.2 : 1.3
+      }));
+      if (isCm) {
+        instLayer.appendChild(el('text', { x, y: 92, 'text-anchor': 'middle', fill: '#1e3a8a', 'font-size': 12, 'font-weight': 700 }, `${mm / 10}cm`));
+      } else if (is5) {
+        instLayer.appendChild(el('text', { x, y: 98, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 10, 'font-weight': 700 }, String(mm)));
+      }
+    }
+
+    // Vernier sliding plate (10 divisions = 9 mm => each division = 0.9 mm)
+    const vZeroMm = valTenth / 10;
+    const vZeroX = ox + (vZeroMm - startMm) * pxPerMm;
+    const vWidth = 9 * pxPerMm;
+    instLayer.appendChild(el('rect', {
+      x: vZeroX - 14, y: 122, width: vWidth + 28, height: 56, rx: 8,
+      fill: '#ccfbf1', stroke: '#0d9488', 'stroke-width': 2.2
+    }));
+
+    // Highlight exact coinciding Vernier tick (vDiv)
+    for (let k = 0; k <= 10; k++) {
+      const vx = vZeroX + k * 0.9 * pxPerMm;
+      const isMatch = (k === vDiv);
+      const tickH = (k === 0 || k === 5 || k === 10) ? 20 : 14;
+      instLayer.appendChild(el('line', {
+        x1: vx, y1: 122, x2: vx, y2: 122 + tickH,
+        stroke: isMatch ? '#16a34a' : '#0f766e', 'stroke-width': isMatch ? 3.2 : 1.4
+      }));
+      if (k === 0 || k === 5 || k === 10 || isMatch) {
+        instLayer.appendChild(el('text', {
+          x: vx, y: 158, 'text-anchor': 'middle',
+          fill: isMatch ? '#15803d' : '#0f766e', 'font-size': isMatch ? 12.5 : 10.5, 'font-weight': 700
+        }, String(k)));
+      }
+      if (isMatch) {
+        // Glowing alignment vertical guide!
+        instLayer.appendChild(el('line', {
+          x1: vx, y1: 96, x2: vx, y2: 148,
+          stroke: '#16a34a', 'stroke-width': 2.2, 'stroke-dasharray': '4 3'
+        }));
+      }
+    }
+    instLayer.appendChild(el('text', { x: vZeroX + vWidth / 2, y: 173, 'text-anchor': 'middle', fill: '#0f766e', 'font-size': 11, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'ভার্নিয়ার স্কেল (VC = 0.1 mm)'));
+
+    // Formula readout card at bottom
+    instLayer.appendChild(el('rect', { x: 32, y: 194, width: 576, height: 64, rx: 14, fill: '#fff', stroke: '#2563eb', 'stroke-width': 2 }));
+    instLayer.appendChild(el('text', { x: 320, y: 219, 'text-anchor': 'middle', fill: '#1e3a8a', 'font-size': 14.5, 'font-weight': 700 },
+      `দৈর্ঘ্য = M + V × VC = ${mMm} mm + ${vDiv} × 0.1 mm = ${totalMm} mm = ${totalCm} cm`));
+    instLayer.appendChild(el('text', { x: 320, y: 244, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `সবুজ রেখা দেখো: ভার্নিয়ারের ঠিক ${L.BN(vDiv)} নম্বর দাগটি মূল স্কেলের দাগের সাথে পুরোপুরি মিলে গেছে!`));
+
+    instNote.innerHTML = `📏 <b>ভার্নিয়ার পাঠ:</b> প্রধান স্কেল <span class="m">M = ${mMm} mm</span> (${(mMm/10).toFixed(1)} cm), সমপাতন <span class="m">V = ${vDiv}</span> ⇒ <b><span class="m">${totalMm} mm = ${totalCm} cm</span></b>!`;
+  } else {
+    // Screw Gauge visual!
+    const totalMm = (sMain + sCirc * 0.01).toFixed(2);
+    document.getElementById('smRead').textContent = `${sMain} mm`;
+    document.getElementById('scRead').textContent = `${sCirc} ভাগ (${(sCirc * 0.01).toFixed(2)} mm)`;
+
+    // U-frame on left
+    instLayer.appendChild(el('path', { d: 'M 74 100 L 74 166 Q 74 220 144 220 Q 214 220 214 166 L 214 100', fill: 'none', stroke: '#475569', 'stroke-width': 18, 'stroke-linecap': 'round' }));
+    // Anvil + measured wire + spindle
+    instLayer.appendChild(el('rect', { x: 74, y: 86, width: 22, height: 22, rx: 3, fill: '#334155' }));
+    const gapW = 14 + sMain * 7;
+    instLayer.appendChild(el('circle', { cx: 96 + gapW / 2, cy: 97, r: Math.max(7, Math.min(28, gapW / 2)), fill: '#f59e0b', stroke: '#b45309', 'stroke-width': 2 }));
+    instLayer.appendChild(el('rect', { x: 96 + gapW, y: 89, width: 140 - gapW, height: 16, fill: '#94a3b8', stroke: '#475569', 'stroke-width': 1.5 }));
+
+    // Linear Sleeve (Main Scale)
+    const slX = 236;
+    instLayer.appendChild(el('rect', { x: slX, y: 66, width: 170, height: 62, rx: 6, fill: '#fff', stroke: '#334155', 'stroke-width': 2 }));
+    instLayer.appendChild(el('line', { x1: slX + 8, y1: 97, x2: slX + 162, y2: 97, stroke: '#1e3a8a', 'stroke-width': 2 }));
+    for (let i = 0; i <= 10; i++) {
+      const tx = slX + 16 + i * 14;
+      instLayer.appendChild(el('line', { x1: tx, y1: 97, x2: tx, y2: i % 5 === 0 ? 74 : 83, stroke: '#1e3a8a', 'stroke-width': i % 5 === 0 ? 2 : 1.3 }));
+      if (i % 5 === 0) instLayer.appendChild(el('text', { x: tx, y: 118, 'text-anchor': 'middle', fill: '#1e3a8a', 'font-size': 11, 'font-weight': 700 }, String(i)));
+    }
+
+    // Rotating Thimble (Circular Scale) sliding at slX + 16 + sMain*14
+    const thX = slX + 16 + sMain * 14;
+    instLayer.appendChild(el('rect', { x: thX, y: 50, width: 110, height: 94, rx: 10, fill: '#dbeafe', stroke: '#2563eb', 'stroke-width': 2.2 }));
+    for (let off = -3; off <= 3; off++) {
+      const v = (sCirc + off + 100) % 100;
+      const ty = 97 + off * 12;
+      const isCtr = off === 0;
+      instLayer.appendChild(el('line', { x1: thX, y1: ty, x2: thX + (isCtr ? 26 : 16), y2: ty, stroke: isCtr ? '#dc2626' : '#1d4ed8', 'stroke-width': isCtr ? 2.6 : 1.3 }));
+      if (off % 2 === 0 || isCtr) {
+        instLayer.appendChild(el('text', { x: thX + 32, y: ty + 4, fill: isCtr ? '#dc2626' : '#1e3a8a', 'font-size': isCtr ? 13 : 10.5, 'font-weight': 700 }, String(v)));
+      }
+    }
+    instLayer.appendChild(el('text', { x: thX + 68, y: 136, 'text-anchor': 'middle', fill: '#1e3a8a', 'font-size': 10.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'বৃত্তাকার স্কেল'));
+
+    // Formula readout card
+    instLayer.appendChild(el('rect', { x: 236, y: 168, width: 374, height: 84, rx: 14, fill: '#fff', stroke: '#2563eb', 'stroke-width': 2 }));
+    instLayer.appendChild(el('text', { x: 423, y: 194, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'পিচ = 1 mm · ভাগসংখ্যা = 100 ⇒ ন্যূনাঙ্ক LC = 0.01 mm'));
+    instLayer.appendChild(el('text', { x: 423, y: 222, 'text-anchor': 'middle', fill: '#1e3a8a', 'font-size': 15.5, 'font-weight': 700 },
+      `ব্যাস = ${sMain} + ${sCirc} × 0.01 = ${totalMm} mm`));
+    instLayer.appendChild(el('text', { x: 423, y: 242, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 12.5, 'font-weight': 700 },
+      `= ${(Number(totalMm) / 10).toFixed(3)} cm`));
+
+    instNote.innerHTML = `🔩 <b>স্ক্রু-গেইজ পাঠ:</b> রৈখিক স্কেল <span class="m">M = ${sMain} mm</span>, বৃত্তাকার স্কেল <span class="m">C = ${sCirc}</span> ⇒ ব্যাস = <b><span class="m">${totalMm} mm</span></b>!`;
+  }
+}
+
+document.querySelectorAll('#instBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#instBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    inst = b.dataset.inst;
+    document.getElementById('vernCtrl').style.display = inst === 'vernier' ? '' : 'none';
+    document.getElementById('scrCtrl').style.display = inst === 'screw' ? '' : 'none';
+    if (inst === 'screw') mCtrl.done('scr');
+    L.pop();
+    renderInst();
+  });
+});
+
+document.getElementById('vSl').addEventListener('input', (e) => {
+  valTenth = Number(e.target.value);
+  mCtrl.done('drag');
+  renderInst();
+});
+document.getElementById('preFig').addEventListener('click', () => {
+  valTenth = 103; document.getElementById('vSl').value = 103; L.pop(); renderInst();
+});
+document.getElementById('preMcq').addEventListener('click', () => {
+  valTenth = 407; document.getElementById('vSl').value = 407; mCtrl.done('mcq'); L.good(); renderInst();
+});
+document.getElementById('preMid').addEventListener('click', () => {
+  valTenth = 235; document.getElementById('vSl').value = 235; L.pop(); renderInst();
+});
+
+document.getElementById('smSl').addEventListener('input', (e) => { sMain = Number(e.target.value); mCtrl.done('scr'); renderInst(); });
+document.getElementById('scSl').addEventListener('input', (e) => { sCirc = Number(e.target.value); mCtrl.done('scr'); renderInst(); });
+
+renderInst();
+
+/* Order Mini-Game */
+L.order(document.getElementById('orderBox'), [
+  '১ম ধাপ: যন্ত্রের ভার্নিয়ার ধ্রুবক বের করো (VC = মূল স্কেলের ১ ভাগ / ভার্নিয়ারের মোট ভাগ)',
+  '২য় ধাপ: বস্তুটিকে দুই চোয়ালের মাঝে আলতোভাবে আটকে মূল স্কেলের পাঠ M (ভার্নিয়ারের 0 দাগের ঠিক আগে) নাও',
+  '৩য় ধাপ: ভার্নিয়ার স্কেলের কোন দাগ (V) মূল স্কেলের দাগের সাথে পুরোপুরি মিলেছে তা খুঁজে বের করো',
+  '৪র্থ ধাপ: একই এককে নিয়ে দৈর্ঘ্য = M + V × VC হিসাব করো!'
+], 'l3-order', 'স্লাইড ক্যালিপার্স ব্যবহারের ৪টি ধাপ নিখুঁতভাবে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(নমুনা ৪, পৃ. ৩০) স্লাইড ক্যালিপার্সে M = 4 cm, V = 7 এবং VC = 0.1 mm হলে দণ্ডটির দৈর্ঘ্য কত cm?',
+    ans: 4.07, tol: 0.005,
+    hint: '0.1 mm = 0.01 cm ⇒ 4 + 7 × 0.01 = 4.07 cm।'
+  },
+  {
+    q: '(সৃজনশীল ১গ, পৃ. ৩১) প্রধান স্কেলের ক্ষুদ্রতম ১ ভাগ 1 mm এবং ভার্নিয়ার ধ্রুবক 0.005 cm হলে ভার্নিয়ার স্কেলে মোট কয়টি ভাগ আছে?',
+    ans: 20,
+    hint: '0.005 cm = 0.05 mm ⇒ n = 1 mm / 0.05 mm = 20টি ভাগ!'
+  },
+  {
+    q: 'একটি স্ক্রু-গেইজের পিচ 1 mm এবং বৃত্তাকার স্কেলে 100 ভাগ। রৈখিক পাঠ 2 mm এবং বৃত্তাকার পাঠ 35 হলে তারের ব্যাস কত mm?',
+    ans: 2.35, tol: 0.005,
+    hint: 'ন্যূনাঙ্ক LC = 1/100 = 0.01 mm ⇒ ব্যাস = 2 + 35 × 0.01 = 2.35 mm।'
+  },
+  {
+    q: '(চিত্র ১.০৬, পৃ. ২১) মূল স্কেল পাঠ 1 cm, ভার্নিয়ার সমপাতন 3 এবং VC = 0.1 mm হলে দৈর্ঘ্য কত cm?',
+    ans: 1.03, tol: 0.005,
+    hint: '1 cm + 3 × 0.01 cm = 1.03 cm।'
+  }
+], 'solve', 'ভার্নিয়ার ও স্ক্রু-গেইজের ৪টি অঙ্ক নিখুঁতভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ৩০) প্রধান স্কেল পাঠ 4 cm, ভার্নিয়ার সমপাতন 7 এবং ভার্নিয়ার ধ্রুবক 0.1 mm হলে দণ্ডটির দৈর্ঘ্য কত?',
+    ['4.07 cm', '4.7 cm', '4.7 mm', '40.07 cm'],
+    'VC = 0.1 mm = 0.01 cm ⇒ 4 cm + 7 × 0.01 cm = 4.07 cm।',
+    '0.1 mm-কে আগে সেন্টিমিটারে (0.01 cm) রূপান্তর করো!'
+  ],
+  [
+    'স্ক্রু-গেইজের পিচ 1 mm এবং বৃত্তাকার স্কেল 100 ভাগে বিভক্ত হলে এর ন্যূনাঙ্ক (LC) কত?',
+    ['0.01 mm', '0.1 mm', '0.001 mm', '1 mm'],
+    'ন্যূনাঙ্ক = পিচ / ভাগসংখ্যা = 1 mm / 100 = 0.01 mm।',
+    '১ মিমি-কে ১০০ দিয়ে ভাগ করো!'
+  ],
+  [
+    'একটি সাধারণ মিলিমিটার দাগাঙ্কিত স্কেল দিয়ে সরাসরি সর্বনিম্ন কত সূক্ষ্ম দৈর্ঘ্য মাপা যায়?',
+    ['1 mm', '0.1 mm', '0.01 mm', '1 cm'],
+    'মিটার স্কেলে ক্ষুদ্রতম দাগ 1 mm; এর চেয়ে সূক্ষ্ম (0.1 mm বা 0.01 mm) মাপতে ভার্নিয়ার বা স্ক্রু-গেইজ লাগে।',
+    'সাধারণ রুলারের সবচেয়ে ছোটো দুটি দাগের মধ্যবর্তী দূরত্ব কত?'
+  ],
+  [
+    'সৃজনশীল ১-এ VC = 0.005 cm (0.05 mm) এবং s = 1 mm হলে ভার্নিয়ারের ১ ভাগ প্রধান স্কেলের কত ভাগের সমান?',
+    ['0.95 ভাগ (বা 19/20 ভাগ)', '0.9 ভাগ', '0.05 ভাগ', '1.05 ভাগ'],
+    'ভার্নিয়ারের ১ ভাগ = মূল স্কেলের ১ ভাগ − VC = 1 mm − 0.05 mm = 0.95 mm = 0.95 ভাগ!',
+    '১ মিমি থেকে ভার্নিয়ার ধ্রুবক ০.০৫ মিমি বিয়োগ করো!'
+  ]
+], 'quiz', 'পাঠ ৩-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — 0.1 mm = 0.01 cm উল্লেখ করো!';
+    return;
+  }
+  L.win('l3-teach', 'দারুণ ব্যাখ্যা! স্লাইড ক্যালিপার্সের এককের ফাঁদে তুমি আর কখনো পড়বে না!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>
