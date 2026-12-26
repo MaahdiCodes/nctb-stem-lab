@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: বৈদ্যুতিক মোটর, আবেশ ও জেনারেটর — পদার্থবিজ্ঞান অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fda4af; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #881337; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #f43f5e; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fda4af;
+    background: #fff1f2; color: #881337; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fecdd3; border-color: #9f1239; color: #4c0519; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #9f1239; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fff1f2, #ffffff);
+    border: 1.5px solid #fda4af; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #fda4af;
+    background: #fff; color: #9f1239; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ffe4e6; border-color: #9f1239; color: #4c0519; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #881337; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #be123c; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fda4af; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 16.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #9f1239; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fda4af; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #881337; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fda4af; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">⚙️</div>
+      <div class="coach-txt">
+        <b>একই পদার্থবিজ্ঞানের দুটি উল্টো পিঠ: মোটর আর জেনারেটর!</b> মোটরে বিদ্যুৎ দিলে চৌম্বকক্ষেত্রের ভেতরে কুণ্ডলী ঘোরে (<b>বিদ্যুৎ → যান্ত্রিক শক্তি</b>), আর জেনারেটরে চুম্বকক্ষেত্রের ভেতরে কুণ্ডলী ঘোরালে বিদ্যুৎ তৈরি হয় (<b>যান্ত্রিক → বিদ্যুৎশক্তি</b> — তাড়িতচৌম্বক আবেশ)!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#881337">🔮 অনুমান করো (অফিশিয়াল নমুনা ৩, পৃ. ৩৪৩!):</div>
+      <p style="margin:6px 0 0">একটি তারকুণ্ডলীর ভেতর একটি শক্তিশালী দণ্ডচুম্বককে <b>স্থির অবস্থায়</b> ধরে রাখলে কি কোনো তড়িচ্চালক শক্তি (বিদ্যুৎ) উৎপন্ন হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="no" type="button">না! চুম্বক বা কুণ্ডলীকে নড়াচড়া/ঘোরাতে হবে (পরিবর্তন চাই!)</button>
+        <button class="pred-btn" data-p="yes" type="button">হ্যাঁ, স্থির চুম্বক থেকে অনন্তকাল বিদ্যুৎ আসবে</button>
+        <button class="pred-btn" data-p="dc" type="button">শুধু শীতকালে আসবে</button>
+      </div>
+      <div class="pred-fb" id="predFb2">অনুমান করো, তারপর নিচের ডিসি মোটর ও ফ্যারাডে আবেশ ল্যাবে নিজেই চালিয়ে দেখো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚙️ ডিসি মোটর (কম্যুটেটর) ও তাড়িতচৌম্বক আবেশ ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnMotor" type="button">⚙️ বৈদ্যুতিক মোটর (চিত্র ১২.১১)</button>
+        <button class="mode-btn" id="btnInd" type="button">⚡ তাড়িতচৌম্বক আবেশ (চুম্বক সরাও!)</button>
+        <button class="mode-btn" id="btnSpin" type="button">⏯️ মোটর চালু/বন্ধ</button>
+      </div>
+
+      <svg id="motSvg" viewBox="0 0 640 235" width="100%" style="display:block;max-height:235px">
+        <rect x="0" y="0" width="640" height="235" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: Animated DC Motor -->
+        <g id="gMotor">
+          <!-- Permanent magnet poles N and S -->
+          <rect x="90" y="55" width="90" height="120" rx="12" fill="#dc2626"/>
+          <text x="135" y="122" text-anchor="middle" font-size="28" fill="#fff" font-weight="700">N</text>
+          <rect x="460" y="55" width="90" height="120" rx="12" fill="#2563eb"/>
+          <text x="505" y="122" text-anchor="middle" font-size="28" fill="#fff" font-weight="700">S</text>
+
+          <!-- Magnetic field arrows N -> S -->
+          <line x1="186" y1="80" x2="454" y2="80" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="186" y1="150" x2="454" y2="150" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+
+          <!-- Spinning rotor coil -->
+          <g id="rotorGrp" transform="rotate(0 320 115)">
+            <rect x="255" y="92" width="130" height="46" rx="10" fill="#fef08a" stroke="#be123c" stroke-width="4"/>
+            <text id="rotL" x="278" y="121" text-anchor="middle" font-size="16" fill="#dc2626" font-weight="700">N</text>
+            <text id="rotR" x="362" y="121" text-anchor="middle" font-size="16" fill="#2563eb" font-weight="700">S</text>
+          </g>
+          <circle cx="320" cy="115" r="8" fill="#334155"/>
+          <text id="commNote" x="320" y="214" text-anchor="middle" font-size="13.5" fill="#881337" font-weight="700">কম্যুটেটর প্রতি ১৮০° পরপর প্রবাহ উল্টে দেয় → বিকর্ষণের টর্কে মোটর ঘুরতেই থাকে!</text>
+        </g>
+
+        <!-- Mode 2: Faraday Induction (Magnet + Coil + Galvanometer) -->
+        <g id="gInd" style="display:none">
+          <!-- Coil on right -->
+          <rect x="330" y="75" width="145" height="90" rx="12" fill="#fff1f2" stroke="#be123c" stroke-width="4"/>
+          <line x1="355" y1="75" x2="355" y2="165" stroke="#be123c" stroke-width="3"/>
+          <line x1="380" y1="75" x2="380" y2="165" stroke="#be123c" stroke-width="3"/>
+          <line x1="405" y1="75" x2="405" y2="165" stroke="#be123c" stroke-width="3"/>
+          <line x1="430" y1="75" x2="430" y2="165" stroke="#be123c" stroke-width="3"/>
+          <line x1="455" y1="75" x2="455" y2="165" stroke="#be123c" stroke-width="3"/>
+          <text x="402" y="185" text-anchor="middle" font-size="12.5" fill="#881337" font-weight="700">তারকুণ্ডলী (Coil)</text>
+
+          <!-- Movable Bar Magnet -->
+          <g id="magBar" transform="translate(0,0)">
+            <rect x="95" y="96" width="60" height="48" rx="6" fill="#2563eb"/>
+            <text x="125" y="126" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">S</text>
+            <rect x="155" y="96" width="60" height="48" rx="6" fill="#dc2626"/>
+            <text x="185" y="126" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">N</text>
+          </g>
+
+          <!-- Galvanometer dial -->
+          <circle cx="555" cy="115" r="44" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+          <text x="555" y="148" text-anchor="middle" font-size="11.5" fill="#475569" font-weight="700">গ্যালভানোমিটার</text>
+          <line id="galvNeedle" x1="555" y1="115" x2="555" y2="80" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="555" cy="115" r="5" fill="#0f172a"/>
+          <text id="indStatus" x="320" y="218" text-anchor="middle" font-size="13.5" fill="#881337" font-weight="700">চুম্বক স্থির ⇒ আবিষ্ট বিদ্যুৎ = 0! স্লাইডার দ্রুত নাড়িয়ে আবেশ দেখো!</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="indCtrl" style="display:none">
+        <div class="ctrl-box">
+          <label><span>চুম্বকটিকে কুণ্ডলীর ভেতরে-বাইরে নাড়াও!</span><span id="lblMagX">অবস্থান: 0</span></label>
+          <input id="slMagX" type="range" min="0" max="200" step="2" value="0">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">মোটরের কাজ</div><div class="v">বিদ্যুৎ → যান্ত্রিক শক্তি</div></div>
+        <div class="ro"><div class="k">জেনারেটরের কাজ</div><div class="v">যান্ত্রিক → বিদ্যুৎশক্তি</div></div>
+        <div class="ro"><div class="k">কম্যুটেটরের কাজ</div><div class="v">প্রতি ১৮০°-এ দিক বদল</div></div>
+        <div class="ro"><div class="k">আবেশের শর্ত</div><div class="v" id="roInd">চৌম্বকক্ষেত্রের পরিবর্তন</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🔄</div>
+      <div class="coach-txt">
+        <b>কম্যুটেটর না থাকলে মোটর কী হতো (সংক্ষিপ্ত প্রশ্ন ৪)?</b> কম্যুটেটর না থাকলে কুণ্ডলীটি মাত্র অর্ধেক ঘুরে বিপরীত মেরুর আকর্ষণে <b>থেমে যেত</b>! কম্যুটেটর প্রতি অর্ধ-ঘূর্ণন পরপর বিদ্যুৎপ্রবাহের দিক উল্টে দিয়ে মেরু বদলে দেয় বলেই বিকর্ষণের টর্কে মোটর একই দিকে ঘুরতেই থাকে!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "মোটরে বিদ্যুৎ দিয়ে ঘোরে পাখা, কম্যুটেটর রাখে ঘূর্ণন বাঁকা-না-খাওয়া! আবেশে চুম্বক-কুণ্ডলী নড়লেই জাগে কারেন্ট—স্থির থাকলে শূন্য, জানে সব স্টুডেন্ট!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 জেনারেটর ও তড়িৎ মোটরের মূল পার্থক্য? (সংক্ষিপ্ত প্রশ্ন ১)</div>
+        <div class="flip-a"><b>মোটর:</b> বিদ্যুৎশক্তিকে যান্ত্রিক (ঘূর্ণন) শক্তিতে রূপান্তর করে। <b>জেনারেটর:</b> তাড়িতচৌম্বক আবেশের মাধ্যমে যান্ত্রিক শক্তিকে বিদ্যুৎশক্তিতে রূপান্তর করে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 কোন কোন উপায়ে তাড়িতচৌম্বক আবেশে EMF উৎপন্ন হয়? (নমুনা ৩)</div>
+        <div class="flip-a">চৌম্বকক্ষেত্রে তারকুণ্ডলী ঘোরালে অথবা স্থির তারকুণ্ডলীর কাছে/ভেতরে চুম্বক নাড়ালে বা ঘোরালে (অর্থাৎ আপেক্ষিক গতি থাকলেই)!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: বৈদ্যুতিক মোটর নাকি জেনারেটর?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ ধারণা যাচাই করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ২ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ফ্যারাডের সূত্র ε = −N (dΦ/dt) ও লেঞ্জের সূত্র!</summary>
+      <div class="bridge-body">
+        <p>কলেজে তুমি পড়বে আবিষ্ট তড়িচ্চালক শক্তি চৌম্বক ফ্লাক্স পরিবর্তনের হারের সমানুপাতিক: <span class="m">ε = −N (dΦ/dt)</span>! তাই যত দ্রুত চুম্বক নাড়াবে এবং কুণ্ডলীর পাকসংখ্যা <span class="m">N</span> যত বেশি হবে, গ্যালভানোমিটারের কাঁটা তত জোরে নড়বে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: বৈদ্যুতিক মোটরে কম্যুটেটর খুলে ফেললে মোটরটি একটানা ঘুরতে পারে না কেন?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'বৈদ্যুতিক মোটর, আবেশ ও জেনারেটর',
+  tag: 'পদার্থবিজ্ঞান ১২ · পাঠ ২',
+  color: '#be123c',
+  maxStars: 5,
+  next: 'lesson-03-transformer.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb2');
+    if (btn.dataset.p === 'no') {
+      L.good();
+      fb.textContent = '🎉 একদম ঠিক! স্থির চুম্বকে চৌম্বকক্ষেত্রের পরিবর্তন হয় না—তাই বিদ্যুৎ উৎপন্ন হতে হলে চুম্বক বা কুণ্ডলীকে নড়াচড়া/ঘোরাতে হবে!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মনে রেখো: ফ্যারাডের তাড়িতচৌম্বক আবেশে চৌম্বকক্ষেত্রের পরিবর্তন দরকার—স্থির চুম্বকে শূন্য বিদ্যুৎ উৎপন্ন হয়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'বৈদ্যুতিক মোটর ঘুরতে দেখে প্রতি ১৮০° পর কম্যুটেটরের মেরু বদল লক্ষ্য করো',
+  'তাড়িতচৌম্বক আবেশ মোডে গিয়ে চুম্বকটিকে কুণ্ডলীর ভেতরে (≥ 140) ঢোকাও',
+  'চুম্বকটিকে আবার বাইরে (≤ 30) টেনে গ্যালভানোমিটারের কাঁটা উল্টো দিকে নড়তে দেখো!'
+], 'l2-mission', 'অসাধারণ! মোটর, কম্যুটেটর আর ফ্যারাডের তাড়িতচৌম্বক আবেশ পুরোপুরি বুঝে নিয়েছ!');
+
+let mMode = 'motor', spinning = true, ang = 0, lastX = 0, needleAng = 0;
+
+document.getElementById('btnMotor').addEventListener('click', () => {
+  mMode = 'motor';
+  document.getElementById('btnMotor').classList.add('on');
+  document.getElementById('btnInd').classList.remove('on');
+  document.getElementById('gMotor').style.display = '';
+  document.getElementById('gInd').style.display = 'none';
+  document.getElementById('indCtrl').style.display = 'none';
+  L.pop();
+});
+document.getElementById('btnInd').addEventListener('click', () => {
+  mMode = 'ind';
+  document.getElementById('btnInd').classList.add('on');
+  document.getElementById('btnMotor').classList.remove('on');
+  document.getElementById('gMotor').style.display = 'none';
+  document.getElementById('gInd').style.display = '';
+  document.getElementById('indCtrl').style.display = '';
+  L.pop();
+});
+document.getElementById('btnSpin').addEventListener('click', () => {
+  spinning = !spinning;
+  L.pop();
+});
+
+const slMagX = document.getElementById('slMagX');
+slMagX.addEventListener('input', () => {
+  const x = parseFloat(slMagX.value);
+  const vel = x - lastX;
+  lastX = x;
+  document.getElementById('lblMagX').textContent = 'অবস্থান: ' + x;
+  document.getElementById('magBar').setAttribute('transform', `translate(${x}, 0)`);
+  needleAng = Math.max(-55, Math.min(55, vel * 9));
+  document.getElementById('indStatus').textContent = vel > 0
+    ? '⚡ চুম্বক ঢুকছে → ডান দিকে আবিষ্ট কারেন্ট!'
+    : '⚡ চুম্বক বেরোচ্ছে → বাম দিকে উল্টো আবিষ্ট কারেন্ট!';
+  if (x >= 140) mission.done(1);
+  if (x <= 30 && vel < 0) mission.done(2);
+});
+
+function tickMot() {
+  if (mMode === 'motor' && spinning) {
+    ang = (ang + 2.2) % 360;
+    document.getElementById('rotorGrp').setAttribute('transform', `rotate(${ang.toFixed(1)} 320 115)`);
+    const flipped = ang >= 180;
+    document.getElementById('rotL').textContent = flipped ? 'S' : 'N';
+    document.getElementById('rotR').textContent = flipped ? 'N' : 'S';
+    if (ang > 200) mission.done(0);
+  }
+  if (mMode === 'ind') {
+    needleAng *= 0.88;
+    const rad = (needleAng * Math.PI) / 180;
+    document.getElementById('galvNeedle').setAttribute('x2', (555 + 34 * Math.sin(rad)).toFixed(1));
+    document.getElementById('galvNeedle').setAttribute('y2', (115 - 34 * Math.cos(rad)).toFixed(1));
+    if (Math.abs(needleAng) < 1.5) {
+      document.getElementById('indStatus').textContent = 'চুম্বক স্থির ⇒ আবিষ্ট বিদ্যুৎ = 0! স্লাইডার নাড়িয়ে আবেশ দেখো!';
+    }
+  }
+  requestAnimationFrame(tickMot);
+}
+requestAnimationFrame(tickMot);
+
+/* Sort */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'mot', label: '⚙️ বৈদ্যুতিক মোটর' },
+  { id: 'gen', label: '⚡ জেনারেটর / আবেশ' }
+], [
+  { text: 'বিদ্যুৎশক্তিকে যান্ত্রিক শক্তিতে রূপান্তর করে', bin: 'mot' },
+  { text: 'যান্ত্রিক শক্তিকে বিদ্যুৎশক্তিতে রূপান্তর করে', bin: 'gen' },
+  { text: 'সিলিং ফ্যান ও পানির পাম্পে ব্যবহৃত হয়', bin: 'mot' },
+  { text: 'তাড়িতচৌম্বক আবেশ নীতিতে বিদ্যুৎ উৎপাদন করে', bin: 'gen' },
+  { text: 'কম্যুটেটর দিয়ে প্রতি ১৮০°-এ প্রবাহ উল্টে দেয়', bin: 'mot' },
+  { text: 'পাওয়ার প্ল্যান্টে টারবাইন ঘুরিয়ে চালানো হয়', bin: 'gen' }
+], 'l2-sort', 'মোটর ও জেনারেটরের সব পার্থক্য একদম স্পষ্ট!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'ডিসি মোটরে কম্যুটেটর প্রতি কত ডিগ্রি ঘূর্ণন পরপর বিদ্যুৎপ্রবাহের দিক পরিবর্তন করে?',
+    ans: 180,
+    hint: 'প্রতি অর্ধ-ঘূর্ণন অর্থাৎ 180° পরপর!'
+  },
+  {
+    q: 'একটি তারকুণ্ডলীর ভেতরে চুম্বক সম্পূর্ণ স্থির অবস্থায় রাখলে আবিষ্ট তড়িচ্চালক শক্তি কত ভোল্ট?',
+    ans: 0,
+    hint: 'কোনো পরিবর্তন না থাকলে আবিষ্ট ভোল্টেজ ঠিক 0 V!'
+  }
+], 'solve', 'সব উত্তর একদম নির্ভুল হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ৩৪৩) কোন প্রক্রিয়ায় তড়িচ্চালক শক্তি উৎপন্ন হয়? (i) কুণ্ডলীর ভেতর স্থির চুম্বক রাখলে (ii) চৌম্বকক্ষেত্রে তারকুণ্ডলী ঘোরালে (iii) স্থির কুণ্ডলীর চারদিকে চুম্বক ঘোরালে।',
+    ['ii ও iii', 'i', 'ii', 'i ও ii'],
+    'চুম্বক বা কুণ্ডলীর আপেক্ষিক গতির কারণেই চৌম্বকক্ষেত্র বদলে তড়িচ্চালক শক্তি উৎপন্ন হয় ⇒ ii ও iii!',
+    'স্থির অবস্থায় কি কোনো আবেশ ঘটে?'
+  ],
+  [
+    'বৈদ্যুতিক মোটরে কম্যুটেটর ব্যবহার করা হয় কেন?',
+    ['প্রতি অর্ধ-ঘূর্ণন পরপর প্রবাহের দিক উল্টে দিয়ে ঘূর্ণন অব্যাহত রাখতে', 'ভোল্টেজ ১০ গুণ বাড়াতে', 'চুম্বক ঠান্ডা রাখতে', 'বিদ্যুৎ সঞ্চয় করতে'],
+    'কম্যুটেটর প্রতি ১৮০° পর প্রবাহের দিক উল্টে দিয়ে তাড়িতচৌম্বকের মেরু পাল্টে দেয়—ফলে মোটর ক্রমাগত ঘোরে!',
+    'মেরু না বদলালে কুণ্ডলী কোথায় গিয়ে থেমে যেত?'
+  ],
+  [
+    'জেনারেটর কোন শক্তিকে কোন শক্তিতে রূপান্তর করে?',
+    ['যান্ত্রিক শক্তিকে বিদ্যুৎশক্তিতে', 'বিদ্যুৎশক্তিকে যান্ত্রিক শক্তিতে', 'তাপশক্তিকে রাসায়নিক শক্তিতে', 'আলোকশক্তিকে শব্দশক্তিতে'],
+    'জেনারেটর তাড়িতচৌম্বক আবেশের মাধ্যমে যান্ত্রিক শক্তিকে বিদ্যুৎশক্তিতে রূপান্তর করে!',
+    'পাওয়ার প্ল্যান্টে টারবাইন ঘুরিয়ে কী তৈরি করা হয়?'
+  ]
+], 'quiz', 'পাঠ ২ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! কম্যুটেটর না থাকলে ১৮০° ঘোরার পর বিপরীত মেরু মুখোমুখি হয়ে আকর্ষণে থেমে যেত—কম্যুটেটর মেরু উল্টে দিয়ে বিকর্ষণ বজায় রাখে!');
+});
+</script>
+</body>
+</html>

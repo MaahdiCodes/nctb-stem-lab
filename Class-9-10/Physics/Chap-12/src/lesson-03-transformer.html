@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: ট্রান্সফর্মার (আরোহী ও অবরোহী) — পদার্থবিজ্ঞান অধ্যায় ১২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fda4af; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #881337; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #f43f5e; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fda4af;
+    background: #fff1f2; color: #881337; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fecdd3; border-color: #9f1239; color: #4c0519; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #9f1239; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fff1f2, #ffffff);
+    border: 1.5px solid #fda4af; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #fda4af;
+    background: #fff; color: #9f1239; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #ffe4e6; border-color: #9f1239; color: #4c0519; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 150px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #881337; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #be123c; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fda4af; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 16.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #9f1239; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fda4af; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #881337; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fda4af; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔌</div>
+      <div class="coach-txt">
+        <b>সরাসরি কোনো তারের সংযোগ ছাড়াই এক কয়েল থেকে আরেক কয়েলে বিদ্যুৎ পাঠিয়ে ভোল্টেজ বাড়ানো বা কমানোর জাদুঘর হলো ট্রান্সফর্মার!</b> এর মূল নীতি হলো <b>তাড়িতচৌম্বক আবেশ</b> এবং এটি কেবল <b>AC ভোল্টেজে</b> কাজ করে!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#881337">🔮 অনুমান করো (পাঠ্যবই পৃ. ৩৪২-এর সবচেয়ে চতুর ফাঁদ!):</div>
+      <p style="margin:6px 0 0">একটি ট্রান্সফর্মারের প্রাইমারিতে <span class="m">100</span> পাক, সেকেন্ডারিতে <span class="m">1000</span> পাক। প্রাইমারিতে <b><span class="m">10 V DC</span></b> (ব্যাটারি) দিলে সেকেন্ডারিতে কত ভোল্ট পাওয়া যাবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="zero" type="button">0 V (শূন্য! ট্রান্সফর্মার DC-তে কাজ করে না!)</button>
+        <button class="pred-btn" data-p="100" type="button">100 V</button>
+        <button class="pred-btn" data-p="1" type="button">1 V</button>
+      </div>
+      <div class="pred-fb" id="predFb3">সাবধানে ভেবে উত্তর দাও—এটা বোর্ডের প্রিয় প্রশ্ন!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚡ আরোহী ও অবরোহী ট্রান্সফর্মার ল্যাব (চিত্র ১২.১৪ ও ১২.১৫)</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnFig14" type="button">⬆️ চিত্র ১২.১৪ আরোহী (200V→800V, নমুনা ৪–৫)</button>
+        <button class="mode-btn" id="btnFig15" type="button">⬇️ চিত্র ১২.১৫ অবরোহী (240V→8V, সৃজনশীল ১)</button>
+        <button class="mode-btn" id="btnDC" type="button">🔋 10 V DC ফাঁদ পরীক্ষা (পৃ. ৩৪২)</button>
+      </div>
+
+      <svg id="xfSvg" viewBox="0 0 640 235" width="100%" style="display:block;max-height:235px">
+        <rect x="0" y="0" width="640" height="235" rx="14" fill="#ffffff"/>
+        <!-- Iron rectangular core -->
+        <rect x="200" y="42" width="240" height="145" rx="12" fill="none" stroke="#64748b" stroke-width="26"/>
+        <rect x="200" y="42" width="240" height="145" rx="12" fill="none" stroke="#cbd5e1" stroke-width="18"/>
+
+        <!-- Primary coil (left) -->
+        <g id="priCoils"></g>
+        <!-- Secondary coil (right) -->
+        <g id="secCoils"></g>
+
+        <!-- Primary source box -->
+        <rect x="26" y="72" width="128" height="86" rx="12" fill="#fff1f2" stroke="#be123c" stroke-width="2.5"/>
+        <text id="srcType" x="90" y="96" text-anchor="middle" font-size="13" fill="#881337" font-weight="700">মুখ্য (AC ~)</text>
+        <text id="txtVp" x="90" y="120" text-anchor="middle" font-size="16" fill="#be123c" font-weight="700">V_p = 200 V</text>
+        <text id="txtIp" x="90" y="144" text-anchor="middle" font-size="13" fill="#475569" font-weight="700">I_p = 0.20 A</text>
+
+        <!-- Secondary output box -->
+        <rect x="486" y="72" width="128" height="86" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+        <text x="550" y="96" text-anchor="middle" font-size="13" fill="#065f46" font-weight="700">গৌণ আউটপুট</text>
+        <text id="txtVs" x="550" y="120" text-anchor="middle" font-size="16" fill="#059669" font-weight="700">V_s = 800 V</text>
+        <text id="txtIs" x="550" y="144" text-anchor="middle" font-size="13" fill="#475569" font-weight="700">I_s = 0.05 A</text>
+
+        <text id="xfBanner" x="320" y="218" text-anchor="middle" font-size="13.5" fill="#881337" font-weight="700">আরোহী (Step-Up): ভোল্টেজ ৪ গুণ বেড়েছে, কারেন্ট ৪ গুণ কমেছে · ক্ষমতা P_p = P_s = 40.0 W!</text>
+      </svg>
+
+      <div class="ctrl-row" id="xfCtrls">
+        <div class="ctrl-box">
+          <label><span>মুখ্য ভোল্টেজ V_p (AC)</span><span id="lblVp">200 V</span></label>
+          <input id="slVp" type="range" min="10" max="240" step="10" value="200">
+        </div>
+        <div class="ctrl-box">
+          <label><span>মুখ্য পাকসংখ্যা n_p</span><span id="lblNp">100</span></label>
+          <input id="slNp" type="range" min="50" max="600" step="50" value="100">
+        </div>
+        <div class="ctrl-box">
+          <label><span>গৌণ পাকসংখ্যা n_s</span><span id="lblNs">400</span></label>
+          <input id="slNs" type="range" min="20" max="800" step="20" value="400">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">গৌণ ভোল্টেজ V_s</div><div class="v" id="roVs">800 V</div></div>
+        <div class="ro"><div class="k">মুখ্য প্রবাহ I_p</div><div class="v" id="roIp">0.20 A</div></div>
+        <div class="ro"><div class="k">ক্ষমতা (V_p I_p = V_s I_s)</div><div class="v" id="roPow">40.0 W</div></div>
+        <div class="ro"><div class="k">ট্রান্সফর্মারের ধরন</div><div class="v" id="roKind">আরোহী (Step-Up)</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚖️</div>
+      <div class="coach-txt">
+        <b>শক্তির সংরক্ষণশীলতা (কেন ভোল্ট বাড়লে কারেন্ট কমে?):</b> ট্রান্সফর্মার নতুন শক্তি তৈরি করে না—মুখ্য ক্ষমতা = গৌণ ক্ষমতা (<b><span class="m">V_p I_p = V_s I_s</span></b>, অর্থাৎ ক্ষমতার পার্থক্য শূন্য)! তাই:<br>
+        <b><span class="m">V_p / V_s = n_p / n_s = I_s / I_p</span></b>! ভোল্টেজ ৪ গুণ বাড়লে কারেন্ট ঠিক ৪ গুণ কমে যায়!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "V আর n সমানুপাতিক (পাক বেশি তো ভোল্ট বেশি), কারেন্ট I ঠিক উল্টো—ভোল্ট বাড়লে কারেন্ট কমে, ক্ষমতা থাকে সমান-সমান! আর DC দিলে ভোল্ট শূন্য—আবেশ যে হয় না!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 আরোহী (Step-Up) বনাম অবরোহী (Step-Down) ট্রান্সফর্মার?</div>
+        <div class="flip-a"><b>আরোহী:</b> <span class="m">n_s &gt; n_p ⇒ V_s &gt; V_p, I_s &lt; I_p</span> (পাওয়ার প্ল্যান্টে)। <b>অবরোহী:</b> <span class="m">n_s &lt; n_p ⇒ V_s &lt; V_p, I_s &gt; I_p</span> (বাসার লাইন/চার্জারে)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 কোরের তারে অপরিবাহী আস্তরণ থাকে কেন? (সংক্ষিপ্ত প্রশ্ন ৩)</div>
+        <div class="flip-a">যাতে তামার তারগুলো লোহার কোর বা পাশের পাকের সাথে সরাসরি স্পর্শ করে শর্ট সার্কিট সৃষ্টি না করে!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: ট্রান্সফর্মারের ধরন ও বৈশিষ্ট্য মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ ট্রান্সফর্মারের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৩ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ট্রান্সফর্মারের কোর স্তরিত (Laminated) করা হয় কেন?</summary>
+      <div class="bridge-body">
+        <p>বাস্তব ট্রান্সফর্মারে লোহার কোরে ঘূর্ণি প্রবাহ (Eddy current) হয়ে কিছুটা তাপক্ষয় হয়—এটা কমাতে কোরটিকে পাতলা অন্তরিত লোহার পাত জোড়া দিয়ে তৈরি করা হয়, ফলে দক্ষতা ৯৮–৯৯% পর্যন্ত হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: আরোহী ট্রান্সফর্মার ভোল্টেজ ৪ গুণ বাড়ালেও কেন এটি শক্তির সংরক্ষণশীলতা নীতি ভঙ্গ করে না?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'ট্রান্সফর্মার (আরোহী ও অবরোহী)',
+  tag: 'পদার্থবিজ্ঞান ১২ · পাঠ ৩',
+  color: '#be123c',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb3');
+    if (btn.dataset.p === 'zero') {
+      L.good();
+      fb.textContent = '🎉 বাহ! একদম ফাঁদ এড়িয়ে গেছ! DC-তে চৌম্বকক্ষেত্র স্থির থাকে বলে আবেশ হয় না ⇒ গৌণ ভোল্টেজ ঠিক 0 V!';
+    } else {
+      L.pop();
+      fb.textContent = '⚠️ সাবধান—এটাই পৃ. ৩৪২-এর সেরা ফাঁদ! ট্রান্সফর্মার DC-তে কাজ করে না, তাই উত্তর 0 V!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'চিত্র ১২.১৪ আরোহী প্রিসেটে V_s = 800 V ও I_p = 0.20 A (4× বেশি!) যাচাই করো',
+  'চিত্র ১২.১৫ অবরোহী প্রিসেটে (সৃজনশীল ১) V_s = 8 V ও মুখ্য প্রবাহ I_p = 0.03 A দেখো',
+  '10 V DC ফাঁদ পরীক্ষা চালিয়ে গৌণ ভোল্টেজ 0 V প্রমাণ দেখো!'
+], 'l3-mission', 'অসাধারণ! ট্রান্সফর্মারের সব সূত্র, প্রিসেট ও DC ফাঁদ তোমার নখদর্পণে!');
+
+const NS = 'http://www.w3.org/2000/svg';
+let isDC = false, customIs = 0.05;
+const slVp = document.getElementById('slVp');
+const slNp = document.getElementById('slNp');
+const slNs = document.getElementById('slNs');
+
+function drawCoils(gId, xCenter, count, col) {
+  const g = document.getElementById(gId);
+  g.innerHTML = '';
+  const draws = Math.min(10, Math.max(3, Math.round(count / 50)));
+  const step = 104 / draws;
+  for (let i = 0; i < draws; i++) {
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', xCenter - 18);
+    r.setAttribute('y', (62 + i * step).toFixed(1));
+    r.setAttribute('width', '36');
+    r.setAttribute('height', '6');
+    r.setAttribute('rx', '3');
+    r.setAttribute('fill', col);
+    g.appendChild(r);
+  }
+}
+
+function updateXf() {
+  const vp = parseFloat(slVp.value);
+  const np = parseFloat(slNp.value);
+  const ns = parseFloat(slNs.value);
+  document.getElementById('lblVp').textContent = vp + ' V';
+  document.getElementById('lblNp').textContent = np;
+  document.getElementById('lblNs').textContent = ns;
+  drawCoils('priCoils', 200, np, '#be123c');
+  drawCoils('secCoils', 440, ns, '#059669');
+
+  if (isDC) {
+    document.getElementById('srcType').textContent = 'মুখ্য (DC 🔋)';
+    document.getElementById('txtVp').textContent = 'V_p = 10 V DC';
+    document.getElementById('txtIp').textContent = 'স্থির ক্ষেত্র!';
+    document.getElementById('txtVs').textContent = 'V_s = 0 V!';
+    document.getElementById('txtIs').textContent = 'I_s = 0 A';
+    document.getElementById('roVs').textContent = '0 V';
+    document.getElementById('roIp').textContent = 'আবেশ নেই';
+    document.getElementById('roPow').textContent = '0 W';
+    document.getElementById('roKind').textContent = 'DC অকার্যকর!';
+    document.getElementById('xfBanner').textContent = '⚠️ DC-তে চৌম্বকক্ষেত্রের পরিবর্তন হয় না → সেকেন্ডারি ভোল্টেজ ঠিক 0 V (পৃ. ৩৪২)!';
+    mission.done(2);
+    return;
+  }
+
+  const vs = (ns / np) * vp;
+  const ip = (vs * customIs) / vp;
+  const pow = vp * ip;
+  const kind = ns > np ? 'আরোহী (Step-Up)' : (ns < np ? 'অবরোহী (Step-Down)' : 'সমান (1:1)');
+
+  document.getElementById('srcType').textContent = 'মুখ্য (AC ~)';
+  document.getElementById('txtVp').textContent = `V_p = ${vp} V`;
+  document.getElementById('txtIp').textContent = `I_p = ${ip.toFixed(2)} A`;
+  document.getElementById('txtVs').textContent = `V_s = ${vs.toFixed(1)} V`;
+  document.getElementById('txtIs').textContent = `I_s = ${customIs.toFixed(2)} A`;
+  document.getElementById('roVs').textContent = vs.toFixed(1) + ' V';
+  document.getElementById('roIp').textContent = ip.toFixed(2) + ' A';
+  document.getElementById('roPow').textContent = pow.toFixed(1) + ' W';
+  document.getElementById('roKind').textContent = kind;
+  document.getElementById('xfBanner').textContent = `${kind}: V_s/V_p = ${(vs / vp).toFixed(2)}× · ক্ষমতা P_p = P_s = ${pow.toFixed(1)} W (শক্তি সংরক্ষিত!)`;
+
+  if (vp === 200 && np === 100 && ns === 400) mission.done(0);
+  if (vp === 240 && np === 600 && ns === 20) mission.done(1);
+}
+
+document.getElementById('btnFig14').addEventListener('click', () => {
+  isDC = false; customIs = 0.05; slVp.value = 200; slNp.value = 100; slNs.value = 400;
+  document.getElementById('btnFig14').classList.add('on');
+  document.getElementById('btnFig15').classList.remove('on');
+  document.getElementById('btnDC').classList.remove('on');
+  updateXf(); L.pop();
+});
+document.getElementById('btnFig15').addEventListener('click', () => {
+  isDC = false; customIs = 0.90; slVp.value = 240; slNp.value = 600; slNs.value = 20;
+  document.getElementById('btnFig15').classList.add('on');
+  document.getElementById('btnFig14').classList.remove('on');
+  document.getElementById('btnDC').classList.remove('on');
+  updateXf(); L.pop();
+});
+document.getElementById('btnDC').addEventListener('click', () => {
+  isDC = true;
+  document.getElementById('btnDC').classList.add('on');
+  document.getElementById('btnFig14').classList.remove('on');
+  document.getElementById('btnFig15').classList.remove('on');
+  updateXf(); L.pop();
+});
+[slVp, slNp, slNs].forEach(el => el.addEventListener('input', () => { isDC = false; updateXf(); }));
+updateXf();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['আরোহী ট্রান্সফর্মার (Step-Up)', 'n_s > n_p ⇒ ভোল্টেজ বাড়ে, কারেন্ট কমে'],
+  ['অবরোহী ট্রান্সফর্মার (Step-Down)', 'n_s < n_p ⇒ ভোল্টেজ কমে, কারেন্ট বাড়ে'],
+  ['আদর্শ ট্রান্সফর্মারে ক্ষমতার পার্থক্য', 'শূন্য (V_p I_p = V_s I_s)'],
+  ['প্রাইমারিতে DC ভোল্টেজ দিলে', 'সেকেন্ডারি ভোল্টেজ = 0 V'],
+  ['ট্রান্সফর্মারের মূল নীতি', 'তাড়িতচৌম্বক আবেশ (Electromagnetic Induction)']
+], 'l3-match', 'ট্রান্সফর্মারের সব নিয়ম একদম স্পষ্ট হয়ে গেছে!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(অফিশিয়াল নমুনা ৪, পৃ. ৩৪৪) চিত্র ১২.১৪-এ V_p = 200 V, n_p = 100 এবং V_s = 800 V হলে n_s কত?',
+    ans: 400,
+    hint: 'n_s = 100 × (800 / 200) = 400!'
+  },
+  {
+    q: '(সৃজনশীল ১গ, পৃ. ৩৪৪) চিত্র ১২.১৫-এ V_p = 240 V, V_s = 8 V এবং I_s = 0.9 A হলে মুখ্য প্রবাহ I_p কত অ্যাম্পিয়ার? (২ দশমিক স্থান)',
+    ans: 0.03, tol: 0.005,
+    hint: 'I_p = (8 × 0.9) / 240 = 7.2 / 240 = 0.03 A!'
+  },
+  {
+    q: '(পৃ. ৩৪২ উদাহরণ) n_p = 100, n_s = 1000 এবং V_p = 12 V AC হলে সেকেন্ডারি ভোল্টেজ V_s কত ভোল্ট?',
+    ans: 120,
+    hint: 'V_s = (1000 / 100) × 12 = 120 V AC!'
+  }
+], 'solve', 'ট্রান্সফর্মারের সব অঙ্ক নিখুঁতভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ৩৪৩) কোনটির কার্যপ্রণালীতে তাড়িত চৌম্বক আবেশকে ব্যবহার করা হয়?',
+    ['ট্রান্সফর্মার', 'ট্রানজিস্টর', 'মোটর', 'অ্যামপ্লিফায়ার'],
+    'ট্রান্সফর্মার (এবং জেনারেটর) তাড়িতচৌম্বক আবেশের নীতিতে কাজ করে!',
+    'কোন যন্ত্রে তারের সরাসরি সংযোগ ছাড়াই চৌম্বক ফ্লাক্স বদলে ভোল্টেজ আবিষ্ট হয়?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ৩৪৪) চিত্র ১২.১৪-এ (200V→800V, I_s=50mA): (i) I_p < I_s (ii) V_s = 4V_p (iii) মুখ্য ও গৌণ ক্ষমতার পার্থক্য শূন্য। কোনটি সঠিক?',
+    ['ii ও iii', 'i ও ii', 'i ও iii', 'i, ii ও iii'],
+    'I_p = 200 mA > I_s (50 mA) তাই (i) ভুল; V_s = 4V_p এবং ΔP = 0 সঠিক ⇒ ii ও iii!',
+    'আরোহী ট্রান্সফর্মারে ভোল্টেজ বাড়লে কারেন্ট কমে, তাই মুখ্য কারেন্ট I_p বেশি!'
+  ],
+  [
+    'একটি ট্রান্সফর্মারের প্রাইমারিতে 10 V DC প্রয়োগ করলে সেকেন্ডারিতে কত ভোল্ট পাওয়া যাবে?',
+    ['0 V', '100 V', '10 V', '1 V'],
+    'DC-তে চৌম্বকক্ষেত্রের পরিবর্তন হয় না বলে ট্রান্সফর্মার DC-তে কাজ করে না ⇒ 0 V!',
+    'তাড়িতচৌম্বক আবেশের জন্য কি স্থির না পরিবর্তী প্রবাহ দরকার?'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l3-teach', 'চমৎকার ব্যাখ্যা! ভোল্টেজ ৪ গুণ বাড়ার সাথে সাথে কারেন্ট ঠিক ৪ গুণ কমে যায়—তাই মোট ক্ষমতা V_p I_p = V_s I_s একদম সমান থাকে!');
+});
+</script>
+</body>
+</html>
