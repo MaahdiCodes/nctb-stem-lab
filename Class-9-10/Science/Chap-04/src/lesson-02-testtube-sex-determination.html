@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: টেস্টটিউব বেবি (IVF) ও সন্তানের লিঙ্গ নির্ধারণ (XX/XY) — বিজ্ঞান অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #faf5ff, #f3e8ff); border: 1.5px solid #d8b4fe; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #581c87; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #9333ea; background: #f3e8ff; color: #581c87; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #581c87; }
+  .g-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .g-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #d8b4fe; background: #fff; color: #581c87; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .g-btn.on, .g-btn.on:hover:not(:disabled) { background: #9333ea; border-color: #9333ea; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #581c87; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d8b4fe; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🧪 টেস্টটিউব বেবি (IVF) ও সন্তানের লিঙ্গ নির্ধারণ (XX / XY)</h2>
+    <div class="coach">
+      <div class="coach-av">🧬</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> স্বাভাবিক প্রক্রিয়ায় সন্তান ধারণে অক্ষম দম্পতিদের জন্য দেহের বাইরে বিশেষ পালন মাধ্যমে (Culture medium) ডিম্বাণু ও শুক্রাণু মিলন ঘটিয়ে (<strong>ইনভিট্রো ফার্টিলাইজেশন — IVF</strong>) প্রাথমিক ভ্রূণ তৈরি করে স্ত্রীর জরায়ুতে প্রতিস্থাপনের মাধ্যমে যে শিশুর জন্ম হয়, তাকেই <strong>টেস্টটিউব বেবি</strong> বলে! ১৯৭৮ সালে ইংল্যান্ডে ড. প্যাট্রিক স্টেপটো ও ড. রবার্ট এডওয়ার্ডসের প্রচেষ্টায় বিশ্বের প্রথম সফল টেস্টটিউব বেবি <strong>লুইস জয় ব্রাউন</strong> জন্মগ্রহণ করে!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">মানবদেহের প্রতিটি স্বাভাবিক দেহকোষে মোট কত জোড়া (কতটি) ক্রোমোজোম থাকে?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">১২ জোড়া (২৪টি)</button>
+        <button type="button" class="pred-btn" data-ok="1">২৩ জোড়া (৪৬টি)</button>
+        <button type="button" class="pred-btn" data-ok="0">৩০ জোড়া (৬০টি)</button>
+        <button type="button" class="pred-btn" data-ok="0">৪৬ জোড়া (৯২টি)</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+
+    <p><strong>অটোজোম ও সেক্স ক্রোমোজোম (পৃষ্ঠা ৯৭–৯৯):</strong> মানুষের ২৩ জোড়া (৪৬টি) ক্রোমোজোমের মধ্যে <strong>২২ জোড়া অটোজোম</strong> এবং <strong>১ জোড়া সেক্স ক্রোমোজোম</strong> (লিঙ্গ নির্ধারক)। মেয়েদের সেক্স ক্রোমোজোম দুটিই <strong><code>XX</code></strong> (তাই মায়ের সব ডিম্বাণুতেই থাকে <code>22 + X</code>)। কিন্তু ছেলেদের সেক্স ক্রোমোজোম <strong><code>XY</code></strong> (তাই বাবার শুক্রাণু দুই রকম: অর্ধেক <code>22 + X</code>, অর্ধেক <code>22 + Y</code>)। কাজেই সন্তান ছেলে (<code>XY</code>) না মেয়ে (<code>XX</code>) হবে তার জন্য <strong>মা কোনোভাবেই দায়ী নন</strong>—বাবার <code>X</code> নাকি <code>Y</code> শুক্রাণু ডিম্বাণুর সাথে মিলিত হচ্ছে, সেটিই একমাত্র বৈজ্ঞানিক কারণ!</p>
+  </section>
+
+  <section>
+    <h2>🔬 লাইভ XX / XY লিঙ্গ নির্ধারণ ও IVF ৪-ধাপ ল্যাব</h2>
+    <p>নিচের বাটনগুলোতে ক্লিক করে বাবার <strong>X শুক্রাণু</strong> বা <strong>Y শুক্রাণু</strong>-কে মায়ের <strong>X ডিম্বাণুর</strong> সাথে মিলিয়ে দেখো এবং IVF-এর ৪টি ধাপ চালিয়ে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="g-bar">
+      <button type="button" class="g-btn" id="btnXX">♀️ মায়ের X + বাবার X (→ XX কন্যাসন্তান)</button>
+      <button type="button" class="g-btn" id="btnXY">♂️ মায়ের X + বাবার Y (→ XY পুত্রসন্তান)</button>
+      <button type="button" class="g-btn" id="btnIvf">🧪 IVF (টেস্টটিউব বেবি) ৪ ধাপ চালাও</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="sexSvg" viewBox="0 0 680 215" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="215" rx="16" fill="#0f172a"/>
+        <!-- Mother -->
+        <rect x="28" y="24" width="165" height="106" rx="14" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+        <text x="110" y="50" fill="#e9d5ff" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">মা (৪৪ + XX)</text>
+        <text x="110" y="88" fill="#fde047" font-size="22" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">ডিম্বাণু: 22 + X</text>
+        <text x="110" y="114" fill="#d8b4fe" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">(সবসময় X দেয়!)</text>
+
+        <!-- Father -->
+        <rect x="487" y="24" width="165" height="106" rx="14" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+        <text x="569" y="50" fill="#bae6fd" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">বাবা (৪৪ + XY)</text>
+        <text id="dadGam" x="569" y="88" fill="#fde047" font-size="22" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">শুক্রাণু: 22 + ?</text>
+        <text x="569" y="114" fill="#93c5fd" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">(X অথবা Y দেয়!)</text>
+
+        <!-- Zygote Result -->
+        <circle id="zygC" cx="340" cy="86" r="46" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+        <text id="zygTxt" x="340" y="82" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">44 + ?</text>
+        <text id="zygSub" x="340" y="106" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">বাটনে চাপো</text>
+
+        <line x1="193" y1="78" x2="294" y2="86" stroke="#c084fc" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <line x1="487" y1="78" x2="386" y2="86" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <g id="sexTrail"></g>
+
+        <text id="sexMsg" x="340" y="176" fill="#fde047" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">বৈজ্ঞানিক সত্য: প্রতিবার পুত্র বা কন্যা হওয়ার সম্ভাবনা ৫০% – ৫০%!</text>
+        <text id="ivfMsg" x="340" y="200" fill="#a7f3d0" font-size="12.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif"></text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎯 মিনি-গেম: টেস্টটিউব বেবি (IVF) প্রক্রিয়ার ৪ ধাপ সাজাও</h2>
+    <div id="orderBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 জেনেটিক্স শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 মনে রাখো ৪টি সাল ও সংখ্যা: <strong>ড. পেট্রুসি (ইতালি, ১৯৫৯)</strong> প্রথম চেষ্টা (২৯ দিন বেঁচে ছিল) · <strong>ড. স্টেপটো ও ড. এডওয়ার্ডস (ইংল্যান্ড, ১৯৭৮)</strong> প্রথম সফল টেস্টটিউব বেবি <strong>লুইস জয় ব্রাউন</strong> · মানবদেহে <strong>২৩ জোড়া (৪৬টি)</strong> ক্রোমোজোম = <strong>২২ জোড়া অটোজোম + ১ জোড়া সেক্স ক্রোমোজোম (XX বা XY)</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🧬 ‘সেক্স ক্রোমোজোম’ কাকে বলে? (চাপো)</div>
+        <div class="flip-a">মানুষের ২৩ জোড়া ক্রোমোজোমের মধ্যে যে ১ জোড়া ক্রোমোজোম সন্তানের লিঙ্গ নির্ধারণ করে (মেয়েদের XX ও ছেলেদের XY), তাকে <strong>সেক্স ক্রোমোজোম</strong> বলে (বাকি ২২ জোড়া অটোজোম)।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">👩‍👧 কারও পরপর ৫টি কন্যাসন্তান হলে মা কি এর জন্য দায়ী? (চাপো)</div>
+        <div class="flip-a"><strong>একদমই না!</strong> মায়ের সব ডিম্বাণুতে কেবল X ক্রোমোজোম থাকে। প্রতিবার বাবার X-বহনকারী শুক্রাণু ডিম্বাণুর সাথে মিলিত হওয়ায় ৫ বারই XX কন্যাসন্তান জন্মেছে—এটি সম্পূর্ণ প্রাকৃতিক ও এতে মায়ের কোনো দোষ নেই!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🧫 ‘ইনভিট্রো ফার্টিলাইজেশন (IVF)’ কী? (চাপো)</div>
+        <div class="flip-a">দেহের বাইরে গবেষণাগারের বিশেষ পালন মাধ্যমে (Culture medium) শুক্রাণু ও ডিম্বাণুর কৃত্রিম মিলন ঘটানোকে <strong>ইনভিট্রো ফার্টিলাইজেশন</strong> বলে।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🌟</div>
+      <div class="coach-txt">
+        <strong>সামাজিক সচেতনতা:</strong> অজ্ঞতা ও কুসংস্কারের কারণে কন্যাসন্তান হলে মাকে দোষারোপ করা সম্পূর্ণ অবৈজ্ঞানিক ও অন্যায়! একজন সুস্থ সন্তান ছেলে হোক বা মেয়ে—মা-বাবার জন্য আশীর্বাদ।
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — নোবেল পুরস্কার ২০১০ ও পাখি-প্রজাপতিতে ZW লিঙ্গ নির্ধারণ</summary>
+      <div class="bridge-body">
+        <p>বিশ্বের প্রথম টেস্টটিউব বেবি লুইস ব্রাউনের অন্যতম উদ্ভাবক <strong>ড. রবার্ট এডওয়ার্ডস</strong> ২০১০ সালে চিকিৎসাবিজ্ঞানে <strong>নোবেল পুরস্কার</strong> পান! আর পাঠ্যবইয়ের পৃষ্ঠা ৯৯-এ বলা হয়েছে জীবজগতে XY একমাত্র পদ্ধতি নয়—যেমন পাখি ও প্রজাপতিতে লিঙ্গ নির্ধারিত হয় <strong>ZW পদ্ধতিতে</strong>, যেখানে মা লিঙ্গ নির্ধারণ করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">বৈজ্ঞানিকভাবে ব্যাখ্যা করো—সন্তান ছেলে বা মেয়ে হওয়ার জন্য মা কেন কখনোই দায়ী নন? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: টেস্টটিউব বেবি (IVF) ও সন্তানের লিঙ্গ নির্ধারণ (XX/XY)',
+  tag: 'অধ্যায় ৪ · পাঠ ২',
+  color: '#9333ea',
+  maxStars: 5,
+  next: { href: 'lesson-03-origin-of-life-evidences.html', label: 'পাঠ ৩: জীবনের উৎপত্তি ও বিবর্তনের প্রমাণ →' }
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! মানুষের দেহকোষে ২৩ জোড়া (৪৬টি) ক্রোমোজোম থাকে: ২২ জোড়া অটোজোম + ১ জোড়া সেক্স ক্রোমোজোম!'
+      : '💡 সঠিক উত্তর ২৩ জোড়া (৪৬টি)! আর ডিম্বাণু ও শুক্রাণুতে থাকে অর্ধেক—অর্থাৎ ২৩টি ক্রোমোজোম।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'x1', text: 'মায়ের X ও বাবার X মিলিয়ে XX (কন্যাসন্তান) গঠন দেখো' },
+  { id: 'x2', text: 'মায়ের X ও বাবার Y মিলিয়ে XY (পুত্রসন্তান) গঠন দেখো' },
+  { id: 'x3', text: 'IVF (টেস্টটিউব বেবি)-এর ৪টি ধাপ চালিয়ে দেখো' }
+], 'l2-mission', 'জেনেটিক্স XX/XY ও IVF ল্যাব জয় করেছ!');
+
+const sexTrail = document.getElementById('sexTrail');
+document.getElementById('btnXX').addEventListener('click', () => {
+  document.getElementById('dadGam').textContent = 'শুক্রাণু: 22 + X';
+  document.getElementById('zygTxt').textContent = '44 + XX';
+  document.getElementById('zygSub').textContent = '👧 কন্যাসন্তান';
+  document.getElementById('zygC').setAttribute('stroke', '#ec4899');
+  document.getElementById('sexMsg').textContent = '♀️ মায়ের (22+X) + বাবার (22+X) = ২২ জোড়া অটোজোম + XX → কন্যাসন্তান!';
+  if (typeof M !== 'undefined' && M.spark) M.spark(sexTrail, 340, 86, '#ec4899');
+  L.pop(); mApi.done('x1');
+});
+
+document.getElementById('btnXY').addEventListener('click', () => {
+  document.getElementById('dadGam').textContent = 'শুক্রাণু: 22 + Y';
+  document.getElementById('zygTxt').textContent = '44 + XY';
+  document.getElementById('zygSub').textContent = '👦 পুত্রসন্তান';
+  document.getElementById('zygC').setAttribute('stroke', '#38bdf8');
+  document.getElementById('sexMsg').textContent = '♂️ মায়ের (22+X) + বাবার (22+Y) = ২২ জোড়া অটোজোম + XY → পুত্রসন্তান!';
+  if (typeof M !== 'undefined' && M.spark) M.spark(sexTrail, 340, 86, '#38bdf8');
+  L.pop(); mApi.done('x2');
+});
+
+document.getElementById('btnIvf').addEventListener('click', () => {
+  document.getElementById('ivfMsg').textContent = '🧪 IVF ৪ ধাপ: ১. ডিম্বাণু-শুক্রাণু সংগ্রহ → ২. পালন মাধ্যমে প্রাথমিক ভ্রূণ → ৩. জরায়ুতে প্রতিস্থাপন → ৪. সুস্থ সন্তান জন্ম (লুইস ব্রাউন, ১৯৭৮)!';
+  L.good(); mApi.done('x3');
+});
+
+L.order(document.getElementById('orderBox'), [
+  '১. সক্ষম দম্পতি থেকে ডিম্বাণু ও শুক্রাণু সংগ্রহ করে পালন মাধ্যমে মিলন',
+  '২. পালন মাধ্যমে (Culture medium) প্রাথমিক ভ্রূণ উৎপাদন',
+  '৩. উৎপাদিত ভ্রূণকে স্ত্রীর জরায়ুতে প্রতিস্থাপন',
+  '৪. প্রসূতির পরিচর্যা ও সুস্থ টেস্টটিউব বেবি লাভ'
+], 'l2-order', 'ইনভিট্রো ফার্টিলাইজেশন (IVF)-এর ৪ ধাপ নিখুঁতভাবে সাজিয়েছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'বিশ্বের প্রথম সফল টেস্টটিউব বেবি লুইস জয় ব্রাউন কত সালে জন্মগ্রহণ করে?', ans: 1978, unit: 'সালে', hint: '১৯৫৯-এর ১৯ বছর পর—১৯৭৮!' },
+  { q: 'মানুষের প্রতিটি ডিম্বাণু ও শুক্রাণুতে মোট কতটি (২২ অটোজোম + ১ সেক্স) ক্রোমোজোম থাকে?', ans: 23, unit: 'টি', hint: '৪৬-এর অর্ধেক!' }
+], 'solve', 'ক্রোমোজোম ও IVF তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '১৯৭৮ সালে ইংল্যান্ডে ড. প্যাট্রিক স্টেপটো ও ড. রবার্ট এডওয়ার্ডসের প্রচেষ্টায় জন্ম নেওয়া প্রথম সফল টেস্টটিউব বেবির নাম কী?',
+    ['লুইস জয় ব্রাউন', 'ডলি ভেড়া', 'মারি কুরি', 'ফ্লোরেন্স নাইটিঙ্গেল'],
+    '১৯৭৮ সালে জন্ম নেওয়া প্রথম সফল টেস্টটিউব বেবির নাম লুইস জয় ব্রাউন।',
+    'পৃষ্ঠা ৯৭-এর ৪.১.৬ অনুচ্ছেদ!'
+  ],
+  [
+    'মানবদেহের কোষে ২২ জোড়া অটোজোমের সাথে কোন সেক্স ক্রোমোজোম থাকলে পুত্রসন্তান জন্মায়?',
+    ['XY', 'XX', 'YY', 'শুধু X'],
+    '২২ জোড়া অটোজোম + XY = পুত্রসন্তান; আর ২২ জোড়া অটোজোম + XX = কন্যাসন্তান।',
+    'বাবার কোন ক্রোমোজোমটি ছোট এবং পুত্রসন্তান নির্ধারণ করে?'
+  ],
+  [
+    'দেহের বাইরে বিশেষ পালন মাধ্যমে (Culture medium) শুক্রাণু ও ডিম্বাণুর মিলন ঘটানোকে কী বলে?',
+    ['ইনভিট্রো ফার্টিলাইজেশন (IVF)', 'সালোকসংশ্লেষণ', 'পরিস্রাবণ', 'পাতন'],
+    'দেহের বাইরে পালন মাধ্যমে নিষেক প্রক্রিয়াকে ইনভিট্রো ফার্টিলাইজেশন (In Vitro Fertilization) বলে।',
+    'পৃষ্ঠা ৯৭-এর প্রথম অনুচ্ছেদ!'
+  ],
+  [
+    'মানুষের একটি স্বাভাবিক ডিম্বাণুতে অটোজোম ও সেক্স ক্রোমোজোমের সংখ্যা কত?',
+    ['২২টি অটোজোম ও ১টি X ক্রোমোজোম', '৪৪টি অটোজোম ও ২টি X ক্রোমোজোম', '২২টি অটোজোম ও ১টি Y ক্রোমোজোম', '২৩টি Y ক্রোমোজোম'],
+    'ডিম্বাণুতে অর্ধেক ক্রোমোজোম অর্থাৎ ২২টি অটোজোম ও ১টি X ক্রোমোজোম থাকে।',
+    'পৃষ্ঠা ৯৭-এর শেষ লাইন!'
+  ]
+], 'quiz', 'পাঠ ২ জেনেটিক্স প্রো!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—মায়ের সব ডিম্বাণুতে X ও বাবার শুক্রাণুতে X/Y থাকার কথা বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি বৈজ্ঞানিক যুক্তি দিয়ে কুসংস্কার দূর করার মতো চমৎকার ব্যাখ্যা লিখেছ!';
+  L.win('l2-teach', 'পাঠ ২ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

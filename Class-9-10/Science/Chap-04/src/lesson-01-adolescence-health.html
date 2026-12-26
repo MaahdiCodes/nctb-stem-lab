@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: বয়ঃসন্ধিকাল, হরমোন ও স্বাস্থ্যসুরক্ষা — বিজ্ঞান অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #faf5ff, #f3e8ff); border: 1.5px solid #d8b4fe; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #581c87; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #9333ea; background: #f3e8ff; color: #581c87; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #581c87; }
+  .h-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .h-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #d8b4fe; background: #fff; color: #581c87; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .h-btn.on, .h-btn.on:hover:not(:disabled) { background: #9333ea; border-color: #9333ea; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #581c87; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d8b4fe; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🌱 বয়ঃসন্ধিকাল ও হরমোনের ভূমিকা</h2>
+    <div class="coach">
+      <div class="coach-av">🧬</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> শৈশব ও প্রাপ্তবয়স্ক অবস্থার মধ্যবর্তী পরিবর্তনের সময়কালই হলো <strong>বয়ঃসন্ধিকাল (Adolescence)</strong>! এ সময় ছেলে ও মেয়েদের শারীরিক ও মানসিক পরিবর্তন ঘটে মূলত ভিন্ন ভিন্ন <strong>হরমোন</strong> নিঃসরণের কারণে—তাই ছেলে ও মেয়েদের পরিবর্তনও ভিন্ন হয়!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">বয়ঃসন্ধিকালে ছেলেদের গলার স্বর ভারী হওয়া, দাড়ি-গোঁফ গজানো ও দ্রুত দৈহিক বৃদ্ধির জন্য কোন হরমোনটি দায়ী?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">ইস্ট্রোজেন</button>
+        <button type="button" class="pred-btn" data-ok="0">প্রজেস্টেরন</button>
+        <button type="button" class="pred-btn" data-ok="1">টেস্টোস্টেরন (Testosterone)</button>
+        <button type="button" class="pred-btn" data-ok="0">ইনসুলিন</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>ছেলে ও মেয়েদের হরমোন (পৃষ্ঠা ৯০):</strong> মেয়েদের শরীরে কাজ করে <strong>ইস্ট্রোজেন ও প্রজেস্টেরন</strong> হরমোন—যার প্রভাবে ১০–১৭ বছর বয়সে নিয়মিত ঋতুস্রাব শুরু হয় (গড়ে ২৮ দিন পরপর, ৩–৭ দিন স্থায়ী; ৪৫–৫৫ বছরে বন্ধ হয়)। আর ছেলেদের শরীরে কাজ করে <strong>টেস্টোস্টেরন</strong> হরমোন—যার প্রভাবে গলার স্বর ভারী হয়, দাড়ি-গোঁফ গজায় এবং ১৩–১৫ বছরে শুক্রাণু তৈরি শুরু হয়। বয়ঃসন্ধিকালীন <strong>বাল্যবিবাহ ও অপরিণত গর্ভধারণ</strong> মায়ের স্বাস্থ্যঝুঁকি, শিক্ষাজীবন ব্যাহত হওয়া, আর্থিক চাপ ও গর্ভপাতের মারাত্মক জটিলতা সৃষ্টি করে!</p>
+  </section>
+
+  <section>
+    <h2>🔬 বয়ঃসন্ধিকালের হরমোন ও স্বাস্থ্যসুরক্ষা ল্যাব</h2>
+    <p>নিচের ৪টি মডিউলে ক্লিক করে হরমোনের প্রভাব, মানসিক ভারসাম্য ও বাল্যবিবাহের ঝুঁকি বিশ্লেষণ করে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="h-row" id="hTabs"></div>
+
+    <div class="lab-stage">
+      <svg id="adSvg" viewBox="0 0 680 195" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="195" rx="16" fill="#0f172a"/>
+        <rect x="24" y="24" width="160" height="146" rx="14" fill="#3b0764" stroke="#c084fc" stroke-width="2"/>
+        <text id="adEmo" x="104" y="88" font-size="42" text-anchor="middle">🧬</text>
+        <text id="adTag" x="104" y="132" fill="#e9d5ff" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">ইস্ট্রোজেন ও প্রজেস্টেরন</text>
+
+        <rect x="204" y="24" width="452" height="146" rx="14" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
+        <text id="adTitle" x="224" y="58" fill="#f3e8ff" font-size="16" font-weight="700" font-family="Hind Siliguri, sans-serif">মেয়েদের বয়ঃসন্ধিকালীন হরমোন</text>
+        <text id="adL1" x="224" y="92" fill="#e2e8f0" font-size="13.5" font-family="Noto Sans Bengali, sans-serif">হরমোন: ইস্ট্রোজেন (Estrogen) ও প্রজেস্টেরন (Progesterone)</text>
+        <text id="adL2" x="224" y="122" fill="#cbd5e1" font-size="13.5" font-family="Noto Sans Bengali, sans-serif">পরিবর্তন: দ্রুত দৈহিক বৃদ্ধি, ১০–১৭ বছরে নিয়মিত ঋতুস্রাব (গড়ে ২৮ দিন)</text>
+        <text id="adL3" x="224" y="152" fill="#fde047" font-size="13" font-weight="700" font-family="Hind Siliguri, sans-serif">স্বাস্থ্যসুরক্ষা: পরিচ্ছন্নতা, পুষ্টিকর খাদ্য ও মা-বাবার সাথে খোলামেলা আলোচনা!</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: পাঠ্যবইয়ের সত্য (✓) বনাম মিথ্যা (×) বিবৃতি (পৃষ্ঠা ৯০)</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 বয়ঃসন্ধিকালের শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 হরমোন চেনার সহজ চাবি: <strong>মেয়েদের</strong> = ইস্ট্রোজেন ও প্রজেস্টেরন · <strong>ছেলেদের</strong> = টেস্টোস্টেরন! (ইস্ট্রোজেন কখনো খাদ্য হজমে বা ছেলেদের বয়ঃসন্ধিকালীন পরিবর্তনে কাজ করে না!)
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">❓ বয়ঃসন্ধিকালে ছেলে ও মেয়েদের পরিবর্তন ভিন্ন হয় কেন? (চাপো)</div>
+        <div class="flip-a">কারণ ছেলেদের শরীরে <strong>টেস্টোস্টেরন</strong> এবং মেয়েদের শরীরে <strong>ইস্ট্রোজেন ও প্রজেস্টেরন</strong> নামক ভিন্ন ভিন্ন হরমোন নিঃসৃত হয়, যা ভিন্ন শারীরিক বৈশিষ্ট্য বিকাশ ঘটায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">⚠️ ‘গর্ভপাত (Miscarriage/Abortion)’ কাকে বলে? (চাপো)</div>
+        <div class="flip-a">জরায়ুতে ভ্রূণের বৃদ্ধি অবস্থায় কোনো কারণে সময়ের আগে স্বতঃস্ফূর্তভাবে জরায়ু থেকে ভ্রূণ বের হয়ে যাওয়াকে গর্ভপাত বলে। অপরিণত বয়সে গর্ভধারণে এর ঝুঁকি অনেক বেশি।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📚 বাল্যবিবাহের ৩টি বড় ক্ষতি কী কী? (চাপো)</div>
+        <div class="flip-a">(১) অপরিণত মা ও নবজাতকের মারাত্মক স্বাস্থ্যঝুঁকি, (২) মেয়েটির বিদ্যালয়ে যাওয়া ও শিক্ষাজীবন বন্ধ হয়ে যাওয়া, এবং (৩) নিয়মিত চিকিৎসা ও পুষ্টির বাড়তি আর্থিক চাপ।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">💚</div>
+      <div class="coach-txt">
+        <strong>মানসিক সুস্থতা:</strong> বয়ঃসন্ধিকালে আবেগপ্রবণ হওয়া বা কল্পনাপ্রবণ হওয়া একদম স্বাভাবিক। খেলাধুলা, বই পড়া, সৃজনশীল কাজ এবং মা-বাবা বা শিক্ষকের সাথে কথা বললে সহজেই নিজেকে খাপ খাওয়ানো যায়!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — অন্তঃক্ষরা গ্রন্থি (Endocrine System) ও পিটুইটারি গ্রন্থি</summary>
+      <div class="bridge-body">
+        <p>মস্তিষ্কের নিচে থাকা <strong>পিটুইটারি গ্রন্থি (Master Gland)</strong> বয়ঃসন্ধিকালে গোনাডোট্রপিন হরমোন নিঃসরণ করে ডিম্বাশয় (ইস্ট্রোজেন/প্রজেস্টেরন) ও শুক্রাশয়কে (টেস্টোস্টেরন) সক্রিয় করে তোলে—এটি মানবদেহের এক অসাধারণ জৈব-রাসায়নিক নিয়ন্ত্রণ!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">বয়ঃসন্ধিকালে ছেলে ও মেয়েদের পরিবর্তন ভিন্ন হওয়ার বৈজ্ঞানিক কারণ কী, এবং বাল্যবিবাহ রোধ করা কেন জরুরি? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: বয়ঃসন্ধিকাল, হরমোন ও স্বাস্থ্যসুরক্ষা',
+  tag: 'অধ্যায় ৪ · পাঠ ১',
+  color: '#9333ea',
+  maxStars: 5,
+  next: { href: 'lesson-02-testtube-sex-determination.html', label: 'পাঠ ২: টেস্টটিউব বেবি ও XX/XY লিঙ্গ নির্ধারণ →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! ছেলেদের বয়ঃসন্ধিকালীন পরিবর্তনের জন্য দায়ী হরমোন হলো টেস্টোস্টেরন!'
+      : '💡 সঠিক উত্তর টেস্টোস্টেরন! আর মেয়েদের ক্ষেত্রে কাজ করে ইস্ট্রোজেন ও প্রজেস্টেরন।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const MODS = [
+  { id: 'f', btn: '👧 মেয়েদের হরমোন', emo: '🧬', tag: 'ইস্ট্রোজেন ও প্রজেস্টেরন', title: 'মেয়েদের বয়ঃসন্ধিকালীন পরিবর্তন', l1: 'হরমোন: ইস্ট্রোজেন ও প্রজেস্টেরন (ডিম্বাশয় থেকে নিঃসৃত)', l2: 'পরিবর্তন: ১০–১৭ বছরে ঋতুস্রাব শুরু (গড়ে ২৮ দিন পরপর, ৩–৭ দিন স্থায়ী)', l3: 'স্বাস্থ্যসুরক্ষা: পরিচ্ছন্নতা, পুষ্টিকর খাদ্য (লৌহ/আয়রন) ও পর্যাপ্ত বিশ্রাম!' },
+  { id: 'm', btn: '👦 ছেলেদের হরমোন', emo: '⚡', tag: 'টেস্টোস্টেরন', title: 'ছেলেদের বয়ঃসন্ধিকালীন পরিবর্তন', l1: 'হরমোন: টেস্টোস্টেরন (Testosterone)', l2: 'পরিবর্তন: গলার স্বর ভারী হওয়া, দাড়ি-গোঁফ গজানো, ১৩–১৫ বছরে শুক্রাণু তৈরি', l3: 'স্বাস্থ্যসুরক্ষা: নিয়মিত ব্যায়াম, সুষম খাদ্য ও ইতিবাচক বন্ধুত্ব!' },
+  { id: 'psy', btn: '🧠 মানসিক খাপ খাওয়ানো', emo: '🌈', tag: 'মানসিক স্বাস্থ্য', title: 'মানসিক ও আচরণিক পরিবর্তনে খাপ খাওয়ানো', l1: 'বৈশিষ্ট্য: আবেগপ্রবণতা, কল্পনাপ্রবণতা, পরিপাটি থাকার আগ্রহ ও স্বাধীনতা চাওয়া', l2: 'করণীয়: খেলাধুলা, বিজ্ঞান-সাহিত্য চর্চা ও অভিভাবক/শিক্ষকের সাথে পরামর্শ', l3: 'মনে রেখো: এটি জীবনের সম্পূর্ণ স্বাভাবিক একটি ধাপ—ভয়ের কিছু নেই!' },
+  { id: 'cm', btn: '🚫 বাল্যবিবাহের ঝুঁকি', emo: '🏥', tag: 'স্বাস্থ্য ও শিক্ষা ঝুঁকি', title: 'বয়ঃসন্ধিকালীন বিবাহ ও অপরিণত গর্ভধারণের ক্ষতি', l1: 'স্বাস্থ্যঝুঁকি: অপরিণত দেহে গর্ভধারণে মা ও শিশুর মৃত্যুঝুঁকি ও গর্ভপাত', l2: 'শিক্ষা ও অর্থনীতি: বিদ্যালয় ত্যাগ, দারিদ্র্য ও বারবার চিকিৎসার ব্যয়', l3: 'সমাধান: আইন মেনে পরিণত বয়সে বিবাহ ও কিশোর-কিশোরীদের শিক্ষা নিশ্চিত করা!' }
+];
+const seenM = new Set(['f']);
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'a1', text: 'মেয়েদের ও ছেলেদের হরমোন দুটি তুলনা করে দেখো' },
+  { id: 'a2', text: 'মানসিক খাপ খাওয়ানো মডিউলটি পরীক্ষা করো' },
+  { id: 'a3', text: 'বাল্যবিবাহের স্বাস্থ্য ও শিক্ষা ঝুঁকি যাচাই করে সব ৪টি সম্পন্ন করো' }
+], 'l1-mission', 'বয়ঃসন্ধিকাল ও হরমোন সচেতনতা ল্যাব সম্পন্ন!');
+
+const hTabs = document.getElementById('hTabs');
+MODS.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'h-btn' + (i === 0 ? ' on' : ''); b.textContent = m.btn;
+  b.addEventListener('click', () => {
+    hTabs.querySelectorAll('.h-btn').forEach((x, idx) => x.classList.toggle('on', idx === i));
+    document.getElementById('adEmo').textContent = m.emo;
+    document.getElementById('adTag').textContent = m.tag;
+    document.getElementById('adTitle').textContent = m.title;
+    document.getElementById('adL1').textContent = m.l1;
+    document.getElementById('adL2').textContent = m.l2;
+    document.getElementById('adL3').textContent = m.l3;
+    seenM.add(m.id); L.pop();
+    if (seenM.has('f') && seenM.has('m')) mApi.done('a1');
+    if (seenM.has('psy')) mApi.done('a2');
+    if (seenM.size >= 4) mApi.done('a3');
+  });
+  hTabs.appendChild(b);
+});
+
+L.sort(document.getElementById('sortBox'), ['✅ সত্য বিবৃতি (✓)', '❌ মিথ্যা বিবৃতি (×)'], [
+  ['বয়ঃসন্ধিকালের পরিবর্তনগুলো ঘটে হরমোনের কারণে', 0],
+  ['মেয়েদের শরীরে ইস্ট্রোজেন ও প্রজেস্টেরন হরমোন কাজ করে', 0],
+  ['ছেলেদের পরিবর্তনের জন্য টেস্টোস্টেরন হরমোন দায়ী', 0],
+  ['বয়ঃসন্ধিকালের পরিবর্তনের কারণ অতিরিক্ত খাদ্য গ্রহণ', 1],
+  ['ছেলেদের বয়ঃসন্ধিকালের পরিবর্তন ঘটে প্রজেস্টেরনের প্রভাবে', 1],
+  ['ইস্ট্রোজেন হরমোন খাদ্য হজমে সহায়তা করে', 1]
+], 'l1-sort', 'পৃষ্ঠা ৯০-এর সব সত্য-মিথ্যা নিখুঁতভাবে যাচাই করেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'মেয়েদের ঋতুস্রাব প্রক্রিয়া গড়ে কত দিন পরপর ঘটে?', ans: 28, unit: 'দিন', hint: 'প্রায় চার সপ্তাহ = ২৮ দিন!' },
+  { q: 'বাংলাদেশের নারীদের সাধারণত ৪৫ থেকে সর্বোচ্চ কত বছর বয়সের মধ্যে ঋতুস্রাব বন্ধ হয়?', ans: 55, unit: 'বছর', hint: '৪৫–৫৫ বছর!' }
+], 'solve', 'বয়ঃসন্ধিকালের সব তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'মেয়েদের বয়ঃসন্ধিকালীন শারীরিক ও মানসিক পরিবর্তনে কোন দুটি হরমোন কাজ করে?',
+    ['ইস্ট্রোজেন ও প্রজেস্টেরন', 'টেস্টোস্টেরন ও ইনসুলিন', 'থ্রম্বিন ও হেপারিন', 'হিমোগ্লোবিন ও ক্যারোটিন'],
+    'মেয়েদের শরীরে ইস্ট্রোজেন ও প্রজেস্টেরন হরমোন বয়ঃসন্ধিকালীন পরিবর্তন ঘটায়।',
+    'পৃষ্ঠা ৯০-এর একক কাজ মনে করো!'
+  ],
+  [
+    'ছেলেদের বয়ঃসন্ধিকালীন পরিবর্তনের জন্য দায়ী প্রধান হরমোন কোনটি?',
+    ['টেস্টোস্টেরন', 'ইস্ট্রোজেন', 'প্রজেস্টেরন', 'অ্যাড্রেনালিন'],
+    'টেস্টোস্টেরন হরমোনের প্রভাবে ছেলেদের স্বর ভারী হয়, দাড়ি-গোঁফ গজায় ও দ্রুত দৈহিক বৃদ্ধি ঘটে।',
+    'T দিয়ে শুরু হরমোন!'
+  ],
+  [
+    'ভ্রূণের বৃদ্ধি অবস্থায় কোনো কারণে সময়ের আগে স্বতঃস্ফূর্তভাবে জরায়ু থেকে ভ্রূণ বের হয়ে যাওয়াকে কী বলে?',
+    ['গর্ভপাত', 'পরিপাক', 'শ্বসন', 'বিবর্তন'],
+    'সময়ের আগে জরায়ু থেকে ভ্রূণ বের হয়ে যাওয়াকে গর্ভপাত বলে।',
+    'পৃষ্ঠা ৯৫-এর নিচের অনুচ্ছেদ!'
+  ],
+  [
+    'অপরিণত বয়সে বিবাহ ও গর্ভধারণের ফলে কোন সমস্যাগুলো দেখা দেয়?',
+    ['মায়ের স্বাস্থ্যঝুঁকি, পড়াশোনা বন্ধ হওয়া ও আর্থিক চাপ সবগুলোই', 'শুধু ওজন বাড়া', 'শুধু উচ্চতা বাড়া', 'কোনো সমস্যাই হয় না'],
+    'বাল্যবিবাহে স্বাস্থ্যগত, শিক্ষামূলক ও আর্থিক—সব ধরনের জটিলতা সৃষ্টি হয়।',
+    'পৃষ্ঠা ৯৫-এর চিত্রগুলো মনে করো!'
+  ]
+], 'quiz', 'পাঠ ১ হেলথ-লিডার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—হরমোন পার্থক্য ও বাল্যবিবাহের ক্ষতি দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি অত্যন্ত সচেতন ও বৈজ্ঞানিকভাবে ব্যাখ্যা করেছ!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

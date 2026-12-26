@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: ল্যামার্কবাদ, ডারউইনবাদ ও প্রাকৃতিক নির্বাচন ল্যাব — বিজ্ঞান অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #faf5ff, #f3e8ff); border: 1.5px solid #d8b4fe; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #581c87; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #9333ea; background: #f3e8ff; color: #581c87; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #581c87; }
+  .sim-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .s-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #d8b4fe; background: #fff; color: #581c87; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .s-btn.on, .s-btn.on:hover:not(:disabled) { background: #9333ea; border-color: #9333ea; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e9d5ff; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #581c87; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d8b4fe; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🦒 ল্যামার্কবাদ বনাম ডারউইনের প্রাকৃতিক নির্বাচন তত্ত্ব</h2>
+    <div class="coach">
+      <div class="coach-av">🌿</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> জৈব বিবর্তনের ব্যাখ্যায় দুটি বিখ্যাত মতবাদ রয়েছে: (১) <strong>ল্যামার্কবাদ</strong> (অঙ্গের ব্যবহার-অব্যবহার ও অর্জিত বৈশিষ্ট্যের বংশানুসরণ) এবং (২) <strong>ডারউইনবাদ</strong> (<strong>চার্লস ডারউইন, ১৮৫৯</strong> — <em>Origin of Species by Means of Natural Selection</em>)! আধুনিক জেনেটিক্স প্রমাণ করেছে অর্জিত দেহগত বৈশিষ্ট্য (যেমন ব্যায়ামে শক্তিশালী হাত) সন্তানে যায় না—তাই <strong>ল্যামার্কবাদের চেয়ে ডারউইনের প্রাকৃতিক নির্বাচন মতবাদ অনেক বেশি বিজ্ঞানসম্মত ও গ্রহণযোগ্য</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">ব্রিটিশ প্রকৃতিবিদ চার্লস ডারউইন কত সালে তাঁর বিখ্যাত গ্রন্থ <em>“Origin of Species by Means of Natural Selection”</em> প্রকাশ করেন?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">১৮০৯ সালে</button>
+        <button type="button" class="pred-btn" data-ok="0">১৮৩৭ সালে</button>
+        <button type="button" class="pred-btn" data-ok="1">১৮৫৯ সালে</button>
+        <button type="button" class="pred-btn" data-ok="0">১৯০০ সালে</button>
+      </div>
+      <div class="pred-res" id="predRes4"></div>
+    </div>
+
+    <p><strong>ডারউইনের ‘অস্তিত্বের জন্য সংগ্রাম’ ৩ প্রকার:</strong> (১) <strong>অন্তঃপ্রজাতিক সংগ্রাম (Intraspecific):</strong> একই প্রজাতির সদস্যদের মধ্যে খাদ্য ও বাসস্থানের প্রতিযোগিতা (দুর্বলরা অনাহারে মারা যায়); (২) <strong>আন্তঃপ্রজাতিক সংগ্রাম (Interspecific):</strong> ভিন্ন প্রজাতির মধ্যে খাদ্য-খাদক নিষ্ঠুর জীবন সংগ্রাম (যেমন ব্যাঙ-সাপ-বাজপাখি!); (৩) <strong>পরিবেশগত সংগ্রাম:</strong> ঝড়, খরা, বন্যা ও শৈত্যপ্রবাহের বিরুদ্ধে টিকে থাকার লড়াই!</p>
+  </section>
+
+  <section>
+    <h2>🪲 ডারউইনের প্রাকৃতিক নির্বাচন সিমুলেটর (বাদামি বনাম সবুজ বিটল!)</h2>
+    <p>বাদামি গাছের বাকলে/মাটিতে সবুজ ও বাদামি বিটল পোকা ছেড়ে দাও—তারপর <strong>“🐦 কাকের আক্রমণ (প্রজন্ম চালাও)”</strong> চেপে দেখো কীভাবে প্রাকৃতিক নির্বাচনে বাদামি বিটল টিকে থাকে!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="sim-bar">
+      <button type="button" class="s-btn" id="btnCrow">🐦 কাকের আক্রমণ (পরের প্রজন্ম)</button>
+      <button type="button" class="s-btn" id="btnResetB">🔄 প্রজন্ম ১-এ রিসেট</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="btSvg" viewBox="0 0 680 210" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="210" rx="16" fill="#451a03"/>
+        <text x="340" y="30" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🪵 বাদামি গাছের বাকল (পরিবেশ) — প্রজন্ম: <tspan id="genNum">১</tspan></text>
+        <g id="beetleLayer"></g>
+        <rect x="24" y="154" width="632" height="42" rx="10" fill="rgba(15,23,42,0.82)"/>
+        <text id="btStat" x="340" y="180" fill="#fef08a" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">সবুজ বিটল: ৮টি · বাদামি বিটল: ২টি — কাকের আক্রমণ চালিয়ে দেখো!</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন ধারণাটি ল্যামার্কবাদের, আর কোনটি ডারউইনবাদের?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 বিবর্তন তত্ত্বের শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 পরীক্ষায় গুলিয়ে ফেলো না: <strong>অন্তঃপ্রজাতিক সংগ্রাম</strong> = একই প্রজাতির মধ্যে খাদ্য-বাসস্থানের লড়াই (দুর্বলরা অনাহারে মরে) · <strong>আন্তঃপ্রজাতিক সংগ্রাম</strong> = ভিন্ন প্রজাতির মধ্যে খাদ্য-খাদক লড়াই! · ডারউইনের সমসাময়িক সহ-গবেষক: <strong>আলফ্রেড রাসেল ওয়ালেস</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🪲 বাদামি বিটল টিকে থাকার বৈজ্ঞানিক কারণ কী? (চাপো)</div>
+        <div class="flip-a">বাদামি মাটি বা গাছের বাকলে <strong>বাদামি বিটল</strong> সহজেই মিশে যায় (ছদ্মবেশ / Camouflage), কিন্তু উজ্জ্বল সবুজ বিটল কাকের চোখে সহজে ধরা পড়ে খাওয়া হয়ে যায়। ফলে প্রকৃতি বাদামি বিটলকে নির্বাচন করে এবং এদের সংখ্যা বাড়ে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">❌ আধুনিক বিজ্ঞানীরা ল্যামার্কবাদ মেনে নেননি কেন? (চাপো)</div>
+        <div class="flip-a">বংশগতিবিদ্যায় দেখা গেছে জীবদ্দশায় অর্জিত দৈহিক বৈশিষ্ট্য (যেমন ব্যায়ামে পেশি বানানো) বংশপরম্পরায় সন্তানে যায় না; শুধু জিনগত বৈশিষ্ট্যই বংশানুক্রমে সঞ্চারিত হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🐟 ডারউইনের ‘অত্যধিক হারে বংশবৃদ্ধি’-র ৩ উদাহরণ কী? (চাপো)</div>
+        <div class="flip-a">(১) ১টি সরিষা গাছে বছরে <strong>৭,৩০,০০০টি</strong> বীজ, (২) ১টি স্ত্রী স্যামন মাছে প্রজনন ঋতুতে <strong>৩ কোটি</strong> ডিম, (৩) ১ জোড়া হাতি থেকে ৭৫০ বছরে <strong>১ কোটি ৯০ লাখ</strong> হাতি হতে পারে!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🏝️</div>
+      <div class="coach-txt">
+        <strong>গ্যালাপাগোস দ্বীপপুঞ্জ:</strong> প্রশান্ত মহাসাগরের গ্যালাপাগোস দ্বীপপুঞ্জের জীববৈচিত্র্য পর্যবেক্ষণ করেই চার্লস ডারউইন (১৮০৯–১৮৮২) তাঁর বিখ্যাত প্রাকৃতিক নির্বাচন তত্ত্বের ভিত্তি গড়ে তোলেন!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সাল-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — নব্য-ডারউইনবাদ (Modern Synthesis) ও অ্যান্টিবায়োটিক রেজিস্ট্যান্স</summary>
+      <div class="bridge-body">
+        <p>ডারউইনের প্রাকৃতিক নির্বাচন আজও আমাদের চোখে সামনে ঘটছে! অ্যান্টিবায়োটিক অযথা বা অসম্পূর্ণ কোর্সে খেলে দুর্বল ব্যাকটেরিয়া মরে যায়, কিন্তু জিনগত পরিবর্তনে শক্তিশালী ব্যাকটেরিয়া টিকে গিয়ে <strong>অ্যান্টিবায়োটিক-প্রতিরোধী সুপারবাগ</strong> তৈরি করে—ঠিক বাদামি বিটলের মতোই!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ল্যামার্কবাদ ও ডারউইনবাদের মধ্যে কোনটি বেশি গ্রহণযোগ্য এবং কেন? বাদামি বিটলের উদাহরণ দিয়ে ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'পাঠ ৪: ল্যামার্কবাদ, ডারউইনবাদ ও প্রাকৃতিক নির্বাচন ল্যাব',
+  tag: 'অধ্যায় ৪ · পাঠ ৪',
+  color: '#9333ea',
+  maxStars: 5,
+  next: { href: 'lesson-05-practice.html', label: 'পাঠ ৫: অনুশীলনী ৪ ও বোর্ড প্রস্তুতি →' }
+});
+
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes4').textContent = ok
+      ? '🎯 একদম ঠিক! ১৮৫৯ সালে চার্লস ডারউইন “Origin of Species by Means of Natural Selection” প্রকাশ করেন!'
+      : '💡 সঠিক উত্তর ১৮৫৯ সাল! ১৮৩৭ সালে ইংল্যান্ডে ফেরার প্রায় ২০ বছর পর ১৮৫৯ সালে বইটি প্রকাশিত হয়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const GENS = [
+  { g: 1, grn: 8, brn: 2, note: 'প্রজন্ম ১: সবুজ বিটল ৮টি, বাদামি ২টি — বাদামি বাকলে সবুজগুলো সহজেই চোখে পড়ে!' },
+  { g: 2, grn: 5, brn: 5, note: 'প্রজন্ম ২: কাক সবুজ বিটল খেয়ে ফেলায় বাদামি বিটলের অনুপাত বেড়ে ৫০% হয়েছে!' },
+  { g: 3, grn: 2, brn: 8, note: 'প্রজন্ম ৩: ছদ্মবেশে বেঁচে থাকা বাদামি বিটলরা দ্রুত বংশবিস্তার করে ৮টি হয়েছে!' },
+  { g: 4, grn: 0, brn: 10, note: 'প্রজন্ম ৪: ✅ প্রাকৃতিক নির্বাচন সম্পূর্ণ! যোগ্যতমের টিকে থাকায় পুরো কলোনি এখন বাদামি বিটল!' }
+];
+let gIdx = 0;
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'd1', text: 'প্রথমবার কাকের আক্রমণ চালিয়ে প্রজন্ম ২ দেখো' },
+  { id: 'd2', text: 'প্রজন্ম ৪ পর্যন্ত চালিয়ে বাদামি বিটলের পূর্ণ প্রাকৃতিক নির্বাচন দেখো' },
+  { id: 'd3', text: 'রিসেট করে প্রজন্ম ১-এর সাথে প্রজন্ম ৪-এর পরিবর্তন তুলনা করো' }
+], 'l4-mission', 'ডারউইনের প্রাকৃতিক নির্বাচন সিমুলেটর জয় করেছ!');
+
+const layer = document.getElementById('beetleLayer');
+function drawBeetles() {
+  const cur = GENS[gIdx];
+  document.getElementById('genNum').textContent = L.BN(cur.g);
+  document.getElementById('btStat').textContent = cur.note;
+  layer.innerHTML = '';
+  const total = cur.grn + cur.brn;
+  for (let i = 0; i < total; i++) {
+    const isGreen = i < cur.grn;
+    const x = 68 + (i % 5) * 130 + (Math.floor(i / 5) * 28);
+    const y = 68 + Math.floor(i / 5) * 52;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('rx', 20); c.setAttribute('ry', 13);
+    c.setAttribute('fill', isGreen ? '#22c55e' : '#92400e');
+    c.setAttribute('stroke', isGreen ? '#bbf7d0' : '#d97706');
+    c.setAttribute('stroke-width', '2');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y + 4); t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', '#fff'); t.setAttribute('font-size', '10.5'); t.setAttribute('font-weight', '700');
+    t.setAttribute('font-family', 'Hind Siliguri, sans-serif');
+    t.textContent = isGreen ? 'সবুজ' : 'বাদামি';
+    layer.appendChild(c); layer.appendChild(t);
+  }
+}
+drawBeetles();
+
+let sawFinal = false;
+document.getElementById('btnCrow').addEventListener('click', () => {
+  if (gIdx < GENS.length - 1) gIdx++;
+  drawBeetles();
+  if (gIdx >= 1) mApi.done('d1');
+  if (gIdx === 3) { sawFinal = true; L.good(); mApi.done('d2'); } else L.pop();
+});
+document.getElementById('btnResetB').addEventListener('click', () => {
+  gIdx = 0; drawBeetles(); L.pop();
+  if (sawFinal) mApi.done('d3');
+});
+
+L.sort(document.getElementById('sortBox'), ['ল্যামার্কবাদ (অর্জিত বৈশিষ্ট্য)', 'ডারউইনবাদ (প্রাকৃতিক নির্বাচন)'], [
+  ['অঙ্গের ব্যবহার ও অব্যবহারের সূত্র', 0],
+  ['জীবদ্দশায় অর্জিত বৈশিষ্ট্যের বংশানুসরণ (আধুনিক বিজ্ঞানে অগ্রহণযোগ্য)', 0],
+  ['অত্যধিক হারে বংশবৃদ্ধি ও সীমিত খাদ্য-বাসস্থান', 1],
+  ['অস্তিত্বের জন্য সংগ্রাম (অন্তঃপ্রজাতিক ও আন্তঃপ্রজাতিক)', 1],
+  ['প্রাকৃতিক নির্বাচন ও যোগ্যতমের টিকে থাকা (বাদামি বিটল)', 1]
+], 'l4-sort', 'ল্যামার্কবাদ ও ডারউইনবাদের পার্থক্য নিখুঁতভাবে আলাদা করেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'চার্লস ডারউইন কত সালে “Origin of Species by Means of Natural Selection” প্রকাশ করেন?', ans: 1859, unit: 'সালে', hint: '১৮৫৯ সাল!' },
+  { q: 'ডারউইনের হিসাব অনুযায়ী একটি সরিষা গাছ থেকে বছরে প্রায় কত হাজার বীজ জন্মায়? (সংখ্যা হাজারে, যেমন 730)', ans: 730, unit: 'হাজার (৭,৩০,০০০)', hint: '৭,৩০,০০০ = ৭৩০ হাজার!' }
+], 'solve', 'বিবর্তন তত্ত্বের তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'অন্তঃপ্রজাতিক সংগ্রামের (Intraspecific Struggle) ক্ষেত্রে কোন দুটি বৈশিষ্ট্য সঠিক? (i) খাদ্য-খাদক সম্পর্ক (ii) একই প্রজাতির মধ্যে খাদ্য ও বাসস্থান একই হয় (iii) দুর্বল প্রাণীগুলো অনাহারে মারা যায়।',
+    ['ii ও iii', 'i ও ii', 'i ও iii', 'i, ii ও iii'],
+    'একই প্রজাতির সদস্যদের মধ্যে খাদ্য-বাসস্থানের প্রতিযোগিতা ও দুর্বলদের অনাহারে মৃত্যু হলো অন্তঃপ্রজাতিক সংগ্রাম; আর খাদ্য-খাদক সম্পর্ক হলো আন্তঃপ্রজাতিক সংগ্রাম।',
+    'অনুশীলনী ৪-এর ২ নম্বর MCQ!'
+  ],
+  [
+    'চার্লস ডারউইনের প্রায় একই সময়ে স্বাধীনভাবে গবেষণা করে প্রাকৃতিক নির্বাচনের একই সিদ্ধান্তে পৌঁছান কোন বিজ্ঞানী?',
+    ['আলফ্রেড রাসেল ওয়ালেস', 'লুই পাস্তুর', 'কার্ল ল্যান্ডস্টেইনার', 'চার্লস ব্যাবেজ'],
+    'প্রকৃতিবিদ আলফ্রেড রাসেল ওয়ালেস (১৮২৩–১৯১৩) ডারউইনের সমসাময়িক সময়ে একই সিদ্ধান্তে পৌঁছান।',
+    'পৃষ্ঠা ১১০-এর দ্বিতীয় অনুচ্ছেদ!'
+  ],
+  [
+    'ভিন্ন প্রজাতির জীবের মধ্যে খাদ্য ও খাদকের নিষ্ঠুর জীবন সংগ্রামকে কী বলা হয়?',
+    ['আন্তঃপ্রজাতিক সংগ্রাম (Interspecific)', 'অন্তঃপ্রজাতিক সংগ্রাম', 'পরিবেশগত সংগ্রাম', 'অব্যবহার সূত্র'],
+    'ভিন্ন প্রজাতির মধ্যে খাদ্য-খাদক লড়াইকে আন্তঃপ্রজাতিক সংগ্রাম বলে।',
+    'দুই ভিন্ন প্রজাতির মাঝে (আন্তঃ)!'
+  ],
+  [
+    'জিরাফের লম্বা গলা নিয়ে ল্যামার্কের ব্যাখ্যা আধুনিক বংশগতিবিদ্যায় গ্রহণযোগ্য নয় কেন?',
+    ['অর্জিত দৈহিক বৈশিষ্ট্য বংশপরম্পরায় সন্তানে সঞ্চারিত হওয়ার কোনো প্রমাণ নেই', 'জিরাফের গলা লম্বা নয়', 'জিরাফ গাছের পাতা খায় না', 'ল্যামার্ক বিবর্তনে বিশ্বাস করতেন না'],
+    'বংশগতিবিদ্যায় প্রমাণিত হয়েছে যে অর্জিত দৈহিক বৈশিষ্ট্য পরবর্তী প্রজন্মে যায় না।',
+    'পৃষ্ঠা ১০৯-এর শেষ অনুচ্ছেদ!'
+  ]
+], 'quiz', 'পাঠ ৪ ডারউইন স্কলার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—ডারউইনবাদ কেন গ্রহণযোগ্য ও বাদামি বিটলের উদাহরণ দাও!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি একজন বিবর্তন-বিজ্ঞানীর মতো যুক্তিপূর্ণ ব্যাখ্যা লিখেছ!';
+  L.win('l4-teach', 'পাঠ ৪ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
