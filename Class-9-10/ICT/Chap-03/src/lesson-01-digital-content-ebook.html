@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: ডিজিটাল কন্টেন্ট ও ই-বুক ফরম্যাট — আইসিটি অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 1.5px solid #c4b5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #4c1d95; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #7c3aed; background: #ede9fe; color: #4c1d95; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #4c1d95; }
+  .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .v-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #c4b5fd; background: #fff; color: #4c1d95; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .v-btn.on, .v-btn.on:hover:not(:disabled) { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  .eb-box { background: #f8fafc; border: 1.5px solid #ddd6fe; border-radius: 16px; padding: 14px 16px; margin-top: 12px; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #ddd6fe; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #4c1d95; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #c4b5fd; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>📦 ডিজিটাল কন্টেন্ট কী ও কত প্রকার?</h2>
+    <div class="coach">
+      <div class="coach-av">📚</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> কোনো কন্টেন্ট যদি ডিজিটাল উপাত্ত আকারে বিরাজ করে, প্রকাশিত হয় কিংবা প্রেরিত-গৃহীত হয়, তবে সেটিই <strong>ডিজিটাল কন্টেন্ট</strong>! ডিজিটাল কন্টেন্টকে প্রধানত <strong>৪ ভাগে</strong> ভাগ করা হয়: (১) টেক্সট বা লিখিত কন্টেন্ট, (২) ছবি, (৩) শব্দ বা অডিও, এবং (৪) ভিডিও ও অ্যানিমেশন।
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">বর্তমানে প্রচলিত ই-বুক রিডারগুলোর মধ্যে কোনটি বিশ্বজুড়ে সবচেয়ে জনপ্রিয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">নোকিয়া রিডার</button>
+        <button type="button" class="pred-btn" data-ok="1">অ্যামাজনের কিন্ডল (Kindle)</button>
+        <button type="button" class="pred-btn" data-ok="0">ফটোশপ রিডার</button>
+        <button type="button" class="pred-btn" data-ok="0">এক্সেল ভিউয়ার</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p>ইন্টারনেটে কোনো ঘটনার ভিডিও সরাসরি প্রচারিত হওয়াকে বলে <strong>ভিডিও স্ট্রিমিং (Video Streaming)</strong>। আর <strong>অ্যানিমেশন</strong> হলো স্থির চিত্র ব্যবহার করে চলমান চিত্র তৈরির কৌশল। ই-বুক বা ইলেকট্রনিক বুক হলো মুদ্রিত বইয়ের ইলেকট্রনিক রূপ—যেখানে টেক্সটের পাশাপাশি অডিও, ভিডিও, অ্যানিমেশন, এমনকি কুইজও যুক্ত করা যায়!</p>
+  </section>
+
+  <section>
+    <h2>📱 ডিজিটাল কন্টেন্ট ও ৫ প্রকার ই-বুক এক্সপ্লোরার ল্যাব</h2>
+    <p>উপরে ৪ ধরনের ডিজিটাল কন্টেন্ট এবং নিচে ৫ প্রকার ই-বুক ফরম্যাট (PDF, HTML, EPUB, স্মার্ট ই-বুক ও ই-বুক অ্যাপ) পরীক্ষা করে ৩টি মিশন জয় করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="tab-row" id="dcTabs"></div>
+
+    <div class="lab-stage">
+      <svg id="dcSvg" viewBox="0 0 680 200" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="200" rx="16" fill="#1e1b4b"/>
+        <rect x="26" y="24" width="150" height="152" rx="14" fill="#312e81" stroke="#a78bfa" stroke-width="2"/>
+        <text id="dcEmo" x="101" y="96" font-size="48" text-anchor="middle">📝</text>
+        <text id="dcTag" x="101" y="140" fill="#ddd6fe" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">টেক্সট কন্টেন্ট</text>
+
+        <rect x="196" y="24" width="458" height="152" rx="14" fill="#0f172a" stroke="#7c3aed" stroke-width="1.8"/>
+        <text id="dcTitle" x="218" y="60" fill="#fff" font-size="18" font-weight="700" font-family="Hind Siliguri, sans-serif">১. টেক্সট বা লিখিত কন্টেন্ট</text>
+        <text id="dcEx1" x="218" y="96" fill="#c4b5fd" font-size="14" font-family="Noto Sans Bengali, sans-serif">উদাহরণ: নিবন্ধ, ব্লগপোস্ট, পণ্য/সেবার তালিকা ও বর্ণনা</text>
+        <text id="dcEx2" x="218" y="126" fill="#e2e8f0" font-size="13.5" font-family="Noto Sans Bengali, sans-serif">আরও: পণ্যের মূল্যায়ন, ই-বুক সংবাদপত্র, শ্বেতপত্র (White Paper)</text>
+        <text id="dcNote" x="218" y="156" fill="#fde047" font-size="13" font-weight="700" font-family="Hind Siliguri, sans-serif">⭐ ডিজিটাল মাধ্যমে এখনো লিখিত তথ্যের পরিমাণই সবচেয়ে বেশি!</text>
+        <g id="dcTrail"></g>
+      </svg>
+    </div>
+
+    <div class="eb-box">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#4c1d95">📖 ৫ প্রকার ই-বুক ফরম্যাট বাছাই করো:</div>
+      <div class="tab-row" id="ebTabs"></div>
+      <div id="ebInfo" style="padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #ddd6fe;font-size:14.5px;color:#1e293b"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন উদাহরণ কোন ধরনের ডিজিটাল কন্টেন্ট?</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ই-বুকের ৭ সুবিধা ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ৫ ই-বুক ফরম্যাট এক লাইনে: <strong>PDF</strong> (মুদ্রিত বইয়ের হুবহু প্রতিলিপি) · <strong>HTML</strong> (অনলাইন ওয়েবসাইট বই) · <strong>EPUB</strong> (নোট ও শব্দার্থ সুবিধাসহ কিন্ডল/আইবুক) · <strong>স্মার্ট ই-বুক</strong> (অডিও-ভিডিও-কুইজ-3D) · <strong>ই-বুক অ্যাপ</strong> (নিজেই একটি অ্যাপ)!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📺 ‘ভিডিও স্ট্রিমিং’ কাকে বলে? (চাপো)</div>
+        <div class="flip-a">ইন্টারনেটে কোনো ঘটনার ভিডিও সরাসরি (Live) প্রচারিত হওয়াকে <strong>ভিডিও স্ট্রিমিং</strong> বলে। এটি ভিডিও ও অ্যানিমেশন কন্টেন্টের অন্তর্ভুক্ত।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">✨ ‘স্মার্ট ই-বুক’ সাধারণ PDF থেকে কীভাবে আলাদা? (চাপো)</div>
+        <div class="flip-a">PDF হলো মুদ্রিত বইয়ের হুবহু স্থির প্রতিলিপি। কিন্তু <strong>স্মার্ট ই-বুক (চৌকস ই-বুক)</strong> মাল্টিমিডিয়া সমৃদ্ধ—এতে অডিও, ভিডিও, অ্যানিমেশন, ত্রিমাত্রিক ছবি ও ইন্টারেক্টিভ কুইজ থাকে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📦 ই-বুক ব্যবহারে কোন কোন খরচ বাঁচে? (চাপো)</div>
+        <div class="flip-a">ই-বুক ইন্টারনেটে সরবরাহ করা হয় বলে শিপিং বা প্যাকিং খরচ নেই, আলাদা লাইব্রেরি ঘরের দরকার নেই, এবং চাহিদা অনুযায়ী প্রিন্ট করায় আর্থিক সাশ্রয় হয়।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚖️</div>
+      <div class="coach-txt">
+        <strong>কপিরাইট মনে রেখো:</strong> মুদ্রিত বইয়ের মতো ই-বুক ও ই-বুক অ্যাপও <strong>কপিরাইট আইনের</strong> আওতায় প্রকাশিত হয়। তাই বেআইনিভাবে কপি না করে বৈধ বা ফ্রি (যেমন NCTB) উৎস থেকেই ডাউনলোড করবে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — PDF বনাম EPUB রিফ্লোয়েবল টেক্সট ও ইন্টারঅ্যাকটিভ লার্নিং</summary>
+      <div class="bridge-body">
+        <p>PDF-এর পৃষ্ঠার লেআউট ফিক্সড থাকে বলে ছোট ফোনে জুম করে পড়তে হয়। অন্যদিকে <strong>EPUB</strong> ভেতরে মূলত HTML+CSS ব্যবহার করে—তাই ফোনের স্ক্রিন অনুযায়ী ফন্টের আকার নিজে থেকেই মানিয়ে (Reflow) নেয়! আর তুমি এখন যে <strong>NCTB ইন্টারঅ্যাকটিভ ল্যাবটি</strong> পড়ছ, এটিও কিন্তু একটি আধুনিক <strong>স্মার্ট ই-বুক</strong>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ডিজিটাল কন্টেন্টের ৪ ধরন কী কী, এবং সাধারণ PDF ই-বুক ও স্মার্ট ই-বুকের মধ্যে মূল পার্থক্য কী? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: ডিজিটাল কন্টেন্ট ও ই-বুক ফরম্যাট',
+  tag: 'অধ্যায় ৩ · পাঠ ১',
+  color: '#7c3aed',
+  maxStars: 5,
+  next: { href: 'lesson-02-internet-education-web.html', label: 'পাঠ ২: শিক্ষায় ইন্টারনেট ও ওয়েব সার্ভার →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 দারুণ! অ্যামাজন ডটকমের (amazon.com) কিন্ডল (Kindle) সবচেয়ে জনপ্রিয় ই-বুক রিডার!'
+      : '💡 সঠিক উত্তর অ্যামাজনের কিন্ডল (Kindle)! ই-বুক পড়ার জন্য কিন্ডল বিশ্বজুড়ে সবচেয়ে জনপ্রিয়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const DC = [
+  { id: 'txt', btn: '📝 টেক্সট', emo: '📝', tag: 'টেক্সট কন্টেন্ট', title: '১. টেক্সট বা লিখিত কন্টেন্ট', ex1: 'উদাহরণ: নিবন্ধ, ব্লগপোস্ট, পণ্য বা সেবার তালিকা ও বর্ণনা', ex2: 'আরও: পণ্যের মূল্যায়ন, ই-বুক সংবাদপত্র, শ্বেতপত্র (White Paper)', note: '⭐ ডিজিটাল মাধ্যমে এখনো লিখিত তথ্যের পরিমাণই সবচেয়ে বেশি!' },
+  { id: 'img', btn: '🖼️ ছবি', emo: '🖼️', tag: 'ছবি কন্টেন্ট', title: '২. ছবি (Image Content)', ex1: 'উদাহরণ: ক্যামেরায় তোলা ফটো, হাতে আঁকা ছবি, কার্টুন', ex2: 'আরও: ইনফো-গ্রাফিক্স (Infographics) ও অ্যানিমেটেড ছবি', note: '⭐ জটিল তথ্য দ্রুত বোঝাতে ইনফো-গ্রাফিক্স দুর্দান্ত কাজ করে!' },
+  { id: 'aud', btn: '🎧 অডিও', emo: '🎧', tag: 'শব্দ বা অডিও', title: '৩. শব্দ বা অডিও কন্টেন্ট', ex1: 'উদাহরণ: যেকোনো বিষয়ের অডিও ফাইল, ভয়েস লেকচার', ex2: 'আরও: ইন্টারনেটে প্রচারিত অডিও ব্রডকাস্ট ও পডকাস্ট', note: '⭐ দৃষ্টি প্রতিবন্ধী শিক্ষার্থীদের জন্য অডিও বই আশীর্বাদস্বরূপ!' },
+  { id: 'vid', btn: '🎬 ভিডিও ও অ্যানিমেশন', emo: '🎬', tag: 'ভিডিও ও অ্যানিমেশন', title: '৪. ভিডিও ও অ্যানিমেশন', ex1: 'উদাহরণ: ইউটিউব ভিডিও, লাইভ ভিডিও স্ট্রিমিং', ex2: 'অ্যানিমেশন: স্থির চিত্র ব্যবহার করে চলমান চিত্র তৈরির কৌশল', note: '⭐ সরাসরি ঘটনা সম্প্রচারকেই বলা হয় ভিডিও স্ট্রিমিং!' }
+];
+
+const EBOOKS = [
+  { id: 'pdf', btn: '📄 PDF', desc: '<strong>মুদ্রিত বইয়ের হুবহু প্রতিলিপি (PDF — Portable Document Format):</strong> দেখতে হুবহু ছাপানো বইয়ের মতো। সম্পূর্ণ বই একসাথে অথবা অধ্যায় হিসেবে পাওয়া যায়।' },
+  { id: 'html', btn: '🌐 HTML', desc: '<strong>অনলাইন ই-বুক (HTML):</strong> কেবল অনলাইনে অর্থাৎ ইন্টারনেটে পড়া যায়। এগুলোকে বইয়ের ওয়েবসাইটও বলা হয়।' },
+  { id: 'epub', btn: '📑 EPUB', desc: '<strong>বাড়তি সুবিধাসহ ই-বুক (EPUB):</strong> পাঠকের নিজের নোট লেখা, শব্দের অর্থ জানা ইত্যাদি সুবিধা থাকে। কিন্ডল বা আইবুকে পড়ার উপযোগী।' },
+  { id: 'smart', btn: '✨ স্মার্ট ই-বুক', desc: '<strong>চৌকস বা স্মার্ট ই-বুক:</strong> লিখিত অংশ ছাড়াও অডিও, ভিডিও, অ্যানিমেশন, ত্রিমাত্রিক ছবি ও ইন্টারেক্টিভ কুইজ (উত্তর সঠিক কিনা তাৎক্ষণিক যাচাই!) থাকে। যেমন অ্যাপলের আইবুক।' },
+  { id: 'app', btn: '📱 ই-বুক অ্যাপ', desc: '<strong>ই-বুকের অ্যাপস:</strong> এক্ষেত্রে ই-বুকটি নিজেই একটি অ্যাপ হিসেবে প্রকাশিত হয়; ডাউনলোড করে ফোন/কম্পিউটারে পড়া যায় এবং কপিরাইটের আওতাভুক্ত।' }
+];
+
+const seenDc = new Set(['txt']);
+const seenEb = new Set(['pdf']);
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'd1', text: 'ডিজিটাল কন্টেন্টের সব ৪টি ধরন ঘুরে দেখো' },
+  { id: 'd2', text: 'অন্তত ৩টি ই-বুক ফরম্যাট (যেমন PDF, EPUB, স্মার্ট ই-বুক) পরীক্ষা করো' },
+  { id: 'd3', text: 'সব ৫টি ই-বুক ফরম্যাটই দেখে সম্পন্ন করো' }
+], 'l1-mission', 'ডিজিটাল কন্টেন্ট ও ই-বুক ল্যাব সম্পন্ন!');
+
+const dcTabs = document.getElementById('dcTabs');
+const dcTrail = document.getElementById('dcTrail');
+DC.forEach((d, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'v-btn' + (i === 0 ? ' on' : ''); b.textContent = d.btn;
+  b.addEventListener('click', () => {
+    dcTabs.querySelectorAll('.v-btn').forEach((x, idx) => x.classList.toggle('on', idx === i));
+    document.getElementById('dcEmo').textContent = d.emo;
+    document.getElementById('dcTag').textContent = d.tag;
+    document.getElementById('dcTitle').textContent = d.title;
+    document.getElementById('dcEx1').textContent = d.ex1;
+    document.getElementById('dcEx2').textContent = d.ex2;
+    document.getElementById('dcNote').textContent = d.note;
+    if (typeof M !== 'undefined' && M.spark) M.spark(dcTrail, 101, 96, '#fde047');
+    seenDc.add(d.id); L.pop();
+    if (seenDc.size >= 4) mApi.done('d1');
+  });
+  dcTabs.appendChild(b);
+});
+
+const ebTabs = document.getElementById('ebTabs');
+function showEb(i, userClick) {
+  ebTabs.querySelectorAll('.v-btn').forEach((x, idx) => x.classList.toggle('on', idx === i));
+  document.getElementById('ebInfo').innerHTML = EBOOKS[i].desc;
+  if (userClick) {
+    seenEb.add(EBOOKS[i].id); L.pop();
+    if (seenEb.size >= 3) mApi.done('d2');
+    if (seenEb.size >= 5) mApi.done('d3');
+  }
+}
+EBOOKS.forEach((e, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'v-btn' + (i === 0 ? ' on' : ''); b.textContent = e.btn;
+  b.addEventListener('click', () => showEb(i, true));
+  ebTabs.appendChild(b);
+});
+showEb(0, false);
+
+L.match(document.getElementById('matchBox'), [
+  ['শ্বেতপত্র, নিবন্ধ ও ব্লগপোস্ট', 'টেক্সট বা লিখিত কন্টেন্ট'],
+  ['ইনফো-গ্রাফিক্স ও কার্টুন', 'ছবি কন্টেন্ট'],
+  ['ইন্টারনেট ব্রডকাস্ট', 'শব্দ বা অডিও কন্টেন্ট'],
+  ['সরাসরি ভিডিও স্ট্রিমিং', 'ভিডিও ও অ্যানিমেশন কন্টেন্ট'],
+  ['কুইজ, অডিও ও ত্রিমাত্রিক ছবিযুক্ত বই', 'স্মার্ট (চৌকস) ই-বুক']
+], 'l1-match', 'ডিজিটাল কন্টেন্ট ও ই-বুকের সব মিল নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ডিজিটাল কন্টেন্টকে প্রধানত কয়টি ভাগে ভাগ করা যায়?', ans: 4, unit: 'ভাগে', hint: 'টেক্সট, ছবি, অডিও, ভিডিও ও অ্যানিমেশন!' },
+  { q: 'সাধারণভাবে ই-বুককে কয়টি প্রধান ভাগে ভাগ করা হয়?', ans: 5, unit: 'ভাগে', hint: 'PDF, HTML, EPUB, স্মার্ট ই-বুক, ই-বুক অ্যাপ!' },
+  { q: 'মুদ্রিত বইয়ের হুবহু প্রতিলিপি কোন ৩ অক্ষরের ফরম্যাটে প্রকাশিত হয়?', ans: 'PDF', accept: ['PDF', 'pdf'], hint: 'Portable Document Format!' }
+], 'solve', 'ডিজিটাল কন্টেন্ট ও ই-বুক তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'ইন্টারনেটে কোনো ঘটনার ভিডিও সরাসরি প্রচারিত হওয়াকে কী বলে?',
+    ['ভিডিও স্ট্রিমিং', 'অ্যানিমেশন', 'ইনফো-গ্রাফিক্স', 'শ্বেতপত্র'],
+    'ইন্টারনেটে সরাসরি কোনো ঘটনার ভিডিও সম্প্রচারকে ভিডিও স্ট্রিমিং বলে।',
+    'YouTube Live বা Facebook Live-এ কী হয়?'
+  ],
+  [
+    'যে ই-বুকগুলো কেবল অনলাইনে (ইন্টারনেটে) পড়া যায়, সেগুলো সচরাচর কোন ফরম্যাটে প্রকাশিত হয়?',
+    ['HTML', 'PDF', 'MP3', 'ZIP'],
+    'অনলাইন ই-বুকগুলো HTML ফরম্যাটে প্রকাশিত হয়; এগুলোকে বইয়ের ওয়েবসাইটও বলা হয়।',
+    'ওয়েবপেইজ তৈরির ভাষা কোনটি?'
+  ],
+  [
+    'পাঠকের নিজের নোট লেখা ও শব্দের অর্থ জানার সুবিধাসহ ই-বুক সাধারণত কোন ফরম্যাটে প্রকাশিত হয়?',
+    ['EPUB', 'BMP', 'WAV', 'EXE'],
+    'বাড়তি সুবিধাসহ ই-বুকগুলো বেশিরভাগই ই-পাব (EPUB) ফরম্যাটে প্রকাশিত হয়।',
+    'Electronic Publication-এর সংক্ষিপ্ত রূপ!'
+  ],
+  [
+    'অডিও, ভিডিও, অ্যানিমেশন ও তাৎক্ষণিক উত্তর-যাচাই কুইজ থাকে কোন ধরনের ই-বুকে?',
+    ['স্মার্ট ই-বুক (চৌকস ই-বুক)', 'শুধু মুদ্রিত বই', 'সাধারণ PDF', 'টেক্সট ফাইল'],
+    'স্মার্ট বা চৌকস ই-বুকে মাল্টিমিডিয়া কন্টেন্ট, ত্রিমাত্রিক ছবি ও ইন্টারেক্টিভ কুইজ যুক্ত থাকে।',
+    'নামেই ‘চৌকস’ বা ‘Smart’ আছে!'
+  ]
+], 'quiz', 'পাঠ ১ কুইজ বিজয়ী!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—৪ ধরন ও PDF বনাম স্মার্ট ই-বুকের পার্থক্য বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 চমৎকার ব্যাখ্যা! ডিজিটাল কন্টেন্ট ও ই-বুক এখন তোমার নখদর্পণে!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

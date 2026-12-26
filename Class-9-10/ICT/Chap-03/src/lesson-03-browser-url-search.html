@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: ওয়েব ব্রাউজার, URL বিশ্লেষণ ও সার্চ ইঞ্জিন — আইসিটি অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 1.5px solid #c4b5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #4c1d95; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #7c3aed; background: #ede9fe; color: #4c1d95; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #4c1d95; }
+  .url-parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .u-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #c4b5fd; background: #fff; color: #4c1d95; font: 700 13.5px 'Fredoka', 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .u-btn.on, .u-btn.on:hover:not(:disabled) { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  .mini-br { border: 2px solid #7c3aed; border-radius: 16px; overflow: hidden; background: #fff; margin-top: 12px; }
+  .br-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #ede9fe; padding: 8px 10px; }
+  .br-ic { padding: 6px 10px; border-radius: 8px; border: 1px solid #c4b5fd; background: #fff; color: #4c1d95; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .br-ic:hover { background: #7c3aed; color: #fff; }
+  .br-addr { flex: 1 1 200px; padding: 6px 10px; border-radius: 8px; border: 1px solid #c4b5fd; background: #fff; font: 600 13.5px 'Fredoka', sans-serif; color: #0f172a; }
+  .br-body { padding: 14px; font-size: 14.5px; color: #1e293b; min-height: 76px; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #ddd6fe; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #4c1d95; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #c4b5fd; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🧭 ওয়েব ব্রাউজার ও URL-এর গঠন</h2>
+    <div class="coach">
+      <div class="coach-av">🌐</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> ইন্টারনেটকে বলা হয় <strong>তথ্যের মহাসমুদ্র</strong>! আর এই মহাসমুদ্রে ভেসে বেড়িয়ে ওয়েব পেইজ দেখার সফটওয়্যারই হলো <strong>ওয়েব ব্রাউজার</strong> (যেমন Chrome, Firefox, Safari, Opera, Microsoft Edge)। ১৯৯০ সালে টিম বার্নার্স-লি বিশ্বের প্রথম ওয়েব ব্রাউজার <strong>WorldWideWeb</strong> তৈরি করেন!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">নিচের কোনটিকে একটি <strong>পূর্ণাঙ্গ URL (Uniform Resource Locator)</strong> বলা যাবে?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">shikkha.com</button>
+        <button type="button" class="pred-btn" data-ok="0">www.shikkha.com</button>
+        <button type="button" class="pred-btn" data-ok="1">http://www.shikkha.com</button>
+        <button type="button" class="pred-btn" data-ok="0">google search</button>
+      </div>
+      <div class="pred-res" id="predRes3"></div>
+    </div>
+
+    <p><strong>URL (Uniform Resource Locator)-এর ৩টি অংশ:</strong> যেমন <code>http://www.google.com/maps</code>-এ (১) <strong>প্রোটোকলের নাম</strong> = <code>http://</code>, (২) <strong>হোস্টনেইম</strong> = <code>www.google.com</code>, এবং (৩) <strong>ফাইলের অবস্থানসহ নাম</strong> = <code>/maps</code>। মনে রাখবে, পৃথিবীতে এক নামে একটিমাত্র ওয়েবসাইটই থাকে! আর ওয়েব থেকে তথ্য খুঁজে বের করার সফটওয়্যার টুল হলো <strong>সার্চ ইঞ্জিন</strong> (Google, Yahoo, Bing, MSN)।</p>
+  </section>
+
+  <section>
+    <h2>🔬 ইন্টারঅ্যাকটিভ URL বিশ্লেষক ও মিনি-ব্রাউজার ল্যাব</h2>
+    <p>উপরে URL-এর ৩টি অংশ ক্লিক করে বিশ্লেষণ করো, আর নিচের মিনি-ব্রাউজারে <strong>Home, Bookmark, Reload/Refresh ও Search</strong> চালিয়ে ৩টি মিশন জয় করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="urlSvg" viewBox="0 0 680 185" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="185" rx="16" fill="#0f172a"/>
+        <text x="340" y="34" fill="#ddd6fe" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🔎 URL-এর ৩টি অংশ (Uniform Resource Locator)</text>
+
+        <rect id="uBox1" x="34" y="54" width="136" height="52" rx="10" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+        <text x="102" y="86" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">http://</text>
+
+        <rect id="uBox2" x="184" y="54" width="310" height="52" rx="10" fill="#4c1d95" stroke="#a78bfa" stroke-width="2"/>
+        <text x="339" y="86" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">www.google.com</text>
+
+        <rect id="uBox3" x="508" y="54" width="138" height="52" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+        <text x="577" y="86" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">/maps</text>
+
+        <text id="uExp" x="340" y="148" fill="#fde047" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">নিচের ৩টি অংশের বাটনে ক্লিক করে প্রতিটি অংশের কাজ জানো!</text>
+        <g id="urlTrail"></g>
+      </svg>
+    </div>
+
+    <div class="url-parts">
+      <button type="button" class="u-btn" id="btnU1">১. প্রোটোকল (http://)</button>
+      <button type="button" class="u-btn" id="btnU2">২. হোস্টনেইম (www.google.com)</button>
+      <button type="button" class="u-btn" id="btnU3">৩. ফাইলের অবস্থান (/maps)</button>
+    </div>
+
+    <div class="mini-br">
+      <div class="br-bar">
+        <button type="button" class="br-ic" id="brHome">🏠 Home</button>
+        <button type="button" class="br-ic" id="brRef">🔄 Reload</button>
+        <button type="button" class="br-ic" id="brStop">⏹️ Stop</button>
+        <button type="button" class="br-ic" id="brBook">⭐ Bookmark</button>
+        <div class="br-addr" id="brAddr">https://www.bangladesh.gov.bd</div>
+        <button type="button" class="br-ic" id="brSearch">🔍 Search</button>
+      </div>
+      <div class="br-body" id="brBody">
+        <strong>🏠 হোম পেইজ (Home Page):</strong> ব্রাউজারে ওয়েব অ্যাড্রেস টাইপ করার সাথে সাথে যে মূল পেইজটি প্রথমে আসে সেটিই হোম পেইজ! উপরের বাটনগুলো চেপে পরীক্ষা করো।
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: ব্রাউজার ও ওয়েবের পরিভাষা মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ব্রাউজার বনাম সার্চ ইঞ্জিন ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 পরীক্ষায় গুলিয়ে ফেলো না! <strong>ওয়েব ব্রাউজার</strong> = Chrome, Firefox, Safari, Opera, Edge (পেইজ দেখার সফটওয়্যার); আর <strong>সার্চ ইঞ্জিন</strong> = Google, Yahoo, Bing, MSN (ওয়েব থেকে তথ্য খোঁজার টুল)!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔄 Reload/Refresh কমান্ড কোন ধরনের পেইজে সবচেয়ে গুরুত্বপূর্ণ? (চাপো)</div>
+        <div class="flip-a"><strong>ডাইনামিক (Dynamic) ওয়েব পেইজে!</strong> যেসব পেইজের ডেটা অনবরত পরিবর্তন হয় (যেমন লাইভ ক্রিকেট স্কোর বা নিউজ পোর্টাল), সেখানে সর্বশেষ তথ্য দেখতে Reload/Refresh দিতে হয়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">⭐ Bookmark আর Stop বাটনের কাজ কী? (চাপো)</div>
+        <div class="flip-a"><strong>Bookmark</strong> হলো প্রিয় ওয়েব পেইজের সংরক্ষিত তালিকা (এক ক্লিকে যাওয়া যায়); আর <strong>Stop</strong> বাটনে ক্লিক করলে চলমান ওয়েব পেইজের ডেটা ডাউনলোড বন্ধ হয়ে যায়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🏆 বিশ্বের প্রথম ওয়েব ব্রাউজারের নাম ও সাল কী? (চাপো)</div>
+        <div class="flip-a"><strong>১৯৯০ সালে</strong> স্যার টিম বার্নার্স-লি <strong>WorldWideWeb</strong> নামে বিশ্বের প্রথম ওয়েব ব্রাউজার তৈরি করেন।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚠️</div>
+      <div class="coach-txt">
+        <strong>বোর্ডের প্রিয় প্রশ্ন:</strong> শুধু <code>www.shikkha.com</code> বা <code>shikkha.com</code>-কে URL বলা হয় না—প্রোটোকলসহ পূর্ণাঙ্গ ঠিকানা <code>http://www.shikkha.com</code>-কেই URL বলে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — DNS (Domain Name System) কীভাবে নামকে IP-তে বদলায়?</summary>
+      <div class="bridge-body">
+        <p>কম্পিউটার আসলে <code>www.google.com</code> বোঝে না—সে বোঝে সংখ্যার <strong>IP Address</strong> (যেমন <code>142.250.190.78</code>)। তুমি যখন ব্রাউজারে একটি URL লেখো, <strong>DNS (Domain Name System)</strong> ফোনবুকের মতো সেই হোস্টনেইমটিকে IP ঠিকানায় রূপান্তর করে মুহূর্তেই সঠিক সার্ভারে পৌঁছে দেয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ওয়েব ব্রাউজার ও সার্চ ইঞ্জিনের পার্থক্য কী, এবং একটি URL-এর ৩টি অংশ উদাহরণসহ ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পাঠ ৩: ওয়েব ব্রাউজার, URL বিশ্লেষণ ও সার্চ ইঞ্জিন',
+  tag: 'অধ্যায় ৩ · পাঠ ৩',
+  color: '#7c3aed',
+  maxStars: 5,
+  next: { href: 'lesson-04-practice.html', label: 'পাঠ ৪: অনুশীলনী ৩ ও বোর্ড প্রস্তুতি →' }
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes3').textContent = ok
+      ? '🎯 একদম ঠিক! প্রোটোকলসহ পূর্ণাঙ্গ ঠিকানা http://www.shikkha.com হলো প্রকৃত URL!'
+      : '💡 সঠিক উত্তর http://www.shikkha.com! শুধু www.shikkha.com বা shikkha.com-কে পূর্ণাঙ্গ URL বলা হয় না।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const seenU = new Set();
+const seenBr = new Set();
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'u1', text: 'URL-এর সব ৩টি অংশ (প্রোটোকল, হোস্টনেইম, ফাইলের অবস্থান) বিশ্লেষণ করো' },
+  { id: 'u2', text: 'মিনি-ব্রাউজারে Bookmark ও Reload/Refresh চালিয়ে দেখো' },
+  { id: 'u3', text: 'মিনি-ব্রাউজারে Search (সার্চ ইঞ্জিন) পরীক্ষা করো' }
+], 'l3-mission', 'URL বিশ্লেষণ ও মিনি-ব্রাউজার ল্যাব জয় করেছ!');
+
+const urlTrail = document.getElementById('urlTrail');
+function pickU(id, x, txt, btnId) {
+  ['btnU1', 'btnU2', 'btnU3'].forEach(b => document.getElementById(b).classList.toggle('on', b === btnId));
+  document.getElementById('uExp').textContent = txt;
+  if (typeof M !== 'undefined' && M.spark) M.spark(urlTrail, x, 80, '#fde047');
+  seenU.add(id); L.pop();
+  if (seenU.size >= 3) mApi.done('u1');
+}
+document.getElementById('btnU1').addEventListener('click', () => pickU(1, 102, '১. প্রোটোকলের নাম (http://) — ব্রাউজার ও সার্ভারের মধ্যে যোগাযোগের নিয়ম!', 'btnU1'));
+document.getElementById('btnU2').addEventListener('click', () => pickU(2, 339, '২. হোস্টনেইম (www.google.com) — পৃথিবীতে এক নামে একটিমাত্র ওয়েবসাইটই থাকে!', 'btnU2'));
+document.getElementById('btnU3').addEventListener('click', () => pickU(3, 577, '৩. ফাইলের অবস্থানসহ নাম (/maps) — সার্ভারের ভেতরের নির্দিষ্ট পেইজ বা ফোল্ডার!', 'btnU3'));
+
+const brBody = document.getElementById('brBody');
+const brAddr = document.getElementById('brAddr');
+let refCount = 0;
+document.getElementById('brHome').addEventListener('click', () => {
+  brAddr.textContent = 'https://www.bangladesh.gov.bd';
+  brBody.innerHTML = '<strong>🏠 Home Page:</strong> জাতীয় তথ্য বাতায়নের মূল স্টার্ট পেইজ লোড হয়েছে!';
+  L.pop();
+});
+document.getElementById('brRef').addEventListener('click', () => {
+  refCount++;
+  brBody.innerHTML = `<strong>🔄 Reload/Refresh (${L.BN(refCount)} বার):</strong> ডাইনামিক ওয়েব পেইজের সর্বশেষ হালনাগাদ ডেটা পুনরায় লোড হয়েছে!`;
+  seenBr.add('ref'); L.pop();
+  if (seenBr.has('ref') && seenBr.has('book')) mApi.done('u2');
+});
+document.getElementById('brStop').addEventListener('click', () => {
+  brBody.innerHTML = '<strong>⏹️ Stop:</strong> চলমান ওয়েব পেইজটির ডেটা ডাউনলোড তাৎক্ষণিকভাবে বন্ধ করা হয়েছে!';
+  L.pop();
+});
+document.getElementById('brBook').addEventListener('click', () => {
+  brBody.innerHTML = '<strong>⭐ Bookmark সংরক্ষিত!</strong> তোমার প্রিয় ওয়েব পেইজ তালিকায় যুক্ত হয়েছে—পরে এক ক্লিকেই ফিরে আসতে পারবে।';
+  seenBr.add('book'); L.good();
+  if (seenBr.has('ref') && seenBr.has('book')) mApi.done('u2');
+});
+document.getElementById('brSearch').addEventListener('click', () => {
+  brAddr.textContent = 'https://www.google.com/search?q=NCTB+ICT';
+  brBody.innerHTML = '<strong>🔍 Search Engine (Google, Yahoo, Bing, MSN):</strong> ওয়ার্ল্ড ওয়াইড ওয়েব থেকে মুহূর্তেই কাঙ্ক্ষিত শিক্ষামূলক তথ্য খুঁজে দেখানো হলো!';
+  L.good(); mApi.done('u3');
+});
+
+L.match(document.getElementById('matchBox'), [
+  ['URL (Uniform Resource Locator)', 'ওয়েবসাইট বা পেইজের প্রোটোকলসহ পূর্ণাঙ্গ ঠিকানা'],
+  ['Home Page', 'ওয়েবসাইটের মূল বা প্রথম প্রদর্শিত পেইজ'],
+  ['Bookmark', 'পছন্দের ওয়েব পেইজ সংরক্ষণের তালিকা'],
+  ['Reload / Refresh', 'ডাইনামিক পেইজের সর্বশেষ পরিবর্তন দেখতে পুনরায় লোড'],
+  ['সার্চ ইঞ্জিন (Google/Bing)', 'WWW থেকে তথ্য খুঁজে বের করার সফটওয়্যার টুল']
+], 'l3-match', 'ব্রাউজার ও ওয়েবের সব পরিভাষা নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'টিম বার্নার্স-লি কত সালে বিশ্বের প্রথম ওয়েব ব্রাউজার WorldWideWeb তৈরি করেন?', ans: 1990, unit: 'সালে', hint: '১৯৮৯ সালে WWW প্রস্তাবের ঠিক পরের বছর!' },
+  { q: 'একটি পূর্ণাঙ্গ URL-এর প্রধানত কয়টি অংশ থাকে?', ans: 3, unit: 'টি অংশ', hint: 'প্রোটোকল, হোস্টনেইম, ফাইলের অবস্থান!' }
+], 'solve', 'ব্রাউজার ও URL তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'URL-এর পূর্ণরূপ কী?',
+    ['Uniform Resource Locator', 'Universal Radio Link', 'User Record List', 'Unified Router Line'],
+    'URL = Uniform Resource Locator, যা কোনো ওয়েব পেইজের পূর্ণাঙ্গ ঠিকানা নির্দেশ করে।',
+    'Uniform + Resource + ...?'
+  ],
+  [
+    'নিচের কোনটি সার্চ ইঞ্জিন (ওয়েব ব্রাউজার নয়)?',
+    ['Bing ও Yahoo', 'Mozilla Firefox', 'Safari', 'Opera'],
+    'Google, Yahoo, Bing, MSN হলো সার্চ ইঞ্জিন; আর Chrome, Firefox, Safari, Opera হলো ওয়েব ব্রাউজার।',
+    'কোনগুলো দিয়ে তথ্য খোঁজা হয়?'
+  ],
+  [
+    'ডাইনামিক ওয়েব পেইজের সর্বশেষ তথ্য দেখার জন্য কোন কমান্ডটি সবচেয়ে গুরুত্বপূর্ণ?',
+    ['Reload / Refresh', 'Stop', 'Bookmark', 'Shutdown'],
+    'যেসব ডাইনামিক পেইজের ডেটা অনবরত বদলায়, সেখানে নতুন তথ্য দেখতে Reload/Refresh কমান্ড ব্যবহার করা হয়।',
+    'পেইজটি আবার নতুন করে লোড করার বাটন!'
+  ],
+  [
+    '১৯৯০ সালে টিম বার্নার্স-লি তৈরি বিশ্বের প্রথম ওয়েব ব্রাউজারের নাম কী?',
+    ['WorldWideWeb', 'Google Chrome', 'Safari', 'Microsoft Edge'],
+    '১৯৯০ সালে স্যার টিম বার্নার্স-লি WorldWideWeb নামে বিশ্বের প্রথম ওয়েব ব্রাউজার তৈরি করেন।',
+    'WWW-এর পূর্ণনামটিই একসাথে লেখা!'
+  ]
+], 'quiz', 'পাঠ ৩ ব্রাউজার মাস্টার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—ব্রাউজার বনাম সার্চ ইঞ্জিন এবং URL-এর ৩ অংশ বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 দারুণ! এখন কেউ তোমাকে ব্রাউজার আর সার্চ ইঞ্জিনে বিভ্রান্ত করতে পারবে না!';
+  L.win('l3-teach', 'পাঠ ৩ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
