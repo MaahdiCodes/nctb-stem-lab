@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: চাপ (P = F/A), ঘনত্ব (ρ = m/V) ও তরলের চাপ (hρg) — পদার্থবিজ্ঞান অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    border: 1.5px solid #67e8f9; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #164e63; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #67e8f9; background: #fff; color: #155e75;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #cffafe; color: #0e7490; border-color: #0891b2; }
+
+  .sl-box { background: #fff; border: 1.5px solid #a5f3fc; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #155e75; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0891b2; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #67e8f9; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0e7490; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a5f3fc; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">💧</div>
+      <div class="coach-txt">
+        <b>একই বল দিয়ে ধারালো ছুরি দিয়ে সহজেই আম কাটা যায়, কিন্তু ভোঁতা ছুরিতে কাটা যায় না কেন?</b> কারণ ক্ষেত্রফল <span class="m">A</span> যত কম, <b>চাপ <span class="m">P = F / A</span></b> তত বেশি! আর পানির নিচে যত গভীরে যাবে, ওপরের পানির ওজনে <b>তরলের চাপ <span class="m">P = hρg</span></b> তত বাড়তে থাকে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি পাত্রে <b>0.2 m</b> গভীরতায় বিশুদ্ধ পানি (<span class="m">ρ = 1000 kg/m³</span>) রাখা আছে। পাত্রের নিম্নতলে পানির চাপ (<span class="m">P = hρg</span>) কত হবে? (অফিশিয়াল নমুনা ৪!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">196 Pa</button>
+        <button class="pred-btn" data-ok="1">1960 Pa — কারণ 0.2 × 1000 × 9.8 = 1960 Pa!</button>
+        <button class="pred-btn" data-ok="0">980 Pa</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Multi-Liquid Depth Pressure Tank Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: কেরোসিন, পানি ও পারদের গভীরতা চাপ (P = hρg) ট্যাংক</h2>
+    <div id="mission1"></div>
+
+    <div class="sbar" id="liqBar">
+      <button class="sbtn" data-liq="kero">🛢️ কেরোসিন (ρ = 800 kg/m³)</button>
+      <button class="sbtn on" data-liq="water">💧 পানি (ρ = 1000 kg/m³)</button>
+      <button class="sbtn" data-liq="merc">⚗️ পারদ (ρ = 13600 kg/m³)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>গভীরতা h স্লাইডার (0.1 m থেকে 2.0 m):</span><b id="hRead">h = 0.50 m (পৃ. ১৩৬ উদাহরণ!)</b></label>
+      <input id="hSl" type="range" min="0.1" max="2.0" step="0.1" value="0.5">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="prSvg" viewBox="0 0 640 270" width="100%" aria-label="তরলের গভীরতা চাপ ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#ecfeff"/>
+        <g id="prLayer"></g>
+        <g id="prFx"></g>
+      </svg>
+    </div>
+
+    <p id="prNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Density Table, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 চাপ, ঘনত্ব ও তরলের চাপের মূল সূত্র (পৃ. ১২৯–১৩৬)</h2>
+    <div class="card">
+      <p>• <b>চাপ (<span class="m">P = F / A</span>):</b> একক ক্ষেত্রফলের ওপর লম্বভাবে প্রযুক্ত বল। একক <b>প্যাসকেল (<span class="m">Pa = N m⁻²</span>)</b>, মাত্রা <b><span class="m">[ML⁻¹T⁻²]</span></b>।</p>
+      <p>• <b>ঘনত্ব (<span class="m">ρ = m / V</span> — সৃজনশীল ১ক):</b> একক আয়তনের ভর। একক <span class="m">kg m⁻³</span> বা <span class="m">g/cc</span> (মনে রেখো: <b><span class="m">1 g/cc = 1000 kg/m³</span></b>)।</p>
+      <p>• <b>পরিচিত ঘনত্ব (টেবিল ৫.০১, পৃ. ১৩১):</b> বাতাস <span class="m">0.00127</span> · কর্ক <span class="m">0.25</span> · কাঠ <span class="m">0.4–0.5</span> · মানবদেহ <span class="m">0.995</span> · পানি <span class="m">1.00</span> · কাচ <span class="m">2.60</span> · লোহা <span class="m">7.80</span> · পারদ <span class="m">13.6</span> · সোনা <b><span class="m">19.30 g/cc</span></b>!</p>
+      <p>• <b>স্থির তরলের চাপ:</b> <b><span class="m">P = hρg</span></b> — চাপ গভীরতা (<span class="m">h</span>) ও ঘনত্বের (<span class="m">ρ</span>) সমানুপাতিক (পাত্রের আকার বা ক্ষেত্রফলের ওপর নির্ভর করে না!)। পানিতে প্রতি <span class="m">10 m</span> গভীরতায় <span class="m">≈ 1 atm</span> চাপ বাড়ে!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>চাপ ও ঘনত্বের সোনার ছন্দ:</b><br>
+      <i>"<b>ক্ষেত্রফল কমাও</b> — ছুরিতে <b>চাপ বাড়ে (<span class="m">F/A</span>)</b>,<br>
+      <b><span class="m">hρg</span></b> সূত্র বলে — <b>গভীরতা ও ঘনত্বে</b> তরলের চাপ বাড়ে!<br>
+      পারদের ঘনত্ব পানির <b>১৩.৬ গুণ</b> — তাই সমান গভীরতায় <b>পারদের চাপ ১৩.৬ গুণ</b> ছাড়ে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত ২ (পৃ. ১৫৮)</div>
+        <div class="f-q">“সোনার ঘনত্ব 19.3 gm/cc” বলতে কী বোঝায়?</div>
+        <div class="f-a">১ ঘন সেন্টিমিটার (<span class="m">1 cm³</span>) খাঁটি সোনার ভর <b>19.3 গ্রাম</b> (অথবা <span class="m">1 m³</span> সোনার ভর <b>19,300 kg</b>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ১৩৫</div>
+        <div class="f-q">তিমি মাছ সমুদ্রপৃষ্ঠ থেকে 2100 m গভীরে গেলে কত atm চাপ সহ্য করে?</div>
+        <div class="f-a">প্রতি <span class="m">10 m</span> গভীরতায় <span class="m">1 atm</span> চাপ বাড়ে ⇒ <span class="m">2100 / 10 = <b>210 atm</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত ৩ (পৃ. ১৫৮)</div>
+        <div class="f-q">সমান গভীরতায় পানি ও পারদের মধ্যে কোনটিতে চাপ বেশি এবং কেন?</div>
+        <div class="f-a"><b>পারদে ১৩.৬ গুণ বেশি চাপ!</b> কারণ <span class="m">P = hρg</span>-এ <span class="m">h</span> ও <span class="m">g</span> সমান হলেও পারদের ঘনত্ব (<span class="m">13600 kg/m³</span>) পানির (<span class="m">1000 kg/m³</span>) ১৩.৬ গুণ!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Order Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: পদার্থগুলোকে ঘনত্বের ছোটো থেকে বড় ক্রমে সাজাও! (টেবিল ৫.০১)</h2>
+    <div class="coach">
+      <div class="coach-av">🔢</div>
+      <div class="coach-txt">পাঠ্যবইয়ের টেবিল ৫.০১ অনুযায়ী এই ৪টি পদার্থকে সবচেয়ে হালকা (কম ঘনত্ব) থেকে সবচেয়ে ভারী (বেশি ঘনত্ব) ক্রমে সাজাও!</div>
+    </div>
+    <div id="orderBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ পৃ. ১৩৫–১৩৬ ও নমুনা ৪)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ২ ও ৪ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: মারিয়ানা ট্রেঞ্চে ১১০০ atm চাপ ও ডুবোজাহাজ!</summary>
+      <div class="bridge-body">
+        <p>প্রশান্ত মহাসাগরের <b>মারিয়ানা ট্রেঞ্চের</b> গভীরতা প্রায় <b>11 km (11,000 m)</b> — সেখানে পানির চাপ প্রায় <b>1100 atm</b> (প্রতি বর্গ ইঞ্চিতে ৮ টন ওজন)! এজন্য গভীর সমুদ্রের সাবমেরিনগুলো মোটা টাইটানিয়াম গোলক দিয়ে তৈরি করা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সমান <span class="m">50 cm (0.5 m)</span> গভীরতায় কেরোসিন (<span class="m">800 kg/m³</span>), পানি (<span class="m">1000 kg/m³</span>) ও পারদ (<span class="m">13600 kg/m³</span>)—কীভাবে <span class="m">P = hρg</span> দিয়ে প্রমাণ করবে যে পারদের চাপ সবচেয়ে বেশি? নিজের ভাষায় লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: P = hρg সূত্রে h = 0.5 m এবং g = 9.8 m/s² সবার জন্য সমান। তাই চাপ ঘনত্ব ρ-এর সমানুপাতিক। পারদের ঘনত্ব 13600 সবচেয়ে বেশি হওয়ায় পারদের চাপ 66,640 Pa — যা পানির (4900 Pa) ১৩.৬ গুণ..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'চাপ (P = F/A), ঘনত্ব (ρ = m/V) ও তরলের চাপ (hρg)',
+  tag: 'পদার্থবিজ্ঞান ৫ · পাঠ ১',
+  color: '#0891b2',
+  maxStars: 5,
+  next: 'lesson-02-archimedes-pascal-hydraulics.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg1');
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> <span class="m">P = hρg = 0.2 × 1000 × 9.8 = <b>1960 Pa</b></span> (নমুনা ৪-এর সঠিক উত্তর ঘ)!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>গুণ করে দেখো!</b> <span class="m">0.2 × 1000 = 200</span>, তারপর <span class="m">200 × 9.8 = <b>1960 Pa</b></span>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission1'), [
+  { id: 'merc', text: '“পারদ (ρ = 13600 kg/m³)” নির্বাচন করে 0.5 m গভীরতায় 66,640 Pa চাপ দেখো' },
+  { id: 'kero', text: '“কেরোসিন (ρ = 800 kg/m³)” নির্বাচন করে পানির চেয়ে কম চাপ যাচাই করো' },
+  { id: 'deep', text: 'গভীরতা স্লাইডার 1.5 m বা তার বেশি নিয়ে চাপের রৈখিক বৃদ্ধি দেখো' }
+], 'l1-mission', 'তরলের চাপ ও ঘনত্ব ল্যাব জয় করেছ!');
+
+const prLayer = document.getElementById('prLayer');
+const prNote = document.getElementById('prNote');
+
+const LIQS = {
+  kero:  { name: 'কেরোসিন', rho: 800,   fill: '#fef08a', stroke: '#ca8a04', txt: '#854d0e' },
+  water: { name: 'পানি',    rho: 1000,  fill: '#bae6fd', stroke: '#0284c7', txt: '#0c4a6e' },
+  merc:  { name: 'পারদ',    rho: 13600, fill: '#cbd5e1', stroke: '#475569', txt: '#1e293b' }
+};
+let liqKey = 'water';
+let depthM = 0.5;
+
+function renderPr() {
+  prLayer.innerHTML = '';
+  const lq = LIQS[liqKey];
+  const pPa = depthM * lq.rho * 9.8;
+  const pAtm = pPa / 101325;
+  document.getElementById('hRead').textContent = `h = ${depthM.toFixed(1)} m · P = ${pPa.toFixed(0)} Pa`;
+
+  // Tank on left
+  const tx = 48, ty = 34, tw = 160, th = 206;
+  prLayer.appendChild(el('rect', { x: tx, y: ty, width: tw, height: th, rx: 10, fill: '#fff', stroke: '#334155', 'stroke-width': 2.5 }));
+  prLayer.appendChild(el('rect', { x: tx + 3, y: ty + 20, width: tw - 6, height: th - 23, rx: 7, fill: lq.fill }));
+
+  // Sensor probe inside tank at depthM (mapped from 0..2.0 m to ty+28 .. ty+th-14)
+  const py = ty + 24 + (depthM / 2.0) * (th - 42);
+  prLayer.appendChild(el('line', { x1: tx + tw / 2, y1: ty + 20, x2: tx + tw / 2, y2: py, stroke: '#dc2626', 'stroke-width': 2.4, 'stroke-dasharray': '4 3' }));
+  prLayer.appendChild(el('circle', { cx: tx + tw / 2, cy: py, r: 9, fill: '#dc2626', stroke: '#fff', 'stroke-width': 2 }));
+  prLayer.appendChild(el('text', { x: tx + tw / 2 + 14, y: py + 4, fill: '#b91c1c', 'font-size': 12, 'font-weight': 700 }, `h = ${depthM.toFixed(1)}m`));
+
+  // Spurting water jet on right side of tank proportional to depth
+  const jetLen = 20 + Math.min(82, (depthM / 2.0) * 82);
+  prLayer.appendChild(el('path', {
+    d: `M ${tx + tw} ${py} Q ${tx + tw + jetLen * 0.6} ${py + 4} ${tx + tw + jetLen} ${ty + th}`,
+    fill: 'none', stroke: lq.stroke, 'stroke-width': 3.5, 'stroke-linecap': 'round'
+  }));
+
+  // Right metrics card
+  prLayer.appendChild(el('rect', { x: 312, y: 26, width: 300, height: 218, rx: 16, fill: '#fff', stroke: lq.stroke, 'stroke-width': 2 }));
+  prLayer.appendChild(el('text', { x: 462, y: 54, 'text-anchor': 'middle', fill: lq.txt, 'font-size': 15.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    `${lq.name} (ρ = ${lq.rho} kg/m³)`));
+  prLayer.appendChild(el('text', { x: 332, y: 88, fill: '#334155', 'font-size': 13.5, 'font-weight': 700 }, `সূত্র: P = h × ρ × g`));
+  prLayer.appendChild(el('text', { x: 332, y: 114, fill: '#334155', 'font-size': 13, 'font-weight': 700 }, `= ${depthM.toFixed(1)} × ${lq.rho} × 9.8`));
+  prLayer.appendChild(el('text', { x: 462, y: 158, 'text-anchor': 'middle', fill: '#0e7490', 'font-size': 24, 'font-weight': 700 }, `${pPa.toFixed(0)} Pa`));
+  prLayer.appendChild(el('text', { x: 462, y: 184, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 13, 'font-weight': 700 }, `= ${(pPa / 1000).toFixed(2)} kPa  (≈ ${pAtm.toFixed(2)} atm)`));
+  prLayer.appendChild(el('text', { x: 462, y: 218, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    'গভীরতা যত বেশি, ছিদ্র দিয়ে তরল তত জোরে ছোটে!'));
+
+  prNote.innerHTML = `💧 <b>${lq.name}:</b> <span class="m">${depthM.toFixed(1)} m</span> গভীরতায় চাপ = <b><span class="m">${pPa.toFixed(0)} Pa</span></b> (${(pPa/1000).toFixed(2)} kPa)!`;
+}
+
+document.querySelectorAll('#liqBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#liqBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    liqKey = b.dataset.liq;
+    if (liqKey === 'merc') mCtrl.done('merc');
+    if (liqKey === 'kero') mCtrl.done('kero');
+    L.pop();
+    renderPr();
+  });
+});
+
+document.getElementById('hSl').addEventListener('input', (e) => {
+  depthM = Number(e.target.value);
+  if (depthM >= 1.5) mCtrl.done('deep');
+  renderPr();
+});
+
+renderPr();
+
+/* Order Mini-Game */
+L.order(document.getElementById('orderBox'), [
+  'কর্ক (সবচেয়ে হালকা · ρ = 0.25 g/cc)',
+  'বিশুদ্ধ পানি (ρ = 1.00 g/cc = 1000 kg/m³)',
+  'লোহা (ρ = 7.80 g/cc)',
+  'পারদ (সবচেয়ে ভারী এই ৪টির মধ্যে · ρ = 13.6 g/cc)'
+], 'l1-order', 'ঘনত্বের ছোটো থেকে বড় ক্রম নিখুঁতভাবে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(নমুনা ৪, পৃ. ১৫৬) 0.2 m গভীরতায় পানির (ρ = 1000 kg/m³) চাপ কত Pa? (g = 9.8 m/s²)',
+    ans: 1960,
+    hint: 'P = hρg = 0.2 × 1000 × 9.8 = 1960 Pa।'
+  },
+  {
+    q: '(উদাহরণ পৃ. ১৩৬) কেরোসিনে (ρ = 800 kg/m³) 50 cm (0.5 m) গভীরতায় চাপ কত Pa?',
+    ans: 3920,
+    hint: 'P = 0.5 × 800 × 9.8 = 3920 Pa।'
+  },
+  {
+    q: '(উদাহরণ পৃ. ১৩৫) তিমি মাছ সমুদ্রের 2100 m গভীরে গেলে কত atm চাপ সহ্য করতে পারে? (প্রতি 10 m-এ 1 atm)',
+    ans: 210,
+    hint: '2100 / 10 = 210 atm।'
+  },
+  {
+    q: '500 N বল 0.25 m² ক্ষেত্রফলের ওপর লম্বভাবে ক্রিয়া করলে চাপ কত Pa?',
+    ans: 2000,
+    hint: 'P = F / A = 500 / 0.25 = 2000 Pa।'
+  }
+], 'solve', 'চাপ ও ঘনত্বের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ১৫৫) তরলের চাপের পরিমাণ কী হবে?',
+    ['গভীরতার সমানুপাতিক', 'ক্ষেত্রফলের সমানুপাতিক', 'ঘনত্বের ব্যস্তানুপাতিক', 'অভিকর্ষজ ত্বরণের সমান'],
+    'P = hρg ⇒ নির্দিষ্ট তরলে চাপ গভীরতা h-এর সমানুপাতিক!',
+    'P = hρg সূত্রে h কোথায় আছে?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ১৫৬) 0.2 m উচ্চতার পানির পাত্রের নিম্নতলে চাপ কত?',
+    ['1960 Pa', '98 Pa', '980 Pa', '196 Pa'],
+    'P = 0.2 × 1000 × 9.8 = 1960 Pa।',
+    '0.2 × 1000 × 9.8 গুণ করো!'
+  ],
+  [
+    'মানবদেহের গড় ঘনত্ব কত g/cc (টেবিল ৫.০১, পৃ. ১৩১)?',
+    ['0.995 g/cc (পানির প্রায় সমান!)', '7.80 g/cc', '13.6 g/cc', '0.25 g/cc'],
+    'মানবদেহের ঘনত্ব 0.995 g/cc — পানির (1.00) চেয়ে সামান্য কম, তাই ফুসফুসে বাতাস ভরে মানুষ ভাসতে পারে!',
+    'মানুষ সাঁতার কাটতে পারে কারণ ঘনত্ব পানির (1.00) খুব কাছাকাছি!'
+  ],
+  [
+    'ঘনত্বের মাত্রা সমীকরণ কোনটি? (পৃ. ১৩১)',
+    ['[ML⁻³]', '[ML⁻¹T⁻²]', '[MLT⁻²]', '[ML³]'],
+    'ঘনত্ব = ভর / আয়তন = M / L³ = [ML⁻³]।',
+    'ভর M-কে আয়তন L³ দিয়ে ভাগ করো!'
+  ]
+], 'quiz', 'পাঠ ১-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — ঘনত্ব ১৩.৬ গুণ হওয়ার কথা উল্লেখ করো!';
+    return;
+  }
+  L.win('l1-teach', 'চমৎকার ব্যাখ্যা! চাপ, ঘনত্ব ও hρg-এর সম্পর্ক দারুণভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

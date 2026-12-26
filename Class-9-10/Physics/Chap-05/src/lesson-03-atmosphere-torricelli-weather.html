@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: বায়ুমণ্ডলীয় চাপ, টরিসেলির পরীক্ষা ও আবহাওয়া — পদার্থবিজ্ঞান অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    border: 1.5px solid #67e8f9; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #164e63; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #67e8f9; background: #fff; color: #155e75;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #cffafe; color: #0e7490; border-color: #0891b2; }
+
+  .sl-box { background: #fff; border: 1.5px solid #a5f3fc; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #155e75; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0891b2; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #67e8f9; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0e7490; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a5f3fc; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🌡️</div>
+      <div class="coach-txt">
+        <b>একটি ১০.৫ মিটার লম্বা স্ট্র দিয়ে তুমি কি কোল্ড ড্রিংকস চুমুক দিয়ে টেনে তুলতে পারবে?</b> যতই জোরে চুমুক দাও, পানি ঠিক <b>10.34 m</b> উঠেই থেমে যাবে! কারণ বায়ুমণ্ডলের চাপ (<b>1 atm</b>) এর চেয়ে বেশি উচ্চতার পানির স্তম্ভ ধরে রাখতে পারে না—আর পারদে সেটি মাত্র <b>76 cm</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>আবহাওয়া অফিসে ব্যারোমিটারে পারদের উচ্চতা <b>হঠাৎ করে কমে গেলে</b> তা কোন আবহাওয়ার পূর্বাভাস দেয়? (পৃ. ১৪৭!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">শুষ্ক ও ঝলমলে রোদ</button>
+        <button class="pred-btn" data-ok="1">বাতাসে জলীয় বাষ্প বেড়েছে ও নিম্নচাপ তৈরি হয়েছে ⇒ ঝড়-বৃষ্টি আসছে!</button>
+        <button class="pred-btn" data-ok="0">তীব্র তুষারপাত ও উচ্চচাপ</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Torricelli Barometer & Altitude/Weather Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: টরিসেলির ব্যারোমিটার, উচ্চতা (এভারেস্ট) ও আবহাওয়া সিমুলেটর</h2>
+    <div id="mission3"></div>
+
+    <div class="sbar" id="wxBar">
+      <button class="sbtn on" data-w="sunny">☀️ শুষ্ক রোদ (সমুদ্রপৃষ্ঠ · 76 cm Hg)</button>
+      <button class="sbtn" data-w="rain">🌧️ জলীয় বাষ্প ও বৃষ্টি (চাপ কমছে · 74 cm Hg)</button>
+      <button class="sbtn" data-w="storm">🌪️ নিম্নচাপ / ঘূর্ণিঝড় (71 cm Hg)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>সমুদ্রপৃষ্ঠ থেকে উচ্চতা বাড়াও (0 km থেকে এভারেস্ট 8.85 km):</span><b id="altRead">উচ্চতা 0.0 km (সমুদ্রপৃষ্ঠ · 100% চাপ)</b></label>
+      <input id="altSl" type="range" min="0" max="9" step="0.5" value="0">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="baroSvg" viewBox="0 0 640 270" width="100%" aria-label="টরিসেলির ব্যারোমিটার ও উচ্চতা চাপ ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#ecfeff"/>
+        <g id="baroLayer"></g>
+        <g id="baroFx"></g>
+      </svg>
+    </div>
+
+    <p id="baroNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Atmosphere, Torricelli & Weather Physics, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 বায়ুমণ্ডলীয় চাপ, টরিসেলির পরীক্ষা ও আবহাওয়া (পৃ. ১৪২–১৪৭)</h2>
+    <div class="card">
+      <p>• <b>বায়ুমণ্ডলীয় চাপ (<span class="m">1 atm</span>):</b> সমুদ্রপৃষ্ঠে প্রতি <span class="m">1 m²</span> ক্ষেত্রফলের ওপর বায়ুমণ্ডল প্রায় <span class="m">10⁵ N</span> বল প্রয়োগ করে: <b><span class="m">1 atm ≈ 1.013 × 10⁵ Pa</span></b>। বায়ুচাপ চারদিক থেকেই সমানভাবে কাজ করে (গরম পানির বোতল ঠান্ডা করলে চারদিক থেকে দুমড়ে যায়, চিত্র ৫.০৮!)।</p>
+      <p>• <b>টরিসেলির ব্যারোমিটার:</b> পারদপূর্ণ ১ মিটার কাচনল উল্টো করলে পারদ ঠিক <b><span class="m">76 cm (0.76 m)</span></b> উচ্চতায় দাঁড়ায় (<span class="m">0.76 × 13600 × 9.8 = 1.013 × 10⁵ Pa</span>)। পানির ক্ষেত্রে এই উচ্চতা <span class="m">0.76 × 13.6 = <b>10.34 m</b></span> এবং কেরোসিনে <b><span class="m">12.92 m</span></b> (পৃ. ১৩৬)!</p>
+      <p>• <b>উচ্চতার প্রভাব (উদাহরণ পৃ. ১৪৫):</b> ওপরে উঠলে বায়ুর স্তর কমে যাওয়ায় চাপ কমে—<b>এভারেস্টের চূড়ায় (8.85 km)</b> বায়ুচাপ ও অক্সিজেন সমুদ্রপৃষ্ঠের মাত্র <b>35% (~এক-তৃতীয়াংশ)</b>!</p>
+      <p>• <b>জলীয় বাষ্পে চাপ কমে কেন? (পৃ. ১৪৭):</b> পানির অণুর আণবিক ভর <b><span class="m">18</span></b>, যা নাইট্রোজেন (<span class="m">28</span>) ও অক্সিজেন (<span class="m">32</span>)-এর চেয়ে অনেক হালকা! তাই বাতাসে জলীয় বাষ্প বাড়লে বাতাসের ঘনত্ব ও চাপ কমে যায় ⇒ ঝড়-বৃষ্টি হয়!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>টরিসেলি ও আবহাওয়া মন্ত্র:</b><br>
+      <i>"<b>৭৬ সেমি পারদ</b> আর <b>১০.৩৪ মিটার পানি</b> — দুটোই <b>১ atm</b> জানি!<br>
+      <b>জলীয় বাষ্প (18)</b> হালকা, বাতাস (28/32) ভারী — তাই <b>আর্দ্র বাতাসে চাপ কমে</b> ঝড় আনে ভারী!<br>
+      পাহাড়ে উঠলে <b>চাপ কমে</b>, এভারেস্টে অক্সিজেন <b>৩ ভাগের ১ ভাগ</b> মানি!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত ১ (পৃ. ১৫৮)</div>
+        <div class="f-q">টরিসেলির শূন্যস্থান কি প্রকৃতপক্ষে সম্পূর্ণ শূন্য?</div>
+        <div class="f-a"><b>না!</b> পারদস্তম্ভের ওপরের ফাঁকা অংশটিকে “টরিসেলির শূন্যস্থান” বলা হলেও সেখানে অতি সামান্য পরিমাণ <b>পারদ বাষ্প</b> থাকে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১৪৩</div>
+        <div class="f-q">একটি টিনের কৌটা থেকে বাতাস বের করলে কৌটাটি চারদিক থেকে দুমড়ে যায় কেন?</div>
+        <div class="f-a">ভেতরের চাপ শূন্য হয়ে যাওয়ায় বাইরের বায়ুমণ্ডলীয় চাপ শুধু উপর থেকে নয়, <b>চারদিক থেকেই সমানভাবে</b> কৌটাটিকে চেপে দুমড়ে দেয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · ব্যারোমিটার</div>
+        <div class="f-q">ব্যারোমিটারে পানির বদলে পারদ ব্যবহার করা হয় কেন?</div>
+        <div class="f-a">পানির ঘনত্ব কম হওয়ায় <span class="m">10.34 m</span> (৩ তলা সমান!) লম্বা নল লাগত! পারদের ঘনত্ব ১৩.৬ গুণ বেশি হওয়ায় মাত্র <b>76 cm</b> ছোটো নলেই বায়ুচাপ মাপা যায়!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: যন্ত্র ও ঘটনার সাথে সঠিক তথ্য মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">বায়ুমণ্ডলীয় চাপ ও টরিসেলির পরীক্ষার ৫টি গুরুত্বপূর্ণ জোড়া মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (টরিসেলি ও বায়ুমণ্ডলীয় চাপ গণনা)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ১ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: উড়োজাহাজের কেবিন প্রেশার ও সমুদ্র-উচ্চতা অল্টিমিটার!</summary>
+      <div class="bridge-body">
+        <p>যাত্রীবাহী বিমান যখন <span class="m">10 km</span> উচ্চতায় ওড়ে, বাইরের চাপ ও অক্সিজেন এভারেস্টের চেয়েও কম! তাই কেবিনের ভেতর কৃত্রিমভাবে চাপ বাড়িয়ে রাখা হয়। আর বিমানের <b>অল্টিমিটার (Altimeter)</b> আসলে একটি ব্যারোমিটার, যা বাইরের বায়ুচাপ মেপে বিমানের উচ্চতা হিসাব করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বাতাসে জলীয় বাষ্পের পরিমাণ বেড়ে গেলে বায়ুমণ্ডলীয় চাপ কমে যায় কেন? পানির (<span class="m">18</span>), নাইট্রোজেনের (<span class="m">28</span>) ও অক্সিজেনের (<span class="m">32</span>) আণবিক ভর তুলনা করে বন্ধুকে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: শুষ্ক বাতাসের প্রধান উপাদান নাইট্রোজেন (আণবিক ভর 28) ও অক্সিজেন (32), কিন্তু জলীয় বাষ্প বা পানির আণবিক ভর মাত্র 18। তাই বাতাসে জলীয় বাষ্প ঢুকলে ভারী অণু সরে হালকা অণু বসে—ফলে বাতাসের ঘনত্ব ও চাপ কমে যায়..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'বায়ুমণ্ডলীয় চাপ, টরিসেলির পরীক্ষা ও আবহাওয়া',
+  tag: 'পদার্থবিজ্ঞান ৫ · পাঠ ৩',
+  color: '#0891b2',
+  maxStars: 5,
+  next: 'lesson-04-elasticity-hooke-plasma.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg3');
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> চাপ হঠাৎ কমে যাওয়া মানে এলাকায় নিম্নচাপ সৃষ্টি হয়েছে—আশপাশের উচ্চচাপ অঞ্চল থেকে দ্রুত বাতাস ছুটে এসে <b>ঝড়-বৃষ্টি</b> ঘটাবে!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>পৃ. ১৪৭ মনে করো!</b> উচ্চচাপ মানে শুষ্ক ও ভালো আবহাওয়া; আর চাপ হঠাৎ কমে যাওয়া মানে <b>ঝড়-বৃষ্টির সংকেত</b>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission3'), [
+  { id: 'storm', text: '“নিম্নচাপ / ঘূর্ণিঝড়” বোতামে ক্লিক করে পারদ স্তম্ভ 71 cm-এ নেমে যেতে দেখো' },
+  { id: 'ever',  text: 'উচ্চতা স্লাইডার 8.5–9.0 km (এভারেস্ট চূড়া) পর্যন্ত নিয়ে ~35% চাপ যাচাই করো' },
+  { id: 'sea',   text: 'আবার সমুদ্রপৃষ্ঠে (0 km) শুষ্ক রোদে ফিরে 76 cm Hg (= 10.34 m পানি) দেখো' }
+], 'l3-mission', 'টরিসেলি ব্যারোমিটার ও আবহাওয়া ল্যাব জয় করেছ!');
+
+const baroLayer = document.getElementById('baroLayer');
+const baroNote = document.getElementById('baroNote');
+
+const WX = {
+  sunny: { name: '☀️ শুষ্ক ও পরিষ্কার আবহাওয়া', baseCm: 76.0, col: '#16a34a' },
+  rain:  { name: '🌧️ আর্দ্র বাতাস (বৃষ্টির সম্ভাবনা)', baseCm: 74.0, col: '#0284c7' },
+  storm: { name: '🌪️ গভীর নিম্নচাপ (ঝড়ের সতর্কতা!)', baseCm: 71.0, col: '#dc2626' }
+};
+let wxKey = 'sunny';
+let altKm = 0;
+
+function renderBaro() {
+  baroLayer.innerHTML = '';
+  const wx = WX[wxKey];
+  // Exponential pressure drop with altitude: at 8.85 km, factor ≈ 0.35 (exp(-8.85 / 8.43) = 0.35)
+  const altFactor = Math.exp(-altKm / 8.43);
+  const hgCm = wx.baseCm * altFactor;
+  const waterM = (hgCm / 100) * 13.6;
+  const pct = (hgCm / 76.0) * 100;
+  const pKpa = (hgCm / 100) * 13600 * 9.8 / 1000;
+
+  document.getElementById('altRead').textContent = `উচ্চতা ${altKm.toFixed(1)} km · পারদ ${hgCm.toFixed(1)} cm Hg (${pct.toFixed(0)}% চাপ)`;
+
+  // Left: Torricelli Tube & Mercury Dish
+  baroLayer.appendChild(el('rect', { x: 64, y: 204, width: 144, height: 42, rx: 8, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 2.2 }));
+  // Glass inverted tube
+  baroLayer.appendChild(el('rect', { x: 118, y: 26, width: 36, height: 196, rx: 12, fill: '#0f172a', stroke: '#334155', 'stroke-width': 2.2 }));
+  // Mercury column inside tube (max height 174 px for 80 cm)
+  const colH = Math.max(12, (hgCm / 80) * 172);
+  const colY = 204 - colH;
+  baroLayer.appendChild(el('rect', { x: 121, y: colY, width: 30, height: colH + 14, fill: '#cbd5e1' }));
+  // Torricelli vacuum label
+  baroLayer.appendChild(el('text', { x: 136, y: Math.min(colY - 6, 48), 'text-anchor': 'middle', fill: '#94a3b8', 'font-size': 9.5, 'font-weight': 700 }, 'শূন্যস্থান'));
+  baroLayer.appendChild(el('text', { x: 170, y: colY + 6, fill: '#0e7490', 'font-size': 13, 'font-weight': 700 }, `← ${hgCm.toFixed(1)} cm`));
+  baroLayer.appendChild(el('text', { x: 136, y: 262, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'টরিসেলির পারদ ব্যারোমিটার'));
+
+  // Right: Telemetry & Weather / Everest panel
+  baroLayer.appendChild(el('rect', { x: 262, y: 24, width: 350, height: 222, rx: 16, fill: '#fff', stroke: wx.col, 'stroke-width': 2 }));
+  baroLayer.appendChild(el('text', { x: 437, y: 54, 'text-anchor': 'middle', fill: wx.col, 'font-size': 15, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    altKm >= 8 ? '🏔️ মাউন্ট এভারেস্টের চূড়া (~8.85 km)!' : wx.name));
+
+  baroLayer.appendChild(el('text', { x: 282, y: 92, fill: '#0f172a', 'font-size': 14.5, 'font-weight': 700 }, `পারদ স্তম্ভের উচ্চতা = ${hgCm.toFixed(1)} cm Hg`));
+  baroLayer.appendChild(el('text', { x: 282, y: 120, fill: '#0284c7', 'font-size': 14, 'font-weight': 700 }, `সমতুল্য পানির স্তম্ভ = ${waterM.toFixed(2)} m`));
+  baroLayer.appendChild(el('text', { x: 282, y: 148, fill: '#334155', 'font-size': 14, 'font-weight': 700 }, `চাপ = ${pKpa.toFixed(1)} kPa (${pct.toFixed(0)}% of 1 atm)`));
+
+  // Oxygen / Pressure bar
+  baroLayer.appendChild(el('rect', { x: 282, y: 170, width: 310, height: 22, rx: 11, fill: '#f1f5f9' }));
+  baroLayer.appendChild(el('rect', { x: 282, y: 170, width: Math.max(12, (pct / 100) * 310), height: 22, rx: 11, fill: altKm >= 6 ? '#dc2626' : wx.col }));
+  baroLayer.appendChild(el('text', { x: 437, y: 218, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    altKm >= 7 ? 'অক্সিজেন মাত্র ~১/৩ ভাগ — পর্বতারোহীদের অক্সিজেন সিলিন্ডার লাগে!' : '১ atm = 76 cm পারদ = 10.34 m পানি ≈ 101.3 kPa'));
+
+  baroNote.innerHTML = `🌡️ <b>ব্যারোমিটার পাঠ:</b> উচ্চতা <span class="m">${altKm.toFixed(1)} km</span>-এ পারদ স্তম্ভ <b><span class="m">${hgCm.toFixed(1)} cm</span></b> (= <span class="m">${waterM.toFixed(2)} m</span> পানি, <span class="m">${pKpa.toFixed(1)} kPa</span>)!`;
+}
+
+document.querySelectorAll('#wxBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#wxBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    wxKey = b.dataset.w;
+    if (wxKey === 'storm') mCtrl.done('storm');
+    if (wxKey === 'sunny' && altKm === 0) mCtrl.done('sea');
+    L.pop();
+    renderBaro();
+  });
+});
+
+document.getElementById('altSl').addEventListener('input', (e) => {
+  altKm = Number(e.target.value);
+  if (altKm >= 8.5) mCtrl.done('ever');
+  if (altKm === 0 && wxKey === 'sunny') mCtrl.done('sea');
+  renderBaro();
+});
+
+renderBaro();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['বায়ুচাপ পরিমাপের যন্ত্র (নমুনা ১)', 'ব্যারোমিটার'],
+  ['1 atm সমতুল্য পারদ স্তম্ভ', '76 cm Hg (0.76 m)'],
+  ['1 atm সমতুল্য পানির স্তম্ভ', '10.34 m পানি'],
+  ['এভারেস্টের চূড়ায় বায়ুচাপ ও অক্সিজেন', 'সমুদ্রপৃষ্ঠের মাত্র ~35% (প্রায় ⅓ ভাগ)'],
+  ['ব্যারোমিটারের পারদ দ্রুত নেমে গেলে', 'নিম্নচাপ ও ঝড়-বৃষ্টির পূর্বাভাস']
+], 'l3-match', 'বায়ুমণ্ডলীয় চাপ ও টরিসেলির ৫টি তথ্য নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'সমুদ্রপৃষ্ঠে 1 atm বায়ুমণ্ডলীয় চাপ কত সেন্টিমিটার (cm) পারদ স্তম্ভের চাপের সমান?',
+    ans: 76,
+    hint: 'টরিসেলির পরীক্ষায় পারদ স্তম্ভের উচ্চতা = 76 cm!'
+  },
+  {
+    q: '(উদাহরণ পৃ. ১৩৬) পারদের ঘনত্ব পানির 13.6 গুণ হলে, 76 cm পারদের সমান চাপ দিতে পানির উচ্চতা কত মিটার (m) হবে? (২ দশমিক স্থান)',
+    ans: 10.34, tol: 0.05,
+    hint: '0.76 m × 13.6 = 10.336 m ≈ 10.34 m!'
+  },
+  {
+    q: '(উদাহরণ পৃ. ১৩৬) কেরোসিনের ঘনত্ব পানির 0.8 গুণ হলে 1 atm চাপ দিতে কেরোসিনের গভীরতা কত মিটার (m)? (২ দশমিক স্থান)',
+    ans: 12.92, tol: 0.1,
+    hint: '10.34 / 0.8 = 10.34 × 1.25 = 12.92 m!'
+  },
+  {
+    q: 'পানির অণুর (H₂O) আণবিক ভর কত? (পৃ. ১৪৭)',
+    ans: 18,
+    hint: '16 + 1 + 1 = 18 (যা নাইট্রোজেন 28 ও অক্সিজেন 32-এর চেয়ে কম)!'
+  }
+], 'solve', 'টরিসেলি ও বায়ুমণ্ডলীয় চাপের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ১৫৫) বায়ুচাপ পরিমাপের যন্ত্রের নাম কী?',
+    ['ব্যারোমিটার', 'থার্মোমিটার', 'ম্যানোমিটার', 'সিসমোমিটার'],
+    'বায়ুমণ্ডলীয় চাপ মাপার যন্ত্রের নাম ব্যারোমিটার (Barometer)!',
+    'টরিসেলির পারদস্তম্ভ যন্ত্রটির নাম কী?'
+  ],
+  [
+    'বাতাসে জলীয় বাষ্পের পরিমাণ বেড়ে গেলে বায়ুর চাপের কী পরিবর্তন ঘটে? (পৃ. ১৪৭)',
+    ['চাপ কমে যায়', 'চাপ বেড়ে যায়', 'চাপ অপরিবর্তিত থাকে', 'চাপ দ্বিগুণ হয়'],
+    'জলীয় বাষ্পের অণু (ভর 18) N₂ (28) ও O₂ (32)-এর চেয়ে হালকা হওয়ায় বাতাসের ঘনত্ব ও চাপ কমে যায়!',
+    'হালকা জলীয় বাষ্প ভারী নাইট্রোজেন-অক্সিজেনকে সরিয়ে বসলে ঘনত্ব বাড়ে নাকি কমে?'
+  ],
+  [
+    'টরিসেলির ব্যারোমিটারের নলের ওপরের “শূন্যস্থানে” আসলে কী থাকে? (সংক্ষিপ্ত ১)',
+    ['অতি সামান্য পারদ বাষ্প', 'বিশুদ্ধ অক্সিজেন', 'জলীয় বাষ্প', 'নাইট্রোজেন গ্যাস'],
+    'নিচের পারদ থেকে সামান্য বাষ্পীভবন হওয়ায় সেখানে অতি সামান্য পারদ বাষ্প থাকে—তাই এটি পরম শূন্য নয়!',
+    'নলের ভেতর যে তরলটি আছে তারই সামান্য বাষ্প থাকে!'
+  ],
+  [
+    'মাউন্ট এভারেস্টের চূড়ায় (8.85 km) বায়ুর চাপ সমুদ্রপৃষ্ঠের প্রায় কত শতাংশ? (পৃ. ১৪৫)',
+    ['প্রায় 35%', '100%', '85%', '5%'],
+    'এভারেস্টের চূড়ায় বায়ুচাপ ও অক্সিজেন সমুদ্রপৃষ্ঠের মাত্র 35% (প্রায় এক-তৃতীয়াংশ)!',
+    'পৃ. ১৪৫-এর উদাহরণ মনে করো: প্রায় এক-তৃতীয়াংশ!'
+  ]
+], 'quiz', 'পাঠ ৩-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — ১৮, ২৮ ও ৩২ আণবিক ভরের তুলনা দাও!';
+    return;
+  }
+  L.win('l3-teach', 'দারুণ ব্যাখ্যা! বায়ুমণ্ডলীয় চাপ ও আবহাওয়ার বিজ্ঞান সুন্দরভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

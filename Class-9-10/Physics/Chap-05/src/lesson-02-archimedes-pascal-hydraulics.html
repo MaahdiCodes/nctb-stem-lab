@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: আর্কিমিডিসের প্লবতা ও প্যাসকেলের হাইড্রোলিক প্রেস — পদার্থবিজ্ঞান অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    border: 1.5px solid #67e8f9; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #164e63; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #67e8f9; background: #fff; color: #155e75;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #cffafe; color: #0e7490; border-color: #0891b2; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #a5f3fc; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #155e75; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0891b2; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #67e8f9; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0e7490; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a5f3fc; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🚢</div>
+      <div class="coach-txt">
+        <b>ছোটো একটা লোহার পেরেক পানিতে টুপ করে ডুবে যায়, অথচ হাজার টন লোহার জাহাজ সমুদ্রে ভেসে থাকে কীভাবে?</b> আর গ্যারেজে এক আঙুলের চাপে পুরো গাড়ি শূন্যে উঠে যায় কীভাবে? উত্তর লুকিয়ে আছে <b>আর্কিমিডিসের প্লবতা</b> আর <b>প্যাসকেলের হাইড্রোলিক সূত্রে</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>প্যাসকেলের হাইড্রোলিক প্রেসে বড় পিস্টনের ক্ষেত্রফল (<span class="m">A₂</span>) ছোটো পিস্টনের (<span class="m">A₁</span>) <b>100 গুণ</b>। ছোটো পিস্টনে <b>100 N</b> বল প্রয়োগ করলে বড় পিস্টনে বল <b>10,000 N</b> (100 গুণ!) পাওয়া যায়। এতে কি <b>শক্তি (কাজ)</b>-ও 100 গুণ বেড়ে যায়? (পৃ. ১৪১!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">হ্যাঁ — শক্তিও ১০০ গুণ বেড়ে যায়!</button>
+        <button class="pred-btn" data-ok="1">না! বল ১০০ গুণ বাড়লেও বড় পিস্টন ১০০ ভাগের ১ ভাগ সরে, তাই মোট কাজ (F₁l₁ = F₂l₂) সমান থাকে!</button>
+        <button class="pred-btn" data-ok="0">শক্তি শূন্য হয়ে যায়</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Archimedes Buoyancy Tank & Pascal Hydraulic Lift Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: আর্কিমিডিসের ভাসা-ডোবা ট্যাংক ও প্যাসকেলের হাইড্রোলিক লিফট</h2>
+    <div id="mission2"></div>
+
+    <div class="sbar" id="tabBar">
+      <button class="sbtn on" data-t="arch">🚢 আর্কিমিডিসের ভাসা-ডোবা ট্যাংক (পৃ. ১৩৯)</button>
+      <button class="sbtn" data-t="pasc">🔧 প্যাসকেলের হাইড্রোলিক কার লিফট (চিত্র ৫.০৫)</button>
+    </div>
+
+    <div id="archCtrl">
+      <div class="sbar" id="matBar">
+        <button class="sbtn on" data-mat="wood">🪵 কাঠ (0.50 g/cc)</button>
+        <button class="sbtn" data-mat="ice">🧊 বরফ (0.92 g/cc)</button>
+        <button class="sbtn" data-mat="iron">🔩 লোহা (7.80 g/cc)</button>
+      </div>
+      <div class="sbar" id="flBar">
+        <button class="sbtn on" data-fl="river">🏞️ নদীর পানি (1.00 g/cc)</button>
+        <button class="sbtn" data-fl="sea">🌊 সমুদ্রের পানি (1.03 g/cc)</button>
+        <button class="sbtn" data-fl="merc">⚗️ পারদ (13.6 g/cc)</button>
+      </div>
+    </div>
+
+    <div id="pascCtrl" style="display:none">
+      <div class="sl-grid">
+        <div class="sl-box">
+          <label><span>ছোটো পিস্টনে বল F₁ (N):</span><b id="f1R">100 N</b></label>
+          <input id="f1S" type="range" min="20" max="200" step="10" value="100">
+        </div>
+        <div class="sl-box">
+          <label><span>ক্ষেত্রফলের অনুপাত A₂ / A₁:</span><b id="arR">50×</b></label>
+          <input id="arS" type="range" min="5" max="100" step="5" value="50">
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="apSvg" viewBox="0 0 640 270" width="100%" aria-label="আর্কিমিডিস প্লবতা ও প্যাসকেল হাইড্রোলিক ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#ecfeff"/>
+        <g id="apLayer"></g>
+        <g id="apFx"></g>
+      </svg>
+    </div>
+
+    <p id="apNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Archimedes & Pascal Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 আর্কিমিডিসের নীতি ও প্যাসকেলের বলবৃদ্ধিকরণ নীতি (পৃ. ১৩৭–১৪১)</h2>
+    <div class="card">
+      <p>• <b>আর্কিমিডিসের নীতি ও প্লবতা:</b> কোনো বস্তুকে তরলে নিমজ্জিত করলে সেটি যে পরিমাণ তরল অপসারণ করে, ঠিক সেই তরলের ওজনের সমান ঊর্ধ্বমুখী বল বা <b>প্লবতা (<span class="m">F_b = Vρg</span>)</b> লাভ করে (ফলে বস্তুর আপাত ওজন কমে যায়)।</p>
+      <p>• <b>ভাসা-ডোবার শর্ত (সংক্ষিপ্ত ৪):</b> <span class="m">ρ_বস্তু &gt; ρ_তরল</span> ⇒ ডুবে যাবে; <b><span class="m">ρ_বস্তু ≤ ρ_তরল</span> ⇒ ভেসে থাকবে!</b> ভাসমান বস্তুর ডুবে থাকা শতকরা অংশ: <b><span class="m">(V₁ / V) × 100% = (ρ_বস্তু / ρ_তরল) × 100%</span></b>।</p>
+      <p>• <b>প্যাসকেলের সূত্র (নমুনা ৫):</b> আবদ্ধ তরলের কোনো অংশে চাপ প্রয়োগ করলে সেই চাপ একটুও না কমে <b>পাত্রের সকল দিকে ও দেয়ালে সমানভাবে</b> সঞ্চালিত হয়।</p>
+      <p>• <b>হাইড্রোলিক প্রেস:</b> <span class="m">F₁ / A₁ = F₂ / A₂ ⇒ <b>F₂ = F₁ × (A₂ / A₁)</b></span> (এবং ব্যাসার্ধ <span class="m">r</span> দিলে <span class="m">A₂/A₁ = (r₂/r₁)²</span>)!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ভাসা-ডোবা ও প্যাসকেল মন্ত্র:</b><br>
+      <i>"<b>ঘনত্ব কম হলেই ভাসে</b> — ডুববে ঠিক <b><span class="m">ρ_বস্তু / ρ_তরল</span></b> অংশ,<br>
+      <b>প্যাসকেলের চাপ সব দিকে সমান</b> — বল বাড়ে <b><span class="m">A₂ / A₁</span></b> বংশ!<br>
+      কিন্তু <b>কাজ (<span class="m">W = Fl</span>) সর্বদা সমান</b> — শক্তির হয় না কোনো ধ্বংস!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ১৩৯</div>
+        <div class="f-q">0.5 g/cc ঘনত্বের কাঠ নদীতে 50% ডুবে থাকে; সমুদ্রে (1.03 g/cc) কত % ডুববে?</div>
+        <div class="f-a"><span class="m">(0.5 / 1.03) × 100% = <b>48.5%</b></span>! সমুদ্রের পানির ঘনত্ব বেশি বলে জাহাজ বা কাঠ একটু উপরে ভেসে ওঠে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · লোহা কি ভাসতে পারে?</div>
+        <div class="f-q">লোহা (7.8 g/cc) পানিতে ডুবে যায়, কিন্তু পারদে (13.6 g/cc) কী হবে?</div>
+        <div class="f-a">পারদের ঘনত্ব লোহার চেয়ে বেশি ⇒ লোহা পারদে <b>ভেসে থাকবে</b> (প্রায় <span class="m">7.8/13.6 = 57.4%</span> ডুবে)! আর জাহাজের ভেতর ফাঁপা থাকায় গড় ঘনত্ব পানির চেয়ে কম বলে জাহাজ ভাসে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পিস্টনের ব্যাসার্ধ!</div>
+        <div class="f-q">বড় পিস্টনের ব্যাসার্ধ ছোটো পিস্টনের ১০ গুণ হলে বল কতগুণ বাড়বে?</div>
+        <div class="f-a">ক্ষেত্রফল <span class="m">A = πr² ⇒ A₂/A₁ = (r₂/r₁)² = 10² = <b>100 গুণ</b></span>! (ব্যাসার্ধের বর্গ করতে ভুলো না!)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: পরিস্থিতির সাথে সঠিক ফলাফল মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">আর্কিমিডিস ও প্যাসকেলের ৫টি বাস্তব ঘটনার সঠিক পদার্থবিজ্ঞান ফল মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (ভাসা-ডোবা, প্লবতা ও হাইড্রোলিক প্রেসের অঙ্ক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ৫ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সাবমেরিনের ব্যালাস্ট ট্যাংক ও হাইড্রোলিক ব্রেক!</summary>
+      <div class="bridge-body">
+        <p>সাবমেরিনের <b>ব্যালাস্ট ট্যাংকে</b> পানি ভরে গড় ঘনত্ব বাড়িয়ে ডুব দেয়, আর সংকুচিত বাতাস দিয়ে পানি বের করে ভেসে ওঠে! অন্যদিকে গাড়ির <b>হাইড্রোলিক ব্রেক</b> প্যাসকেলের সূত্র ব্যবহার করে পায়ের সামান্য চাপকে চার চাকায় সমানভাবে বহু গুণ বাড়িয়ে গাড়ি থামিয়ে দেয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>এক টুকরো লোহা পানিতে ডুবে যায়, কিন্তু লোহার তৈরি বিশাল জাহাজ পানিতে ভেসে থাকে—এবং নদী থেকে সমুদ্রে গেলে জাহাজটি একটু উপরে ভেসে ওঠে কেন? আর্কিমিডিসের নীতি দিয়ে বন্ধুকে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: জাহাজের ভেতর ফাঁপা থাকায় এর মোট আয়তন অনেক বড় এবং গড় ঘনত্ব পানির (1000 kg/m³) চেয়ে কম, ফলে অপসারিত পানির ওজন (প্লবতা) জাহাজের ওজনের সমান হয় ও জাহাজ ভাসে। সমুদ্রের পানির ঘনত্ব বেশি (1030) বলে কম ডুবেই সমান প্লবতা পায়..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'আর্কিমিডিসের প্লবতা ও প্যাসকেলের হাইড্রোলিক প্রেস',
+  tag: 'পদার্থবিজ্ঞান ৫ · পাঠ ২',
+  color: '#0891b2',
+  maxStars: 5,
+  next: 'lesson-03-atmosphere-torricelli-weather.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg2');
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>অসাধারণ!</b> এটি <b>বলবৃদ্ধিকরণ নীতি</b>—শক্তি কখনো বাড়ে না! বল ১০০ গুণ বাড়ে কিন্তু সরণ ১০০ ভাগ কমে ⇒ <span class="m">W₁ = F₁l₁ = F₂l₂ = W₂</span>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>শক্তির নিত্যতা মনে রাখো!</b> যন্ত্র দিয়ে কখনো শক্তি সৃষ্টি করা যায় না—বল ১০০ গুণ বাড়লেও সরণ ১০০ ভাগ কমে, তাই কাজ সমান থাকে!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission2'), [
+  { id: 'merc', text: 'আর্কিমিডিস ট্যাংকে “লোহা” আর “পারদ” বেছে নিয়ে দেখো লোহা পারদে ভেসে থাকে!' },
+  { id: 'sea',  text: '“কাঠ” আর “সমুদ্রের পানি” বেছে নিয়ে 48.5% ডুবে থাকা যাচাই করো' },
+  { id: 'pasc', text: '“প্যাসকেলের হাইড্রোলিক কার লিফট” ট্যাবে গিয়ে বল বৃদ্ধির অনুপাত পরীক্ষা করো' }
+], 'l2-mission', 'আর্কিমিডিস ও প্যাসকেল ল্যাব জয় করেছ!');
+
+const apLayer = document.getElementById('apLayer');
+const apNote = document.getElementById('apNote');
+
+const MATS = {
+  wood: { name: 'কাঠ', rho: 0.50, fill: '#d97706', stroke: '#92400e' },
+  ice:  { name: 'বরফ', rho: 0.92, fill: '#e0f2fe', stroke: '#0284c7' },
+  iron: { name: 'লোহা', rho: 7.80, fill: '#475569', stroke: '#1e293b' }
+};
+const FLUIDS = {
+  river: { name: 'নদীর পানি',    rho: 1.00, fill: '#bae6fd', stroke: '#0284c7' },
+  sea:   { name: 'সমুদ্রের পানি', rho: 1.03, fill: '#7dd3fc', stroke: '#0369a1' },
+  merc:  { name: 'পারদ',         rho: 13.6, fill: '#cbd5e1', stroke: '#475569' }
+};
+
+let tab = 'arch';
+let matKey = 'wood';
+let flKey = 'river';
+let f1Val = 100, aRatio = 50;
+
+function renderAp() {
+  apLayer.innerHTML = '';
+
+  if (tab === 'arch') {
+    const mt = MATS[matKey];
+    const fl = FLUIDS[flKey];
+    const floats = mt.rho <= fl.rho;
+    const subPct = floats ? (mt.rho / fl.rho) * 100 : 100;
+
+    // Beaker on left
+    const bx = 56, by = 32, bw = 200, bh = 212;
+    const waterTop = 104;
+    apLayer.appendChild(el('rect', { x: bx, y: by, width: bw, height: bh, rx: 10, fill: '#fff', stroke: '#334155', 'stroke-width': 2.5 }));
+    apLayer.appendChild(el('rect', { x: bx + 3, y: waterTop, width: bw - 6, height: by + bh - waterTop - 3, rx: 7, fill: fl.fill }));
+
+    // Block height = 64 px
+    const blkH = 64, blkW = 84;
+    const blkX = bx + (bw - blkW) / 2;
+    const blkY = floats ? (waterTop - blkH * (1 - subPct / 100)) : (by + bh - blkH - 6);
+    apLayer.appendChild(el('rect', { x: blkX, y: blkY, width: blkW, height: blkH, rx: 8, fill: mt.fill, stroke: mt.stroke, 'stroke-width': 2.4 }));
+    apLayer.appendChild(el('text', { x: blkX + blkW / 2, y: blkY + 36, 'text-anchor': 'middle', fill: matKey === 'ice' ? '#0c4a6e' : '#fff', 'font-size': 13.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, mt.name));
+
+    // Surface dashed reference
+    apLayer.appendChild(el('line', { x1: bx, y1: waterTop, x2: bx + bw, y2: waterTop, stroke: fl.stroke, 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+
+    // Right card
+    apLayer.appendChild(el('rect', { x: 288, y: 32, width: 324, height: 212, rx: 16, fill: '#fff', stroke: floats ? '#16a34a' : '#dc2626', 'stroke-width': 2 }));
+    apLayer.appendChild(el('text', { x: 450, y: 62, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 15, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `${mt.name} (${mt.rho} g/cc) → ${fl.name} (${fl.rho} g/cc)`));
+    apLayer.appendChild(el('text', { x: 450, y: 104, 'text-anchor': 'middle', fill: floats ? '#15803d' : '#dc2626', 'font-size': 21, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      floats ? '✅ ভেসে থাকবে!' : '⬇️ ডুবে যাবে!'));
+    apLayer.appendChild(el('text', { x: 450, y: 142, 'text-anchor': 'middle', fill: '#0e7490', 'font-size': 16, 'font-weight': 700 },
+      floats ? `নিমজ্জিত অংশ = (${mt.rho}/${fl.rho})×100% = ${subPct.toFixed(1)}%` : 'ρ_বস্তু > ρ_তরল ⇒ ওজন > সর্বোচ্চ প্লবতা'));
+    apLayer.appendChild(el('text', { x: 450, y: 178, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-family': 'Hind Siliguri, sans-serif' },
+      floats ? `উপরে ভেসে থাকা অংশ = ${(100 - subPct).toFixed(1)}%` : 'বস্তুটি তলদেশে গিয়ে স্থির হয়।'));
+
+    apNote.innerHTML = floats
+      ? `🚢 <b>${mt.name} + ${fl.name}:</b> ঘনত্ব কম হওয়ায় ভেসে থাকে — ডুবে থাকে ঠিক <b><span class="m">${subPct.toFixed(1)}%</span></b>!`
+      : `⬇️ <b>${mt.name} + ${fl.name}:</b> <span class="m">ρ_বস্তু (${mt.rho}) &gt; ρ_তরল (${fl.rho})</span> ⇒ বস্তুটি ডুবে যাবে!`;
+  } else {
+    const f2Val = f1Val * aRatio;
+    const liftKg = (f2Val / 9.8).toFixed(0);
+    document.getElementById('f1R').textContent = `${f1Val} N`;
+    document.getElementById('arR').textContent = `${aRatio}×`;
+
+    // Hydraulic U-press SVG
+    // Small cylinder left, Big cylinder right, connected at bottom
+    apLayer.appendChild(el('path', { d: 'M 74 74 L 74 224 L 352 224 L 352 74', fill: 'none', stroke: '#334155', 'stroke-width': 3 }));
+    apLayer.appendChild(el('rect', { x: 76, y: 126, width: 46, height: 96, fill: '#38bdf8' }));
+    apLayer.appendChild(el('rect', { x: 122, y: 194, width: 100, height: 28, fill: '#38bdf8' }));
+    apLayer.appendChild(el('rect', { x: 222, y: 112, width: 128, height: 110, fill: '#38bdf8' }));
+
+    // Small piston
+    apLayer.appendChild(el('rect', { x: 76, y: 112, width: 46, height: 14, rx: 3, fill: '#475569' }));
+    apLayer.appendChild(el('text', { x: 99, y: 98, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 13, 'font-weight': 700 }, `↓ F₁=${f1Val}N`));
+    // Big piston & Car
+    apLayer.appendChild(el('rect', { x: 222, y: 98, width: 128, height: 14, rx: 3, fill: '#475569' }));
+    apLayer.appendChild(el('text', { x: 286, y: 84, 'text-anchor': 'middle', 'font-size': 30 }, '🚗'));
+    apLayer.appendChild(el('text', { x: 286, y: 46, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 14, 'font-weight': 700 }, `↑ F₂ = ${f2Val} N`));
+
+    // Right info card
+    apLayer.appendChild(el('rect', { x: 382, y: 30, width: 232, height: 210, rx: 16, fill: '#fff', stroke: '#0891b2', 'stroke-width': 2 }));
+    apLayer.appendChild(el('text', { x: 498, y: 60, 'text-anchor': 'middle', fill: '#0e7490', 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'প্যাসকেলের বলবৃদ্ধি'));
+    apLayer.appendChild(el('text', { x: 498, y: 92, 'text-anchor': 'middle', fill: '#334155', 'font-size': 13, 'font-weight': 700 }, `F₂ = F₁ × (A₂ / A₁)`));
+    apLayer.appendChild(el('text', { x: 498, y: 124, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 21, 'font-weight': 700 }, `${f2Val} N`));
+    apLayer.appendChild(el('text', { x: 498, y: 152, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-weight': 700 }, `≈ ${liftKg} kg ওজন তুলতে পারবে!`));
+    apLayer.appendChild(el('line', { x1: 400, y1: 170, x2: 596, y2: 170, stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+    apLayer.appendChild(el('text', { x: 498, y: 196, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `ছোটো পিস্টন ${aRatio} cm নামলে`));
+    apLayer.appendChild(el('text', { x: 498, y: 216, 'text-anchor': 'middle', fill: '#ea580c', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `বড় পিস্টন উঠবে মাত্র 1 cm (W₁ = W₂)!`));
+
+    apNote.innerHTML = `🔧 <b>হাইড্রোলিক লিফট:</b> <span class="m">F₁ = ${f1Val} N</span> ও <span class="m">A₂/A₁ = ${aRatio}</span> ⇒ বড় পিস্টনে বল <b><span class="m">F₂ = ${f2Val} N</span></b> (প্রায় ${liftKg} kg ওজনের গাড়ি তুলতে সক্ষম)!`;
+  }
+}
+
+document.querySelectorAll('#tabBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#tabBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    tab = b.dataset.t;
+    document.getElementById('archCtrl').style.display = tab === 'arch' ? '' : 'none';
+    document.getElementById('pascCtrl').style.display = tab === 'pasc' ? '' : 'none';
+    if (tab === 'pasc') mCtrl.done('pasc');
+    L.pop();
+    renderAp();
+  });
+});
+
+document.querySelectorAll('#matBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#matBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    matKey = b.dataset.mat;
+    if (matKey === 'iron' && flKey === 'merc') mCtrl.done('merc');
+    if (matKey === 'wood' && flKey === 'sea') mCtrl.done('sea');
+    L.pop();
+    renderAp();
+  });
+});
+
+document.querySelectorAll('#flBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#flBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    flKey = b.dataset.fl;
+    if (matKey === 'iron' && flKey === 'merc') mCtrl.done('merc');
+    if (matKey === 'wood' && flKey === 'sea') mCtrl.done('sea');
+    L.pop();
+    renderAp();
+  });
+});
+
+['f1S', 'arS'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  f1Val = Number(document.getElementById('f1S').value);
+  aRatio = Number(document.getElementById('arS').value);
+  renderAp();
+}));
+
+renderAp();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['0.5 g/cc কাঠ নদীর পানিতে (1.0 g/cc)', 'ঠিক 50% ডুবে ভেসে থাকে'],
+  ['0.5 g/cc কাঠ সমুদ্রের পানিতে (1.03 g/cc)', '48.5% ডুবে একটু উপরে ভেসে ওঠে'],
+  ['লোহা (7.8 g/cc) পারদে (13.6 g/cc)', 'ডুববে না — পারদে ভেসে থাকবে!'],
+  ['হাইড্রোলিক প্রেসে A₂ = 50 A₁ এবং F₁ = 20 N', 'বড় পিস্টনে বল F₂ = 1000 N'],
+  ['প্যাসকেলের সূত্র: আবদ্ধ তরলে চাপ প্রয়োগ করলে', 'পাত্রের সকল দিকে সমানভাবে সঞ্চালিত হয়']
+], 'l2-match', 'আর্কিমিডিস ও প্যাসকেলের ৫টি প্রয়োগ নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(উদাহরণ পৃ. ১৩৯) 0.5 g/cc ঘনত্বের এক টুকরো কাঠ বিশুদ্ধ পানিতে ভাসিয়ে দিলে এর কত শতাংশ (%) ডুবে থাকবে?',
+    ans: 50,
+    hint: '(0.5 / 1.0) × 100% = 50%।'
+  },
+  {
+    q: 'হাইড্রোলিক প্রেসে ছোটো পিস্টনের ক্ষেত্রফল 2 cm² এবং বড় পিস্টনের ক্ষেত্রফল 100 cm²। ছোটো পিস্টনে 40 N বল দিলে বড় পিস্টনে কত N বল পাওয়া যাবে?',
+    ans: 2000,
+    hint: 'F₂ = 40 × (100 / 2) = 40 × 50 = 2000 N।'
+  },
+  {
+    q: 'কোনো বস্তু পানিতে 0.002 m³ আয়তনের পানি অপসারণ করলে প্লবতা (Vρg) কত N? (ρ = 1000 kg/m³, g = 9.8 m/s²)',
+    ans: 19.6, tol: 0.1,
+    hint: 'F_b = 0.002 × 1000 × 9.8 = 19.6 N।'
+  },
+  {
+    q: 'একটি বস্তুর বাতাসে ওজন 50 N এবং পানিতে আপাত ওজন 38 N হলে বস্তুটির ওপর ক্রিয়াশীল প্লবতা কত N?',
+    ans: 12,
+    hint: 'প্লবতা = হারানো ওজন = 50 − 38 = 12 N!'
+  }
+], 'solve', 'প্লবতা ও হাইড্রোলিক প্রেসের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ১৫৬) আবদ্ধ তরলপূর্ণ পাত্রের মুখে F বল প্রয়োগ করলে চাপ—',
+    ['পাত্রের সকল দিকে সমানভাবে ক্রিয়া করবে (শুধু iii)', 'শুধু পাত্রের তলায় (i)', 'শুধু বক্রতলে (ii)', 'কোনোটিই নয়'],
+    'প্যাসকেলের সূত্র: আবদ্ধ তরলের ওপর প্রযুক্ত চাপ একটুও না কমে সকল দিকে ও পাত্রের দেয়ালে লম্বভাবে সমানভাবে সঞ্চালিত হয়!',
+    'প্যাসকেলের সূত্রের মূল কথা কী — শুধু তলায় নাকি সকল দিকে?'
+  ],
+  [
+    'কোনো বস্তু তরলে ভেসে থাকার শর্ত কোনটি?',
+    ['বস্তুর ঘনত্ব ≤ তরলের ঘনত্ব', 'বস্তুর ঘনত্ব > তরলের ঘনত্ব', 'বস্তুর ওজন > সর্বোচ্চ প্লবতা', 'তরলের গভীরতা শূন্য'],
+    'ρ_বস্তু ≤ ρ_তরল হলেই বস্তু ভেসে থাকে!',
+    'কাঠ (0.5) পানিতে (1.0) ভাসে কিন্তু লোহা (7.8) ডুবে যায় কেন?'
+  ],
+  [
+    'হাইড্রোলিক প্রেসে ছোটো পিস্টনের ব্যাসার্ধ 1 cm ও বড় পিস্টনের ব্যাসার্ধ 5 cm হলে বল কত গুণ বৃদ্ধি পাবে?',
+    ['25 গুণ', '5 গুণ', '10 গুণ', '125 গুণ'],
+    'A₂ / A₁ = (r₂ / r₁)² = (5 / 1)² = 25 গুণ!',
+    'ক্ষেত্রফল ব্যাসার্ধের বর্গের সমানুপাতিক (5² = ?)'
+  ],
+  [
+    'বস্তুকে পানিতে ডোবালে ওজন কমে মনে হয় কেন?',
+    ['অপসারিত পানির ওজনের সমান ঊর্ধ্বমুখী প্লবতা কাজ করে', 'বস্তুর ভর কমে যায়', 'g শূন্য হয়ে যায়', 'পানির চাপ শুধু নিচে কাজ করে'],
+    'আর্কিমিডিসের নীতি: অপসারিত তরলের ওজনের সমান ঊর্ধ্বমুখী প্লবতা বস্তুটিকে হালকা করে দেয়!',
+    'তরল নিচ থেকে কোন ঊর্ধ্বমুখী বল দেয়?'
+  ]
+], 'quiz', 'পাঠ ২-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — ফাঁপা গড় ঘনত্ব ও সমুদ্রের পানির ঘনত্ব উল্লেখ করো!';
+    return;
+  }
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! আর্কিমিডিস ও প্যাসকেলের নীতি সুন্দরভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>
