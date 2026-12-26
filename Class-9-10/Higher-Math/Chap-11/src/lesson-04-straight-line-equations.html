@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: সরলরেখার সমীকরণ (y = mx + c) ও অক্ষ-ছেদক — উচ্চতর গণিত অধ্যায় ১১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    border: 1.5px solid #67e8f9; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #164e63; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #67e8f9; background: #fff; color: #155e75;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cbox { background: #fff; border: 1.5px solid #a5f3fc; border-radius: 14px; padding: 10px 13px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #155e75; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0891b2; }
+
+  .pbar { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+  .pbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Fredoka', 'Hind Siliguri', sans-serif; padding: 6px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #ecfeff; color: #0e7490; border-color: #0891b2; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #67e8f9; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0e7490; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a5f3fc; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">✏️</div>
+      <div class="coach-txt">
+        <b>একটি সমীকরণই অসীম বিন্দুর ঠিকানা!</b> একটি সরলরেখার ঢাল <span class="m">m</span> আর Y-অক্ষের ছেদক <span class="m">c</span> জানলে পুরো রেখাটির সমীকরণ মাত্র ৩ অক্ষরেই বন্দী হয়ে যায়: <b><span class="m">y = mx + c</span></b>! আর দুটো বিন্দু বা এক বিন্দু ও ঢাল জানলেও মুহূর্তেই সমীকরণ লেখা যায়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>অনুশীলনী ১১.৪ নং ৪ (পৃ. ২৬৮): <b><span class="m">y = x/2 + 2</span></b> এবং <b><span class="m">5x − 10y + 20 = 0</span></b> সমীকরণদ্বয় কী নির্দেশ করে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">একই সরলরেখা নির্দেশ করে! (কারণ ২য়টিকে 5 দিয়ে ভাগ করলে x − 2y + 4 = 0 ⇒ y = x/2 + 2!)</button>
+        <button class="pred-btn" data-ok="0">দুটি সমান্তরাল ভিন্ন রেখা</button>
+        <button class="pred-btn" data-ok="0">পরস্পর লম্ব রেখা</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive y = mx + c Line Plotter -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: জীবন্ত <span class="m">y = mx + c</span> প্লটার ও অক্ষ-ত্রিভুজ</h2>
+    <div id="mission4"></div>
+
+    <div class="pbar" id="pbar">
+      <button class="pbtn on" data-m="1" data-c="3">y = x + 3 (m&gt;0, c&gt;0)</button>
+      <button class="pbtn" data-m="-1" data-c="3">নমুনা ৪: y = −x + 3 (R = (0, 3)!)</button>
+      <button class="pbtn" data-m="2" data-c="-4">y = 2x − 4 (m&gt;0, c&lt;0)</button>
+      <button class="pbtn" data-m="3" data-c="-3">অনু. ১১.৪ (১০ক): y = 3x − 3</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="cbox">
+        <label><span>ঢাল m (−3 থেকে +3):</span><b id="vm">1</b></label>
+        <input id="slM" type="range" min="-3" max="3" step="0.5" value="1">
+      </div>
+      <div class="cbox">
+        <label><span>Y-ছেদক c (−4 থেকে +4):</span><b id="vc">3</b></label>
+        <input id="slC" type="range" min="-4" max="4" step="0.5" value="3">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="lnSvg" viewBox="0 0 640 295" width="100%" aria-label="সরলরেখা সমীকরণ প্লটার">
+        <rect x="0" y="0" width="640" height="295" rx="16" fill="#f0fdff"/>
+        <g id="lnGrid"></g>
+        <g id="lnDraw"></g>
+        <g id="lnFx"></g>
+      </svg>
+    </div>
+
+    <p id="lnNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. 3 Line Forms, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 সরলরেখার সমীকরণের ৩ রূপ ও অক্ষ-ছেদক কৌশল</h2>
+    <div class="card">
+      <p>• <b>রূপ ১ (ঢাল-ছেদক):</b> <b><span class="m">y = mx + c</span></b> (যেখানে <span class="m">m</span> = ঢাল, <span class="m">c</span> = Y-অক্ষের ছেদক)।</p>
+      <p>• <b>রূপ ২ (এক-বিন্দু ও ঢাল):</b> <span class="m">(x₁, y₁)</span> বিন্দুগামী ও <span class="m">m</span> ঢালবিশিষ্ট ⇒ <b><span class="m">y − y₁ = m(x − x₁)</span></b>।</p>
+      <p>• <b>রূপ ৩ (দুই-বিন্দুগামী):</b> <b><span class="m">(y − y₁)/(x − x₁) = (y₁ − y₂)/(x₁ − x₂)</span></b>।</p>
+      <p>• <b>অক্ষ-ছেদক বের করার মন্ত্র:</b> X-অক্ষ ছেদবিন্দু চাইলে <b><span class="m">y = 0</span></b> বসাও (<span class="m">(−c/m, 0)</span>); Y-অক্ষ ছেদবিন্দু চাইলে <b><span class="m">x = 0</span></b> বসাও (<span class="m">(0, c)</span>)! অক্ষদ্বয়ের সাথে গঠিত ত্রিভুজের ক্ষেত্রফল = <b><span class="m">½ · |−c/m| · |c| = c² / (2|m|)</span></b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>সরলরেখা-মন্ত্র:</b><br>
+      <i>"<b>y = mx + c</b> — ঢাল হলো <b>m</b>, Y-কাটে <b>c</b>-তে,<br>
+      <b>X-অক্ষ</b> খুঁজতে <b>y = 0</b>, <b>Y-অক্ষ</b> খুঁজতে <b>x = 0</b> দিতে!<br>
+      দুই রেখার <b>ছেদবিন্দু</b> মানে—একসাথে <b>সমাধান</b> নিতে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ১</div>
+        <div class="f-q">y = x − 3 এবং y = −x + 3 রেখাদ্বয়ের ছেদবিন্দু কত? (অনু. ১১.৪ নং ৫)</div>
+        <div class="f-a">যোগ করলে <span class="m">2y = 0 ⇒ y = 0</span>, বসিয়ে <span class="m">x = 3</span> ⇒ ছেদবিন্দু <b><span class="m">(3, 0)</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ২</div>
+        <div class="f-q">তিনটি রেখা সমবিন্দু (Concurrent) প্রমাণ করব কীভাবে? (অনু. ১১.৪ নং ১৮)</div>
+        <div class="f-a">প্রথম দুটি রেখা সমাধান করে ছেদবিন্দু <span class="m">(x₀, y₀)</span> বের করো; সেই বিন্দুটি ৩য় রেখাকে সিদ্ধ করলেই তিনটি রেখা <b>সমবিন্দু</b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৩</div>
+        <div class="f-q">y = x+3, y = x−3, y = −x+3, y = −x−3 চতুর্ভুজের ক্ষেত্রফল কত? (অনু. ১১.৪ নং ১৯)</div>
+        <div class="f-a">শীর্ষবিন্দু <span class="m">(0,3), (−3,0), (0,−3), (3,0)</span> — দুই কর্ণ <span class="m">6</span> ও <span class="m">6</span> ⇒ বর্গক্ষেত্রের ক্ষেত্রফল <span class="m">½ × 6 × 6 = <b>18</b></span> বর্গ একক!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: রেখার সাথে তার X- ও Y-ছেদক মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">অনুশীলনী ১১.৪ নং ৮–১০-এর সরলরেখাগুলোর সাথে তাদের সঠিক ছেদবিন্দু বা সমীকরণ মেলাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১১.৪ — উত্তরমালা পৃ. ৩২৬ যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: লিনিয়ার রিগ্রেশন (AI-এর প্রথম মডেল)!</summary>
+      <div class="bridge-body">
+        <p>ডেটা সায়েন্স ও মেশিন লার্নিংয়ের প্রথম অ্যালগরিদম <b>Linear Regression</b> আসলে হাজার হাজার ডেটা পয়েন্টের মাঝখান দিয়ে সবচেয়ে নিখুঁত <b><span class="m">y = mx + c</span></b> সরলরেখাটিই খুঁজে বের করে (যেখানে <span class="m">m</span> = weight এবং <span class="m">c</span> = bias)!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ২ লাইনে বুঝিয়ে লেখো: কেন <span class="m">y − 2x + 4 = 0</span> এবং <span class="m">3y = 6x + 10</span> (অনু. ১১.৪ নং ১৫) রেখা দুটি কখনো পরস্পরকে ছেদ করে না এবং এদের কোনো সমাধান নেই?</p>
+      <textarea id="teachTxt" placeholder="যেমন: দুটি সমীকরণই y = mx + c আকারে নিলে y = 2x − 4 এবং y = 2x + 10/3 — দুটির ঢাল সমান (m = 2) কিন্তু Y-ছেদক ভিন্ন! তাই রেখা দুটি সমান্তরাল, কখনো ছেদ করবে না..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'সরলরেখার সমীকরণ ও অক্ষ-ছেদক',
+  tag: 'উচ্চতর গণিত ১১.৪',
+  color: '#0891b2',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox4');
+const predMsg = document.getElementById('predMsg4');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> ২য় সমীকরণটিকে <span class="m">10</span> দিয়ে ভাগ করলে হুবহু <span class="m">y = x/2 + 2</span> হয়—অর্থাৎ দুটি সমীকরণ <b>একই সরলরেখা</b> নির্দেশ করে!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>সরল করো:</b> <span class="m">5x − 10y + 20 = 0 ⇒ 10y = 5x + 20 ⇒ y = x/2 + 2</span> — একদম <b>একই রেখা</b>!';
+    }
+  });
+});
+
+/* 2. Interactive y = mx + c Plotter */
+const miss4 = L.mission('#mission4', [
+  { id: 'pos',  text: 'ধনাত্মক ঢাল (m > 0) ও অক্ষ-ত্রিভুজের ক্ষেত্রফল দেখো' },
+  { id: 'neg',  text: 'ঋণাত্মক ঢাল y = −x + 3 (নমুনা ৪: R = (0, 3)) দেখো' },
+  { id: 'zero', text: 'c = 0 করে মূলবিন্দুগামী সরলরেখা (y = mx) তৈরি করো' }
+], 'l4-mission', 'সরলরেখা প্লটার মাস্টারি');
+
+const slM = document.getElementById('slM');
+const slC = document.getElementById('slC');
+const vm = document.getElementById('vm');
+const vc = document.getElementById('vc');
+const lnGrid = document.getElementById('lnGrid');
+const lnDraw = document.getElementById('lnDraw');
+const lnFx = document.getElementById('lnFx');
+const lnNote = document.getElementById('lnNote');
+
+const W = 640, H = 295, OX = 320, OY = 152, S = 36;
+const gx = x => OX + x * S;
+const gy = y => OY - y * S;
+
+function drawLnGrid() {
+  let s = '';
+  for (let x = -7; x <= 7; x++) {
+    s += `<line x1="${gx(x)}" y1="14" x2="${gx(x)}" y2="${H-14}" stroke="${x===0?'#475569':'#cffafe'}" stroke-width="${x===0?1.8:1}"/>`;
+    if (x !== 0 && x % 2 === 0) s += `<text x="${gx(x)}" y="${OY+15}" text-anchor="middle" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${x}</text>`;
+  }
+  for (let y = -3; y <= 3; y++) {
+    s += `<line x1="22" y1="${gy(y)}" x2="${W-22}" y2="${gy(y)}" stroke="${y===0?'#475569':'#cffafe'}" stroke-width="${y===0?1.8:1}"/>`;
+    if (y !== 0) s += `<text x="${OX-10}" y="${gy(y)+4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${y}</text>`;
+  }
+  lnGrid.innerHTML = s;
+}
+drawLnGrid();
+
+function renderLine() {
+  const m = Number(slM.value), c = Number(slC.value);
+  vm.textContent = m; vc.textContent = c;
+  const x1 = -7, y1 = m * x1 + c;
+  const x2 = 7, y2 = m * x2 + c;
+
+  let s = '';
+  const hasXInt = Math.abs(m) > 1e-6;
+  const xInt = hasXInt ? -c / m : null;
+  if (hasXInt && Math.abs(c) > 1e-6 && Math.abs(xInt) <= 7.5) {
+    s += `<polygon points="${gx(0)},${gy(0)} ${gx(xInt)},${gy(0)} ${gx(0)},${gy(c)}" fill="rgba(8,145,178,0.16)"/>`;
+  }
+  s += `<line x1="${gx(x1)}" y1="${gy(y1)}" x2="${gx(x2)}" y2="${gy(y2)}" stroke="#0891b2" stroke-width="3.5"/>`;
+
+  // Y-intercept
+  s += `<circle cx="${gx(0)}" cy="${gy(c)}" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>`;
+  s += `<text x="${gx(0)+10}" y="${gy(c)-8}" font-size="12" font-weight="700" fill="#dc2626" font-family="Fredoka,sans-serif">Y(0, ${c})</text>`;
+
+  // X-intercept
+  if (hasXInt && Math.abs(xInt) <= 7) {
+    s += `<circle cx="${gx(xInt)}" cy="${gy(0)}" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>`;
+    s += `<text x="${gx(xInt)}" y="${gy(0)+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" font-family="Fredoka,sans-serif">X(${xInt.toFixed(1).replace(/\.0$/,'')}, 0)</text>`;
+  }
+
+  const cStr = c === 0 ? '' : (c > 0 ? ` + ${c}` : ` − ${Math.abs(c)}`);
+  const eq = m === 0 ? `y = ${c}` : `y = ${m}x${cStr}`;
+  s += `<rect x="20" y="14" width="185" height="34" rx="11" fill="#fff" stroke="#67e8f9" stroke-width="1.6"/>`;
+  s += `<text x="112" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#164e63" font-family="Fredoka,sans-serif">${eq}</text>`;
+  lnDraw.innerHTML = s;
+
+  if (hasXInt && Math.abs(c) > 1e-6) {
+    const area = Math.abs(xInt * c) / 2;
+    lnNote.innerHTML = `✅ <b>সমীকরণ <span class="m">${eq}</span>:</b> X-ছেদবিন্দু <b>(${xInt.toFixed(2).replace(/\.00$/,'')}, 0)</b> · Y-ছেদবিন্দু <b>(0, ${c})</b> · অক্ষদ্বয়ের সাথে ত্রিভুজের ক্ষেত্রফল = <b>${area.toFixed(2).replace(/\.00$/,'')} বর্গ একক</b>!`;
+  } else if (Math.abs(c) < 1e-6) {
+    lnNote.innerHTML = `⭐ <b>মূলবিন্দুগামী রেখা (<span class="m">c = 0</span>):</b> রেখাটি ঠিক <span class="m">(0, 0)</span> দিয়ে যাচ্ছে!`;
+    miss4.hit('zero');
+  } else {
+    lnNote.innerHTML = `<b>আনুভূমিক রেখা (<span class="m">m = 0</span>):</b> এটি X-অক্ষের সমান্তরাল!`;
+  }
+  if (m > 0 && Math.abs(c) > 0) miss4.hit('pos');
+  if (m < 0 && c > 0) miss4.hit('neg');
+}
+
+document.querySelectorAll('#pbar .pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#pbar .pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    slM.value = btn.dataset.m;
+    slC.value = btn.dataset.c;
+    L.pop();
+    renderLine();
+    M.spark(lnFx, gx(0), gy(Number(slC.value)), '#0891b2');
+  });
+});
+[slM, slC].forEach(el => el.addEventListener('input', () => {
+  document.querySelectorAll('#pbar .pbtn').forEach(b => b.classList.remove('on'));
+  renderLine();
+}));
+renderLine();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['y = 3x − 3 (অনু. ১১.৪ নং ১০ক)', 'X: (1, 0), Y: (0, −3)'],
+  ['2y = 5x + 6 (অনু. ১১.৪ নং ১০খ)', 'X: (−6/5, 0), Y: (0, 3)'],
+  ['3x − 2y − 4 = 0 (অনু. ১১.৪ নং ১০গ)', 'X: (4/3, 0), Y: (0, −2)'],
+  ['ঢাল 3 এবং Y-ছেদক −5 (অনু. ১১.৪ নং ৯খ)', 'y = 3x − 5'],
+  ['(2, −1) বিন্দুগামী ও ঢাল 2 (নমুনা ৭ঘ)', 'y = 2x − 5']
+], 'l4-match', 'সরলরেখা সমীকরণ ম্যাচিং');
+
+/* 5. Active Solve (Verified Ex 11.4, p.326) */
+L.solve('#solveBox', [
+  {
+    q: '১। A(−2, 3) বিন্দুগামী এবং 1/2 ঢালবিশিষ্ট রেখাটি (3, k) বিন্দু দিয়ে গেলে k এর মান কত? (অনু. ১১.৪ নং ১৩, যেমন 11/2 বা 5.5)',
+    ans: 5.5,
+    accept: ['5.5', '11/2'],
+    hint: '(k − 3) / (3 − (−2)) = 1/2 ⇒ k − 3 = 5/2 ⇒ k = 3 + 5/2।',
+    exp: 'k = 11/2 = 5.5 (উত্তরমালা পৃ. ৩২৬)!'
+  },
+  {
+    q: '২। x = 1 ও y = 1 রেখাদ্বয় অক্ষদ্বয়ের সাথে যে ক্ষেত্রটি তৈরি করে তার ক্ষেত্রফল কত বর্গ একক? (অনু. ১১.৪ নং ৭)',
+    ans: 1,
+    hint: 'এটি ১×১ বাহুর একটি বর্গক্ষেত্র!',
+    exp: '1 × 1 = 1 বর্গ একক!'
+  },
+  {
+    q: '৩। 3 ঢালবিশিষ্ট রেখা A(−1, 6) দিয়ে গিয়ে X-অক্ষকে B-তে এবং A বিন্দুগামী অন্য রেখা X-অক্ষকে C(2, 0)-তে ছেদ করে। ΔABC-এর ক্ষেত্রফল কত? (অনু. ১১.৪ নং ১৪খ)',
+    ans: 15,
+    hint: 'AB: y − 6 = 3(x + 1) ⇒ y = 3x + 9 ⇒ B = (−3, 0)। ভূমি BC = 2 − (−3) = 5, উচ্চতা 6 ⇒ ½ × 5 × 6!',
+    exp: '½ × 5 × 6 = 15 বর্গ একক (উত্তরমালা পৃ. ৩২৬)!'
+  },
+  {
+    q: '৪। y = x + 5, y = −x + 5 এবং y = 2 রেখাত্রয় দ্বারা গঠিত ত্রিভুজটির ক্ষেত্রফল কত বর্গ একক? (অনু. ১১.৪ নং ১৬)',
+    ans: 9,
+    hint: 'শীর্ষ (0, 5) এবং y = 2-এ ছেদবিন্দু (−3, 2) ও (3, 2)! ভূমি = 6, উচ্চতা = 5 − 2 = 3 ⇒ ½ × 6 × 3!',
+    exp: '9 বর্গ একক!'
+  }
+], 'solve', 'সরলরেখা সমীকরণ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'y = x − 3 এবং y = −x + 3 রেখাদ্বয়ের ছেদবিন্দু কোনটি? (অনু. ১১.৪ নং ৫, পৃ. ২৬৮)',
+    ['(3, 0)', '(0, 0)', '(0, 3)', '(−3, 3)'],
+    'যোগ করলে 2y = 0 ⇒ y = 0 এবং x = 3 ⇒ (3, 0)।',
+    'দুটি সমীকরণ যোগ করে y-এর মান বের করো!'
+  ],
+  [
+    'x = 1 এবং y = 1 রেখাদ্বয় কোন বিন্দুতে ছেদ করে? (অনু. ১১.৪ নং ৬, পৃ. ২৬৮)',
+    ['(1, 1)', '(0, 1)', '(1, 0)', '(0, 0)'],
+    'সরাসরি x = 1 এবং y = 1 ⇒ ছেদবিন্দু (1, 1)।',
+    'দুটি সমীকরণেই x ও y-এর মান দেওয়া আছে!'
+  ],
+  [
+    'P(6, −3) ও Q(−1, 4) বিন্দুগামী রেখাটি Y-অক্ষকে R বিন্দুতে ছেদ করলে R এর স্থানাঙ্ক কত? (নমুনা MCQ ৪, পৃ. ২৭০)',
+    ['(0, 3)', '(0, −3)', '(−3, 0)', '(3, 0)'],
+    'সমীকরণ x + y = 3; Y-অক্ষে x = 0 বসালে y = 3 ⇒ R(0, 3)।',
+    'রেখাটির সমীকরণ x + y = 3-এ x = 0 বসাও!'
+  ],
+  [
+    '(k, 0) বিন্দুগামী ও k ঢালবিশিষ্ট রেখাটি (5, 6) বিন্দুগামী হলে k এর মান কোনটি? (অনু. ১১.৪ নং ১১)',
+    ['2 অথবা 3', '1 অথবা 6', '−2 অথবা −3', 'শুধু 5'],
+    'y = k(x − k) এ (5, 6) বসিয়ে k² − 5k + 6 = 0 ⇒ k = 2, 3 (উত্তরমালা পৃ. ৩২৬)!',
+    '6 = k(5 − k) দ্বিঘাত সমীকরণটি সমাধান করো!'
+  ]
+], 'quiz', 'সরলরেখা সমীকরণ কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l4-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! সমান্তরাল রেখার অসম্ভব সমাধানের যুক্তি তোমার পরিষ্কার।';
+});
+</script>
+</body>
+</html>

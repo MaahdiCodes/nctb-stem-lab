@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: স্থানাঙ্কে বহুভুজের ক্ষেত্রফল (শ্যুলেস সূত্র) — উচ্চতর গণিত অধ্যায় ১১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    border: 1.5px solid #67e8f9; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #164e63; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #67e8f9; background: #fff; color: #155e75;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+
+  .poly-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .pbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #ecfeff; color: #0e7490; border-color: #0891b2; }
+
+  .shoe-panel {
+    background: #fff; border: 1.5px solid #a5f3fc; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #67e8f9; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0e7490; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a5f3fc; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">👟</div>
+      <div class="coach-txt">
+        <b>জুতার ফিতার (Shoelace) মতো কোণাকুণি গুণেই যেকোনো জমির ক্ষেত্রফল!</b> হেরনের সূত্রে <span class="m">√(s(s−a)(s−b)(s−c))</span> কষতে অনেক সময় লাগে। কিন্তু শীর্ষবিন্দুগুলোকে <b>ঘড়ির কাঁটার বিপরীত দিকে</b> সাজিয়ে নির্ণায়কের মতো কোণাকুণি গুণ করলেই মাত্র ২ লাইনে ত্রিভুজ, চতুর্ভুজ এমনকি পঞ্চভুজের নিখুঁত ক্ষেত্রফল বেরিয়ে আসে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>শ্যুলেস (নির্ণায়ক) পদ্ধতিতে বহুভুজের শীর্ষবিন্দুগুলো ভুলে <b>ঘড়ির কাঁটার দিকে (Clockwise)</b> সাজিয়ে ফেললে ক্ষেত্রফলের মান কেমন আসবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">মানটি ঠিকই থাকবে কিন্তু সামনে ঋণাত্মক (−) চিহ্ন আসবে! (তাই পরমমান নিই বা বিপরীত ক্রমে সাজাই!)</button>
+        <button class="pred-btn" data-ok="0">উত্তর অর্ধেক হয়ে যাবে</button>
+        <button class="pred-btn" data-ok="0">উত্তর শূন্য আসবে</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Shoelace Polygon Area Animator -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ঘড়ির কাঁটার বিপরীত শ্যুলেস ক্ষেত্রফল অ্যানিমেটর</h2>
+    <div id="mission2"></div>
+
+    <div class="poly-bar" id="polyBar">
+      <button class="pbtn on" data-k="tri">অনু. ১১.২ (২ক): ΔABC (2,3),(5,6),(−1,4) ⇒ 6</button>
+      <button class="pbtn" data-k="quad">অনু. ১১.২ (৭গ): চতুর্ভুজ (0,1),(−3,−3),(4,3),(5,1) ⇒ 15</button>
+      <button class="pbtn" data-k="pent">অনু. ১১.২ (৮): পঞ্চভুজ ⇒ 11 বর্গ একক!</button>
+      <button class="pbtn" data-k="dia">নমুনা ৭খ: রম্বস/বর্গ (−a,0),(0,−a),(a,0),(0,a) (a=2)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="shoeSvg" viewBox="0 0 640 285" width="100%" aria-label="শ্যুলেস ক্ষেত্রফল ল্যাব">
+        <rect x="0" y="0" width="640" height="285" rx="16" fill="#f0fdff"/>
+        <g id="shoeLayer"></g>
+        <g id="shoeFx"></g>
+      </svg>
+    </div>
+
+    <div class="shoe-panel" id="shoePanel"></div>
+  </section>
+
+  <!-- 3. Shoelace Recipe, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 শ্যুলেস সূত্র ও অজানা শীর্ষবিন্দু <span class="m">k</span> নির্ণয় (উদা. ২৫গ)</h2>
+    <div class="card">
+      <p>• <b>ধাপ ১:</b> শীর্ষবিন্দুগুলো <b>ঘড়ির কাঁটার বিপরীত (CCW)</b> দিকে সাজাও এবং শেষে প্রথম বিন্দুটি আরেকবার লেখো: <span class="m">(x₁,y₁), (x₂,y₂), …, (xₙ,yₙ), (x₁,y₁)</span>।</p>
+      <p>• <b>ধাপ ২:</b> নিচে-ডানে কোণাকুণি গুণগুলোর যোগফল <span class="m">S₁ = x₁y₂ + x₂y₃ + … + xₙy₁</span> এবং ওপরে-ডানে কোণাকুণি গুণগুলোর যোগফল <span class="m">S₂ = y₁x₂ + y₂x₃ + … + yₙx₁</span> বের করো।</p>
+      <p>• <b>ধাপ ৩:</b> <b><span class="m">ক্ষেত্রফল = ½ (S₁ − S₂)</span></b> বর্গ একক! (যদি ৩টি বিন্দু সমরেখ হয়, তবে ত্রিভুজটির ক্ষেত্রফল <b><span class="m">= 0</span></b> হবে!)</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>শ্যুলেস-ক্ষেত্রফল মন্ত্র:</b><br>
+      <i>"<b>ঘড়ির কাঁটার উল্টো</b> ঘুরে বিন্দু বসাও লাইনে,<br>
+      শেষে আবার <b>প্রথম বিন্দু</b>—ভুলো না গো ফাইনাল সাইনে!<br>
+      <b>নিচে-ডানে (+)</b> থেকে <b>ওপরে-ডানে (−)</b> বাদ দিয়ে <b>অর্ধেক</b> নিলে—ক্ষেত্রফল হাতে আসে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ১</div>
+        <div class="f-q">A(−a,0), B(0,−a), C(a,0), D(0,a) চতুর্ভুজের ক্ষেত্রফল কত? (নমুনা ৭খ)</div>
+        <div class="f-a">শ্যুলেস সূত্রে <span class="m">½[(a² + a² + a² + a²) − 0] = ½(4a²) = <b>2a²</b></span> বর্গ একক!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ২</div>
+        <div class="f-q">তিনটি বিন্দু সমরেখ হলে শ্যুলেস সূত্রে কী হয়?</div>
+        <div class="f-a">ত্রিভুজটির ক্ষেত্রফল <b><span class="m">0</span></b> হয়! যেমন <span class="m">(a,0), (0,b), (1,1)</span> সমরেখ ⇒ <span class="m">ab − a − b = 0 ⇒ <b>a + b = ab</b></span> (নমুনা ৬ক)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৩</div>
+        <div class="f-q">উদা. ২৫(গ)-এ ABCD = 3 × ΔABC থেকে k = 20 কীভাবে এল?</div>
+        <div class="f-a"><span class="m">ABCD = ½(23 + 5k)</span> এবং <span class="m">ΔABC = 41/2</span>। তাই <span class="m">23 + 5k = 3 × 41 = 123 ⇒ 5k = 100 ⇒ <b>k = 20</b></span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Order Mini-Game -->
+  <section>
+    <h2>🎮 ধাপ সাজাও: শ্যুলেস পদ্ধতিতে ক্ষেত্রফল নির্ণয়ের সঠিক ক্রম!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">যেকোনো বহুভুজের ক্ষেত্রফল নির্ণয়ের ৪টি ধাপ ওপর থেকে নিচে সঠিক ক্রমে সাজাও!</div>
+    </div>
+    <div id="orderBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১১.২ — উত্তরমালা পৃ. ৩২৫ যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গ্রিনের উপপাদ্য ও স্যাটেলাইট জমির মাপ!</summary>
+      <div class="bridge-body">
+        <p>আজকাল GPS ও গুগল ম্যাপে বাঁকানো জমির সীমানার স্থানাঙ্ক <span class="m">(xᵢ, yᵢ)</span> নিয়ে ঠিক এই <b>শ্যুলেস সূত্র</b> দিয়েই সেকেন্ডের মধ্যে শতক/একর ক্ষেত্রফল মাপা হয়! আর মাল্টিভ্যারিয়েবল ক্যালকুলাসে এটিই <b>গ্রিনের উপপাদ্যের (Green's Theorem)</b> বিচ্ছিন্ন রূপ!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>শ্যুলেস সূত্রে শেষে প্রথম বিন্দুটি <span class="m">(x₁, y₁)</span> আরেকবার লিখতে ভুলে গেলে কী সমস্যা হয়—বন্ধুকে ২ লাইনে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: প্রথম বিন্দু শেষে পুনরাবৃত্তি না করলে শেষ শীর্ষবিন্দু থেকে প্রথম শীর্ষবিন্দুতে ফিরে আসার বহুভুজের শেষ বাহুটির কোণাকুণি গুণ (xₙy₁ − yₙx₁) বাদ পড়ে যায়, তাই ক্ষেত্রফল ভুল আসে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'স্থানাঙ্কে বহুভুজের ক্ষেত্রফল (শ্যুলেস)',
+  tag: 'উচ্চতর গণিত ১১.২',
+  color: '#0891b2',
+  maxStars: 5,
+  next: 'lesson-03-slope-collinearity.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> ঘড়ির কাঁটার দিকে (CW) নিলে <span class="m">S₁</span> ও <span class="m">S₂</span> অদল-বদল হয়, তাই মান ঠিক থাকে কিন্তু সামনে মাইনাস আসে!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> দিক উল্টালে শুধু চিহ্ন <span class="m">+</span> থেকে <span class="m">−</span> হয়, ক্ষেত্রফলের পরমমান একই থাকে!';
+    }
+  });
+});
+
+/* 2. Interactive Shoelace Polygon Area Animator */
+const miss2 = L.mission('#mission2', [
+  { id: 'tri',  text: 'ত্রিভুজ ΔABC (অনু. ১১.২ নং ২ক) শ্যুলেস ক্ষেত্রফল = 6 দেখো' },
+  { id: 'pent', text: 'পঞ্চভুজ (অনু. ১১.২ নং ৮) এর ক্ষেত্রফল = 11 দেখো' },
+  { id: 'dia',  text: 'বর্গ (−2,0),(0,−2),(2,0),(0,2) এর ক্ষেত্রফল 2a² = 8 দেখো' }
+], 'l2-mission', 'শ্যুলেস ক্ষেত্রফল ল্যাব');
+
+const POLYS = {
+  tri:  { name:'ΔABC (অনু. ১১.২ নং ২ক)', pts:[[2,3],[5,6],[-1,4]], goal:'tri' },
+  quad: { name:'চতুর্ভুজ (অনু. ১১.২ নং ৭গ)', pts:[[0,1],[-3,-3],[4,3],[5,1]], goal:'tri' },
+  pent: { name:'পঞ্চভুজ (অনু. ১১.২ নং ৮)', pts:[[2,-3],[3,-1],[2,0],[-1,1],[-2,-1]], goal:'pent' },
+  dia:  { name:'বর্গ (−a,0),(0,−a),(a,0),(0,a) [a=2]', pts:[[-2,0],[0,-2],[2,0],[0,2]], goal:'dia' }
+};
+
+const shoeLayer = document.getElementById('shoeLayer');
+const shoeFx = document.getElementById('shoeFx');
+const shoePanel = document.getElementById('shoePanel');
+
+function renderPoly(key) {
+  const obj = POLYS[key];
+  const pts = obj.pts;
+  // Compute CCW shoelace
+  let s1 = 0, s2 = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x1, y1] = pts[i];
+    const [x2, y2] = pts[(i + 1) % pts.length];
+    s1 += x1 * y2;
+    s2 += y1 * x2;
+  }
+  const area = Math.abs(s1 - s2) / 2;
+
+  // Left: Polygon plot
+  const cx = 160, cy = 148, sc = 20;
+  const px = x => cx + x * sc;
+  const py = y => cy - y * sc;
+
+  let s = `
+    <line x1="35" y1="${cy}" x2="290" y2="${cy}" stroke="#94a3b8" stroke-width="1.3"/>
+    <line x1="${cx}" y1="22" x2="${cx}" y2="268" stroke="#94a3b8" stroke-width="1.3"/>
+  `;
+  const polyPts = pts.map(([x,y]) => `${px(x)},${py(y)}`).join(' ');
+  s += `<polygon points="${polyPts}" fill="rgba(8,145,178,0.18)" stroke="#0891b2" stroke-width="2.8"/>`;
+  pts.forEach(([x,y], i) => {
+    s += `<circle cx="${px(x)}" cy="${py(y)}" r="5.5" fill="#0e7490" stroke="#fff" stroke-width="1.5"/>`;
+    s += `<text x="${px(x)+7}" y="${py(y)-6}" font-size="11" font-weight="700" fill="#164e63" font-family="Fredoka,sans-serif">(${x},${y})</text>`;
+  });
+
+  // Right: Shoelace matrix visualization
+  const closed = [...pts, pts[0]];
+  s += `<rect x="310" y="20" width="308" height="245" rx="16" fill="#fff" stroke="#a5f3fc" stroke-width="1.8"/>`;
+  s += `<text x="464" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#0e7490" font-family="'Hind Siliguri',sans-serif">${obj.name}</text>`;
+
+  const colW = Math.min(44, Math.floor(260 / closed.length));
+  const startX = 464 - ((closed.length - 1) * colW) / 2;
+  const yRow1 = 92, yRow2 = 144;
+
+  // Shoelace cross lines
+  for (let i = 0; i < closed.length - 1; i++) {
+    const xA = startX + i * colW, xB = startX + (i + 1) * colW;
+    s += `<line x1="${xA}" y1="${yRow1+6}" x2="${xB}" y2="${yRow2-10}" stroke="#16a34a" stroke-width="2" opacity="0.65"/>`;
+    s += `<line x1="${xA}" y1="${yRow2-10}" x2="${xB}" y2="${yRow1+6}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.65"/>`;
+  }
+  closed.forEach(([x,y], i) => {
+    const cxCol = startX + i * colW;
+    s += `<text x="${cxCol}" y="${yRow1}" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">${x}</text>`;
+    s += `<text x="${cxCol}" y="${yRow2}" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">${y}</text>`;
+  });
+
+  s += `<text x="464" y="182" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534" font-family="Fredoka,'Hind Siliguri',sans-serif">সবুজ (+) S₁ = ${s1}   |   লাল (−) S₂ = ${s2}</text>`;
+  s += `<rect x="345" y="202" width="238" height="44" rx="22" fill="#0891b2"/>`;
+  s += `<text x="464" y="229" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Fredoka,'Hind Siliguri',sans-serif">ক্ষেত্রফল = ½|${s1} − (${s2})| = ${area}</text>`;
+
+  shoeLayer.innerHTML = s;
+  shoePanel.innerHTML = `<b>যাচাই:</b> ঘড়ির কাঁটার বিপরীত ক্রমে <span class="m">S₁ = ${s1}</span> এবং <span class="m">S₂ = ${s2}</span> ⇒ ক্ষেত্রফল = <b><span class="m">½ × |${s1 - s2}| = ${area}</span> বর্গ একক</b>!`;
+  M.spark(shoeFx, 464, 224, '#0891b2');
+  miss2.hit(obj.goal);
+}
+
+document.querySelectorAll('#polyBar .pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#polyBar .pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.pop();
+    renderPoly(btn.dataset.k);
+  });
+});
+renderPoly('tri');
+
+/* 4. Tactile Order Mini-Game */
+L.order('#orderBox', [
+  'ছক কাগজে বিন্দুগুলো বসিয়ে ঘড়ির কাঁটার বিপরীত (CCW) ক্রম ঠিক করো',
+  'শীর্ষবিন্দুগুলো ২ সারিতে সাজাও এবং শেষে প্রথম বিন্দুটি পুনরাবৃত্তি করো',
+  'নিচে-ডানে কোণাকুণি গুণগুলোর যোগফল (S₁) থেকে ওপরে-ডানে গুণগুলোর যোগফল (S₂) বিয়োগ করো',
+  'বিয়োগফলকে ২ দিয়ে ভাগ (½|S₁ − S₂|) করলেই নির্ণেয় ক্ষেত্রফল!'
+], 'l2-order', 'শ্যুলেস ধাপ সাজানো');
+
+/* 5. Active Solve (Verified Ex 11.2, p.325) */
+L.solve('#solveBox', [
+  {
+    q: '১। A(2, 3), B(5, 6) এবং C(−1, 4) শীর্ষবিশিষ্ট ত্রিভুজের ক্ষেত্রফল কত বর্গ একক? (অনু. ১১.২ নং ২ক)',
+    ans: 6,
+    hint: '½ | (2×6 + 5×4 + (−1)×3) − (3×5 + 6×(−1) + 4×2) | = ½ | 29 − 17 |।',
+    exp: '½ × 12 = 6 বর্গ একক!'
+  },
+  {
+    q: '২। A(−2, 0), B(5, 0) এবং C(1, 4) ত্রিভুজটির ক্ষেত্রফল কত বর্গ একক? (অনু. ১১.২ নং ১খ)',
+    ans: 14,
+    hint: 'ভূমি AB = 5 − (−2) = 7 একক (X-অক্ষে!), উচ্চতা C-এর কোটি = 4 ⇒ ½ × 7 × 4!',
+    exp: '14 বর্গ একক (উত্তরমালা পৃ. ৩২৫)!'
+  },
+  {
+    q: '৩। (0, 0), (−2, 4), (6, 4) এবং (4, 1) শীর্ষবিশিষ্ট চতুর্ভুজের ক্ষেত্রফল কত বর্গ একক? (অনু. ১১.২ নং ৭ক)',
+    ans: 21,
+    hint: 'ঘড়ির কাঁটার বিপরীত ক্রমে (0,0) → (4,1) → (6,4) → (−2,4) → (0,0) সাজিয়ে শ্যুলেস বসাও!',
+    exp: '½ | (0 + 16 + 24 + 0) − (0 + 6 − 8 + 0) | = ½(42) = 21 বর্গ একক (উত্তরমালা পৃ. ৩২৫)!'
+  },
+  {
+    q: '৪। A(3, 4), B(−4, 2), C(6, −1), D(k, 3) চতুর্ভুজের ক্ষেত্রফল ΔABC-এর তিনগুণ হলে k কত? (উদা. ২৫গ ও নমুনা ৬খ)',
+    ans: 20,
+    hint: '½(23 + 5k) = 3 × (41/2) ⇒ 23 + 5k = 123 ⇒ 5k = 100!',
+    exp: 'k = 20!'
+  }
+], 'solve', 'শ্যুলেস ক্ষেত্রফল সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'A(−a, 0), B(0, −a), C(a, 0), D(0, a) শীর্ষবিশিষ্ট চতুর্ভুজটির ক্ষেত্রফল কত? (নমুনা ৭খ)',
+    ['2a² বর্গ একক', 'a² বর্গ একক', '4a² বর্গ একক', '½ a² বর্গ একক'],
+    'দুই কর্ণ 2a ও 2a পরস্পর লম্ব ⇒ ½ × 2a × 2a = 2a²।',
+    'শ্যুলেস সূত্রে ½[(a²+a²+a²+a²) − 0] = কত?'
+  ],
+  [
+    'A(5, 2), B(1, 6), C(−2, −3) ত্রিভুজটির ক্ষেত্রফল কত বর্গ একক? (অনু. ১১.২ নং ২খ)',
+    ['24 বর্গ একক', '12 বর্গ একক', '48 বর্গ একক', '16 বর্গ একক'],
+    '½|(30 − 3 − 4) − (2 − 12 − 15)| = ½|23 − (−25)| = ½(48) = 24 বর্গ একক (উত্তরমালা পৃ. ৩২৫)!',
+    'শ্যুলেস সূত্রে ½|S₁ − S₂| হিসাব করো!'
+  ],
+  [
+    'A(0, −1), B(−2, 3), C(6, 7), D(8, 3) আয়তক্ষেত্রটির ক্ষেত্রফল কত বর্গ একক? (অনু. ১১.২ নং ৪)',
+    ['40 বর্গ একক', '20 বর্গ একক', '80 বর্গ একক', '32 বর্গ একক'],
+    'AB = √(4+16) = 2√5, BC = √(64+16) = 4√5 ⇒ ক্ষেত্রফল = 2√5 × 4√5 = 40 বর্গ একক!',
+    'দৈর্ঘ্য 4√5 এবং প্রস্থ 2√5 গুণ করো!'
+  ],
+  [
+    'সমকোণী ΔABC-এ ∠B = 90°, AB = 3 এবং অতিভুজ AC = 5 হলে ক্ষেত্রফল কত? (অনু. ১১.৪ নং ৩)',
+    ['6 বর্গ একক', '12 বর্গ একক', '15 বর্গ একক', '7.5 বর্গ একক'],
+    'BC = √(5²−3²) = 4 ⇒ ক্ষেত্রফল = ½ × 3 × 4 = 6 বর্গ একক।',
+    'অতিভুজ 5 ও লম্ব 3 হলে ভূমি কত?'
+  ]
+], 'quiz', 'শ্যুলেস ক্ষেত্রফল কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ ব্যাখ্যা! শ্যুলেস সূত্র এখন তোমার পকেটে।';
+});
+</script>
+</body>
+</html>

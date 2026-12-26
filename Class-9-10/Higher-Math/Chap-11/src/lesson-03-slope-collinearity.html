@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সরলরেখার ঢাল, সমরেখ ও লম্ব-সমান্তরাল — উচ্চতর গণিত অধ্যায় ১১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #ecfeff, #cffafe);
+    border: 1.5px solid #67e8f9; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #164e63; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #67e8f9; background: #fff; color: #155e75;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #cffafe; color: #164e63; border-color: #0891b2; }
+
+  .sl-box {
+    background: #fff; border: 1.5px solid #a5f3fc; border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+  }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #155e75; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0891b2; }
+
+  .pbar { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+  .pbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 6px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #ecfeff; color: #0e7490; border-color: #0891b2; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #67e8f9; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0e7490; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #a5f3fc; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">⛰️</div>
+      <div class="coach-txt">
+        <b>পাহাড়ের খাড়াই মাপার গণিতই হলো ঢাল (<span class="m">Slope m</span>)!</b> পাঠ্যবইয়ের ভাষায় (পৃ. ২৬৩) ঢাল মানে <b><span class="m">ওঠা / হাঁটা = (y₂ − y₁) / (x₂ − x₁) = tanθ</span></b>! রেখা ওপরে উঠলে ঢাল ধনাত্মক (<span class="m">m &gt; 0</span>, সূক্ষ্মকোণ), নিচে নামলে ঋণাত্মক (<span class="m">m &lt; 0</span>, স্থূলকোণ)!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নমুনা MCQ ৩ (পৃ. ২৭০): <span class="m">P(6, −3)</span> এবং <span class="m">Q(−1, 4)</span> বিন্দুগামী সরলরেখাটি X-অক্ষের ধনাত্মক দিকের সাথে কত ডিগ্রি কোণ উৎপন্ন করে? (আগে ঢাল <span class="m">m</span> বের করো!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">45°</button>
+        <button class="pred-btn" data-ok="1">135° (কারণ m = (4−(−3))/(−1−6) = −1 = tan 135°!)</button>
+        <button class="pred-btn" data-ok="0">90°</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Slope & Angle Protractor Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ঢাল (<span class="m">m = tanθ</span>) ও লম্ব-সমান্তরাল চাঁদা</h2>
+    <div id="mission3"></div>
+
+    <div class="pbar" id="pbar">
+      <button class="pbtn on" data-th="45">θ = 45° (m = +1, সূক্ষ্মকোণ)</button>
+      <button class="pbtn" data-th="135">θ = 135° (m = −1, স্থূলকোণ!)</button>
+      <button class="pbtn" data-th="0">θ = 0° (m = 0, আনুভূমিক)</button>
+      <button class="pbtn" data-th="90">θ = 90° (অসংজ্ঞায়িত, উল্লম্ব)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>X-অক্ষের ধনাত্মক দিকের সাথে কোণ θ (0° থেকে 175°):</span><b id="thRead">θ = 45° · m = tan(45°) = 1.00</b></label>
+      <input id="thSl" type="range" min="0" max="175" step="5" value="45">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="slpSvg" viewBox="0 0 640 275" width="100%" aria-label="সরলরেখার ঢাল ও কোণ ল্যাব">
+        <rect x="0" y="0" width="640" height="275" rx="16" fill="#f0fdff"/>
+        <g id="slpLayer"></g>
+        <g id="slpFx"></g>
+      </svg>
+    </div>
+
+    <p id="slpNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 সমরেখতা, সমান্তরাল ও লম্ব রেখার ৩ জাদু-শর্ত</h2>
+    <div class="card">
+      <p>• <b>সমরেখ (Collinear):</b> তিনটি বিন্দু <span class="m">A, B, C</span> একই সরলরেখায় থাকবে ⟺ <b><span class="m">m_{AB} = m_{BC}</span></b>! (যেমন উদা. ১৮: <span class="m">(1,−1), (2,2), (4,t) ⇒ 3/1 = (t−2)/2 ⇒ t = 8</span>!)</p>
+      <p>• <b>সমান্তরাল (Parallel):</b> দুটি রেখা সমান্তরাল ⟺ তাদের ঢাল সমান <b><span class="m">m₁ = m₂</span></b>! (যেমন উদা. ১৯: <span class="m">t = −1, 2</span>।)</p>
+      <p>• <b>পরস্পর লম্ব (Perpendicular):</b> দুটি রেখা পরস্পর লম্ব ⟺ তাদের ঢালদ্বয়ের গুণফল <b><span class="m">m₁ · m₂ = −1</span></b>! (যেমন নমুনা MCQ ১: <span class="m">m₁ = 1/2, m₂ = −2 ⇒ m₁·m₂ = −1</span>!)</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ঢাল-সমান্তরাল-লম্ব মন্ত্র:</b><br>
+      <i>"<b>ওঠা বাই হাঁটা</b>—কোটির অন্তর ভাগ ভুজের অন্তর,<br>
+      <b>সমান্তরাল ও সমরেখে</b> ঢাল দুটো হয় <b>সমান</b> নিরন্তর!<br>
+      <b>লম্ব</b> হলে ঢাল দুটির গুণফল <b>−1</b> (উল্টে মাইনাস)!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ১</div>
+        <div class="f-q">(a, 0), (0, b) ও (1, 1) সমরেখ হলে দেখাও a + b = ab (নমুনা ৬ক)</div>
+        <div class="f-a">ঢাল সমান করে: <span class="m">(b − 0)/(0 − a) = (1 − b)/(1 − 0) ⇒ b = −a + ab ⇒ <b>a + b = ab</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ২</div>
+        <div class="f-q">A(t, 1), B(2, 4), C(1, t) তিনটি ভিন্ন বিন্দু সমরেখ হলে t কত? (নমুনা ৭গ)</div>
+        <div class="f-a"><span class="m">3/(2−t) = (t−4)/(−1) ⇒ (2−t)(4−t) = 3 ⇒ (t−1)(t−5) = 0</span>। কিন্তু <span class="m">t = 1</span> হলে <span class="m">A = C = (1,1)</span> (ভিন্ন নয়!) ⇒ তাই <b><span class="m">t = 5</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৩</div>
+        <div class="f-q">ax + by + c = 0 রেখাটির ঢাল চট করে কীভাবে বের করব?</div>
+        <div class="f-a"><span class="m">y = (−a/b)x − c/b</span> ⇒ ঢাল <b><span class="m">m = −a / b = −(x-এর সহগ) / (y-এর সহগ)</span></b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ঢালের মানের সাথে রেখার ধরন মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি ঢাল বা শর্তের সাথে সঠিক জ্যামিতিক অর্থটি মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১১.৩ — উত্তরমালা পৃ. ৩২৫ যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: সরলরেখার ঢাল → বক্ররেখার অন্তরীকরণ (dy/dx)!</summary>
+      <div class="bridge-body">
+        <p>আজ তুমি সরলরেখার গড় পরিবর্তনের হার <span class="m">m = Δy / Δx</span> শিখলে। যখন দুটি বিন্দু অসীম কাছাকাছি আসে (<span class="m">Δx → 0</span>), তখন এই ঢালই পরিণত হয় ক্যালকুলাসের <b>অন্তরজ (Derivative) <span class="m">dy/dx</span></b>—যা দিয়ে রকেটের তাৎক্ষণিক বেগ ও বক্ররেখার স্পর্শকের ঢাল বের করা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">A(t, 1), B(2, 4), C(1, t)</span> তিনটি <b>ভিন্ন</b> বিন্দু সমরেখ সমাধান করে আমরা <span class="m">t = 1</span> ও <span class="m">t = 5</span> পেলাম। কেন <span class="m">t = 1</span> বাদ দিতে হয়—বন্ধুকে ২ লাইনে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: t = 1 বসালে A(1, 1) এবং C(1, 1) একই বিন্দু হয়ে যায়, কিন্তু প্রশ্নে বলা আছে তিনটি ভিন্ন বিন্দু! তাই একমাত্র বৈধ মান t = 5..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সরলরেখার ঢাল, সমরেখ ও লম্ব-সমান্তরাল',
+  tag: 'উচ্চতর গণিত ১১.৩',
+  color: '#0891b2',
+  maxStars: 5,
+  next: 'lesson-04-straight-line-equations.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">m = (4+3)/(−1−6) = −1 = tan(135°)</span> ⇒ X-অক্ষের ধনাত্মক দিকের সাথে <b>135°</b> কোণ!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>হিসাব করো:</b> <span class="m">m = 7/(−7) = −1</span>। যেহেতু <span class="m">tan(135°) = −1</span>, তাই কোণটি <b>135°</b>!';
+    }
+  });
+});
+
+/* 2. Interactive Slope & Angle Protractor */
+const miss3 = L.mission('#mission3', [
+  { id: 'acute', text: 'ধনাত্মক ঢাল (θ = 45°, m = +1) ও এর লম্ব রেখা (m⊥ = −1) দেখো' },
+  { id: 'obt',   text: 'ঋণাত্মক ঢাল (θ = 135°, m = −1) পর্যবেক্ষণ করো' },
+  { id: 'vert',  text: 'উল্লম্ব রেখা (θ = 90°, অসংজ্ঞায়িত ঢাল) পর্যবেক্ষণ করো' }
+], 'l3-mission', 'ঢাল চাঁদা মাস্টারি');
+
+const thSl = document.getElementById('thSl');
+const thRead = document.getElementById('thRead');
+const slpLayer = document.getElementById('slpLayer');
+const slpFx = document.getElementById('slpFx');
+const slpNote = document.getElementById('slpNote');
+
+function renderSlope() {
+  const deg = Number(thSl.value);
+  const rad = deg * Math.PI / 180;
+  const cx = 185, cy = 148, R = 105;
+  const isVert = deg === 90;
+  const isHoriz = deg === 0;
+  const m = isVert ? Infinity : Math.tan(rad);
+  const mStr = isVert ? 'অসংজ্ঞায়িত' : (Math.abs(m) < 1e-6 ? '0' : m.toFixed(2));
+  const mPerp = isVert ? '0' : (isHoriz ? 'অসংজ্ঞায়িত' : (-1 / m).toFixed(2));
+
+  thRead.textContent = `θ = ${deg}° · m = tan(${deg}°) = ${mStr}`;
+
+  const dx = R * Math.cos(rad), dy = R * Math.sin(rad);
+  // Perpendicular line
+  const pdx = -dy * 0.85, pdy = dx * 0.85;
+
+  let s = `
+    <line x1="${cx-R-20}" y1="${cy}" x2="${cx+R+20}" y2="${cy}" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="${cx}" y1="${cy-R-15}" x2="${cx}" y2="${cy+R+15}" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1.5"/>
+
+    <line x1="${(cx-pdx).toFixed(1)}" y1="${(cy+pdy).toFixed(1)}" x2="${(cx+pdx).toFixed(1)}" y2="${(cy-pdy).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="2.2"/>
+    <line x1="${(cx-dx).toFixed(1)}" y1="${(cy+dy).toFixed(1)}" x2="${(cx+dx).toFixed(1)}" y2="${(cy-dy).toFixed(1)}" stroke="#0891b2" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="5.5" fill="#0f172a"/>
+
+    <rect x="335" y="24" width="282" height="226" rx="16" fill="#fff" stroke="#a5f3fc" stroke-width="1.8"/>
+    <text x="476" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490" font-family="'Hind Siliguri',sans-serif">📈 ঢাল বিশ্লেষণ (m = tanθ)</text>
+    <text x="355" y="92" font-size="14.5" font-weight="700" fill="#0891b2" font-family="Fredoka,'Hind Siliguri',sans-serif">মূল রেখার ঢাল: m₁ = ${mStr}</text>
+    <text x="355" y="126" font-size="14.5" font-weight="700" fill="#64748b" font-family="Fredoka,'Hind Siliguri',sans-serif">লম্ব রেখার ঢাল: m₂ = ${mPerp}</text>
+    <text x="355" y="160" font-size="14.5" font-weight="700" fill="#166534" font-family="Fredoka,'Hind Siliguri',sans-serif">গুণফল: ${isVert||isHoriz ? 'অক্ষ-লম্ব (0 × ∞)' : 'm₁ · m₂ = −1.00 ✅'}</text>
+    <rect x="352" y="182" width="248" height="48" rx="12" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="476" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#164e63" font-family="'Hind Siliguri',sans-serif">${isVert ? 'Y-অক্ষের সমান্তরাল (লম্ব!)' : isHoriz ? 'X-অক্ষের সমান্তরাল (m = 0)' : deg < 90 ? 'সূক্ষ্মকোণ (m > 0, ঊর্ধ্বমুখী ↗)' : 'স্থূলকোণ (m < 0, নিম্নমুখী ↘)'}</text>
+  `;
+  slpLayer.innerHTML = s;
+  slpNote.innerHTML = isVert
+    ? `⚠️ <b>θ = 90°:</b> <span class="m">Δx = 0</span> হওয়ায় ঢাল <b>অসংজ্ঞায়িত</b> (রেখাটি Y-অক্ষের সমান্তরাল)!`
+    : `নীল রেখার ঢাল <b><span class="m">m₁ = ${mStr}</span></b> এবং ধূসর ড্যাশ লম্ব রেখার ঢাল <b><span class="m">m₂ = ${mPerp}</span></b>!`;
+
+  if (deg === 45) { miss3.hit('acute'); M.spark(slpFx, cx + dx*0.6, cy - dy*0.6, '#0891b2'); }
+  if (deg === 135) { miss3.hit('obt'); M.spark(slpFx, cx + dx*0.6, cy - dy*0.6, '#d97706'); }
+  if (deg === 90) miss3.hit('vert');
+}
+
+document.querySelectorAll('#pbar .pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#pbar .pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    thSl.value = btn.dataset.th;
+    L.pop();
+    renderSlope();
+  });
+});
+thSl.addEventListener('input', () => {
+  document.querySelectorAll('#pbar .pbtn').forEach(b => b.classList.remove('on'));
+  renderSlope();
+});
+renderSlope();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['m = +1', 'X-অক্ষের সাথে 45° (সূক্ষ্মকোণ)'],
+  ['m = −1', 'X-অক্ষের সাথে 135° (স্থূলকোণ)'],
+  ['m = 0', 'X-অক্ষের সমান্তরাল'],
+  ['m₁ = m₂', 'দুটি রেখা সমান্তরাল (বা সমরেখ)'],
+  ['m₁ · m₂ = −1', 'দুটি রেখা পরস্পর লম্ব (90°)']
+], 'l3-match', 'ঢাল বৈশিষ্ট্য ম্যাচিং');
+
+/* 5. Active Solve (Verified Ex 11.3) */
+L.solve('#solveBox', [
+  {
+    q: '১। A(1, 1) ও B(3, −3) বিন্দুগামী AB রেখার ঢাল কত? (অনু. ১১.৪ নং ২)',
+    ans: -2,
+    hint: '(−3 − 1) / (3 − 1) = −4 / 2।',
+    exp: 'ঢাল m = −2!'
+  },
+  {
+    q: '২। A(5, −2) এবং B(2, 1) বিন্দুগামী রেখার ঢাল কত? (অনু. ১১.৩ নং ১ক)',
+    ans: -1,
+    hint: '(1 − (−2)) / (2 − 5) = 3 / (−3)।',
+    exp: 'm = −1 (উত্তরমালা পৃ. ৩২৫ যাচাইকৃত!)।'
+  },
+  {
+    q: '৩। A(t, t+1) এবং B(3t, 5t+1) বিন্দুগামী সরলরেখার ঢাল কত? (অনু. ১১.৩ নং ১ঘ)',
+    ans: 2,
+    hint: '((5t+1) − (t+1)) / (3t − t) = 4t / 2t।',
+    exp: 'm = 2 (উত্তরমালা পৃ. ৩২৫)!'
+  },
+  {
+    q: '৪। A(1, −1), B(2, 2) এবং C(4, t) সমরেখ হলে t এর মান কত? (উদা. ১৮)',
+    ans: 8,
+    hint: '(2+1)/(2−1) = (t−2)/(4−2) ⇒ 3 = (t−2)/2!',
+    exp: 't − 2 = 6 ⇒ t = 8!'
+  }
+], 'solve', 'ঢাল ও সমরেখতা সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'x − 2y − 10 = 0 এবং 2x + y − 3 = 0 রেখাদ্বয়ের ঢালদ্বয়ের গুণফল কত? (নমুনা MCQ ১, পৃ. ২৬৯)',
+    ['−1', '1', '2', '−2'],
+    '১ম রেখার ঢাল m₁ = 1/2 এবং ২য় রেখার ঢাল m₂ = −2 ⇒ গুণফল (1/2)×(−2) = −1 (পরস্পর লম্ব!)।',
+    'দুটি সমীকরণকে y = mx + c আকারে লিখে m₁ ও m₂ গুণ করো!'
+  ],
+  [
+    'A(−1, 3) ও B(2, 5) হলে: (i) দৈর্ঘ্য √13  (ii) ঢাল 2/3  (iii) সমীকরণ 2x − 3y = 11। কোনটি সঠিক? (নমুনা MCQ ২, পৃ. ২৭০)',
+    ['i ও ii', 'i ও iii', 'ii ও iii', 'i, ii ও iii'],
+    'দৈর্ঘ্য √(9+4)=√13 ✅, ঢাল (5−3)/(2+1)=2/3 ✅, কিন্তু সমীকরণ 2x − 3y = −11 (11 নয়!) ❌।',
+    'A(−1, 3) বিন্দুটি 2x − 3y = 11-এ বসিয়ে দেখো: −2 − 9 = −11 ≠ 11!'
+  ],
+  [
+    'A(t, 1), B(2, 4) এবং C(1, t) তিনটি ভিন্ন বিন্দু সমরেখ হলে t এর মান কত? (নমুনা ৭গ)',
+    ['5', '1 ও 5 দুটিই', '1', '−5'],
+    'ঢাল সমান করে (t−1)(t−5)=0; কিন্তু t=1 হলে A=C=(1,1) ভিন্ন থাকে না ⇒ শুধু t = 5!',
+    't = 1 বসালে A আর C বিন্দু দুটি কী হয়?'
+  ],
+  [
+    'B(8, 8) এবং D(1, 1) বিন্দুগামী BD রেখা X-অক্ষের সাথে কত ডিগ্রি কোণ উৎপন্ন করে? (নমুনা সৃজনশীল ৫ক)',
+    ['45°', '30°', '60°', '135°'],
+    'ঢাল m = (8−1)/(8−1) = 1 = tan 45° ⇒ 45°!',
+    'BD রেখার ঢাল বের করে tanθ = m বসাও!'
+  ]
+], 'quiz', 'ঢাল ও সমরেখ কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! ভিন্ন বিন্দুর সূক্ষ্ম শর্তটি তোমার নজরে আছে।';
+});
+</script>
+</body>
+</html>
