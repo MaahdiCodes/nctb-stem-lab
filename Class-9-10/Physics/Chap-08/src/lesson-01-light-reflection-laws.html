@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: আলোর প্রকৃতি ও প্রতিফলনের সূত্র — পদার্থবিজ্ঞান অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #f59e0b; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fcd34d;
+    background: #fffbeb; color: #78350f; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fde68a; border-color: #b45309; color: #451a03; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #92400e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fffbeb, #ffffff);
+    border: 1.5px solid #fde68a; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #fcd34d;
+    background: #fff; color: #92400e; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #451a03; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #78350f; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #d97706; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 18px 'Fredoka', 'Hind Siliguri', sans-serif; color: #b45309; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #78350f; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔦</div>
+      <div class="coach-txt">
+        <b>আলো হলো বিদ্যুৎ-চৌম্বকীয় তরঙ্গ!</b> বিশাল তড়িৎচৌম্বক বর্ণালির (গামা থেকে রেডিও) মধ্যে আমাদের চোখ কেবল <span class="m">400 nm – 700 nm</span> তরঙ্গদৈর্ঘ্যের ছোট্ট অংশটুকুই দেখতে পায়—যার নাম <b>দৃশ্যমান আলো</b>! আর কোনো বস্তু থেকে আলো প্রতিফলিত হয়ে চোখে এলে তবেই আমরা তাকে দেখি!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#78350f">🔮 অনুমান করো (সৃজনশীল ১, চিত্র ৮.৩৩-এর সবচেয়ে বড় বোর্ড ফাঁদ!):</div>
+      <p style="margin:6px 0 0">একটি আলোকরশ্মি সমতল দর্পণের <b>তলের (পৃষ্ঠের) সাথে <span class="m">60°</span> কোণে</b> আপতিত হলো। তাহলে <b>প্রতিফলন কোণ (<span class="m">r</span>)</b> কত হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="30" type="button">30° (কারণ অভিলম্বের সাথে i = 90° − 60° = 30°!)</button>
+        <button class="pred-btn" data-p="60" type="button">60°</button>
+        <button class="pred-btn" data-p="120" type="button">120°</button>
+      </div>
+      <div class="pred-fb" id="predFb1">সাবধানে ভাবো—আপতন কোণ কি দর্পণের সাথে মাপা হয়, নাকি অভিলম্বের সাথে?</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔬 ইন্টারঅ্যাকটিভ লেজার প্রতিফলন ও মসৃণ-অমসৃণ পৃষ্ঠ ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnSmooth" type="button">🪞 মসৃণ পৃষ্ঠ (নিয়মিত প্রতিফলন)</button>
+        <button class="mode-btn" id="btnRough" type="button">🪨 অমসৃণ পৃষ্ঠ (ব্যাপ্ত প্রতিফলন)</button>
+        <button class="mode-btn" id="btnCQ1" type="button">📘 সৃজনশীল ১ প্রিসেট (তলের সাথে 60°)</button>
+        <button class="mode-btn" id="btnNorm" type="button">⬇️ লম্ব আপতন (i = 0°)</button>
+      </div>
+
+      <svg id="refSvg" viewBox="0 0 640 265" width="100%" style="display:block;max-height:265px">
+        <rect x="0" y="0" width="640" height="265" rx="14" fill="#0f172a"/>
+        <!-- Smooth mirror lab -->
+        <g id="gSmooth">
+          <!-- Protractor semicircle -->
+          <path d="M 190 210 A 130 130 0 0 1 450 210" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <!-- Normal line -->
+          <line x1="320" y1="40" x2="320" y2="210" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="328" y="54" font-size="12" fill="#cbd5e1" font-weight="700">অভিলম্ব (90°)</text>
+          <!-- Mirror surface -->
+          <rect x="110" y="210" width="420" height="14" rx="4" fill="#38bdf8"/>
+          <line x1="110" y1="224" x2="530" y2="224" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 4"/>
+          <text x="320" y="246" text-anchor="middle" font-size="12.5" fill="#bae6fd" font-weight="700">সমতল দর্পণ (মসৃণ প্রতিফলক পৃষ্ঠ)</text>
+          <!-- Incident ray -->
+          <line id="incRay" x1="230" y1="60" x2="320" y2="210" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+          <!-- Reflected ray -->
+          <line id="refRay" x1="320" y1="210" x2="410" y2="60" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/>
+          <!-- Angle labels -->
+          <text id="lblI" x="268" y="135" text-anchor="middle" font-size="14" fill="#fde047" font-weight="700">i = 30°</text>
+          <text id="lblR" x="372" y="135" text-anchor="middle" font-size="14" fill="#fdba74" font-weight="700">r = 30°</text>
+          <text id="lblSurf" x="195" y="198" text-anchor="middle" font-size="12.5" fill="#38bdf8" font-weight="700">তলের সাথে কোণ = 60°</text>
+          <circle cx="320" cy="210" r="5" fill="#fff"/>
+        </g>
+
+        <!-- Rough surface diffuse reflection -->
+        <g id="gRough" style="display:none">
+          <path d="M 80 210 L 125 192 L 165 215 L 210 188 L 255 212 L 305 194 L 350 214 L 400 189 L 445 212 L 495 195 L 555 210 L 555 232 L 80 232 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Parallel incident rays -->
+          <line x1="120" y1="45" x2="188" y2="198" stroke="#facc15" stroke-width="3"/>
+          <line x1="220" y1="45" x2="288" y2="198" stroke="#facc15" stroke-width="3"/>
+          <line x1="320" y1="45" x2="388" y2="198" stroke="#facc15" stroke-width="3"/>
+          <line x1="420" y1="45" x2="488" y2="198" stroke="#facc15" stroke-width="3"/>
+          <!-- Scattered reflected rays -->
+          <line x1="188" y1="198" x2="135" y2="55" stroke="#fb923c" stroke-width="3"/>
+          <line x1="288" y1="198" x2="365" y2="62" stroke="#fb923c" stroke-width="3"/>
+          <line x1="388" y1="198" x2="310" y2="58" stroke="#fb923c" stroke-width="3"/>
+          <line x1="488" y1="198" x2="570" y2="85" stroke="#fb923c" stroke-width="3"/>
+          <text x="320" y="30" text-anchor="middle" font-size="13.5" fill="#fde68a" font-weight="700">অমসৃণ পৃষ্ঠে ব্যাপ্ত প্রতিফলন: প্রতিটি বিন্দুতে i = r মানলেও রশ্মিগুলো চারদিকে ছড়িয়ে পড়ে!</text>
+          <text x="320" y="252" text-anchor="middle" font-size="12.5" fill="#cbd5e1" font-weight="700">ব্যাপ্ত প্রতিফলনের কারণেই আমরা বইয়ের পাতা ও চারপাশের সব বস্তু দেখতে পাই!</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="ctrlAngle">
+        <div class="ctrl-box">
+          <label><span>আপতন কোণ i (অভিলম্বের সাথে)</span><span id="lblSliderI">30°</span></label>
+          <input id="slI" type="range" min="0" max="85" step="5" value="30">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">আপতন কোণ (i)</div><div class="v" id="roI">30°</div></div>
+        <div class="ro"><div class="k">প্রতিফলন কোণ (r)</div><div class="v" id="roR">30°</div></div>
+        <div class="ro"><div class="k">তলের সাথে কোণ (90° − i)</div><div class="v" id="roSurf">60°</div></div>
+        <div class="ro"><div class="k">দুই রশ্মির মধ্যবর্তী কোণ (i + r)</div><div class="v" id="roTot">60°</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🌈</div>
+      <div class="coach-txt">
+        <b>প্রতিফলনের ২টি সূত্র ও ২টি ধরন (পৃ. ২১৫–২১৮):</b> (১) আপতিত রশ্মি, প্রতিফলিত রশ্মি এবং আপতন বিন্দুতে অঙ্কিত অভিলম্ব একই সমতলে থাকে। (২) আপতন কোণ = প্রতিফলন কোণ (<span class="m">i = r</span>)। আর প্রতিফলন <b>২ প্রকার</b>: মসৃণ পৃষ্ঠে <b>নিয়মিত প্রতিফলন</b> এবং অমসৃণ পৃষ্ঠে <b>ব্যাপ্ত (অনিয়মিত) প্রতিফলন</b>! ফ্রেস্‌নেলের সূত্র অনুযায়ী আপতন কোণ <span class="m">80°–90°</span> হলে কাচেও অনেক বেশি প্রতিফলন হয়!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "অভিলম্ব থেকে মাপবে কোণ, তলের কোণে খেয়ো না ঘোল! লম্ব হয়ে পড়লে আলো, i = r = 0—সেই পথেই ফেরে আলো!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 মৃদু আলোতে গাছের পাতা কালো দেখায় কেন? (সংক্ষিপ্ত প্রশ্ন ২, পৃ. ২৪০)</div>
+        <div class="flip-a">সবুজ পাতা কেবল সবুজ আলো প্রতিফলিত করে, বাকি সব রং শোষণ করে। মৃদু আলোতে পর্যাপ্ত সবুজ আলো না থাকায় কোনো আলোই প্রতিফলিত হয়ে চোখে আসে না—তাই পাতা কালো দেখায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 দর্পণে লম্বভাবে আপতিত রশ্মি একই পথে ফিরে আসে কেন? (পৃ. ২৩৯–২৪০)</div>
+        <div class="flip-a">লম্বভাবে পড়লে রশ্মিটি অভিলম্ব বরাবরই থাকে, তাই আপতন কোণ <span class="m">i = 0°</span>। প্রতিফলনের সূত্রমতে <span class="m">r = i = 0°</span> হওয়ায় রশ্মিটি ঠিক একই পথে ফিরে আসে!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: নিয়মিত নাকি ব্যাপ্ত প্রতিফলন?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ প্রতিফলন কোণের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ১ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ফ্রেস্‌নেলের প্রতিফলন ও টেলিস্কোপের ফ্রন্ট-সারফেস আয়না!</summary>
+      <div class="bridge-body">
+        <p>সাধারণ ঘরোয়া আয়নার পেছনে প্রলেপ থাকে, ফলে সামনের কাচ থেকে ৪% আর পেছনের প্রলেপ থেকে ৯৬% মিলে দুটি হালকা প্রতিবিম্ব হয়। তাই বড় টেলিস্কোপে কাচের <b>সামনের পৃষ্ঠেই</b> রুপা বা অ্যালুমিনিয়ামের প্রলেপ দেওয়া হয় (পাঠ্যবই পৃ. ২১৮)!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে বোঝাও: অমসৃণ পৃষ্ঠে ব্যাপ্ত প্রতিফলন হলে কি প্রতিফলনের সূত্র <span class="m">i = r</span> ভেঙে যায়, নাকি প্রতিটি বিন্দুতে ঠিকই বজায় থাকে?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'আলোর প্রকৃতি ও প্রতিফলনের সূত্র',
+  tag: 'পদার্থবিজ্ঞান ৮ · পাঠ ১',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-02-plane-mirror-images.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb1');
+    if (btn.dataset.p === '30') {
+      L.good();
+      fb.textContent = '🎉 বাহ! একদম ফাঁদ এড়িয়ে গেছ! তলের সাথে 60° মানে অভিলম্বের সাথে i = 90° − 60° = 30°, তাই প্রতিফলন কোণ r = 30°!';
+    } else {
+      L.pop();
+      fb.textContent = '⚠️ সাবধান—এটাই বোর্ডের সেরা ফাঁদ! আপতন কোণ অভিলম্বের সাথে মাপা হয়: i = 90° − 60° = 30° ⇒ r = 30°!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'সৃজনশীল ১ প্রিসেট (তলের সাথে 60°) দেখে i = r = 30° যাচাই করো',
+  'লম্ব আপতন (i = 0°) চালু করে রশ্মিটিকে একই পথে ফিরে যেতে দেখো',
+  'অমসৃণ পৃষ্ঠ (ব্যাপ্ত প্রতিফলন) মোড চালু করে রশ্মির বিচ্ছুরণ দেখো'
+], 'l1-mission', 'অসাধারণ! তুমি প্রতিফলনের সূত্র, লম্ব আপতন আর ব্যাপ্ত প্রতিফলন সব দেখে নিয়েছ!');
+
+const slI = document.getElementById('slI');
+let surfMode = 'smooth';
+
+function updateRay() {
+  const iDeg = parseInt(slI.value, 10);
+  const surfDeg = 90 - iDeg;
+  const rad = (iDeg * Math.PI) / 180;
+  const rayLen = 165;
+  const xIn = 320 - rayLen * Math.sin(rad);
+  const yIn = 210 - rayLen * Math.cos(rad);
+  const xOut = 320 + rayLen * Math.sin(rad);
+  const yOut = 210 - rayLen * Math.cos(rad);
+
+  document.getElementById('incRay').setAttribute('x1', xIn.toFixed(1));
+  document.getElementById('incRay').setAttribute('y1', yIn.toFixed(1));
+  document.getElementById('refRay').setAttribute('x2', xOut.toFixed(1));
+  document.getElementById('refRay').setAttribute('y2', yOut.toFixed(1));
+
+  document.getElementById('lblI').textContent = `i = ${iDeg}°`;
+  document.getElementById('lblR').textContent = `r = ${iDeg}°`;
+  document.getElementById('lblSurf').textContent = `তলের সাথে কোণ = ${surfDeg}°`;
+  document.getElementById('lblSliderI').textContent = `${iDeg}°`;
+  document.getElementById('roI').textContent = `${iDeg}°`;
+  document.getElementById('roR').textContent = `${iDeg}°`;
+  document.getElementById('roSurf').textContent = `${surfDeg}°`;
+  document.getElementById('roTot').textContent = `${2 * iDeg}°`;
+
+  if (surfMode === 'smooth' && iDeg === 30) mission.done(0);
+  if (surfMode === 'smooth' && iDeg === 0) mission.done(1);
+  if (surfMode === 'rough') mission.done(2);
+}
+
+function setSurf(m) {
+  surfMode = m;
+  document.getElementById('btnSmooth').classList.toggle('on', m === 'smooth');
+  document.getElementById('btnRough').classList.toggle('on', m === 'rough');
+  document.getElementById('gSmooth').style.display = m === 'smooth' ? '' : 'none';
+  document.getElementById('gRough').style.display = m === 'rough' ? '' : 'none';
+  document.getElementById('ctrlAngle').style.display = m === 'smooth' ? '' : 'none';
+  updateRay();
+  L.pop();
+}
+
+document.getElementById('btnSmooth').addEventListener('click', () => setSurf('smooth'));
+document.getElementById('btnRough').addEventListener('click', () => setSurf('rough'));
+document.getElementById('btnCQ1').addEventListener('click', () => { slI.value = 30; setSurf('smooth'); });
+document.getElementById('btnNorm').addEventListener('click', () => { slI.value = 0; setSurf('smooth'); });
+slI.addEventListener('input', updateRay);
+updateRay();
+
+/* Sort */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'reg', label: '🪞 নিয়মিত প্রতিফলন (মসৃণ পৃষ্ঠ)' },
+  { id: 'dif', label: '📄 ব্যাপ্ত প্রতিফলন (অমসৃণ পৃষ্ঠ)' }
+], [
+  { text: 'সমতল আয়না', bin: 'reg' },
+  { text: 'বইয়ের কাগজের পাতা', bin: 'dif' },
+  { text: 'স্থির ও শান্ত পুকুরের পানি', bin: 'reg' },
+  { text: 'ঘরের সিমেন্টের দেয়াল', bin: 'dif' },
+  { text: 'চকচকে নতুন স্টিলের চামচ', bin: 'reg' },
+  { text: 'রাস্তার পিচঢালা তল', bin: 'dif' }
+], 'l1-sort', 'নিয়মিত আর ব্যাপ্ত প্রতিফলন একদম পরিষ্কার!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(সৃজনশীল ১গ, পৃ. ২৩৯) একটি আলোকরশ্মি দর্পণের তলের সাথে 60° কোণে আপতিত হলে প্রতিফলন কোণ r কত ডিগ্রি?',
+    ans: 30,
+    hint: 'অভিলম্বের সাথে আপতন কোণ i = 90° − 60° = 30° ⇒ r = i = 30°!'
+  },
+  {
+    q: 'আপতন কোণ 42° হলে আপতিত ও প্রতিফলিত রশ্মির মধ্যবর্তী মোট কোণ (i + r) কত ডিগ্রি?',
+    ans: 84,
+    hint: 'i = r = 42° ⇒ মোট কোণ = 42° + 42° = 84°।'
+  },
+  {
+    q: 'দর্পণের ওপর লম্বভাবে আপতিত আলোকরশ্মির প্রতিফলন কোণ কত ডিগ্রি?',
+    ans: 0,
+    hint: 'অভিলম্ব বরাবর আপতিত ⇒ i = 0° ⇒ r = 0°!'
+  }
+], 'solve', 'প্রতিফলন কোণের সব অঙ্ক একদম নিখুঁত হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ২৩৭) প্রতিফলন কত প্রকার?',
+    ['2', '4', '3', '1'],
+    'প্রতিফলন ২ প্রকার: নিয়মিত প্রতিফলন (মসৃণ পৃষ্ঠে) এবং ব্যাপ্ত বা অনিয়মিত প্রতিফলন (অমসৃণ পৃষ্ঠে)!',
+    'মসৃণ ও অমসৃণ পৃষ্ঠের দুই ধরন কী কী?'
+  ],
+  [
+    'মানুষের চোখ আলোর কোন তরঙ্গদৈর্ঘ্যের পাল্লা দেখতে পায়?',
+    ['400 nm থেকে 700 nm', '10 nm থেকে 100 nm', '1 mm থেকে 1 m', '1000 nm থেকে 5000 nm'],
+    'দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্য 400 nm (বেগুনি) থেকে 700 nm (লাল)—চিত্র ৮.০১!',
+    'পাঠ্যবই পৃ. ২১২-এর চিত্র ৮.০১ দেখো!'
+  ],
+  [
+    'একটি আলোকরশ্মি দর্পণের পৃষ্ঠের সাথে 25° কোণে পড়লে প্রতিফলন কোণ কত হবে?',
+    ['65°', '25°', '50°', '90°'],
+    'i = 90° − 25° = 65°, তাই প্রতিফলন কোণ r = 65°!',
+    'আগে 90° থেকে 25° বিয়োগ করে আপতন কোণ বের করো!'
+  ]
+], 'quiz', 'পাঠ ১ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l1-teach', 'দারুণ ব্যাখ্যা! অমসৃণ পৃষ্ঠের প্রতিটি ক্ষুদ্র বিন্দুতে i = r ঠিকই বজায় থাকে—শুধু পৃষ্ঠের ঢাল ভিন্ন হওয়ায় রশ্মিগুলো ভিন্ন দিকে ছড়ায়!');
+});
+</script>
+</body>
+</html>

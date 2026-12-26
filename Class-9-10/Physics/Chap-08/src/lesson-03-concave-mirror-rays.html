@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: অবতল গোলীয় দর্পণ ও রশ্মিচিত্র — পদার্থবিজ্ঞান অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #f59e0b; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fcd34d;
+    background: #fffbeb; color: #78350f; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fde68a; border-color: #b45309; color: #451a03; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #92400e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fffbeb, #ffffff);
+    border: 1.5px solid #fde68a; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1.5px solid #fcd34d;
+    background: #fff; color: #92400e; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #451a03; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #78350f; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #d97706; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 16px 'Fredoka', 'Hind Siliguri', sans-serif; color: #b45309; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #78350f; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🥄</div>
+      <div class="coach-txt">
+        <b>একটা চকচকে স্টিলের চামচের ভেতরের দিকটাই হলো অবতল দর্পণ (Concave Mirror)!</b> কাছে আঙুল নিলে আঙুল <b>বড় ও সোজা</b> দেখায়—কিন্তু আস্তে আস্তে দূরে সরালেই চমক! হঠাৎ প্রতিবিম্ব <b>উল্টে গিয়ে বাস্তব</b> হয়ে যায়! আজ লাইভ রশ্মিচিত্র ল্যাবে ৬টি অবস্থানের সব জাদু নিজের চোখে দেখো!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#78350f">🔮 অনুমান করো (চিত্র ৮.৩১ — অফিশিয়াল নমুনা ৪ ও ৫!):</div>
+      <p style="margin:6px 0 0">অবতল দর্পণের প্রধান ফোকাস <span class="m">F</span> এবং বক্রতার কেন্দ্র <span class="m">C</span>-এর মাঝখানে কোনো বস্তু রাখলে তার প্রতিবিম্ব কোথায় ও কেমন হবে?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="beyond-mag" type="button">C ও অসীমের মাঝে · বাস্তব, উল্টো ও বিবর্ধিত (বড়)!</button>
+        <button class="pred-btn" data-p="in-dim" type="button">F ও C-এর মাঝে · ছোট ও সোজা</button>
+        <button class="pred-btn" data-p="behind" type="button">দর্পণের পেছনে · অবাস্তব ও ছোট</button>
+      </div>
+      <div class="pred-fb" id="predFb3">উত্তর বেছে নাও, তারপর নিচের অবতল দর্পণ রশ্মিচিত্র ল্যাবে বস্তুটিকে স্লাইড করে দেখো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔭 লাইভ অবতল দর্পণ রশ্মিচিত্র বিল্ডার (f = 10 cm, R = 20 cm)</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn" id="pBeyondC" type="button">১. C-এর বাইরে (u=30)</button>
+        <button class="mode-btn" id="pAtC" type="button">২. ঠিক C-তে (u=20)</button>
+        <button class="mode-btn on" id="pFC" type="button">৩. F ও C-এর মাঝে (চিত্র ৮.৩১, u=15)</button>
+        <button class="mode-btn" id="pAtF" type="button">৪. ঠিক F-এ (u=10)</button>
+        <button class="mode-btn" id="pPF" type="button">৫. P ও F-এর মাঝে (ডেন্টিস্ট, u=6)</button>
+      </div>
+
+      <svg id="concSvg" viewBox="0 0 640 265" width="100%" style="display:block;max-height:265px">
+        <rect x="0" y="0" width="640" height="265" rx="14" fill="#ffffff"/>
+        <!-- Principal axis -->
+        <line x1="15" y1="140" x2="625" y2="140" stroke="#94a3b8" stroke-width="1.8"/>
+        <!-- Concave mirror arc at x = 420 (facing left) -->
+        <path d="M 398 32 Q 436 140 398 248" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 404 32 Q 442 140 404 248" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+        <!-- Pole P, Focus F (x=320, f=100px=10cm), Center C (x=220, R=200px=20cm) -->
+        <circle cx="417" cy="140" r="4" fill="#0369a1"/>
+        <text x="424" y="158" font-size="12.5" fill="#0369a1" font-weight="700">P</text>
+        <circle cx="320" cy="140" r="4.5" fill="#dc2626"/>
+        <text x="320" y="159" text-anchor="middle" font-size="13" fill="#dc2626" font-weight="700">F (10 cm)</text>
+        <circle cx="220" cy="140" r="4.5" fill="#7c3aed"/>
+        <text x="220" y="159" text-anchor="middle" font-size="13" fill="#7c3aed" font-weight="700">C (20 cm)</text>
+
+        <!-- Dynamic rays -->
+        <path id="rayParIn" d="" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+        <path id="rayParOut" d="" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+        <path id="rayFocIn" d="" fill="none" stroke="#10b981" stroke-width="2.5"/>
+        <path id="rayFocOut" d="" fill="none" stroke="#059669" stroke-width="2.5"/>
+        <path id="rayVirt1" d="" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+        <path id="rayVirt2" d="" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+
+        <!-- Object arrow (height = 42 px) -->
+        <line id="cObj" x1="270" y1="140" x2="270" y2="98" stroke="#dc2626" stroke-width="5"/>
+        <polygon id="cObjH" points="270,88 262,102 278,102" fill="#dc2626"/>
+        <text id="cObjLbl" x="270" y="80" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">বস্তু</text>
+
+        <!-- Image arrow -->
+        <line id="cImg" x1="120" y1="140" x2="120" y2="220" stroke="#7c3aed" stroke-width="5"/>
+        <polygon id="cImgH" points="120,232 112,216 128,216" fill="#7c3aed"/>
+        <text id="cImgLbl" x="120" y="250" text-anchor="middle" font-size="12" fill="#6d28d9" font-weight="700">প্রতিবিম্ব</text>
+
+        <text id="cBanner" x="320" y="22" text-anchor="middle" font-size="13.5" fill="#92400e" font-weight="700">বস্তু F ও C-এর মাঝে → বিম্ব C-এর বাইরে (বাস্তব, উল্টো ও বিবর্ধিত!)</text>
+      </svg>
+
+      <div class="ctrl-row">
+        <div class="ctrl-box">
+          <label><span>বস্তুর দূরত্ব u (স্লাইড করে সরাও!)</span><span id="lblU">15.0 cm</span></label>
+          <input id="slU" type="range" min="4" max="36" step="1" value="15">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">বিম্বের দূরত্ব v</div><div class="v" id="roV">30.0 cm</div></div>
+        <div class="ro"><div class="k">বিবর্ধন |m| = |v/u|</div><div class="v" id="roM">2.00×</div></div>
+        <div class="ro"><div class="k">অবস্থান</div><div class="v" id="roPos">C ও অসীমের মাঝে</div></div>
+        <div class="ro"><div class="k">প্রকৃতি ও আকার</div><div class="v" id="roNat">বাস্তব, উল্টো, বড়</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📏</div>
+      <div class="coach-txt">
+        <b>গোলীয় দর্পণের ৩টি সোনালি রশ্মি নিয়ম (পৃ. ২২৯):</b> (১) প্রধান অক্ষের <b>সমান্তরাল</b> রশ্মি প্রতিফলনের পর <b>ফোকাস F</b> দিয়ে যায়। (২) <b>ফোকাস F</b> দিয়ে যাওয়া রশ্মি প্রতিফলনের পর প্রধান অক্ষের <b>সমান্তরাল</b> হয়। (৩) <b>কেন্দ্র C</b> দিয়ে যাওয়া রশ্মি দর্পণে লম্বভাবে পড়ে <b>একই পথে</b> ফিরে যায়! আর ফোকাস দূরত্ব সবসময় বক্রতার ব্যাসার্ধের অর্ধেক: <b><span class="m">f = R / 2</span></b>!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "বস্তু যত আসে কাছে, বাস্তব বিম্ব দূরে নাচে—ছোট থেকে সমান (C-তে), তারপর হয় বিশাল! F পেরিয়ে P-এর কাছে গেলেই জাদু—দর্পণ পেছনে অবাস্তব, সোজা আর বড়!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 ঠিক বক্রতার কেন্দ্র C-তে বস্তু রাখলে বিম্ব কেমন হয়? (ক্লিক করো)</div>
+        <div class="flip-a">ঠিক বক্রতার কেন্দ্র <span class="m">C</span>-তেই গঠিত হয়—বাস্তব, উল্টো এবং বস্তুর ঠিক <b>সমান দৈর্ঘ্যের</b> (<span class="m">m = 1</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 অবতল দর্পণে কখন অবাস্তব ও সোজা প্রতিবিম্ব পাওয়া যায়? (ক্লিক করো)</div>
+        <div class="flip-a">একমাত্র যখন বস্তুকে <b>মেরু P এবং প্রধান ফোকাস F-এর মাঝখানে</b> (<span class="m">u &lt; f</span>) রাখা হয়—ডেন্টিস্টরা ও শেভিং মিররে ঠিক এটাই কাজে লাগান!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: বস্তুর অবস্থান বনাম অবতল দর্পণে প্রতিবিম্ব মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ ফোকাস দূরত্ব ও দর্পণ সমীকরণের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৩ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গোলীয় দর্পণ সমীকরণ 1/u + 1/v = 1/f!</summary>
+      <div class="bridge-body">
+        <p>রশ্মিচিত্রের জ্যামিতি থেকেই বের হয় জাদুকরি দর্পণ সমীকরণ <span class="m">1/u + 1/v = 1/f = 2/R</span>! অবতল দর্পণের ফোকাস দূরত্ব <span class="m">f &gt; 0</span> (বাস্তব ফোকাস), আর <span class="m">v &gt; 0</span> হলে বাস্তব বিম্ব এবং <span class="m">v &lt; 0</span> হলে অবাস্তব বিম্ব!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে বোঝাও: ঠিক প্রধান ফোকাস <span class="m">F</span>-এ টর্চলাইটের বাল্ব রাখলে কেন আলোকরশ্মি বহুদূর পর্যন্ত সমান্তরাল বিম হয়ে ছুটে যায়?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'অবতল গোলীয় দর্পণ ও রশ্মিচিত্র',
+  tag: 'পদার্থবিজ্ঞান ৮ · পাঠ ৩',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-04-convex-mirror-magnification-uses.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb3');
+    if (btn.dataset.p === 'beyond-mag') {
+      L.good();
+      fb.textContent = '🎉 একদম নিখুঁত! বস্তু F ও C-এর মাঝে থাকলে বিম্ব C ও অসীমের মাঝে গঠিত হয়—বাস্তব, উল্টো ও বিবর্ধিত!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 নিচের ল্যাবে এখনই প্রিসেট ৩ (F ও C-এর মাঝে) দেখো—বিম্বটি C-এর বাইরে, উল্টো ও বস্তুর চেয়ে বড়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'বস্তুটিকে ঠিক C-তে (u = 20 cm) নিয়ে দেখো সমান আকারের (1.00×) বাস্তব বিম্ব তৈরি হয়',
+  'বস্তুটিকে P ও F-এর মাঝে (u ≤ 8 cm) এনে দর্পণের পেছনে অবাস্তব-সোজা-বিবর্ধিত বিম্ব দেখো',
+  'বস্তুটিকে C-এর বাইরে (u ≥ 28 cm) নিয়ে ছোট (খর্বিত) বাস্তব বিম্ব দেখো'
+], 'l3-mission', 'অসাধারণ! অবতল দর্পণের ৬টি অবস্থানের সব রশ্মিচিত্র তোমার নখদর্পণে!');
+
+const slU = document.getElementById('slU');
+const fCm = 10;
+const poleX = 417, axisY = 140, scale = 10, objH = 42;
+
+function setBtnActive(id) {
+  ['pBeyondC', 'pAtC', 'pFC', 'pAtF', 'pPF'].forEach(k => {
+    document.getElementById(k).classList.toggle('on', k === id);
+  });
+}
+
+function renderConcave() {
+  const u = parseFloat(slU.value);
+  const xObj = poleX - u * scale;
+  const yObjTop = axisY - objH;
+
+  document.getElementById('lblU').textContent = u.toFixed(1) + ' cm';
+  document.getElementById('cObj').setAttribute('x1', xObj.toFixed(1));
+  document.getElementById('cObj').setAttribute('x2', xObj.toFixed(1));
+  document.getElementById('cObj').setAttribute('y2', (yObjTop + 10).toFixed(1));
+  document.getElementById('cObjH').setAttribute('points', `${xObj.toFixed(1)},${yObjTop.toFixed(1)} ${(xObj - 7).toFixed(1)},${(yObjTop + 13).toFixed(1)} ${(xObj + 7).toFixed(1)},${(yObjTop + 13).toFixed(1)}`);
+  document.getElementById('cObjLbl').setAttribute('x', xObj.toFixed(1));
+
+  const mX = poleX - 4;
+  document.getElementById('rayParIn').setAttribute('d', `M ${xObj.toFixed(1)} ${yObjTop.toFixed(1)} L ${mX} ${yObjTop.toFixed(1)}`);
+
+  const cImg = document.getElementById('cImg');
+  const cImgH = document.getElementById('cImgH');
+  const cImgLbl = document.getElementById('cImgLbl');
+  const v1 = document.getElementById('rayVirt1');
+  const v2 = document.getElementById('rayVirt2');
+
+  if (Math.abs(u - fCm) < 0.2) {
+    /* Object at F: parallel reflected rays */
+    const dxF = 320 - mX, dyF = axisY - yObjTop;
+    document.getElementById('rayParOut').setAttribute('d', `M ${mX} ${yObjTop.toFixed(1)} L ${(mX + dxF * 2.8).toFixed(1)} ${(yObjTop + dyF * 2.8).toFixed(1)}`);
+    document.getElementById('rayFocIn').setAttribute('d', `M ${xObj.toFixed(1)} ${yObjTop.toFixed(1)} L ${poleX} ${axisY}`);
+    document.getElementById('rayFocOut').setAttribute('d', `M ${poleX} ${axisY} L ${(poleX - 240).toFixed(1)} ${(axisY + (objH / (u * scale)) * 240).toFixed(1)}`);
+    v1.setAttribute('d', ''); v2.setAttribute('d', '');
+    cImg.setAttribute('opacity', '0'); cImgH.setAttribute('opacity', '0'); cImgLbl.setAttribute('opacity', '0');
+    document.getElementById('roV').textContent = '∞ (অসীম)';
+    document.getElementById('roM').textContent = 'অসীম';
+    document.getElementById('roPos').textContent = 'অসীম দূরত্বে';
+    document.getElementById('roNat').textContent = 'কোনো বিম্ব গঠিত হয় না';
+    document.getElementById('cBanner').textContent = 'বস্তু ঠিক ফোকাস F-এ → প্রতিফলিত রশ্মি সমান্তরাল (টর্চলাইট/সার্চলাইট)!';
+    setBtnActive('pAtF');
+    return;
+  }
+
+  const v = (u * fCm) / (u - fCm);
+  const mag = Math.abs(v / u);
+  const rawImgX = poleX - v * scale;
+  const clampedImgX = Math.max(26, Math.min(610, rawImgX));
+  const rawH = objH * mag;
+  const clampedH = Math.min(105, Math.max(14, rawH));
+
+  cImg.setAttribute('opacity', '1'); cImgH.setAttribute('opacity', '1'); cImgLbl.setAttribute('opacity', '1');
+
+  if (v > 0) {
+    /* Real, inverted */
+    const yImgTip = axisY + clampedH;
+    cImg.setAttribute('x1', clampedImgX.toFixed(1));
+    cImg.setAttribute('x2', clampedImgX.toFixed(1));
+    cImg.setAttribute('y2', (yImgTip - 10).toFixed(1));
+    cImg.setAttribute('stroke-dasharray', '');
+    cImgH.setAttribute('points', `${clampedImgX.toFixed(1)},${yImgTip.toFixed(1)} ${(clampedImgX - 7).toFixed(1)},${(yImgTip - 13).toFixed(1)} ${(clampedImgX + 7).toFixed(1)},${(yImgTip - 13).toFixed(1)}`);
+    cImgLbl.setAttribute('x', clampedImgX.toFixed(1));
+    cImgLbl.setAttribute('y', Math.min(256, yImgTip + 16).toFixed(1));
+    cImgLbl.textContent = 'বাস্তব বিম্ব';
+
+    document.getElementById('rayParOut').setAttribute('d', `M ${mX} ${yObjTop.toFixed(1)} L ${clampedImgX.toFixed(1)} ${yImgTip.toFixed(1)}`);
+    document.getElementById('rayFocIn').setAttribute('d', `M ${xObj.toFixed(1)} ${yObjTop.toFixed(1)} L ${poleX} ${axisY}`);
+    document.getElementById('rayFocOut').setAttribute('d', `M ${poleX} ${axisY} L ${clampedImgX.toFixed(1)} ${yImgTip.toFixed(1)}`);
+    v1.setAttribute('d', ''); v2.setAttribute('d', '');
+
+    document.getElementById('roV').textContent = v.toFixed(1) + ' cm';
+    document.getElementById('roM').textContent = mag.toFixed(2) + '×';
+    if (Math.abs(u - 20) < 0.5) {
+      document.getElementById('roPos').textContent = 'ঠিক কেন্দ্র C-তে';
+      document.getElementById('roNat').textContent = 'বাস্তব, উল্টো, সমান';
+      document.getElementById('cBanner').textContent = 'বস্তু ঠিক C-তে → বিম্ব ঠিক C-তে (বাস্তব, উল্টো ও সমান দৈর্ঘ্যের)!';
+      setBtnActive('pAtC');
+      mission.done(0);
+    } else if (u > 20) {
+      document.getElementById('roPos').textContent = 'F ও C-এর মাঝে';
+      document.getElementById('roNat').textContent = 'বাস্তব, উল্টো, খর্বিত';
+      document.getElementById('cBanner').textContent = 'বস্তু C-এর বাইরে → বিম্ব F ও C-এর মাঝে (বাস্তব, উল্টো ও ছোট)!';
+      setBtnActive('pBeyondC');
+      if (u >= 28) mission.done(2);
+    } else {
+      document.getElementById('roPos').textContent = 'C ও অসীমের মাঝে';
+      document.getElementById('roNat').textContent = 'বাস্তব, উল্টো, বিবর্ধিত';
+      document.getElementById('cBanner').textContent = 'বস্তু F ও C-এর মাঝে (চিত্র ৮.৩১) → বিম্ব C-এর বাইরে (বাস্তব, উল্টো ও বিবর্ধিত)!';
+      setBtnActive('pFC');
+    }
+  } else {
+    /* Virtual, upright behind mirror */
+    const yImgTip = axisY - clampedH;
+    cImg.setAttribute('x1', clampedImgX.toFixed(1));
+    cImg.setAttribute('x2', clampedImgX.toFixed(1));
+    cImg.setAttribute('y2', (yImgTip + 10).toFixed(1));
+    cImg.setAttribute('stroke-dasharray', '6 4');
+    cImgH.setAttribute('points', `${clampedImgX.toFixed(1)},${yImgTip.toFixed(1)} ${(clampedImgX - 7).toFixed(1)},${(yImgTip + 13).toFixed(1)} ${(clampedImgX + 7).toFixed(1)},${(yImgTip + 13).toFixed(1)}`);
+    cImgLbl.setAttribute('x', clampedImgX.toFixed(1));
+    cImgLbl.setAttribute('y', Math.max(40, yImgTip - 8).toFixed(1));
+    cImgLbl.textContent = 'অবাস্তব বিম্ব';
+
+    document.getElementById('rayParOut').setAttribute('d', `M ${mX} ${yObjTop.toFixed(1)} L 210 ${(axisY + (axisY - yObjTop) * 1.15).toFixed(1)}`);
+    document.getElementById('rayFocIn').setAttribute('d', `M ${xObj.toFixed(1)} ${yObjTop.toFixed(1)} L ${poleX} ${axisY}`);
+    document.getElementById('rayFocOut').setAttribute('d', `M ${poleX} ${axisY} L 220 ${(axisY + objH * (197 / (u * scale))).toFixed(1)}`);
+    v1.setAttribute('d', `M ${mX} ${yObjTop.toFixed(1)} L ${clampedImgX.toFixed(1)} ${yImgTip.toFixed(1)}`);
+    v2.setAttribute('d', `M ${poleX} ${axisY} L ${clampedImgX.toFixed(1)} ${yImgTip.toFixed(1)}`);
+
+    document.getElementById('roV').textContent = Math.abs(v).toFixed(1) + ' cm (পেছনে)';
+    document.getElementById('roM').textContent = mag.toFixed(2) + '×';
+    document.getElementById('roPos').textContent = 'দর্পণের পেছনে';
+    document.getElementById('roNat').textContent = 'অবাস্তব, সোজা, বিবর্ধিত';
+    document.getElementById('cBanner').textContent = 'বস্তু P ও F-এর মাঝে → দর্পণের পেছনে অবাস্তব, সোজা ও বিবর্ধিত বিম্ব (ডেন্টিস্ট মিরর)!';
+    setBtnActive('pPF');
+    if (u <= 8) mission.done(1);
+  }
+}
+
+document.getElementById('pBeyondC').addEventListener('click', () => { slU.value = 30; renderConcave(); L.pop(); });
+document.getElementById('pAtC').addEventListener('click', () => { slU.value = 20; renderConcave(); L.pop(); });
+document.getElementById('pFC').addEventListener('click', () => { slU.value = 15; renderConcave(); L.pop(); });
+document.getElementById('pAtF').addEventListener('click', () => { slU.value = 10; renderConcave(); L.pop(); });
+document.getElementById('pPF').addEventListener('click', () => { slU.value = 6; renderConcave(); L.pop(); });
+slU.addEventListener('input', renderConcave);
+renderConcave();
+
+/* Match */
+L.match(document.getElementById('matchBox'), [
+  ['বস্তু অসীম দূরত্বে', 'বিম্ব প্রধান ফোকাস F-এ (বাস্তব ও অত্যন্ত খর্বিত)'],
+  ['বস্তু C-এর বাইরে', 'বিম্ব F ও C-এর মাঝে (বাস্তব, উল্টো ও খর্বিত)'],
+  ['বস্তু ঠিক কেন্দ্র C-তে', 'বিম্ব ঠিক C-তে (বাস্তব, উল্টো ও সমান দৈর্ঘ্যের)'],
+  ['বস্তু F ও C-এর মাঝে (চিত্র ৮.৩১)', 'বিম্ব C ও অসীমের মাঝে (বাস্তব, উল্টো ও বিবর্ধিত)'],
+  ['বস্তু P ও F-এর মাঝে', 'বিম্ব দর্পণের পেছনে (অবাস্তব, সোজা ও বিবর্ধিত)']
+], 'l3-match', 'অবতল দর্পণের পুরো অবস্থান টেবিল (পৃ. ২৩২) এখন তোমার মুখস্থ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'একটি অবতল দর্পণের বক্রতার ব্যাসার্ধ R = 24 cm হলে এর ফোকাস দূরত্ব f কত cm?',
+    ans: 12,
+    hint: 'f = R / 2 = 24 / 2 = 12 cm।'
+  },
+  {
+    q: 'f = 10 cm ফোকাস দূরত্বের অবতল দর্পণের সামনে ঠিক কোথায় (কত cm দূরে) বস্তু রাখলে বাস্তব ও সমান আকারের বিম্ব হবে?',
+    ans: 20,
+    hint: 'বক্রতার কেন্দ্র C-তে ⇒ u = R = 2f = 2 × 10 = 20 cm!'
+  },
+  {
+    q: 'f = 10 cm অবতল দর্পণ থেকে 15 cm দূরে বস্তু রাখলে বিম্বের দূরত্ব v কত cm? (1/u + 1/v = 1/f)',
+    ans: 30,
+    hint: '1/v = 1/10 − 1/15 = (3−2)/30 = 1/30 ⇒ v = 30 cm!'
+  }
+], 'solve', 'অবতল দর্পণের সব অঙ্ক একদম নিখুঁত হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ২৩৮) চিত্র ৮.৩১-এ অবতল দর্পণের F ও C-এর মাঝে রাখা BO বস্তুর প্রতিবিম্বের আকৃতি কীরূপ হবে?',
+    ['বিবর্ধিত', 'খর্বিত', 'অত্যন্ত বিবর্ধিত', 'অত্যন্ত খর্বিত'],
+    'বস্তু F ও C-এর মাঝে থাকলে অবতল দর্পণে বাস্তব, উল্টো ও বিবর্ধিত প্রতিবিম্ব গঠিত হয়!',
+    'বস্তু যত F-এর কাছাকাছি আসে, বাস্তব বিম্ব তত বড় হয়!'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ২৩৯) চিত্র ৮.৩১-এ BO বস্তুর প্রতিবিম্বের অবস্থান কোথায় হবে?',
+    ['বক্রতার কেন্দ্র ও অসীমের মাঝে', 'ফোকাস ও মেরুর মাঝে', 'প্রধান ফোকাসে', 'বক্রতার কেন্দ্রে'],
+    'F ও C-এর মাঝে রাখা বস্তুর প্রতিবিম্ব বক্রতার কেন্দ্র C ও অসীমের মাঝে গঠিত হয়!',
+    'C-এর বাইরে অর্থাৎ C ও অসীমের মাঝে!'
+  ],
+  [
+    'অবতল দর্পণে অবাস্তব ও সোজা প্রতিবিম্ব পেতে বস্তুকে কোথায় রাখতে হবে?',
+    ['মেরু P ও প্রধান ফোকাস F-এর মাঝে', 'ঠিক ফোকাস F-এ', 'F ও C-এর মাঝে', 'C-এর বাইরে'],
+    'শুধু P ও F-এর মাঝে বস্তু রাখলেই অবতল দর্পণে অবাস্তব, সোজা ও বিবর্ধিত বিম্ব গঠিত হয়!',
+    'ডেন্টিস্টরা দাঁতকে দর্পণের খুব কাছে (ফোকাসের ভেতরে) রাখেন কেন?'
+  ]
+], 'quiz', 'পাঠ ৩ কুইজ ১০০% সফল!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l3-teach', 'দারুণ ব্যাখ্যা! আলোকরশ্মির প্রত্যাবর্তনশীলতা অনুযায়ী প্রধান ফোকাস F থেকে বের হওয়া রশ্মি অবতল দর্পণে প্রতিফলিত হয়ে প্রধান অক্ষের সমান্তরাল বিম তৈরি করে!');
+});
+</script>
+</body>
+</html>

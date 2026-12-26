@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: সমতল দর্পণ ও অবাস্তব প্রতিবিম্ব — পদার্থবিজ্ঞান অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #f59e0b; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fcd34d;
+    background: #fffbeb; color: #78350f; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fde68a; border-color: #b45309; color: #451a03; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #92400e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fffbeb, #ffffff);
+    border: 1.5px solid #fde68a; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #fcd34d;
+    background: #fff; color: #92400e; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #451a03; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #78350f; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #d97706; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17.5px 'Fredoka', 'Hind Siliguri', sans-serif; color: #b45309; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #78350f; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🪞</div>
+      <div class="coach-txt">
+        <b>আয়নার পেছনে কি সত্যিই কেউ দাঁড়িয়ে আছে?</b> একদমই না! সমতল আয়না থেকে প্রতিফলিত রশ্মিগুলো চোখে ঢোকার সময় আমাদের মস্তিষ্ক ভাবে আলো বুঝি আয়নার পেছনের বিন্দু থেকে সোজা আসছে—এই কাল্পনিক মিলনবিন্দুই হলো <b>অবাস্তব প্রতিবিম্ব (Virtual Image)</b>! তাই একে কখনো পর্দায় ধরা যায় না!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#78350f">🔮 অনুমান করো (আয়নার মজার ধাঁধা!):</div>
+      <p style="margin:6px 0 0">তুমি একটি সমতল আয়নার সামনে <span class="m">1.5 m</span> দূরে দাঁড়িয়ে আছ। তোমার এবং আয়নায় দেখা <b>তোমার প্রতিবিম্বের</b> মধ্যবর্তী মোট দূরত্ব কত?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="3.0" type="button">3.0 m (সামনে 1.5 m + পেছনে 1.5 m)</button>
+        <button class="pred-btn" data-p="1.5" type="button">1.5 m</button>
+        <button class="pred-btn" data-p="0.75" type="button">0.75 m</button>
+      </div>
+      <div class="pred-fb" id="predFb2">ভেবে উত্তর দাও, তারপর নিচের সমতল দর্পণ রশ্মিচিত্র ল্যাবে যাচাই করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔬 ইন্টারঅ্যাকটিভ সমতল দর্পণ ও জোড়া আয়না ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnPlane" type="button">🪞 একক সমতল দর্পণ (চিত্র ৮.১০)</button>
+        <button class="mode-btn" id="btnNinety" type="button">📐 ৯০° জোড়া আয়না (চিত্র ৮.১৫)</button>
+        <button class="mode-btn" id="btnPar" type="button">♾️ সমান্তরাল আয়না (অসীম বিম্ব, চিত্র ৮.০৪)</button>
+      </div>
+
+      <svg id="plSvg" viewBox="0 0 640 250" width="100%" style="display:block;max-height:250px">
+        <rect x="0" y="0" width="640" height="250" rx="14" fill="#ffffff"/>
+
+        <!-- Single plane mirror -->
+        <g id="gPlane">
+          <!-- Floor line -->
+          <line x1="25" y1="210" x2="615" y2="210" stroke="#94a3b8" stroke-width="2"/>
+          <!-- Mirror -->
+          <rect x="315" y="34" width="10" height="176" fill="#0ea5e9" rx="2"/>
+          <line x1="327" y1="34" x2="327" y2="210" stroke="#64748b" stroke-width="3" stroke-dasharray="6 5"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" fill="#0369a1" font-weight="700">সমতল দর্পণ PQ</text>
+
+          <!-- Object arrow -->
+          <line id="objStem" x1="170" y1="210" x2="170" y2="115" stroke="#dc2626" stroke-width="5"/>
+          <polygon id="objHead" points="170,102 161,120 179,120" fill="#dc2626"/>
+          <text id="objLbl" x="170" y="229" text-anchor="middle" font-size="12.5" fill="#b91c1c" font-weight="700">বস্তু XY (u = 1.5 m)</text>
+
+          <!-- Virtual image arrow (dashed) -->
+          <line id="imgStem" x1="470" y1="210" x2="470" y2="115" stroke="#7c3aed" stroke-width="4" stroke-dasharray="6 4"/>
+          <polygon id="imgHead" points="470,102 461,120 479,120" fill="#7c3aed" fill-opacity="0.75"/>
+          <text id="imgLbl" x="470" y="229" text-anchor="middle" font-size="12.5" fill="#6d28d9" font-weight="700">অবাস্তব বিম্ব X'Y' (v = 1.5 m)</text>
+
+          <!-- Rays -->
+          <line id="r1" x1="170" y1="108" x2="315" y2="108" stroke="#d97706" stroke-width="2.5"/>
+          <line id="r1v" x1="325" y1="108" x2="470" y2="108" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+          <line id="r2" x1="170" y1="108" x2="315" y2="165" stroke="#d97706" stroke-width="2.5"/>
+          <line id="r2ref" x1="315" y1="165" x2="110" y2="85" stroke="#ea580c" stroke-width="2.5"/>
+          <line id="r2v" x1="325" y1="165" x2="470" y2="108" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <!-- Eye -->
+          <text x="100" y="84" font-size="22">👁️</text>
+          <text x="470" y="60" text-anchor="middle" font-size="12.5" fill="#6d28d9" font-weight="700">আয়নার পেছনে আলোকরশ্মি শুধু</text>
+          <text x="470" y="77" text-anchor="middle" font-size="12.5" fill="#6d28d9" font-weight="700">মিলিত হয়েছে বলে মনে হয় → অবাস্তব!</text>
+        </g>
+
+        <!-- 90 degree double mirror -->
+        <g id="gNinety" style="display:none">
+          <line x1="320" y1="30" x2="320" y2="130" stroke="#0284c7" stroke-width="6"/>
+          <line x1="120" y1="130" x2="320" y2="130" stroke="#0284c7" stroke-width="6"/>
+          <line x1="320" y1="130" x2="320" y2="230" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+          <line x1="320" y1="130" x2="520" y2="130" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+
+          <text x="220" y="75" text-anchor="middle" font-size="28">✋</text>
+          <text x="220" y="106" text-anchor="middle" font-size="12.5" fill="#0f172a" font-weight="700">প্রকৃত বাম হাত</text>
+
+          <text x="420" y="75" text-anchor="middle" font-size="28">🤚</text>
+          <text x="420" y="106" text-anchor="middle" font-size="12.5" fill="#b45309" font-weight="700">১ম প্রতিফলন (ডান হাত!)</text>
+
+          <text x="220" y="185" text-anchor="middle" font-size="28">🤚</text>
+          <text x="220" y="216" text-anchor="middle" font-size="12.5" fill="#b45309" font-weight="700">১ম প্রতিফলন (ডান হাত!)</text>
+
+          <text x="420" y="185" text-anchor="middle" font-size="28">✋</text>
+          <text x="420" y="216" text-anchor="middle" font-size="12.5" fill="#059669" font-weight="700">২য় প্রতিফলন: বাম হাত আবার বাম হাত! ✅</text>
+        </g>
+
+        <!-- Parallel mirrors infinite images -->
+        <g id="gPar" style="display:none">
+          <rect x="235" y="38" width="8" height="175" fill="#0284c7"/>
+          <rect x="397" y="38" width="8" height="175" fill="#0284c7"/>
+          <text x="239" y="28" text-anchor="middle" font-size="12" fill="#0369a1" font-weight="700">আয়না M₂</text>
+          <text x="401" y="28" text-anchor="middle" font-size="12" fill="#0369a1" font-weight="700">আয়না M₁</text>
+          <!-- Real candle -->
+          <text x="320" y="145" text-anchor="middle" font-size="38">🕯️</text>
+          <text x="320" y="176" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">প্রকৃত মোমবাতি X</text>
+          <!-- Infinite virtual images -->
+          <text x="165" y="145" text-anchor="middle" font-size="34" opacity="0.72">🕯️</text>
+          <text x="475" y="145" text-anchor="middle" font-size="34" opacity="0.72">🕯️</text>
+          <text x="95" y="145" text-anchor="middle" font-size="28" opacity="0.45">🕯️</text>
+          <text x="545" y="145" text-anchor="middle" font-size="28" opacity="0.45">🕯️</text>
+          <text x="40" y="145" text-anchor="middle" font-size="22" opacity="0.25">···</text>
+          <text x="600" y="145" text-anchor="middle" font-size="22" opacity="0.25">···</text>
+          <text x="320" y="232" text-anchor="middle" font-size="13" fill="#475569" font-weight="700">দুটি সমান্তরাল আয়নার মাঝে প্রতিবিম্বের প্রতিবিম্ব তৈরি হয়ে অসংখ্য (অসীম) প্রতিবিম্ব দেখা যায়!</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="planeCtrl">
+        <div class="ctrl-box">
+          <label><span>দর্পণ থেকে বস্তুর দূরত্ব u</span><span id="lblU">1.5 m</span></label>
+          <input id="slU" type="range" min="0.5" max="2.5" step="0.25" value="1.5">
+        </div>
+        <div class="ctrl-box">
+          <label><span>বস্তুর উচ্চতা h</span><span id="lblH">10 cm</span></label>
+          <input id="slH" type="range" min="5" max="15" step="1" value="10">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">বিম্বের দূরত্ব (v = u)</div><div class="v" id="roV">1.50 m</div></div>
+        <div class="ro"><div class="k">বস্তু ↔ বিম্ব মোট দূরত্ব</div><div class="v" id="roTot">3.00 m</div></div>
+        <div class="ro"><div class="k">বিম্বের উচ্চতা (h' = h)</div><div class="v" id="roH">10 cm</div></div>
+        <div class="ro"><div class="k">প্রকৃতি</div><div class="v">অবাস্তব ও সোজা</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🚑</div>
+      <div class="coach-txt">
+        <b>অ্যাম্বুলেন্সের সামনে লেখা উল্টো থাকে কেন?</b> সমতল আয়নায় প্রতিবিম্বের <b>ডান-বাম উল্টে যায়</b> (পার্শ্বীয় উল্টানো), কিন্তু উপর-নিচ উল্টায় না! তাই সামনের গাড়ির চালক আয়নায় দেখলে উল্টো লেখাটি সোজা <b>AMBULANCE</b> হিসেবে পড়তে পারেন! আর তিনটি আয়না ত্রিভুজাকারে সাজিয়ে তৈরি হয় মজার <b>ক্যালাইডোস্কোপ</b> (চিত্র ৮.১১)!
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "সমতল আয়নার চার কথা মনে রেখো রোজ—সমান দূরত্ব, সমান আকার, অবাস্তব আর সোজা খোঁজ! পর্দায় একে পাবে না কভু, ডান-বাম হয় উল্টো—৯০° জোড়া আয়নায় সেই উল্টো হয় সোজা!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 সমতল দর্পণে সৃষ্ট প্রতিবিম্বের ৪টি বৈশিষ্ট্য? (পৃ. ২২০)</div>
+        <div class="flip-a">(ক) আয়না থেকে সমদূরত্বে (<span class="m">v = u</span>), (খ) অবাস্তব (পর্দায় ধরা যায় না), (গ) সোজা, এবং (ঘ) বস্তুর সমান দৈর্ঘ্যের (<span class="m">m = 1</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 আয়নার সামনে দাঁড়িয়ে নিজের পুরো শরীর দেখতে আয়নার ন্যূনতম উচ্চতা কত?</div>
+        <div class="flip-a">তোমার নিজের উচ্চতার ঠিক <b>অর্ধেক</b>! (যেমন <span class="m">1.6 m</span> লম্বা মানুষের জন্য ন্যূনতম <span class="m">0.8 m</span> উঁচু আয়না যথেষ্ট!)</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: বাস্তব বনাম অবাস্তব প্রতিবিম্ব বাছাই করো</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ সমতল দর্পণের অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ২ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: দুটি আয়না θ কোণে রাখলে প্রতিবিম্বের সংখ্যা!</summary>
+      <div class="bridge-body">
+        <p>দুটি সমতল আয়না <span class="m">θ</span> কোণে রাখলে প্রতিবিম্বের সংখ্যা হয় <span class="m">n = (360°/θ) − 1</span>! তাই <span class="m">θ = 90°</span> হলে <span class="m">360/90 − 1 = 3</span>টি প্রতিবিম্ব, আর সমান্তরাল (<span class="m">θ = 0°</span>) হলে <span class="m">360/0 = ∞</span> (অসীম) প্রতিবিম্ব হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: সমতল দর্পণের প্রতিবিম্বকে কেন "অবাস্তব" বলা হয় এবং একে কেন পর্দায় ফেলা যায় না?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'সমতল দর্পণ ও অবাস্তব প্রতিবিম্ব',
+  tag: 'পদার্থবিজ্ঞান ৮ · পাঠ ২',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-03-concave-mirror-rays.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb2');
+    if (btn.dataset.p === '3.0') {
+      L.good();
+      fb.textContent = '🎉 একদম নিখুঁত! আয়নার সামনে 1.5 m এবং পেছনে 1.5 m ⇒ মোট দূরত্ব = 1.5 + 1.5 = 3.0 m!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মনে রেখো: প্রতিবিম্ব আয়নার ঠিক 1.5 m পেছনে গঠিত হয়, তাই তোমার থেকে প্রতিবিম্বের মোট দূরত্ব 2 × 1.5 = 3.0 m!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'বস্তুর দূরত্ব u = 2.5 m করে বস্তু-বিম্বের মোট দূরত্ব 5.00 m হতে দেখো',
+  '৯০° জোড়া আয়না মোডে গিয়ে দ্বিগুণ প্রতিফলনে বাম হাত বাম হাত হতে দেখো',
+  'সমান্তরাল আয়না মোড চালু করে অসীম প্রতিবিম্বের সারি দেখো'
+], 'l2-mission', 'দারুণ! সমতল দর্পণ আর জোড়া আয়নার সব জাদু তোমার আয়ত্তে!');
+
+const slU = document.getElementById('slU');
+const slH = document.getElementById('slH');
+let pMode = 'plane';
+
+function updatePlane() {
+  const u = parseFloat(slU.value);
+  const h = parseInt(slH.value, 10);
+  const dx = 45 + (u / 2.5) * 155;
+  const hPx = 38 + (h / 15) * 75;
+  const xObj = 315 - dx;
+  const xImg = 325 + dx;
+  const yTop = 210 - hPx;
+
+  document.getElementById('objStem').setAttribute('x1', xObj.toFixed(1));
+  document.getElementById('objStem').setAttribute('x2', xObj.toFixed(1));
+  document.getElementById('objStem').setAttribute('y2', (yTop + 12).toFixed(1));
+  document.getElementById('objHead').setAttribute('points', `${xObj.toFixed(1)},${yTop.toFixed(1)} ${(xObj - 8).toFixed(1)},${(yTop + 16).toFixed(1)} ${(xObj + 8).toFixed(1)},${(yTop + 16).toFixed(1)}`);
+  document.getElementById('objLbl').setAttribute('x', xObj.toFixed(1));
+  document.getElementById('objLbl').textContent = `বস্তু XY (u = ${u.toFixed(2)} m)`;
+
+  document.getElementById('imgStem').setAttribute('x1', xImg.toFixed(1));
+  document.getElementById('imgStem').setAttribute('x2', xImg.toFixed(1));
+  document.getElementById('imgStem').setAttribute('y2', (yTop + 12).toFixed(1));
+  document.getElementById('imgHead').setAttribute('points', `${xImg.toFixed(1)},${yTop.toFixed(1)} ${(xImg - 8).toFixed(1)},${(yTop + 16).toFixed(1)} ${(xImg + 8).toFixed(1)},${(yTop + 16).toFixed(1)}`);
+  document.getElementById('imgLbl').setAttribute('x', xImg.toFixed(1));
+  document.getElementById('imgLbl').textContent = `অবাস্তব বিম্ব (v = ${u.toFixed(2)} m)`;
+
+  document.getElementById('r1').setAttribute('x1', xObj.toFixed(1));
+  document.getElementById('r1').setAttribute('y1', (yTop + 6).toFixed(1));
+  document.getElementById('r1').setAttribute('y2', (yTop + 6).toFixed(1));
+  document.getElementById('r1v').setAttribute('y1', (yTop + 6).toFixed(1));
+  document.getElementById('r1v').setAttribute('x2', xImg.toFixed(1));
+  document.getElementById('r1v').setAttribute('y2', (yTop + 6).toFixed(1));
+
+  document.getElementById('r2').setAttribute('x1', xObj.toFixed(1));
+  document.getElementById('r2').setAttribute('y1', (yTop + 6).toFixed(1));
+  document.getElementById('r2v').setAttribute('x2', xImg.toFixed(1));
+  document.getElementById('r2v').setAttribute('y2', (yTop + 6).toFixed(1));
+
+  document.getElementById('lblU').textContent = u.toFixed(2) + ' m';
+  document.getElementById('lblH').textContent = h + ' cm';
+  document.getElementById('roV').textContent = u.toFixed(2) + ' m';
+  document.getElementById('roTot').textContent = (2 * u).toFixed(2) + ' m';
+  document.getElementById('roH').textContent = h + ' cm';
+
+  if (pMode === 'plane' && u >= 2.5) mission.done(0);
+  if (pMode === 'ninety') mission.done(1);
+  if (pMode === 'par') mission.done(2);
+}
+
+function setPMode(m) {
+  pMode = m;
+  document.getElementById('btnPlane').classList.toggle('on', m === 'plane');
+  document.getElementById('btnNinety').classList.toggle('on', m === 'ninety');
+  document.getElementById('btnPar').classList.toggle('on', m === 'par');
+  document.getElementById('gPlane').style.display = m === 'plane' ? '' : 'none';
+  document.getElementById('gNinety').style.display = m === 'ninety' ? '' : 'none';
+  document.getElementById('gPar').style.display = m === 'par' ? '' : 'none';
+  document.getElementById('planeCtrl').style.display = m === 'plane' ? '' : 'none';
+  updatePlane();
+  L.pop();
+}
+
+document.getElementById('btnPlane').addEventListener('click', () => setPMode('plane'));
+document.getElementById('btnNinety').addEventListener('click', () => setPMode('ninety'));
+document.getElementById('btnPar').addEventListener('click', () => setPMode('par'));
+[slU, slH].forEach(el => el.addEventListener('input', updatePlane));
+updatePlane();
+
+/* Sort */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'real', label: '📽️ বাস্তব প্রতিবিম্ব (Real)' },
+  { id: 'virt', label: '👻 অবাস্তব প্রতিবিম্ব (Virtual)' }
+], [
+  { text: 'পর্দায় ফেলা যায়', bin: 'real' },
+  { text: 'পর্দায় ফেলা যায় না', bin: 'virt' },
+  { text: 'আলোকরশ্মি প্রকৃতপক্ষে মিলিত হয়', bin: 'real' },
+  { text: 'সমতল দর্পণে সবসময় গঠিত হয়', bin: 'virt' },
+  { text: 'সাধারণত উল্টো হয়', bin: 'real' },
+  { text: 'সাধারণত সোজা হয়', bin: 'virt' }
+], 'l2-sort', 'বাস্তব আর অবাস্তব প্রতিবিম্বের পার্থক্য এখন ১০০% স্পষ্ট!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'একটি সমতল আয়না থেকে 2.2 m দূরে দাঁড়িয়ে আছ। তোমার থেকে তোমার প্রতিবিম্বের দূরত্ব কত মিটার?',
+    ans: 4.4, tol: 0.05,
+    hint: 'মোট দূরত্ব = u + v = 2.2 + 2.2 = 4.4 m।'
+  },
+  {
+    q: 'সমতল দর্পণের সামনে 12 cm লম্বা কলম রাখলে প্রতিবিম্বের দৈর্ঘ্য কত cm হবে?',
+    ans: 12,
+    hint: 'সমতল দর্পণে প্রতিবিম্বের আকার বস্তুর ঠিক সমান (m = 1)!'
+  },
+  {
+    q: 'একটি সমতল আয়না থেকে তুমি 0.5 m পিছিয়ে গেলে তোমার ও তোমার প্রতিবিম্বের দূরত্ব কত মিটার বেড়ে যাবে?',
+    ans: 1,
+    hint: 'তুমি 0.5 m পিছোলে বিম্বও 0.5 m পিছোয় ⇒ মোট বৃদ্ধি = 0.5 + 0.5 = 1 m!'
+  }
+], 'solve', 'সমতল দর্পণের সব হিসাব নিখুঁত হয়েছে!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ২৩৭–২৩৮) সমতল দর্পণে সৃষ্ট প্রতিবিম্ব: (i) আকারে লক্ষ্যবস্তুর সমান (ii) পর্দায় গঠন করা যায় (iii) দর্পণ থেকে বস্তুর দূরত্বের সমান দূরত্বে গঠিত হয়। কোনটি সঠিক?',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    'সমতল দর্পণের বিম্ব অবাস্তব হওয়ায় পর্দায় গঠন করা যায় না (ii ভুল); তাই সঠিক উত্তর i ও iii!',
+    'সমতল আয়নার প্রতিবিম্ব কি বাস্তব নাকি অবাস্তব?'
+  ],
+  [
+    'ডান-বাম অবিকৃত (উল্টানো ছাড়া) প্রতিবিম্ব পেতে দুটি সমতল আয়নাকে কত কোণে রাখতে হয়?',
+    ['90° (সমকোণে)', '180°', '0°', '45°'],
+    'দুটি আয়নাকে 90° কোণে রাখলে দুবার প্রতিফলনের ফলে ডান-বাম আবার ঠিক হয়ে যায় (চিত্র ৮.১৫ ও ৮.২৬)!',
+    'চিত্র ৮.১৫-এ AO এবং BO আয়না দুটি কত কোণে ছিল?'
+  ],
+  [
+    'দুটি সমান্তরাল সমতল আয়নার মাঝখানে একটি মোমবাতি রাখলে কয়টি প্রতিবিম্ব দেখা যায়?',
+    ['অসংখ্য (অসীম)', '১টি', '২টি', '৪টি'],
+    'প্রতিবিম্বের প্রতিবিম্ব তৈরি হতে থাকায় অসংখ্য প্রতিবিম্ব দেখা যায় (চিত্র ৮.০৪)!',
+    'সেলুনে সামনে-পেছনে আয়নার মাঝে বসলে কী দেখা যায়?'
+  ]
+], 'quiz', 'পাঠ ২ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l2-teach', 'চমৎকার! প্রতিফলিত রশ্মিগুলো অপসারী হওয়ায় প্রকৃতপক্ষে কোথাও মেলে না—শুধু পেছনে বর্ধিত করলে মিলছে মনে হয়, তাই এটি অবাস্তব!');
+});
+</script>
+</body>
+</html>

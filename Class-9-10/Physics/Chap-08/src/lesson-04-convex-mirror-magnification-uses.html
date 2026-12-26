@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: উত্তল দর্পণ, বিবর্ধন ও দর্পণের ব্যবহার — পদার্থবিজ্ঞান অধ্যায় ৮</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #78350f; }
+
+  .pred-box {
+    background: #fff; border: 2px dashed #f59e0b; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 15px; border-radius: 12px; border: 1.5px solid #fcd34d;
+    background: #fffbeb; color: #78350f; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fde68a; border-color: #b45309; color: #451a03; }
+  .pred-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; color: #92400e; min-height: 22px; }
+
+  .lab-stage {
+    background: linear-gradient(180deg, #fffbeb, #ffffff);
+    border: 1.5px solid #fde68a; border-radius: 20px; padding: 14px; margin: 14px 0;
+  }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid #fcd34d;
+    background: #fff; color: #92400e; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mode-btn.on, .mode-btn.on:hover:not(:disabled) { background: #fef3c7; border-color: #b45309; color: #451a03; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .ctrl-box { flex: 1 1 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #78350f; margin-bottom: 4px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #d97706; }
+  .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ro { background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 9px 10px; text-align: center; }
+  .ro .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ro .v { font: 700 17px 'Fredoka', 'Hind Siliguri', sans-serif; color: #b45309; margin-top: 2px; }
+
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 13px 16px; margin: 14px 0; color: #78350f; font-weight: 700;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .flip { background: #fff; border: 1.5px solid #fcd34d; border-radius: 16px; padding: 13px 15px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #78350f; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fde68a; font-size: 14.5px; color: var(--ink); }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="coach">
+      <div class="coach-av">🚗</div>
+      <div class="coach-txt">
+        <b>গাড়ির সাইড মিররে কেন সমতল আয়না না বসিয়ে উত্তল দর্পণ (Convex Mirror) বসানো হয়?</b> (সৃজনশীল ২খ ও নমুনা ১!) কারণ উত্তল দর্পণ পেছনের বিশাল রাস্তাকে <b>সোজা ও ছোট (খর্বিত)</b> করে ছোট্ট একটি আয়নার ভেতরেই দেখিয়ে দিতে পারে—ফলে চালকের দৃষ্টিসীমা অনেক বেড়ে যায়!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#78350f">🔮 অনুমান করো (সৃজনশীল ২, পৃ. ২৪০-এর ব্যবহারিক চ্যালেঞ্জ!):</div>
+      <p style="margin:6px 0 0">অবতল দর্পণের সামনে <span class="m">2 cm</span> কাঠি রাখায় পর্দায় <span class="m">3.51×</span> বড় বাস্তব বিম্ব পাওয়া গেল। পরের ধাপে পর্দায় <span class="m">6×</span> বড় বিম্ব পেতে শিক্ষার্থীরা কাঠি ও পর্দাকে কোন দিকে সরিয়েছিল?</p>
+      <div class="pred-btns">
+        <button class="pred-btn" data-p="closerF" type="button">কাঠি ফোকাস F-এর আরও কাছে এবং পর্দা দর্পণ থেকে আরও দূরে!</button>
+        <button class="pred-btn" data-p="farther" type="button">কাঠি C-এর বাইরে এবং পর্দা দর্পণের কাছে</button>
+        <button class="pred-btn" data-p="swap" type="button">অবতলের বদলে উত্তল দর্পণ বসিয়েছে</button>
+      </div>
+      <div class="pred-fb" id="predFb4">অনুমান করো, তারপর নিচের উত্তল দর্পণ ও বিবর্ধন ল্যাবে পরীক্ষা করে দেখো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔬 উত্তল দর্পণ রশ্মিচিত্র ও ব্যবহারিক বিবর্ধন (<span class="m">m = l'/l</span>) ল্যাব</h2>
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <div class="mode-row">
+        <button class="mode-btn on" id="btnConv" type="button">🚗 উত্তল দর্পণ (গাড়ির ভিউ মিরর)</button>
+        <button class="mode-btn" id="btnCQ2" type="button">🧪 সৃজনশীল ২ ল্যাব (2 cm কাঠি · 3.51× → 6×)</button>
+      </div>
+
+      <svg id="cvSvg" viewBox="0 0 640 250" width="100%" style="display:block;max-height:250px">
+        <rect x="0" y="0" width="640" height="250" rx="14" fill="#ffffff"/>
+
+        <!-- Mode 1: Convex mirror ray diagram -->
+        <g id="gConv">
+          <line x1="20" y1="145" x2="620" y2="145" stroke="#94a3b8" stroke-width="1.8"/>
+          <!-- Convex mirror bulging left toward object -->
+          <path d="M 355 42 Q 315 145 355 242" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 361 42 Q 321 145 361 242" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+          <circle cx="335" cy="145" r="4" fill="#0369a1"/>
+          <text x="330" y="164" text-anchor="middle" font-size="12" fill="#0369a1" font-weight="700">P</text>
+          <circle cx="455" cy="145" r="4.5" fill="#dc2626"/>
+          <text x="455" y="164" text-anchor="middle" font-size="12.5" fill="#dc2626" font-weight="700">F (f=12cm)</text>
+          <circle cx="575" cy="145" r="4.5" fill="#7c3aed"/>
+          <text x="575" y="164" text-anchor="middle" font-size="12.5" fill="#7c3aed" font-weight="700">C</text>
+
+          <!-- Object -->
+          <line id="cvObj" x1="155" y1="145" x2="155" y2="85" stroke="#dc2626" stroke-width="5"/>
+          <polygon id="cvObjH" points="155,74 147,89 163,89" fill="#dc2626"/>
+          <text id="cvObjLbl" x="155" y="64" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">পেছনের গাড়ি</text>
+
+          <!-- Rays -->
+          <line id="cvR1" x1="155" y1="80" x2="338" y2="80" stroke="#f59e0b" stroke-width="2.5"/>
+          <line id="cvR1out" x1="338" y1="80" x2="210" y2="25" stroke="#ea580c" stroke-width="2.5"/>
+          <line id="cvR1v" x1="338" y1="80" x2="455" y2="145" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+          <line id="cvR2" x1="155" y1="80" x2="335" y2="145" stroke="#10b981" stroke-width="2.2"/>
+          <line id="cvR2v" x1="335" y1="145" x2="455" y2="100" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <!-- Virtual diminished upright image between P and F -->
+          <line id="cvImg" x1="400" y1="145" x2="400" y2="120" stroke="#7c3aed" stroke-width="4" stroke-dasharray="5 3"/>
+          <polygon id="cvImgH" points="400,112 394,123 406,123" fill="#7c3aed"/>
+          <text id="cvImgLbl" x="400" y="102" text-anchor="middle" font-size="11.5" fill="#6d28d9" font-weight="700">সোজা ও ছোট বিম্ব</text>
+          <text x="320" y="23" text-anchor="middle" font-size="13.5" fill="#92400e" font-weight="700">উত্তল দর্পণে সবসময় P ও F-এর মাঝে অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব হয়!</text>
+        </g>
+
+        <!-- Mode 2: CQ #2 Practical Magnification Lab -->
+        <g id="gCQ2" style="display:none">
+          <rect x="20" y="26" width="600" height="196" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="50" text-anchor="middle" font-size="14" fill="#92400e" font-weight="700">সৃজনশীল ২ ব্যবহারিক ল্যাব: 2 cm কাঠি → পর্দায় বাস্তব ও উল্টো বিবর্ধিত বিম্ব</text>
+          <!-- Concave mirror on right -->
+          <path d="M 555 70 Q 585 135 555 200" fill="none" stroke="#0284c7" stroke-width="6"/>
+          <line x1="60" y1="135" x2="570" y2="135" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <!-- Object stick (2 cm) -->
+          <line id="cqStick" x1="420" y1="135" x2="420" y2="115" stroke="#dc2626" stroke-width="5"/>
+          <text id="cqStickLbl" x="420" y="106" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">কাঠি (l = 2 cm)</text>
+          <!-- Screen with inverted magnified image -->
+          <rect id="cqScreen" x="150" y="75" width="10" height="130" rx="3" fill="#334155"/>
+          <line id="cqImg" x1="162" y1="135" x2="162" y2="190" stroke="#7c3aed" stroke-width="5"/>
+          <text id="cqImgLbl" x="162" y="214" text-anchor="middle" font-size="12.5" fill="#6d28d9" font-weight="700">পর্দায় বিম্ব l' = 7.02 cm (3.51×)</text>
+          <!-- F marker -->
+          <circle cx="470" cy="135" r="4" fill="#dc2626"/>
+          <text x="470" y="154" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">F</text>
+        </g>
+      </svg>
+
+      <div class="ctrl-row" id="ctrlConv">
+        <div class="ctrl-box">
+          <label><span>উত্তল দর্পণ থেকে গাড়ির দূরত্ব u</span><span id="lblCvU">18 cm</span></label>
+          <input id="slCvU" type="range" min="6" max="30" step="2" value="18">
+        </div>
+      </div>
+
+      <div class="ctrl-row" id="ctrlCQ2" style="display:none">
+        <div class="ctrl-box">
+          <label><span>বিবর্ধন m (১ম ধাপ 3.51× → ২য় ধাপ 6.00×)</span><span id="lblMag">3.51×</span></label>
+          <input id="slMag" type="range" min="1.5" max="6.0" step="0.01" value="3.51">
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="ro"><div class="k">বিবর্ধন m = l'/l</div><div class="v" id="roM">0.40×</div></div>
+        <div class="ro"><div class="k">বিম্বের দৈর্ঘ্য l'</div><div class="v" id="roLp">খর্বিত (ছোট)</div></div>
+        <div class="ro"><div class="k">প্রকৃতি</div><div class="v" id="roNat">অবাস্তব ও সোজা</div></div>
+        <div class="ro"><div class="k">ব্যবহার</div><div class="v" id="roUse">গাড়ির রিয়ার-ভিউ</div></div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🔭</div>
+      <div class="coach-txt">
+        <b>কোন দর্পণ কোথায় কাজে লাগে? (পাঠ্যবই পৃ. ২৩৪–২৩৬):</b><br>
+        • <b>উত্তল দর্পণ:</b> গাড়ির রিয়ার-ভিউ/সাইড মিরর, পাহাড়ি রাস্তার অদৃশ্য বাঁকে (<span class="m">45°</span> কোণে)।<br>
+        • <b>অবতল দর্পণ:</b> মহাকাশ টেলিস্কোপ (বেশি আলো সংগ্রহ করে স্পষ্ট ছবি দেয়!), টর্চলাইট ও জাহাজের সার্চলাইট (বাল্ব <span class="m">F</span>-এ রেখে সমান্তরাল বিম), ডেন্টিস্ট মিরর (<span class="m">u &lt; f</span>), সৌরচুল্লি!<br>
+        • <b>বিবর্ধন:</b> <span class="m">m = l' / l</span> (কোনো একক নেই—শুধু অনুপাত!)।
+      </div>
+    </div>
+
+    <div class="mn">🎵 ছন্দে মনে রাখো: "উত্তল মানেই ছোট-সোজা—গাড়ি আর পাহাড়ি বাঁকে; অবতল দেখায় বড়-বাস্তব—টেলিস্কোপ, ডেন্টিস্ট আর টর্চের ফাঁকে! বিবর্ধন m = l'/l—একক এর কিছু নাই!"</div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 ভিউ মিরর হিসেবে সমতল দর্পণ ব্যবহার করা হয় না কেন? (সৃজনশীল ২খ)</div>
+        <div class="flip-a">সমতল দর্পণে বস্তুর সমান আকারের বিম্ব হয় বলে দৃষ্টিসীমা খুব ছোট হয়—পেছনের পুরো রাস্তা দেখা যায় না। কিন্তু উত্তল দর্পণে ছোট ও সোজা বিম্ব হওয়ায় বিশাল এলাকার দৃশ্য একসাথে দেখা যায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open');L.pop()">
+        <div class="flip-q">🃏 পাহাড়ি রাস্তার অদৃশ্য বাঁকে কত কোণে দর্পণ বসানো হয়? (পৃ. ২৩৬)</div>
+        <div class="flip-a"><span class="m">45°</span> কোণে বড় সমতল বা উত্তল দর্পণ বসানো হয় যেন বাঁকের অন্য দিক থেকে আসা গাড়ি সহজেই দেখা যায়!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎮 মিনি-গেম: কোন কাজে কোন দর্পণ?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ বিবর্ধন (m = l'/l) দিয়ে অঙ্ক করো</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাঠ ৪ কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বিশাল টেলিস্কোপে লেন্স নয়—কেন অবতল আয়না?</summary>
+      <div class="bridge-body">
+        <p>পাঠ্যবই পৃ. ২৩৫-এ দারুণ কথা বলা আছে: টেলিস্কোপের আসল কাজ শুধু বড় করা নয়, বরং দূর নক্ষত্রের ক্ষীণ আলো <b>যত বেশি সম্ভব সংগ্রহ করা</b>! জেমস ওয়েব স্পেস টেলিস্কোপে তাই ৬.৫ মিটার চওড়া সোনার প্রলেপ দেওয়া অবতল আয়না বসানো হয়েছে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3 style="margin:0 0 8px;color:#065f46">🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p style="margin:0 0 10px">একজন বন্ধুকে ব্যাখ্যা করো: পর্দায় প্রতিবিম্ব দেখা গেছে—এই একটিমাত্র শব্দ থেকেই কেন নিশ্চিত বলা যায় যে প্রতিবিম্বটি বাস্তব ও উল্টো এবং দর্পণটি অবতল?</p>
+      <button class="btn" id="teachBtn" type="button">✅ আমি ব্যাখ্যা করতে পারি (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'উত্তল দর্পণ, বিবর্ধন ও দর্পণের ব্যবহার',
+  tag: 'পদার্থবিজ্ঞান ৮ · পাঠ ৪',
+  color: '#d97706',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+let predDone = false;
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    btn.classList.add('on');
+    const fb = document.getElementById('predFb4');
+    if (btn.dataset.p === 'closerF') {
+      L.good();
+      fb.textContent = '🎉 শতভাগ নিখুঁত! কাঠিটিকে F-এর আরও কাছে (F ও C-এর মাঝে) আনলে বাস্তব বিম্ব আরও বড় ও আরও দূরে সরে যায়—তাই পর্দাও দূরে সরাতে হয়!';
+    } else {
+      L.pop();
+      fb.textContent = '💡 মনে রেখো: অবতল দর্পণে F-এর দিকে বস্তু সরালে বাস্তব বিম্ব বড় হতে হতে দূরে সরে যায়—তাই পর্দাও দূরে সরাতে হয়!';
+    }
+  });
+});
+
+const mission = L.mission(document.getElementById('missionBox'), [
+  'উত্তল দর্পণে গাড়ির দূরত্ব u = 30 cm করে বিম্বটি আরও ছোট (0.29×) হতে দেখো',
+  'সৃজনশীল ২ ল্যাবে গিয়ে ১ম ধাপে m = 3.51× (l\' = 7.02 cm) দেখো',
+  'সৃজনশীল ২ ল্যাবে বিবর্ধন 6.00× করে দেখো কাঠি F-এর কাছে ও পর্দা দূরে সরে যাচ্ছে!'
+], 'l4-mission', 'অসাধারণ! উত্তল দর্পণ আর সৃজনশীল ২-এর বিবর্ধন ল্যাব পুরোপুরি জয় করেছ!');
+
+let mMode = 'conv';
+const slCvU = document.getElementById('slCvU');
+const slMag = document.getElementById('slMag');
+
+function updateLab() {
+  if (mMode === 'conv') {
+    const u = parseFloat(slCvU.value);
+    const f = 12;
+    const vAbs = (u * f) / (u + f);
+    const mag = vAbs / u;
+    const xObj = 335 - u * 9.5;
+    const xImg = 335 + vAbs * 10;
+    const imgH = 65 * mag;
+
+    document.getElementById('cvObj').setAttribute('x1', xObj.toFixed(1));
+    document.getElementById('cvObj').setAttribute('x2', xObj.toFixed(1));
+    document.getElementById('cvObjH').setAttribute('points', `${xObj.toFixed(1)},74 ${(xObj - 8).toFixed(1)},89 ${(xObj + 8).toFixed(1)},89`);
+    document.getElementById('cvObjLbl').setAttribute('x', xObj.toFixed(1));
+    document.getElementById('cvR1').setAttribute('x1', xObj.toFixed(1));
+    document.getElementById('cvR2').setAttribute('x1', xObj.toFixed(1));
+
+    const yImgTop = 145 - imgH;
+    document.getElementById('cvImg').setAttribute('x1', xImg.toFixed(1));
+    document.getElementById('cvImg').setAttribute('x2', xImg.toFixed(1));
+    document.getElementById('cvImg').setAttribute('y2', (yImgTop + 7).toFixed(1));
+    document.getElementById('cvImgH').setAttribute('points', `${xImg.toFixed(1)},${yImgTop.toFixed(1)} ${(xImg - 5).toFixed(1)},${(yImgTop + 9).toFixed(1)} ${(xImg + 5).toFixed(1)},${(yImgTop + 9).toFixed(1)}`);
+    document.getElementById('cvImgLbl').setAttribute('x', xImg.toFixed(1));
+
+    document.getElementById('lblCvU').textContent = u + ' cm';
+    document.getElementById('roM').textContent = mag.toFixed(2) + '×';
+    document.getElementById('roLp').textContent = 'খর্বিত (m < 1)';
+    document.getElementById('roNat').textContent = 'অবাস্তব ও সোজা';
+    document.getElementById('roUse').textContent = 'গাড়ির রিয়ার-ভিউ';
+    if (u >= 30) mission.done(0);
+  } else {
+    const mVal = parseFloat(slMag.value);
+    const lp = 2 * mVal;
+    const frac = (mVal - 1.5) / 4.5;
+    const xStick = 365 + frac * 82;
+    const xScr = 240 - frac * 155;
+    const imgPx = Math.min(72, 16 + mVal * 9.2);
+
+    document.getElementById('cqStick').setAttribute('x1', xStick.toFixed(1));
+    document.getElementById('cqStick').setAttribute('x2', xStick.toFixed(1));
+    document.getElementById('cqStickLbl').setAttribute('x', xStick.toFixed(1));
+    document.getElementById('cqScreen').setAttribute('x', (xScr - 10).toFixed(1));
+    document.getElementById('cqImg').setAttribute('x1', (xScr + 3).toFixed(1));
+    document.getElementById('cqImg').setAttribute('x2', (xScr + 3).toFixed(1));
+    document.getElementById('cqImg').setAttribute('y2', (135 + imgPx).toFixed(1));
+    document.getElementById('cqImgLbl').setAttribute('x', Math.max(125, xScr + 3).toFixed(1));
+    document.getElementById('cqImgLbl').textContent = `পর্দায় বিম্ব l' = ${lp.toFixed(2)} cm (${mVal.toFixed(2)}×)`;
+
+    document.getElementById('lblMag').textContent = mVal.toFixed(2) + '×';
+    document.getElementById('roM').textContent = mVal.toFixed(2) + '×';
+    document.getElementById('roLp').textContent = lp.toFixed(2) + ' cm';
+    document.getElementById('roNat').textContent = 'বাস্তব, উল্টো ও বড়';
+    document.getElementById('roUse').textContent = 'ব্যবহারিক প্রজেকশন';
+    if (Math.abs(mVal - 3.51) < 0.08) mission.done(1);
+    if (mVal >= 5.95) mission.done(2);
+  }
+}
+
+function setMMode(m) {
+  mMode = m;
+  document.getElementById('btnConv').classList.toggle('on', m === 'conv');
+  document.getElementById('btnCQ2').classList.toggle('on', m === 'cq2');
+  document.getElementById('gConv').style.display = m === 'conv' ? '' : 'none';
+  document.getElementById('gCQ2').style.display = m === 'cq2' ? '' : 'none';
+  document.getElementById('ctrlConv').style.display = m === 'conv' ? '' : 'none';
+  document.getElementById('ctrlCQ2').style.display = m === 'cq2' ? '' : 'none';
+  updateLab();
+  L.pop();
+}
+
+document.getElementById('btnConv').addEventListener('click', () => setMMode('conv'));
+document.getElementById('btnCQ2').addEventListener('click', () => setMMode('cq2'));
+slCvU.addEventListener('input', updateLab);
+slMag.addEventListener('input', updateLab);
+updateLab();
+
+/* Sort */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'convex', label: '🚗 উত্তল দর্পণ' },
+  { id: 'concave', label: '🔭 অবতল দর্পণ' }
+], [
+  { text: 'গাড়ির রিয়ার-ভিউ (পেছন দেখার) মিরর', bin: 'convex' },
+  { text: 'টর্চলাইট ও জাহাজের সার্চলাইট', bin: 'concave' },
+  { text: 'মহাকাশ দেখার বড় টেলিস্কোপ', bin: 'concave' },
+  { text: 'পাহাড়ি রাস্তার অদৃশ্য বাঁকে প্রশস্ত দৃশ্য দেখা', bin: 'convex' },
+  { text: 'ডেন্টিস্টের দাঁত পরীক্ষা ও সৌরচুল্লি', bin: 'concave' },
+  { text: 'দোকানে নিরাপত্তা (wide-angle) আয়না', bin: 'convex' }
+], 'l4-sort', 'উত্তল ও অবতল দর্পণের সব ব্যবহার একদম স্পষ্ট!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(সৃজনশীল ২গ, পৃ. ২৪০) 2 cm দৈর্ঘ্যের কাঠির পর্দায় 3.51 গুণ বড় প্রতিবিম্ব তৈরি হলে প্রতিবিম্বের দৈর্ঘ্য l\' কত cm?',
+    ans: 7.02, tol: 0.02,
+    hint: 'l\' = m × l = 3.51 × 2 = 7.02 cm!'
+  },
+  {
+    q: '(সৃজনশীল ২, ২য় পর্যায়) একই 2 cm কাঠির পর্দায় 6 গুণ বড় প্রতিবিম্বের দৈর্ঘ্য কত cm?',
+    ans: 12,
+    hint: 'l\' = 6 × 2 = 12 cm।'
+  },
+  {
+    q: 'কোনো বস্তুর দৈর্ঘ্য 5 cm এবং প্রতিবিম্বের দৈর্ঘ্য 15 cm হলে বিবর্ধন m কত?',
+    ans: 3,
+    hint: 'm = l\' / l = 15 / 5 = 3।'
+  }
+], 'solve', 'বিবর্ধনের সব অঙ্ক নিখুঁতভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ২৩৭) উত্তল দর্পণ কোথায় ব্যবহার হয়?',
+    ['গাড়িতে', 'টর্চলাইটে', 'সৌরচুল্লিতে', 'রাডারে'],
+    'গাড়ির রিয়ার-ভিউ মিররে প্রশস্ত দৃষ্টিসীমার জন্য উত্তল দর্পণ ব্যবহৃত হয়!',
+    'কোন যানে পেছনের বড় রাস্তা ছোট আয়নায় দেখতে হয়?'
+  ],
+  [
+    'উত্তল দর্পণে গঠিত প্রতিবিম্ব সর্বদা কেমন হয়?',
+    ['অবাস্তব, সোজা ও খর্বিত (ছোট)', 'বাস্তব, উল্টো ও বিবর্ধিত', 'বাস্তব ও সমান', 'অবাস্তব ও বিবর্ধিত'],
+    'উত্তল দর্পণ সর্বদা মেরু P ও ফোকাস F-এর মাঝে অবাস্তব, সোজা ও খর্বিত বিম্ব তৈরি করে!',
+    'চামচের উল্টো পিঠে নিজের মুখ কেমন দেখায়?'
+  ],
+  [
+    'বিবর্ধনের (m = l\'/l) SI একক কী?',
+    ['এর কোনো একক নেই (এককবিহীন অনুপাত)', 'মিটার (m)', 'সেন্টিমিটার (cm)', 'ডায়াপ্টার (D)'],
+    'বিবর্ধন দুটি দৈর্ঘ্যের অনুপাত হওয়ায় এর কোনো একক নেই!',
+    'দৈর্ঘ্যকে দৈর্ঘ্য দিয়ে ভাগ করলে একক কাটাকাটি হয়!'
+  ]
+], 'quiz', 'পাঠ ৪ কুইজে ১০০% সফলতা!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  L.win('l4-teach', 'দারুণ যুক্তি! পর্দায় কেবল বাস্তব প্রতিবিম্বই ধরা যায়, আর গোলীয় দর্পণের মধ্যে কেবল অবতল দর্পণই বাস্তব ও উল্টো প্রতিবিম্ব গঠন করে!');
+});
+</script>
+</body>
+</html>
