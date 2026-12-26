@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: দৈব পরীক্ষা, নমুনাক্ষেত্র ও যুক্তিভিত্তিক সম্ভাবনা — উচ্চতর গণিত অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: 1.5px solid #94a3b8; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e293b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #94a3b8; background: #fff; color: #1e293b;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; border-color: #334155; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; border-color: #334155; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #1e293b; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #475569; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #94a3b8; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #475569; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #cbd5e1; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🎲</div>
+      <div class="coach-txt">
+        <b>উচ্চতর গণিতের শেষ ও সবচেয়ে মজাদার অধ্যায়ে স্বাগতম!</b> ক্রিকেট ম্যাচে টস, লুডুর ছক্কা কিংবা থলে থেকে চোখ বন্ধ করে মার্বেল তোলা—যেখানে অনিশ্চয়তা আছে, সেখানেই <b>সম্ভাবনা (Probability)</b> কাজ করে। আর এর মান সবসময় <b>০ থেকে ১</b>-এর মধ্যে থাকে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি নিরপেক্ষ লুডুর ছক্কা একবার নিক্ষেপ করলে <b>7</b> আসার সম্ভাবনা কত?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">1/6</button>
+        <button class="pred-btn" data-ok="1">0 — কারণ ছক্কার গায়ে 7 নেই, এটি একটি অসম্ভব ঘটনা!</button>
+        <button class="pred-btn" data-ok="0">1/7</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Dice & Marble Bag Simulator -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: নিরপেক্ষ ছক্কা ও রঙিন বলের থলে সিমুলেটর</h2>
+    <div id="mission1"></div>
+
+    <div class="sbar" id="modeBar">
+      <button class="sbtn on" data-mode="die">🎲 নিরপেক্ষ ছক্কা ল্যাব (উদা. ১ ও ২)</button>
+      <button class="sbtn" data-mode="bag">🔴 রঙিন বলের থলে ল্যাব (উদা. ৩ ও কাজ খ)</button>
+    </div>
+
+    <div id="dieControls">
+      <div class="sbar" id="evBar">
+        <button class="sbtn on" data-ev="five">5 আসা (1/6)</button>
+        <button class="sbtn" data-ev="even">জোড় সংখ্যা (3/6 = 1/2)</button>
+        <button class="sbtn" data-ev="ge4">4 বা তার বেশি (3/6)</button>
+        <button class="sbtn" data-ev="imp">7 আসা (অসম্ভব = 0)</button>
+        <button class="sbtn" data-ev="sure">1 থেকে 6 (নিশ্চিত = 1)</button>
+      </div>
+      <div class="sbar">
+        <button class="btn" id="rollOneBtn" type="button">🎲 ১ বার নিক্ষেপ করো</button>
+        <button class="sbtn" id="roll20Btn" type="button">⚡ ২০ বার নিক্ষেপ করো</button>
+        <button class="sbtn" id="dieResetBtn" type="button">↺ রিসেট</button>
+      </div>
+    </div>
+
+    <div id="bagControls" style="display:none">
+      <div class="sbar">
+        <button class="sbtn on" id="presetEx3" type="button">📌 উদাহরণ ৩ (লাল ৪, সাদা ৫, কালো ৬)</button>
+        <button class="sbtn" id="presetWork" type="button">📌 কাজ খ (লাল ৫, সাদা ৮, কালো ৬)</button>
+        <button class="btn" id="drawBallBtn" type="button">✋ থলে থেকে ১টি বল তোলো</button>
+      </div>
+      <div class="sl-grid">
+        <div class="sl-box">
+          <label><span>🔴 লাল বল (R):</span><b id="rRead">4</b></label>
+          <input id="rSl" type="range" min="1" max="10" value="4">
+        </div>
+        <div class="sl-box">
+          <label><span>⚪ সাদা বল (W):</span><b id="wRead">5</b></label>
+          <input id="wSl" type="range" min="1" max="10" value="5">
+        </div>
+        <div class="sl-box">
+          <label><span>⚫ কালো বল (B):</span><b id="bRead">6</b></label>
+          <input id="bSl" type="range" min="1" max="10" value="6">
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="probSvg" viewBox="0 0 640 270" width="100%" aria-label="ছক্কা ও বলের থলে সম্ভাবনা ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f8fafc"/>
+        <g id="probLayer"></g>
+        <g id="probFx"></g>
+      </svg>
+    </div>
+
+    <p id="probNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Definitions, Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 সম্ভাবনার মূল পরিভাষা ও সূত্র (পৃ. ৩০৬–৩০৮)</h2>
+    <div class="card">
+      <p>• <b>দৈব পরীক্ষা (Random Experiment):</b> সব সম্ভাব্য ফলাফল জানা, কিন্তু নির্দিষ্ট চেষ্টায় কোনটি আসবে তা আগে নিশ্চিত বলা যায় না।</p>
+      <p>• <b>নমুনাক্ষেত্র (<span class="m">S</span>) ও নমুনা বিন্দু:</b> সব সম্ভাব্য ফলাফলের সেটকে নমুনাক্ষেত্র এবং প্রতিটি উপাদানকে নমুনা বিন্দু বলে। যেমন মুদ্রায় <span class="m">S = {H, T}</span>, ছক্কায় <span class="m">S = {1, 2, 3, 4, 5, 6}</span>।</p>
+      <p>• <b>সমসম্ভাব্য ও পরস্পর বিচ্ছিন্ন ঘটনা:</b> প্রতিটি ফলাফল আসার সুযোগ সমান হলে <b>সমসম্ভাব্য</b>; একটি ঘটলে অন্যটি একসাথে ঘটতে না পারলে <b>পরস্পর বিচ্ছিন্ন</b> (যেমন <span class="m">H</span> আর <span class="m">T</span>)।</p>
+      <p>• <b>যুক্তিভিত্তিক সম্ভাবনা:</b> <b><span class="m">P(E) = অনুকূল ফলাফল / সমগ্র সম্ভাব্য ফলাফল</span></b>, এবং সর্বদা <b><span class="m">0 ≤ P(E) ≤ 1</span></b>।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>সম্ভাবনার সোনার ছন্দ:</b><br>
+      <i>"উপরে বসবে <b>অনুকূল</b> যত, নিচে বসবে <b>মোট</b>,<br>
+      <b>০</b> মানে অসম্ভব আর <b>১</b>-এ নিশ্চিত জোট!<br>
+      তাই তো সম্ভাবনার মান কখনো <b>০-এর নিচে বা ১-এর উপরে</b> যায় না মোট!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৩</div>
+        <div class="f-q">৪টি লাল, ৫টি সাদা ও ৬টি কালো বল থেকে সাদা বল ওঠার সম্ভাবনা কত?</div>
+        <div class="f-a">মোট বল = <span class="m">4 + 5 + 6 = 15</span>। সাদা বলের অনুকূল = <span class="m">5</span> ⇒ <span class="m">P(W) = 5/15 = <b>1/3</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কাজ খ (iv)</div>
+        <div class="f-q">৬টি কালো, ৫টি লাল ও ৮টি সাদা মার্বেলে বলটি "কালো নয়" এর সম্ভাবনা?</div>
+        <div class="f-a">মোট = <span class="m">19</span>টি। কালো নয় = লাল + সাদা = <span class="m">5 + 8 = 13</span>টি ⇒ <span class="m">P(কালো নয়) = <b>13/19</b></span> (বা <span class="m">1 − 6/19 = 13/19</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · প্রমাণ (নমুনা ৫ক)</div>
+        <div class="f-q">যেকোনো ঘটনা A-এর জন্য কেন 0 ≤ P(A) ≤ 1 হয়?</div>
+        <div class="f-a">মোট ফলাফল <span class="m">n</span> হলে অনুকূল ফলাফল <span class="m">m</span> সর্বনিম্ন <span class="m">0</span> এবং সর্বোচ্চ <span class="m">n</span> (<span class="m">0 ≤ m ≤ n</span>)। <span class="m">n</span> দিয়ে ভাগ করলে <b><span class="m">0 ≤ m/n ≤ 1</span></b> ⇒ <span class="m">0 ≤ P(A) ≤ 1</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ঘটনাগুলোকে সঠিক ঝুড়িতে সাজাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🗂️</div>
+      <div class="coach-txt">প্রতিটি ঘটনা কি <b>নিশ্চিত (P = 1)</b>, <b>অসম্ভব (P = 0)</b>, নাকি <b>সম্ভাব্য (0 &lt; P &lt; 1)</b>? সঠিক ঝুড়িতে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ ৩, কাজ ও অনুশীলনী ১৪ নং ১–২)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কলমোগোরভের স্বতঃসিদ্ধ ও কোয়ান্টাম সম্ভাবনা</summary>
+      <div class="bridge-body">
+        <p>১৯৩৩ সালে রুশ গণিতবিদ <b>আন্দ্রেই কলমোগোরভ</b> সম্ভাবনাকে সেট তত্ত্বের ৩টি স্বতঃসিদ্ধে বাঁধেন: (১) <span class="m">P(A) ≥ 0</span>, (২) <span class="m">P(S) = 1</span>, এবং (৩) পরস্পর বিচ্ছিন্ন ঘটনার জন্য <span class="m">P(A ∪ B) = P(A) + P(B)</span>। কোয়ান্টাম পদার্থবিজ্ঞান থেকে AI-এর প্রতিটি টোকেন প্রেডিকশন—সবকিছু এই ভিত্তির ওপর দাঁড়িয়ে আছে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একটি থলেতে ৪টি লাল, ৫টি সাদা ও ৬টি কালো বল আছে। বন্ধুকে বোঝাও কেন কালো বল ওঠার সম্ভাবনা <span class="m">2/5</span> এবং কেন সম্ভাবনা কখনো <span class="m">1.2</span> বা <span class="m">-0.3</span> হতে পারে না:</p>
+      <textarea id="teachTxt" placeholder="যেমন: মোট বল ১৫টি, এর মধ্যে কালো ৬টি, তাই P(কালো) = 6/15 = 2/5। অনুকূল ফলাফল কখনো ০-এর কম বা মোট ফলাফলের বেশি হতে পারে না বলে 0 ≤ P(E) ≤ 1..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'দৈব পরীক্ষা, নমুনাক্ষেত্র ও যুক্তিভিত্তিক সম্ভাবনা',
+  tag: 'উচ্চতর গণিত ১৪ · পাঠ ১',
+  color: '#475569',
+  maxStars: 5,
+  next: 'lesson-02-empirical-data-probability.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; }
+function fracStr(a, b){
+  if (a === 0) return '0';
+  if (a === b) return '1';
+  const g = gcd(a, b);
+  return `${a/g}/${b/g}`;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg1');
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> নিরপেক্ষ ছক্কায় নমুনাক্ষেত্র <span class="m">S = {1,2,3,4,5,6}</span>—এতে <b>7</b>-এর অনুকূল ফলাফল <b>0</b>। তাই <span class="m">P(7) = 0/6 = 0</span> (অসম্ভব ঘটনা)!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>আরেকটু ভাবো!</b> একটি সাধারণ লুডুর ছক্কায় ১ থেকে ৬ পর্যন্ত সংখ্যা থাকে। তাহলে ৭ আসার অনুকূল ফলাফল কয়টি? শূন্যটি! তাই <span class="m">P(7) = 0</span>।';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission1'), [
+  { id: 'roll', text: 'ছক্কা ল্যাবে অন্তত একবার ছক্কা নিক্ষেপ করো (১ বা ২০ বার)' },
+  { id: 'imp',  text: 'অসম্ভব (7 আসা) বা নিশ্চিত (1–6) ঘটনা নির্বাচন করে P = 0 বা 1 দেখো' },
+  { id: 'bag',  text: 'রঙিন বলের থলে ল্যাবে গিয়ে অন্তত ১টি বল তোলো' }
+], 'l1-mission', 'ছক্কা ও বলের থলে ল্যাব জিতেছ!');
+
+/* Interactive Dice & Bag Simulator */
+const probLayer = document.getElementById('probLayer');
+const probFx = document.getElementById('probFx');
+const probNote = document.getElementById('probNote');
+
+let mode = 'die';
+let evKey = 'five';
+let lastRoll = 5;
+let totalRolls = 0;
+let hitRolls = 0;
+
+let rCnt = 4, wCnt = 5, bCnt = 6;
+let lastDraw = null;
+
+const EVENTS = {
+  five: { name: '5 আসা', set: [5] },
+  even: { name: 'জোড় সংখ্যা {2,4,6}', set: [2, 4, 6] },
+  ge4:  { name: '4 বা তার বেশি {4,5,6}', set: [4, 5, 6] },
+  imp:  { name: '7 আসা (অসম্ভব ঘটনা)', set: [] },
+  sure: { name: '1 থেকে 6 (নিশ্চিত ঘটনা)', set: [1, 2, 3, 4, 5, 6] }
+};
+
+function drawDieFace(parent, cx, cy, size, num, highlight) {
+  parent.appendChild(el('rect', {
+    x: cx - size/2, y: cy - size/2, width: size, height: size, rx: 12,
+    fill: highlight ? '#dcfce7' : '#ffffff',
+    stroke: highlight ? '#16a34a' : '#64748b',
+    'stroke-width': highlight ? 2.8 : 2
+  }));
+  const d = size * 0.24;
+  const pips = {
+    1: [[0,0]],
+    2: [[-d,-d],[d,d]],
+    3: [[-d,-d],[0,0],[d,d]],
+    4: [[-d,-d],[d,-d],[-d,d],[d,d]],
+    5: [[-d,-d],[d,-d],[0,0],[-d,d],[d,d]],
+    6: [[-d,-d],[d,-d],[-d,0],[d,0],[-d,d],[d,d]]
+  }[num] || [];
+  pips.forEach(([px, py]) => {
+    parent.appendChild(el('circle', { cx: cx + px, cy: cy + py, r: size * 0.08, fill: highlight ? '#15803d' : '#1e293b' }));
+  });
+}
+
+function renderLab(animateDraw) {
+  probLayer.innerHTML = '';
+  probFx.innerHTML = '';
+
+  if (mode === 'die') {
+    const ev = EVENTS[evKey];
+    const fav = ev.set.length;
+    const prob = fav / 6;
+
+    // Sample space header
+    probLayer.appendChild(el('text', { x: 24, y: 30, fill: '#0f172a', 'font-size': 14, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      'নমুনাক্ষেত্র S = {1, 2, 3, 4, 5, 6} — সবুজ বাক্সগুলো অনুকূল ফলাফল:'));
+
+    for (let v = 1; v <= 6; v++) {
+      const cx = 64 + (v - 1) * 74;
+      const ok = ev.set.includes(v);
+      drawDieFace(probLayer, cx, 86, 54, v, ok);
+      probLayer.appendChild(el('text', { x: cx, y: 128, 'text-anchor': 'middle', fill: ok ? '#15803d' : '#64748b', 'font-size': 12.5, 'font-weight': 700 }, String(v)));
+    }
+
+    // Current rolled die on right
+    probLayer.appendChild(el('rect', { x: 495, y: 34, width: 124, height: 112, rx: 16, fill: '#fff', stroke: '#cbd5e1', 'stroke-width': 1.8 }));
+    probLayer.appendChild(el('text', { x: 557, y: 54, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'সর্বশেষ নিক্ষেপ'));
+    drawDieFace(probLayer, 557, 100, 62, lastRoll, ev.set.includes(lastRoll));
+
+    // Probability scale bar [0 .. 1]
+    probLayer.appendChild(el('text', { x: 24, y: 168, fill: '#0f172a', 'font-size': 13.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `তাত্ত্বিক সম্ভাবনা P(${ev.name}) = ${fav}/6 = ${fracStr(fav, 6)} (${prob.toFixed(3)})`));
+    probLayer.appendChild(el('rect', { x: 24, y: 180, width: 430, height: 22, rx: 11, fill: '#e2e8f0' }));
+    if (prob > 0) {
+      probLayer.appendChild(el('rect', { x: 24, y: 180, width: Math.max(10, 430 * prob), height: 22, rx: 11, fill: prob === 1 ? '#16a34a' : '#475569' }));
+    }
+    probLayer.appendChild(el('text', { x: 24, y: 218, fill: '#dc2626', 'font-size': 11.5, 'font-weight': 700 }, '0 (অসম্ভব)'));
+    probLayer.appendChild(el('text', { x: 239, y: 218, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11.5, 'font-weight': 700 }, '0.5 (৫০-৫০)'));
+    probLayer.appendChild(el('text', { x: 454, y: 218, 'text-anchor': 'end', fill: '#15803d', 'font-size': 11.5, 'font-weight': 700 }, '1 (নিশ্চিত)'));
+
+    // Empirical stat box
+    probLayer.appendChild(el('rect', { x: 478, y: 166, width: 144, height: 82, rx: 14, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 1.5 }));
+    const empStr = totalRolls > 0 ? (hitRolls / totalRolls).toFixed(3) : '—';
+    probLayer.appendChild(el('text', { x: 550, y: 188, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'পরীক্ষামূলক ফল'));
+    probLayer.appendChild(el('text', { x: 550, y: 212, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 15, 'font-weight': 700 }, `${hitRolls} / ${totalRolls}`));
+    probLayer.appendChild(el('text', { x: 550, y: 234, 'text-anchor': 'middle', fill: '#0d9488', 'font-size': 13, 'font-weight': 700 }, `অনুপাত: ${empStr}`));
+
+    probNote.innerHTML = `🎲 <b>${ev.name}:</b> অনুকূল ফলাফল = <b>${L.BN(fav)}টি</b>, মোট = <b>৬টি</b> ⇒ <span class="m">P = ${fav}/6 = <b>${fracStr(fav, 6)}</b></span>।`;
+  } else {
+    // Ball Bag mode
+    const total = rCnt + wCnt + bCnt;
+    // Bag outline
+    probLayer.appendChild(el('path', { d: 'M 42 54 Q 34 226 175 232 Q 316 226 308 54 L 265 54 L 250 32 L 100 32 L 85 54 Z', fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 2.5 }));
+    probLayer.appendChild(el('text', { x: 175, y: 24, 'text-anchor': 'middle', fill: '#1e293b', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, `বলের থলে (মোট = ${L.BN(total)}টি)`));
+
+    const balls = [];
+    for (let i = 0; i < rCnt; i++) balls.push({ c: '#ef4444', s: '#991b1b', lbl: 'R' });
+    for (let i = 0; i < wCnt; i++) balls.push({ c: '#ffffff', s: '#64748b', lbl: 'W' });
+    for (let i = 0; i < bCnt; i++) balls.push({ c: '#1e293b', s: '#0f172a', lbl: 'B' });
+
+    const cols = 6;
+    balls.forEach((b, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const bx = 76 + col * 39 + (row % 2 ? 8 : 0);
+      const by = 82 + row * 34;
+      if (by < 220) {
+        probLayer.appendChild(el('circle', { cx: bx, cy: by, r: 13, fill: b.c, stroke: b.s, 'stroke-width': 2 }));
+      }
+    });
+
+    // Right panel: exact probabilities
+    probLayer.appendChild(el('rect', { x: 344, y: 24, width: 274, height: 222, rx: 16, fill: '#fff', stroke: '#cbd5e1', 'stroke-width': 1.8 }));
+    probLayer.appendChild(el('text', { x: 362, y: 50, fill: '#0f172a', 'font-size': 14, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'হিসাবকৃত সম্ভাবনা:'));
+
+    const rows = [
+      { lbl: `🔴 লাল P(R) = ${rCnt}/${total}`, val: fracStr(rCnt, total), pct: rCnt / total, col: '#ef4444' },
+      { lbl: `⚪ সাদা P(W) = ${wCnt}/${total}`, val: fracStr(wCnt, total), pct: wCnt / total, col: '#64748b' },
+      { lbl: `⚫ কালো P(B) = ${bCnt}/${total}`, val: fracStr(bCnt, total), pct: bCnt / total, col: '#1e293b' },
+      { lbl: `🚫 কালো নয় = ${rCnt + wCnt}/${total}`, val: fracStr(rCnt + wCnt, total), pct: (rCnt + wCnt) / total, col: '#0d9488' }
+    ];
+    rows.forEach((rw, i) => {
+      const y = 78 + i * 40;
+      probLayer.appendChild(el('text', { x: 362, y, fill: '#1e293b', 'font-size': 13, 'font-weight': 700 }, `${rw.lbl} = ${rw.val}`));
+      probLayer.appendChild(el('rect', { x: 362, y: y + 6, width: 236, height: 10, rx: 5, fill: '#f1f5f9' }));
+      probLayer.appendChild(el('rect', { x: 362, y: y + 6, width: Math.max(6, 236 * rw.pct), height: 10, rx: 5, fill: rw.col }));
+    });
+
+    if (animateDraw && lastDraw) {
+      const g = el('g', {});
+      g.appendChild(el('circle', { cx: 0, cy: 0, r: 16, fill: lastDraw.c, stroke: lastDraw.s, 'stroke-width': 2.4 }));
+      probFx.appendChild(g);
+      M.flyArc(g, { x: 175, y: 70 }, { x: 580, y: 42 }, { duration: 650, arc: -45, trail: probFx, color: lastDraw.c === '#ffffff' ? '#64748b' : lastDraw.c });
+    }
+
+    const drawTxt = lastDraw ? `সর্বশেষ তোলা বল: <b>${lastDraw.name}</b>! ` : '';
+    probNote.innerHTML = `${drawTxt}🔴 <span class="m">P(R) = ${fracStr(rCnt, total)}</span> · ⚪ <span class="m">P(W) = ${fracStr(wCnt, total)}</span> · ⚫ <span class="m">P(B) = ${fracStr(bCnt, total)}</span> · যোগফল = <b>1</b>!`;
+  }
+}
+
+document.querySelectorAll('#modeBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#modeBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    mode = b.dataset.mode;
+    document.getElementById('dieControls').style.display = mode === 'die' ? '' : 'none';
+    document.getElementById('bagControls').style.display = mode === 'bag' ? '' : 'none';
+    L.pop();
+    renderLab(false);
+  });
+});
+
+document.querySelectorAll('#evBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#evBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    evKey = b.dataset.ev;
+    totalRolls = 0; hitRolls = 0;
+    if (evKey === 'imp' || evKey === 'sure') mCtrl.done('imp');
+    L.pop();
+    renderLab(false);
+  });
+});
+
+function doRoll(times) {
+  const ev = EVENTS[evKey];
+  for (let i = 0; i < times; i++) {
+    lastRoll = 1 + Math.floor(Math.random() * 6);
+    totalRolls++;
+    if (ev.set.includes(lastRoll)) hitRolls++;
+  }
+  mCtrl.done('roll');
+  L.pop();
+  renderLab(false);
+  M.spark(probFx, 557, 100, ev.set.includes(lastRoll) ? '#16a34a' : '#475569');
+}
+
+document.getElementById('rollOneBtn').addEventListener('click', () => doRoll(1));
+document.getElementById('roll20Btn').addEventListener('click', () => doRoll(20));
+document.getElementById('dieResetBtn').addEventListener('click', () => { totalRolls = 0; hitRolls = 0; renderLab(false); });
+
+function syncSliders() {
+  rCnt = Number(document.getElementById('rSl').value);
+  wCnt = Number(document.getElementById('wSl').value);
+  bCnt = Number(document.getElementById('bSl').value);
+  document.getElementById('rRead').textContent = String(rCnt);
+  document.getElementById('wRead').textContent = String(wCnt);
+  document.getElementById('bRead').textContent = String(bCnt);
+  renderLab(false);
+}
+['rSl', 'wSl', 'bSl'].forEach(id => document.getElementById(id).addEventListener('input', syncSliders));
+
+document.getElementById('presetEx3').addEventListener('click', () => {
+  document.getElementById('rSl').value = 4; document.getElementById('wSl').value = 5; document.getElementById('bSl').value = 6;
+  lastDraw = null; syncSliders(); L.pop();
+});
+document.getElementById('presetWork').addEventListener('click', () => {
+  document.getElementById('rSl').value = 5; document.getElementById('wSl').value = 8; document.getElementById('bSl').value = 6;
+  lastDraw = null; syncSliders(); L.pop();
+});
+document.getElementById('drawBallBtn').addEventListener('click', () => {
+  const total = rCnt + wCnt + bCnt;
+  const pick = Math.floor(Math.random() * total);
+  if (pick < rCnt) lastDraw = { c: '#ef4444', s: '#991b1b', name: '🔴 লাল বল' };
+  else if (pick < rCnt + wCnt) lastDraw = { c: '#ffffff', s: '#64748b', name: '⚪ সাদা বল' };
+  else lastDraw = { c: '#1e293b', s: '#0f172a', name: '⚫ কালো বল' };
+  mCtrl.done('bag');
+  L.good();
+  renderLab(true);
+});
+
+renderLab(false);
+
+/* Sort Mini-Game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'sure', title: '✅ নিশ্চিত ঘটনা (P = 1)' },
+  { id: 'imp',  title: '🚫 অসম্ভব ঘটনা (P = 0)' },
+  { id: 'mid',  title: '🎲 সম্ভাব্য ঘটনা (0 < P < 1)' }
+], [
+  { text: 'একটি মুদ্রা নিক্ষেপে H অথবা T আসা', bucket: 'sure' },
+  { text: 'নিরপেক্ষ ছক্কায় 7 আসা', bucket: 'imp' },
+  { text: 'নিরপেক্ষ ছক্কায় জোড় সংখ্যা আসা', bucket: 'mid' },
+  { text: 'রাতের বেলায় আকাশে সূর্য দেখা যাওয়া', bucket: 'imp' },
+  { text: 'নিরপেক্ষ ছক্কায় জোড় অথবা বিজোড় সংখ্যা আসা', bucket: 'sure' },
+  { text: '৪ লাল, ৫ সাদা বলের থলে থেকে লাল বল ওঠা', bucket: 'mid' }
+], 'l1-sort', 'নিশ্চিত, অসম্ভব ও সম্ভাব্য ঘটনা নিখুঁতভাবে আলাদা করেছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(অনুশীলনী ১৪, নং ১ক) ১ থেকে ৩০ পর্যন্ত নম্বর দেওয়া ৩০টি টিকিট থেকে দৈবভাবে ১টি তুললে সেটি জোড় সংখ্যা হওয়ার সম্ভাবনা কত? (ভগ্নাংশে লেখো)',
+    ans: '1/2', accept: ['1/2', '15/30', '0.5'],
+    hint: '১ থেকে ৩০-এর মধ্যে জোড় সংখ্যা ১৫টি। তাই 15/30 = 1/2।'
+  },
+  {
+    q: '(অনুশীলনী ১৪, নং ১খ) ঐ ৩০টি টিকিটের মধ্যে ৪ দ্বারা বিভাজ্য সংখ্যা পাওয়ার সম্ভাবনা কত? (ভগ্নাংশে লেখো)',
+    ans: '7/30', accept: ['7/30'],
+    hint: '৪ দ্বারা বিভাজ্য সংখ্যাগুলো হলো {4, 8, 12, 16, 20, 24, 28} — মোট ৭টি! তাই 7/30।'
+  },
+  {
+    q: '(অনুশীলনী ১৪, নং ১গ) ঐ ৩০টি টিকিটের মধ্যে ৪-এর চেয়ে ছোটো সংখ্যা পাওয়ার সম্ভাবনা কত? (লঘিষ্ঠ ভগ্নাংশে লেখো)',
+    ans: '1/10', accept: ['1/10', '3/30', '0.1'],
+    hint: '৪-এর চেয়ে ছোটো সংখ্যা হলো {1, 2, 3} — মোট ৩টি। 3/30 = 1/10।'
+  },
+  {
+    q: '(উদাহরণ ৩ গ) ৪টি লাল, ৫টি সাদা ও ৬টি কালো বলের থলে থেকে দৈবভাবে ১টি বল তুললে সেটি কালো হওয়ার সম্ভাবনা কত? (লঘিষ্ঠ ভগ্নাংশে)',
+    ans: '2/5', accept: ['2/5', '6/15', '0.4'],
+    hint: 'মোট বল = 4+5+6 = 15, কালো বল = 6টি ⇒ 6/15 = 2/5।'
+  }
+], 'solve', 'যুক্তিভিত্তিক সম্ভাবনার ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'একটি নিরপেক্ষ ছক্কা নিক্ষেপ করলে মৌলিক সংখ্যা {2, 3, 5} আসার সম্ভাবনা কত?',
+    ['1/2', '1/3', '2/3', '1/6'],
+    '১ থেকে ৬-এর মধ্যে মৌলিক সংখ্যা ৩টি (2, 3, 5)। তাই P = 3/6 = 1/2। (মনে রেখো, 1 মৌলিক নয়!)',
+    '1 কি মৌলিক সংখ্যা? না! মৌলিক সংখ্যাগুলো গুনে দেখো: 2, 3, 5।'
+  ],
+  [
+    'কোনো পরীক্ষায় একটি ঘটনা ঘটলে অন্য ঘটনাটি ঘটতে না পারলে তাদের কী ধরনের ঘটনা বলে?',
+    ['পরস্পর বিচ্ছিন্ন ঘটনা', 'নিশ্চিত ঘটনা', 'স্বাধীন ঘটনা', 'অসম্ভব ঘটনা'],
+    'যেমন মুদ্রা নিক্ষেপে H এলে T আসতে পারে না—এরা পরস্পর বিচ্ছিন্ন ঘটনা।',
+    'পৃ. ৩০৭-এর সংজ্ঞা মনে করো: একসাথে ঘটতে না পারা ঘটনা!'
+  ],
+  [
+    'নিচের কোন মানটি কখনোই কোনো ঘটনার সম্ভাবনা হতে পারে না?',
+    ['4/3', '0', '1', '0.001'],
+    'যেকোনো ঘটনার সম্ভাবনা 0 ≤ P(E) ≤ 1; এখানে 4/3 > 1 হওয়ায় এটি অসম্ভব!',
+    'সম্ভাবনার সর্বোচ্চ মান কত হতে পারে?'
+  ],
+  [
+    'একটি থলেতে 12টি নীল, 16টি সাদা ও 20টি কালো বল আছে। দৈবভাবে ১টি বল তুললে সেটি সাদা না হওয়ার সম্ভাবনা কত? (নমুনা ৪)',
+    ['2/3', '1/3', '1/4', '5/12'],
+    'মোট বল = 12+16+20 = 48। সাদা নয় = 12+20 = 32 ⇒ P = 32/48 = 2/3।',
+    'সাদা বাদে বাকি নীল ও কালো বলের যোগফলকে মোট ৪৮ দিয়ে ভাগ করো!'
+  ]
+], 'quiz', 'পাঠ ১-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — মোট বল ও 0 ≤ P ≤ 1 উল্লেখ করো!';
+    return;
+  }
+  L.win('l1-teach', 'চমৎকার ব্যাখ্যা! যুক্তিভিত্তিক সম্ভাবনার ভিত্তি একদম মজবুত হয়েছে!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: তথ্যভিত্তিক সম্ভাবনা ও আপেক্ষিক গণসংখ্যা — উচ্চতর গণিত অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: 1.5px solid #94a3b8; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e293b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #94a3b8; background: #fff; color: #1e293b;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; border-color: #334155; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; border-color: #334155; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #94a3b8; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #475569; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #cbd5e1; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">📊</div>
+      <div class="coach-txt">
+        <b>আবহাওয়া অফিস কীভাবে বলে “আজ বৃষ্টির সম্ভাবনা ৩০%”?</b> বাস্তব জীবনের অনেক ঘটনায় ফলাফল সমসম্ভাব্য হয় না—তখন অতীতের পরিসংখ্যান ও <b>আপেক্ষিক গণসংখ্যা</b> ব্যবহার করে বের করা হয় <b>তথ্যভিত্তিক সম্ভাবনা (Empirical Probability)</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি নিরপেক্ষ মুদ্রাকে ১০ বার নিক্ষেপ করলে হেড আসার অনুপাত <span class="m">0.7</span> হতে পারে। কিন্তু <b>২,০০০ বার</b> নিক্ষেপ করলে হেডের আপেক্ষিক গণসংখ্যা (<span class="m">H / N</span>) কোন সংখ্যার খুব কাছাকাছি চলে আসবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">প্রায় 0.70-ই থাকবে</button>
+        <button class="pred-btn" data-ok="1">প্রকৃত সম্ভাবনা 0.50-এর খুব কাছাকাছি স্থির হবে!</button>
+        <button class="pred-btn" data-ok="0">ধীরে ধীরে 1.00-এ পৌঁছে যাবে</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Law of Large Numbers & Data Survey Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: বড় সংখ্যার সূত্র (Convergence) ও জরিপ ডেটা বিশ্লেষক</h2>
+    <div id="mission2"></div>
+
+    <div class="sbar" id="tabBar">
+      <button class="sbtn on" data-tab="lln">🪙 মুদ্রা নিক্ষেপ কনভার্জেন্স (পৃ. ৩০৯)</button>
+      <button class="sbtn" data-tab="data">📋 পাঠ্যবইয়ের বাস্তব জরিপ (উদা. ৫ ও অনু. ১৪)</button>
+    </div>
+
+    <div id="llnCtrl">
+      <div class="sbar">
+        <button class="btn" id="toss10" type="button">+১০ বার নিক্ষেপ</button>
+        <button class="sbtn" id="toss100" type="button">⚡ +১০০ বার নিক্ষেপ</button>
+        <button class="sbtn" id="toss500" type="button">🚀 +৫০০ বার নিক্ষেপ</button>
+        <button class="sbtn" id="llnReset" type="button">↺ রিসেট</button>
+      </div>
+    </div>
+
+    <div id="dataCtrl" style="display:none">
+      <div class="sbar" id="dsBar">
+        <button class="sbtn on" data-ds="news">📰 পত্রিকা জরিপ (উদা. ৫ · মোট ২০২)</button>
+        <button class="sbtn" data-ds="factory">🏭 ফ্যাক্টরি কর্মী (অনু. ১৪ নং ৪ · মোট ১৮৯৭)</button>
+        <button class="sbtn" data-ds="uni">🎓 বিশ্ববিদ্যালয় ভর্তি (কাজ পৃ. ৩১০ · মোট ৮১২)</button>
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="empSvg" viewBox="0 0 640 270" width="100%" aria-label="তথ্যভিত্তিক সম্ভাবনা ও কনভার্জেন্স ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f8fafc"/>
+        <g id="empLayer"></g>
+        <g id="empFx"></g>
+      </svg>
+    </div>
+
+    <p id="empNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 তথ্যভিত্তিক সম্ভাবনা ও পূরক/সংযোগ নিয়ম (পৃ. ৩০৯–৩১৩)</h2>
+    <div class="card">
+      <p>• <b>তথ্যভিত্তিক সম্ভাবনা:</b> <span class="m">P(E) = ঘটনা E ঘটার সংখ্যা / মোট পর্যবেক্ষণের সংখ্যা</span>।</p>
+      <p>• <b>পূরক ঘটনা (“না ঘটা”):</b> যদি কোনো ঘটনা <span class="m">A</span> ঘটার সম্ভাবনা <span class="m">P(A)</span> হয়, তবে না ঘটার সম্ভাবনা <b><span class="m">P(A নয়) = 1 − P(A) = (মোট − অনুকূল) / মোট</span></b>!</p>
+      <p>• <b>পরস্পর বিচ্ছিন্ন “অথবা” নিয়ম (অনু. ১৪ নং ৪খ):</b> যদি <span class="m">A</span> ও <span class="m">B</span> একসাথে না ঘটে, তবে <b><span class="m">P(A অথবা B) = (n(A) + n(B)) / মোট</span></b>।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>তথ্যভিত্তিক ও পূরক মন্ত্র:</b><br>
+      <i>"<b>পরীক্ষা বাড়াও হাজার বার</b>—আপেক্ষিক হার হবে স্থির,<br>
+      <b>‘নয়’</b> চাইলে <b>১ থেকে বিয়োগ</b>—হিসাব হবে পানির মতো নীর!<br>
+      <b>‘অথবা’</b> বললে বিচ্ছিন্ন দুটি <b>যোগ</b> করে দাও বীর!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৪</div>
+        <div class="f-q">জুলাই মাসে (৩১ দিন) ঢাকায় ২১ দিন বৃষ্টি হলে ৪ জুলাই বৃষ্টির সম্ভাবনা?</div>
+        <div class="f-a">যেকোনো একদিন বৃষ্টি হওয়ার তথ্যভিত্তিক সম্ভাবনা = <b><span class="m">21/31</span></b>! (জুলাই মাস যে ৩১ দিনের, তা মনে রাখা জরুরি!)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৫</div>
+        <div class="f-q">মোট ২০২ জনের মধ্যে ৬৫ জন প্রথম আলো পড়ে; প্রথম আলো না পড়ার সম্ভাবনা?</div>
+        <div class="f-a">না পড়ে = <span class="m">202 − 65 = 137</span> জন ⇒ <span class="m">P = <b>137/202</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · অনু. ১৪ নং ৪খ</div>
+        <div class="f-q">ফ্যাক্টরিতে ১৮৯৭ জনে ব্যবস্থাপনা ১৫৭ ও উৎপাদন ১৪৭৩ — যেকোনো একটিতে?</div>
+        <div class="f-a">পরস্পর বিচ্ছিন্ন হওয়ায় যোগ করো: <span class="m">(157 + 1473) / 1897 = <b>1630/1897</b></span> (উত্তরমালা পৃ. ৩২৬ যাচাইকৃত!)।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: বাস্তব জরিপের প্রশ্নের সাথে সঠিক ভগ্নাংশ মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">পাঠ্যবইয়ের উদাহরণ ৪, ৫, কাজ ও অনুশীলনী ১৪ নং ৩–৫ থেকে নেওয়া প্রতিটি প্রশ্নের সঠিক উত্তর মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১৪ নং ৩, ৪, ৫ — উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বার্নৌলির বড় সংখ্যার সূত্র (Law of Large Numbers)</summary>
+      <div class="bridge-body">
+        <p>জ্যাকব বার্নৌলি প্রমাণ করেন যে স্বাধীন পরীক্ষণের সংখ্যা <span class="m">N → ∞</span> হলে আপেক্ষিক গণসংখ্যা <span class="m">Hₙ / N</span> প্রকৃত সম্ভাবনা <span class="m">p</span>-এর দিকে অভিসারী হয়। বিমা কোম্পানি (Actuarial Science), ক্রিকেট অ্যানালিটিক্স ও মেডিকেল ট্রায়ালের ফলাফল এই সূত্রের ওপরই নির্ভরশীল!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>কোনো বিশ্ববিদ্যালয়ে প্রথম বর্ষে অর্থনীতি ২৮৪, ইতিহাস ১০৬, সমাজবিজ্ঞান ২৫৩ ও ইংরেজি ১৬৯ জন ছাত্র ভর্তি হয়েছে (পৃ. ৩১০ কাজ)। নির্বাচিত ছাত্রটি সমাজবিজ্ঞানের <b>হবে না</b>—কীভাবে বের করবে তা নিজের ভাষায় লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: মোট ছাত্র = 284 + 106 + 253 + 169 = 812 জন। সমাজবিজ্ঞানের নয় = 812 − 253 = 559 জন। তাই সম্ভাবনা = 559/812..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'তথ্যভিত্তিক সম্ভাবনা ও আপেক্ষিক গণসংখ্যা',
+  tag: 'উচ্চতর গণিত ১৪ · পাঠ ২',
+  color: '#475569',
+  maxStars: 5,
+  next: 'lesson-03-probability-tree.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg2');
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>অসাধারণ!</b> পাঠ্যবইয়ের পৃ. ৩০৯-এ দেখো: ১০০০ বারে 523/1000 = <b>0.523</b>, আর ২০০০ বারে 1030/2000 = <b>0.515</b> — যত বেশি নিক্ষেপ, <b>0.50</b>-এর তত কাছে!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>পরীক্ষা করে দেখো!</b> কম নিক্ষেপে এলোমেলো ওঠানামা হয়, কিন্তু হাজার হাজার বার নিক্ষেপে অনুপাত প্রকৃত সম্ভাবনা <b>0.50</b>-এর কাছে স্থির হয়ে আসে।';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission2'), [
+  { id: 'n500', text: 'মুদ্রা নিক্ষেপ ল্যাবে মোট অন্তত ৫০০ বার নিক্ষেপ করে 0.50-এর কাছাকাছি যাও' },
+  { id: 'data', text: 'পাঠ্যবইয়ের বাস্তব জরিপ ট্যাবে গিয়ে ডেটা চার্ট দেখো' },
+  { id: 'fac',  text: 'ফ্যাক্টরি কর্মী (১৮৯৭) ডেটাবেজে যেকোনো বার-এ ক্লিক করে P(A) ও P(নয়) দেখো' }
+], 'l2-mission', 'তথ্যভিত্তিক সম্ভাবনা ল্যাব জয় করেছ!');
+
+const empLayer = document.getElementById('empLayer');
+const empFx = document.getElementById('empFx');
+const empNote = document.getElementById('empNote');
+
+let tab = 'lln';
+let totalN = 0, heads = 0;
+let history = []; // [{n, r}]
+
+const DATASETS = {
+  news: {
+    title: 'পত্রিকা জরিপ (উদা. ৫ · মোট ২০২ জন)',
+    total: 202,
+    items: [
+      { name: 'প্রথম আলো', val: 65, col: '#2563eb' },
+      { name: 'ভোরের কাগজ', val: 40, col: '#0d9488' },
+      { name: 'জনকণ্ঠ', val: 45, col: '#d97706' },
+      { name: 'যুগান্তর', val: 52, col: '#7c3aed' }
+    ]
+  },
+  factory: {
+    title: 'ফ্যাক্টরি কর্মী (অনু. ১৪ নং ৪ · মোট ১৮৯৭ জন)',
+    total: 1897,
+    items: [
+      { name: 'ব্যবস্থাপনা', val: 157, col: '#475569' },
+      { name: 'পরিদর্শক', val: 52, col: '#0284c7' },
+      { name: 'উৎপাদন কাজে', val: 1473, col: '#059669' },
+      { name: 'অফিসিয়াল', val: 215, col: '#ea580c' }
+    ]
+  },
+  uni: {
+    title: 'বিশ্ববিদ্যালয় ভর্তি (কাজ পৃ. ৩১০ · মোট ৮১২ জন)',
+    total: 812,
+    items: [
+      { name: 'অর্থনীতি', val: 284, col: '#4f46e5' },
+      { name: 'ইতিহাস', val: 106, col: '#db2777' },
+      { name: 'সমাজবিজ্ঞান', val: 253, col: '#0d9488' },
+      { name: 'ইংরেজি', val: 169, col: '#d97706' }
+    ]
+  }
+};
+let activeDs = 'news';
+let selectedIdx = 0;
+
+function renderEmp() {
+  empLayer.innerHTML = '';
+  empFx.innerHTML = '';
+
+  if (tab === 'lln') {
+    // Axes
+    const x0 = 64, y0 = 224, w = 530, h = 176;
+    empLayer.appendChild(el('rect', { x: x0, y: y0 - h, width: w, height: h, fill: '#fff', stroke: '#cbd5e1', 'stroke-width': 1.5, rx: 8 }));
+    // Target 0.5 dashed line
+    const yHalf = y0 - h * 0.5;
+    empLayer.appendChild(el('line', { x1: x0, y1: yHalf, x2: x0 + w, y2: yHalf, stroke: '#16a34a', 'stroke-width': 2, 'stroke-dasharray': '7 5' }));
+    empLayer.appendChild(el('text', { x: x0 + w - 6, y: yHalf - 6, 'text-anchor': 'end', fill: '#15803d', 'font-size': 12, 'font-weight': 700 }, 'তাত্ত্বিক মান = 0.50'));
+
+    // Y labels
+    [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+      const yy = y0 - h * v;
+      empLayer.appendChild(el('text', { x: x0 - 8, y: yy + 4, 'text-anchor': 'end', fill: '#475569', 'font-size': 11, 'font-weight': 700 }, v.toFixed(2)));
+    });
+    empLayer.appendChild(el('text', { x: x0, y: 32, fill: '#0f172a', 'font-size': 13.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `হেডের আপেক্ষিক গণসংখ্যা (H / N) বনাম নিক্ষেপ সংখ্যা N = ${L.BN(totalN)}`));
+
+    if (history.length > 0) {
+      const maxN = Math.max(20, totalN);
+      let d = '';
+      history.forEach((pt, i) => {
+        const px = x0 + (pt.n / maxN) * w;
+        const py = y0 - pt.r * h;
+        d += (i === 0 ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+      });
+      empLayer.appendChild(el('path', { d, fill: 'none', stroke: '#475569', 'stroke-width': 2.6 }));
+      const last = history[history.length - 1];
+      const lx = x0 + (last.n / maxN) * w;
+      const ly = y0 - last.r * h;
+      empLayer.appendChild(el('circle', { cx: lx, cy: ly, r: 5.5, fill: '#ea580c', stroke: '#fff', 'stroke-width': 2 }));
+      empLayer.appendChild(el('text', { x: Math.min(lx, x0 + w - 90), y: Math.max(66, ly - 10), fill: '#ea580c', 'font-size': 12.5, 'font-weight': 700 },
+        `H/N = ${last.r.toFixed(3)}`));
+    } else {
+      empLayer.appendChild(el('text', { x: x0 + w / 2, y: yHalf + 26, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 13.5, 'font-family': 'Hind Siliguri, sans-serif' },
+        'ওপরের বোতামে চাপ দিয়ে মুদ্রা নিক্ষেপ শুরু করো!'));
+    }
+
+    empLayer.appendChild(el('text', { x: x0 + w / 2, y: 252, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `মোট নিক্ষেপ N = ${L.BN(totalN)} · হেড H = ${L.BN(heads)} · টেল T = ${L.BN(totalN - heads)}`));
+
+    const ratio = totalN > 0 ? (heads / totalN).toFixed(4) : '—';
+    empNote.innerHTML = totalN > 0
+      ? `🪙 <b>ফলাফল:</b> ${L.BN(totalN)} বার নিক্ষেপে হেড এসেছে ${L.BN(heads)} বার ⇒ আপেক্ষিক গণসংখ্যা = <b><span class="m">${ratio}</span></b> (তাত্ত্বিক 0.50-এর সাথে পার্থক্য <span class="m">${Math.abs(heads/totalN - 0.5).toFixed(4)}</span>)।`
+      : '🪙 "+১০ বার" বা "+১০০ বার" বোতামে চাপ দিয়ে দেখো কীভাবে রেখাটি 0.50-এর কাছাকাছি স্থির হয়!';
+  } else {
+    const ds = DATASETS[activeDs];
+    empLayer.appendChild(el('text', { x: 24, y: 30, fill: '#0f172a', 'font-size': 14, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+      `${ds.title} — যেকোনো বার-এ ক্লিক করো:`));
+
+    const maxVal = Math.max(...ds.items.map(it => it.val));
+    ds.items.forEach((it, idx) => {
+      const y = 52 + idx * 46;
+      const bw = Math.max(18, (it.val / maxVal) * 290);
+      const isSel = idx === selectedIdx;
+      const g = el('g', { style: 'cursor:pointer' });
+      g.appendChild(el('rect', {
+        x: 22, y: y - 4, width: 410, height: 38, rx: 10,
+        fill: isSel ? '#e2e8f0' : '#ffffff',
+        stroke: isSel ? '#334155' : '#e2e8f0', 'stroke-width': isSel ? 2 : 1.2
+      }));
+      g.appendChild(el('text', { x: 32, y: y + 19, fill: '#0f172a', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, it.name));
+      g.appendChild(el('rect', { x: 132, y: y + 5, width: bw, height: 20, rx: 6, fill: it.col }));
+      g.appendChild(el('text', { x: 138 + bw, y: y + 19, fill: '#1e293b', 'font-size': 12.5, 'font-weight': 700 }, String(it.val)));
+      g.addEventListener('click', () => {
+        selectedIdx = idx;
+        if (activeDs === 'factory') mCtrl.done('fac');
+        L.pop();
+        renderEmp();
+      });
+      empLayer.appendChild(g);
+    });
+
+    const cur = ds.items[selectedIdx];
+    const notCur = ds.total - cur.val;
+    empLayer.appendChild(el('rect', { x: 446, y: 48, width: 174, height: 186, rx: 16, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 1.8 }));
+    empLayer.appendChild(el('text', { x: 533, y: 74, 'text-anchor': 'middle', fill: cur.col, 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, cur.name));
+    empLayer.appendChild(el('text', { x: 533, y: 102, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'হওয়ার সম্ভাবনা P(A):'));
+    empLayer.appendChild(el('text', { x: 533, y: 126, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 16, 'font-weight': 700 }, `${cur.val}/${ds.total}`));
+    empLayer.appendChild(el('text', { x: 533, y: 145, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 12 }, `≈ ${(cur.val / ds.total).toFixed(3)}`));
+    empLayer.appendChild(el('line', { x1: 466, y1: 160, x2: 600, y2: 160, stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+    empLayer.appendChild(el('text', { x: 533, y: 182, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'না হওয়ার সম্ভাবনা 1 − P(A):'));
+    empLayer.appendChild(el('text', { x: 533, y: 206, 'text-anchor': 'middle', fill: '#b91c1c', 'font-size': 16, 'font-weight': 700 }, `${notCur}/${ds.total}`));
+
+    empNote.innerHTML = `📋 <b>${cur.name}:</b> অনুকূল = ${L.BN(cur.val)}, মোট = ${L.BN(ds.total)} ⇒ <span class="m">P(A) = <b>${cur.val}/${ds.total}</b></span> এবং <span class="m">P(A নয়) = <b>${notCur}/${ds.total}</b></span>!`;
+  }
+}
+
+function addTosses(k) {
+  const step = k <= 10 ? 1 : (k <= 100 ? 5 : 20);
+  for (let i = 1; i <= k; i++) {
+    totalN++;
+    if (Math.random() < 0.5) heads++;
+    if (i % step === 0 || i === k) {
+      history.push({ n: totalN, r: heads / totalN });
+    }
+  }
+  if (history.length > 220) history = history.filter((_, idx) => idx % 2 === 0 || idx === history.length - 1);
+  if (totalN >= 500) mCtrl.done('n500');
+  L.pop();
+  renderEmp();
+}
+
+document.getElementById('toss10').addEventListener('click', () => addTosses(10));
+document.getElementById('toss100').addEventListener('click', () => addTosses(100));
+document.getElementById('toss500').addEventListener('click', () => addTosses(500));
+document.getElementById('llnReset').addEventListener('click', () => { totalN = 0; heads = 0; history = []; renderEmp(); });
+
+document.querySelectorAll('#tabBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#tabBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    tab = b.dataset.tab;
+    document.getElementById('llnCtrl').style.display = tab === 'lln' ? '' : 'none';
+    document.getElementById('dataCtrl').style.display = tab === 'data' ? '' : 'none';
+    if (tab === 'data') mCtrl.done('data');
+    L.pop();
+    renderEmp();
+  });
+});
+
+document.querySelectorAll('#dsBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#dsBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    activeDs = b.dataset.ds;
+    selectedIdx = 0;
+    L.pop();
+    renderEmp();
+  });
+});
+
+renderEmp();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['জুলাই মাসে ২১ দিন বৃষ্টি → ৪ জুলাই বৃষ্টির সম্ভাবনা (উদা. ৪)', '21/31'],
+  ['২০২ জনে ৬৫ জন প্রথম আলো পড়ে → না পড়ার সম্ভাবনা (উদা. ৫)', '137/202'],
+  ['মোট ৬৩৯ শিশুর মধ্যে ৯৮টি বেশি ওজনের (অনু. ১৪ নং ৩)', '98/639'],
+  ['২০০০ ড্রাইভারে ৪-এর অধিক বার আইন ভঙ্গ ৫ জন (অনু. ১৪ নং ৫খ)', '1/400'],
+  ['ফ্যাক্টরিতে ১৮৯৭ জনে উৎপাদন ১৪৭৩ → উৎপাদন কাজে নয় (নং ৪গ)', '424/1897']
+], 'l2-match', 'তথ্যভিত্তিক সম্ভাবনার সব জরিপের মান নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(অনুশীলনী ১৪, নং ৩) স্বাস্থ্য কেন্দ্রে কম ওজনের ১৫৫, স্বাভাবিক ৩৮৬ ও বেশি ওজনের ৯৮টি শিশু জন্ম নিলে নির্বাচিত শিশুটি বেশি ওজনের হওয়ার সম্ভাবনা কত?',
+    ans: '98/639', accept: ['98/639'],
+    hint: 'মোট শিশু = 155 + 386 + 98 = 639। তাই 98/639।'
+  },
+  {
+    q: '(অনুশীলনী ১৪, নং ৪ক) ফ্যাক্টরিতে ব্যবস্থাপনা ১৫৭, পরিদর্শক ৫২, উৎপাদন ১৪৭৩ ও অফিসিয়াল ২১৫ জন। একজন ব্যবস্থাপনায় নিয়োজিত হওয়ার সম্ভাবনা কত?',
+    ans: '157/1897', accept: ['157/1897'],
+    hint: 'মোট কর্মী = 157 + 52 + 1473 + 215 = 1897। তাই 157/1897।'
+  },
+  {
+    q: '(অনুশীলনী ১৪, নং ৪গ) ঐ ফ্যাক্টরিতে একজন কর্মী উৎপাদন কাজে নিয়োজিত না হওয়ার সম্ভাবনা কত?',
+    ans: '424/1897', accept: ['424/1897'],
+    hint: 'উৎপাদনে নয় = 1897 − 1473 = 424 (অথবা 157 + 52 + 215 = 424) ⇒ 424/1897।'
+  },
+  {
+    q: '(অনুশীলনী ১৪, নং ৫ক) ২,০০০ লাইসেন্সপ্রাপ্ত ড্রাইভারের মধ্যে ৪৬ জন বছরে ১ বার ট্রাফিক আইন ভঙ্গ করে। ১ বার আইন ভঙ্গ করার সম্ভাবনা কত? (লঘিষ্ঠ ভগ্নাংশে)',
+    ans: '23/1000', accept: ['23/1000', '46/2000', '0.023'],
+    hint: '46 / 2000 = 23 / 1000।'
+  }
+], 'solve', 'তথ্যভিত্তিক সম্ভাবনার ৪টি বোর্ড সমস্যা নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'কোনো ঘটনার সম্ভাবনা P(A) = 5/12 হলে, ঘটনাটি না ঘটার সম্ভাবনা কত?',
+    ['7/12', '5/12', '12/5', '1/12'],
+    'P(A নয়) = 1 − P(A) = 1 − 5/12 = 7/12।',
+    '১ থেকে 5/12 বিয়োগ করো!'
+  ],
+  [
+    'একটি মুদ্রা ২,০০০ বার নিক্ষেপ করে ১,০৩০ বার হেড পাওয়া গেল। হেডের আপেক্ষিক গণসংখ্যা কত? (পৃ. ৩০৯)',
+    ['0.515', '0.523', '0.485', '0.500'],
+    '1030 / 2000 = 0.515 — যা প্রকৃত সম্ভাবনা 0.5-এর খুব কাছাকাছি।',
+    '1030-কে 2000 দিয়ে ভাগ করো!'
+  ],
+  [
+    'অর্থনীতি ২৮৪, ইতিহাস ১০৬, সমাজবিজ্ঞান ২৫৩ ও ইংরেজি ১৬৯ জন ছাত্র। নির্বাচিত ছাত্র সমাজবিজ্ঞানের না হওয়ার সম্ভাবনা? (পৃ. ৩১০ কাজ)',
+    ['559/812', '253/812', '559/800', '284/812'],
+    'মোট ছাত্র = 284+106+253+169 = 812; সমাজবিজ্ঞানের নয় = 812 − 253 = 559 ⇒ 559/812।',
+    'মোট ৮১২ থেকে সমাজবিজ্ঞানের ২৫৩ বাদ দাও!'
+  ],
+  [
+    'আবহাওয়া পূর্বাভাস ও ক্রিকেটে জয়ের সম্ভাবনা কোন ধরনের সম্ভাবনার উদাহরণ?',
+    ['তথ্যভিত্তিক সম্ভাবনা (Empirical)', 'যুক্তিভিত্তিক সম্ভাবনা', 'অসম্ভব ঘটনা', 'নিশ্চিত ঘটনা'],
+    'এগুলোতে ফলাফল সমসম্ভাব্য নয়—অতীতের পরিসংখ্যান থেকে নির্ণয় করা হয়, তাই এগুলো তথ্যভিত্তিক সম্ভাবনা।',
+    'অতীতের ডেটা/পরিসংখ্যান থেকে নির্ণয় করা সম্ভাবনাকে কী বলে?'
+  ]
+], 'quiz', 'পাঠ ২-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — মোট ৮১২ ও ৫৫৯/৮১২ উল্লেখ করো!';
+    return;
+  }
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! তথ্যভিত্তিক ও পূরক সম্ভাবনার ধারণা পরিষ্কার হয়েছে!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: অনুশীলনী ১৪ ও বোর্ড সৃজনশীল — উচ্চতর গণিত অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: 1.5px solid #94a3b8; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e293b; }
+
+  .cq {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 18px;
+    padding: 16px 18px; margin: 14px 0;
+  }
+  .cq h3 { margin: 0 0 8px; color: #1e293b; font-size: 17px; }
+  .cq details { margin-top: 10px; background: #f8fafc; border-radius: 12px; padding: 10px 14px; border: 1px solid #cbd5e1; }
+  .cq summary { cursor: pointer; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #334155; }
+
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+  .fc {
+    background: #fff; border: 1.5px solid #94a3b8; border-radius: 16px;
+    padding: 14px 15px; cursor: pointer; min-height: 112px;
+    display: flex; flex-direction: column; justify-content: center;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .fc:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(51,65,85,.12); }
+  .fc .fc-q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .fc .fc-a { display: none; font-size: 14.5px; color: #1e293b; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+  .fc.flipped .fc-a { display: block; }
+
+  .cert {
+    background: linear-gradient(135deg, #475569, #334155, #1e293b);
+    color: #fff; border-radius: 22px; padding: 24px 22px; text-align: center; margin-top: 20px;
+    box-shadow: 0 12px 32px rgba(30,41,59,.28);
+  }
+  .cert h3 { color: #fff; margin: 0 0 8px; font-size: 22px; }
+  .cert p { color: rgba(255,255,255,.94); margin: 0 0 14px; }
+  .cert .btn { background: #fff; color: #1e293b; }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. 3-Minute Rapid Basic Check -->
+  <section id="rapid">
+    <div class="coach">
+      <div class="coach-av">🏆</div>
+      <div class="coach-txt">
+        <b>উচ্চতর গণিতের ১৪তম ও শেষ অধ্যায়ের বোর্ড প্রস্তুতিতে স্বাগতম!</b> প্রথমে ৩ মিনিটে ১০টি মূল ধারণা ঝালাই করে নাও, তারপর বোর্ড ফাঁদ-শিকারি, অফিশিয়াল অঙ্ক, MCQ এবং নমুনা সৃজনশীল জয় করে পুরো উচ্চতর গণিতের চ্যাম্পিয়ন সনদ জিতে নাও!
+      </div>
+    </div>
+
+    <h2>⚡ ৩-মিনিট বেসিক চেক (অধ্যায় ১৪-এর ১০ মূল সূত্র)</h2>
+    <div id="rapidBox"></div>
+  </section>
+
+  <!-- 2. Board Exam Trap-Catcher -->
+  <section>
+    <h2>🕵️ বোর্ড পরীক্ষার ফাঁদ-শিকারি (Trap-Catcher)</h2>
+    <div class="coach">
+      <div class="coach-av">⚠️</div>
+      <div class="coach-txt">
+        <b>সতর্ক হও!</b> “কমপক্ষে” বনাম “বড়োজোর”, “১ মৌলিক কি না”, আর “প্রতিস্থাপন না করে” অঙ্কে হর কমাতে ভুলে যাওয়া—বোর্ড পরীক্ষার ৫টি পরিচিত ফাঁদের সাথে সঠিক সমাধান মেলাও!
+      </div>
+    </div>
+    <div id="trapBox"></div>
+  </section>
+
+  <!-- 3. Verified Calculation Drill -->
+  <section>
+    <h2>✍️ অনুশীলনী ১৪ ও নমুনা প্রশ্নের যাচাইকৃত অঙ্ক (পৃ. ৩১৩–৩১৫)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- 4. Official NCTB Sample & Board MCQs -->
+  <section>
+    <h2>🧠 অফিশিয়াল NCTB নমুনা ও বোর্ড MCQ (পৃ. ৩১৪–৩১৫)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 5. Official NCTB Creative Questions -->
+  <section>
+    <h2>📝 অফিশিয়াল সৃজনশীল প্রশ্ন (পৃ. ৩১৪–৩১৫)</h2>
+
+    <div class="cq">
+      <h3>সৃজনশীল ১ (নমুনা প্রশ্ন নং ৫, পৃ. ৩১৫ — প্রতিস্থাপনহীন মার্বেল!)</h3>
+      <p>একটি ঝুড়িতে <b>8টি লাল</b>, <b>10টি সাদা</b> ও <b>7টি কালো</b> মার্বেল আছে। দৈবভাবে একটি মার্বেল নেওয়া হলো।</p>
+      <p><b>(ক)</b> কোনো ঘটনা <span class="m">A</span> হলে, প্রমাণ করো যে <span class="m">0 ≤ P(A) ≤ 1</span>।<br>
+      <b>(খ)</b> মার্বেলটি (১) লাল হওয়ার সম্ভাবনা এবং (২) সাদা না হওয়ার সম্ভাবনা নির্ণয় করো।<br>
+      <b>(গ)</b> যদি প্রতিস্থাপন না করে একটি করে পরপর চারটি মার্বেল তুলে নেওয়া হয়, তবে সবগুলো মার্বেল সাদা হওয়ার সম্ভাবনা নির্ণয় করো।</p>
+      <details>
+        <summary>🔎 পূর্ণ ধাপে ধাপে সমাধান দেখো</summary>
+        <p><b>(ক)</b> ধরি মোট সম্ভাব্য ফলাফল <span class="m">n</span> (<span class="m">n &gt; 0</span>) এবং ঘটনা <span class="m">A</span>-এর অনুকূল ফলাফল <span class="m">m</span>। যেহেতু অনুকূল ফলাফল ০-এর কম বা মোট <span class="m">n</span>-এর বেশি হতে পারে না, তাই <span class="m">0 ≤ m ≤ n</span>। উভয় পক্ষকে <span class="m">n</span> দিয়ে ভাগ করলে: <span class="m">0/n ≤ m/n ≤ n/n ⇒ <b>0 ≤ P(A) ≤ 1</b></span> (প্রমাণিত)।</p>
+        <p><b>(খ)</b> মোট মার্বেল = <span class="m">8 + 10 + 7 = 25</span>টি।<br>
+        (১) লাল হওয়ার সম্ভাবনা = <b><span class="m">8/25</span></b>।<br>
+        (২) সাদা না হওয়ার সম্ভাবনা = <span class="m">(8 + 7)/25 = 15/25 = <b>3/5</b></span> (বা <span class="m">1 − 10/25 = 3/5</span>)।</p>
+        <p><b>(গ)</b> প্রতিস্থাপন না করে পরপর ৪টি সাদা মার্বেল তোলার সম্ভাবনা:<br>
+        ১মটি সাদা = <span class="m">10/25</span>, ২য়টি সাদা = <span class="m">9/24</span>, ৩য়টি সাদা = <span class="m">8/23</span>, ৪র্থটি সাদা = <span class="m">7/22</span>।<br>
+        ∴ নির্ণেয় সম্ভাবনা = <span class="m">(10/25) × (9/24) × (8/23) × (7/22) = 5040 / 303600 = <b>21/1265</b></span>!</p>
+      </details>
+    </div>
+
+    <div class="cq">
+      <h3>সৃজনশীল ২ (অনুশীলনী ১৪, নং ১০, পৃ. ৩১৪ — দুই টাকার মুদ্রা ৪ বার নিক্ষেপ!)</h3>
+      <p>একটি দুই টাকার মুদ্রা চার বার নিক্ষেপ করা হলো। (এর শাপলার পিঠকে <span class="m">L</span> এবং প্রাথমিক শিক্ষার শিশুর পিঠকে <span class="m">C</span> বিবেচনা করো।)</p>
+      <p><b>(ক)</b> যদি মুদ্রাটিকে চারবারের পরিবর্তে দুইবার নিক্ষেপ করা হয়, তবে একটি <span class="m">L</span> আসার সম্ভাবনা এবং একটি <span class="m">C</span> না আসার সম্ভাবনা কত?<br>
+      <b>(খ)</b> চারবার নিক্ষেপে সম্ভাব্য ঘটনার Probability Tree অঙ্কন করো এবং নমুনাক্ষেত্রটি লেখো।<br>
+      <b>(গ)</b> দেখাও যে, মুদ্রাটি <span class="m">n</span> সংখ্যক বার নিক্ষেপ করলে সংঘটিত ঘটনা সংখ্যা <span class="m">2ⁿ</span> হয়।</p>
+      <details>
+        <summary>🔎 পূর্ণ ধাপে ধাপে সমাধান দেখো</summary>
+        <p><b>(ক)</b> ২ বার নিক্ষেপে নমুনাক্ষেত্র <span class="m">S = {LL, LC, CL, CC}</span> (মোট ৪টি)।<br>
+        • একটি <span class="m">L</span> আসার অনুকূল <span class="m">{LC, CL}</span> = ২টি ⇒ <span class="m">P = 2/4 = <b>1/2</b></span>।<br>
+        • একটিও <span class="m">C</span> না আসার অনুকূল <span class="m">{LL}</span> = ১টি ⇒ <span class="m">P = <b>1/4</b></span> (আর “ঠিক ১টি C না আসা” বোঝালে <span class="m">{LL, CC} = 2/4 = 1/2</span>)।</p>
+        <p><b>(খ)</b> ৪ ধাপের Probability Tree আঁকলে মোট <span class="m">2⁴ = 16</span>টি নমুনা বিন্দু পাওয়া যায়: <span class="m">S = {LLLL, LLLC, LLCL, LLCC, LCLL, LCLC, LCCL, LCCC, CLLL, CLLC, CLCL, CLCC, CCLL, CCLC, CCCL, CCCC}</span>।</p>
+        <p><b>(গ)</b> ১ বার নিক্ষেপে ফলাফল <span class="m">2 = 2¹</span>; ২ বারে <span class="m">4 = 2²</span>; ৩ বারে <span class="m">8 = 2³</span>; ৪ বারে <span class="m">16 = 2⁴</span>। প্রতিবার নতুন নিক্ষেপে আগের প্রতিটি ফলাফল ২টি শাখায় (<span class="m">L</span> ও <span class="m">C</span>) বিভক্ত হয়। সুতরাং <span class="m">n</span> বার নিক্ষেপে মোট ফলাফল = <span class="m">2 × 2 × ... (n বার) = <b>2ⁿ</b></span> (দেখানো হলো)।</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. 12 Flip Flashcards -->
+  <section>
+    <h2>🃏 ১২টি দ্রুত রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উত্তর দেখো)</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <!-- 7. Bridge & Higher Math Grand Completion Certificate -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বিন্যাস-সমাবেশ ও দ্বিপদী বিন্যাস (Binomial Distribution)</summary>
+      <div class="bridge-body">
+        <p>১০টি মুদ্রা একসাথে নিক্ষেপ করলে Probability Tree-তে <span class="m">2¹⁰ = 1024</span>টি শাখা আঁকা অসম্ভব! তখন অধ্যায় ১০-এর <b><span class="m">ⁿCᵣ</span></b> (সমাবেশ) কাজে লাগে: <span class="m">n</span> বার নিক্ষেপে ঠিক <span class="m">k</span>টি হেড পাওয়ার সম্ভাবনা = <b><span class="m">ⁿCₖ (1/2)ⁿ</span></b>! অধ্যায় ১০ আর অধ্যায় ১৪ কলেজে মিলে তৈরি করে <b>Binomial Distribution</b>!</p>
+      </div>
+    </details>
+
+    <div class="cert">
+      <h3>🏅 অধ্যায় ১৪ ও সম্পূর্ণ উচ্চতর গণিত (১৪/১৪) চ্যাম্পিয়ন সনদ!</h3>
+      <p>অভিনন্দন! তুমি নবম–দশম শ্রেণির উচ্চতর গণিতের সব ১৪টি অধ্যায়ের শেষ মাইলফলক <b>সম্ভাবনা</b> সফলভাবে সম্পন্ন করেছ!</p>
+      <button class="btn" id="certBtn" type="button">🎉 চ্যাম্পিয়ন সনদ সংগ্রহ করো (+১ ★)</button>
+      <p id="certMsg" style="margin-top:10px;font-weight:700"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'অনুশীলনী ১৪ ও বোর্ড সৃজনশীল',
+  tag: 'উচ্চতর গণিত ১৪ · অনুশীলন',
+  color: '#475569',
+  maxStars: 4,
+  next: 'index.html'
+});
+
+/* 1. Rapid Basic Check */
+L.rapidCheck(document.getElementById('rapidBox'), [
+  '<b>দৈব পরীক্ষা:</b> সব সম্ভাব্য ফলাফল জানা, কিন্তু নির্দিষ্ট চেষ্টায় কোনটি ঘটবে তা আগে নিশ্চিত বলা যায় না।',
+  '<b>নমুনাক্ষেত্র (S):</b> সব সম্ভাব্য ফলাফলের সেট; প্রতিটি উপাদানকে <b>নমুনা বিন্দু</b> বলে।',
+  '<b>যুক্তিভিত্তিক সম্ভাবনা:</b> <span class="m">P(E) = অনুকূল ফলাফল / সমগ্র সম্ভাব্য ফলাফল</span>।',
+  '<b>সম্ভাবনার সীমা:</b> যেকোনো ঘটনা <span class="m">A</span>-এর জন্য সর্বদা <b><span class="m">0 ≤ P(A) ≤ 1</span></b>।',
+  '<b>নিশ্চিত ও অসম্ভব ঘটনা:</b> নিশ্চিত ঘটনায় <span class="m">P = 1</span>; অসম্ভব ঘটনায় <span class="m">P = 0</span>।',
+  '<b>পূরক ঘটনা (“না ঘটা”):</b> <span class="m">P(A নয়) = 1 − P(A)</span>।',
+  '<b>পরস্পর বিচ্ছিন্ন “অথবা”:</b> একসাথে ঘটতে না পারলে <span class="m">P(A অথবা B) = P(A) + P(B)</span>।',
+  '<b>তথ্যভিত্তিক সম্ভাবনা:</b> অতীত পরিসংখ্যানের আপেক্ষিক গণসংখ্যা = <span class="m">ঘটনা ঘটার সংখ্যা / মোট পরীক্ষণ</span>।',
+  '<b>Probability Tree ও <span class="m">n</span> মুদ্রা:</b> মোট বিন্দু <b><span class="m">2ⁿ</span></b>; স্বাধীন ধাপে শাখার সম্ভাবনা <b>গুণ</b> হয়।',
+  '<b>প্রতিস্থাপনহীন টানা:</b> বল ফেরত না দিলে প্রতি ধাপে <b>লব ও হর উভয়ই ১ করে কমে</b>!'
+], '⚡ ৩-মিনিট বেসিক চেক · সম্ভাবনা');
+
+/* 2. Trap-Catcher */
+L.match(document.getElementById('trapBox'), [
+  ['ফাঁদ ১: ৩ মুদ্রায় “কমপক্ষে ১টি T” ভেবে 3/8 লেখা', 'কমপক্ষে ১টি T = 1 − P(HHH) = 7/8! (3/8 হলো ঠিক ১টি T)'],
+  ['ফাঁদ ২: ৩ মুদ্রায় “বড়োজোর ২টি T” থেকে ০টি T বাদ দেওয়া', 'বড়োজোর ২টি T মানে 0, 1 বা 2টি T ⇒ 1 − P(TTT) = 7/8!'],
+  ['ফাঁদ ৩: ছক্কায় 1-কে মৌলিক সংখ্যা ধরে 4/6 লেখা', '1 মৌলিক নয়! মৌলিক হলো {2, 3, 5} ⇒ 3/6 = 1/2'],
+  ['ফাঁদ ৪: প্রতিস্থাপন না করে ২য় বল টানায় হর না কমানো', '১ম বলের পর মোট বল ১ কমে (যেমন 25 → 24 → 23 → 22)!'],
+  ['ফাঁদ ৫: n বার মুদ্রা নিক্ষেপের বিন্দু 2n লেখা', 'প্রতি ধাপে দ্বিগুণ হয় ⇒ 2n নয়, সঠিক সূত্র 2ⁿ!']
+], 'l4-match', 'বোর্ড পরীক্ষার ৫টি পরিচিত ফাঁদ দারুণভাবে ধরে ফেলেছ!');
+
+/* 3. Verified Solve Drill */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(অনু. ১৪ নং ১ঘ) ১ থেকে ৩০ নম্বর দেওয়া টিকিট থেকে ১টি তুললে সংখ্যাটি ২২-এর চেয়ে বড় হওয়ার সম্ভাবনা কত? (লঘিষ্ঠ ভগ্নাংশে)',
+    ans: '4/15', accept: ['4/15', '8/30'],
+    hint: '২২-এর চেয়ে বড় সংখ্যা {23,24,25,26,27,28,29,30} — ৮টি ⇒ 8/30 = 4/15।'
+  },
+  {
+    q: '(অনু. ১৪ নং ২) লটারিতে ৫৭০টি টিকিট বিক্রি হয়েছে; রহিম ১৫টি কিনেছে। রহিমের প্রথম পুরস্কার পাওয়ার সম্ভাবনা কত?',
+    ans: '1/38', accept: ['1/38', '15/570'],
+    hint: '15 / 570 = 1 / 38।'
+  },
+  {
+    q: '(অনু. ১৪ নং ৫খ) ২,০০০ ড্রাইভারের মধ্যে ৫ জন ৪-এর অধিক বার ট্রাফিক আইন ভঙ্গ করে। এর সম্ভাবনা কত? (লঘিষ্ঠ ভগ্নাংশে)',
+    ans: '1/400', accept: ['1/400', '5/2000', '0.0025'],
+    hint: '5 / 2000 = 1 / 400।'
+  },
+  {
+    q: '(অনু. ১৪ নং ৮ক) ঢাকা→রাজশাহী ট্রেন 5/9 এবং রাজশাহী→দিনাজপুর বাস 2/7 হলে, রাজশাহী ট্রেনে নয় কিন্তু দিনাজপুর বাসে যাওয়ার সম্ভাবনা কত?',
+    ans: '8/63', accept: ['8/63'],
+    hint: 'ট্রেনে নয় = 4/9 ⇒ (4/9) × (2/7) = 8/63।'
+  },
+  {
+    q: '(অনু. ১৪ নং ৯) চট্টগ্রাম ট্রেনে (2/9) এবং কক্সবাজার বাসে (2/5) যাওয়ার সম্ভাবনা কত?',
+    ans: '4/45', accept: ['4/45'],
+    hint: '(2/9) × (2/5) = 4/45।'
+  },
+  {
+    q: '(নমুনা ৬ঘ, পৃ. ৩১৫) ১ থেকে ২০ পর্যন্ত টিকিটে সংখ্যাটি ২০-এর গুণনীয়ক হওয়ার সম্ভাবনা কত? (লঘিষ্ঠ ভগ্নাংশে)',
+    ans: '3/10', accept: ['3/10', '6/20', '0.3'],
+    hint: '২০-এর গুণনীয়কগুলো {1, 2, 4, 5, 10, 20} — মোট ৬টি ⇒ 6/20 = 3/10।'
+  }
+], 'solve', 'অনুশীলনী ১৪ ও নমুনা প্রশ্নের ৬টি যাচাইকৃত অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* 4. Official NCTB MCQs */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(নমুনা ১, পৃ. ৩১৪) একটি ছক্কা নিক্ষেপ করলে 3 উঠার সম্ভাবনা কোনটি?',
+    ['1/6', '1/3', '2/3', '1/2'],
+    'নমুনাক্ষেত্র {1,2,3,4,5,6}-এ 3 আছে ১টি ⇒ P(3) = 1/6।',
+    'ছক্কার ৬টি পিঠের কয়টিতে 3 আছে?'
+  ],
+  [
+    '(নমুনা ২, পৃ. ৩১৪–৩১৫) দুটি মুদ্রা নিক্ষেপের ক্ষেত্রে: (i) বড়োজোর একটি H = 0.75 (ii) কমপক্ষে একটি H = 0.75 (iii) HH একটি নমুনা বিন্দু। কোনটি সঠিক?',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    'S = {HH, HT, TH, TT}। বড়োজোর 1H = {HT,TH,TT} = 0.75; কমপক্ষে 1H = {HH,HT,TH} = 0.75; HH একটি নমুনা বিন্দু। তিনটিই সঠিক!',
+    'চারটি নমুনা বিন্দু {HH, HT, TH, TT} মিলিয়ে তিনটি উক্তি যাচাই করো!'
+  ],
+  [
+    '(নমুনা ৩, পৃ. ৩১৫) একটি থলিতে নীল বল 12টি, সাদা 16টি ও কালো 20টি। দৈবভাবে ১টি তুললে নীল হওয়ার সম্ভাবনা কত?',
+    ['1/4', '1/16', '1/12', '1/8'],
+    'মোট বল = 12 + 16 + 20 = 48। P(নীল) = 12/48 = 1/4।',
+    'নীল ১২টিকে মোট ৪৮ দিয়ে ভাগ করো!'
+  ],
+  [
+    '(নমুনা ৪, পৃ. ৩১৫) ঐ থলি থেকে তোলা বলটি সাদা না হওয়ার সম্ভাবনা কত?',
+    ['2/3', '1/3', '1/16', '1/48'],
+    'সাদা নয় = 12 + 20 = 32টি ⇒ P = 32/48 = 2/3।',
+    '48 থেকে 16 বাদ দিয়ে 48 দিয়ে ভাগ করো!'
+  ],
+  [
+    '(নমুনা ৬ক, পৃ. ৩১৫) একটি ছক্কা একবার নিক্ষেপ করলে জোড় সংখ্যা অথবা ৩ দ্বারা বিভাজ্য সংখ্যা উঠার সম্ভাবনা কত?',
+    ['2/3', '5/6', '1/2', '1/3'],
+    'জোড় = {2, 4, 6}, ৩ দ্বারা বিভাজ্য = {3, 6} ⇒ সংযোগ সেট {2, 3, 4, 6} (মোট ৪টি, 6 দুবার গোনা যাবে না!) ⇒ 4/6 = 2/3।',
+    '6 সংখ্যাটি জোড় এবং ৩ দ্বারা বিভাজ্য উভয় সেটেই আছে — তাই একবারই গুনবে!'
+  ],
+  [
+    '(অনু. ১৪ নং ৪খ) ফ্যাক্টরির ১,৮৯৭ কর্মীর মধ্যে ব্যবস্থাপনা ১৫৭ ও উৎপাদন ১,৪৭৩ জন। একজন ব্যবস্থাপনা অথবা উৎপাদন কাজে নিয়োজিত হওয়ার সম্ভাবনা?',
+    ['1630/1897', '157/1897', '1473/1897', '424/1897'],
+    'পরস্পর বিচ্ছিন্ন হওয়ায় (157 + 1473) / 1897 = 1630/1897।',
+    '১৫৭ আর ১৪৭৩ যোগ করে ১৮৯৭ দিয়ে ভাগ করো!'
+  ]
+], 'quiz', 'অফিশিয়াল NCTB নমুনা ও বোর্ড MCQ জয় করেছ!');
+
+/* 6. 12 Flashcards */
+const CARDS = [
+  ['যুক্তিভিত্তিক সম্ভাবনার সূত্র কী?', 'P(E) = অনুকূল ফলাফল / সমগ্র সম্ভাব্য ফলাফল'],
+  ['যেকোনো ঘটনার সম্ভাবনার সীমা?', '0 ≤ P(A) ≤ 1 (কখনো ঋণাত্মক বা ১-এর বেশি নয়!)'],
+  ['নিশ্চিত ও অসম্ভব ঘটনার সম্ভাবনা?', 'নিশ্চিত = 1 · অসম্ভব = 0'],
+  ['পূরক ঘটনা P(A নয়) = ?', '1 − P(A)'],
+  ['পরস্পর বিচ্ছিন্ন ঘটনা কী?', 'একটি ঘটলে অন্যটি একসাথে ঘটতে পারে না (যেমন H ও T)'],
+  ['nটি মুদ্রা নিক্ষেপে মোট নমুনা বিন্দু?', '2ⁿ (2→4, 3→8, 4→16)'],
+  ['১টি ছক্কা + ১টি মুদ্রার নমুনা বিন্দু?', '6 × 2 = 12টি; P(5H) = 1/12'],
+  ['৩ মুদ্রায় ঠিক ১টি T বনাম কমপক্ষে ১টি T?', 'ঠিক ১টি T = 3/8 · কমপক্ষে ১টি T = 7/8'],
+  ['৩ মুদ্রায় বড়োজোর ২টি T-এর সম্ভাবনা?', '1 − P(TTT) = 1 − 1/8 = 7/8'],
+  ['তথ্যভিত্তিক সম্ভাবনা কীভাবে বের করে?', 'আপেক্ষিক গণসংখ্যা = ঘটনা ঘটার সংখ্যা / মোট পরীক্ষণ'],
+  ['স্বাধীন ধাপের Probability Tree নিয়ম?', 'একই পথের শাখাগুলোর সম্ভাবনা গুণ করতে হয়: P(A)×P(B)'],
+  ['প্রতিস্থাপন না করে পরপর টানলে কী বদলায়?', 'প্রতি ধাপে অনুকূল ও মোট—উভয়ই ১ করে কমে!']
+];
+const fcGrid = document.getElementById('fcGrid');
+CARDS.forEach(([q, a], i) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="fc-q">${L.BN(i + 1)}. ${q}</div><div class="fc-a">${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+/* 7. Certificate */
+document.getElementById('certBtn').addEventListener('click', () => {
+  L.win('l4-cert', 'অভিনন্দন! অধ্যায় ১৪ (সম্ভাবনা) ও সম্পূর্ণ উচ্চতর গণিত (১৪/১৪) চ্যাম্পিয়ন!');
+  L.confetti();
+  document.getElementById('certMsg').textContent = '🌟 সনদ অর্জিত! তুমি নবম–দশম উচ্চতর গণিতের সব ১৪টি অধ্যায় জয় করেছ!';
+});
+</script>
+</body>
+</html>

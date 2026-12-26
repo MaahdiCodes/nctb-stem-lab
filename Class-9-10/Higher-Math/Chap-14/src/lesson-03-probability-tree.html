@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: Probability Tree, যৌগিক ঘটনা ও প্রতিস্থাপনহীন টানা — উচ্চতর গণিত অধ্যায় ১৪</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border: 1.5px solid #94a3b8; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #1e293b; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #94a3b8; background: #fff; color: #1e293b;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; border-color: #334155; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; align-items: center; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; border-color: #334155; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #94a3b8; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #475569; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #cbd5e1; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🌳</div>
+      <div class="coach-txt">
+        <b>একসাথে ৩টি মুদ্রা বা ছক্কা+মুদ্রা নিক্ষেপ করলে একটাও ফলাফল যেন বাদ না পড়ে!</b> এর সেরা জাদু-হাতিয়ার হলো <b>Probability Tree (সম্ভাবনা বৃক্ষ)</b>। প্রতিটি শাখা আঁকলেই নমুনাক্ষেত্রের সব বিন্দু চোখের সামনে ফুটে উঠবে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি নিরপেক্ষ মুদ্রা <b>৩ বার</b> নিক্ষেপ করলে মোট কয়টি নমুনা বিন্দু তৈরি হয়, এবং <b>কমপক্ষে ১টি টেল (T)</b> আসার সম্ভাবনা কত?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">মোট ৬টি বিন্দু, সম্ভাবনা 3/6</button>
+        <button class="pred-btn" data-ok="1">মোট 2³ = 8টি বিন্দু, সম্ভাবনা 7/8 (শুধু HHH বাদে সবগুলো!)</button>
+        <button class="pred-btn" data-ok="0">মোট 8টি বিন্দু, সম্ভাবনা 3/8</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Animated Probability Tree Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: অ্যানিমেটেড Probability Tree এক্সপ্লোরার</h2>
+    <div id="mission3"></div>
+
+    <div class="sbar" id="treeBar">
+      <button class="sbtn on" data-t="c2">🪙 ২টি মুদ্রা (4 বিন্দু · উদা. ৬)</button>
+      <button class="sbtn" data-t="c3">🪙 ৩টি মুদ্রা (8 বিন্দু · উদা. ৭)</button>
+      <button class="sbtn" data-t="dc">🎲 ছক্কা + মুদ্রা (12 বিন্দু · উদা. ৮)</button>
+      <button class="sbtn" data-t="trip">🚌 ঢাকা→খুলনা→রাজশাহী (উদা. ৯)</button>
+    </div>
+
+    <div class="sbar" id="filterBar"></div>
+
+    <div class="sbar">
+      <button class="btn" id="traceBtn" type="button">✨ অ্যানিমেশনে শাখা দেখাও</button>
+      <button class="sbtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="treeSvg" viewBox="0 0 640 295" width="100%" aria-label="Probability Tree ল্যাব">
+        <rect x="0" y="0" width="640" height="295" rx="16" fill="#f8fafc"/>
+        <g id="treeLayer"></g>
+        <g id="treeFx"></g>
+      </svg>
+    </div>
+
+    <p id="treeNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 Probability Tree ও যৌগিক সম্ভাবনার ৪ মূল সূত্র (পৃ. ৩১০–৩১৫)</h2>
+    <div class="card">
+      <p>• <b><span class="m">n</span>টি নিরপেক্ষ মুদ্রা (অনু. ১৪ নং ১০গ):</b> প্রতি ধাপে ২টি করে শাখা বাড়ে ⇒ মোট নমুনা বিন্দু = <b><span class="m">2 × 2 × ... × 2 = 2ⁿ</span></b> (<span class="m">n=2→4, n=3→8, n=4→16</span>)।</p>
+      <p>• <b>ভগ্নাংশ শাখার গুণন নিয়ম (উদা. ৯, অনু. ১৪ নং ৮–৯):</b> স্বাধীন ধাপগুলোতে একটি পথের মোট সম্ভাবনা = <b>পথটির সব শাখার সম্ভাবনার গুণফল</b>। যেমন: <span class="m">P(বাস ও ট্রেন নয়) = (2/5) × (3/8) = 6/40 = <b>3/20</b></span>।</p>
+      <p>• <b>“কমপক্ষে” বনাম “বড়োজোর” (উদা. ৭ ও কাজ ক):</b> ৩ মুদ্রায় <b>কমপক্ষে ১টি T</b> = <span class="m">1 − P(HHH) = 7/8</span>; <b>বড়োজোর ২টি T</b> (অর্থাৎ ০, ১ বা ২টি T) = <span class="m">1 − P(TTT) = 7/8</span>!</p>
+      <p>• <b>প্রতিস্থাপন না করে টানা (নমুনা ৫গ):</b> ২৫টি মার্বেলে ১০টি সাদা। প্রতিস্থাপন না করে পরপর ৪টিই সাদা হওয়ার সম্ভাবনা = <b><span class="m">(10/25) × (9/24) × (8/23) × (7/22) = 21/1265</span></b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>Probability Tree-এর জাদু মন্ত্র:</b><br>
+      <i>"একই <b>পথ বরাবর যাও — শাখাগুলো গুণ</b> করে নাও,<br>
+      <b>ভিন্ন ভিন্ন পথ</b> মেলাতে হলে — শেষে সব <b>যোগ</b> করে দাও!<br>
+      <b>‘কমপক্ষে ১টি’</b> দেখলেই — <b>১ থেকে ‘একটিও নয়’</b> বাদ দাও!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৮</div>
+        <div class="f-q">১টি ছক্কা ও ১টি মুদ্রা নিক্ষেপে ছক্কায় 5 এবং মুদ্রায় H আসার সম্ভাবনা?</div>
+        <div class="f-a">মোট নমুনা বিন্দু = <span class="m">6 × 2 = 12</span>টি। অনুকূল শুধু <span class="m">{5H}</span> (১টি) ⇒ <b><span class="m">P(5H) = 1/12</span></b> (বা <span class="m">1/6 × 1/2 = 1/12</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · অনু. ১৪ নং ৮ক ও খ</div>
+        <div class="f-q">ঢাকা→রাজশাহী ট্রেন 5/9, রাজশাহী→দিনাজপুর বাস 2/7 — ট্রেন নয় ও বাসে?</div>
+        <div class="f-a">ট্রেন নয় = <span class="m">1 − 5/9 = 4/9</span> ⇒ <span class="m">(4/9) × (2/7) = <b>8/63</b></span>! আর ট্রেন ও বাস নয় = <span class="m">(5/9) × (5/7) = <b>25/63</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · নমুনা ২ (বহুপদী)</div>
+        <div class="f-q">২টি মুদ্রা নিক্ষেপে বড়োজোর ১টি H এবং কমপক্ষে ১টি H—দুটিরই সম্ভাবনা কি 0.75?</div>
+        <div class="f-a">হ্যাঁ! বড়োজোর ১টি H = <span class="m">{HT, TH, TT} = 3/4 = 0.75</span>; কমপক্ষে ১টি H = <span class="m">{HH, HT, TH} = 3/4 = 0.75</span>! তাই নমুনা ২-এর উত্তর <b>ঘ) i, ii, iii</b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Order Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ভগ্নাংশ Probability Tree অঙ্কের ৪ ধাপ সাজাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🔢</div>
+      <div class="coach-txt">উদাহরণ ৯ (ঢাকা → খুলনা বাসে <span class="m">2/5</span>, খুলনা → রাজশাহী ট্রেনে <span class="m">5/8</span>) দিয়ে “বাসে ও ট্রেনে নয়” বের করার ৪টি ধাপ সঠিক ক্রমে সাজাও!</div>
+    </div>
+    <div id="orderBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ ৭–৯ ও অনুশীলনী ১৪ নং ৮–৯ — উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: শর্তাধীন সম্ভাবনা ও বেইজ উপপাদ্য (Bayes' Theorem)</summary>
+      <div class="bridge-body">
+        <p>প্রতিস্থাপন না করে মার্বেল তোলার সময় প্রথমটি সাদা হলে দ্বিতীয়টির সম্ভাবনা <span class="m">10/25</span> থেকে বদলে <span class="m">9/24</span> হয়ে গেল—এটাই <b>শর্তাধীন সম্ভাবনা <span class="m">P(B|A)</span></b>! উচ্চমাধ্যমিক ও ভার্সিটিতে <span class="m">P(A ∩ B) = P(A) · P(B|A)</span> থেকে আসে বিখ্যাত <b>Bayes' Theorem</b>, যা মেডিকেল টেস্ট ও স্প্যাম ফিল্টারের মূল ভিত্তি!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>৩টি মুদ্রা একসাথে নিক্ষেপ করলে “ঠিক ১টি টেল” (<span class="m">3/8</span>) আর “কমপক্ষে ১টি টেল” (<span class="m">7/8</span>)—এই দুটির মধ্যে পার্থক্য কী? বন্ধুকে নিজের ভাষায় বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: ৩টি মুদ্রার নমুনাক্ষেত্র ৮টি। ঠিক ১টি টেল মানে শুধু {HHT, HTH, THH} = ৩টি (3/8)। আর কমপক্ষে ১টি টেল মানে ১, ২ বা ৩টি টেল — অর্থাৎ শুধু HHH বাদে বাকি ৭টি (7/8)..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'Probability Tree, যৌগিক ঘটনা ও প্রতিস্থাপনহীন টানা',
+  tag: 'উচ্চতর গণিত ১৪ · পাঠ ৩',
+  color: '#475569',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg3');
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> ৩টি মুদ্রায় নমুনা বিন্দু <span class="m">2³ = 8</span>টি। শুধু <span class="m">HHH</span>-এ কোনো T নেই; বাকি ৭টিতেই কমপক্ষে ১টি T আছে ⇒ <span class="m">P = <b>7/8</b></span>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>মনে রাখো:</b> প্রতি মুদ্রায় ২টি ফলাফল, তাই ৩ মুদ্রায় <span class="m">2 × 2 × 2 = 8</span>টি বিন্দু। কমপক্ষে ১টি T মানে ১, ২ বা ৩টি T ⇒ <span class="m">7/8</span>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission3'), [
+  { id: 'c3',   text: '৩টি মুদ্রার Probability Tree খুলে ৮টি নমুনা বিন্দু দেখো' },
+  { id: 'trip', text: 'ঢাকা→খুলনা→রাজশাহী ভগ্নাংশ বৃক্ষ (উদা. ৯) খুলে দেখো' },
+  { id: 'anim', text: '“অ্যানিমেশনে শাখা দেখাও” বোতামে চাপ দিয়ে পথ গুণ হতে দেখো' }
+], 'l3-mission', 'Probability Tree ল্যাব জয় করেছ!');
+
+const treeLayer = document.getElementById('treeLayer');
+const treeFx = document.getElementById('treeFx');
+const treeNote = document.getElementById('treeNote');
+const filterBar = document.getElementById('filterBar');
+
+let treeKind = 'c2';
+let filterId = 'f0';
+let isSlow = false;
+const ch = M.choreo(() => isSlow);
+
+const TREES = {
+  c2: {
+    filters: [
+      { id: 'f0', lbl: 'প্রথম H, দ্বিতীয় T (1/4)', test: s => s === 'HT', summary: 'P(HT) = 1/4' },
+      { id: 'f1', lbl: 'কমপক্ষে ১টি H (3/4)', test: s => s.includes('H'), summary: 'P(কমপক্ষে 1H) = 3/4 = 0.75' },
+      { id: 'f2', lbl: 'বড়োজোর ১টি H (3/4)', test: s => (s.match(/H/g)||[]).length <= 1, summary: 'P(বড়োজোর 1H) = 3/4 = 0.75' }
+    ]
+  },
+  c3: {
+    filters: [
+      { id: 'f0', lbl: 'ঠিক ১টি T (3/8)', test: s => (s.match(/T/g)||[]).length === 1, summary: 'P(ঠিক 1T) = {HHT, HTH, THH} = 3/8' },
+      { id: 'f1', lbl: 'কমপক্ষে ১টি T (7/8)', test: s => s.includes('T'), summary: 'P(কমপক্ষে 1T) = 1 − 1/8 = 7/8' },
+      { id: 'f2', lbl: 'বড়োজোর ২টি T (7/8)', test: s => (s.match(/T/g)||[]).length <= 2, summary: 'P(বড়োজোর 2T) = 1 − P(TTT) = 7/8' },
+      { id: 'f3', lbl: 'সবগুলো একই (2/8 = 1/4)', test: s => s === 'HHH' || s === 'TTT', summary: 'P(সব একই) = {HHH, TTT} = 2/8 = 1/4' }
+    ]
+  },
+  dc: {
+    filters: [
+      { id: 'f0', lbl: 'ছক্কায় 5 ও মুদ্রায় H (1/12)', test: s => s === '5H', summary: 'P(5H) = 1/12 (উদা. ৮)' },
+      { id: 'f1', lbl: 'জোড় সংখ্যা ও T (3/12 = 1/4)', test: s => ['2T','4T','6T'].includes(s), summary: 'P(জোড় ও T) = {2T, 4T, 6T} = 3/12 = 1/4' }
+    ]
+  },
+  trip: {
+    filters: [
+      { id: 'f0', lbl: 'বাসে ও ট্রেনে নয় (3/20 · উদা. ৯)', test: s => s === 'BN', summary: 'P(বাসে ও ট্রেনে নয়) = (2/5) × (3/8) = 6/40 = 3/20' },
+      { id: 'f1', lbl: 'বাসে ও ট্রেনে (1/4)', test: s => s === 'BT', summary: 'P(বাসে ও ট্রেনে) = (2/5) × (5/8) = 10/40 = 1/4' },
+      { id: 'f2', lbl: 'বাসে নয় ও ট্রেনে নয় (9/40)', test: s => s === 'NN', summary: 'P(বাসে নয় ও ট্রেনে নয়) = (3/5) × (3/8) = 9/40' }
+    ]
+  }
+};
+
+let animPaths = [];
+
+function buildFilters() {
+  filterBar.innerHTML = '';
+  const list = TREES[treeKind].filters;
+  if (!list.some(f => f.id === filterId)) filterId = list[0].id;
+  list.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'sbtn' + (f.id === filterId ? ' on' : '');
+    b.textContent = f.lbl;
+    b.addEventListener('click', () => {
+      filterId = f.id;
+      buildFilters();
+      L.pop();
+      renderTree();
+    });
+    filterBar.appendChild(b);
+  });
+}
+
+function drawEdge(x1, y1, x2, y2, label, active) {
+  treeLayer.appendChild(el('line', {
+    x1, y1, x2, y2,
+    stroke: active ? '#16a34a' : '#cbd5e1',
+    'stroke-width': active ? 3.2 : 1.8
+  }));
+  if (label) {
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2 - 5;
+    treeLayer.appendChild(el('rect', { x: mx - 18, y: my - 11, width: 36, height: 15, rx: 5, fill: '#f8fafc', opacity: 0.9 }));
+    treeLayer.appendChild(el('text', { x: mx, y: my, 'text-anchor': 'middle', fill: active ? '#15803d' : '#475569', 'font-size': 11, 'font-weight': 700 }, label));
+  }
+}
+
+function drawNode(x, y, txt, active, r) {
+  const rad = r || 18;
+  treeLayer.appendChild(el('circle', {
+    cx: x, cy: y, r: rad,
+    fill: active ? '#dcfce7' : '#fff',
+    stroke: active ? '#16a34a' : '#475569',
+    'stroke-width': active ? 2.6 : 1.8
+  }));
+  treeLayer.appendChild(el('text', { x, y: y + 4, 'text-anchor': 'middle', fill: active ? '#14532d' : '#0f172a', 'font-size': rad > 18 ? 11.5 : 11, 'font-weight': 700 }, txt));
+}
+
+function renderTree() {
+  ch.clear();
+  treeLayer.innerHTML = '';
+  treeFx.innerHTML = '';
+  animPaths = [];
+  const flt = TREES[treeKind].filters.find(f => f.id === filterId) || TREES[treeKind].filters[0];
+
+  if (treeKind === 'c2') {
+    const rx = 320, ry = 36;
+    const l1 = [{ x: 180, y: 122, k: 'H' }, { x: 460, y: 122, k: 'T' }];
+    const leaves = [
+      { p: 0, x: 110, y: 224, k: 'H', s: 'HH' },
+      { p: 0, x: 250, y: 224, k: 'T', s: 'HT' },
+      { p: 1, x: 390, y: 224, k: 'H', s: 'TH' },
+      { p: 1, x: 530, y: 224, k: 'T', s: 'TT' }
+    ];
+    l1.forEach((n1, i) => {
+      const anyAct = leaves.some(lv => lv.p === i && flt.test(lv.s));
+      drawEdge(rx, ry, n1.x, n1.y, n1.k, anyAct);
+    });
+    leaves.forEach(lv => {
+      const p1 = l1[lv.p];
+      const act = flt.test(lv.s);
+      drawEdge(p1.x, p1.y, lv.x, lv.y, lv.k, act);
+      if (act) animPaths.push([{ x: rx, y: ry }, { x: p1.x, y: p1.y }, { x: lv.x, y: lv.y }]);
+    });
+    drawNode(rx, ry, '১ম মুদ্রা', false, 24);
+    l1.forEach((n1, i) => drawNode(n1.x, n1.y, '২য়', leaves.some(lv => lv.p === i && flt.test(lv.s)), 18));
+    leaves.forEach(lv => drawNode(lv.x, lv.y, lv.s, flt.test(lv.s), 21));
+  } else if (treeKind === 'c3') {
+    const rx = 320, ry = 30;
+    const l1 = [{ x: 170, y: 92, k: 'H' }, { x: 470, y: 92, k: 'T' }];
+    const l2 = [
+      { p: 0, x: 95, y: 162, k: 'H', pre: 'HH' }, { p: 0, x: 245, y: 162, k: 'T', pre: 'HT' },
+      { p: 1, x: 395, y: 162, k: 'H', pre: 'TH' }, { p: 1, x: 545, y: 162, k: 'T', pre: 'TT' }
+    ];
+    const leaves = [];
+    l2.forEach((n2, idx) => {
+      leaves.push({ p2: idx, x: n2.x - 36, y: 242, k: 'H', s: n2.pre + 'H' });
+      leaves.push({ p2: idx, x: n2.x + 36, y: 242, k: 'T', s: n2.pre + 'T' });
+    });
+    l1.forEach((n1, i) => {
+      const act = leaves.some(lv => l2[lv.p2].p === i && flt.test(lv.s));
+      drawEdge(rx, ry, n1.x, n1.y, n1.k, act);
+    });
+    l2.forEach((n2, idx) => {
+      const act = leaves.some(lv => lv.p2 === idx && flt.test(lv.s));
+      drawEdge(l1[n2.p].x, l1[n2.p].y, n2.x, n2.y, n2.k, act);
+    });
+    leaves.forEach(lv => {
+      const n2 = l2[lv.p2], n1 = l1[n2.p];
+      const act = flt.test(lv.s);
+      drawEdge(n2.x, n2.y, lv.x, lv.y, lv.k, act);
+      if (act) animPaths.push([{ x: rx, y: ry }, { x: n1.x, y: n1.y }, { x: n2.x, y: n2.y }, { x: lv.x, y: lv.y }]);
+    });
+    drawNode(rx, ry, '১ম', false, 18);
+    l1.forEach((n1, i) => drawNode(n1.x, n1.y, n1.k, leaves.some(lv => l2[lv.p2].p === i && flt.test(lv.s)), 16));
+    l2.forEach((n2, idx) => drawNode(n2.x, n2.y, n2.pre, leaves.some(lv => lv.p2 === idx && flt.test(lv.s)), 16));
+    leaves.forEach(lv => drawNode(lv.x, lv.y, lv.s, flt.test(lv.s), 19));
+  } else if (treeKind === 'dc') {
+    const rx = 320, ry = 32;
+    for (let d = 1; d <= 6; d++) {
+      const mx = 62 + (d - 1) * 103, my = 122;
+      const sH = `${d}H`, sT = `${d}T`;
+      const aH = flt.test(sH), aT = flt.test(sT);
+      drawEdge(rx, ry, mx, my, String(d), aH || aT);
+      drawEdge(mx, my, mx - 23, 224, 'H', aH);
+      drawEdge(mx, my, mx + 23, 224, 'T', aT);
+      if (aH) animPaths.push([{ x: rx, y: ry }, { x: mx, y: my }, { x: mx - 23, y: 224 }]);
+      if (aT) animPaths.push([{ x: rx, y: ry }, { x: mx, y: my }, { x: mx + 23, y: 224 }]);
+      drawNode(mx, my, `ছক্কা ${d}`, aH || aT, 20);
+      drawNode(mx - 23, 224, sH, aH, 17);
+      drawNode(mx + 23, 224, sT, aT, 17);
+    }
+    drawNode(rx, ry, 'ছক্কা', false, 22);
+  } else {
+    // Weighted trip tree (Ex 9)
+    const rx = 320, ry = 34;
+    const l1 = [
+      { x: 170, y: 122, k: 'বাসে 2/5', code: 'B', lbl: 'খুলনা' },
+      { x: 470, y: 122, k: 'বাস নয় 3/5', code: 'N', lbl: 'খুলনা' }
+    ];
+    const leaves = [
+      { p: 0, x: 92,  y: 230, k: 'ট্রেনে 5/8',   s: 'BT', res: '10/40' },
+      { p: 0, x: 248, y: 230, k: 'ট্রেন নয় 3/8', s: 'BN', res: '6/40 = 3/20' },
+      { p: 1, x: 392, y: 230, k: 'ট্রেনে 5/8',   s: 'NT', res: '15/40' },
+      { p: 1, x: 548, y: 230, k: 'ট্রেন নয় 3/8', s: 'NN', res: '9/40' }
+    ];
+    l1.forEach((n1, i) => {
+      const act = leaves.some(lv => lv.p === i && flt.test(lv.s));
+      drawEdge(rx, ry, n1.x, n1.y, n1.k, act);
+    });
+    leaves.forEach(lv => {
+      const n1 = l1[lv.p];
+      const act = flt.test(lv.s);
+      drawEdge(n1.x, n1.y, lv.x, lv.y, lv.k, act);
+      if (act) animPaths.push([{ x: rx, y: ry }, { x: n1.x, y: n1.y }, { x: lv.x, y: lv.y }]);
+    });
+    drawNode(rx, ry, 'ঢাকা', false, 24);
+    l1.forEach((n1, i) => drawNode(n1.x, n1.y, n1.lbl, leaves.some(lv => lv.p === i && flt.test(lv.s)), 22));
+    leaves.forEach(lv => {
+      const act = flt.test(lv.s);
+      drawNode(lv.x, lv.y, lv.res, act, 26);
+      treeLayer.appendChild(el('text', { x: lv.x, y: lv.y + 42, 'text-anchor': 'middle', fill: act ? '#15803d' : '#64748b', 'font-size': 11, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'রাজশাহী'));
+    });
+  }
+
+  treeNote.innerHTML = `🌳 <b>সক্রিয় ফলাফল:</b> <span class="m"><b>${flt.summary}</b></span> — সবুজ শাখাগুলো অনুকূল পথ দেখাচ্ছে!`;
+}
+
+document.querySelectorAll('#treeBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#treeBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    treeKind = b.dataset.t;
+    if (treeKind === 'c3') mCtrl.done('c3');
+    if (treeKind === 'trip') mCtrl.done('trip');
+    buildFilters();
+    L.pop();
+    renderTree();
+  });
+});
+
+document.getElementById('slowBtn').addEventListener('click', (e) => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+
+document.getElementById('traceBtn').addEventListener('click', () => {
+  ch.clear();
+  treeFx.innerHTML = '';
+  mCtrl.done('anim');
+  L.good();
+  const dur = isSlow ? 950 : 480;
+  animPaths.slice(0, 4).forEach((pts, pIdx) => {
+    const startDelay = pIdx * 240;
+    const dot = el('circle', { cx: pts[0].x, cy: pts[0].y, r: 7, fill: '#ea580c', stroke: '#fff', 'stroke-width': 2 });
+    treeFx.appendChild(dot);
+    let t = startDelay;
+    for (let s = 0; s < pts.length - 1; s++) {
+      const a = pts[s], b = pts[s + 1];
+      ch.at(t, () => {
+        const cancel = M.flyArc(dot, a, b, {
+          duration: dur, arc: 0, trail: treeFx, color: '#ea580c', slow: isSlow,
+          onDone: () => { if (s === pts.length - 2) M.spark(treeFx, b.x, b.y, '#16a34a'); }
+        });
+        ch.track(cancel);
+      });
+      t += dur;
+    }
+  });
+});
+
+buildFilters();
+renderTree();
+
+/* Order Mini-Game */
+L.order(document.getElementById('orderBox'), [
+  '১ম ধাপ: ঢাকা থেকে খুলনা বাসে যাওয়ার সম্ভাবনা P(বাস) = 2/5 চিহ্নিত করো',
+  '২য় ধাপ: খুলনা থেকে রাজশাহী ট্রেনে না যাওয়ার পূরক সম্ভাবনা বের করো: 1 − 5/8 = 3/8',
+  '৩য় ধাপ: Probability Tree-এর “বাসে → ট্রেন নয়” পথের দুটি শাখা গুণ করো: (2/5) × (3/8)',
+  '৪র্থ ধাপ: ভগ্নাংশ লঘিষ্ঠ করো: 6/40 = 3/20!'
+], 'l3-order', 'ভগ্নাংশ Probability Tree-এর ৪টি ধাপ নিখুঁত ক্রমে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(উদাহরণ ৭ গ) তিনটি নিরপেক্ষ মুদ্রা একসাথে নিক্ষেপ করলে কমপক্ষে ১টি টেল (T) পাওয়ার সম্ভাবনা কত?',
+    ans: '7/8', accept: ['7/8', '0.875'],
+    hint: 'মোট ৮টি নমুনা বিন্দু; শুধু HHH-এ কোনো T নেই ⇒ 1 − 1/8 = 7/8।'
+  },
+  {
+    q: '(অনুশীলনী ১৪, নং ৮খ) ঢাকা→রাজশাহী ট্রেন 5/9 এবং রাজশাহী→দিনাজপুর বাস 2/7 হলে, রাজশাহী ট্রেনে কিন্তু দিনাজপুর বাসে না যাওয়ার সম্ভাবনা কত?',
+    ans: '25/63', accept: ['25/63'],
+    hint: 'বাসে নয় = 1 − 2/7 = 5/7 ⇒ (5/9) × (5/7) = 25/63।'
+  },
+  {
+    q: '(অনুশীলনী ১৪, নং ৯) চট্টগ্রাম ট্রেনে যাওয়ার সম্ভাবনা 2/9 এবং কক্সবাজার বাসে যাওয়ার সম্ভাবনা 2/5। চট্টগ্রাম ট্রেনে ও কক্সবাজার বাসে যাওয়ার সম্ভাবনা কত?',
+    ans: '4/45', accept: ['4/45'],
+    hint: 'স্বাধীন ধাপ ⇒ (2/9) × (2/5) = 4/45।'
+  },
+  {
+    q: '(কাজ ক, পৃ. ৩১২) তিনটি মুদ্রা নিক্ষেপে ৩টিতেই একই ফলাফল ({HHH, TTT}) আসার সম্ভাবনা কত? (লঘিষ্ঠ ভগ্নাংশে)',
+    ans: '1/4', accept: ['1/4', '2/8', '0.25'],
+    hint: 'অনুকূল = 2টি (HHH ও TTT), মোট = 8টি ⇒ 2/8 = 1/4।'
+  }
+], 'solve', 'Probability Tree-এর ৪টি সমস্যা নিখুঁতভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'একটি নিরপেক্ষ মুদ্রা ৪ বার নিক্ষেপ করলে মোট কয়টি নমুনা বিন্দু হবে? (অনু. ১৪ নং ১০)',
+    ['16টি', '8টি', '12টি', '32টি'],
+    'n বার মুদ্রা নিক্ষেপে মোট নমুনা বিন্দু 2ⁿ ⇒ 2⁴ = 16টি!',
+    'সূত্রটি হলো 2ⁿ, যেখানে n = 4।'
+  ],
+  [
+    '১টি ছক্কা ও ২টি মুদ্রা একসাথে নিক্ষেপ করলে Probability Tree-তে মোট কয়টি নমুনা বিন্দু হবে? (পৃ. ৩১২ কাজ খ)',
+    ['24টি', '12টি', '10টি', '18টি'],
+    'ছক্কায় 6, ১ম মুদ্রায় 2, ২য় মুদ্রায় 2 ⇒ মোট 6 × 2 × 2 = 24টি নমুনা বিন্দু!',
+    'প্রতিটি ধাপের সম্ভাব্য ফলাফল সংখ্যা গুণ করো: 6 × 2 × 2।'
+  ],
+  [
+    'তিনটি মুদ্রা নিক্ষেপে “বড়োজোর ২টি T” (at most 2T) আসার সম্ভাবনা কত? (নমুনা ৬খ)',
+    ['7/8', '3/8', '1/2', '6/8'],
+    'বড়োজোর ২টি T মানে 0, 1 বা 2টি T — অর্থাৎ শুধু TTT বাদে বাকি ৭টিই! তাই P = 7/8।',
+    '৩টি মুদ্রায় একমাত্র কোন ফলাফলে ২-এর বেশি T থাকে? শুধু TTT!'
+  ],
+  [
+    'ঝুড়িতে 8টি লাল, 10টি সাদা ও 7টি কালো মার্বেল। প্রতিস্থাপন না করে পরপর ২টি মার্বেল তুললে দুটিই সাদা হওয়ার সম্ভাবনা কত?',
+    ['3/20', '4/25', '9/25', '1/5'],
+    '১মটি সাদা = 10/25, ২য়টি সাদা = 9/24 ⇒ (10/25) × (9/24) = 90/600 = 3/20!',
+    '১ম সাদা বল তোলার পর বাকি থাকে 9টি সাদা ও মোট 24টি বল!'
+  ]
+], 'quiz', 'পাঠ ৩-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — ৩/৮ আর ৭/৮-এর পার্থক্য বোঝাও!';
+    return;
+  }
+  L.win('l3-teach', 'চমৎকার ব্যাখ্যা! Probability Tree-তে তুমি এখন পুরোপুরি দক্ষ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>
