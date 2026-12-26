@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: মূলদ সূচক ও চক্রীয় প্রমাণ — উচ্চতর গণিত অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fda4af; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #881337; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fda4af; background: #fff; color: #9f1239;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffe4e6; color: #881337; border-color: #be123c; }
+
+  .peel-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .pbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .pbtn.on, .pbtn.on:hover:not(:disabled) { background: #fff1f2; color: #9f1239; border-color: #be123c; }
+
+  .peel-panel {
+    background: #fff; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fda4af; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #9f1239; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecdd3; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧅</div>
+      <div class="coach-txt">
+        <b>রুটের ভেতর রুট—পেঁয়াজের খোসার মতো ভেতর থেকে ছাড়াও!</b> নমুনা প্রশ্ন ৬(ক)-তে আছে <b><span class="m">¹⁶√(m¹² · √(m⁵ · √m⁶))</span></b>! দেখতে ভয়ঙ্কর মনে হলেও মূলদ সূচক <span class="m">ⁿ√a = a^(1/n)</span> জানলে ৩ সেকেন্ডেই খোসা ছাড়িয়ে শুধু <b><span class="m">m</span></b> বেরিয়ে আসে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>ধরো <span class="m">aˣ = bʸ = cᶻ</span> (<span class="m">x, y, z ≠ 0</span>) এবং <b><span class="m">b² = ac</span></b> (পাঠ্যবই পৃ. ২০৩ ও নমুনা MCQ ৪)। তাহলে <span class="m">1/x + 1/z</span>-এর মান কার সমান হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">2 / y (কারণ a = k^(1/x), b = k^(1/y), c = k^(1/z) বসালে k^(2/y) = k^(1/x + 1/z)!)</button>
+        <button class="pred-btn" data-ok="0">y / 2</button>
+        <button class="pred-btn" data-ok="0">1 / y</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Nested Radical & k-Bridge Unwrapper Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: নেস্টেড রুট খোসা ছাড়ানো ও <span class="m">k</span>-ধ্রুবক মেশিন</h2>
+    <div id="mission1"></div>
+
+    <div class="peel-bar" id="caseBar">
+      <button class="pbtn on" data-k="nest">🧅 নমুনা ৬ক: ¹⁶√(m¹²·√(m⁵·√m⁶))</button>
+      <button class="pbtn" data-k="kbr">🔗 উদা. ১৪: a^(1/x)=b^(1/y)=c^(1/z), abc=1</button>
+      <button class="pbtn" data-k="cyc">🔄 উদা. ১৫: চক্রীয় ভগ্নাংশ সমষ্টি = 1</button>
+      <button class="pbtn" data-k="cube">🧊 নমুনা ৬খ: a = 2^(1/3) + 2^(−1/3)</button>
+    </div>
+
+    <div class="peel-bar">
+      <button class="btn" id="nextPeel" type="button">▶ পরের ধাপ ছাড়াও</button>
+      <button class="btn ghost" id="resetPeel" type="button">↺ শুরু থেকে</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="peelSvg" viewBox="0 0 640 245" width="100%" aria-label="মূলদ সূচক ধাপ ল্যাব">
+        <rect x="0" y="0" width="640" height="245" rx="16" fill="#fff5f7"/>
+        <g id="peelLayer"></g>
+        <g id="peelFx"></g>
+      </svg>
+    </div>
+
+    <div class="peel-panel" id="peelPanel"></div>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 মূলদ সূচকের ৪টি বোর্ড-বিজয়ী কৌশল (অনু. ৯.১)</h2>
+    <div class="card">
+      <p><b>১. ঋণাত্মক ভিত্তির বিজোড় মূল (পৃ. ২০০):</b> <span class="m">a &lt; 0</span> এবং <span class="m">n</span> বিজোড় হলে <span class="m">a^(1/n) = ⁿ√a = −|a|^(1/n)</span> (যেমন <span class="m">(−8)^(1/3) = −2</span>; কিন্তু জোড় মূলে বাস্তব মান নেই!)।</p>
+      <p><b>২. <span class="m">k</span>-ধ্রুবক কৌশল:</b> <span class="m">aˣ = bʸ = cᶻ = k</span> ধরলেই <span class="m">a = k^(1/x), b = k^(1/y), c = k^(1/z)</span>! প্রদত্ত সমীকরণে বসিয়ে ঘাত তুলনা করলেই প্রমাণ শেষ!</p>
+      <p><b>৩. চক্রীয় হর সমান করা (উদা. ১৫):</b> <span class="m">1/(1 + a^(y−z) + a^(y−x))</span>-এর লব ও হরকে <span class="m">a^(−y)</span> দিয়ে গুণ করলেই তিনটি ভগ্নাংশের হর হুবহু <span class="m">a^(−x) + a^(−y) + a^(−z)</span> হয়ে যোগফল <b><span class="m">1</span></b> হয়!</p>
+      <p><b>৪. ঘনমূল অপসারণ (উদা. ১৬ ও নমুনা ৬খ):</b> <span class="m">a = 2^(1/3) + 2^(−1/3)</span> কে উভয় পক্ষে ঘন করো, আর <span class="m">3ab(a+b)</span>-এ মূল মান <span class="m">a</span> বসিয়ে দাও ⇒ <span class="m">a³ = 2 + 1/2 + 3a ⇒ 2a³ − 6a = 5</span>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>মূলদ-সূচক মন্ত্র:</b><br>
+      <i>"<b>ভেতরের রুট</b> আগে ভাঙো, পেঁয়াজের খোসার মতো,<br>
+      <b>aˣ = bʸ = cᶻ</b> দেখলেই—ধরো <b>= k</b> অবিরত!<br>
+      আর <b>ঘনমূলের যোগ</b> পেলে—উভয় পক্ষে <b>ঘন</b> করে বসাও <b>a</b>-র মান যত!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ১</div>
+        <div class="f-q">{ (x^(1/a))^((a²−b²)/(a−b)) }^(a/(a+b)) = কত? (নমুনা MCQ ১)</div>
+        <div class="f-a">ঘাতগুলো গুণ করো: <span class="m">(1/a) × (a + b) × (a/(a + b)) = 1</span> ⇒ উত্তর <b><span class="m">x¹ = x</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ২</div>
+        <div class="f-q">aˣ = bʸ = cᶻ হলে a সমান c-এর কোন ঘাত? (নমুনা MCQ ৩)</div>
+        <div class="f-a"><span class="m">aˣ = cᶻ</span>-এর উভয় পক্ষে <span class="m">1/x</span> ঘাত নাও ⇒ <b><span class="m">a = c^(z/x)</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · কৌশল ৩</div>
+        <div class="f-q">উদা. ১৩: (xᵇ/xᶜ)^(b+c) · (xᶜ/xᵃ)^(c+a) · (xᵃ/xᵇ)^(a+b) = কত?</div>
+        <div class="f-a"><span class="m">x^((b²−c²)+(c²−a²)+(a²−b²)) = x⁰ = <b>1</b></span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: সূচক রাশির সাথে সরল মান মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">অনুশীলনী ৯.১ ও নমুনা প্রশ্নের ৫টি সূচকীয় রাশির সাথে তাদের সঠিক সরল মান মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৯.১ — উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অমূলদ সূচক যেমন 2^(√2) কীভাবে সংজ্ঞায়িত হয়?</summary>
+      <div class="bridge-body">
+        <p><span class="m">√2 ≈ 1.4142135…</span> একটি অমূলদ সংখ্যা। তাই <span class="m">2^(1.4), 2^(1.41), 2^(1.414), 2^(1.4142)…</span> এই মূলদ ঘাতগুলোর অনুক্রমের প্রান্তীয় মান (Limit) হিসেবেই <span class="m">2^(√2) ≈ 2.66514</span> সংজ্ঞায়িত হয়—যার ফলে <span class="m">f(x) = aˣ</span> সকল বাস্তব সংখ্যার জন্য অবিচ্ছিন্ন (continuous) হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ২ লাইনে বুঝিয়ে লেখো: কীভাবে <span class="m">¹⁶√(m¹² · √(m⁵ · √m⁶))</span> ধাপে ধাপে সরল হয়ে শুধু <span class="m">m</span> হয়ে গেল?</p>
+      <textarea id="teachTxt" placeholder="যেমন: সবচেয়ে ভেতরের √(m⁶) = m³, তারপর m⁵·m³ = m⁸ এবং √(m⁸) = m⁴। শেষে m¹²·m⁴ = m¹⁶ এবং ¹⁶√(m¹⁶) = m..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'মূলদ সূচক ও চক্রীয় প্রমাণ',
+  tag: 'উচ্চতর গণিত ৯.১',
+  color: '#be123c',
+  maxStars: 5,
+  next: 'lesson-02-logarithm-base-change.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox1');
+const predMsg = document.getElementById('predMsg1');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">b² = ac ⇒ k^(2/y) = k^(1/x)·k^(1/z) = k^(1/x + 1/z) ⇒ 1/x + 1/z = 2/y</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>k-কৌশল দেখো:</b> <span class="m">a = k^(1/x), b = k^(1/y), c = k^(1/z)</span>। <span class="m">b² = ac</span>-এ বসালে <b><span class="m">2/y = 1/x + 1/z</span></b>!';
+    }
+  });
+});
+
+/* 2. Nested Radical & Proof Stepper */
+const miss1 = L.mission('#mission1', [
+  { id: 'nest', text: 'নমুনা ৬(ক) নেস্টেড রুট শেষ ধাপ পর্যন্ত খোসা ছাড়াও (= m)' },
+  { id: 'kbr',  text: 'উদা. ১৪-এ k-ধ্রুবক কৌশলে x + y + z = 0 প্রমাণ দেখো' },
+  { id: 'cube', text: 'নমুনা ৬(খ)-এ ঘনমূল সরিয়ে 2a³ − 6a = 5 প্রমাণ দেখো' }
+], 'l1-mission', 'মূলদ সূচক ল্যাব মাস্টারি');
+
+const PEELS = {
+  nest: {
+    title: 'নমুনা ৬(ক): ¹⁶√(m¹² · √(m⁵ · √m⁶))',
+    goal: 'nest',
+    steps: [
+      { expr: '¹⁶√( m¹² · √( m⁵ · [√m⁶] ) )', note: 'ধাপ ১: সবচেয়ে ভেতরের √(m⁶) = m^(6/2) = m³ বের করো!' },
+      { expr: '¹⁶√( m¹² · [√( m⁵ · m³ )] )', note: 'ধাপ ২: ভেতরে গুণ করো m⁵ · m³ = m⁸; তার বর্গমূল √(m⁸) = m⁴!' },
+      { expr: '¹⁶√( m¹² · m⁴ ) = ¹⁶√( m¹⁶ )', note: 'ধাপ ৩: একই ভিত্তির ঘাত যোগ: 12 + 4 = 16!' },
+      { expr: 'm^(16/16) = m  ✅', note: 'ধাপ ৪: 16/16 = 1 ⇒ চূড়ান্ত সরল মান = m!' }
+    ]
+  },
+  kbr: {
+    title: 'উদা. ১৪: a^(1/x) = b^(1/y) = c^(1/z) এবং abc = 1',
+    goal: 'kbr',
+    steps: [
+      { expr: 'ধরি a^(1/x) = b^(1/y) = c^(1/z) = k', note: 'ধাপ ১: সাধারণ ধ্রুবক k ধরো!' },
+      { expr: 'a = kˣ,  b = kʸ,  c = kᶻ', note: 'ধাপ ২: প্রতিটি চলককে k-এর ঘাতে প্রকাশ করো।' },
+      { expr: 'abc = kˣ·kʸ·kᶻ = k^(x+y+z) = 1 = k⁰', note: 'ধাপ ৩: abc = 1 বসিয়ে 1 = k⁰ লেখো!' },
+      { expr: 'x + y + z = 0  ✅', note: 'ধাপ ৪: ভিত্তি k সমান ⇒ x + y + z = 0 (প্রমাণিত)!' }
+    ]
+  },
+  cyc: {
+    title: 'উদা. ১৫: Σ 1 / (1 + a^(y−z) + a^(y−x)) = 1',
+    goal: 'kbr',
+    steps: [
+      { expr: '১ম ভগ্নাংশ × a^(−y) / a^(−y)', note: 'ধাপ ১: ১মটির লব-হরকে a^(−y), ২য়টিকে a^(−z), ৩য়টিকে a^(−x) দিয়ে গুণ করো!' },
+      { expr: 'a^(−y) / (a^(−y) + a^(−z) + a^(−x))', note: 'ধাপ ২: তিনটি ভগ্নাংশেরই হর হুবহু সমান হয়ে গেল!' },
+      { expr: '(a^(−y) + a^(−z) + a^(−x)) / (a^(−x) + a^(−y) + a^(−z))', note: 'ধাপ ৩: লবগুলো যোগ করে এক ভগ্নাংশে নাও।' },
+      { expr: '= 1  ✅', note: 'ধাপ ৪: লব = হর ⇒ চূড়ান্ত সরল মান = 1!' }
+    ]
+  },
+  cube: {
+    title: 'নমুনা ৬(খ): a = 2^(1/3) + 2^(−1/3) ⇒ 2a³ − 6a = 5',
+    goal: 'cube',
+    steps: [
+      { expr: 'a³ = (2^(1/3) + 2^(−1/3))³', note: 'ধাপ ১: উভয় পক্ষে ঘন করো!' },
+      { expr: 'a³ = 2 + 2⁻¹ + 3·(2^(1/3)·2^(−1/3))·(2^(1/3)+2^(−1/3))', note: 'ধাপ ২: (p+q)³ = p³ + q³ + 3pq(p+q); এখানে pq = 2⁰ = 1 এবং p+q = a!' },
+      { expr: 'a³ = 2 + 1/2 + 3a = 5/2 + 3a', note: 'ধাপ ৩: উভয় পক্ষে 2 দিয়ে গুণ করো!' },
+      { expr: '2a³ − 6a = 5  ✅', note: 'ধাপ ৪: 6a বামে এনে 2a³ − 6a = 5 প্রমাণিত!' }
+    ]
+  }
+};
+
+let curP = 'nest', pIdx = 0;
+const peelLayer = document.getElementById('peelLayer');
+const peelFx = document.getElementById('peelFx');
+const peelPanel = document.getElementById('peelPanel');
+
+function renderPeel() {
+  const obj = PEELS[curP];
+  const st = obj.steps[pIdx];
+  const isLast = pIdx === obj.steps.length - 1;
+  const col = isLast ? '#16a34a' : '#be123c';
+
+  let dots = '';
+  obj.steps.forEach((_, i) => {
+    const cx = 240 + i * 52;
+    dots += `<circle cx="${cx}" cy="212" r="11" fill="${i<=pIdx ? col : '#e2e8f0'}"/>`;
+    dots += `<text x="${cx}" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="${i<=pIdx ? '#fff' : '#64748b'}" font-family="Fredoka,sans-serif">${i+1}</text>`;
+  });
+
+  peelLayer.innerHTML = `
+    <rect x="24" y="18" width="592" height="44" rx="12" fill="#fff" stroke="#fda4af" stroke-width="1.6"/>
+    <text x="320" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#881337" font-family="Fredoka,'Hind Siliguri',sans-serif">${obj.title}</text>
+
+    <rect x="34" y="84" width="572" height="96" rx="18" fill="${isLast ? '#f0fdf4' : '#fff1f2'}" stroke="${col}" stroke-width="2.4"/>
+    <text x="320" y="139" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a" font-family="Fredoka,'Hind Siliguri',sans-serif">${st.expr}</text>
+    ${dots}
+  `;
+  peelPanel.innerHTML = `<b>${st.note}</b>`;
+  if (isLast) {
+    M.spark(peelFx, 320, 132, '#16a34a');
+    miss1.hit(obj.goal);
+  }
+}
+
+document.querySelectorAll('#caseBar .pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#caseBar .pbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curP = btn.dataset.k;
+    pIdx = 0;
+    L.pop();
+    renderPeel();
+  });
+});
+document.getElementById('nextPeel').addEventListener('click', () => {
+  const len = PEELS[curP].steps.length;
+  pIdx = (pIdx + 1) % len;
+  L.pop();
+  renderPeel();
+});
+document.getElementById('resetPeel').addEventListener('click', () => { pIdx = 0; renderPeel(); });
+renderPeel();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['¹⁶√(m¹² · √(m⁵ · √m⁶))', 'm'],
+  ['{(x^(1/a))^((a²−b²)/(a−b))}^(a/(a+b))', 'x'],
+  ['(xᵇ/xᶜ)^(b+c)·(xᶜ/xᵃ)^(c+a)·(xᵃ/xᵇ)^(a+b)', '1'],
+  ['aˣ = bʸ = cᶻ ⇒ a = ?', 'c^(z/x)'],
+  ['(−27)^(1/3)', '−3']
+], 'l1-match', 'মূলদ সূচক ম্যাচিং');
+
+/* 5. Active Solve (Verified Ex 9.1) */
+L.solve('#solveBox', [
+  {
+    q: '১। 4ˣ − 3·2^(x+2) + 2⁵ = 0 সমীকরণের দুটি সমাধানের যোগফল কত? (উদা. ১৭, পৃ. ২০৪)',
+    ans: 5,
+    hint: 'p = 2ˣ ধরলে p² − 12p + 32 = 0 ⇒ p = 4, 8 ⇒ x = 2, 3। এবার যোগ করো!',
+    exp: 'x = 2 ও 3 ⇒ যোগফল 2 + 3 = 5!'
+  },
+  {
+    q: '২। a = 2^(1/3) + 2^(−1/3) হলে 2a³ − 6a এর মান কত? (নমুনা ৬খ)',
+    ans: 5,
+    hint: 'a³ = 2 + 1/2 + 3a = 5/2 + 3a; উভয় পক্ষে 2 গুণ করো!',
+    exp: '2a³ − 6a = 5!'
+  },
+  {
+    q: '৩। অনুশীলনী ৯.১ নং ৮(গ): কোনো সূচকীয় সরল সমীকরণের উত্তর 3/2 হলে এবং 4ˣ = 8 হলে x এর মান কত? (দশমিকে 1.5 বা 3/2)',
+    ans: 1.5,
+    accept: ['1.5', '3/2'],
+    hint: '2^(2x) = 2³ ⇒ 2x = 3।',
+    exp: 'x = 3/2 = 1.5!'
+  },
+  {
+    q: '৪। (81)^(3/4) এর মান কত?',
+    ans: 27,
+    hint: '81 = 3⁴ ⇒ (3⁴)^(3/4) = 3³!',
+    exp: '3³ = 27!'
+  }
+], 'solve', 'মূলদ সূচক সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '{ (x^(1/a))^((a²−b²)/(a−b)) }^(a/(a+b)) এর সরল মান কোনটি? (নমুনা MCQ ১, পৃ. ২২২)',
+    ['x', '1', '0', 'a'],
+    'সূচক গুণফল = (1/a)·(a+b)·(a/(a+b)) = 1 ⇒ x¹ = x।',
+    '(a²−b²)/(a−b) = a + b বসিয়ে ঘাতগুলো কাটাকাটি করো!'
+  ],
+  [
+    'aˣ = bʸ = cᶻ (x, y, z ≠ 0) হলে নিচের কোনটি সঠিক? (নমুনা MCQ ৩, পৃ. ২২২)',
+    ['a = c^(z/x)', 'a = b^(y/z)', 'a = c^(z/y)', 'a ≠ b²/c'],
+    'aˣ = cᶻ-এর উভয় পক্ষে (1/x) ঘাত নিলে a = c^(z/x)!',
+    'aˣ = cᶻ থেকে x-কে ডানের ঘাতে ভাগ করে নিয়ে যাও!'
+  ],
+  [
+    'aˣ = bʸ = cᶻ এবং b² = ac হলে নিচের কোনটি সঠিক? (নমুনা MCQ ৪, পৃ. ২২২)',
+    ['1/x + 1/z = 2/y', '1/x + 1/y = 2/z', '1/y + 1/z = 2/x', '1/x + 1/y = z/2'],
+    'k^(2/y) = k^(1/x + 1/z) ⇒ 1/x + 1/z = 2/y।',
+    'b মাঝখানে আছে, তাই 2/y একপাশে থাকবে!'
+  ],
+  [
+    'a = 2 + 2^(2/3) + 2^(1/3) হলে a³ − 6a² + 6a − 2 এর মান কত? (উদা. ১৬)',
+    ['0', '1', '2', '6'],
+    'a − 2 = 2^(2/3) + 2^(1/3) কে ঘন করলে (a−2)³ = 6 + 6(a−2) ⇒ a³ − 6a² + 6a − 2 = 0।',
+    'পাঠ্যবই উদাহরণ ১৬ (পৃ. ২০৪) মনে করো!'
+  ]
+], 'quiz', 'মূলদ সূচক কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l1-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! নেস্টেড রুট এখন তোমার জন্য জলবৎ তরলং।';
+});
+</script>
+</body>
+</html>

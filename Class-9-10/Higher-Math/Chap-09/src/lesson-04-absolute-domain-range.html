@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: পরমমান ফাংশন |x| ও ডোমেইন-রেঞ্জ — উচ্চতর গণিত অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fda4af; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #881337; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fda4af; background: #fff; color: #9f1239;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffe4e6; color: #881337; border-color: #be123c; }
+
+  .fn-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .fbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .fbtn.on, .fbtn.on:hover:not(:disabled) { background: #fff1f2; color: #9f1239; border-color: #be123c; }
+
+  .sc-card {
+    background: #fff; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+  }
+  .sc-card label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #881337; margin-bottom: 4px; }
+  .sc-card input[type=range] { width: 100%; accent-color: #be123c; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fda4af; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #9f1239; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecdd3; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">📐</div>
+      <div class="coach-txt">
+        <b>ঋণাত্মককে ধনাত্মক বানানোর যন্ত্র—পরমমান <span class="m">|x|</span>!</b> অনুশীলনী ৯.২-এর ৬ নম্বর প্রশ্নে তিনটি অসাধারণ ফাংশন আছে: <b>V-আকৃতির <span class="m">|x|</span></b>, <b>হকি-স্টিক আকৃতির <span class="m">x + |x|</span></b>, আর <b>তিন ধাপের সিগনাম ফাংশন <span class="m">|x|/x</span></b>! চলো তিনটাকেই জীবন্ত গ্রাফে স্ক্যান করি!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>অনুশীলনী ৯.২ নং ৬(খ): <b><span class="m">f(x) = x + |x|</span></b> (যখন <span class="m">−2 ≤ x ≤ 2</span>)। <span class="m">x = −2</span> বসালে <span class="m">f(−2)</span>-এর মান কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">0 (কারণ −2 + |−2| = −2 + 2 = 0 — সব ঋণাত্মক x-এ এটি সমতল ০!)</button>
+        <button class="pred-btn" data-ok="0">−4</button>
+        <button class="pred-btn" data-ok="0">+4</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Piecewise & Absolute-Value Graph Explorer -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: পরমমান ও সিগনাম ফাংশন স্ক্যানার (অনু. ৯.২ নং ৬)</h2>
+    <div id="mission4"></div>
+
+    <div class="fn-bar" id="fnBar">
+      <button class="fbtn on" data-k="abs">৬(ক): f(x) = |x| (−5 ≤ x ≤ 5)</button>
+      <button class="fbtn" data-k="relu">৬(খ): f(x) = x + |x| (−2 ≤ x ≤ 2)</button>
+      <button class="fbtn" data-k="sgn">৬(গ): সিগনাম f(x) = |x|/x (x≠0), 0 (x=0)</button>
+    </div>
+
+    <div class="sc-card">
+      <label><span>🔍 x-স্লাইডার টেনে প্রতিটি বিন্দুতে f(x) দেখো:</span><b id="scRead">x = 0 → f(0) = 0</b></label>
+      <input id="scX" type="range" min="-5" max="5" step="0.5" value="0">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="absSvg" viewBox="0 0 640 290" width="100%" aria-label="পরমমান ও সিগনাম ফাংশন গ্রাফ">
+        <rect x="0" y="0" width="640" height="290" rx="16" fill="#fff5f7"/>
+        <g id="absGrid"></g>
+        <g id="absCurve"></g>
+        <g id="absFx"></g>
+      </svg>
+    </div>
+
+    <p id="absNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 তিনটি পরমমান ফাংশনের ডোমেইন ও রেঞ্জ (উত্তরমালা পৃ. ৩২৩)</h2>
+    <div class="card">
+      <p><b>৬(ক) <span class="m">f(x) = |x|</span> (<span class="m">−5 ≤ x ≤ 5</span>):</b> <span class="m">x ≥ 0 ⇒ y = x</span>; <span class="m">x &lt; 0 ⇒ y = −x</span>।<br>
+      ডোমেইন <b><span class="m">D_f = [−5, 5]</span></b> · রেঞ্জ <b><span class="m">R_f = [0, 5]</span></b>।</p>
+      <p><b>৬(খ) <span class="m">f(x) = x + |x|</span> (<span class="m">−2 ≤ x ≤ 2</span>):</b> <span class="m">x ≤ 0 ⇒ x − x = 0</span>; <span class="m">x &gt; 0 ⇒ x + x = 2x</span>!<br>
+      ডোমেইন <b><span class="m">D_f = [−2, 2]</span></b> · রেঞ্জ <b><span class="m">R_f = [0, 4]</span></b>।</p>
+      <p><b>৬(গ) সিগনাম <span class="m">f(x) = |x|/x (x≠0), 0 (x=0)</span>:</b> <span class="m">x &gt; 0 ⇒ +1</span>; <span class="m">x = 0 ⇒ 0</span>; <span class="m">x &lt; 0 ⇒ −1</span>!<br>
+      ডোমেইন <b><span class="m">D_f = ℝ</span></b> · রেঞ্জ <b><span class="m">R_f = {−1, 0, 1}</span></b> (মাত্র ৩টি সংখ্যা!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>পরমমান-মন্ত্র:</b><br>
+      <i>"<b>|x|</b> আঁকে <b>V-আকৃতি</b>, মূলবিন্দুতে কোণ,<br>
+      <b>x + |x|</b> বাঁয়ে <b>শূন্য</b>, ডানে <b>2x</b>-এর পণ!<br>
+      আর <b>|x|/x</b> চেনে শুধু চিহ্ন: <b>−1, 0, +1</b> তিনজন!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">সিগনাম ফাংশনে (0, 1) ও (0, −1)-এ খোলা বৃত্ত (○) কেন?</div>
+        <div class="f-a">কারণ <span class="m">x = 0</span> বিন্দুতে মান <span class="m">+1</span> বা <span class="m">−1</span> নয়, ঠিক <b><span class="m">0</span></b>! তাই <span class="m">(0, 0)</span>-এ ভরাট বৃত্ত (●), আর <span class="m">(0, ±1)</span>-এ খোলা বৃত্ত (○)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">f(x) = |x| কি এক-এক (One-to-One) ফাংশন?</div>
+        <div class="f-a"><b>না!</b> কারণ <span class="m">f(−3) = 3 = f(+3)</span> — দুটি ভিন্ন ইনপুটের একই আউটপুট!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">y = x² (x > 0) এর বিপরীত ফাংশন কী? (অনু. ৯.২ নং ৪গ)</div>
+        <div class="f-a"><span class="m">x &gt; 0</span> সীমাবদ্ধ করায় <span class="m">f⁻¹(x) = +√x</span> (আর <span class="m">x ∈ ℝ</span> হলে <span class="m">x = ±√y</span>)!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: f(x)-এর মান শূন্য, ধনাত্মক, নাকি ঋণাত্মক?</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি ফাংশনে প্রদত্ত <span class="m">x</span>-মান বসিয়ে আউটপুট <b>ধনাত্মক (+)</b>, <b>শূন্য (0)</b>, নাকি <b>ঋণাত্মক (−)</b> ঝুড়িতে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৯.২ নং ৬ ভিত্তিক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: f(x) = x + |x| = 2·ReLU(x) — আধুনিক এআই-এর প্রাণ!</summary>
+      <div class="bridge-body">
+        <p>তুমি যে অনুশীলনী ৯.২ নং ৬(খ)-তে <span class="m">f(x) = x + |x|</span> আঁকলে (বামে ০, ডানে সরলরেখা <span class="m">2x</span>)—এটিই আসলে ChatGPT ও আধুনিক Deep Learning নিউরাল নেটওয়ার্কের সবচেয়ে বিখ্যাত অ্যাক্টিভেশন ফাংশন <b>ReLU(x) = max(0, x) = (x + |x|)/2</b>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে বুঝিয়ে দাও: কেন <span class="m">f(x) = |x|/x (x≠0), 0 (x=0)</span> ফাংশনটির ডোমেইন অসীম (<span class="m">ℝ</span>) হওয়া সত্ত্বেও রেঞ্জে মাত্র ৩টি সংখ্যা <span class="m">{−1, 0, 1}</span> থাকে?</p>
+      <textarea id="teachTxt" placeholder="যেমন: যেকোনো ধনাত্মক x-এর জন্য |x| = x ⇒ x/x = +1; যেকোনো ঋণাত্মক x-এর জন্য |x| = −x ⇒ −x/x = −1; আর x = 0-এর জন্য 0! তাই রেঞ্জ শুধু {−1, 0, 1}..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'পরমমান ফাংশন |x| ও ডোমেইন-রেঞ্জ',
+  tag: 'উচ্চতর গণিত ৯.২',
+  color: '#be123c',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox4');
+const predMsg = document.getElementById('predMsg4');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> যেকোনো <span class="m">x ≤ 0</span>-এর জন্য <span class="m">|x| = −x</span>, তাই <span class="m">x + (−x) = 0</span>! আর <span class="m">x &gt; 0</span> হলে <span class="m">x + x = 2x</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>যাচাই করো:</b> <span class="m">|−2| = +2</span>; তাই <span class="m">−2 + |−2| = −2 + 2 = 0</span>!';
+    }
+  });
+});
+
+/* 2. Piecewise & Absolute-Value Graph Explorer */
+const miss4 = L.mission('#mission4', [
+  { id: 'abs',  text: 'f(x) = |x| (−5 ≤ x ≤ 5) এর V-আকৃতি ও রেঞ্জ [0, 5] দেখো' },
+  { id: 'relu', text: 'f(x) = x + |x| (−2 ≤ x ≤ 2) এর হকি-স্টিক গ্রাফ ও রেঞ্জ [0, 4] দেখো' },
+  { id: 'sgn',  text: 'সিগনাম ফাংশন |x|/x এর ৩-ধাপ গ্রাফ ও রেঞ্জ {−1, 0, 1} দেখো' }
+], 'l4-mission', 'পরমমান গ্রাফ মাস্টারি');
+
+let curFn = 'abs';
+const absGrid = document.getElementById('absGrid');
+const absCurve = document.getElementById('absCurve');
+const absFx = document.getElementById('absFx');
+const scX = document.getElementById('scX');
+const scRead = document.getElementById('scRead');
+const absNote = document.getElementById('absNote');
+
+const W = 640, H = 290, OX = 320, OY = 210, S = 44;
+const gx = x => OX + x * S;
+const gy = y => OY - y * S;
+
+function drawAbsGrid() {
+  let s = '';
+  for (let x = -6; x <= 6; x++) {
+    s += `<line x1="${gx(x)}" y1="16" x2="${gx(x)}" y2="${H-16}" stroke="${x===0?'#475569':'#f5d0d8'}" stroke-width="${x===0?1.8:1}"/>`;
+    if (x !== 0) s += `<text x="${gx(x)}" y="${OY+16}" text-anchor="middle" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${x}</text>`;
+  }
+  for (let y = -1; y <= 5; y++) {
+    s += `<line x1="26" y1="${gy(y)}" x2="${W-26}" y2="${gy(y)}" stroke="${y===0?'#475569':'#f5d0d8'}" stroke-width="${y===0?1.8:1}"/>`;
+    if (y !== 0) s += `<text x="${OX-10}" y="${gy(y)+4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${y}</text>`;
+  }
+  absGrid.innerHTML = s;
+}
+drawAbsGrid();
+
+function evalFn(k, x) {
+  if (k === 'abs') return Math.abs(x);
+  if (k === 'relu') return x + Math.abs(x);
+  return x === 0 ? 0 : (x > 0 ? 1 : -1);
+}
+
+function renderAbs() {
+  const xv = Number(scX.value);
+  const yv = evalFn(curFn, xv);
+  scRead.textContent = `x = ${xv}  →  f(${xv}) = ${yv}`;
+
+  let s = '';
+  if (curFn === 'abs') {
+    s += `<polyline points="${gx(-5)},${gy(5)} ${gx(0)},${gy(0)} ${gx(5)},${gy(5)}" fill="none" stroke="#be123c" stroke-width="3.5" stroke-linejoin="round"/>`;
+    s += `<circle cx="${gx(-5)}" cy="${gy(5)}" r="5" fill="#be123c"/><circle cx="${gx(5)}" cy="${gy(5)}" r="5" fill="#be123c"/>`;
+    absNote.innerHTML = `✅ <b>৬(ক) f(x) = |x| (−5 ≤ x ≤ 5):</b> ডোমেইন <b>[−5, 5]</b> · রেঞ্জ <b>[0, 5]</b> (সর্বনিম্ন মান 0, সর্বোচ্চ 5)।`;
+    miss4.hit('abs');
+  } else if (curFn === 'relu') {
+    s += `<polyline points="${gx(-2)},${gy(0)} ${gx(0)},${gy(0)} ${gx(2)},${gy(4)}" fill="none" stroke="#be123c" stroke-width="3.8" stroke-linejoin="round"/>`;
+    s += `<circle cx="${gx(-2)}" cy="${gy(0)}" r="5" fill="#be123c"/><circle cx="${gx(2)}" cy="${gy(4)}" r="5" fill="#be123c"/>`;
+    absNote.innerHTML = `✅ <b>৬(খ) f(x) = x + |x| (−2 ≤ x ≤ 2):</b> ডোমেইন <b>[−2, 2]</b> · রেঞ্জ <b>[0, 4]</b> (<span class="m">x ≤ 0</span> হলে <span class="m">0</span>, <span class="m">x &gt; 0</span> হলে <span class="m">2x</span>)!`;
+    miss4.hit('relu');
+  } else {
+    s += `<line x1="${gx(-5.5)}" y1="${gy(-1)}" x2="${gx(0)}" y2="${gy(-1)}" stroke="#be123c" stroke-width="3.5"/>`;
+    s += `<line x1="${gx(0)}" y1="${gy(1)}" x2="${gx(5.5)}" y2="${gy(1)}" stroke="#be123c" stroke-width="3.5"/>`;
+    s += `<circle cx="${gx(0)}" cy="${gy(-1)}" r="6" fill="#fff" stroke="#be123c" stroke-width="2.5"/>`;
+    s += `<circle cx="${gx(0)}" cy="${gy(1)}" r="6" fill="#fff" stroke="#be123c" stroke-width="2.5"/>`;
+    s += `<circle cx="${gx(0)}" cy="${gy(0)}" r="6.5" fill="#be123c"/>`;
+    absNote.innerHTML = `✅ <b>৬(গ) সিগনাম ফাংশন:</b> ডোমেইন <b>ℝ</b> · রেঞ্জ <b>{−1, 0, 1}</b> (খেয়াল করো: <span class="m">(0, ±1)</span>-এ খোলা বৃত্ত ○, আর <span class="m">(0, 0)</span>-এ ভরাট বৃত্ত ●)!`;
+    miss4.hit('sgn');
+  }
+
+  // Scanner dot
+  const clampedY = Math.max(-1.2, Math.min(5, yv));
+  s += `<line x1="${gx(xv)}" y1="${OY}" x2="${gx(xv)}" y2="${gy(clampedY)}" stroke="#16a34a" stroke-dasharray="3 3" stroke-width="1.8"/>`;
+  s += `<circle cx="${gx(xv)}" cy="${gy(clampedY)}" r="8" fill="#16a34a" stroke="#fff" stroke-width="2.2"/>`;
+  absCurve.innerHTML = s;
+}
+
+document.querySelectorAll('#fnBar .fbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#fnBar .fbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curFn = btn.dataset.k;
+    if (curFn === 'relu') { scX.min = -2; scX.max = 2; scX.step = 0.5; scX.value = -1; }
+    else { scX.min = -5; scX.max = 5; scX.step = 0.5; scX.value = 0; }
+    L.pop();
+    renderAbs();
+    M.spark(absFx, gx(0), gy(0), '#be123c');
+  });
+});
+scX.addEventListener('input', renderAbs);
+renderAbs();
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'pos',  title: '➕ ধনাত্মক (> 0)' },
+    { id: 'zero', title: '0️⃣ শূন্য (= 0)' },
+    { id: 'neg',  title: '➖ ঋণাত্মক (< 0)' }
+  ],
+  items: [
+    { text: 'f(−4) যেখানে f(x) = |x|', bucket: 'pos' },
+    { text: 'f(−2) যেখানে f(x) = x + |x|', bucket: 'zero' },
+    { text: 'f(−5) যেখানে f(x) = |x|/x', bucket: 'neg' },
+    { text: 'f(2) যেখানে f(x) = x + |x|', bucket: 'pos' },
+    { text: 'f(0) সিগনাম ফাংশনে', bucket: 'zero' },
+    { text: 'f(−0.1) যেখানে f(x) = |x|/x', bucket: 'neg' }
+  ]
+}, 'l4-sort', 'পরমমান মান-বাছাই');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। f(x) = x + |x| (−2 ≤ x ≤ 2) ফাংশনটির সর্বোচ্চ মান কত? (অনু. ৯.২ নং ৬খ)',
+    ans: 4,
+    hint: 'x = 2 বসালে 2 + |2| = কত?',
+    exp: 'রেঞ্জ [0, 4] ⇒ সর্বোচ্চ মান 4!'
+  },
+  {
+    q: '২। সিগনাম ফাংশন f(x) = |x|/x (x ≠ 0), 0 (x = 0)-এর রেঞ্জ সেটে মোট কয়টি উপাদান আছে? (অনু. ৯.২ নং ৬গ)',
+    ans: 3,
+    hint: 'R_f = {−1, 0, 1} — উপাদান সংখ্যা গোনো!',
+    exp: 'মাত্র 3টি উপাদান: −1, 0 এবং 1!'
+  },
+  {
+    q: '৩। f(x) = |x| (−5 ≤ x ≤ 5) ফাংশনটির সর্বনিম্ন মান কত? (অনু. ৯.২ নং ৬ক)',
+    ans: 0,
+    hint: 'x = 0 বসালে |0| = 0, এর চেয়ে কম হতে পারে না।',
+    exp: 'রেঞ্জ [0, 5] ⇒ সর্বনিম্ন মান 0!'
+  },
+  {
+    q: '৪। f(x) = x + |x| ফাংশনে f(−1.5) + f(1.5) এর মান কত?',
+    ans: 3,
+    hint: 'f(−1.5) = 0 এবং f(1.5) = 1.5 + 1.5 = 3!',
+    exp: '0 + 3 = 3!'
+  }
+], 'solve', 'পরমমান সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'f(x) = |x| (−5 ≤ x ≤ 5) এর ডোমেইন ও রেঞ্জ কোনটি? (অনু. ৯.২ নং ৬ক)',
+    ['D_f = [−5, 5], R_f = [0, 5]', 'D_f = [−5, 5], R_f = [−5, 5]', 'D_f = ℝ, R_f = [0, ∞)', 'D_f = [0, 5], R_f = [0, 5]'],
+    'ইনপুট সীমা [−5, 5] এবং পরমমান সর্বদা অঋণাত্মক বলে রেঞ্জ [0, 5] (উত্তরমালা পৃ. ৩২৩)।',
+    '|x| কখনো ঋণাত্মক হয় না!'
+  ],
+  [
+    'f(x) = x + |x| (−2 ≤ x ≤ 2) এর রেঞ্জ কোনটি? (অনু. ৯.২ নং ৬খ)',
+    ['[0, 4]', '[−2, 2]', '[−4, 4]', '[0, 2]'],
+    'x ≤ 0 এর জন্য f(x) = 0 এবং x = 2 এর জন্য f(2) = 4 ⇒ রেঞ্জ [0, 4]।',
+    'x = −2 এবং x = 2 বসিয়ে সর্বনিম্ন ও সর্বোচ্চ মান বের করো!'
+  ],
+  [
+    'সিগনাম ফাংশন f(x) = |x|/x (x≠0), 0 (x=0) এর রেঞ্জ কোনটি? (অনু. ৯.২ নং ৬গ)',
+    ['{−1, 0, 1}', '[−1, 1]', 'ℝ', '{0, 1}'],
+    'আউটপুট শুধু −1, 0 অথবা +1 হতে পারে; তাই বিচ্ছিন্ন সেট {−1, 0, 1}।',
+    'ব্যবধি [−1, 1] নয়, কারণ 0.5 বা −0.5 কখনো আউটপুট হয় না!'
+  ],
+  [
+    'x < 0 হলে |x| সমান কোনটি?',
+    ['−x', 'x', '0', '1/x'],
+    'x নিজে ঋণাত্মক (যেমন −3) হলে তার সামনে আরেকটি মাইনাস (−x = −(−3) = +3) বসালে ধনাত্মক হয়!',
+    'x = −3 বসিয়ে −x-এর মান দেখো: −(−3) = +3!'
+  ]
+], 'quiz', 'পরমমান কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l4-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! সিগনাম ফাংশনের ধারণাটি একদম স্বচ্ছ হয়ে গেছে।';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সূচকীয় ও লগারিদমীয় ফাংশনের দর্পণ লেখচিত্র — উচ্চতর গণিত অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fda4af; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #881337; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fda4af; background: #fff; color: #9f1239;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffe4e6; color: #881337; border-color: #be123c; }
+
+  .base-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .bbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .bbtn.on, .bbtn.on:hover:not(:disabled) { background: #fff1f2; color: #9f1239; border-color: #be123c; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .icard { background: #fff; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 11px 14px; font-size: 14.5px; line-height: 1.55; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fda4af; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #9f1239; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecdd3; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+  @media (max-width: 640px) { .info-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🪞</div>
+      <div class="coach-txt">
+        <b>একই মুদ্রার দুই পিঠ—আয়নার এপার আর ওপার!</b> সূচকীয় ফাংশন <b><span class="m">y = aˣ</span></b> আর লগারিদমীয় ফাংশন <b><span class="m">y = logₐx</span></b> একে অপরের <b>বিপরীত ফাংশন</b>! তাই ছক কাগজে <b><span class="m">y = x</span></b> রেখাকে আয়না ধরে ভাঁজ করলে একটি লেখচিত্র হুবহু অন্যটির ওপর বসে যায়—আর <b><span class="m">(0, 1)</span></b> উল্টে গিয়ে হয় <b><span class="m">(1, 0)</span></b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>সূচকীয় ফাংশন <span class="m">y = 2ˣ</span>-এর ডোমেইন <span class="m">ℝ</span> এবং রেঞ্জ <span class="m">(0, ∞)</span>। তাহলে তার বিপরীত ফাংশন <b><span class="m">y = log₂x</span></b>-এর ডোমেইন ও রেঞ্জ কী হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">ডোমেইন (0, ∞) এবং রেঞ্জ ℝ (ডোমেইন আর রেঞ্জ অদল-বদল হয়!)</button>
+        <button class="pred-btn" data-ok="0">ডোমেইন ℝ এবং রেঞ্জ (0, ∞)</button>
+        <button class="pred-btn" data-ok="0">ডোমেইন (0, ∞) এবং রেঞ্জ (0, ∞)</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Mirror Grapher -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: <span class="m">y = aˣ</span> বনাম <span class="m">y = logₐx</span> আয়না-গ্রাফার (<span class="m">y = x</span>)</h2>
+    <div id="mission3"></div>
+
+    <div class="base-bar" id="baseBar">
+      <button class="bbtn on" data-a="2">a = 2 (y = 2ˣ ও log₂x — ঊর্ধ্বগামী ↗)</button>
+      <button class="bbtn" data-a="2.718">a = e ≈ 2.72 (y = eˣ ও ln x — উদা. ৩৫)</button>
+      <button class="bbtn" data-a="3">a = 3 (y = 3ˣ ও log₃x — খাড়া বৃদ্ধি)</button>
+      <button class="bbtn" data-a="0.5">a = 0.5 (0 &lt; a &lt; 1 — নিম্নগামী ↘!)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="mirSvg" viewBox="0 0 640 310" width="100%" aria-label="সূচকীয় ও লগারিদমীয় ফাংশনের প্রতিফলন লেখচিত্র">
+        <rect x="0" y="0" width="640" height="310" rx="16" fill="#fff5f7"/>
+        <g id="mirGrid"></g>
+        <g id="mirCurve"></g>
+        <g id="mirFx"></g>
+      </svg>
+    </div>
+
+    <div class="info-grid">
+      <div class="icard" id="expInfo"></div>
+      <div class="icard" id="logInfo"></div>
+    </div>
+  </section>
+
+  <!-- 3. Domain of ln((a+x)/(a-x)), Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 বোর্ড স্পেশাল: <span class="m">f(x) = ln((a + x)/(a − x))</span>-এর ডোমেইন ও রেঞ্জ (পৃ. ২১৫ ও ২১৯)</h2>
+    <div class="card">
+      <p>• লগারিদম সংজ্ঞায়িত হওয়ার একমাত্র শর্ত: <b>ভেতরের রাশি &gt; 0</b>!</p>
+      <p>• তাই <span class="m">y = ln((a + x)/(a − x))</span>-এর জন্য <b><span class="m">(a + x)/(a − x) &gt; 0</span></b> হতে হবে। দুটি ধাপ:<br>
+      (i) লব ও হর উভয়ই ধনাত্মক: <span class="m">a + x &gt; 0</span> ও <span class="m">a − x &gt; 0 ⇒ −a &lt; x &lt; a ⇒ <b>(−a, a)</b></span>!<br>
+      (ii) লব ও হর উভয়ই ঋণাত্মক: <span class="m">x &lt; −a</span> ও <span class="m">x &gt; a ⇒ ∅</span> (অসম্ভব!)।</p>
+      <p>• অতএব ডোমেইন <b><span class="m">D_f = (−a, a)</span></b> এবং বিপরীত করে <span class="m">x = a(eʸ − 1)/(eʸ + 1)</span> সকল <span class="m">y ∈ ℝ</span>-এর জন্য বাস্তব ⇒ রেঞ্জ <b><span class="m">R_f = ℝ</span></b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>সূচক-লগ দর্পণ মন্ত্র:</b><br>
+      <i>"<b>aˣ</b> চলে <b>(0, 1)</b> ছুঁয়ে—কখনো ছোঁয় না <b>X-অক্ষ</b>,<br>
+      <b>logₐx</b> চলে <b>(1, 0)</b> ছুঁয়ে—কখনো ছোঁয় না <b>Y-অক্ষ</b>!<br>
+      <b>y = x</b> আয়নায় দুজন—হুবহু <b>বিপরীত পক্ষ</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ১</div>
+        <div class="f-q">f(x) = ln((1 − x)/(1 + x)) এর ডোমেইন ও রেঞ্জ কত? (অনু. ৯.২ নং ৫)</div>
+        <div class="f-a"><b>ডোমেইন <span class="m">(−1, 1)</span></b> এবং <b>রেঞ্জ <span class="m">ℝ</span></b> (উত্তরমালা পৃ. ৩২৩ যাচাইকৃত!)।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ২</div>
+        <div class="f-q">y = 1 − 2ˣ এর বিপরীত ফাংশন কী? (অনু. ৯.২ নং ৪ক)</div>
+        <div class="f-a"><span class="m">2ˣ = 1 − y ⇒ x = log₂(1 − y)</span> (বা <span class="m">f⁻¹(x) = log₂(1 − x)</span>; পাঠ্যবইয়ে <span class="m">y = 1 − eˣ</span> হলে <span class="m">ln(1 − y)</span>)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৩</div>
+        <div class="f-q">f(x) = ln(x − 2) এর ডোমেইন ও রেঞ্জ কত? (নমুনা ৬গ)</div>
+        <div class="f-a"><span class="m">x − 2 &gt; 0 ⇒ x &gt; 2</span> ⇒ <b><span class="m">D_f = (2, ∞)</span></b> এবং <b><span class="m">R_f = ℝ</span></b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ফাংশনের সাথে তার সঠিক ডোমেইন মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">পাঠ্যবইয়ের ৫টি গুরুত্বপূর্ণ সূচক ও লগারিদমীয় ফাংশনের সাথে তাদের সঠিক ডোমেইন মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৯.২ ও উদাহরণ ৩৫–৩৬)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: হাইপারবোলিক ট্যানজেন্ট ও এআই অ্যাক্টিভেশন ফাংশন!</summary>
+      <div class="bridge-body">
+        <p>তুমি যে <span class="m">y = ln((a+x)/(a−x))</span>-এর বিপরীত ফাংশন পেলে <span class="m">x = a(eʸ − 1)/(eʸ + 1)</span>, সেটাই <span class="m">a = 1</span> হলে আধুনিক ডিপ লার্নিং ও নিউরাল নেটওয়ার্কের বিখ্যাত <b><span class="m">tanh(y/2)</span></b> ফাংশন! যেকোনো বাস্তব সংখ্যাকে নিখুঁতভাবে <span class="m">(−1, 1)</span> ব্যবধিতে নিয়ে আসে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ২ লাইনে বুঝিয়ে দাও: <span class="m">y = 2ˣ</span> লেখচিত্রটি কেন সবসময় X-অক্ষের ওপরে থাকে এবং <span class="m">y = log₂x</span> কেন সবসময় Y-অক্ষের ডানে থাকে?</p>
+      <textarea id="teachTxt" placeholder="যেমন: যেকোনো বাস্তব x-এর জন্য 2ˣ > 0, তাই y কখনো ০ বা ঋণাত্মক হয় না (X-অক্ষের ওপরে)। আর বিপরীত ফাংশন log₂x-এ কেবল ধনাত্মক x > 0 বসানো যায়, তাই এটি Y-অক্ষের ডানে থাকে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সূচকীয় ও লগ ফাংশনের দর্পণ লেখচিত্র',
+  tag: 'উচ্চতর গণিত ৯.২',
+  color: '#be123c',
+  maxStars: 5,
+  next: 'lesson-04-absolute-domain-range.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> বিপরীত ফাংশনে ডোমেইন ও রেঞ্জ হুবহু স্থান বদল করে: <span class="m">D(log₂) = (0, ∞)</span> এবং <span class="m">R(log₂) = ℝ</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> বিপরীত ফাংশনে ইনপুট আর আউটপুট উল্টে যায় ⇒ <span class="m">log₂x</span>-এর ডোমেইন <span class="m">(0, ∞)</span> ও রেঞ্জ <span class="m">ℝ</span>!';
+    }
+  });
+});
+
+/* 2. Mirror Grapher */
+const miss3 = L.mission('#mission3', [
+  { id: 'grow',  text: 'a = 2 (ঊর্ধ্বগামী 2ˣ ও log₂x) আয়না-প্রতিফলন পর্যবেক্ষণ করো' },
+  { id: 'euler', text: 'a = e (eˣ ও ln x — উদা. ৩৫) পর্যবেক্ষণ করো' },
+  { id: 'decay', text: 'a = 0.5 (0 < a < 1 নিম্নগামী বক্ররেখা!) পরীক্ষা করো' }
+], 'l3-mission', 'দর্পণ লেখচিত্র মাস্টারি');
+
+const mirGrid = document.getElementById('mirGrid');
+const mirCurve = document.getElementById('mirCurve');
+const mirFx = document.getElementById('mirFx');
+const expInfo = document.getElementById('expInfo');
+const logInfo = document.getElementById('logInfo');
+
+const W = 640, H = 310, OX = 320, OY = 165, S = 38;
+const gx = x => OX + x * S;
+const gy = y => OY - y * S;
+
+function drawMirGrid() {
+  let s = '';
+  for (let x = -7; x <= 7; x++) {
+    s += `<line x1="${gx(x)}" y1="14" x2="${gx(x)}" y2="${H-14}" stroke="${x===0?'#475569':'#f5d0d8'}" stroke-width="${x===0?1.8:1}"/>`;
+    if (x !== 0 && x % 2 === 0) s += `<text x="${gx(x)}" y="${OY+15}" text-anchor="middle" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${x}</text>`;
+  }
+  for (let y = -3; y <= 4; y++) {
+    s += `<line x1="20" y1="${gy(y)}" x2="${W-20}" y2="${gy(y)}" stroke="${y===0?'#475569':'#f5d0d8'}" stroke-width="${y===0?1.8:1}"/>`;
+    if (y !== 0) s += `<text x="${OX-10}" y="${gy(y)+4}" text-anchor="end" font-size="11" fill="#64748b" font-family="Fredoka,sans-serif">${y}</text>`;
+  }
+  // y = x mirror line
+  s += `<line x1="${gx(-3.8)}" y1="${gy(-3.8)}" x2="${gx(4.2)}" y2="${gy(4.2)}" stroke="#94a3b8" stroke-dasharray="6 5" stroke-width="1.8"/>`;
+  s += `<text x="${gx(3.5)}" y="${gy(3.9)}" font-size="12" font-weight="700" fill="#64748b" font-family="Fredoka,sans-serif">দর্পণ y = x</text>`;
+  mirGrid.innerHTML = s;
+}
+drawMirGrid();
+
+function renderMirror(a) {
+  const expPts = [], logPts = [];
+  for (let x = -6.5; x <= 6.5; x += 0.1) {
+    const y = Math.pow(a, x);
+    if (y >= -3.6 && y <= 4.1) expPts.push(`${gx(x).toFixed(1)},${gy(y).toFixed(1)}`);
+  }
+  const lnA = Math.log(a);
+  for (let x = 0.06; x <= 7.2; x += 0.08) {
+    const y = Math.log(x) / lnA;
+    if (y >= -3.6 && y <= 4.1) logPts.push(`${gx(x).toFixed(1)},${gy(y).toFixed(1)}`);
+  }
+
+  let s = '';
+  if (expPts.length > 1) s += `<polyline points="${expPts.join(' ')}" fill="none" stroke="#be123c" stroke-width="3.2"/>`;
+  if (logPts.length > 1) s += `<polyline points="${logPts.join(' ')}" fill="none" stroke="#0284c7" stroke-width="3.2"/>`;
+
+  // Key mirror points (0,1) and (1,0)
+  s += `<line x1="${gx(0)}" y1="${gy(1)}" x2="${gx(1)}" y2="${gy(0)}" stroke="#16a34a" stroke-dasharray="3 3" stroke-width="1.6"/>`;
+  s += `<circle cx="${gx(0)}" cy="${gy(1)}" r="6.5" fill="#be123c" stroke="#fff" stroke-width="2"/>`;
+  s += `<text x="${gx(0)-10}" y="${gy(1)-8}" text-anchor="end" font-size="12" font-weight="700" fill="#be123c" font-family="Fredoka,sans-serif">(0, 1)</text>`;
+  s += `<circle cx="${gx(1)}" cy="${gy(0)}" r="6.5" fill="#0284c7" stroke="#fff" stroke-width="2"/>`;
+  s += `<text x="${gx(1)+8}" y="${gy(0)+16}" font-size="12" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">(1, 0)</text>`;
+
+  // Legend
+  const aLbl = Math.abs(a - 2.718) < 0.01 ? 'e' : String(a);
+  s += `<rect x="20" y="14" width="185" height="50" rx="11" fill="#fff" stroke="#fecdd3"/>`;
+  s += `<text x="32" y="34" font-size="13" font-weight="700" fill="#be123c" font-family="Fredoka,sans-serif">● y = ${aLbl}ˣ (সূচকীয়)</text>`;
+  s += `<text x="32" y="54" font-size="13" font-weight="700" fill="#0284c7" font-family="Fredoka,sans-serif">● y = ${aLbl==='e'?'ln x':'log_'+aLbl+'(x)'} (লগ)</text>`;
+
+  mirCurve.innerHTML = s;
+  const dir = a > 1 ? 'ঊর্ধ্বগামী (ক্রমবর্ধমান ↗)' : 'নিম্নগামী (ক্রমহ্রাসমান ↘)';
+  expInfo.innerHTML = `<b style="color:#be123c">সূচকীয় y = ${aLbl}ˣ</b><br>ডোমেইন: <b>ℝ</b> · রেঞ্জ: <b>(0, ∞)</b><br>বিন্দু: <b>(0, 1)</b> · ধরন: <b>${dir}</b>`;
+  logInfo.innerHTML = `<b style="color:#0284c7">লগ y = ${aLbl==='e'?'ln x':'log_'+aLbl+'(x)'}</b><br>ডোমেইন: <b>(0, ∞)</b> · রেঞ্জ: <b>ℝ</b><br>বিন্দু: <b>(1, 0)</b> · ধরন: <b>${dir}</b>`;
+
+  if (a === 2) miss3.hit('grow');
+  if (Math.abs(a - 2.718) < 0.01) miss3.hit('euler');
+  if (a < 1) miss3.hit('decay');
+}
+
+document.querySelectorAll('#baseBar .bbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#baseBar .bbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.pop();
+    renderMirror(Number(btn.dataset.a));
+    M.spark(mirFx, gx(0.5), gy(0.5), '#16a34a');
+  });
+});
+renderMirror(2);
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['y = 2ˣ (অনু. ৯.২ নং ৮)', 'ডোমেইন ℝ, রেঞ্জ (0, ∞)'],
+  ['y = ln x (উদা. ৩৫)', 'ডোমেইন (0, ∞), রেঞ্জ ℝ'],
+  ['y = ln((1−x)/(1+x)) (অনু. ৯.২ নং ৫)', 'ডোমেইন (−1, 1), রেঞ্জ ℝ'],
+  ['y = ln((4−x)/(4+x)) (উদা. ৩৬গ)', 'ডোমেইন (−4, 4), রেঞ্জ ℝ'],
+  ['f(x) = ln(x − 2) (নমুনা ৬গ)', 'ডোমেইন (2, ∞), রেঞ্জ ℝ']
+], 'l3-match', 'ডোমেইন-রেঞ্জ ম্যাচিং');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। y = 3ˣ লেখচিত্রটি Y-অক্ষকে (0, k) বিন্দুতে ছেদ করে; এখানে k কত?',
+    ans: 1,
+    hint: 'x = 0 বসালে 3⁰ = কত?',
+    exp: 'যেকোনো a > 0-এর জন্য a⁰ = 1, তাই বিন্দুটি (0, 1) ⇒ k = 1!'
+  },
+  {
+    q: '২। y = log₁₀x লেখচিত্রটি X-অক্ষকে (k, 0) বিন্দুতে ছেদ করে; এখানে k কত?',
+    ans: 1,
+    hint: 'log₁₀(1) = 0!',
+    exp: 'বিন্দুটি (1, 0) ⇒ k = 1!'
+  },
+  {
+    q: '৩। f(x) = ln((5 + x)/(5 − x)) এর ডোমেইন (−a, a) হলে a এর মান কত? (পৃ. ২১৫ কাজ ঘ)',
+    ans: 5,
+    hint: '5 + x > 0 এবং 5 − x > 0 ⇒ −5 < x < 5!',
+    exp: 'ডোমেইন (−5, 5) ⇒ a = 5!'
+  },
+  {
+    q: '৪। y = (4 − x)/(4 + x) ফাংশনটির ডোমেইন ℝ − {k} হলে k কত? (উদা. ৩৬ক)',
+    ans: -4,
+    hint: 'হর 4 + x = 0 হলে ফাংশন অসংজ্ঞায়িত!',
+    exp: 'x = −4 বসালে হর শূন্য হয়, তাই ডোমেইন ℝ − {−4} ⇒ k = −4!'
+  }
+], 'solve', 'সূচক ও লগ ফাংশন সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'y = 2ˣ এবং y = log₂x লেখচিত্র দুটি কোন রেখার সাপেক্ষে পরস্পরের প্রতিবিম্ব?',
+    ['y = x', 'X-অক্ষ (y = 0)', 'Y-অক্ষ (x = 0)', 'y = −x'],
+    'যেকোনো এক-এক ফাংশন ও তার বিপরীত ফাংশনের লেখচিত্র সর্বদা y = x রেখার সাপেক্ষে প্রতিসম!',
+    'বিন্দু (0, 1) ও (1, 0)-এর মাঝখানে কোন রেখাটি আছে?'
+  ],
+  [
+    'y = aˣ ফাংশনে 0 < a < 1 হলে (যেমন y = (1/2)ˣ) লেখচিত্রটি কেমন হয়?',
+    ['ডানদিকে নিচে নামে (নিম্নগামী ↘)', 'ডানদিকে ওপরে ওঠে (ঊর্ধ্বগামী ↗)', 'X-অক্ষের সমান্তরাল', 'নিচে ঋণাত্মক হয়ে যায়'],
+    'x বাড়লে (1/2)ˣ কমে যায় (1 → 1/2 → 1/4 → …), তাই রেখাটি ডানদিকে নিচে নামে!',
+    'x = 0, 1, 2 বসিয়ে (1/2)ˣ-এর মানগুলো দেখো: 1, 0.5, 0.25…'
+  ],
+  [
+    'y = log₁₀x এর বিপরীত ফাংশন কোনটি? (অনু. ৯.২ নং ৪খ)',
+    ['y = 10ˣ', 'y = x¹⁰', 'y = 10/x', 'y = eˣ'],
+    'y = log₁₀x ⟺ x = 10ʸ ⇒ বিপরীত ফাংশন f⁻¹(x) = 10ˣ (উত্তরমালা পৃ. ৩২৩ যাচাইকৃত!)।',
+    'লগারিদমের সংজ্ঞা অনুযায়ী ভিত্তি 10-এর ঘাতে রূপান্তর করো!'
+  ],
+  [
+    'y = 2ˣ ফাংশনটি কি এক-এক (One-to-One)? (অনু. ৯.২ নং ৮গ)',
+    ['হ্যাঁ, কারণ যেকোনো আনুভূমিক রেখা একে সর্বোচ্চ ১ বিন্দুতে ছেদ করে', 'না, এটি বহু-এক', 'শুধু x > 0 এর জন্য এক-এক', 'নির্ণয় করা যায় না'],
+    'y = 2ˣ সর্বদা ঊর্ধ্বগামী, তাই এটি এক-এক এবং এর বিপরীত ফাংশন y = log₂x বিদ্যমান!',
+    'আনুভূমিক রেখা পরীক্ষা (Horizontal Line Test) মনে করো!'
+  ]
+], 'quiz', 'দর্পণ লেখচিত্র কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! সূচক ও লগের জ্যামিতিক সম্পর্ক তোমার চোখের সামনে পরিষ্কার।';
+});
+</script>
+</body>
+</html>

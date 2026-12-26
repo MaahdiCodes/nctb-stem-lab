@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: অনুশীলনী ৯.১–৯.২ ও বোর্ড সৃজনশীল — উচ্চতর গণিত অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fda4af; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #881337; }
+
+  .cq-card {
+    background: #fff; border: 1.5px solid #fecdd3; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .cq-head { font: 700 17px 'Hind Siliguri', sans-serif; color: #9f1239; margin-bottom: 6px; }
+  .cq-card details { margin-top: 10px; background: #fff5f7; border: 1px solid #fecdd3; border-radius: 12px; padding: 9px 12px; }
+  .cq-card summary { cursor: pointer; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #881337; }
+
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .fc {
+    background: #fff; border: 1.5px solid #fda4af; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .fc .fc-q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .fc .fc-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecdd3; font-size: 14.5px; color: #166534; }
+  .fc.flipped { background: #fff1f2; border-color: #be123c; }
+  .fc.flipped .fc-a { display: block; }
+
+  .cert-box {
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6); border: 2px solid #be123c;
+    border-radius: 22px; padding: 22px; text-align: center; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Rapid 3-Minute Check -->
+  <section id="rapid">
+    <div class="coach">
+      <div class="coach-av">🏆</div>
+      <div class="coach-txt">
+        <b>অধ্যায় ৯ ফাইনাল বোর্ড প্রস্তুতি!</b> সূচক, লগারিদম, দর্পণ লেখচিত্র আর পরমমান ফাংশন—সব একসাথে ঝালাই করতে শুরুতেই <b>⚡ ৩-মিনিট বেসিক চেক</b> করে নাও!
+      </div>
+    </div>
+    <div id="rapidBox"></div>
+  </section>
+
+  <!-- 2. Board Exam Trap-Catcher -->
+  <section>
+    <h2>🛡️ বোর্ড পরীক্ষার ফাঁদ-শিকারি (Trap-Catcher)</h2>
+    <div class="coach">
+      <div class="coach-av">🚨</div>
+      <div class="coach-txt">সূচক ও লগারিদমের বোর্ড প্রশ্নে যে ৫টি ফাঁদে ছাত্ররা সবচেয়ে বেশি পড়ে, তার সাথে সঠিক নিয়ম মেলাও!</div>
+    </div>
+    <div id="trapMatch"></div>
+  </section>
+
+  <!-- 3. Verified Solve Problems -->
+  <section>
+    <h2>✍️ চূড়ান্ত গাণিতিক চ্যালেঞ্জ (অনুশীলনী ৯.১–৯.২ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- 4. Official NCTB MCQs -->
+  <section>
+    <h2>🧠 পাঠ্যবইয়ের অফিশিয়াল MCQ (নমুনা প্রশ্ন ১–৪, পৃ. ২২২)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 5. Worked Creative Questions -->
+  <section>
+    <h2>📝 বোর্ড স্ট্যান্ডার্ড সৃজনশীল প্রশ্ন (অনু. ৯.২ নং ৭–৮ ও নমুনা ৫)</h2>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ১ (নমুনা প্রশ্ন ৫, পৃ. ২২২): <span class="m">f(x) = 3^(2x+2)</span> এবং <span class="m">g(x) = 27^(x+1)</span></div>
+      <p><b>ক)</b> <span class="m">f(x)</span> এর ডোমেইন নির্ণয় করো।<br>
+      <b>খ)</b> <span class="m">f(x) + g(x) = 36</span> হলে, <span class="m">x</span> এর মান নির্ণয় করো।<br>
+      <b>গ)</b> <span class="m">q(x) = g(x) / f(x)</span> হলে, <span class="m">q(x)</span> এর লেখচিত্র অঙ্কন করে ডোমেইন ও রেঞ্জ নির্ণয় করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> <span class="m">f(x) = 3^(2x+2)</span> সূচকীয় ফাংশন, যা সকল বাস্তব <span class="m">x</span>-এর জন্য সংজ্ঞায়িত ⇒ ডোমেইন <b><span class="m">D_f = ℝ</span></b>।</p>
+        <p><b>খ)</b> <span class="m">3^(2x+2) + 3^(3x+3) = 36</span>। ধরি <span class="m">u = 3^(x+1) &gt; 0</span> ⇒ <span class="m">u² + u³ = 36 ⇒ u³ + u² − 36 = 0 ⇒ (u − 3)(u² + 4u + 12) = 0</span>। যেহেতু <span class="m">u² + 4u + 12 = (u+2)² + 8 &gt; 0</span>, তাই <span class="m">u = 3 ⇒ 3^(x+1) = 3¹ ⇒ x + 1 = 1 ⇒ <b>x = 0</b></span>! (যাচাই: <span class="m">3² + 27¹ = 9 + 27 = 36</span> ✅!)</p>
+        <p><b>গ)</b> <span class="m">q(x) = 3^(3x+3) / 3^(2x+2) = <b>3^(x+1)</b></span>। বিন্দুসমূহ: <span class="m">(−2, 1/3), (−1, 1), (0, 3), (1, 9)</span>। লেখচিত্র থেকে ডোমেইন <b><span class="m">ℝ</span></b> এবং রেঞ্জ <b><span class="m">(0, ∞)</span></b>!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ২ (অনুশীলনী ৯.২ নং ৭, পৃ. ২২১): সূচক জোট থেকে চতুর্ভুজ!</div>
+      <p>দেওয়া আছে, <span class="m">2^(2x) · 2^(y−1) = 64</span> এবং <span class="m">6ˣ · 6^(y−2) / 3 = 72</span>।</p>
+      <p><b>ক)</b> সমীকরণ দুটিকে <span class="m">x</span> ও <span class="m">y</span> চলকবিশিষ্ট সরল সমীকরণে পরিণত করো।<br>
+      <b>খ)</b> সমীকরণদ্বয় সমাধান করে শুদ্ধতা যাচাই করো।<br>
+      <b>গ)</b> <span class="m">x</span> ও <span class="m">y</span> চতুর্ভুজের সন্নিহিত বাহু (অন্তর্ভুক্ত কোণ <span class="m">90°</span>) হলে চতুর্ভুজটি আয়ত না বর্গ? ক্ষেত্রফল ও কর্ণ বের করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> (i) <span class="m">2^(2x+y−1) = 2⁶ ⇒ <b>2x + y = 7</b></span>। (ii) <span class="m">6^(x+y−2) = 216 = 6³ ⇒ <b>x + y = 5</b></span>।</p>
+        <p><b>খ)</b> বিয়োগ করে <b><span class="m">x = 2</span></b>, অতএব <b><span class="m">y = 3</span></b> (শুদ্ধি: <span class="m">2⁴·2² = 64</span> ✅ ও <span class="m">6²·6¹/3 = 72</span> ✅!)।</p>
+        <p><b>গ)</b> যেহেতু <span class="m">x ≠ y</span> (<span class="m">2 ≠ 3</span>) এবং অন্তর্ভুক্ত কোণ <span class="m">90°</span>, তাই এটি একটি <b>আয়তক্ষেত্র</b>! ক্ষেত্রফল = <span class="m">2 × 3 = <b>6</b></span> বর্গ একক, কর্ণ = <span class="m">√(2² + 3²) = <b>√13</b></span> একক!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ৩ (উদাহরণ ৩৬, পৃ. ২১৯): <span class="m">y = (4 − x)/(4 + x)</span> ও <span class="m">g(x) = ln y</span></div>
+      <p><b>ক)</b> <span class="m">y</span>-এর ডোমেইন নির্ণয় করো। · <b>খ)</b> বিপরীত ফাংশন নির্ণয় করো। · <b>গ)</b> <span class="m">g(x) = ln y</span>-এর ডোমেইন নির্ণয় করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> <span class="m">4 + x ≠ 0 ⇒ x ≠ −4</span> ⇒ ডোমেইন <b><span class="m">ℝ − {−4}</span></b>।</p>
+        <p><b>খ)</b> <span class="m">4y + xy = 4 − x ⇒ x(1 + y) = 4(1 − y) ⇒ <b>f⁻¹(x) = 4(1 − x)/(1 + x)</b></span>।</p>
+        <p><b>গ)</b> <span class="m">(4 − x)/(4 + x) &gt; 0 ⇒ −4 &lt; x &lt; 4</span> ⇒ ডোমেইন <b><span class="m">(−4, 4)</span></b>!</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. 12 Flashcards -->
+  <section>
+    <h2>🃏 ১২টি দ্রুত রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <!-- 7. Bridge & Certificate -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: চক্রবৃদ্ধি সুদ, কার্বন ডেটিং ও ক্যালকুলাস!</summary>
+      <div class="bridge-body">
+        <p>জীবাশ্মের বয়স নির্ণয় (<span class="m">N(t) = N₀ e^(−λt)</span>), ভূমিকম্পের রিখটার স্কেল (<span class="m">log₁₀</span>), আর শব্দের ডেসিবেল—সবই এই সূচকীয় ও লগারিদমীয় ফাংশন! একাদশ শ্রেণিতে তুমি এদের অন্তরীকরণ <span class="m">d/dx(eˣ) = eˣ</span> এবং <span class="m">d/dx(ln x) = 1/x</span> শিখবে!</p>
+      </div>
+    </details>
+
+    <div class="cert-box">
+      <h3>🏅 অধ্যায় ৯ সূচক ও লগ মাস্টার সার্টিফিকেট</h3>
+      <p>তুমি মূলদ সূচক, ভিত্তি পরিবর্তন, দর্পণ লেখচিত্র ও পরমমান ফাংশন—সব জয় করেছ!</p>
+      <button class="btn" id="certBtn" type="button">🎖️ অধ্যায় ৯ সার্টিফিকেট সংগ্রহ করো (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'অনুশীলনী ৯.১–৯.২ ও বোর্ড সৃজনশীল',
+  tag: 'অধ্যায় ৯ প্র্যাকটিস',
+  color: '#be123c',
+  maxStars: 4,
+  next: 'index.html'
+});
+
+/* 1. Rapid Check */
+L.rapidCheck('#rapidBox', [
+  '<b>মূলদ সূচক:</b> <span class="m">aˣ = bʸ = cᶻ = k</span> এবং <span class="m">b² = ac ⇒ 1/x + 1/z = 2/y</span>।',
+  '<b>লগ ভিত্তি পরিবর্তন:</b> <span class="m">logₐP = log_b P × logₐb</span> · <span class="m">1/logₐb = log_b a</span> · <span class="m">x^(logₐy) = y^(logₐx)</span>।',
+  '<b>ভিত্তিতে বর্গমূল:</b> <span class="m">log_(√a) b = 2 logₐb</span> (ভিত্তির ঘাত সামনে উল্টে আসে!)।',
+  '<b>দর্পণ লেখচিত্র:</b> <span class="m">y = aˣ</span> (<span class="m">D=ℝ, R=(0,∞)</span>) ও <span class="m">y = logₐx</span> (<span class="m">D=(0,∞), R=ℝ</span>) পরস্পর <span class="m">y = x</span> রেখায় প্রতিসম।',
+  '<b>বিশেষ ডোমেইন-রেঞ্জ:</b> <span class="m">ln((a+x)/(a−x))</span> ⇒ <span class="m">D=(−a,a), R=ℝ</span>; সিগনাম <span class="m">|x|/x</span> ⇒ <span class="m">D=ℝ, R={−1,0,1}</span>!'
+], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ৯ সূচক ও লগ');
+
+/* 2. Trap-Catcher Match */
+L.match('#trapMatch', [
+  ['logₐ(√a) × log_b(√b) × log_c(√c) = 2 লেখা', 'ভুল! (1/2)³ = 1/8 হবে!'],
+  ['log_(√a) b কে (1/2) logₐb লেখা', 'ভুল! ভিত্তির 1/2 উল্টে 2 logₐb হবে!'],
+  ['ln(x − 2) এর ডোমেইন x ≥ 2 লেখা', 'ভুল! ln(0) অসংজ্ঞায়িত ⇒ x > 2 অর্থাৎ (2, ∞)!'],
+  ['সিগনাম রেঞ্জ [−1, 1] ব্যবধি লেখা', 'ভুল! বিচ্ছিন্ন সেট {−1, 0, 1} হবে!'],
+  ['x < 0 হলে |x| = x লেখা', 'ভুল! ঋণাত্মক x-এ |x| = −x (> 0) হয়!']
+], 'l5-match', 'বোর্ড ফাঁদ-শিকারি');
+
+/* 3. Verified Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। নমুনা সৃজনশীল ৫(খ): f(x) = 3^(2x+2) এবং g(x) = 27^(x+1) হলে f(x) + g(x) = 36 সমীকরণটির সমাধান x = কত?',
+    ans: 0,
+    hint: 'u = 3^(x+1) ধরো: u³ + u² = 36 ⇒ u = 3 ⇒ 3^(x+1) = 3¹!',
+    exp: 'x + 1 = 1 ⇒ x = 0 (যাচাই: 3² + 27¹ = 9 + 27 = 36)!'
+  },
+  {
+    q: '২। অনুশীলনী ৯.২ নং ৭(গ): 2^(2x)·2^(y−1) = 64 ও 6ˣ·6^(y−2)/3 = 72 থেকে প্রাপ্ত আয়তটির ক্ষেত্রফল কত বর্গ একক?',
+    ans: 6,
+    hint: '2x + y = 7 এবং x + y = 5 ⇒ x = 2, y = 3; ক্ষেত্রফল x × y!',
+    exp: '2 × 3 = 6 বর্গ একক!'
+  },
+  {
+    q: '৩। log_(√2) 8 এর মান কত?',
+    ans: 6,
+    hint: 'log_(√2) 8 = 2 · log₂(2³) = 2 × 3!',
+    exp: '(√2)⁶ = 2³ = 8 ⇒ উত্তর 6!'
+  },
+  {
+    q: '৪। অনুশীলনী ৯.১ নং ৯(খ): সমাধান x = 1, y = 1 হলে 5ˣ + 5ʸ এর মান কত?',
+    ans: 10,
+    hint: '5¹ + 5¹ = কত?',
+    exp: '5 + 5 = 10!'
+  }
+], 'solve', 'অধ্যায় ৯ ফাইনাল সল্ভ');
+
+/* 4. Official NCTB MCQs */
+L.quiz('#quizBox', [
+  [
+    '{(x^(1/a))^((a²−b²)/(a−b))}^(a/(a+b)) এর সরল মান কোনটি? (নমুনা MCQ ১)',
+    ['x', '1', '0', 'a'],
+    'সূচক গুণফল = (1/a)(a+b)(a/(a+b)) = 1 ⇒ x।',
+    '(a²−b²)/(a−b) = a + b!'
+  ],
+  [
+    'নিচের কোনগুলো সঠিক? (i) logₐP = log_b P × logₐb  (ii) logₐ√a × log_b√b × log_c√c = 2  (iii) x^(logₐy) = y^(logₐx) (নমুনা MCQ ২)',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    '(i) ও (iii) সঠিক, কিন্তু (ii) = 1/8 ≠ 2।',
+    'log_a(√a) = 1/2 বসিয়ে দেখো!'
+  ],
+  [
+    'aˣ = bʸ = cᶻ এবং b² = ac হলে নিচের কোনটি সঠিক? (নমুনা MCQ ৪)',
+    ['1/x + 1/z = 2/y', '1/x + 1/y = 2/z', '1/y + 1/z = 2/x', '1/x + 1/y = z/2'],
+    'k^(2/y) = k^(1/x + 1/z) ⇒ 1/x + 1/z = 2/y।',
+    'b² = ac-এ k^(1/x), k^(1/y), k^(1/z) বসাও!'
+  ],
+  [
+    'f(x) = ln((1 − x)/(1 + x)) এর ডোমেইন কোনটি? (অনু. ৯.২ নং ৫)',
+    ['(−1, 1)', '[−1, 1]', '(0, ∞)', 'ℝ − {−1}'],
+    '(1−x)/(1+x) > 0 ⇔ −1 < x < 1 ⇒ D_f = (−1, 1)।',
+    'x = 1 বা x = −1 বসালে লগ অসংজ্ঞায়িত, তাই খোলা ব্যবধি!'
+  ]
+], 'quiz', 'বোর্ড MCQ মাস্টার');
+
+/* 5. 12 Flashcards */
+const CARDS = [
+  ['a^(m/n) এর মূলদ সূচক অর্থ কী?', 'ⁿ√(aᵐ) = (ⁿ√a)ᵐ (যখন a > 0)।'],
+  ['aˣ = bʸ = cᶻ ও b² = ac হলে সম্পর্ক?', '1/x + 1/z = 2/y।'],
+  ['a^(1/x) = b^(1/y) = c^(1/z) ও abc = 1 হলে?', 'x + y + z = 0।'],
+  ['লগের ভিত্তি পরিবর্তন সূত্র কী?', 'logₐP = log_b P × logₐb এবং 1/logₐb = log_b a।'],
+  ['x^(logₐy) কার সমান?', 'y^(logₐx) (অদল-বদল অভেদ!)।'],
+  ['log_(√a) b × log_(√b) c × log_(√c) a = ?', '8 (প্রতিটি √ থেকে 2 সামনে আসে)।'],
+  ['y = aˣ (a > 0, a ≠ 1) এর ডোমেইন ও রেঞ্জ?', 'ডোমেইন ℝ, রেঞ্জ (0, ∞), বিন্দু (0, 1)।'],
+  ['y = ln x এর ডোমেইন ও রেঞ্জ?', 'ডোমেইন (0, ∞), রেঞ্জ ℝ, বিন্দু (1, 0)।'],
+  ['ln((a+x)/(a−x)) এর ডোমেইন ও রেঞ্জ?', 'ডোমেইন (−a, a) এবং রেঞ্জ ℝ।'],
+  ['y = aˣ ও y = logₐx কোন রেখায় প্রতিসম?', 'y = x রেখায়!'],
+  ['f(x) = x + |x| (−2 ≤ x ≤ 2) এর রেঞ্জ?', '[0, 4] (বামে 0, ডানে 2x)।'],
+  ['সিগনাম ফাংশন |x|/x (x≠0), 0 (x=0) এর রেঞ্জ?', '{−1, 0, 1}।']
+];
+const fcGrid = document.getElementById('fcGrid');
+CARDS.forEach(([q, a], i) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="fc-q">${L.BN(i+1)}. ${q}</div><div class="fc-a">💡 ${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+/* 6. Certificate */
+document.getElementById('certBtn').addEventListener('click', () => {
+  L.win('l5-cert', 'অধ্যায় ৯ সূচক ও লগ চ্যাম্পিয়ন!');
+  L.confetti();
+});
+</script>
+</body>
+</html>

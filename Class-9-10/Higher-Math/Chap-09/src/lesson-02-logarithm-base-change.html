@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: লগারিদমের ভিত্তি পরিবর্তন ও চেইন প্রমাণ — উচ্চতর গণিত অধ্যায় ৯</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fda4af; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #881337; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fda4af; background: #fff; color: #9f1239;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ffe4e6; color: #881337; border-color: #be123c; }
+
+  .ch-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .cbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .cbtn.on, .cbtn.on:hover:not(:disabled) { background: #fff1f2; color: #9f1239; border-color: #be123c; }
+
+  .ch-panel {
+    background: #fff; border: 1.5px solid #fecdd3; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #fda4af; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #9f1239; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecdd3; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔗</div>
+      <div class="coach-txt">
+        <b>ডোমিনোর মতো একের পর এক ভিত্তি কেটে যাওয়ার জাদু!</b> সাধারণ গণিতে তুমি এক ভিত্তির লগ শিখেছ। উচ্চতর গণিতে ভিত্তি পরিবর্তন সূত্র <b><span class="m">logₐP = log_b P × logₐb</span></b> ব্যবহার করে বিশাল বিশাল গুণফল (<span class="m">log_(√a) b × log_(√b) c × log_(√c) a = 8</span>) এক চুটকিতেই উড়িয়ে দেওয়া যায়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>অনুশীলনী ৯.২ নং ১(খ): <b><span class="m">log_(√a) b × log_(√b) c × log_(√c) a</span></b>-এর মান কত হবে? (ইঙ্গিত: ভিত্তির বর্গমূল <span class="m">√a = a^(1/2)</span> বাইরে এলে ২ গুণ হয়!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">1</button>
+        <button class="pred-btn" data-ok="1">8 (কারণ 2 × 2 × 2 = 8 এবং logₐb·log_b c·log_c a = 1!)</button>
+        <button class="pred-btn" data-ok="0">1 / 8</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Base-Change Chain Animator -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: লগারিদম ভিত্তি-পরিবর্তন চেইন অ্যানিমেটর</h2>
+    <div id="mission2"></div>
+
+    <div class="ch-bar" id="chBar">
+      <button class="cbtn on" data-k="c1">উদা. ২৬: logₐp · log_p q · log_q r · log_r b</button>
+      <button class="cbtn" data-k="c2">অনু. ৯.২ (১খ): log_(√a)b · log_(√b)c · log_(√c)a = 8</button>
+      <button class="cbtn" data-k="c3">উদা. ২৭: 1/logₐ(abc) + 1/log_b(abc) + 1/log_c(abc) = 1</button>
+      <button class="cbtn" data-k="c4">অনু. ৯.২ (১গ): logₐ logₐ logₐ(a^(a^(a^b))) = b</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="chSvg" viewBox="0 0 640 245" width="100%" aria-label="লগারিদম চেইন অ্যানিমেটর">
+        <rect x="0" y="0" width="640" height="245" rx="16" fill="#fff5f7"/>
+        <g id="chLayer"></g>
+        <g id="chFx"></g>
+      </svg>
+    </div>
+
+    <div class="ch-panel" id="chPanel"></div>
+  </section>
+
+  <!-- 3. Golden Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 লগারিদমের ৪টি উচ্চতর অভেদ (পৃ. ২১০ ও অনু. ৯.২)</h2>
+    <div class="card">
+      <p>• <b>ভিত্তি পরিবর্তন:</b> <span class="m">logₐM = log_b M / log_b a = log_b M × logₐb</span> এবং <b><span class="m">1 / logₐb = log_b a</span></b>!</p>
+      <p>• <b>ভিত্তির ঘাত (বাইরে উল্টে যায়!):</b> <b><span class="m">log_(aⁿ) M = (1/n) logₐM</span></b> ⇒ তাই <span class="m">log_(√a) b = log_(a^(1/2)) b = <b>2 logₐb</b></span>!</p>
+      <p>• <b>অদল-বদল অভেদ (পৃ. ২১০):</b> <b><span class="m">x^(logₐy) = y^(logₐx)</span></b>! (নমুনা MCQ ২-এ সরাসরি এসেছে!)</p>
+      <p>• <b>উদা. ২৮:</b> <span class="m">p = logₐ(bc) ⇒ 1 + p = logₐa + logₐ(bc) = logₐ(abc) ⇒ 1/(1+p) = log_(abc) a</span>! তিনটির যোগফল = <span class="m">log_(abc)(abc) = <b>1</b></span>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ভিত্তি-পরিবর্তন মন্ত্র:</b><br>
+      <i>"<b>ভগ্নাংশ উল্টে দাও</b>—ভিত্তি-সংখ্যা বদলায় স্থান (<span class="m">1/logₐb = log_b a</span>)!<br>
+      <b>ভিত্তির ঘাত</b> সামনে এলে হয় <b>উল্টো মান</b> (<span class="m">√a ⇒ 2</span>)!<br>
+      আর <b>logₐp · log_p q</b>—ডোমিনোর মতো <b>p কাটে p</b>, থাকে <b>logₐq</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">log_a(√a) × log_b(√b) × log_c(√c) = কত? (নমুনা MCQ ২ ফাঁদ!)</div>
+        <div class="f-a">প্রতিটি পদ <span class="m">log_a(a^(1/2)) = 1/2</span>! তাই গুণফল <span class="m">(1/2)³ = <b>1/8</b></span> (২ নয়—বইয়ের MCQ-তে ইচ্ছে করে ২ দিয়ে ফাঁদ পেতেছে!)।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">log_k(1+x) / log_k x = 2 হলে x = (1+√5)/2 কেন? (অনু. ৯.২ নং ২গ)</div>
+        <div class="f-a"><span class="m">log_k(1+x) = log_k(x²) ⇒ x² − x − 1 = 0 ⇒ x = (1 ± √5)/2</span>। লগের ভেতর <span class="m">x &gt; 0</span> আবশ্যক বলে ঋণাত্মক মান বাদ → সোনালি অনুপাত <b><span class="m">(1 + √5)/2</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">log_k((x − √(x²−1)) / (x + √(x²−1))) = 2 log_k(x − √(x²−1)) কীভাবে? (অনু. ৯.২ নং ২ঘ)</div>
+        <div class="f-a">লব ও হরকে <span class="m">(x − √(x²−1))</span> দিয়ে গুণ করো! হর <span class="m">x² − (x²−1) = 1</span> হয়ে যায়, আর লবে <span class="m">(x − √(x²−1))²</span> থাকে—ঘাত ২ সামনে চলে আসে!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: লগারিদম রাশির সাথে সঠিক মান মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">ভিত্তি-পরিবর্তন ও অদল-বদল অভেদ কাজে লাগিয়ে প্রতিটি লগ রাশির সঠিক মান মেলাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ৯.২ ও উদাহরণ ২৬–২৮)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: প্রাকৃতিক লগারিদম (ln x) ও অয়লারের সংখ্যা e!</summary>
+      <div class="bridge-body">
+        <p>বিজ্ঞান ও ক্যালকুলাসে সবচেয়ে জনপ্রিয় ভিত্তি হলো অয়লারের সংখ্যা <b><span class="m">e ≈ 2.71828</span></b> এবং <span class="m">log_e x</span>-কে লেখা হয় <b><span class="m">ln x</span></b>! যেকোনো ভিত্তির লগকে ক্যালকুলেটরে বের করতে ভিত্তি-পরিবর্তন সূত্রই কাজে লাগে: <span class="m">log_a b = (ln b) / (ln a)</span>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ২ লাইনে বুঝিয়ে দাও: কেন <span class="m">log_a(√a) = 1/2</span> হয়, কিন্তু উল্টো করে <span class="m">log_(√a) a = 2</span> হয়?</p>
+      <textarea id="teachTxt" placeholder="যেমন: log_a(√a) মানে a-এর কত ঘাত √a? উত্তর 1/2। আর log_(√a) a মানে √a-এর কত ঘাত a? উত্তর (√a)² = a, তাই 2..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'লগারিদমের ভিত্তি পরিবর্তন ও চেইন প্রমাণ',
+  tag: 'উচ্চতর গণিত ৯.২',
+  color: '#be123c',
+  maxStars: 5,
+  next: 'lesson-03-exp-log-mirror-graphs.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> তিনটি ভিত্তির বর্গমূল থেকে <span class="m">2 × 2 × 2 = 8</span> সামনে আসে, আর <span class="m">logₐb · log_b c · log_c a = 1</span> ⇒ উত্তর <b><span class="m">8</span></b>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>গোপন সূত্র:</b> <span class="m">log_(√a) b = 2 logₐb</span>! তিনবার ২ গুণ করলে <span class="m">2 × 2 × 2 = 8</span> হয়!';
+    }
+  });
+});
+
+/* 2. Base-Change Chain Animator */
+const miss2 = L.mission('#mission2', [
+  { id: 'chain', text: 'উদা. ২৬ ডোমিনো ভিত্তি কাটাকাটি চেইন দেখো' },
+  { id: 'eight', text: 'অনু. ৯.২ (১খ) তিনটি বর্গমূল ভিত্তিতে গুণফল = 8 দেখো' },
+  { id: 'recip', text: 'উদা. ২৭ ব্যস্তানুপাত ভিত্তি পরিবর্তন (= 1) দেখো' }
+], 'l2-mission', 'ভিত্তি-পরিবর্তন চেইন মাস্টারি');
+
+const CHAINS = {
+  c1: {
+    top: 'logₐp  ×  log_p q  ×  log_q r  ×  log_r b',
+    mid: '(ln p / ln a) · (ln q / ln p) · (ln r / ln q) · (ln b / ln r)',
+    res: 'ln b / ln a  =  logₐb ✅',
+    note: 'কোণাকুণি ln p, ln q, ln r সব কেটে যায়—শুধু প্রথম ভিত্তি a আর শেষ সংখ্যা b টিকে থাকে!',
+    goal: 'chain'
+  },
+  c2: {
+    top: 'log_(√a) b  ×  log_(√b) c  ×  log_(√c) a',
+    mid: '(2 logₐb)  ×  (2 log_b c)  ×  (2 log_c a)  =  8 · (logₐb · log_b c · log_c a)',
+    res: '8 × 1  =  8 ✅',
+    note: 'ভিত্তিতে √ থাকলে (1/2) উল্টে সামনে 2 হয়ে আসে; তিনবার 2 গুণ হয়ে 8!',
+    goal: 'eight'
+  },
+  c3: {
+    top: '1/logₐ(abc)  +  1/log_b(abc)  +  1/log_c(abc)',
+    mid: 'log_(abc) a  +  log_(abc) b  +  log_(abc) c  =  log_(abc)(a · b · c)',
+    res: 'log_(abc)(abc)  =  1 ✅',
+    note: '1/log_x(y) = log_y(x) ব্যবহার করলেই তিনটির ভিত্তি একই (abc) হয়ে যোগফল গুণে পরিণত হয়!',
+    goal: 'recip'
+  },
+  c4: {
+    top: 'logₐ ( logₐ ( logₐ ( a^(a^(a^b)) ) ) )',
+    mid: 'ভেতরের logₐ(a^M) = M তিনবার প্রয়োগ: a^(a^b)  →  a^b  →  b',
+    res: '= b ✅',
+    note: 'প্রতিবার একটি করে logₐ এবং একটি করে ভিত্তি a পরস্পরকে বাতিল করে!',
+    goal: 'chain'
+  }
+};
+
+const chLayer = document.getElementById('chLayer');
+const chFx = document.getElementById('chFx');
+const chPanel = document.getElementById('chPanel');
+
+function renderChain(key) {
+  const c = CHAINS[key];
+  chLayer.innerHTML = `
+    <rect x="24" y="18" width="592" height="52" rx="14" fill="#fff" stroke="#fda4af" stroke-width="2"/>
+    <text x="320" y="50" text-anchor="middle" font-size="16.5" font-weight="700" fill="#881337" font-family="Fredoka,'Hind Siliguri',sans-serif">${c.top}</text>
+
+    <text x="320" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#be123c">⬇</text>
+
+    <rect x="24" y="102" width="592" height="54" rx="14" fill="#fff1f2" stroke="#be123c" stroke-width="1.8"/>
+    <text x="320" y="135" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a" font-family="Fredoka,'Hind Siliguri',sans-serif">${c.mid}</text>
+
+    <rect x="135" y="176" width="370" height="50" rx="25" fill="#16a34a"/>
+    <text x="320" y="207" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Fredoka,'Hind Siliguri',sans-serif">${c.res}</text>
+  `;
+  chPanel.innerHTML = `<b>যুক্তি:</b> ${c.note}`;
+  M.spark(chFx, 320, 200, '#16a34a');
+  miss2.hit(c.goal);
+}
+
+document.querySelectorAll('#chBar .cbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#chBar .cbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    L.pop();
+    renderChain(btn.dataset.k);
+  });
+});
+renderChain('c1');
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['log_(√a) b × log_(√b) c × log_(√c) a', '8'],
+  ['1/logₐ(abc) + 1/log_b(abc) + 1/log_c(abc)', '1'],
+  ['logₐ(√a) × log_b(√b) × log_c(√c)', '1 / 8'],
+  ['x^(logₐy)', 'y^(logₐx)'],
+  ['logₐ logₐ logₐ(a^(a^(a^b)))', 'b']
+], 'l2-match', 'লগারিদম অভেদ ম্যাচিং');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। log_(√a) b × log_(√b) c × log_(√c) a এর মান কত? (অনু. ৯.২ নং ১খ)',
+    ans: 8,
+    hint: '(2 logₐb)(2 log_b c)(2 log_c a) = 8 × 1।',
+    exp: 'উত্তর 8!'
+  },
+  {
+    q: '২। p = logₐ(bc), q = log_b(ca), r = log_c(ab) হলে 1/(p+1) + 1/(q+1) + 1/(r+1) এর মান কত? (উদা. ২৮)',
+    ans: 1,
+    hint: 'p+1 = logₐ(abc) ⇒ 1/(p+1) = log_(abc) a; তিনটির যোগফল log_(abc)(abc)!',
+    exp: 'log_(abc)(abc) = 1!'
+  },
+  {
+    q: '৩। log₂ 3 × log₃ 4 × log₄ 8 এর মান কত?',
+    ans: 3,
+    hint: 'ডোমিনো চেইনে 3 ও 4 কেটে গিয়ে থাকে log₂ 8 = log₂(2³)!',
+    exp: 'log₂ 8 = 3!'
+  },
+  {
+    q: '৪। log_k(ab)·log_k(a/b) + log_k(bc)·log_k(b/c) + log_k(ca)·log_k(c/a) এর মান কত? (অনু. ৯.২ নং ১ক)',
+    ans: 0,
+    hint: '(A+B)(A−B) = A² − B² ⇒ (A²−B²) + (B²−C²) + (C²−A²)!',
+    exp: 'চক্রীয়ভাবে সব বর্গ কেটে গিয়ে 0 হয়!'
+  }
+], 'solve', 'লগারিদম সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'a, b, p > 0 (a, b ≠ 1) হলে: (i) logₐP = log_b P × logₐb  (ii) logₐ√a × log_b√b × log_c√c = 2  (iii) x^(logₐy) = y^(logₐx)। কোনটি সঠিক? (নমুনা MCQ ২, পৃ. ২২২)',
+    ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'],
+    '(i) ও (iii) সত্য; কিন্তু (ii)-এর মান (1/2)³ = 1/8 ≠ 2 (মিথ্যা)!',
+    '(ii)-এ প্রতিটি log_a(√a) = 1/2; তিনটি 1/2 গুণ করলে কত হয়?'
+  ],
+  [
+    'log_k a / (b − c) = log_k b / (c − a) = log_k c / (a − b) হলে aᵃ · bᵇ · cᶜ এর মান কত? (অনু. ৯.২ নং ২ক)',
+    ['1', '0', 'a + b + c', 'k'],
+    'লগ নিলে a log_k a + b log_k b + c log_k c = m[a(b−c) + b(c−a) + c(a−b)] = 0 ⇒ aᵃbᵇcᶜ = k⁰ = 1!',
+    'log_k(aᵃ bᵇ cᶜ) বের করে দেখো চক্রীয় যোগফল শূন্য হয়!'
+  ],
+  [
+    'log_k(1 + x) / log_k x = 2 সমীকরণটির বৈধ সমাধান x কোনটি? (অনু. ৯.২ নং ২গ)',
+    ['(1 + √5) / 2', '(1 − √5) / 2', '2', '1'],
+    '1 + x = x² ⇒ x = (1 ± √5)/2; যেহেতু x > 0 আবশ্যক, তাই (1 + √5)/2।',
+    'লগের ভেতরের সংখ্যা x অবশ্যই ধনাত্মক (> 0) হতে হবে!'
+  ],
+  [
+    'a^(3−x) · b^(5x) = a^(5+x) · b^(3x) হলে x log_k(b/a) এর মান কার সমান? (অনু. ৯.২ নং ২ঙ)',
+    ['log_k a', 'log_k b', '1', '0'],
+    'b^(2x) = a^(2x+2) ⇒ (b/a)^(2x) = a² ⇒ (b/a)ˣ = a ⇒ উভয় পক্ষে লগ নিলে x log_k(b/a) = log_k a!',
+    'একই ভিত্তি একপাশে এনে (b/a)ˣ = a বের করো!'
+  ]
+], 'quiz', 'লগারিদম কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! ভিত্তির ঘাত আর সংখ্যার ঘাতের পার্থক্য আর কখনো ভুলবে না।';
+});
+</script>
+</body>
+</html>
