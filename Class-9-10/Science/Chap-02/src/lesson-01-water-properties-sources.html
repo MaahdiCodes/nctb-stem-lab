@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: পানির ধর্ম, গঠন, উৎস ও জলজ প্রাণীর মানদণ্ড (pH) — বিজ্ঞান অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border: 1.5px solid #7dd3fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #0c4a6e; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #0284c7; background: #e0f2fe; color: #0c4a6e; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #0c4a6e; }
+  .ph-card { background: #f8fafc; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+  .w-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid #7dd3fc; background: #fff; color: #0c4a6e; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; margin: 3px; }
+  .w-btn.on, .w-btn.on:hover:not(:disabled) { background: #0284c7; border-color: #0284c7; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #0c4a6e; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #7dd3fc; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>💧 পানির বিস্ময়কর ধর্ম ও H₂O অণু</h2>
+    <div class="coach">
+      <div class="coach-av">🌊</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> মানবদেহের <strong>৬০–৭৫%</strong> এবং ভূপৃষ্ঠের <strong>৭৫%</strong> পানি—তাই পানির অপর নাম জীবন! কিন্তু চমকে যাবে শুনে: পৃথিবীর মোট পানির প্রায় ৯০% সাগরের লোনা পানি আর ২% হিমবাহের বরফ; মানুষের ব্যবহার উপযোগী মিঠা পানি মাত্র <strong>১%</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">কোন তাপমাত্রায় বিশুদ্ধ পানির ঘনত্ব সবচেয়ে বেশি (<code>1 গ্রাম/সি.সি</code> বা <code>1000 কেজি/মিটার³</code>) হয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">০° সেলসিয়াস</button>
+        <button type="button" class="pred-btn" data-ok="1">৪° সেলসিয়াস</button>
+        <button type="button" class="pred-btn" data-ok="0">২৫° সেলসিয়াস</button>
+        <button type="button" class="pred-btn" data-ok="0">১০০° সেলসিয়াস</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>পানির মূল বৈশিষ্ট্য (পৃষ্ঠা ৩৫–৪০):</strong> দুটি হাইড্রোজেন ও একটি অক্সিজেন পরমাণু মিলে পানির অণু (<code>H₂O</code>) গঠিত; এরা একসাথে ক্লাস্টার হিসেবে থাকে। বরফের গলনাঙ্ক <strong>০°C</strong>, পানির স্ফুটনাঙ্ক <strong>৯৯.৯৮°C (~১০০°C)</strong>। বিশুদ্ধ পানি তড়িৎ পরিবহন করে না (লবণ বা এসিড মিশলে করে)। পানি একটি <strong>সর্বজনীন দ্রাবক</strong> এবং <strong>উভধর্মী (Amphoteric)</strong> পদার্থ—অর্থাৎ এসিডের উপস্থিতিতে ক্ষার ও ক্ষারের উপস্থিতিতে এসিড হিসেবে কাজ করে (বিশুদ্ধ পানির <code>pH = 7</code>)।</p>
+  </section>
+
+  <section>
+    <h2>🐟 পুকুরের pH ও জলজ প্রাণী ল্যাব (অনিক বনাম তুষার!)</h2>
+    <p>স্লাইডার টেনে পুকুরের পানির <strong>pH মান</strong> পরিবর্তন করে দেখো মাছের ওপর কী প্রভাব পড়ে! পাঠ্যবইয়ের <strong>অনিক (pH 7.5)</strong> ও <strong>তুষার (pH 5.5)</strong> কেস দুটি পরীক্ষা করে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="pondSvg" viewBox="0 0 680 215" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="215" rx="16" fill="#0f172a"/>
+        <!-- Pond Water -->
+        <rect id="pondBg" x="24" y="24" width="380" height="166" rx="14" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>
+        <text id="fishEmo" x="214" y="102" font-size="44" text-anchor="middle">🐟 🌿 🐠</text>
+        <text id="pondStatus" x="214" y="142" fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">pH = 7.0 (নিরপেক্ষ) — মাছ ও জলজ উদ্ভিদ সুস্থ!</text>
+        <text id="pondTip" x="214" y="168" fill="#fde047" font-size="12.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">নদ-নদী ও পুকুরের আদর্শ pH: ৬ থেকে ৮</text>
+
+        <!-- H2O Cluster + pH Meter -->
+        <rect x="424" y="24" width="232" height="166" rx="14" fill="#1e293b" stroke="#7dd3fc" stroke-width="1.8"/>
+        <text x="540" y="48" fill="#bae6fd" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🔬 পানির প্রকৃতি ও অণু (H₂O)</text>
+        <circle cx="540" cy="96" r="18" fill="#ef4444"/><text x="540" y="101" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">O</text>
+        <circle cx="508" cy="120" r="12" fill="#38bdf8"/><text x="508" y="124" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">H</text>
+        <circle cx="572" cy="120" r="12" fill="#38bdf8"/><text x="572" y="124" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">H</text>
+        <text id="phNature" x="540" y="166" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">প্রকৃতি: নিরপেক্ষ (pH = 7.0)</text>
+      </svg>
+    </div>
+
+    <div class="ph-card">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#0c4a6e">
+        🧪 পুকুরের পানির pH স্লাইডার: <span id="phVal">7.0</span>
+        <input id="phSl" type="range" min="35" max="105" value="70" style="width:100%;margin-top:5px">
+      </label>
+      <div style="margin-top:8px">
+        <button type="button" class="w-btn" id="btnAnik">🐟 অনিকের পুকুর (pH 7.5)</button>
+        <button type="button" class="w-btn" id="btnTushar">⚠️ তুষারের পুকুর (pH 5.5)</button>
+        <button type="button" class="w-btn" id="btnFixPond">🧪 তুষারের পুকুরে ক্ষার (চুন) প্রয়োগ করো</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন উদ্ভিদ শুধু পানিতে, আর কোনটি পানি ও স্থল উভয় জায়গায় জন্মে?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পানির গুরুত্বপূর্ণ তথ্য ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 পরীক্ষায় কমন ৪ তথ্য: (১) <strong>পানি ও স্থল উভয় জায়গায় জন্মে</strong> = <strong>কলমি, হেলেঞ্চা, কেশরদাম</strong>; (২) <strong>জলজ প্রাণীর জন্য অপরিহার্য গ্যাস</strong> = পানিতে দ্রবীভূত <strong>অক্সিজেন (O₂)</strong>; (৩) <strong>নদীর আদর্শ pH</strong> = <strong>৬–৮</strong>; (৪) <strong>ইলিশ</strong> সামুদ্রিক মাছ হলেও ডিম ছাড়তে <strong>মিঠা পানিতে</strong> আসে (কারণ লবণ ডিম নষ্ট করে)!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">⚖️ পানিকে ‘উভধর্মী পদার্থ’ বলা হয় কেন? (চাপো)</div>
+        <div class="flip-a">পানি এসিডের উপস্থিতিতে ক্ষার হিসেবে এবং ক্ষারের উপস্থিতিতে এসিড হিসেবে কাজ করতে পারে—তাই পানিকে <strong>উভধর্মী (Amphoteric)</strong> পদার্থ বলা হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🐟 পানির pH খুব কমে (এসিডিক) গেলে মাছের কী ক্ষতি হয়? (চাপো)</div>
+        <div class="flip-a">মাছের ডিম ও পোনা বাঁচতে পারে না এবং জলজ প্রাণীদের দেহ থেকে <strong>ক্যালসিয়ামসহ গুরুত্বপূর্ণ খনিজ পদার্থ</strong> বেরিয়ে আসে, ফলে মাছ দুর্বল ও রোগাক্রান্ত হয়ে পড়ে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🌿 জলজ প্রাণী বেঁচে থাকতে জলজ উদ্ভিদের ভূমিকা কী? (চাপো)</div>
+        <div class="flip-a">জলজ উদ্ভিদ সালোকসংশ্লেষণের মাধ্যমে পানিতে <strong>দ্রবীভূত অক্সিজেন (O₂)</strong> তৈরি করে এবং শ্যাওলাজাতীয় উদ্ভিদ মাছ ও জলজ প্রাণীর খাদ্যভাণ্ডার হিসেবে কাজ করে!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🐟</div>
+      <div class="coach-txt">
+        <strong>মাছ চাষের বাস্তব বিজ্ঞান:</strong> পুকুরের পানি এসিডিক হয়ে গেলে (যেমন তুষারের পুকুরের pH = 5.5) মাছের বৃদ্ধি ঠিক করতে পানিতে <strong>ক্ষার</strong> (যেমন চুন) প্রয়োগ করে pH ৬–৮-এর মধ্যে আনতে হয়!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ৪°C-এ পানির ব্যতিক্রমী প্রসারণ ও শীতপ্রধান দেশের মাছ</summary>
+      <div class="bridge-body">
+        <p>৪°C তাপমাত্রায় পানির ঘনত্ব সর্বোচ্চ হওয়ায় শীতপ্রধান দেশে হ্রদের ওপরের পানি ০°C-এ বরফ হয়ে ভেসে থাকে, আর নিচে ভারী ৪°C তরল পানি থেকে যায়—যার ফলে প্রচণ্ড শীতেও বরফের নিচে মাছ ও জলজ প্রাণীরা দিব্যি বেঁচে থাকে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">পানিকে কেন উভধর্মী বলা হয়, এবং ইলিশ মাছ ডিম ছাড়ার সময় সাগর থেকে নদীতে আসে কেন? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: পানির ধর্ম, গঠন, উৎস ও জলজ প্রাণীর মানদণ্ড (pH)',
+  tag: 'অধ্যায় ২ · পাঠ ১',
+  color: '#0284c7',
+  maxStars: 5,
+  next: { href: 'lesson-02-water-purification.html', label: 'পাঠ ২: পানি বিশুদ্ধকরণ প্ল্যান্ট ল্যাব →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! ৪° সেলসিয়াস তাপমাত্রায় পানির ঘনত্ব সবচেয়ে বেশি: ১ গ্রাম/সি.সি বা ১০০০ কেজি/মিটার³!'
+      : '💡 সঠিক উত্তর ৪° সেলসিয়াস! এই তাপমাত্রায় ১ সি.সি পানির ভর ঠিক ১ গ্রাম।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'w1', text: 'অনিকের পুকুর (pH 7.5 — ক্ষারীয় ও সুস্থ) পরীক্ষা করো' },
+  { id: 'w2', text: 'তুষারের পুকুর (pH 5.5 — এসিডিক ও মাছ দুর্বল) পরীক্ষা করো' },
+  { id: 'w3', text: 'তুষারের পুকুরে ক্ষার প্রয়োগ করে pH স্বাভাবিক করো' }
+], 'l1-mission', 'পানির ধর্ম ও পুকুরের pH ল্যাব জয় করেছ!');
+
+const phSl = document.getElementById('phSl');
+function updatePond(val10) {
+  const ph = (val10 / 10).toFixed(1);
+  document.getElementById('phVal').textContent = ph;
+  const n = Number(ph);
+  const bg = document.getElementById('pondBg');
+  const nat = document.getElementById('phNature');
+  const st = document.getElementById('pondStatus');
+  const fish = document.getElementById('fishEmo');
+
+  if (n < 6.0) {
+    bg.setAttribute('fill', '#7c2d12');
+    fish.textContent = '🥀 🐟⚠️';
+    st.textContent = `pH = ${ph} (এসিডিক!) — ক্যালসিয়াম বেরিয়ে মাছ দুর্বল হচ্ছে!`;
+    nat.textContent = `প্রকৃতি: এসিডিক (pH < 7)`; nat.setAttribute('fill', '#f87171');
+  } else if (n <= 8.0) {
+    bg.setAttribute('fill', '#0369a1');
+    fish.textContent = '🐟 🌿 🐠';
+    const tag = n === 7.0 ? 'নিরপেক্ষ' : (n > 7.0 ? 'মৃদু ক্ষারীয়' : 'মৃদু এসিডিক');
+    st.textContent = `pH = ${ph} (${tag}) — মাছের বৃদ্ধির জন্য আদর্শ!`;
+    nat.textContent = n === 7.0 ? 'প্রকৃতি: নিরপেক্ষ (pH = 7.0)' : (n > 7.0 ? 'প্রকৃতি: ক্ষারীয় (pH > 7)' : 'প্রকৃতি: এসিডিক (pH < 7)');
+    nat.setAttribute('fill', '#34d399');
+  } else {
+    bg.setAttribute('fill', '#312e81');
+    fish.textContent = '⚠️ 🐠 🥀';
+    st.textContent = `pH = ${ph} (অতিরিক্ত ক্ষারীয়!) — জলজ প্রাণীর ক্ষতি হচ্ছে!`;
+    nat.textContent = 'প্রকৃতি: তীব্র ক্ষারীয় (pH > 8)'; nat.setAttribute('fill', '#fbbf24');
+  }
+}
+phSl.addEventListener('input', e => updatePond(Number(e.target.value)));
+updatePond(70);
+
+document.getElementById('btnAnik').addEventListener('click', () => {
+  phSl.value = 75; updatePond(75); L.pop(); mApi.done('w1');
+});
+document.getElementById('btnTushar').addEventListener('click', () => {
+  phSl.value = 55; updatePond(55); L.pop(); mApi.done('w2');
+});
+document.getElementById('btnFixPond').addEventListener('click', () => {
+  phSl.value = 72; updatePond(72); L.good(); mApi.done('w3');
+});
+
+L.sort(document.getElementById('sortBox'), ['পানি ও স্থল উভয় জায়গায় জন্মে', 'প্রধানত পানিতে জন্মে'], [
+  ['কলমি', 0],
+  ['হেলেঞ্চা', 0],
+  ['কেশরদাম', 0],
+  ['শ্যাওলা', 1],
+  ['ক্ষুদিপানা ও টোপাপানা', 1],
+  ['সিংগাড়া ও হাইড্রিলা', 1]
+], 'l1-sort', 'জলজ ও উভচর উদ্ভিদগুলো নিখুঁতভাবে আলাদা করেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'কত ডিগ্রি সেলসিয়াস তাপমাত্রায় পানির ঘনত্ব সবচেয়ে বেশি (1000 kg/m³)?', ans: 4, unit: '°C', hint: '৪° সেলসিয়াস!' },
+  { q: 'পৃথিবীতে ব্যবহার উপযোগী মিঠা পানির পরিমাণ মোট পানির শতকরা কত ভাগ?', ans: 1, unit: '%', hint: 'মাত্র ১ ভাগ!' },
+  { q: 'বিশুদ্ধ ও নিরপেক্ষ পানির pH মান কত?', ans: 7, unit: '', hint: 'সাত!' }
+], 'solve', 'পানির সব মানদণ্ড নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'কোন উদ্ভিদটি পানিতে এবং স্থলে উভয় জায়গায় জন্মে?',
+    ['কলমি', 'শ্যাওলা', 'সিংগাড়া', 'ক্ষুদিপানা'],
+    'কলমি, হেলেঞ্চা ও কেশরদাম পানি ও মাটি—উভয় স্থানেই জন্মাতে পারে।',
+    'পৃষ্ঠা ৩৭ ও ৫৫-এর ১ নম্বর MCQ!'
+  ],
+  [
+    'অনিকের পুকুরের পানির pH ৭.৫ হলে পানিটির প্রকৃতি কোন ধরনের?',
+    ['ক্ষারীয়', 'এসিডিক', 'নিরপেক্ষ', 'লবণাক্ত'],
+    'pH ৭-এর বেশি হলে দ্রবণ বা পানি ক্ষারীয় হয়; ৭.৫ হলো মৃদু ক্ষারীয় যা মাছ চাষের জন্য ভালো।',
+    'pH > 7 হলে এসিডিক নাকি ক্ষারীয়?'
+  ],
+  [
+    'ইলিশ সামুদ্রিক মাছ হলেও ডিম ছাড়ার সময় মিঠা পানিতে আসে কেন?',
+    ['সমুদ্রের লবণ ইলিশের ডিম নষ্ট করে ফেলে', 'নদীতে অক্সিজেন নেই', 'সমুদ্রে তাপমাত্রা কম', 'নদীতে খাবার নেই'],
+    'সমুদ্রের পানির প্রচুর লবণ ইলিশের ডিম নষ্ট করে ফেলে—তাই প্রজননের সময় ইলিশ মিঠা পানির নদীতে আসে।',
+    'পৃষ্ঠা ৪০-এর লবণাক্ততা অংশ মনে করো!'
+  ],
+  [
+    'পানির সঠিক রাসায়নিক সংকেত ও বিশুদ্ধ পানির স্ফুটনাঙ্ক কত?',
+    ['H₂O এবং ৯৯.৯৮°C (~১০০°C)', 'CO₂ এবং ০°C', 'H₂O₂ এবং ৫০°C', 'NaCl এবং ১০০°C'],
+    'দুটি হাইড্রোজেন ও একটি অক্সিজেনে H₂O গঠিত এবং এর স্ফুটনাঙ্ক ৯৯.৯৮°C (প্রায় ১০০°C)।',
+    'পৃষ্ঠা ৩৫-এর গলনাঙ্ক ও স্ফুটনাঙ্ক!'
+  ]
+], 'quiz', 'পাঠ ১ ওয়াটার সায়েন্টিস্ট!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—উভধর্মী ধর্ম ও ইলিশের মিঠা পানিতে আসার কারণ বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! পানির ভৌত ও রাসায়নিক ধর্ম তোমার দারুণভাবে আয়ত্ত হয়েছে!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
