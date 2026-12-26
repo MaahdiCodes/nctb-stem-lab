@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>অধ্যায় ৩: হৃদযন্ত্রের যত কথা এবং অন্যান্য — বিজ্ঞান (৯ম-১০ম শ্রেণি)</title>
+<!--#common-->
+<style>
+  .hero { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 52%, #dc2626 100%); color: #fff; border-radius: 26px; padding: 28px 26px 26px; margin-bottom: 22px; box-shadow: 0 14px 36px rgba(220, 38, 38, .25); position: relative; overflow: hidden; }
+  .hero::after { content: '❤️'; position: absolute; right: 20px; bottom: -10px; font-size: 92px; opacity: .16; pointer-events: none; }
+  .crumb { display: inline-flex; gap: 8px; align-items: center; color: rgba(255,255,255,.88); font-size: 13.5px; text-decoration: none; font-weight: 700; margin-bottom: 10px; }
+  .crumb:hover { color: #fff; text-decoration: underline; }
+  .hero h1 { margin: 4px 0 8px; font-size: clamp(24px, 4vw, 34px); color: #fff; }
+  .hero p { margin: 0 0 16px; color: rgba(255,255,255,.93); max-width: 660px; font-size: 15.5px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .hero-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font: 700 15px 'Hind Siliguri', sans-serif; text-decoration: none; background: #fff; color: #7f1d1d; box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+  .hero-btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1.5px solid rgba(255,255,255,.45); box-shadow: none; }
+  .prog-card { background: #fff; border: 1.5px solid #fecaca; border-radius: 20px; padding: 16px 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .prog-bar { flex: 1 1 220px; height: 12px; background: #fee2e2; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #dc2626, #f87171); transition: width .4s ease; }
+  .path-grid { display: grid; gap: 14px; }
+  .lesson-card { display: flex; align-items: center; gap: 16px; padding: 16px 18px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 20px; text-decoration: none; color: inherit; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+  .lesson-card:hover { transform: translateY(-2px); border-color: #dc2626; box-shadow: 0 10px 24px rgba(220, 38, 38, .12); }
+  .lesson-card.done { border-color: #10b981; background: linear-gradient(135deg, #fff, #ecfdf5); }
+  .lc-num { width: 48px; height: 48px; border-radius: 16px; flex: 0 0 48px; display: grid; place-items: center; font: 700 20px 'Hind Siliguri', sans-serif; background: #fef2f2; color: #b91c1c; }
+  .lesson-card.done .lc-num { background: #10b981; color: #fff; }
+  .lc-body { flex: 1; }
+  .lc-title { font: 700 17px 'Hind Siliguri', sans-serif; color: var(--ink); margin-bottom: 3px; }
+  .lc-desc { font-size: 14px; color: var(--muted); }
+  .lc-meta { text-align: right; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #b91c1c; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <a class="crumb" href="../index.html">← বিজ্ঞান (৯ম-১০ম শ্রেণি)</a>
+    <h1>❤️ অধ্যায় ৩: হৃদযন্ত্রের যত কথা এবং অন্যান্য</h1>
+    <p>লোহিত-শ্বেত-অণুচক্রিকা ও রক্ত জমাট বাঁধা, লাইভ ABO ও Rh রক্তদান ল্যাব, স্পন্দনশীল হৃৎপিণ্ড ও রক্তচাপ (১২০/৮০), কোলেস্টেরল ও ডায়াবেটিস—সব ৫টি মেডিকেল ল্যাবে!</p>
+    <div class="hero-actions">
+      <a class="hero-btn" href="lesson-01-blood-cells-clotting.html">🚀 পাঠ ১ শুরু করো</a>
+      <a class="hero-btn ghost" href="lesson-05-practice.html#rapid">⚡ ৩-মিনিট বেসিক চেক</a>
+    </div>
+  </div>
+
+  <div class="prog-card">
+    <div>
+      <div style="font:700 15px 'Hind Siliguri',sans-serif;color:#7f1d1d">অধ্যায় ৩ অগ্রগতি</div>
+      <div id="progTxt" style="font-size:13.5px;color:var(--muted)">০ / ২৪ ★ অর্জিত (০ / ৫ পাঠ সম্পন্ন)</div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+
+  <div class="path-grid" id="pathGrid"></div>
+</main>
+
+<script>
+const ITEMS = [
+  { id: 'l1', num: '১', file: 'lesson-01-blood-cells-clotting.html', title: 'পাঠ ১: রক্তকণিকা (RBC, WBC, প্লেটলেট) ও রক্ত জমাট বাঁধা', desc: 'নিউক্লিয়াসবিহীন লোহিত কণিকা (১২০ দিন), ফ্যাগোসাইটোসিস, হেপারিন ও থ্রম্বোপ্লাস্টিন ক্যাসকেড ল্যাব।', stars: 5 },
+  { id: 'l2', num: '২', file: 'lesson-02-blood-groups-rh.html', title: 'পাঠ ২: রক্তের গ্রুপ (ABO), Rh ফ্যাক্টর ও নিরাপদ রক্তদান', desc: 'কার্ল ল্যান্ডস্টেইনার (১৯০০), সর্বজনীন দাতা O ও গ্রহীতা AB, Rh- মায়ের জটিলতা ও লাইভ রক্তদান ল্যাব।', stars: 5 },
+  { id: 'l3', num: '৩', file: 'lesson-03-heart-vessels-bp.html', title: 'পাঠ ৩: হৃৎপিণ্ড, রক্তনালী, পালস ও রক্তচাপ (BP) ল্যাব', desc: 'ধমনি-শিরা-কৈশিক জালিকা, পালমোনারি ধমনি, সিস্টোল-ডায়াস্টোল, পালস ও স্ফিগমোম্যানোমিটার (১২০/৮০)।', stars: 5 },
+  { id: 'l4', num: '৪', file: 'lesson-04-cholesterol-diabetes-heartcare.html', title: 'পাঠ ৪: কোলেস্টেরল, ডায়াবেটিস ও হৃদযন্ত্রের যত্ন', desc: 'HDL বনাম LDL (<১৫০ mg/dL), আর্টারিওস্ক্লেরোসিস, ইনসুলিন ও রক্তে শর্করা (৩.৯–৫.৬ mmol/L) ক্লিনিক।', stars: 5 },
+  { id: 'l5', num: '৫', file: 'lesson-05-practice.html', title: 'পাঠ ৫: অনুশীলনী ৩ ও বোর্ড প্রস্তুতি', desc: '⚡ ৩-মিনিট বেসিক চেক, বোর্ড ফাঁদ-শিকারি, সব ৪টি অফিশিয়াল MCQ, ২টি CQ, ৫টি সংক্ষিপ্ত প্রশ্ন ও ১২ ফ্ল্যাশকার্ড।', stars: 4 }
+];
+
+const prefix = window.CHAPTER_CONFIG.storagePrefix;
+let earned = 0, total = 24, doneCount = 0;
+const grid = document.getElementById('pathGrid');
+
+ITEMS.forEach(item => {
+  let got = 0;
+  try {
+    const raw = localStorage.getItem(prefix + item.id);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      got = Array.isArray(arr) ? arr.length : 0;
+    }
+  } catch (e) {}
+  if (got > item.stars) got = item.stars;
+  earned += got;
+  const isDone = got >= item.stars;
+  if (isDone) doneCount++;
+
+  const a = document.createElement('a');
+  a.className = 'lesson-card' + (isDone ? ' done' : '');
+  a.href = item.file;
+  a.innerHTML =
+    `<div class="lc-num">${isDone ? '✓' : item.num}</div>` +
+    `<div class="lc-body"><div class="lc-title">${isDone ? '✅ ' : ''}${item.title}</div><div class="lc-desc">${item.desc}</div></div>` +
+    `<div class="lc-meta">⭐ ${L.BN(got)} / ${L.BN(item.stars)}</div>`;
+  grid.appendChild(a);
+});
+
+document.getElementById('progTxt').textContent = `${L.BN(earned)} / ${L.BN(total)} ★ অর্জিত (${L.BN(doneCount)} / ${L.BN(ITEMS.length)} পাঠ সম্পন্ন)`;
+document.getElementById('progFill').style.width = Math.round((earned / total) * 100) + '%';
+</script>
+</body>
+</html>

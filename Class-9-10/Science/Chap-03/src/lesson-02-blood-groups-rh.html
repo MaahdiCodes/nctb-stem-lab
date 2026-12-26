@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: রক্তের গ্রুপ (ABO), Rh ফ্যাক্টর ও নিরাপদ রক্তদান — বিজ্ঞান অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7f1d1d; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7f1d1d; }
+  .bg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .bg-box { background: #f8fafc; border: 1.5px solid #fecaca; border-radius: 14px; padding: 12px; }
+  .g-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid #fca5a5; background: #fff; color: #7f1d1d; font: 700 14px 'Fredoka', sans-serif; cursor: pointer; margin: 3px; }
+  .g-btn.on, .g-btn.on:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fecaca; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7f1d1d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🩸 ABO রক্তের গ্রুপ, অ্যান্টিজেন-অ্যান্টিবডি ও Rh ফ্যাক্টর</h2>
+    <div class="coach">
+      <div class="coach-av">🏥</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> <strong>১৯০০ সালে ড. কার্ল ল্যান্ডস্টেইনার</strong> মানুষের লোহিত রক্তকোষে ২টি অ্যান্টিজেন (<code>A</code> ও <code>B</code>) ও সিরামে ২টি অ্যান্টিবডি আবিষ্কার করে রক্তকে ৪টি গ্রুপে ভাগ করেন: <strong>A, B, AB ও O</strong>! একই অ্যান্টিজেন ও তার প্রতিষেধক অ্যান্টিবডি একসাথে মিশলে <strong>অ্যান্টিবডি-অ্যান্টিজেন বিক্রিয়ায়</strong> রক্তকোষগুলো গুচ্ছবদ্ধ হয়ে মানুষের মৃত্যু হতে পারে!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">দুর্ঘটনায় আহত বন্ধুর রক্তের গ্রুপ না জেনেই আরান বলল, “আমি রক্ত দিতে পারব!” — বলো তো আরানের রক্তের গ্রুপ কোনটি?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">গ্রুপ A</button>
+        <button type="button" class="pred-btn" data-ok="0">গ্রুপ B</button>
+        <button type="button" class="pred-btn" data-ok="0">গ্রুপ AB</button>
+        <button type="button" class="pred-btn" data-ok="1">গ্রুপ O (সর্বজনীন দাতা!)</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+
+    <p><strong>কেন <code>O</code> সর্বজনীন দাতা ও <code>AB</code> সর্বজনীন গ্রহীতা (পৃষ্ঠা ৬৭)?</strong> <strong>গ্রুপ O</strong>-এর লোহিত কোষে A বা B কোনো অ্যান্টিজেনই নেই—তাই অন্য কোনো গ্রুপের অ্যান্টিবডি একে আক্রমণ করতে পারে না (সবাইকে রক্ত দিতে পারে = <strong>সর্বজনীন দাতা</strong>)! আর <strong>গ্রুপ AB</strong>-এর সিরামে কোনো অ্যান্টিবডিই নেই—তাই যেকোনো গ্রুপের রক্ত নিতে পারে (<strong>ইউনিভার্সাল গ্রহীতা</strong>)! আর লোহিত কোষে <strong>রেসাস (Rh) অ্যান্টিজেন</strong> থাকলে <strong>পজিটিভ (+)</strong> এবং না থাকলে <strong>নেগেটিভ (−)</strong> চিহ্ন ব্যবহৃত হয়!</p>
+  </section>
+
+  <section>
+    <h2>🧪 লাইভ ABO ও Rh রক্তদান সামঞ্জস্যতা (Cross-Matching) ল্যাব</h2>
+    <p>বাম পাশে <strong>দাতা (Donor)</strong> এবং ডান পাশে <strong>গ্রহীতা (Recipient)</strong>-এর রক্তের গ্রুপ বাছাই করো—সঙ্গে সঙ্গে দেখো রক্তদান নিরাপদ নাকি অ্যান্টিজেন-অ্যান্টিবডি বিক্রিয়ায় গুচ্ছবদ্ধ হবে!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="aboSvg" viewBox="0 0 680 205" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="205" rx="16" fill="#0f172a"/>
+        <!-- Donor -->
+        <rect x="28" y="28" width="160" height="114" rx="14" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+        <text x="108" y="54" fill="#fecaca" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">দাতা (Donor)</text>
+        <text id="svgDon" x="108" y="98" fill="#fde047" font-size="32" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">O-</text>
+        <text id="svgDonAg" x="108" y="126" fill="#fca5a5" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">অ্যান্টিজেন: নেই</text>
+
+        <!-- Arrow & Status -->
+        <line x1="188" y1="85" x2="492" y2="85" stroke="#34d399" id="transLine" stroke-width="4" stroke-dasharray="8 5"/>
+        <circle id="resCircle" cx="340" cy="85" r="30" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+        <text id="resEmo" x="340" y="95" font-size="26" text-anchor="middle">✅</text>
+
+        <!-- Recipient -->
+        <rect x="492" y="28" width="160" height="114" rx="14" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+        <text x="572" y="54" fill="#bae6fd" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">গ্রহীতা (Recipient)</text>
+        <text id="svgRec" x="572" y="98" fill="#fff" font-size="32" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">AB+</text>
+        <text id="svgRecAb" x="572" y="126" fill="#93c5fd" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">অ্যান্টিবডি: নেই</text>
+
+        <text id="aboMsg" x="340" y="178" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">✅ নিরাপদ রক্তদান! O- সর্বজনীন দাতা এবং AB+ সর্বজনীন গ্রহীতা!</text>
+      </svg>
+    </div>
+
+    <div class="bg-grid">
+      <div class="bg-box">
+        <div style="font:700 14px 'Hind Siliguri',sans-serif;color:#7f1d1d">🩸 দাতার গ্রুপ (Donor) বাছো:</div>
+        <div id="donBtns"></div>
+      </div>
+      <div class="bg-box">
+        <div style="font:700 14px 'Hind Siliguri',sans-serif;color:#1e3a8a">🏥 গ্রহীতার গ্রুপ (Recipient) বাছো:</div>
+        <div id="recBtns"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: রক্তের গ্রুপ ও অ্যান্টিজেন-অ্যান্টিবডি মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 Rh জটিলতা, নিরাপদ রক্তদান ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 রক্তদানের আগে ৩টি বাধ্যতামূলক পরীক্ষা (MCQ #4): (১) <strong>ক্রস ম্যাচিং (Cross-Matching)</strong>, (২) <strong>এইডস (HIV) ও হেপাটাইটিস পরীক্ষা</strong>, এবং (৩) <strong>ABO গ্রুপিং ও Rh টাইপিং</strong>! · আবিষ্কারক: <strong>ড. কার্ল ল্যান্ডস্টেইনার (১৯০০)</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">👶 মা Rh− এবং বাবা Rh+ হলে পরবর্তী সন্তানে কী জটিলতা হতে পারে? (চাপো)</div>
+        <div class="flip-a">প্রথম Rh+ শিশুর জন্মের সময় মায়ের রক্তে Rh+ বিরোধী অ্যান্টিবডি তৈরি হয়—ফলে পরবর্তীতে আবার Rh+ শিশু গর্ভে এলে সেই অ্যান্টিবডি শিশুটির লোহিত রক্তকোষ আক্রমণ করতে পারে (ডাক্তারি ইনজেকশনে এটি প্রতিরোধযোগ্য!)।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">➕➖ রক্তের গ্রুপের পাশে [+] বা [−] চিহ্ন কেন দেওয়া হয়? (চাপো)</div>
+        <div class="flip-a">লোহিত রক্তকোষে রেসাস ফ্যাক্টর (Rh অ্যান্টিজেন) উপস্থিত থাকলে <strong>[+] (Rh পজিটিভ)</strong> এবং অনুপস্থিত থাকলে <strong>[−] (Rh নেগেটিভ)</strong> চিহ্ন ব্যবহার করা হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">⚔️ ‘অ্যান্টিবডি-অ্যান্টিজেন বিক্রিয়া’ কী? (চাপো)</div>
+        <div class="flip-a">কোনো অ্যান্টিজেন ও তার প্রতিরোধী অ্যান্টিবডি একই রক্তরসে মিলিত হলে অ্যান্টিবডি অ্যান্টিজেনকে আক্রমণ করে—এই বিক্রিয়ায় রক্তকোষগুলো গুচ্ছবদ্ধ (জমাট) হয়ে যায়!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🧬</div>
+      <div class="coach-txt">
+        <strong>সহজ ছক মনে রেখো:</strong> গ্রুপ <strong>A</strong> → অ্যান্টিজেন A, অ্যান্টিবডি B · গ্রুপ <strong>B</strong> → অ্যান্টিজেন B, অ্যান্টিবডি A · গ্রুপ <strong>AB</strong> → অ্যান্টিজেন A ও B, অ্যান্টিবডি <strong>নেই</strong> · গ্রুপ <strong>O</strong> → অ্যান্টিজেন <strong>নেই</strong>, অ্যান্টিবডি A ও B!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — Anti-D ইনজেকশন ও আধুনিক ব্লাড ব্যাংকিং</summary>
+      <div class="bridge-body">
+        <p>আজকাল Rh− মা ও Rh+ বাবার ক্ষেত্রে প্রথম সন্তানের জন্মের ৭২ ঘণ্টার মধ্যে মাকে <strong>Anti-D Immunoglobulin</strong> ইনজেকশন দেওয়া হয়, যাতে মায়ের শরীরে Rh-বিরোধী অ্যান্টিবডি তৈরি না হয় এবং পরবর্তী সব সন্তান সম্পূর্ণ সুস্থ থাকে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">কোন গ্রুপকে সর্বজনীন দাতা ও কোন গ্রুপকে ইউনিভার্সাল গ্রহীতা বলা হয়—এবং কেন? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: রক্তের গ্রুপ (ABO), Rh ফ্যাক্টর ও নিরাপদ রক্তদান',
+  tag: 'অধ্যায় ৩ · পাঠ ২',
+  color: '#dc2626',
+  maxStars: 5,
+  next: { href: 'lesson-03-heart-vessels-bp.html', label: 'পাঠ ৩: হৃৎপিণ্ড, পালস ও রক্তচাপ →' }
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! গ্রুপ O-তে কোনো A/B অ্যান্টিজেন না থাকায় সবাইকে রক্ত দিতে পারে (সর্বজনীন দাতা)!'
+      : '💡 সঠিক উত্তর গ্রুপ O! কারণ O গ্রুপের লোহিত কোষে কোনো A বা B অ্যান্টিজেন নেই।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+let don = 'O-', rec = 'AB+';
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'g1', text: 'দাতা A+ থেকে গ্রহীতা B+ দিয়ে দেখো কেন বিপজ্জনক (গুচ্ছবদ্ধ) হয়!' },
+  { id: 'g2', text: 'যেকোনো পজিটিভ (+) দাতা থেকে নেগেটিভ (−) গ্রহীতায় Rh ঝুঁকি দেখো' },
+  { id: 'g3', text: 'নিরাপদ রক্তদান হিসেবে O- → যেকোনো গ্রুপ অথবা যেকোনো গ্রুপ → AB+ যাচাই করো' }
+], 'l2-mission', 'ABO ও Rh রক্তদান সামঞ্জস্যতা ল্যাব জয় করেছ!');
+
+function parseG(g) {
+  const rh = g.endsWith('+');
+  const abo = g.slice(0, -1);
+  return { abo, rh };
+}
+function canDonate(d, r) {
+  const dp = parseG(d), rp = parseG(r);
+  const aboOk = (dp.abo === 'O') || (rp.abo === 'AB') || (dp.abo === rp.abo);
+  const rhOk = !dp.rh || rp.rh;
+  return { ok: aboOk && rhOk, aboOk, rhOk };
+}
+
+function renderAbo(userClick) {
+  document.getElementById('svgDon').textContent = don;
+  document.getElementById('svgRec').textContent = rec;
+  const dp = parseG(don), rp = parseG(rec);
+  document.getElementById('svgDonAg').textContent = 'অ্যান্টিজেন: ' + (dp.abo === 'O' ? 'নেই' : dp.abo) + (dp.rh ? ', Rh+' : '');
+  document.getElementById('svgRecAb').textContent = 'অ্যান্টিবডি: ' + (rp.abo === 'AB' ? 'নেই' : rp.abo === 'O' ? 'A ও B' : rp.abo === 'A' ? 'B' : 'A');
+
+  const res = canDonate(don, rec);
+  const ln = document.getElementById('transLine');
+  const rc = document.getElementById('resCircle');
+  const em = document.getElementById('resEmo');
+  const msg = document.getElementById('aboMsg');
+  if (res.ok) {
+    ln.setAttribute('stroke', '#34d399'); rc.setAttribute('fill', '#064e3b'); rc.setAttribute('stroke', '#34d399');
+    em.textContent = '✅';
+    msg.textContent = `✅ নিরাপদ রক্তদান! ${don} গ্রুপের রক্ত ${rec} গ্রহীতাকে দেওয়া যাবে!`;
+    msg.setAttribute('fill', '#34d399');
+    if (userClick && (don === 'O-' || rec === 'AB+')) mApi.done('g3');
+  } else {
+    ln.setAttribute('stroke', '#ef4444'); rc.setAttribute('fill', '#7f1d1d'); rc.setAttribute('stroke', '#ef4444');
+    em.textContent = '❌';
+    msg.textContent = !res.aboOk
+      ? `🚨 বিপজ্জনক! ${don} → ${rec} দিলে অ্যান্টিবডি-অ্যান্টিজেন বিক্রিয়ায় রক্ত গুচ্ছবদ্ধ হবে!`
+      : `🚨 Rh অসামঞ্জস্যতা! Rh+ (${don}) রক্ত Rh− (${rec}) গ্রহীতাকে দেওয়া যাবে না!`;
+    msg.setAttribute('fill', '#f87171');
+    if (userClick && !res.aboOk) mApi.done('g1');
+    if (userClick && !res.rhOk) mApi.done('g2');
+  }
+}
+
+const donBtns = document.getElementById('donBtns'), recBtns = document.getElementById('recBtns');
+GROUPS.forEach(g => {
+  const b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'g-btn' + (g === don ? ' on' : ''); b1.textContent = g;
+  b1.addEventListener('click', () => { don = g; donBtns.querySelectorAll('.g-btn').forEach(x => x.classList.toggle('on', x.textContent === g)); renderAbo(true); L.pop(); });
+  donBtns.appendChild(b1);
+
+  const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'g-btn' + (g === rec ? ' on' : ''); b2.textContent = g;
+  b2.addEventListener('click', () => { rec = g; recBtns.querySelectorAll('.g-btn').forEach(x => x.classList.toggle('on', x.textContent === g)); renderAbo(true); L.pop(); });
+  recBtns.appendChild(b2);
+});
+renderAbo(false);
+
+L.match(document.getElementById('matchBox'), [
+  ['রক্তের গ্রুপ O', 'কোনো A/B অ্যান্টিজেন নেই — সর্বজনীন দাতা'],
+  ['রক্তের গ্রুপ AB', 'কোনো A/B অ্যান্টিবডি নেই — ইউনিভার্সাল গ্রহীতা'],
+  ['রক্তের গ্রুপ A', 'অ্যান্টিজেন A এবং সিরামে B-এর অ্যান্টিবডি'],
+  ['রক্তের গ্রুপ B', 'অ্যান্টিজেন B এবং সিরামে A-এর অ্যান্টিবডি'],
+  ['Rh+ ও Rh− চিহ্ন', 'লোহিত কোষে রেসাস অ্যান্টিজেনের উপস্থিতি বা অনুপস্থিতি']
+], 'l2-match', 'ABO ও Rh গ্রুপের সব তথ্য নিখুঁতভাবে মিলিয়েছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ড. কার্ল ল্যান্ডস্টেইনার কত সালে মানুষের ABO রক্তের গ্রুপ আবিষ্কার করেন?', ans: 1900, unit: 'সালে', hint: 'বিংশ শতাব্দীর ঠিক শুরুর বছর—১৯০০!' },
+  { q: 'কোন গ্রুপের রক্তকে ‘ইউনিভার্সাল গ্রহীতা’ (সবার রক্ত নিতে পারে) বলা হয়?', ans: 'AB', accept: ['AB', 'ab', 'AB+'], hint: 'A এবং B দুটোই আছে!' }
+], 'solve', 'রক্তের গ্রুপের তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'কোন গ্রুপের রক্তে A কিংবা B কোনো অ্যান্টিবডিই থাকে না বলে একে ইউনিভার্সাল গ্রহীতা বলা হয়?',
+    ['AB গ্রুপ', 'O গ্রুপ', 'A গ্রুপ', 'B গ্রুপ'],
+    'AB গ্রুপের সিরামে কোনো অ্যান্টিবডি না থাকায় এটি সব গ্রুপের রক্ত নিতে পারে (ইউনিভার্সাল গ্রহীতা)।',
+    'সবার রক্ত নিতে পারে কোন গ্রুপ?'
+  ],
+  [
+    'কোন গ্রুপের লোহিত কোষে A বা B কোনো অ্যান্টিজেন না থাকায় একে সর্বজনীন দাতা বলা হয়?',
+    ['O গ্রুপ', 'AB গ্রুপ', 'A গ্রুপ', 'B গ্রুপ'],
+    'O গ্রুপে কোনো A/B অ্যান্টিজেন নেই, তাই সবাইকে রক্ত দিতে পারে।',
+    'অনুশীলনী ৩-এর ৩ নম্বর MCQ (আরান)!'
+  ],
+  [
+    'অন্যকে রক্ত দেওয়ার পূর্বে অবশ্যই কোন পরীক্ষাগুলো করতে হয়?',
+    ['ক্রস ম্যাচিং, এইডস ও হেপাটাইটিস পরীক্ষা এবং ABO ও Rh টাইপিং সবগুলোই', 'শুধু রক্তচাপ মাপা', 'শুধু ওজন মাপা', 'শুধু তাপমাত্রা মাপা'],
+    'নিরাপদ রক্তদানের জন্য ক্রস ম্যাচিং, এইডস-হেপাটাইটিস স্ক্রিনিং এবং ABO-Rh টাইপিং তিনটিই অপরিহার্য।',
+    'অনুশীলনী ৩-এর ৪ নম্বর MCQ!'
+  ],
+  [
+    'বাবা Rh+ এবং মা Rh− হলে কোন ক্ষেত্রে গর্ভস্থ শিশুর জটিলতা হতে পারে?',
+    ['পরবর্তী Rh+ গর্ভস্থ শিশুর ক্ষেত্রে', 'বাবা-মা উভয়ে Rh− হলে', 'মা Rh+ ও বাবা Rh− হলে', 'সবসময়ই কোনো সমস্যা হয় না'],
+    'প্রথম Rh+ শিশুর পর Rh− মায়ের রক্তে Rh+ বিরোধী অ্যান্টিবডি তৈরি হয়, যা পরবর্তী Rh+ শিশুকে আক্রমণ করতে পারে।',
+    'পৃষ্ঠা ৭০-এর চিত্র ৩.০৭ মনে করো!'
+  ]
+], 'quiz', 'পাঠ ২ ব্লাড-ব্যাংক স্পেশালিস্ট!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—সর্বজনীন দাতা O ও গ্রহীতা AB কেন তা ব্যাখ্যা করো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 চমৎকার ব্যাখ্যা! অ্যান্টিজেন ও অ্যান্টিবডির সম্পর্ক এখন তোমার পরিষ্কার!';
+  L.win('l2-teach', 'পাঠ ২ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: হৃৎপিণ্ড, রক্তনালী, পালস ও রক্তচাপ (BP) ল্যাব — বিজ্ঞান অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7f1d1d; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7f1d1d; }
+  .bp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+  .bp-card { background: #f8fafc; border: 1.5px solid #fecaca; border-radius: 14px; padding: 12px; }
+  .h-btn { padding: 8px 13px; border-radius: 11px; border: 1.5px solid #fca5a5; background: #fff; color: #7f1d1d; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; margin: 3px; }
+  .h-btn.on, .h-btn.on:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fecaca; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7f1d1d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>❤️ হৃৎপিণ্ড, রক্তনালী, পালস ও রক্তচাপ</h2>
+    <div class="coach">
+      <div class="coach-av">💓</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> মানবদেহের রক্ত সংবহনতন্ত্রের প্রধান পাম্প হলো ৪-প্রকোষ্ঠবিশিষ্ট <strong>হৃৎপিণ্ড</strong> (ডান ও বাম অলিন্দ + ডান ও বাম নিলয়)। হৃৎপিণ্ডের স্বতঃস্ফূর্ত সংকোচনকে বলে <strong>সিস্টোল (Systole)</strong> এবং প্রসারণকে বলে <strong>ডায়াস্টোল (Diastole)</strong>! আর হৃদস্পন্দনের প্রথম অপেক্ষাকৃত দীর্ঘ ও জোরালো শব্দটিকে বলে <strong>লাব (Lub)</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0"><strong>পালমোনারি ধমনির (Pulmonary Artery)</strong> মাধ্যমে রক্ত কোন দিক থেকে কোন দিকে প্রবাহিত হয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">হৃৎপিণ্ড থেকে দেহের বিভিন্ন অঙ্গে</button>
+        <button type="button" class="pred-btn" data-ok="1">হৃৎপিণ্ড থেকে ফুসফুসে</button>
+        <button type="button" class="pred-btn" data-ok="0">ফুসফুস থেকে হৃৎপিণ্ডে</button>
+        <button type="button" class="pred-btn" data-ok="0">দেহের বিভিন্ন অঙ্গ থেকে হৃৎপিণ্ডে</button>
+      </div>
+      <div class="pred-res" id="predRes3"></div>
+    </div>
+
+    <p><strong>৩ ধরনের রক্তনালী (পৃষ্ঠা ৭৪):</strong> (১) <strong>ধমনি (Artery):</strong> প্রাচীর পুরু ও ৩ স্তরবিশিষ্ট, গহ্বর সরু, হৃৎপিণ্ড থেকে উচ্চচাপে ও দ্রুত বেগে রক্ত দূরে নিয়ে যায় (পালমোনারি ধমনি হৃৎপিণ্ড থেকে CO₂-যুক্ত রক্ত ফুসফুসে নেয়); (২) <strong>শিরা (Vein):</strong> প্রাচীর পাতলা, গহ্বর বড়, কপাটিকা থাকায় রক্ত ধীরে ধীরে একমুখে হৃৎপিণ্ডে ফেরে; (৩) <strong>কৈশিক জালিকা (Capillary):</strong> মাত্র ১-স্তরবিশিষ্ট এন্ডোথেলিয়ামে গঠিত, যেখানে ব্যাপন প্রক্রিয়ায় O₂, CO₂ ও পুষ্টি বিনিময় হয়!</p>
+  </section>
+
+  <section>
+    <h2>🩺 স্পন্দনশীল হৃৎপিণ্ড ও স্ফিগমোম্যানোমিটার (BP) ল্যাব</h2>
+    <p>উপরে হৃৎপিণ্ডের <strong>সিস্টোল/ডায়াস্টোল পাম্প</strong> চালিয়ে রক্তপ্রবাহ দেখো, আর নিচে <strong>সিস্টোলিক ও ডায়াস্টোলিক চাপ স্লাইডার</strong> বদলে আদর্শ রক্তচাপ (১২০/৮০) বনাম উচ্চ রক্তচাপ (≥১৪০/৯০) যাচাই করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="htSvg" viewBox="0 0 680 215" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="215" rx="16" fill="#0f172a"/>
+        <!-- Heart Pump -->
+        <rect x="22" y="22" width="300" height="170" rx="14" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+        <text x="172" y="46" fill="#fecaca" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">❤️ হৃৎপিণ্ড ও পালমোনারি সংবহন</text>
+        <g id="heartG">
+          <text x="115" y="122" font-size="52" text-anchor="middle">❤️</text>
+        </g>
+        <text x="248" y="114" font-size="36" text-anchor="middle">🫁</text>
+        <line x1="150" y1="95" x2="215" y2="95" stroke="#38bdf8" stroke-width="3"/>
+        <text x="182" y="84" fill="#7dd3fc" font-size="10.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">পালমোনারি ধমনি →</text>
+        <line x1="215" y1="126" x2="150" y2="126" stroke="#ef4444" stroke-width="3"/>
+        <text x="182" y="144" fill="#fca5a5" font-size="10.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">← পালমোনারি শিরা</text>
+        <text id="htPhase" x="172" y="176" fill="#fde047" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">অবস্থা: ডায়াস্টোল (প্রসারণ)</text>
+
+        <!-- Sphygmomanometer Panel -->
+        <rect x="342" y="22" width="316" height="170" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="500" y="46" fill="#bae6fd" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🩺 স্ফিগমোম্যানোমিটার (রক্তচাপ)</text>
+        <text id="bpRead" x="500" y="102" fill="#4ade80" font-size="32" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">120 / 80</text>
+        <text x="500" y="124" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="Fredoka, sans-serif">mm Hg (সিস্টোলিক / ডায়াস্টোলিক)</text>
+        <text id="bpCat" x="500" y="158" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">✅ আদর্শ স্বাভাবিক রক্তচাপ!</text>
+        <text x="500" y="180" fill="#cbd5e1" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">স্বাভাবিক পালস: ৬০–১০০/মি · জ্বরে +১০/°F</text>
+      </svg>
+    </div>
+
+    <div class="bp-grid">
+      <div class="bp-card">
+        <div style="font:700 14px 'Hind Siliguri',sans-serif;color:#7f1d1d">💓 হৃৎপিণ্ড পাম্প কন্ট্রোল</div>
+        <button type="button" class="h-btn" id="btnSys">❤️ সিস্টোল (সংকোচন — লাব!)</button>
+        <button type="button" class="h-btn" id="btnDia">🫧 ডায়াস্টোল (প্রসারণ)</button>
+      </div>
+      <div class="bp-card">
+        <label style="font:700 13px 'Hind Siliguri',sans-serif;color:#7f1d1d">সিস্টোলিক চাপ: <span id="sLbl">১২০</span> mmHg
+          <input id="sSl" type="range" min="90" max="175" value="120" style="width:100%">
+        </label>
+        <label style="font:700 13px 'Hind Siliguri',sans-serif;color:#7f1d1d">ডায়াস্টোলিক চাপ: <span id="dLbl">৮০</span> mmHg
+          <input id="dSl" type="range" min="50" max="115" value="80" style="width:100%">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: রক্তসংবহন ও রক্তচাপের পরিভাষা মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পালস ও রক্তচাপের শর্টকাট + ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 পরীক্ষায় কমন সংখ্যাগুলো: <strong>আদর্শ রক্তচাপ</strong> = <strong>১২০/৮০ mmHg</strong> (সিস্টোলিক ১১০–১৪০, ডায়াস্টোলিক ৬০–৯০) · <strong>উচ্চ রক্তচাপ (হাইপারটেনশন)</strong> = সবসময় <strong>≥ ১৪০ / ≥ ৯০ mmHg</strong> · <strong>রক্তচাপ মাপার যন্ত্র</strong> = <strong>স্ফিগমোম্যানোমিটার</strong> · <strong>স্বাভাবিক পালস</strong> = <strong>৬০–১০০ বার/মিনিট</strong> (শিশুদের ১০০–১৪০; প্রতি ১°F জ্বরে +১০ বাড়ে)!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔊 ‘লাব (Lub)’ কাকে বলে? (চাপো)</div>
+        <div class="flip-a">নিলয়ের সিস্টোল (সংকোচন) শুরু হলে অলিন্দ-নিলয়ের মধ্যবর্তী কপাটিকা বন্ধ হওয়ার সময় যে প্রথম, দীর্ঘ ও জোরালো হৃদস্পন্দন শব্দ সৃষ্টি হয় তাকে <strong>লাব (Lub)</strong> বলে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🚀 কোন প্রকার রক্তনালীতে রক্ত বেশি বেগে প্রবাহিত হয় এবং কেন? (চাপো)</div>
+        <div class="flip-a"><strong>ধমনিতে (Artery)!</strong> কারণ ধমনি সরাসরি হৃৎপিণ্ড থেকে পাম্প করা রক্ত বহন করে, এর প্রাচীর পুরু-স্থিতিস্থাপক এবং ভেতরের গহ্বর শিরার চেয়ে সরু!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📈 ‘সিস্টোলিক রক্তচাপ’ কী? (চাপো)</div>
+        <div class="flip-a">হৃৎপিণ্ডের নিলয়ের সংকোচন (সিস্টোল) অবস্থায় ধমনির প্রাচীরে রক্তের যে সর্বোচ্চ চাপ থাকে তাকে <strong>সিস্টোলিক রক্তচাপ</strong> বলে (স্বাভাবিক ১১০–১৪০ mmHg)।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚠️</div>
+      <div class="coach-txt">
+        <strong>পালস সতর্কতা (পৃষ্ঠা ৭৮):</strong> বিশ্রামরত প্রাপ্তবয়স্কের পালস রেট প্রতি মিনিটে ১০০-এর বেশি হলে জ্বর, শক বা থাইরয়েড অতিসক্রিয়তা হতে পারে; আর ৬০-এর কম হলে হার্ট ব্লক বা জন্ডিসের লক্ষণ হতে পারে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ECG (Electrocardiogram) ও সাইনোঅ্যাট্রিয়াল (SA) নোড</summary>
+      <div class="bridge-body">
+        <p>হৃৎপিণ্ডের ডান অলিন্দের প্রাচীরে থাকে প্রাকৃতিক পেসমেকার <strong>SA Node</strong>, যা বৈদ্যুতিক সংকেত তৈরি করে মিনিটে গড়ে ৭২ বার হৃৎপিণ্ডকে ছন্দে স্পন্দিত করে। হাসপাতালে <strong>ECG</strong> মেশিন এই বৈদ্যুতিক তরঙ্গই গ্রাফে এঁকে হার্টের সুস্থতা যাচাই করে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ধমনি ও শিরার মূল পার্থক্য কী, এবং সিস্টোলিক ও ডায়াস্টোলিক রক্তচাপ বলতে কী বোঝায়? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পাঠ ৩: হৃৎপিণ্ড, রক্তনালী, পালস ও রক্তচাপ (BP) ল্যাব',
+  tag: 'অধ্যায় ৩ · পাঠ ৩',
+  color: '#dc2626',
+  maxStars: 5,
+  next: { href: 'lesson-04-cholesterol-diabetes-heartcare.html', label: 'পাঠ ৪: কোলেস্টেরল ও ডায়াবেটিস →' }
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes3').textContent = ok
+      ? '🎯 একদম ঠিক! পালমোনারি ধমনি হৃৎপিণ্ড (ডান নিলয়) থেকে কার্বন ডাইঅক্সাইডযুক্ত রক্ত ফুসফুসে নিয়ে যায়!'
+      : '💡 সঠিক উত্তর হৃৎপিণ্ড থেকে ফুসফুসে! মনে রাখো: ধমনি মানেই হৃৎপিণ্ড থেকে বেরিয়ে যাওয়া (পালমোনারি = ফুসফুস)!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+let didSys = false, didDia = false;
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'h1', text: 'হৃৎপিণ্ডে সিস্টোল (সংকোচন) ও ডায়াস্টোল (প্রসারণ) দুটোই চালিয়ে দেখো' },
+  { id: 'h2', text: 'স্লাইডার বাড়িয়ে উচ্চ রক্তচাপ / হাইপারটেনশন (≥ ১৪০/৯০) পরীক্ষা করো' },
+  { id: 'h3', text: 'স্লাইডার নামিয়ে নিম্ন রক্তচাপ (< ১১০/৬০) অথবা আদর্শ রক্তচাপ (১২০/৮০) যাচাই করো' }
+], 'l3-mission', 'হৃৎপিণ্ড ও রক্তচাপ ল্যাব সম্পন্ন!');
+
+document.getElementById('btnSys').addEventListener('click', () => {
+  didSys = true;
+  document.getElementById('btnSys').classList.add('on');
+  document.getElementById('btnDia').classList.remove('on');
+  document.getElementById('htPhase').textContent = '❤️ সিস্টোল (সংকোচন — লাব!): রক্ত ধমনিতে পাম্প হচ্ছে!';
+  const hg = document.getElementById('heartG');
+  if (typeof M !== 'undefined' && M.pulse) M.pulse(hg, 1.2);
+  L.pop();
+  if (didSys && didDia) mApi.done('h1');
+});
+document.getElementById('btnDia').addEventListener('click', () => {
+  didDia = true;
+  document.getElementById('btnDia').classList.add('on');
+  document.getElementById('btnSys').classList.remove('on');
+  document.getElementById('htPhase').textContent = '🫧 ডায়াস্টোল (প্রসারণ): হৃৎপিণ্ড রক্তে পূর্ণ হচ্ছে!';
+  L.pop();
+  if (didSys && didDia) mApi.done('h1');
+});
+
+const sSl = document.getElementById('sSl'), dSl = document.getElementById('dSl');
+function updateBp() {
+  const s = Number(sSl.value), d = Number(dSl.value);
+  document.getElementById('sLbl').textContent = L.BN(s);
+  document.getElementById('dLbl').textContent = L.BN(d);
+  document.getElementById('bpRead').textContent = `${s} / ${d}`;
+  const cat = document.getElementById('bpCat');
+  if (s >= 140 || d >= 90) {
+    document.getElementById('bpRead').setAttribute('fill', '#ef4444');
+    cat.textContent = '🚨 উচ্চ রক্তচাপ (হাইপারটেনশন ≥ ১৪০/৯০)!';
+    cat.setAttribute('fill', '#f87171');
+    mApi.done('h2');
+  } else if (s < 110 || d < 60) {
+    document.getElementById('bpRead').setAttribute('fill', '#38bdf8');
+    cat.textContent = '⚠️ নিম্ন রক্তচাপ (হাইপোটেনশন)!';
+    cat.setAttribute('fill', '#7dd3fc');
+    mApi.done('h3');
+  } else {
+    document.getElementById('bpRead').setAttribute('fill', '#4ade80');
+    cat.textContent = '✅ সুস্থ ও স্বাভাবিক রক্তচাপ!';
+    cat.setAttribute('fill', '#34d399');
+  }
+}
+[sSl, dSl].forEach(x => x.addEventListener('input', updateBp));
+
+L.match(document.getElementById('matchBox'), [
+  ['পালমোনারি ধমনি', 'হৃৎপিণ্ড থেকে ফুসফুসে রক্ত প্রবাহিত করে'],
+  ['কৈশিক জালিকা', '১-স্তরের এন্ডোথেলিয়ামে O₂, CO₂ ও পুষ্টি বিনিময়'],
+  ['সিস্টোল ও ডায়াস্টোল', 'হৃৎপিণ্ডের স্বতঃস্ফূর্ত সংকোচন ও প্রসারণ'],
+  ['স্ফিগমোম্যানোমিটার', 'মানবদেহের রক্তচাপ পরিমাপক যন্ত্র'],
+  ['১২০/৮০ mm Hg', 'সুস্থ প্রাপ্তবয়স্ক মানুষের আদর্শ রক্তচাপ']
+], 'l3-match', 'হৃৎপিণ্ড, রক্তনালী ও রক্তচাপের সব পরিভাষা নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'সুস্থ প্রাপ্তবয়স্ক মানুষের আদর্শ সিস্টোলিক রক্তচাপ সাধারণত কত mmHg ধরা হয়? (যেমন ১২০/৮০-এর ওপরের সংখ্যা)', ans: 120, unit: 'mmHg', hint: '১২০/৮০!' },
+  { q: 'শরীরে প্রতি ১° ফারেনহাইট তাপমাত্রা (জ্বর) বাড়লে পালসের গতি প্রতি মিনিটে কত বার করে বাড়ে?', ans: 10, unit: 'বার/মিনিট', hint: 'পৃষ্ঠা ৭৮: প্রতি ১°F বৃদ্ধিতে ১০ বার!' }
+], 'solve', 'পালস ও রক্তচাপের মানগুলো নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'পালমোনারি ধমনির মাধ্যমে রক্ত প্রবাহের দিক কোনটি?',
+    ['হৃৎপিণ্ড থেকে ফুসফুসে', 'ফুসফুস থেকে হৃৎপিণ্ডে', 'হৃৎপিণ্ড থেকে দেহের বিভিন্ন অঙ্গে', 'দেহের বিভিন্ন অঙ্গ থেকে হৃৎপিণ্ডে'],
+    'পালমোনারি ধমনি হৃৎপিণ্ডের ডান নিলয় থেকে রক্ত ফুসফুসে নিয়ে যায়।',
+    'অনুশীলনী ৩-এর ২ নম্বর MCQ!'
+  ],
+  [
+    'মানবদেহের রক্তচাপ নির্ণয় করার যন্ত্রের নাম কী?',
+    ['স্ফিগমোম্যানোমিটার', 'থার্মোমিটার', 'ব্যারোমিটার', 'অ্যামিটার'],
+    'স্ফিগমোম্যানোমিটার নামক যন্ত্রের সাহায্যে সিস্টোলিক ও ডায়াস্টোলিক রক্তচাপ মাপা হয়।',
+    'পৃষ্ঠা ৭৮-এর ৩.৪ অনুচ্ছেদ!'
+  ],
+  [
+    'কোনো ব্যক্তির রক্তচাপ সব সময় কত বা তার বেশি থাকলে তাকে উচ্চ রক্তচাপ (হাইপারটেনশন) বলে?',
+    ['সিস্টোলিক ≥ ১৪০ এবং ডায়াস্টোলিক ≥ ৯০ mmHg', '১০০/৬০ mmHg', '১১০/৭০ mmHg', '১২০/৮০ mmHg'],
+    'সিস্টোলিক চাপ সব সময় ১৪০ mmHg বা বেশি এবং ডায়াস্টোলিক ৯০ mmHg বা বেশি হলে তা উচ্চ রক্তচাপ।',
+    'পৃষ্ঠা ৭৮-এর শেষ প্যারা!'
+  ],
+  [
+    'কোন রক্তনালীতে কপাটিকা থাকে এবং রক্ত ধীরে ধীরে একমুখে হৃৎপিণ্ডে ফিরে আসে?',
+    ['শিরা (Vein)', 'ধমনি (Artery)', 'কৈশিক জালিকা', 'অণুচক্রিকা'],
+    'শিরার প্রাচীর পাতলা, গহ্বর বড় এবং ভেতরে কপাটিকা থাকায় রক্ত ধীরে একমুখে হৃৎপিণ্ডে ফেরে।',
+    'ধমনির বিপরীত রক্তনালী!'
+  ]
+], 'quiz', 'পাঠ ৩ কার্ডিওলজিস্ট!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—ধমনি বনাম শিরা ও সিস্টোলিক/ডায়াস্টোলিক রক্তচাপ বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! হৃৎপিণ্ড ও রক্তচাপের পুরো বিজ্ঞানটি তুমি চমৎকারভাবে আয়ত্ত করেছ!';
+  L.win('l3-teach', 'পাঠ ৩ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

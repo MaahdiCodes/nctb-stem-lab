@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: রক্তকণিকা (RBC, WBC, প্লেটলেট) ও রক্ত জমাট বাঁধা — বিজ্ঞান অধ্যায় ৩</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7f1d1d; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7f1d1d; }
+  .cell-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .c-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #fca5a5; background: #fff; color: #7f1d1d; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .c-btn.on, .c-btn.on:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .clot-box { margin-top: 12px; padding: 14px; border-radius: 14px; background: #f8fafc; border: 1.5px solid #fecaca; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fecaca; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7f1d1d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🩸 রক্ত কী? ৩ ধরনের রক্তকণিকা ও সিরাম</h2>
+    <div class="coach">
+      <div class="coach-av">🔬</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> রক্ত হলো লাল রঙের তরল যোজক কলা (রক্তরস বা প্লাজমা + ৩ ধরনের রক্তকণিকা)। রক্ত জমাট বাঁধার পর অবশিষ্ট হালকা হলুদ তরলকে (ফাইব্রিনোজেনবিহীন প্লাজমা) বলে <strong>সিরাম (Serum)</strong>! আর মানুষের লোহিত রক্তকণিকা (RBC) দ্বি-অবতল ও <strong>নিউক্লিয়াসবিহীন</strong>—যাতে বেশি করে হিমোগ্লোবিন ও অক্সিজেন বহন করতে পারে!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">শরীরের কোথাও কেটে গেলে <strong>রক্ত জমাট বাঁধার প্রক্রিয়ায়</strong> সবার প্রথমে কোন উপাদানটি তৈরি হয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">ফাইব্রিন</button>
+        <button type="button" class="pred-btn" data-ok="1">থ্রম্বোপ্লাস্টিন (Thromboplastin)</button>
+        <button type="button" class="pred-btn" data-ok="0">থ্রম্বিন</button>
+        <button type="button" class="pred-btn" data-ok="0">ফাইব্রিনোজেন</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>স্বাভাবিক রক্তের মান (পৃষ্ঠা ৬৫):</strong> (১) <strong>লোহিত রক্তকোষ (RBC / এরিথ্রোসাইট):</strong> গড় আয়ু <strong>১২০ দিন (৪ মাস)</strong>, সঞ্চিত থাকে প্লীহায় (Spleen); পুরুষে <code>৪.৫–৫.৫ মিলিয়ন/ঘন মিমি</code>, নারীতে <code>৪–৫ মিলিয়ন/ঘন মিমি</code>। (২) <strong>শ্বেত কোষ (WBC / লিউকোসাইট):</strong> <code>৪,০০০–১০,০০০/ঘন মিমি</code> — নিউট্রোফিল ও মনোসাইট <strong>ফ্যাগোসাইটোসিস</strong> প্রক্রিয়ায় জীবাণু ভক্ষণ করে, লিম্ফোসাইট অ্যান্টিবডি বানায়, <strong>বেসোফিল হেপারিন নিঃসৃত করে</strong> রক্তনালির ভেতরে রক্ত জমাট বাঁধতে বাধা দেয়! (৩) <strong>অণুচক্রিকা (Platelet / থ্রম্বোসাইট):</strong> <code>১,৫০,০০০–৪,৫০,০০০/ঘন মিমি</code>, নিউক্লিয়াস নেই, রক্ত জমাট বাঁধায়!</p>
+  </section>
+
+  <section>
+    <h2>🔎 রক্তকণিকা মাইক্রোস্কোপ ও রক্ত জমাট বাঁধা (Clotting) ল্যাব</h2>
+    <p>প্রতিটি রক্তকণিকায় (RBC, WBC, প্লেটলেট) ক্লিক করে মাইক্রোস্কোপে তার গঠন ও কাজ দেখো, এবং নিচে <strong>রক্ত জমাট বাঁধার ৪ ধাপ</strong> ধাপে ধাপে চালিয়ে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="cell-bar" id="cellTabs"></div>
+
+    <div class="lab-stage">
+      <svg id="bldSvg" viewBox="0 0 680 205" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="205" rx="16" fill="#0f172a"/>
+        <circle cx="115" cy="102" r="70" fill="#450a0a" stroke="#f87171" stroke-width="3"/>
+        <g id="cellDraw">
+          <ellipse cx="95" cy="92" rx="28" ry="18" fill="#ef4444" stroke="#fca5a5" stroke-width="2"/>
+          <ellipse cx="95" cy="92" rx="12" ry="7" fill="#b91c1c"/>
+          <ellipse cx="136" cy="118" rx="26" ry="16" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+          <ellipse cx="136" cy="118" rx="11" ry="6" fill="#991b1b"/>
+        </g>
+
+        <rect x="210" y="22" width="446" height="160" rx="14" fill="#1e293b" stroke="#f87171" stroke-width="1.8"/>
+        <text id="cName" x="230" y="54" fill="#fecaca" font-size="17" font-weight="700" font-family="Hind Siliguri, sans-serif">লোহিত রক্তকোষ (RBC / এরিথ্রোসাইট)</text>
+        <text id="cCount" x="230" y="84" fill="#fde047" font-size="13.5" font-weight="700" font-family="Hind Siliguri, sans-serif">সংখ্যা: ৪.৫–৫.৫ মিলিয়ন/ঘন মিমি · গড় আয়ু: ১২০ দিন (৪ মাস)</text>
+        <text id="cFeat" x="230" y="116" fill="#e2e8f0" font-size="13.5" font-family="Noto Sans Bengali, sans-serif">গঠন: দ্বি-অবতল চাকতি, নিউক্লিয়াসবিহীন, হিমোগ্লোবিনভর্তি</text>
+        <text id="cWork" x="230" y="148" fill="#34d399" font-size="13.5" font-weight="700" font-family="Hind Siliguri, sans-serif">কাজ: দেহের প্রতিটি কোষে অক্সিজেন সরবরাহ ও অম্ল-ক্ষার সমতা (বাফার)</text>
+      </svg>
+    </div>
+
+    <div class="clot-box">
+      <div style="font:700 15px 'Hind Siliguri',sans-serif;color:#7f1d1d">🩹 ক্ষতস্থানে রক্ত জমাট বাঁধার ৪ ধাপ (ধাপে ধাপে চাপো!):</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        <button type="button" class="c-btn" id="clStep">▶️ পরের ধাপ চালাও (ধাপ ০/৪)</button>
+      </div>
+      <div id="clOut" style="margin-top:8px;font-weight:700;font-size:14.5px;color:#991b1b">ক্ষতস্থানে রক্তক্ষরণ শুরু হয়েছে — “পরের ধাপ চালাও” বাটনে চাপো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎯 মিনি-গেম: রক্ত জমাট বাঁধার সঠিক ক্রম সাজাও</h2>
+    <div id="orderBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 রক্তকণিকার শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 শ্বেত রক্তকোষের ৩ সুপার-পাওয়ার: <strong>নিউট্রোফিল ও মনোসাইট</strong> = ফ্যাগোসাইটোসিস (জীবাণু ভক্ষণ) · <strong>ইওসিনোফিল ও বেসোফিল</strong> = হিস্টামিন (অ্যালার্জি প্রতিরোধ) · <strong>বেসোফিল</strong> = <strong>হেপারিন</strong> (রক্তনালির ভেতরে জমাট বাঁধতে বাধা)! · অস্বাভাবিকতা: অতিরিক্ত RBC = <strong>পলিসাইথিমিয়া</strong>, কম হিমোগ্লোবিন = <strong>অ্যানিমিয়া</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔴 মানুষের পরিণত লোহিত রক্তকোষ নিউক্লিয়াসবিহীন কেন? (চাপো)</div>
+        <div class="flip-a">নিউক্লিয়াস না থাকায় লোহিত কোষের ভেতরে অনেক বেশি জায়গা তৈরি হয়, ফলে এটি প্রচুর <strong>হিমোগ্লোবিন</strong> ধারণ করে সর্বোচ্চ পরিমাণ <strong>অক্সিজেন</strong> পরিবহন করতে পারে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🛡️ ‘সিরাম (Serum)’ কী? (চাপো)</div>
+        <div class="flip-a">রক্ত জমাট বাঁধার পর রক্তরস (প্লাজমা) থেকে ফাইব্রিনোজেন প্রোটিন বেরিয়ে গেলে যে হালকা হলুদ তরল অংশ অবশিষ্ট থাকে তাকে <strong>সিরাম</strong> বলে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">⚠️ পলিসাইথিমিয়া বনাম অ্যানিমিয়া কী? (চাপো)</div>
+        <div class="flip-a"><strong>পলিসাইথিমিয়া:</strong> হিমোগ্লোবিন ও লোহিত রক্তকোষের সংখ্যা স্বাভাবিকের চেয়ে অত্যাধিক বৃদ্ধি। <strong>অ্যানিমিয়া (রক্তশূন্যতা):</strong> হিমোগ্লোবিনের পরিমাণ স্বাভাবিকের চেয়ে কমে যাওয়া।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📌</div>
+      <div class="coach-txt">
+        <strong>সৃজনশীল ২ টিপস:</strong> লোহিত কোষ (A) ও অণুচক্রিকা (C) উভয়ই একই যোজক কলা (রক্তে) থাকলেও A-এর কাজ অক্সিজেন পরিবহন ও বাফারিং, আর C-এর কাজ ক্ষতস্থানে রক্ত জমাট বাঁধানো!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — CBC (Complete Blood Count) রিপোর্ট পড়া</summary>
+      <div class="bridge-body">
+        <p>হাসপাতালে ডাক্তার যখন <strong>CBC (Complete Blood Count)</strong> পরীক্ষা দেন, তখন ওই রিপোর্টে তুমি আজকের শেখা সব মানই দেখতে পাবে—RBC, WBC (Neutrophil 40–75%, Lymphocyte 20–45%), Hemoglobin (নারী 12–14 g/dL) এবং Platelets (1.5–4.5 লাখ/mm³ — ডেঙ্গু জ্বরে প্লেটলেট দ্রুত কমে যায়)!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">মানুষের লোহিত রক্তকোষ নিউক্লিয়াসবিহীন কেন, এবং শ্বেত রক্তকোষ কীভাবে দেহকে জীবাণু থেকে নিরাপদ রাখে? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: রক্তকণিকা (RBC, WBC, প্লেটলেট) ও রক্ত জমাট বাঁধা',
+  tag: 'অধ্যায় ৩ · পাঠ ১',
+  color: '#dc2626',
+  maxStars: 5,
+  next: { href: 'lesson-02-blood-groups-rh.html', label: 'পাঠ ২: রক্তের গ্রুপ (ABO) ও Rh ফ্যাক্টর →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! অণুচক্রিকা ভেঙে সবার প্রথমে থ্রম্বোপ্লাস্টিন (Thromboplastin) নিঃসৃত হয়!'
+      : '💡 সঠিক উত্তর থ্রম্বোপ্লাস্টিন! ক্রমটি হলো: থ্রম্বোপ্লাস্টিন → থ্রম্বিন → ফাইব্রিন জালক!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const CELLS = [
+  { id: 'rbc', btn: '🔴 লোহিত কোষ (RBC)', name: 'লোহিত রক্তকোষ (RBC / এরিথ্রোসাইট)', cnt: 'সংখ্যা: ৪.৫–৫.৫ মিলিয়ন/ঘন মিমি · গড় আয়ু: ১২০ দিন (৪ মাস)', feat: 'গঠন: দ্বি-অবতল চাকতি, নিউক্লিয়াসবিহীন, হিমোগ্লোবিনভর্তি', work: 'কাজ: দেহের প্রতিটি কোষে অক্সিজেন সরবরাহ ও অম্ল-ক্ষার সমতা (বাফার)', svg: '<ellipse cx="95" cy="92" rx="28" ry="18" fill="#ef4444" stroke="#fca5a5" stroke-width="2"/><ellipse cx="95" cy="92" rx="12" ry="7" fill="#b91c1c"/><ellipse cx="136" cy="118" rx="26" ry="16" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><ellipse cx="136" cy="118" rx="11" ry="6" fill="#991b1b"/>' },
+  { id: 'wbc', btn: '⚪ শ্বেত কোষ (WBC)', name: 'শ্বেত রক্তকোষ (WBC / লিউকোসাইট)', cnt: 'সংখ্যা: ৪,০০০–১০,০০০ / ঘন মিমি (৫ প্রকার)', feat: 'গঠন: নিউক্লিয়াসযুক্ত ও অ্যামিবার মতো আকার পরিবর্তনশীল', work: 'কাজ: ফ্যাগোসাইটোসিসে জীবাণু ভক্ষণ, অ্যান্টিবডি ও হেপারিন তৈরি!', svg: '<circle cx="115" cy="102" r="36" fill="#e2e8f0" stroke="#38bdf8" stroke-width="3"/><circle cx="104" cy="96" r="12" fill="#4f46e5"/><circle cx="126" cy="106" r="11" fill="#4f46e5"/>' },
+  { id: 'plt', btn: '🟡 অণুচক্রিকা (Platelet)', name: 'অণুচক্রিকা (থ্রম্বোসাইট / প্লেটলেট)', cnt: 'সংখ্যা: ১,৫০,০০০–৪,৫০,০০০ / ঘন মিমি', feat: 'গঠন: ক্ষুদ্র গোলাকার/ডিম্বাকার, নিউক্লিয়াস নেই', work: 'কাজ: ক্ষতস্থানে থ্রম্বোপ্লাস্টিন নিঃসৃত করে রক্ত জমাট বাঁধানো!', svg: '<polygon points="90,85 115,75 125,100 98,112" fill="#fde047" stroke="#f59e0b" stroke-width="2"/><polygon points="122,110 148,104 152,126 128,132" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>' }
+];
+const seenC = new Set(['rbc']);
+let clotStep = 0;
+const CLOT_TXT = [
+  '১/৪: ক্ষতস্থানে অণুচক্রিকা ভেঙে প্রথমে “থ্রম্বোপ্লাস্টিন (Thromboplastin)” তৈরি হয়!',
+  '২/৪: থ্রম্বোপ্লাস্টিন ও Ca²⁺ আয়নের প্রভাবে প্রোথ্রম্বিন সক্রিয় “থ্রম্বিন”-এ পরিণত হয়!',
+  '৩/৪: থ্রম্বিন রক্তরসের দ্রবণীয় ফাইব্রিনোজেনকে অদ্রবণীয় “ফাইব্রিন” সূক্ষ্ম সুতায় বদলে দেয়!',
+  '৪/৪: ✅ ফাইব্রিনের জালকে রক্তকণিকা আটকে গিয়ে রক্ত জমাট বেঁধে রক্তক্ষরণ বন্ধ হয়!'
+];
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'b1', text: 'মাইক্রোস্কোপে সব ৩ ধরনের রক্তকণিকা (RBC, WBC, অণুচক্রিকা) দেখো' },
+  { id: 'b2', text: 'রক্ত জমাট বাঁধার ১ম ধাপ (থ্রম্বোপ্লাস্টিন) শুরু করো' },
+  { id: 'b3', text: 'রক্ত জমাট বাঁধার সব ৪টি ধাপ সম্পন্ন করে রক্তক্ষরণ বন্ধ করো' }
+], 'l1-mission', 'রক্তকণিকা ও রক্ত জমাট বাঁধা ল্যাব সম্পন্ন!');
+
+const cellTabs = document.getElementById('cellTabs');
+CELLS.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'c-btn' + (i === 0 ? ' on' : ''); b.textContent = c.btn;
+  b.addEventListener('click', () => {
+    cellTabs.querySelectorAll('.c-btn').forEach((x, idx) => x.classList.toggle('on', idx === i));
+    document.getElementById('cName').textContent = c.name;
+    document.getElementById('cCount').textContent = c.cnt;
+    document.getElementById('cFeat').textContent = c.feat;
+    document.getElementById('cWork').textContent = c.work;
+    document.getElementById('cellDraw').innerHTML = c.svg;
+    seenC.add(c.id); L.pop();
+    if (seenC.size >= 3) mApi.done('b1');
+  });
+  cellTabs.appendChild(b);
+});
+
+document.getElementById('clStep').addEventListener('click', e => {
+  if (clotStep < 4) clotStep++; else clotStep = 1;
+  e.currentTarget.textContent = `▶️ পরের ধাপ চালাও (ধাপ ${L.BN(clotStep)}/৪)`;
+  document.getElementById('clOut').textContent = CLOT_TXT[clotStep - 1];
+  if (clotStep === 1) mApi.done('b2');
+  if (clotStep === 4) { L.good(); mApi.done('b3'); } else L.pop();
+});
+
+L.order(document.getElementById('orderBox'), [
+  '১. অণুচক্রিকা ভেঙে প্রথমে থ্রম্বোপ্লাস্টিন তৈরি হয়',
+  '২. প্রোথ্রম্বিন সক্রিয় থ্রম্বিন এনজাইমে পরিণত হয়',
+  '৩. ফাইব্রিনোজেন অদ্রবণীয় ফাইব্রিন সুতায় বদলায়',
+  '৪. ফাইব্রিন জালকে রক্তকণিকা আটকে রক্ত জমাট বাঁধে'
+], 'l1-order', 'রক্ত জমাট বাঁধার ৪টি ধাপ নিখুঁতভাবে সাজিয়েছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'মানুষের লোহিত রক্তকোষের গড় আয়ু প্রায় কত দিন?', ans: 120, unit: 'দিন', hint: 'প্রায় ৪ মাস = ১২০ দিন!' },
+  { q: 'সুস্থ প্রাপ্তবয়স্ক মানুষের প্রতি ঘনমিলিমিটার রক্তে সর্বনিম্ন কত হাজার শ্বেত কোষ (WBC) থাকে? (সংখ্যা হাজারে, যেমন 4)', ans: 4, unit: 'হাজার (৪,০০০–১০,০০০)', hint: '৪,০০০ থেকে ১০,০০০!' }
+], 'solve', 'রক্তকণিকার মানগুলো নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'রক্ত জমাট বাঁধার প্রক্রিয়ায় কোনটি সবার প্রথমে তৈরি হয়?',
+    ['থ্রম্বোপ্লাস্টিন', 'ফাইব্রিন', 'থ্রম্বিন', 'ফাইব্রিনোজেন'],
+    'ক্ষতস্থানে অণুচক্রিকা ভেঙে সবার প্রথমে থ্রম্বোপ্লাস্টিন (Thromboplastin) তৈরি হয়।',
+    'অনুশীলনী ৩-এর ১ নম্বর MCQ!'
+  ],
+  [
+    'কোন শ্বেত রক্তকণিকা হেপারিন নিঃসৃত করে রক্তনালির ভেতরে রক্ত জমাট বাঁধতে বাধা দেয়?',
+    ['বেসোফিল', 'লোহিত কণিকা', 'অণুচক্রিকা', 'সিরাম'],
+    'বেসোফিল হেপারিন নিঃসৃত করে রক্তবাহিকার ভেতরে রক্তকে জমাট বাঁধা থেকে বিরত রাখে।',
+    'পৃষ্ঠা ৬৩-এর গ্রানুলোসাইট অনুচ্ছেদ!'
+  ],
+  [
+    'রক্তে লোহিত রক্তকোষ ও হিমোগ্লোবিনের সংখ্যা স্বাভাবিকের চেয়ে অত্যাধিক বেড়ে গেলে তাকে কী বলে?',
+    ['পলিসাইথিমিয়া', 'অ্যানিমিয়া', 'স্কার্ভি', 'হাইপারটেনশন'],
+    'লোহিত কোষ ও হিমোগ্লোবিনের অতিরিক্ত বৃদ্ধিকে পলিসাইথিমিয়া এবং কমে যাওয়াকে অ্যানিমিয়া বলে।',
+    'পৃষ্ঠা ৬৫-এর ৩.১.৪ অনুচ্ছেদ!'
+  ],
+  [
+    'জরুরি প্রয়োজনে দেহে লোহিত রক্তকোষ কোথায় সঞ্চিত থাকে এবং সেখান থেকে সরবরাহ হয়?',
+    ['প্লীহায় (Spleen)', 'পাকস্থলীতে', 'চোখে', 'ত্বকে'],
+    'লোহিত রক্তকোষ অস্থিমজ্জায় তৈরি হয়ে প্লীহায় (Spleen) সঞ্চিত থাকে।',
+    'পৃষ্ঠা ৬১-এর প্রথম প্যারা!'
+  ]
+], 'quiz', 'পাঠ ১ হেমাটোলজিস্ট!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—নিউক্লিয়াসবিহীন RBC ও ফ্যাগোসাইটোসিস দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! রক্তকণিকা ও রক্ত তঞ্চনের প্রতিটি ধাপ তোমার আয়ত্তে!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
