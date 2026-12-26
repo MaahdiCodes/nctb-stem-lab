@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ই-লার্নিং, ই-গভর্ন্যান্স ও ই-সার্ভিস — আইসিটি অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1.5px solid #7dd3fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #0c4a6e; }
+  .pred-box {
+    background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn:hover { border-color: #0284c7; background: #f0f9ff; }
+  .pred-btn.picked { border-color: #0284c7; background: #e0f2fe; color: #0c4a6e; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #0c4a6e; }
+  .srv-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .srv-btn {
+    padding: 8px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #0f172a; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .srv-btn.on, .srv-btn.on:hover:not(:disabled) {
+    background: #0284c7; border-color: #0284c7; color: #fff;
+  }
+  .srv-info {
+    background: #f8fafc; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 14px 16px; margin-top: 10px;
+  }
+  .cmp-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .cmp-card { border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .cmp-old { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .cmp-new { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #bae6fd; border-radius: 16px; padding: 14px; cursor: pointer;
+  }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #0c4a6e; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #bae6fd; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach {
+    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px;
+  }
+  .teach textarea {
+    width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0;
+    padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🏫 ই-লার্নিং ও ই-গভর্ন্যান্সের মূল ধারণা</h2>
+    <div class="coach">
+      <div class="coach-av">🇧🇩</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> ই-লার্নিং মানে <strong>ইলেকট্রনিক লার্নিং</strong>—সিডি-রম, ইন্টারনেট, মোবাইল বা টিভির মাধ্যমে পাঠদান। তবে একটি কথা মাথায় রেখো: <strong>ই-লার্নিং কখনো সনাতন শ্রেণিকক্ষের বিকল্প নয়, বরং পরিপূরক!</strong> হাতে-কলমে বিজ্ঞান পরীক্ষা ও শিক্ষকের সাথে সরাসরি ভাববিনিময়ের গুরুত্ব চিরকাল থাকবে।
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">বাংলাদেশ ডাক বিভাগের <strong>ইলেকট্রনিক মানি ট্রান্সফার সিস্টেম (E-MTS)</strong> ব্যবহার করে ১ মিনিটের মধ্যেই দেশের এক প্রান্ত থেকে অন্য প্রান্তে সর্বোচ্চ কত টাকা পর্যন্ত পাঠানো যায়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">৫,০০০ টাকা</button>
+        <button type="button" class="pred-btn" data-ok="0">২৫,০০০ টাকা</button>
+        <button type="button" class="pred-btn" data-ok="1">৫০,০০০ টাকা</button>
+        <button type="button" class="pred-btn" data-ok="0">২,০০,০০০ টাকা</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+
+    <p><strong>ই-গভর্ন্যান্স (E-Governance):</strong> শাসনব্যবস্থায় ও সরকারি প্রক্রিয়ায় ডিজিটাল পদ্ধতি প্রয়োগ করে <strong>স্বচ্ছতা, জবাবদিহিতা ও দ্রুত নাগরিক সেবা</strong> নিশ্চিত করাই ই-গভর্ন্যান্স। এর ফলে মাধ্যমিক-উচ্চমাধ্যমিকের ফল SMS/অনলাইনে, বিশ্ববিদ্যালয়ে মোবাইল ফোনে ভর্তি আবেদন, জেলা ই-সেবা কেন্দ্রে ২–৫ দিনে দলিলের নকল, অনলাইনে বিদ্যুৎ-গ্যাস-পানির বিল এবং ২৪ ঘণ্টা ATM/মোবাইল ব্যাংকিং সম্ভব হয়েছে।</p>
+  </section>
+
+  <section>
+    <h2>📱 ডিজিটাল বাংলাদেশ ই-সার্ভিস কন্ট্রোল রুম</h2>
+    <p>নিচের প্রতিটি ই-সার্ভিসে ক্লিক করে দেখো—আগের সনাতন পদ্ধতির সাথে নতুন ডিজিটাল সেবার কতটা পার্থক্য, এবং ডেটা প্যাকেট কীভাবে নাগরিকের মোবাইলে পৌঁছে যায়!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="srv-grid" id="srvBtns"></div>
+
+    <div class="lab-stage">
+      <svg id="srvSvg" viewBox="0 0 680 215" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="215" rx="16" fill="#0f172a"/>
+        <!-- Server / Govt Office -->
+        <rect x="34" y="46" width="146" height="104" rx="14" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+        <text id="srcEmo" x="107" y="88" font-size="32" text-anchor="middle">🏭</text>
+        <text id="srcLbl" x="107" y="118" fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">১৫টি চিনিকল সার্ভার</text>
+        <text x="107" y="137" fill="#93c5fd" font-size="11.5" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif">ই-সার্ভিস কেন্দ্র</text>
+
+        <!-- Cloud / Telecom Tower -->
+        <rect x="275" y="54" width="130" height="86" rx="14" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="1.8"/>
+        <text x="340" y="92" font-size="28" text-anchor="middle">📡</text>
+        <text id="midLbl" x="340" y="120" fill="#bae6fd" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">SMS / ইন্টারনেট</text>
+
+        <!-- Citizen Mobile -->
+        <rect x="500" y="46" width="146" height="104" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+        <text id="dstEmo" x="573" y="88" font-size="32" text-anchor="middle">👨‍🌾</text>
+        <text id="dstLbl" x="573" y="118" fill="#d1fae5" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">আখচাষির মোবাইল</text>
+        <text id="dstTime" x="573" y="137" fill="#6ee7b7" font-size="11.5" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif">তাৎক্ষণিক SMS</text>
+
+        <!-- Lines -->
+        <line x1="180" y1="98" x2="275" y2="98" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 5"/>
+        <line x1="405" y1="98" x2="500" y2="98" stroke="#34d399" stroke-width="3" stroke-dasharray="6 5"/>
+        <g id="srvTrail"></g>
+        <g id="pktNode" opacity="0">
+          <circle cx="0" cy="0" r="10" fill="#fde047" stroke="#fff" stroke-width="2"/>
+          <text x="0" y="4" font-size="11" text-anchor="middle">✉️</text>
+        </g>
+
+        <text id="srvBanner" x="340" y="190" fill="#fef08a" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">ই-পূর্জি: চিনিকলের আখ সরবরাহের অনুমতিপত্র সরাসরি কৃষকের মোবাইলে!</text>
+      </svg>
+    </div>
+
+    <div class="srv-info" id="srvInfo"></div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: কোন নাগরিক সমস্যায় কোন ই-সার্ভিস?</h2>
+    <p>বাম পাশের ই-সার্ভিসটির সাথে ডান পাশের সঠিক কাজের মিল করো:</p>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 শর্টকাট সূত্র ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ৫টি সরকারি ই-সার্ভিস মনে রাখার মন্ত্র — <strong>“পূ-মা-প-স্বা-ট”</strong>: <strong>পূ</strong>র্জি (চিনিকল), <strong>মা</strong>নি ট্রান্সফার (ডাক বিভাগ ৫০,০০০ টাকা), <strong>প</strong>র্চা (জমির রেকর্ড), <strong>স্বা</strong>স্থ্য/টেলিমেডিসিন (মোবাইল ডাক্তার), <strong>ট</strong>িকিটিং (রেলওয়ে ই-টিকিট)!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🌾 ‘পূর্জি’ কী এবং ই-পূর্জিতে কৃষকের কী লাভ? (চাপো)</div>
+        <div class="flip-a">চিনিকলে কবে আখ সরবরাহ করতে হবে তার অনুমতিপত্রই হলো <strong>পূর্জি</strong>। বাংলাদেশের ১৫টি চিনিকলের চাষিরা এখন SMS-এই ই-পূর্জি পান—ফলে সময়, অর্থ ও হয়রানি কমেছে এবং চিনি উৎপাদন বেড়েছে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🏥 সেন্টমার্টিন বা দুর্গম চরের রোগী কীভাবে বিশেষজ্ঞ ডাক্তার দেখান? (চাপো)</div>
+        <div class="flip-a"><strong>ই-স্বাস্থ্যসেবা ও টেলিমেডিসিনের</strong> মাধ্যমে! স্থানীয় স্বাস্থ্যকেন্দ্রের চিকিৎসক ভিডিও কনফারেন্স বা মোবাইল টেলিমেডিসিনে ঢাকার বিশেষজ্ঞ চিকিৎসকের পরামর্শ নিতে পারেন।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📜 জেলা ই-সেবা কেন্দ্রে জমির পর্চা পেতে কত দিন লাগে? (চাপো)</div>
+        <div class="flip-a">আগে জমির রেকর্ডের অনুলিপি (পর্চা) তুলতে <strong>২–৩ সপ্তাহ</strong> লাগত ও ঘুষ-হয়রানি হতো; এখন জেলা ই-সেবা কেন্দ্রে অনলাইনে মাত্র <strong>২–৫ দিনেই</strong> পাওয়া যায়।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">
+        <strong>বোর্ড পরীক্ষার টিপস:</strong> ‘ই-গভর্ন্যান্স’ আর ‘ই-সার্ভিস’ একদম কাছাকাছি, কিন্তু পার্থক্যটা পরিষ্কার রাখো—<strong>ই-গভর্ন্যান্স</strong> হলো পুরো শাসনব্যবস্থায় স্বচ্ছতা ও ডিজিটাল প্রক্রিয়া প্রয়োগ; আর <strong>ই-সার্ভিস</strong> হলো সেই ডিজিটাল ব্যবস্থায় নাগরিকদের হাতে পৌঁছানো নির্দিষ্ট সেবাগুলো (যেমন ই-পূর্জি, ই-পর্চা, ই-এমটিএস, ই-টিকিটিং)।
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা ও তথ্য যাচাই + কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ন্যাশনাল পোর্টাল, একসেবা ও ডিজিটাল আইডি</summary>
+      <div class="bridge-body">
+        <p>আধুনিক ই-গভর্ন্যান্সে তিনটি স্তর কাজ করে: <strong>G2C (Government-to-Citizen)</strong> যেমন ই-পর্চা ও ই-টিকিটিং, <strong>G2B (Government-to-Business)</strong> যেমন অনলাইন ট্রেড লাইসেন্স ও ই-টেন্ডার, এবং <strong>G2G (Government-to-Government)</strong> যেমন ই-নথি। বাংলাদেশের <code>bangladesh.gov.bd</code> বিশ্বের অন্যতম বৃহৎ জাতীয় তথ্য বাতায়ন!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ধরো তোমার গ্রামের একজন কৃষক চাচা জানতে চাইলেন: “ই-লার্নিং আর ই-পূর্জি আসলে কী কাজে লাগে?” ২–৩ বাক্যে সহজ বাংলায় বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় বুঝিয়ে লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: ই-লার্নিং, ই-গভর্ন্যান্স ও ই-সার্ভিস',
+  tag: 'অধ্যায় ১ · পাঠ ২',
+  color: '#0284c7',
+  maxStars: 5,
+  next: { href: 'lesson-03-ecommerce-social-future.html', label: 'পাঠ ৩: ই-কমার্স ও ভবিষ্যৎ বাংলাদেশ →' }
+});
+
+// 1. Prediction Hook
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! বাংলাদেশ ডাক বিভাগের ই-এমটিএস (E-MTS) দিয়ে ১ মিনিটের মধ্যে ৫০,০০০ টাকা পর্যন্ত পাঠানো যায়!'
+      : '💡 সঠিক উত্তর ৫০,০০০ টাকা! বাংলাদেশ ডাক বিভাগের E-MTS (ইলেকট্রনিক মানি ট্রান্সফার সিস্টেম) ১ মিনিটে ৫০,০০০ টাকা পর্যন্ত পাঠাতে পারে।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+// 2. Interactive E-Services Dashboard
+const SERVICES = [
+  {
+    id: 'purji', name: '🌾 ই-পূর্জি', srcEmo: '🏭', srcLbl: '১৫টি চিনিকল সার্ভার', mid: 'SMS গেটওয়ে',
+    dstEmo: '👨‍🌾', dstLbl: 'আখচাষির মোবাইল', dstTime: 'তাৎক্ষণিক SMS',
+    banner: 'ই-পূর্জি: চিনিকলের আখ সরবরাহের অনুমতিপত্র সরাসরি কৃষকের মোবাইলে!',
+    oldTxt: 'আগে: পূর্জি সংগ্রহ করতে চিনিকলে গিয়ে দিনের পর দিন ঘুরতে হতো, অনেক সময় আখ শুকিয়ে যেত।',
+    newTxt: 'এখন: দেশের ১৫টি চিনিকলের চাষিরা মোবাইলে SMS-এর মাধ্যমে ই-পূর্জি পান, হয়রানি শূন্য!'
+  },
+  {
+    id: 'emts', name: '💸 ই-এমটিএস (E-MTS)', srcEmo: '📮', srcLbl: 'বাংলাদেশ ডাক বিভাগ', mid: 'মোবাইল নেটওয়ার্ক',
+    dstEmo: '👨‍👩‍👧', dstLbl: 'প্রাপকের পরিবার', dstTime: 'মাত্র ১ মিনিটে!',
+    banner: 'ই-এমটিএস: বাংলাদেশ ডাক বিভাগের মাধ্যমে ১ মিনিটে ৫০,০০০ টাকা পর্যন্ত প্রেরণ!',
+    oldTxt: 'আগে: মানি অর্ডার পোস্ট অফিসে পৌঁছাতে ৫–৭ দিন সময় লাগত।',
+    newTxt: 'এখন: ১ মিনিটের মধ্যেই নিরাপদে ৫০,০০০ টাকা পর্যন্ত দেশের যেকোনো প্রান্তে পাঠানো যায়।'
+  },
+  {
+    id: 'porcha', name: '📜 ই-পর্চা', srcEmo: '🏛️', srcLbl: 'জেলা ই-সেবা কেন্দ্র', mid: 'অনলাইন পোর্টাল',
+    dstEmo: '🏡', dstLbl: 'জমির মালিক', dstTime: '২–৫ দিনেই হাতে',
+    banner: 'ই-পর্চা: জমির রেকর্ডের অনুলিপি অনলাইনে আবেদন করে সহজেই সংগ্রহ!',
+    oldTxt: 'আগে: ২–৩ সপ্তাহ ধরে অফিসে ঘোরাঘুরি, দালাল ও হয়রানির শিকার হতে হতো।',
+    newTxt: 'এখন: ঘরে বসে আবেদন করে ২–৫ দিনের মধ্যে নির্ধারিত ফি দিয়ে নির্ভুল পর্চা পাওয়া যায়।'
+  },
+  {
+    id: 'health', name: '🏥 ই-স্বাস্থ্য ও টেলিমেডিসিন', srcEmo: '👨‍⚕️', srcLbl: 'বিশেষজ্ঞ চিকিৎসক', mid: 'টেলিমেডিসিন / কল',
+    dstEmo: '🏝️', dstLbl: 'দুর্গম চরের রোগী', dstTime: '২৪ ঘণ্টা পরামর্শ',
+    banner: 'ই-স্বাস্থ্যসেবা: প্রত্যন্ত অঞ্চলের রোগীরাও পাচ্ছেন বিশেষজ্ঞ ডাক্তারের পরামর্শ!',
+    oldTxt: 'আগে: সামান্য পরামর্শের জন্যও জেলা শহর বা ঢাকায় গিয়ে প্রচুর টাকা-সময় নষ্ট হতো।',
+    newTxt: 'এখন: সরকারি স্বাস্থ্যকেন্দ্রে মোবাইল ও টেলিমেডিসিনের মাধ্যমে বিশেষজ্ঞ চিকিৎসা মিলছে।'
+  },
+  {
+    id: 'ticket', name: '🚆 রেলওয়ে ই-টিকিটিং', srcEmo: '🚆', srcLbl: 'রেলওয়ে সার্ভার', mid: 'মোবাইল / ওয়েব',
+    dstEmo: '🧳', dstLbl: 'যাত্রীর স্মার্টফোন', dstTime: 'ঘরে বসেই টিকিট',
+    banner: 'রেলওয়ে ই-টিকিটিং ও মোবাইল টিকিটিং: লাইনে না দাঁড়িয়েই ট্রেনের টিকিট!',
+    oldTxt: 'আগে: স্টেশনে গিয়ে ঘণ্টার পর ঘণ্টা লম্বা লাইনে দাঁড়িয়ে টিকিট কাটতে হতো।',
+    newTxt: 'এখন: মোবাইল বা ইন্টারনেটের মাধ্যমে ঘরে বসেই আসন বেছে টিকিট কেনা যায়।'
+  }
+];
+
+const seenSrv = new Set();
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 's1', text: 'ই-পূর্জি ও ই-এমটিএস ডেটা প্রবাহ চালিয়ে দেখো' },
+  { id: 's2', text: 'ই-পর্চা ও ই-স্বাস্থ্যসেবা (টেলিমেডিসিন) পরীক্ষা করো' },
+  { id: 's3', text: 'সব ৫টি ই-সার্ভিস যাচাই সম্পন্ন করো' }
+], 'l2-mission', 'ডিজিটাল বাংলাদেশ ই-সার্ভিস ল্যাব জয় করেছ!');
+
+const btnsEl = document.getElementById('srvBtns');
+const pktNode = document.getElementById('pktNode');
+const srvTrail = document.getElementById('srvTrail');
+
+SERVICES.forEach((s, idx) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'srv-btn' + (idx === 0 ? ' on' : '');
+  b.textContent = s.name;
+  b.addEventListener('click', () => runService(idx, true));
+  btnsEl.appendChild(b);
+});
+
+function runService(idx, animate) {
+  const s = SERVICES[idx];
+  btnsEl.querySelectorAll('.srv-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
+  document.getElementById('srcEmo').textContent = s.srcEmo;
+  document.getElementById('srcLbl').textContent = s.srcLbl;
+  document.getElementById('midLbl').textContent = s.mid;
+  document.getElementById('dstEmo').textContent = s.dstEmo;
+  document.getElementById('dstLbl').textContent = s.dstLbl;
+  document.getElementById('dstTime').textContent = s.dstTime;
+  document.getElementById('srvBanner').textContent = s.banner;
+
+  document.getElementById('srvInfo').innerHTML =
+    `<div style="font:700 16px 'Hind Siliguri',sans-serif;color:#0c4a6e">${s.name}</div>` +
+    `<div class="cmp-bar"><div class="cmp-card cmp-old">⏳ ${s.oldTxt}</div><div class="cmp-card cmp-new">⚡ ${s.newTxt}</div></div>`;
+
+  if (animate) {
+    seenSrv.add(s.id);
+    pktNode.setAttribute('opacity', '1');
+    if (typeof M !== 'undefined' && M.flyArc) {
+      M.flyArc(pktNode, { x: 180, y: 98 }, { x: 500, y: 98 }, {
+        duration: 750, arc: -42, trail: srvTrail, color: '#38bdf8',
+        onDone: () => {
+          pktNode.setAttribute('opacity', '0');
+          if (M.spark) M.spark(srvTrail, 500, 98, '#34d399');
+        }
+      });
+    }
+    L.pop();
+    if (seenSrv.has('purji') && seenSrv.has('emts')) mApi.done('s1');
+    if (seenSrv.has('porcha') && seenSrv.has('health')) mApi.done('s2');
+    if (seenSrv.size >= 5) mApi.done('s3');
+  }
+}
+runService(0, false);
+
+// 3. Match Mini-game
+L.match(document.getElementById('matchBox'), [
+  ['ই-পূর্জি', '১৫টি চিনিকলের আখচাষির SMS অনুমতিপত্র'],
+  ['ই-এমটিএস (E-MTS)', 'ডাক বিভাগে ১ মিনিটে ৫০,০০০ টাকা পাঠানো'],
+  ['ই-পর্চা', 'জমির রেকর্ডের অনুলিপি সংগ্রহ'],
+  ['টেলিমেডিসিন', 'দূর থেকে বিশেষজ্ঞ ডাক্তারের চিকিৎসা পরামর্শ'],
+  ['ই-গভর্ন্যান্স', 'সরকারি কাজে স্বচ্ছতা ও জবাবদিহিতা নিশ্চিত করা']
+], 'l2-match', 'সব ৫টি ডিজিটাল সেবার মিল নিখুঁত হয়েছে!');
+
+// 4. Solve
+L.solve(document.getElementById('solveBox'), [
+  { q: 'বাংলাদেশে মোট কয়টি সরকারি চিনিকলের আখচাষিরা ই-পূর্জি সেবা পাচ্ছেন?', ans: 15, unit: 'টি চিনিকল', hint: 'দশের বেশি, বিশের কম—ঠিক ১৫টি!' },
+  { q: 'ই-এমটিএস (E-MTS)-এর মাধ্যমে ১ মিনিটে সর্বোচ্চ কত হাজার টাকা পাঠানো যায়? (হাজারে সংখ্যা লেখো)', ans: 50, unit: 'হাজার টাকা', hint: '৫০,০০০ টাকা মানে কত হাজার?' },
+  { q: 'বর্তমানে জেলা ই-সেবা কেন্দ্র থেকে জমির পর্চা পেতে সর্বনিম্ন কত দিন সময় লাগে?', ans: 2, unit: 'দিন (২–৫ দিন)', hint: '২ থেকে ৫ দিন—সর্বনিম্ন সংখ্যাটি লেখো।' }
+], 'solve', 'ই-সার্ভিসের সংখ্যাগত তথ্যগুলো নির্ভুল!');
+
+// 5. Quiz
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'ই-লার্নিং ও প্রচলিত শ্রেণিকক্ষের পাঠদানের সম্পর্ক কোনটি?',
+    ['ই-লার্নিং প্রচলিত পাঠদানের পরিপূরক, বিকল্প নয়', 'ই-লার্নিং শ্রেণিকক্ষকে পুরোপুরি বাতিল করে', 'ই-লার্নিংয়ে কোনো শিক্ষকের দরকার নেই', 'ই-লার্নিং শুধু কম্পিউটার বিজ্ঞানের জন্য'],
+    'ই-লার্নিং পাঠদানকে আরও সহজ ও আকর্ষণীয় করে, তাই এটি প্রচলিত শিক্ষার পরিপূরক—বিকল্প নয়।',
+    'শিক্ষক ও সহপাঠীর সরাসরি ভাববিনিময়ের কথা ভাবো!'
+  ],
+  [
+    'সরকারি কাজে আইসিটি (ই-গভর্ন্যান্স) ব্যবহারের ফলে কোন সুবিধাগুলো পাওয়া যায়?',
+    ['স্বল্পসময়ে, উন্নত মানের এবং ছুটির দিনেও সেবা পাওয়া যায়', 'শুধু অফিস সময়ে সেবা পাওয়া যায়', 'কাগজের ব্যবহার অনেক বেড়ে যায়', 'সেবার খরচ দ্বিগুণ হয়ে যায়'],
+    'ই-গভর্ন্যান্সের ফলে ২৪ ঘণ্টা, এমনকি ছুটির দিনেও দ্রুত ও স্বচ্ছভাবে উন্নত মানের সরকারি সেবা পাওয়া যায়।',
+    'অনলাইনে ফলাফল বা ইউটিলিটি বিল কি শুক্রবারেও দেখা/দেওয়া যায়?'
+  ],
+  [
+    'বাংলাদেশ ডাক বিভাগের ইলেকট্রনিক মানি ট্রান্সফার সিস্টেমকে সংক্ষেপে কী বলা হয়?',
+    ['ই-এমটিএস (E-MTS)', 'ই-পূর্জি', 'ই-পর্চা', 'ই-টিকিটিং'],
+    'Electronic Money Transfer System-এর সংক্ষিপ্ত রূপ হলো ই-এমটিএস (E-MTS)।',
+    'Electronic Money Transfer System-এর আদ্যক্ষরগুলো মেলাও।'
+  ],
+  [
+    'সেন্টমার্টিনের মতো দুর্গম দ্বীপের কোনো রোগীর জন্য স্থানীয় ডাক্তার ঢাকার বিশেষজ্ঞ ডাক্তারের পরামর্শ নিতে পারেন কোন সেবায়?',
+    ['টেলিমেডিসিন ও ই-স্বাস্থ্যসেবা', 'ই-কমার্স', 'ই-পূর্জি', 'ই-পর্চা'],
+    'ই-স্বাস্থ্যসেবা ও টেলিমেডিসিনের মাধ্যমে দূরবর্তী অঞ্চল থেকেও বিশেষজ্ঞ ডাক্তারের পরামর্শ নেওয়া যায়।',
+    'স্বাস্থ্য ও চিকিৎসা-সংক্রান্ত দুটি ই-সেবা কী?'
+  ]
+], 'quiz', 'পাঠ ২ কুইজ চ্যাম্পিয়ন!');
+
+// 6. Teach-Back
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বুঝিয়ে লেখো (কমপক্ষে ২ বাক্য)—ই-লার্নিং ও ই-পূর্জি দুটির কথাই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! খুব সুন্দর ও সহজ বাংলায় নাগরিক সেবাগুলো ব্যাখ্যা করেছ!';
+  L.win('l2-teach', 'পাঠ ২ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
