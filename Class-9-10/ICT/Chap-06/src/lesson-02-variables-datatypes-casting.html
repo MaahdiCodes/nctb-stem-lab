@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: পাইথন ভেরিয়েবল, ডেটাটাইপ, টাইপ কাস্টিং ও ইনপুট — আইসিটি অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #312e81; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #4f46e5; background: #e0e7ff; color: #312e81; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #312e81; }
+  .py-card { background: #f8fafc; border: 1.5px solid #c7d2fe; border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
+  .py-in { padding: 8px 12px; border-radius: 10px; border: 1.5px solid #818cf8; font: 700 15px monospace; color: #1e1b4b; width: min(240px, 100%); }
+  .cast-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .c-btn { padding: 8px 13px; border-radius: 11px; border: 1.5px solid #a5b4fc; background: #fff; color: #312e81; font: 700 13.5px monospace; cursor: pointer; }
+  .c-btn.on, .c-btn.on:hover:not(:disabled) { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #a5b4fc; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>📦 ভেরিয়েবল নামকরণের ৫ নিয়ম ও ৪টি ডেটাটাইপ</h2>
+    <div class="coach">
+      <div class="coach-av">🏷️</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> মেমোরিতে ডেটা রাখার নামযুক্ত বাক্সই হলো <strong>ভেরিয়েবল (Variable)</strong>, আর <code>=</code> চিহ্ন দিয়ে মান রাখাকে বলে <strong>ভ্যালু অ্যাসাইন (Assignment)</strong>—যেমন <code>age = 25</code>। পাইথন ৩.১০-এ <strong>৩৫টি সংরক্ষিত কীওয়ার্ড</strong> আছে (যেমন <code>if, else, while, for, True, False, break, continue</code>)—এগুলোকে ভেরিয়েবলের নাম দেওয়া যাবে না!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">পাইথন ভাষায় <code>y = int(2.8)</code> লিখলে <code>print(y)</code>-এর মান কত দেখাবে?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">2.8</button>
+        <button type="button" class="pred-btn" data-ok="1">2</button>
+        <button type="button" class="pred-btn" data-ok="0">3</button>
+        <button type="button" class="pred-btn" data-ok="0">2.0</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+
+    <p><strong>ভেরিয়েবল নামকরণের ৫ নিয়ম (পৃষ্ঠা ১১৬):</strong> (১) এক শব্দ হতে হবে (স্পেস নয়, প্রয়োজনে <code>_</code> আন্ডারস্কোর), (২) প্রথম অক্ষর অবশ্যই <code>a-z</code>, <code>A-Z</code> বা <code>_</code> (কখনো সংখ্যা বা <code>$</code>/<code>@</code> নয়!), (৩) বিশেষ চিহ্ন <code>@, $, %, ^</code> নিষিদ্ধ, (৪) পাইথন <strong>Case Sensitive</strong> (<code>My_variable</code> ও <code>my_variable</code> দুটি ভিন্ন ভেরিয়েবল!), (৫) কীওয়ার্ড বা <code>print</code> নাম হিসেবে ব্যবহার করা যাবে না।</p>
+  </section>
+
+  <section>
+    <h2>🧪 লাইভ পাইথন ভেরিয়েবল ভ্যালিডেটর ও টাইপ-কাস্টিং ল্যাব</h2>
+    <p>নিজে ভেরিয়েবলের নাম টাইপ করে যাচাই করো (যেমন <code>9abc</code>, <code>$var</code>, <code>National_ID</code>) এবং নিচের <strong>টাইপ কাস্টিং (`int()`, `float()`, `str()`)</strong> বাটনগুলো চালিয়ে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="varSvg" viewBox="0 0 680 185" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="185" rx="16" fill="#0f172a"/>
+        <!-- Memory Box -->
+        <rect id="memBox" x="34" y="26" width="270" height="128" rx="14" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5"/>
+        <text id="memName" x="169" y="58" fill="#c7d2fe" font-size="16" font-weight="700" text-anchor="middle" font-family="monospace">National_ID</text>
+        <rect x="74" y="72" width="190" height="44" rx="8" fill="#312e81"/>
+        <text id="memVal" x="169" y="100" fill="#fde047" font-size="20" font-weight="700" text-anchor="middle" font-family="monospace">2</text>
+        <text id="memType" x="169" y="140" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle" font-family="monospace">&lt;class 'int'&gt;</text>
+
+        <!-- Checker Result Panel -->
+        <rect x="330" y="26" width="318" height="128" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="489" y="54" fill="#bae6fd" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🐍 পাইথন শেল ও নিয়ম যাচাই</text>
+        <text id="chkLine1" x="348" y="88" fill="#34d399" font-size="13.5" font-weight="700" font-family="Hind Siliguri, sans-serif">✅ বৈধ ভেরিয়েবল নাম: National_ID</text>
+        <text id="chkLine2" x="348" y="116" fill="#e2e8f0" font-size="13" font-family="monospace">>>> y = int(2.8)  # ফলাফল: 2</text>
+        <text id="chkLine3" x="348" y="140" fill="#fde047" font-size="12.5" font-family="Hind Siliguri, sans-serif">input() সব সময় str দেয় → int(input()) করো!</text>
+      </svg>
+    </div>
+
+    <div class="py-card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#312e81">ভেরিয়েবল নাম পরীক্ষা করো:</label>
+        <input id="varIn" class="py-in" value="National_ID" placeholder="যেমন: 9abc বা National_ID">
+        <button type="button" class="btn" id="btnCheckVar" style="background:#4f46e5">🔍 যাচাই করো</button>
+      </div>
+      <div class="cast-row">
+        <button type="button" class="c-btn on" id="cInt">int(2.8) → 2</button>
+        <button type="button" class="c-btn" id="cFloat">float(3) → 3.0</button>
+        <button type="button" class="c-btn" id="cStr">str(2) → '2'</button>
+        <button type="button" class="c-btn" id="cBool">a = True (bool)</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন ভেরিয়েবলের নামটি সঠিক, আর কোনটি ভুল?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ডেটাটাইপ ও কাস্টিং শর্টকাট + ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ৪টি মূল ডেটাটাইপ (<code>type()</code> দিয়ে জানা যায়): <strong>int</strong> (পূর্ণসংখ্যা <code>5</code>) · <strong>float</strong> (দশমিক <code>73.07</code>) · <strong>str</strong> (কোটেড লেখা <code>'ICT'</code>) · <strong>bool</strong> (<code>True</code> বা <code>False</code>)। আর <strong><code>input()</code></strong> সব সময় <code>str</code> নেয়—সংখ্যা যোগ করতে লিখতে হয় <strong><code>int(input())</code></strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">✂️ int(2.8) কেন 3 না হয়ে 2 হয়? (চাপো)</div>
+        <div class="flip-a"><code>int()</code> ফাংশন রাউন্ড করে না—এটি দশমিকের পরের অংশ (<code>.8</code>) সরাসরি বাদ দিয়ে শুধু পূর্ণসংখ্যা <strong>2</strong> রাখে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📥 input() দিয়ে 50 ও 100 নিলে int() না দিলে কী হবে? (চাপো)</div>
+        <div class="flip-a"><code>input()</code> সব ইনপুটকে স্ট্রিং (<code>str</code>) হিসেবে নেয়! তাই <code>'50' + '100'</code> হয়ে যাবে <code>'50100'</code>—গাণিতিক যোগফল ১৫০ পেতে অবশ্যই <code>int(input())</code> ব্যবহার করতে হবে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔄 একই ভেরিয়েবলে নতুন মান অ্যাসাইন করলে কী হয়? (চাপো)</div>
+        <div class="flip-a">আগের মান মুছে গিয়ে সর্বশেষ অ্যাসাইন করা মানটিই ভেরিয়েবলে জমা থাকে (যেমন <code>value_now=1</code> → <code>2</code> → <code>3</code>)।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📌</div>
+      <div class="coach-txt">
+        <strong>বোর্ড MCQ-এর হুবহু তালিকা (পৃষ্ঠা ১১৬):</strong> <code>9abc</code> ❌ (সংখ্যা দিয়ে শুরু), <code>$variable</code> ❌ (`$` চিহ্ন), <code>print</code> ❌ (সংরক্ষিত/ফাংশন নাম), <code>My Variable</code> ❌ (স্পেস আছে) — কিন্তু <strong><code>National_ID</code></strong> ও <strong><code>My_Variable</code></strong> ✅ ১০০% সঠিক!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ডাইনামিক টাইপিং (Python) বনাম স্ট্যাটিক টাইপিং (C/Java)</summary>
+      <div class="bridge-body">
+        <p>সি বা জাভায় ভেরিয়েবলের আগে টাইপ লিখতে হয় (যেমন <code>int age = 25;</code>), কিন্তু পাইথন হলো <strong>ডাইনামিক্যালি টাইপড (Dynamically Typed)</strong> ভাষা—সরাসরি <code>age = 25</code> লিখলেই পাইথন নিজেই বুঝে নেয় এর টাইপ <code>&lt;class 'int'&gt;</code>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">কেন <code>9abc</code> ও <code>$variable</code> পাইথনে ভুল ভেরিয়েবল নাম, আর <code>int(input())</code> কেন দরকার? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: পাইথন ভেরিয়েবল, ডেটাটাইপ, টাইপ কাস্টিং ও ইনপুট',
+  tag: 'অধ্যায় ৬ · পাঠ ২',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: { href: 'lesson-03-operators-conditions.html', label: 'পাঠ ৩: অপারেটর ও if-elif-else ল্যাব →' }
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! int(2.8) দশমিকের পরের অংশ বাদ দিয়ে পূর্ণসংখ্যা 2 তৈরি করে!'
+      : '💡 সঠিক উত্তর 2! পাইথনের int() কাস্টিং ফাংশন 2.8 থেকে শুধু পূর্ণসংখ্যা অংশ 2 রাখে।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const KW = new Set(['False','True','None','and','as','assert','async','await','break','class','continue','def','del','elif','else','except','finally','for','from','global','if','import','in','is','lambda','nonlocal','not','or','pass','raise','return','try','while','with','yield','print']);
+let testedValid = false, testedInvalid = false;
+const seenCast = new Set(['int']);
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'v1', text: 'ভেরিয়েবল বক্সে একটি অবৈধ নাম (যেমন 9abc বা $var) যাচাই করো' },
+  { id: 'v2', text: 'একটি বৈধ নাম (যেমন My_Score বা National_ID) যাচাই করো' },
+  { id: 'v3', text: 'সব ৪টি টাইপ কাস্টিং/ডেটাটাইপ বাটন (int, float, str, bool) পরীক্ষা করো' }
+], 'l2-mission', 'ভেরিয়েবল ও টাইপ-কাস্টিং ল্যাব সম্পন্ন!');
+
+document.getElementById('btnCheckVar').addEventListener('click', () => {
+  const nm = document.getElementById('varIn').value.trim();
+  const l1 = document.getElementById('chkLine1');
+  const mBox = document.getElementById('memBox');
+  document.getElementById('memName').textContent = nm || '(ফাঁকা)';
+  let reason = '';
+  if (!nm) reason = 'নাম ফাঁকা রাখা যাবে না!';
+  else if (/\s/.test(nm)) reason = 'ভেরিয়েবলের নামে স্পেস থাকা যাবে না!';
+  else if (/^[0-9]/.test(nm)) reason = 'সংখ্যা (0-9) দিয়ে শুরু করা যাবে না!';
+  else if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(nm)) reason = 'বিশেষ চিহ্ন (@, $, %, !) ব্যবহার নিষিদ্ধ!';
+  else if (KW.has(nm)) reason = 'এটি সংরক্ষিত কীওয়ার্ড / ফাংশন নাম!';
+
+  if (reason) {
+    l1.textContent = '❌ ভুল নাম: ' + reason;
+    l1.setAttribute('fill', '#f87171');
+    mBox.setAttribute('stroke', '#ef4444');
+    testedInvalid = true; L.bad(); mApi.done('v1');
+  } else {
+    l1.textContent = '✅ বৈধ পাইথন ভেরিয়েবল নাম: ' + nm;
+    l1.setAttribute('fill', '#34d399');
+    mBox.setAttribute('stroke', '#34d399');
+    testedValid = true; L.good(); mApi.done('v2');
+  }
+});
+
+function setCast(key, btnId, val, ty, expr) {
+  ['cInt', 'cFloat', 'cStr', 'cBool'].forEach(id => document.getElementById(id).classList.toggle('on', id === btnId));
+  document.getElementById('memVal').textContent = val;
+  document.getElementById('memType').textContent = ty;
+  document.getElementById('chkLine2').textContent = '>>> ' + expr;
+  seenCast.add(key); L.pop();
+  if (seenCast.size >= 4) mApi.done('v3');
+}
+document.getElementById('cInt').addEventListener('click', () => setCast('int', 'cInt', '2', "<class 'int'>", 'y = int(2.8)  # ফলাফল: 2'));
+document.getElementById('cFloat').addEventListener('click', () => setCast('float', 'cFloat', '3.0', "<class 'float'>", 'z = float("3")  # ফলাফল: 3.0'));
+document.getElementById('cStr').addEventListener('click', () => setCast('str', 'cStr', "'2'", "<class 'str'>", "y = str(2)  # ফলাফল: '2'"));
+document.getElementById('cBool').addEventListener('click', () => setCast('bool', 'cBool', 'True', "<class 'bool'>", 'a = True  # বুলিয়ান (True/False)'));
+
+L.sort(document.getElementById('sortBox'), ['✅ সঠিক ভেরিয়েবল নাম', '❌ ভুল ভেরিয়েবল নাম'], [
+  ['National_ID', 0],
+  ['this_variable_is_cool', 0],
+  ['My_Variable', 0],
+  ['9abc (সংখ্যা দিয়ে শুরু)', 1],
+  ['$variable ($ চিহ্ন আছে)', 1],
+  ['My Variable (স্পেস আছে)', 1]
+], 'l2-sort', 'ভেরিয়েবল নামকরণের সব নিয়ম নিখুঁতভাবে আয়ত্ত করেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'পাইথন ৩.১০-এ মোট কয়টি সংরক্ষিত কীওয়ার্ড (Keyword) আছে?', ans: 35, unit: 'টি', hint: 'পৃষ্ঠা ১১৬-এ লেখা আছে—৩০-এর বেশি, ৪০-এর কম (৩৫টি)!' },
+  { q: 'পাইথনে y = int(2.8) হলে print(y)-এর আউটপুট কত?', ans: 2, unit: '', hint: 'দশমিকের পরের অংশ বাদ যাবে!' },
+  { q: 'কোনো ভেরিয়েবলের ডেটাটাইপ জানার ফাংশন কী? (যেমন type())', ans: 'type()', accept: ['type()', 'type'], hint: 't দিয়ে শুরু ৪ অক্ষরের ফাংশন!' }
+], 'solve', 'ভেরিয়েবল ও টাইপ কাস্টিং গণনা নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'নিচের কোনটি পাইথন ভাষায় ভেরিয়েবলের সঠিক নাম?',
+    ['National_ID', '9abc', '$variable', 'print'],
+    'ভেরিয়েবলের নাম অক্ষর বা আন্ডারস্কোর দিয়ে শুরু হতে হয় এবং সংখ্যা/বিশেষ চিহ্ন/কীওয়ার্ড নিষিদ্ধ—তাই National_ID সঠিক।',
+    'অক্ষর দিয়ে শুরু, স্পেস বা বিশেষ চিহ্ন নেই!'
+  ],
+  [
+    'পাইথনে input() ফাংশন ব্যবহারকারীর কাছ থেকে যেকোনো মান কোন ডেটাটাইপে গ্রহণ করে?',
+    ['str (স্ট্রিং)', 'int (পূর্ণসংখ্যা)', 'float (দশমিক)', 'bool (বুলিয়ান)'],
+    'সংখ্যা বা অক্ষর যাই ইনপুট দেওয়া হোক না কেন, input() ফাংশন তা সব সময় স্ট্রিং (str) হিসেবে গ্রহণ করে।',
+    'পৃষ্ঠা ১১৯-এর input() নিয়ম মনে করো!'
+  ],
+  [
+    'test_variable = 73.07 হলে print(type(test_variable))-এর আউটপুট কোনটি?',
+    ["<class 'float'>", "<class 'int'>", "<class 'str'>", "<class 'bool'>"],
+    'ভগ্নাংশ বা দশমিকযুক্ত সংখ্যার ডেটাটাইপ হলো float।',
+    'দশমিক সংখ্যার ডেটাটাইপ কী?'
+  ],
+  [
+    'বুলিয়ান (bool) ডেটাটাইপে মোট কয়টি মান রাখা যায়?',
+    ['২টি (True ও False)', '১টি', '১০টি', 'অসীম সংখ্যক'],
+    'বুলিয়ান ডেটাটাইপে কেবল দুটি লজিক্যাল মান থাকে: True এবং False।',
+    'সত্য অথবা মিথ্যা!'
+  ]
+], 'quiz', 'পাঠ ২ ডেটাটাইপ চ্যাম্পিয়ন!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—ভেরিয়েবল নিয়ম ও int(input()) দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 দারুণ! এখন ভেরিয়েবল বা টাইপ কাস্টিংয়ে তোমার আর কখনো ভুল হবে না!';
+  L.win('l2-teach', 'পাঠ ২ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

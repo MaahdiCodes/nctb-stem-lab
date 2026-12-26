@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৫: অনুশীলনী ৬ ও বোর্ড প্রস্তুতি — আইসিটি অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #312e81; }
+  .sq-list { display: grid; gap: 10px; margin-top: 10px; }
+  .sq { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 12px 15px; }
+  .sq summary { cursor: pointer; font: 700 15.5px 'Hind Siliguri', sans-serif; color: #312e81; list-style: none; }
+  .sq p, .sq pre { margin: 8px 0 0; font-size: 14.5px; color: #1e293b; border-top: 1px dashed #a5b4fc; padding-top: 8px; }
+  .sq pre { background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 10px; border-top: none; overflow-x: auto; }
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+  .fc { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+  .fc:hover { transform: translateY(-2px); border-color: #4f46e5; }
+  .fc .q { font: 700 14.5px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .fc .a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #a5b4fc; font-size: 14px; color: #0f172a; }
+  .fc.flipped { background: #eef2ff; border-color: #4f46e5; }
+  .fc.flipped .a { display: block; }
+  .cert { background: linear-gradient(135deg, #312e81, #4f46e5); color: #fff; border-radius: 22px; padding: 22px; text-align: center; margin-top: 16px; }
+  .cert input { padding: 9px 14px; border-radius: 12px; border: none; width: min(280px, 90%); font: 600 15px 'Noto Sans Bengali', sans-serif; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+  <section id="rapid">
+    <h2>⚡ ৩-মিনিট বেসিক চেক ও বোর্ড ফাঁদ-শিকারি</h2>
+    <div class="coach">
+      <div class="coach-av">🏆</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> নবম-দশম শ্রেণির আইসিটি বইয়ের শেষ অধ্যায় এটি! এই এক পাতায় পাইথনের সব মূল নিয়ম, পাঠ্যবইয়ের <strong>সব ৬টি অফিশিয়াল MCQ (পৃষ্ঠা ১৩৪)</strong> এবং <strong>সব ৪টি অফিশিয়াল সংক্ষিপ্ত/প্রোগ্রামিং প্রশ্ন</strong> ঝালাই করে নাও!
+      </div>
+    </div>
+    <div id="rapidBox"></div>
+    <h3 style="margin-top:18px">🪤 বোর্ড ফাঁদ-শিকারি (ভুল ধারণা ধরো!)</h3>
+    <div id="trapBox"></div>
+  </section>
+
+  <section>
+    <h2>🔢 পাইথন আউটপুট ঝটপট-যাচাই</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <section>
+    <h2>📝 অনুশীলনী ৬: পাঠ্যবইয়ের সব ৬টি অফিশিয়াল MCQ + ২টি বোর্ড-মানের প্রশ্ন</h2>
+    <div class="coach">
+      <div class="coach-av">🐍</div>
+      <div class="coach-txt">
+        <strong>পরীক্ষার টিপস:</strong> প্রতিটি কোড-ভিত্তিক MCQ-তে উত্তর দেওয়ার আগে মনে মনে ১ লাইন করে ড্রাই-রান (Dry-Run) করে নাও—বিশেষ করে <code>int(2.8)</code>, <code>a % b</code> এবং <code>range(1, 6)</code>!
+      </div>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <h2>✍️ অনুশীলনী ৬: পাঠ্যবইয়ের সব ৪টি অফিশিয়াল সংক্ষিপ্ত ও প্রোগ্রামিং প্রশ্ন (মডেল উত্তর)</h2>
+    <div class="sq-list">
+      <details class="sq">
+        <summary>১. কম্পাইলার ও ইন্টারপ্রেটার কাকে বলে?</summary>
+        <p><strong>কম্পাইলার (Compiler):</strong> যে অনুবাদক সফটওয়্যার প্রোগ্রামিং ভাষার সবগুলো নির্দেশ নির্ভুল হলে একসাথে মেশিন কোডে রূপান্তর করে তাকে কম্পাইলার বলে। পুরো প্রোগ্রামের কোথাও ভুল থাকলে এটি রূপান্তর করতে পারে না।<br><strong>ইন্টারপ্রেটার (Interpreter):</strong> যে অনুবাদক সফটওয়্যার সব নির্দেশ একসাথে না করে একটি একটি করে ধারাবাহিকভাবে মেশিন কোডে রূপান্তর করে এবং কোনো লাইনে ভুল পেলে সেখানে এসে থেমে যায় তাকে ইন্টারপ্রেটার বলে।</p>
+      </details>
+      <details class="sq">
+        <summary>২. মেশিন কোড কাকে বলে?</summary>
+        <p>মূলত <strong>0 আর 1</strong>-এর সমন্বয়ে তৈরি বাইনারি কোডকে <strong>মেশিন কোড বা মেশিন ভাষা</strong> বলে, যা কম্পিউটার বা যেকোনো ইলেকট্রনিক ডিভাইস সরাসরি বুঝতে পারে।</p>
+      </details>
+      <details class="sq">
+        <summary>৩. হোয়াইল (while) লুপ ব্যবহার করে NCTB লেখাটিকে তিন বার প্রদর্শনের একটি প্রোগ্রাম লেখো।</summary>
+        <pre>i = 1
+while i &lt;= 3:
+    print('NCTB')
+    i = i + 1</pre>
+      </details>
+      <details class="sq">
+        <summary>৪. ১ থেকে ৫০ পর্যন্ত সকল ধনাত্মক সংখ্যার যোগফল নির্ণয়ের প্রোগ্রাম লেখো।</summary>
+        <pre>total = 0
+for i in range(1, 51):
+    total = total + i
+print('Sum =', total)   # আউটপুট: Sum = 1275</pre>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>🃏 ১২টি সুপার-রিভিশন ফ্ল্যাশকার্ড</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+
+    <details class="bridge" style="margin-top:18px">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — Python থেকে কম্পিটিটিভ প্রোগ্রামিং ও AI ক্যারিয়ার</summary>
+      <div class="bridge-body">
+        <p>অভিনন্দন! তুমি নবম-দশম শ্রেণিতেই প্রোগ্রামিংয়ের ৪টি মূল স্তম্ভ শিখে ফেললে: <strong>ভেরিয়েবল ও ডেটাটাইপ</strong>, <strong>অপারেটর</strong>, <strong>শর্ত (`if-elif-else`)</strong> এবং <strong>লুপ (`for/while`, `break/continue`)</strong>। এরপর ফাংশন (<code>def</code>) ও লিস্ট শিখলেই তুমি স্কুল প্রোগ্রামিং কনটেস্ট (NHSPC / BdOI) ও AI প্রজেক্টে অংশ নিতে পারবে!</p>
+      </div>
+    </details>
+
+    <div class="cert">
+      <div style="font-size:38px">🐍</div>
+      <h3 style="margin:6px 0;color:#fff">আইসিটি অধ্যায় ৬ + সম্পূর্ণ ICT গ্র্যান্ড সার্টিফিকেট!</h3>
+      <p style="margin:0 0 8px;color:rgba(255,255,255,.9)">তোমার নাম লিখে অধ্যায় ৬-এর শেষ তারাটি সংগ্রহ করো:</p>
+      <input id="stuName" placeholder="তোমার নাম লেখো...">
+      <div><button type="button" class="btn" id="certBtn" style="background:#fde047;color:#312e81">🎉 সার্টিফিকেট আনলক করো (+১ ★)</button></div>
+      <div id="certOut" style="margin-top:10px;font:700 15.5px 'Hind Siliguri',sans-serif;color:#fef08a"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l5',
+  title: 'পাঠ ৫: অনুশীলনী ৬ ও বোর্ড প্রস্তুতি',
+  tag: 'অধ্যায় ৬ · অনুশীলনী',
+  color: '#4f46e5',
+  maxStars: 4,
+  next: { href: '../index.html', label: 'আইসিটি সব ৬ অধ্যায় ✓ →' }
+});
+
+L.rapidCheck(document.getElementById('rapidBox'), [
+  '<strong>মেশিন কোড ও অনুবাদক:</strong> শুধু <code>0</code> ও <code>1</code> = মেশিন কোড; <strong>কম্পাইলার</strong> (সব একসাথে রূপান্তর) ও <strong>ইন্টারপ্রেটার</strong> (একটি একটি করে লাইন রূপান্তর)।',
+  '<strong>আউটপুট ও ইনপুট:</strong> প্রদর্শনের ফাংশন = <code>print()</code>; ইনপুট = <code>input()</code> (সব সময় <code>str</code> নেয়, পূর্ণসংখ্যার জন্য <code>int(input())</code>)।',
+  '<strong>ভেরিয়েবল নামকরণ:</strong> অক্ষর বা <code>_</code> দিয়ে শুরু (যেমন <code>National_ID</code> ✅); সংখ্যা (<code>9abc</code>), বিশেষ চিহ্ন (<code>$variable</code>), স্পেস বা ৩৫টি কীওয়ার্ড/<code>print</code> নিষিদ্ধ (❌); পাইথন Case Sensitive।',
+  '<strong>ডেটাটাইপ ও কাস্টিং:</strong> <code>int, float, str, bool</code>; <code>int(2.8)</code> = <strong>2</strong>; <code>a=5, b=2</code> হলে <code>a % b</code> = <strong>1</strong> (ভাগশেষ)।',
+  '<strong>লুপ ও কন্ট্রোল:</strong> <code>for i in range(1,6):</code> চলে <strong>৫ বার</strong> (1..5); <code>continue</code> = শুধু বর্তমান ধাপ স্কিপ; <code>break</code> = পুরো লুপ থামিয়ে বের হওয়া!'
+], '⚡ অধ্যায় ৬-এর ৩-মিনিট বেসিক চেক');
+
+L.match(document.getElementById('trapBox'), [
+  ['“অনুবাদক মেশিন কোডকে পাইথন কোডে রূপান্তর করে” (ভুল!)', 'অনুবাদক পাইথন/প্রোগ্রামিং কোডকে মেশিন কোডে রূপান্তর করে'],
+  ['“int(2.8)-এর মান রাউন্ড হয়ে 3 হয়” (ভুল!)', 'int(2.8) দশমিক অংশ বাদ দিয়ে 2 রিটার্ন করে'],
+  ['“for i in range(1,6) ৬ বার চলে” (ভুল!)', 'শেষ সংখ্যা 6 বাদ থাকে, তাই 1..5 মোট ৫ বার চলে'],
+  ['“9abc এবং $variable বৈধ ভেরিয়েবল নাম” (ভুল!)', 'National_ID বৈধ; সংখ্যা বা $ দিয়ে নাম শুরু করা যায় না']
+], 'l5-match', 'অধ্যায় ৬-এর সব বোর্ড ফাঁদ ধরে ফেলেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'পাইথনে y = int(2.8) হলে print(y)-এর মান কত?', ans: 2, unit: '', hint: '2!' },
+  { q: 'পাইথনে a = 5, b = 2 এবং y = a % b হলে print(y)-এর মান কত?', ans: 1, unit: '', hint: '৫ ÷ ২-এর ভাগশেষ ১!' },
+  { q: "for i in range(1, 6): print('ICT') — এখানে ICT কতবার প্রিন্ট হবে?", ans: 5, unit: 'বার', hint: '6 − 1 = 5!' }
+], 'solve', 'পাইথন আউটপুটে ১০০% নম্বর!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '[পাঠ্যবই নং ১] অনুবাদকের কাজ হলো— (i) সবগুলো নির্দেশ একসাথে মেশিন কোডে রূপান্তরিত করা (ii) একটি একটি করে নির্দেশ মেশিন কোডে রূপান্তরিত করা (iii) মেশিন কোডকে পাইথন কোডে রূপান্তরিত করা। নিচের কোনটি সঠিক?',
+    ['i ও ii', 'i ও iii', 'ii ও iii', 'i, ii ও iii'],
+    'কম্পাইলার সব নির্দেশ একসাথে (i) এবং ইন্টারপ্রেটার একটি একটি করে (ii) মেশিন কোডে রূপান্তর করে; অনুবাদক মেশিন কোডকে পাইথনে বদলায় না।',
+    '(iii) কি উল্টো কথা বলছে না?'
+  ],
+  [
+    '[পাঠ্যবই নং ২] পাইথন ভাষায় মনিটরে কোনো লেখা প্রদর্শন করার জন্য নিচের কোন ফাংশনটি ব্যবহার করা হয়?',
+    ['print()', 'printf()', 'print', 'println()'],
+    'পাইথনে আউটপুট দেখানোর সঠিক ফাংশন হলো print()।',
+    'বন্ধনীসহ পাইথনের ফাংশন কোনটি?'
+  ],
+  [
+    '[পাঠ্যবই নং ৩] নিচের কোনটি পাইথন ভাষায় ভেরিয়েবলের সঠিক নাম?',
+    ['National_ID', '9abc', '$variable', 'print'],
+    'ভেরিয়েবলের নাম সংখ্যা (9abc), বিশেষ চিহ্ন ($variable) বা সংরক্ষিত ফাংশন/কীওয়ার্ড (print) হতে পারে না; National_ID সঠিক।',
+    'পৃষ্ঠা ১১৬-এর ভেরিয়েবল তালিকাটি মনে করো!'
+  ],
+  [
+    '[পাঠ্যবই নং ৪] পাইথন ভাষায় y = int(2.8) হলে print(y)-এর মান কত হবে?',
+    ['2', '2.8', '28', '2.0'],
+    'int(2.8) দশমিক অংশ .8 বাদ দিয়ে পূর্ণসংখ্যা 2 তৈরি করে।',
+    'int() মানে পূর্ণসংখ্যা (Integer)!'
+  ],
+  [
+    '[পাঠ্যবই নং ৫] পাইথন ভাষায় a=5, b=2, y = a%b হলে print(y)-এর মান কত হবে?',
+    ['1', '2', '3', '5'],
+    '% অপারেটর ভাগশেষ নির্ণয় করে; ৫-কে ২ দিয়ে ভাগ করলে ভাগশেষ ১ থাকে।',
+    '৫ ÷ ২ = ২, ভাগশেষ কত?'
+  ],
+  [
+    "[পাঠ্যবই নং ৬] for i in range(1, 6): print('ICT') — এখানে ICT লেখাটি কতবার প্রদর্শিত হবে?",
+    ['৫', '১', '৩', '৬'],
+    'range(1, 6) মানে 1, 2, 3, 4, 5—মোট ৫টি মান, তাই ICT লেখাটি ৫ বার প্রদর্শিত হবে।',
+    '১ থেকে শুরু হয়ে ৬-এর আগ পর্যন্ত গুনে দেখো!'
+  ],
+  [
+    '[বোর্ড প্র্যাকটিস ৭] পাইথনে input() ফাংশন ডিফল্টভাবে কোন ডেটাটাইপে ডেটা গ্রহণ করে?',
+    ['str (স্ট্রিং)', 'int', 'float', 'bool'],
+    'ব্যবহারকারী যাই টাইপ করুক, input() তা স্ট্রিং (str) হিসেবে গ্রহণ করে।',
+    'সংখ্যা যোগ করতে কেন int(input()) লিখতে হয়?'
+  ],
+  [
+    '[বোর্ড প্র্যাকটিস ৮] লুপের ভেতরে কোন স্টেটমেন্ট পেলে লুপের কাজ সঙ্গে সঙ্গে বন্ধ হয়ে লুপ থেকে বের হয়ে আসে?',
+    ['break', 'continue', 'if', 'range'],
+    'break স্টেটমেন্ট লুপের নির্বাহ সম্পূর্ণ বন্ধ করে লুপের বাইরে নিয়ে আসে।',
+    'চলন্ত গাড়ির ব্রেক!'
+  ]
+], 'quiz', 'অধ্যায় ৬-এর সব অফিশিয়াল MCQ-তে দারুণ স্কোর!');
+
+const CARDS = [
+  ['মেশিন কোড কী?', 'শুধু 0 ও 1 দিয়ে তৈরি বাইনারি কোড, যা কম্পিউটার সরাসরি বোঝে।'],
+  ['কম্পাইলার (Compiler) কী?', 'সবগুলো নির্দেশ একসাথে মেশিন কোডে রূপান্তরকারী অনুবাদক।'],
+  ['ইন্টারপ্রেটার (Interpreter) কী?', 'একটি একটি করে লাইন ধারাবাহিকভাবে মেশিন কোডে রূপান্তরকারী অনুবাদক।'],
+  ['পাইথনে আউটপুট ফাংশন?', 'print() — যেমন print("Hello")।'],
+  ['পাইথন ৩.১০-এ কীওয়ার্ড সংখ্যা?', '৩৫টি সংরক্ষিত কীওয়ার্ড (ভেরিয়েবল নাম হিসেবে নিষিদ্ধ)।'],
+  ['ভেরিয়েবল নামকরণের মূল নিয়ম?', 'এক শব্দ, অক্ষর বা _ দিয়ে শুরু; সংখ্যা বা @, $, % নিষিদ্ধ; Case Sensitive।'],
+  ['পাইথনের ৪ মূল ডেটাটাইপ?', 'int (পূর্ণসংখ্যা), float (দশমিক), str (টেক্সট), bool (True/False)।'],
+  ['int(2.8) ও float(3)-এর মান?', 'int(2.8) = 2 এবং float(3) = 3.0।'],
+  ['a = 5, b = 2 হলে a % b?', '1 (কারণ % হলো মডুলাস বা ভাগশেষ অপারেটর)।'],
+  ['for i in range(1, 6) কতবার?', '৫ বার (i = 1, 2, 3, 4, 5 — শেষ সংখ্যা 6 বাদ!)।'],
+  ['continue বনাম break?', 'continue শুধু বর্তমান ধাপ স্কিপ করে; break পুরো লুপ থামিয়ে বের হয়।'],
+  ['১ থেকে ৫০ যোগফলের মান?', 'for i in range(1, 51) যোগ করে ফলাফল = 1275।']
+];
+const fcGrid = document.getElementById('fcGrid');
+CARDS.forEach(([q, a]) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="q">🔹 ${q}</div><div class="a">${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+document.getElementById('certBtn').addEventListener('click', () => {
+  const nm = document.getElementById('stuName').value.trim() || 'পাইথন প্রোগ্রামার';
+  document.getElementById('certOut').textContent = `🐍🏆 অভিনন্দন, ${nm}! তুমি অধ্যায় ৬ (পাইথন প্রোগ্রামিং) ও সম্পূর্ণ নবম-দশম শ্রেণির আইসিটি ল্যাব জয় করেছ!`;
+  L.win('l5-cert', 'অধ্যায় ৬ সার্টিফিকেট অর্জিত!');
+});
+</script>
+</body>
+</html>

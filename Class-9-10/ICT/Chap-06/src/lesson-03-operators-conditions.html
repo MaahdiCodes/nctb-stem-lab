@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: অপারেটর (%), তুলনা ও শর্তসাপেক্ষ if-elif-else ল্যাব — আইসিটি অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #312e81; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #4f46e5; background: #e0e7ff; color: #312e81; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #312e81; }
+  .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .ctrl-card { background: #f8fafc; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 12px 14px; }
+  .num-in { width: 70px; padding: 6px; border-radius: 8px; border: 1.5px solid #818cf8; font: 700 15px monospace; text-align: center; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #a5b4fc; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>⚖️ গাণিতিক অপারেটর (`%`), তুলনা ও `if-elif-else`</h2>
+    <div class="coach">
+      <div class="coach-av">🔀</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> পাইথনে সবচেয়ে মজার গাণিতিক অপারেটর হলো <strong>মডুলাস (<code>%</code>)</strong>—যা দুটি সংখ্যা ভাগ করার পর <strong>ভাগশেষ (Remainder)</strong> বের করে! যেমন <code>5 % 2 = 1</code> (কারণ ৫-কে ২ দিয়ে ভাগ করলে ভাগশেষ ১ থাকে!), আর জোড়-বিজোড় চেনার জাদুও হলো <code>n % 2 == 0</code>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">পাইথন ভাষায় <code>a = 5</code>, <code>b = 2</code> এবং <code>y = a % b</code> হলে <code>print(y)</code>-এর মান কত হবে?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="1">1</button>
+        <button type="button" class="pred-btn" data-ok="0">2</button>
+        <button type="button" class="pred-btn" data-ok="0">3</button>
+        <button type="button" class="pred-btn" data-ok="0">2.5</button>
+      </div>
+      <div class="pred-res" id="predRes3"></div>
+    </div>
+
+    <p><strong>৬টি রিলেশনাল (তুলনা) অপারেটর (পৃষ্ঠা ১২১):</strong> <code>==</code> (সমান), <code>!=</code> (অসমান), <code>&lt;</code> (ছোট), <code>&lt;=</code> (ছোট বা সমান), <code>&gt;</code> (বড়), এবং <code>&gt;=</code> (বড় বা সমান)। আর শর্তসাপেক্ষে সিদ্ধান্ত নিতে ব্যবহৃত হয় <strong><code>if</code>, <code>elif</code>, <code>else</code></strong> (যদি পরীক্ষা পাস মার্ক ৪০ হয়: <code>if mark &gt;= 40: Pass else: Fail</code>) এবং একাধিক নির্দিষ্ট কেস মেলাতে <strong><code>match-case</code></strong> (যেমন vowel বনাম consonant নির্ণয়)!</p>
+  </section>
+
+  <section>
+    <h2>🚦 লাইভ পাইথন মডুলাস (`%`) ও `if-elif-else` ব্রাঞ্চ সিমুলেটর</h2>
+    <p>নিচে <code>a</code> ও <code>b</code>-এর মান বদলে <code>a % b</code> দেখো, এবং পরীক্ষার নম্বর (<code>mark</code>) ও একটি ইংরেজি অক্ষর (<code>char</code>) দিয়ে <strong><code>if / elif / else</code></strong> কোন পথে চলে তা লাইভ দেখো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="ifSvg" viewBox="0 0 680 220" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="220" rx="16" fill="#0f172a"/>
+        <!-- Diamond Condition -->
+        <polygon points="340,22 455,66 340,110 225,66" fill="#312e81" stroke="#818cf8" stroke-width="2.5"/>
+        <text id="condTxt" x="340" y="71" fill="#fef08a" font-size="14" font-weight="700" text-anchor="middle" font-family="monospace">mark &gt;= 40 ?</text>
+
+        <!-- True Path -->
+        <line id="lineT" x1="225" y1="66" x2="120" y2="145" stroke="#10b981" stroke-width="3.5"/>
+        <text x="152" y="96" fill="#34d399" font-size="12.5" font-weight="700" font-family="Fredoka, sans-serif">True (সত্য)</text>
+        <rect id="boxT" x="38" y="145" width="185" height="52" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+        <text x="130" y="176" fill="#d1fae5" font-size="14" font-weight="700" text-anchor="middle" font-family="monospace">print('Pass 🎉')</text>
+
+        <!-- False Path -->
+        <line id="lineF" x1="455" y1="66" x2="560" y2="145" stroke="#475569" stroke-width="2.5"/>
+        <text x="528" y="96" fill="#f87171" font-size="12.5" font-weight="700" font-family="Fredoka, sans-serif">False (মিথ্যা)</text>
+        <rect id="boxF" x="457" y="145" width="185" height="52" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+        <text x="549" y="176" fill="#fecaca" font-size="14" font-weight="700" text-anchor="middle" font-family="monospace">print('Fail ❌')</text>
+
+        <text id="modBanner" x="340" y="198" fill="#bae6fd" font-size="13.5" font-weight="700" text-anchor="middle" font-family="monospace">5 % 2 = 1 (ভাগশেষ ১ → বিজোড়)</text>
+      </svg>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="ctrl-card">
+        <div style="font:700 14px 'Hind Siliguri',sans-serif;color:#312e81">🎯 শর্ত পরীক্ষা (if mark &gt;= 40)</div>
+        <label style="font-size:13.5px">পরীক্ষার নম্বর (<code>mark</code>): <strong id="mkLbl">75</strong>
+          <input id="mkSl" type="range" min="0" max="100" value="75" style="width:100%;margin-top:5px">
+        </label>
+        <div id="gradeOut" style="font-size:13.5px;font-weight:700;color:#059669;margin-top:4px">আউটপুট: Pass 🎉 (A গ্রেড)</div>
+      </div>
+      <div class="ctrl-card">
+        <div style="font:700 14px 'Hind Siliguri',sans-serif;color:#312e81">➗ মডুলাস (a % b) ও Vowel চেকার</div>
+        <div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          a=<input id="modA" class="num-in" type="number" value="5">
+          b=<input id="modB" class="num-in" type="number" value="2">
+          <button type="button" class="btn" id="btnMod" style="background:#4f46e5;padding:6px 10px">a % b</button>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center">
+          অক্ষর: <input id="vowIn" class="num-in" maxlength="1" value="a" style="width:48px">
+          <button type="button" class="btn" id="btnVow" style="background:#059669;padding:6px 10px">Vowel চেক</button>
+          <span id="vowOut" style="font-size:13px;font-weight:700;color:#312e81">a is a vowel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: রিলেশনাল ও গাণিতিক অপারেটর মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 শর্ত লেখার নিয়ম ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 পাইথনে <code>=</code> আর <code>==</code> কখনো গোলাবে না! <strong>একটা সমান (<code>=</code>)</strong> = ভেরিয়েবলে মান রাখা (Assignment: <code>a = 5</code>); আর <strong>দুটো সমান (<code>==</code>)</strong> = দুপাশ সমান কিনা তুলনা করা (Equal: <code>if a == 5:</code>)! আর প্রতিটি <code>if / elif / else</code>-এর শেষে কোলন (<code>:</code>) ও পরের লাইনে ইন্ডেন্টেশন (ফাঁকা জায়গা) দিতে হয়!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔍 তিনটি সংখ্যার মধ্যে বড় সংখ্যা বের করতে কোন লজিক্যাল অপারেটর লাগে? (চাপো)</div>
+        <div class="flip-a"><strong><code>and</code></strong> অপারেটর! যেমন <code>if (num1 &gt;= num2) and (num1 &gt;= num3):</code> — দুটো শর্তই সত্য হলে <code>num1</code> সবচেয়ে বড়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔤 পাইথনে অক্ষরটি vowel কিনা তা দুটি উপায়ে কীভাবে পরীক্ষা করা যায়? (চাপো)</div>
+        <div class="flip-a">(১) <code>match char: case "a": ... case _:</code> (পৃষ্ঠা ১২৬) অথবা (২) লিস্ট ব্যবহার করে <code>vowels = ['a','e','i','o','u','A','E','I','O','U']</code> → <code>if char in vowels:</code>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">≠ পাইথনে ‘অসমান (Not Equal)’ বোঝাতে কোন চিহ্ন ব্যবহৃত হয়? (চাপো)</div>
+        <div class="flip-a"><strong><code>!=</code></strong> — যেমন বিজোড় সংখ্যা খুঁজতে লেখা হয় <code>if (i % 2 != 0):</code>!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📐</div>
+      <div class="coach-txt">
+        <strong>ইন্ডেন্টেশন (Indentation) মনে রেখো:</strong> সি ভাষায় <code>{ }</code> ব্র্যাকেট লাগে, কিন্তু পাইথনে <code>if condition:</code>-এর নিচের লাইনগুলো ৪ স্পেস ডানে সরিয়ে (Indent করে) লিখতে হয়!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট মডুলাস সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — পাইথন `match-case` (প্যাটার্ন ম্যাচিং) ও বুলিয়ান অ্যালজেব্রা</summary>
+      <div class="bridge-body">
+        <p>পাইথন ৩.১০ থেকে যুক্ত হয়েছে আধুনিক <strong><code>match-case</code></strong> স্টেটমেন্ট (যেখানে <code>case _:</code> হলো ডিফল্ট কেস), যা সি/জাভার <code>switch-case</code>-এর চেয়েও শক্তিশালী! আর <code>and</code>, <code>or</code>, <code>not</code>-এর ভিত্তি হলো উচ্চতর শ্রেণির <strong>বুলিয়ান অ্যালজেব্রা</strong>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">পাইথনে <code>=</code> ও <code>==</code>-এর পার্থক্য কী, এবং <code>%</code> অপারেটর দিয়ে কীভাবে কোনো সংখ্যা জোড় না বিজোড় তা বোঝা যায়? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পাঠ ৩: অপারেটর (%), তুলনা ও শর্তসাপেক্ষ if-elif-else ল্যাব',
+  tag: 'অধ্যায় ৬ · পাঠ ৩',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: { href: 'lesson-04-loops-break-continue.html', label: 'পাঠ ৪: for ও while লুপ ট্রেসার →' }
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes3').textContent = ok
+      ? '🎯 একদম ঠিক! % হলো মডুলাস (ভাগশেষ) অপারেটর—৫-কে ২ দিয়ে ভাগ করলে ভাগশেষ ১ থাকে!'
+      : '💡 সঠিক উত্তর 1! পাইথনে % অপারেটর ভাগশেষ বের করে; ৫ ÷ ২ করলে ভাগফল ২ ও ভাগশেষ ১।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+let sawPass = false, sawFail = false;
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'c1', text: 'নম্বর স্লাইডার ৪০-এর নিচে নামিয়ে else (Fail) পথটি চালু করো' },
+  { id: 'c2', text: 'a ও b বদলে a % b (মডুলাস) বাটনে চাপ দিয়ে ভাগশেষ দেখো' },
+  { id: 'c3', text: 'Vowel চেকারে যেকোনো একটি অক্ষর পরীক্ষা করো' }
+], 'l3-mission', 'অপারেটর ও if-elif-else ল্যাব জয় করেছ!');
+
+document.getElementById('mkSl').addEventListener('input', e => {
+  const m = Number(e.target.value);
+  document.getElementById('mkLbl').textContent = m;
+  document.getElementById('condTxt').textContent = `${m} >= 40 ?`;
+  const pass = m >= 40;
+  document.getElementById('lineT').setAttribute('stroke', pass ? '#10b981' : '#475569');
+  document.getElementById('boxT').setAttribute('fill', pass ? '#064e3b' : '#1e293b');
+  document.getElementById('lineF').setAttribute('stroke', !pass ? '#ef4444' : '#475569');
+  document.getElementById('boxF').setAttribute('fill', !pass ? '#7f1d1d' : '#1e293b');
+  const g = m >= 80 ? 'A+' : m >= 70 ? 'A' : m >= 60 ? 'A-' : m >= 50 ? 'B' : m >= 40 ? 'Pass' : 'Fail';
+  document.getElementById('gradeOut').textContent = pass ? `আউটপুট: Pass 🎉 (${g})` : 'আউটপুট: Fail ❌ (else ব্লক চলেছে!)';
+  document.getElementById('gradeOut').style.color = pass ? '#059669' : '#dc2626';
+  if (pass) sawPass = true; else { sawFail = true; mApi.done('c1'); }
+});
+
+document.getElementById('btnMod').addEventListener('click', () => {
+  const a = Number(document.getElementById('modA').value) || 0;
+  const b = Number(document.getElementById('modB').value) || 1;
+  const r = a % b;
+  document.getElementById('modBanner').textContent = `${a} % ${b} = ${r} (ভাগশেষ ${L.BN(r)}${b === 2 ? (r === 0 ? ' → জোড়' : ' → বিজোড়') : ''})`;
+  L.pop(); mApi.done('c2');
+});
+
+document.getElementById('btnVow').addEventListener('click', () => {
+  const ch = (document.getElementById('vowIn').value || 'a').trim()[0] || 'a';
+  const isV = 'aeiouAEIOU'.includes(ch);
+  document.getElementById('vowOut').textContent = isV ? `${ch} is a vowel ✅` : `${ch} is a consonant 🔤`;
+  L.good(); mApi.done('c3');
+});
+
+L.match(document.getElementById('matchBox'), [
+  ['%', 'ভাগশেষ (Modulus / Remainder) নির্ণয় করে'],
+  ['==', 'দুটি অপার‍্যান্ড সমান কিনা তুলনা করে (Equal)'],
+  ['!=', 'দুটি অপার‍্যান্ড অসমান কিনা তুলনা করে (Not Equal)'],
+  ['>=', 'বাম পাশ ডান পাশের চেয়ে বড় বা সমান (Greater or equal)'],
+  ['elif', 'প্রথম if মিথ্যা হলে বিকল্প আরেকটি শর্ত যাচাই']
+], 'l3-match', 'সব অপারেটর ও শর্তের চিহ্ন নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'পাইথনে a = 5, b = 2 হলে y = a % b-এর মান কত?', ans: 1, unit: '', hint: '৫ ÷ ২ করলে ভাগশেষ ১!' },
+  { q: 'পাইথনে 17 % 5-এর মান কত?', ans: 2, unit: '', hint: '৫ × ৩ = ১৫; ১৭ − ১৫ = ?' },
+  { q: 'পাইথনে 12 % 4-এর মান কত?', ans: 0, unit: '', hint: '১২ নিঃশেষে ৪ দ্বারা বিভাজ্য!' }
+], 'solve', 'মডুলাস গণনায় ১০০% নম্বর!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'পাইথন ভাষায় a=5, b=2 এবং y = a % b হলে print(y)-এর মান কত হবে?',
+    ['1', '2', '3', '5'],
+    'মডুলাস (%) অপারেটর ভাগশেষ রিটার্ন করে; ৫-কে ২ দিয়ে ভাগ করলে ভাগশেষ ১।',
+    '৫ ÷ ২-এর ভাগশেষ কত?'
+  ],
+  [
+    'পাইথনে কোনো সংখ্যা বিজোড় (odd) কিনা পরীক্ষা করার সঠিক শর্ত কোনটি?',
+    ['if (i % 2 != 0):', 'if (i + 2 == 0):', 'if (i * 2 == 0):', 'if (i = 2):'],
+    'কোনো সংখ্যাকে ২ দিয়ে ভাগ করলে ভাগশেষ শূন্য না হলে (i % 2 != 0) সংখ্যাটি বিজোড়।',
+    'পৃষ্ঠা ১২৮-এর বিজোড় সংখ্যা প্রোগ্রাম মনে করো!'
+  ],
+  [
+    'পাইথনে দুটি মান অসমান (Not Equal) কিনা তা যাচাইয়ের রিলেশনাল অপারেটর কোনটি?',
+    ['!=', '==', '<=', '>='],
+    '!= (Not Equal) অপারেটর দুপাশের মান অসমান হলে True ফলাফল দেয়।',
+    'বিস্ময়চিহ্ন (!) + সমান (=)!'
+  ],
+  [
+    'তিনটি সংখ্যার মধ্যে num1 সবচেয়ে বড় কিনা যাচাইয়ের সঠিক শর্ত কোনটি?',
+    ['if (num1 >= num2) and (num1 >= num3):', 'if (num1 == num2):', 'if (num1 < num2):', 'if num1 = num2:'],
+    'num1-কে num2 ও num3 উভয়ের চেয়ে বড় বা সমান হতে হবে, তাই and অপারেটর ব্যবহৃত হয়।',
+    'দুটো শর্তই একসাথে সত্য হতে কী লাগে?'
+  ]
+], 'quiz', 'পাঠ ৩ লজিক চ্যাম্পিয়ন!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—= বনাম == এবং % দিয়ে জোড়-বিজোড় পরীক্ষা বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! কন্ডিশনাল লজিক ও মডুলাস এখন তোমার নখদর্পণে!';
+  L.win('l3-teach', 'পাঠ ৩ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

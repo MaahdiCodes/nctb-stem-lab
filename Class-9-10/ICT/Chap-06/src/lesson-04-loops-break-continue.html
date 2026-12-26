@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: for ও while লুপ এবং break-continue কোড ট্রেসার — আইসিটি অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #312e81; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #4f46e5; background: #e0e7ff; color: #312e81; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #312e81; }
+  .lp-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .lp-btn { padding: 8px 13px; border-radius: 11px; border: 1.5px solid #a5b4fc; background: #fff; color: #312e81; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .lp-btn.on, .lp-btn.on:hover:not(:disabled) { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  .trace-box { background: #0f172a; color: #e2e8f0; border-radius: 14px; padding: 14px 16px; font-family: monospace; font-size: 13.5px; line-height: 1.65; margin-top: 10px; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #a5b4fc; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🔁 `for` লুপ, `while` লুপ এবং `break` বনাম `continue`</h2>
+    <div class="coach">
+      <div class="coach-av">🎡</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> একই কাজ ১০ বার বা ৫০ বার করতে চাইলে ৫০ বার <code>print()</code> না লিখে আমরা ব্যবহার করি <strong>লুপ (Loop)</strong>! পাইথনের <code>range(1, 6)</code>-এর সবচেয়ে গুরুত্বপূর্ণ নিয়মটি মনে রেখো: <strong>শুরু (1) অন্তর্ভুক্ত, কিন্তু শেষ সংখ্যা (6) বাদ!</strong> তাই <code>range(1, 6)</code> মানে <code>1, 2, 3, 4, 5</code>—মোট <strong>৫ বার</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">নিচের পাইথন কোডটি চালালে <code>ICT</code> লেখাটি মোট কতবার প্রদর্শিত হবে?<br><code>for i in range(1, 6):<br>&nbsp;&nbsp;print('ICT')</code></p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">১ বার</button>
+        <button type="button" class="pred-btn" data-ok="0">৩ বার</button>
+        <button type="button" class="pred-btn" data-ok="1">৫ বার</button>
+        <button type="button" class="pred-btn" data-ok="0">৬ বার</button>
+      </div>
+      <div class="pred-res" id="predRes4"></div>
+    </div>
+
+    <p><strong><code>while</code> লুপ (পৃষ্ঠা ১৩০):</strong> শর্ত সাপেক্ষে বারবার স্টেটমেন্ট চালাতে <code>while condition:</code> ব্যবহৃত হয়; এর ৩ অংশ—Counter Initialization, Condition, এবং Counter Increment/Decrement। লুপের ভেতরে আরেকটি লুপ থাকলে তাকে <strong>নেস্টেড লুপ (Nested Loop)</strong> বলে। আর <strong><code>continue</code></strong> কেবল ওই একটি ধাপ এড়িয়ে (skip করে) পরের ধাপে চলে যায়; কিন্তু <strong><code>break</code></strong> চলন্ত গাড়িতে ব্রেক কষার মতো পুরো লুপটিই সঙ্গে সঙ্গে থামিয়ে বের হয়ে আসে!</p>
+  </section>
+
+  <section>
+    <h2>🎬 স্টেপ-বাই-স্টেপ পাইথন লুপ ও `break / continue` কোড ট্রেসার</h2>
+    <p>পাঠ্যবইয়ের ৪টি আসল প্রোগ্রাম বাছাই করো এবং <strong>“▶️ পরের ধাপ (Step)”</strong> বা <strong>“⚡ পুরোটা চালাও”</strong> চেপে <code>i</code>-এর মান ও কনসোল আউটপুট লাইভ দেখো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lp-bar" id="progTabs"></div>
+
+    <div class="lab-stage">
+      <svg id="lpSvg" viewBox="0 0 680 175" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="175" rx="16" fill="#0f172a"/>
+        <!-- Loop Counter -->
+        <rect x="24" y="24" width="170" height="126" rx="14" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+        <text x="109" y="50" fill="#c7d2fe" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🔢 লুপ ভেরিয়েবল</text>
+        <text id="svgVar" x="109" y="96" fill="#fde047" font-size="28" font-weight="700" text-anchor="middle" font-family="monospace">i = 1</text>
+        <text id="svgCond" x="109" y="130" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle" font-family="monospace">শর্ত: True</text>
+
+        <!-- Console Output Box -->
+        <rect x="216" y="24" width="440" height="126" rx="14" fill="#020617" stroke="#34d399" stroke-width="2"/>
+        <text x="234" y="48" fill="#6ee7b7" font-size="13" font-weight="700" font-family="Hind Siliguri, sans-serif">🖥️ কনসোল আউটপুট (Python Shell)</text>
+        <text id="svgOut1" x="234" y="84" fill="#f8fafc" font-size="14" font-family="monospace">&gt;&gt;&gt; চালাতে নিচের বাটনে চাপো!</text>
+        <text id="svgOut2" x="234" y="114" fill="#fde047" font-size="13" font-family="Hind Siliguri, sans-serif"></text>
+        <text id="svgOut3" x="234" y="138" fill="#94a3b8" font-size="12" font-family="Hind Siliguri, sans-serif"></text>
+      </svg>
+    </div>
+
+    <div class="trace-box" id="codePre"></div>
+
+    <div class="lp-bar" style="margin-top:10px">
+      <button type="button" class="btn" id="btnStep" style="background:#4f46e5">▶️ পরের ধাপ (Step)</button>
+      <button type="button" class="btn" id="btnRunAll" style="background:#059669">⚡ পুরো প্রোগ্রাম চালাও</button>
+      <button type="button" class="btn" id="btnResetLp" style="background:#475569">🔄 রিসেট</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: পাইথন লুপ কোড ও তার আউটপুট মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 লুপের সুপার-শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 লুপের ৩ গোল্ডেন রুল: (১) <code>range(a, b)</code> চলে <strong><code>b − a</code></strong> বার (যেমন <code>range(1, 6)</code> = ৫ বার, <code>range(1, 51)</code> = ৫০ বার!); (২) <strong><code>continue</code></strong> = শুধু বর্তমান ধাপ বাদ (Skip); (৩) <strong><code>break</code></strong> = পুরো লুপ থামিয়ে বের হওয়া (Stop)!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔁 while লুপ দিয়ে NCTB লেখা ৩ বার দেখানোর কোড কী? (চাপো)</div>
+        <div class="flip-a"><code>i = 1<br>while i &lt;= 3:<br>&nbsp;&nbsp;print('NCTB')<br>&nbsp;&nbsp;i = i + 1</code></div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">➕ ১ থেকে ৫০ পর্যন্ত ধনাত্মক সংখ্যার যোগফলের কোড কী? (চাপো)</div>
+        <div class="flip-a"><code>total = 0<br>for i in range(1, 51):<br>&nbsp;&nbsp;total = total + i<br>print(total)</code> → ফলাফল: <strong>1275</strong>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🛑 continue বনাম break-এর মূল পার্থক্য কী? (চাপো)</div>
+        <div class="flip-a">পৃষ্ঠা ১৩৩: <code>if num == 4: continue</code> শুধু ৪ বাদ দিয়ে বাকি ১–১০ প্রিন্ট করে; আর <code>if i == 5: break</code> ৫-এ পৌঁছেই লুপ থামিয়ে দেয় (প্রিন্ট হয় ০, ১, ২, ৩, ৪)!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚠️</div>
+      <div class="coach-txt">
+        <strong>ইনফিনিট লুপ (Infinite Loop) সাবধান!</strong> <code>while</code> লুপের ভেতরে <code>i = i + 1</code> (Counter Increment) লিখতে ভুলে গেলে শর্ত কখনোই মিথ্যা হবে না—লুপ অনন্তকাল চলতেই থাকবে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ লুপ আউটপুট গণনা ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — নেস্টেড লুপ ও অ্যালগরিদম টাইম কমপ্লেক্সিটি</summary>
+      <div class="bridge-body">
+        <p>পাঠ্যবইয়ের পৃষ্ঠা ১২৮-এর পিরামিড প্রোগ্রামে (<code>for i in range(1,10): for j in range(1, i+1):</code>) একটি লুপের ভেতরে আরেকটি লুপ আছে—এটিই <strong>Nested Loop</strong>। কম্পিউটার সায়েন্সে গ্রাফিক্স পিক্সেল প্রসেসিং, ম্যাট্রিক্স গুণ এবং গেম বোর্ড রেন্ডারিং—সব জায়গাতেই নেস্টেড লুপ ব্যবহৃত হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px"><code>range(1, 6)</code> কেন ৬ বার না চলে ৫ বার চলে, এবং <code>break</code> ও <code>continue</code>-এর পার্থক্য কী? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'পাঠ ৪: for ও while লুপ এবং break-continue কোড ট্রেসার',
+  tag: 'অধ্যায় ৬ · পাঠ ৪',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: { href: 'lesson-05-practice.html', label: 'পাঠ ৫: অনুশীলনী ৬ ও বোর্ড প্রস্তুতি →' }
+});
+
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes4').textContent = ok
+      ? '🎯 একদম ঠিক! range(1, 6) মানে i = 1, 2, 3, 4, 5 — মোট ৫ বার ICT প্রিন্ট হবে!'
+      : '💡 সঠিক উত্তর ৫ বার! range(start, stop)-এ শেষ সংখ্যা 6 বাদ থাকে, তাই 1 থেকে 5 পর্যন্ত ৫ বার চলবে।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const PROGS = [
+  {
+    id: 'for5', name: "1. for range(1,6)",
+    code: "for i in range(1, 6):\n    print('ICT')",
+    steps: [
+      { v: 'i = 1', c: '1 < 6 (True)', out: 'ICT', note: '১ম বার প্রিন্ট হলো' },
+      { v: 'i = 2', c: '2 < 6 (True)', out: 'ICT, ICT', note: '২য় বার প্রিন্ট হলো' },
+      { v: 'i = 3', c: '3 < 6 (True)', out: 'ICT × 3', note: '৩য় বার প্রিন্ট হলো' },
+      { v: 'i = 4', c: '4 < 6 (True)', out: 'ICT × 4', note: '৪র্থ বার প্রিন্ট হলো' },
+      { v: 'i = 5', c: '5 < 6 (True)', out: 'ICT × 5 ✅', note: '৫ম বার শেষে 6 বাদ থাকায় লুপ শেষ!' }
+    ]
+  },
+  {
+    id: 'wh3', name: "2. while NCTB (৩ বার)",
+    code: "i = 1\nwhile i <= 3:\n    print('NCTB')\n    i = i + 1",
+    steps: [
+      { v: 'i = 1', c: '1 <= 3 (True)', out: 'NCTB', note: 'প্রিন্ট শেষে i হলো 2' },
+      { v: 'i = 2', c: '2 <= 3 (True)', out: 'NCTB, NCTB', note: 'প্রিন্ট শেষে i হলো 3' },
+      { v: 'i = 3', c: '3 <= 3 (True)', out: 'NCTB, NCTB, NCTB ✅', note: 'i = 4 হলে 4 <= 3 False → লুপ বন্ধ!' }
+    ]
+  },
+  {
+    id: 'cont', name: "3. continue (৪ বাদ!)",
+    code: "for num in range(1, 7):\n    if num == 4:\n        continue\n    print(num, end=' ')",
+    steps: [
+      { v: 'num = 1', c: '1 != 4', out: '1', note: 'প্রিন্ট হলো 1' },
+      { v: 'num = 2', c: '2 != 4', out: '1 2', note: 'প্রিন্ট হলো 2' },
+      { v: 'num = 3', c: '3 != 4', out: '1 2 3', note: 'প্রিন্ট হলো 3' },
+      { v: 'num = 4', c: '4 == 4 → continue!', out: '1 2 3 (৪ স্কিপ!)', note: 'continue শুধু ৪ বাদ দিয়ে পরের ধাপে গেল!' },
+      { v: 'num = 5', c: '5 != 4', out: '1 2 3 5', note: 'প্রিন্ট হলো 5' },
+      { v: 'num = 6', c: '6 != 4', out: '1 2 3 5 6 ✅', note: '৪ ছাড়া বাকি সব প্রিন্ট সম্পন্ন!' }
+    ]
+  },
+  {
+    id: 'brk', name: "4. break (৫-এ থামো!)",
+    code: "for i in range(0, 10):\n    if i == 5:\n        break\n    print(i)",
+    steps: [
+      { v: 'i = 0', c: '0 != 5', out: '0', note: 'প্রিন্ট হলো 0' },
+      { v: 'i = 1', c: '1 != 5', out: '0, 1', note: 'প্রিন্ট হলো 1' },
+      { v: 'i = 2', c: '2 != 5', out: '0, 1, 2', note: 'প্রিন্ট হলো 2' },
+      { v: 'i = 3', c: '3 != 5', out: '0, 1, 2, 3', note: 'প্রিন্ট হলো 3' },
+      { v: 'i = 4', c: '4 != 5', out: '0, 1, 2, 3, 4', note: 'প্রিন্ট হলো 4' },
+      { v: 'i = 5', c: '5 == 5 → BREAK! 🛑', out: '0, 1, 2, 3, 4 ✅', note: 'break পুরো লুপ থামিয়ে বের হয়ে এসেছে!' }
+    ]
+  }
+];
+
+const seenProgs = new Set();
+let curP = 0, stepIdx = -1;
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'lp1', text: 'for range(1,6) অথবা while NCTB প্রোগ্রামটি ধাপে ধাপে চালাও' },
+  { id: 'lp2', text: 'continue (৪ বাদ) প্রোগ্রামটি চালিয়ে দেখো কীভাবে ৪ স্কিপ হয়' },
+  { id: 'lp3', text: 'break (৫-এ থামো) প্রোগ্রামটি চালিয়ে দেখো কীভাবে লুপ থামে' }
+], 'l4-mission', 'পাইথন লুপ ও break/continue ট্রেসার জয় করেছ!');
+
+const progTabs = document.getElementById('progTabs');
+function selectProg(idx) {
+  curP = idx; stepIdx = -1;
+  progTabs.querySelectorAll('.lp-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
+  document.getElementById('codePre').textContent = PROGS[idx].code;
+  document.getElementById('svgVar').textContent = 'প্রস্তুত';
+  document.getElementById('svgCond').textContent = 'শুরু করো';
+  document.getElementById('svgOut1').textContent = '>>> পরের ধাপ বা পুরো প্রোগ্রাম চাপো!';
+  document.getElementById('svgOut2').textContent = '';
+  document.getElementById('svgOut3').textContent = '';
+}
+PROGS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'lp-btn' + (i === 0 ? ' on' : ''); b.textContent = p.name;
+  b.addEventListener('click', () => { selectProg(i); L.pop(); });
+  progTabs.appendChild(b);
+});
+selectProg(0);
+
+function showStep(s) {
+  document.getElementById('svgVar').textContent = s.v;
+  document.getElementById('svgCond').textContent = s.c;
+  document.getElementById('svgOut1').textContent = 'আউটপুট: ' + s.out;
+  document.getElementById('svgOut2').textContent = 'বিশ্লেষণ: ' + s.note;
+  document.getElementById('svgOut3').textContent = `ধাপ ${L.BN(stepIdx + 1)} / ${L.BN(PROGS[curP].steps.length)}`;
+  seenProgs.add(PROGS[curP].id);
+  if (PROGS[curP].id === 'for5' || PROGS[curP].id === 'wh3') mApi.done('lp1');
+  if (PROGS[curP].id === 'cont') mApi.done('lp2');
+  if (PROGS[curP].id === 'brk') mApi.done('lp3');
+}
+
+document.getElementById('btnStep').addEventListener('click', () => {
+  const st = PROGS[curP].steps;
+  if (stepIdx < st.length - 1) stepIdx++;
+  showStep(st[stepIdx]);
+  L.pop();
+});
+
+document.getElementById('btnRunAll').addEventListener('click', () => {
+  const st = PROGS[curP].steps;
+  stepIdx = st.length - 1;
+  showStep(st[stepIdx]);
+  L.good();
+});
+
+document.getElementById('btnResetLp').addEventListener('click', () => { selectProg(curP); L.pop(); });
+
+L.match(document.getElementById('matchBox'), [
+  ['for i in range(1, 6):', 'i = 1, 2, 3, 4, 5 (মোট ৫ বার চলে)'],
+  ['for i in range(1, 51):', '১ থেকে ৫০ পর্যন্ত মোট ৫০ বার চলে'],
+  ['while condition:', 'শর্ত সত্য বা শূন্যহীন (Non-Zero) থাকা পর্যন্ত চলে'],
+  ['continue স্টেটমেন্ট', 'শুধু বর্তমান ধাপ বাদ দিয়ে পরের আবর্তনে চলে যায়'],
+  ['break স্টেটমেন্ট', 'চলমান লুপকে সঙ্গে সঙ্গে থামিয়ে বের করে আনে']
+], 'l4-match', 'সব ৫টি লুপ ধারণার মিল নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: "for i in range(1, 6): print('ICT') — এখানে ICT কতবার প্রিন্ট হবে?", ans: 5, unit: 'বার', hint: '6 − 1 = 5!' },
+  { q: '১ থেকে ৫০ পর্যন্ত সব ধনাত্মক পূর্ণসংখ্যার যোগফল (1+2+...+50) কত?', ans: 1275, unit: '', hint: 'n(n+1)/2 = 50 × 51 / 2 = ?' },
+  { q: 'for i in range(0, 10): if i == 5: break; print(i) — মোট কয়টি সংখ্যা (0,1,2,3,4) প্রিন্ট হবে?', ans: 5, unit: 'টি', hint: '0, 1, 2, 3, 4 গুনে দেখো!' }
+], 'solve', 'লুপের সব গণনা ১০০% নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    "for i in range(1, 6): print('ICT') — এখানে ICT লেখাটি কতবার প্রদর্শিত হবে?",
+    ['৫', '১', '৩', '৬'],
+    'range(1, 6) মানে 1 থেকে 5 পর্যন্ত ৫টি মান, তাই ICT লেখাটি ৫ বার প্রদর্শিত হবে।',
+    'range(start, stop)-এ শেষ সংখ্যাটি অন্তর্ভুক্ত হয় না!'
+  ],
+  [
+    'লুপের ভেতরে কোন স্টেটমেন্ট পেলে চলন্ত গাড়িতে ব্রেক কষার মতো পুরো লুপটির নির্বাহ সঙ্গে সঙ্গে বন্ধ হয়ে যায়?',
+    ['break', 'continue', 'print', 'input'],
+    'লুপের মধ্যে break স্টেটমেন্ট পেলে লুপ সেখানে তার কাজ শেষ করে লুপ থেকে বেরিয়ে আসে।',
+    'গাড়ির ব্রেক-এর ইংরেজি নাম!'
+  ],
+  [
+    '১ থেকে ১০-এর মধ্যে শুধু ৪ বাদ দিয়ে বাকি সংখ্যাগুলো (1 2 3 5 6 7 8 9 10) প্রিন্ট করতে কোন স্টেটমেন্ট ব্যবহৃত হয়?',
+    ['continue', 'break', 'stop', 'exit'],
+    'if num == 4: continue ব্যবহার করলে শুধু ৪ বাদ পড়ে এবং লুপের বাকি ধাপগুলো স্বাভাবিকভাবে চলে।',
+    'লুপ থামাবে না, শুধু ওই ধাপ এড়িয়ে চালিয়ে (continue) যাবে!'
+  ],
+  [
+    'একটি while লুপের ভেতরে আরেকটি while বা for লুপ ব্যবহার করলে তাকে কী বলে?',
+    ['নেস্টেড লুপ (Nested Loop)', 'সিঙ্গেল লুপ', 'ইনপুট লুপ', 'মেশিন লুপ'],
+    'একটি লুপের মধ্যে অপর কোনো লুপ ব্যবহার করাকে নেস্টেড লুপ বলে।',
+    'পাখির বাসার (Nest) মতো একটার ভেতরে আরেকটা!'
+  ]
+], 'quiz', 'পাঠ ৪ পাইথন লুপ মাস্টার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—range(1,6) ও break/continue দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি এখন পাইথনে নিজের মতো লুপ ও প্রোগ্রাম লিখতে প্রস্তুত!';
+  L.win('l4-teach', 'পাঠ ৪ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

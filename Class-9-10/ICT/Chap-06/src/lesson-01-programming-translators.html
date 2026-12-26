@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: প্রোগ্রামিং ভাষা, মেশিন কোড, কম্পাইলার ও ইন্টারপ্রেটার — আইসিটি অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #312e81; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #4f46e5; background: #e0e7ff; color: #312e81; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #312e81; }
+  .tr-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .tr-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #a5b4fc; background: #fff; color: #312e81; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .tr-btn.on, .tr-btn.on:hover:not(:disabled) { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #312e81; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #a5b4fc; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🤖 মেশিন কোড (0 ও 1) এবং প্রোগ্রামিং ভাষা</h2>
+    <div class="coach">
+      <div class="coach-av">🐍</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> কম্পিউটার আমাদের বাংলা বা ইংরেজি সরাসরি বোঝে না—যেকোনো ইলেকট্রনিক ডিভাইস শুধু <strong><code>0</code> আর <code>1</code></strong> দিয়ে তৈরি বাইনারি কোড বোঝে, যার নাম <strong>মেশিন কোড বা মেশিন ভাষা</strong>! মানুষের বোঝা সহজ এমন ভাষায় (যেমন C, C++, Java, <strong>Python</strong>) নির্দেশ লিখে <strong>অনুবাদক (Translator)</strong> প্রোগ্রাম দিয়ে তাকে মেশিন কোডে রূপান্তর করা হয়।
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">কোন অনুবাদক প্রোগ্রামটি কোডের সবগুলো নির্দেশ একসাথে না করে <strong>একটি একটি করে লাইন</strong> ধারাবাহিকভাবে মেশিন কোডে রূপান্তর করে এবং ভুল লাইনে এসে থেমে যায়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">কম্পাইলার (Compiler)</button>
+        <button type="button" class="pred-btn" data-ok="1">ইন্টারপ্রেটার (Interpreter)</button>
+        <button type="button" class="pred-btn" data-ok="0">ওয়ার্ড প্রসেসর</button>
+        <button type="button" class="pred-btn" data-ok="0">ওয়েব ব্রাউজার</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>পাইথন (Python) কেন সেরা প্রথম ভাষা?</strong> এর সিনট্যাক্স খুব সহজ (C ভাষার মতো প্রতিটি লাইনের শেষে সেমিকোলন <code>;</code> দিতে হয় না!), এটি শিক্ষানবিশ-বান্ধব, এবং ওয়েব ডেভেলপমেন্ট, ডেটা সায়েন্স ও অটোমেশনে ব্যাপকভাবে ব্যবহৃত হয়। পাইথন ইনস্টল করতে হয় <code>python.org/downloads</code> থেকে, আর কোড লেখার সহজ IDE সফটওয়্যার হলো <strong>Thonny</strong> (<code>thonny.org</code>)। মনিটরে কোনো লেখা দেখাতে পাইথনে ব্যবহৃত হয় <strong><code>print()</code></strong> ফাংশন!</p>
+  </section>
+
+  <section>
+    <h2>⚙️ কম্পাইলার বনাম ইন্টারপ্রেটার লাইভ অনুবাদক ল্যাব</h2>
+    <p>নিচের ৩ লাইনের পাইথন প্রোগ্রামে (২য় লাইনে ইচ্ছা করে একটি ভুল যোগ করে বা ঠিক রেখে) <strong>কম্পাইলার</strong> বনাম <strong>ইন্টারপ্রেটার</strong> চালিয়ে পার্থক্যটি নিজের চোখে দেখো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="tr-bar">
+      <button type="button" class="tr-btn" id="btnCompOk">⚡ কম্পাইলার চালাও (নির্ভুল কোড)</button>
+      <button type="button" class="tr-btn" id="btnCompErr">❌ কম্পাইলার চালাও (লাইন ২-এ ভুল!)</button>
+      <button type="button" class="tr-btn" id="btnInterp">🔄 ইন্টারপ্রেটার চালাও (একটি করে লাইন)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="trSvg" viewBox="0 0 680 220" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="220" rx="16" fill="#0f172a"/>
+        <!-- Source Code -->
+        <rect x="20" y="22" width="215" height="145" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+        <text x="127" y="45" fill="#c7d2fe" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">📝 প্রোগ্রামিং কোড (Python)</text>
+        <text id="codeL1" x="34" y="76" fill="#e2e8f0" font-size="13" font-family="monospace">1. print('Hello')</text>
+        <text id="codeL2" x="34" y="106" fill="#e2e8f0" font-size="13" font-family="monospace">2. print('ICT')</text>
+        <text id="codeL3" x="34" y="136" fill="#e2e8f0" font-size="13" font-family="monospace">3. print('2026')</text>
+
+        <!-- Translator Engine -->
+        <rect x="266" y="48" width="148" height="92" rx="14" fill="#312e81" stroke="#fbbf24" stroke-width="2"/>
+        <text id="trIcon" x="340" y="84" font-size="26" text-anchor="middle">⚙️</text>
+        <text id="trName" x="340" y="114" fill="#fef08a" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">অনুবাদক (Translator)</text>
+
+        <!-- Machine Code Output -->
+        <rect x="445" y="22" width="215" height="145" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+        <text x="552" y="45" fill="#a7f3d0" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">💻 মেশিন কোড (0 ও 1)</text>
+        <text id="mc1" x="462" y="78" fill="#6ee7b7" font-size="12.5" font-family="monospace" opacity="0.25">01001000 01101001</text>
+        <text id="mc2" x="462" y="108" fill="#6ee7b7" font-size="12.5" font-family="monospace" opacity="0.25">01001001 01000011</text>
+        <text id="mc3" x="462" y="138" fill="#6ee7b7" font-size="12.5" font-family="monospace" opacity="0.25">00110010 00110000</text>
+
+        <line x1="235" y1="94" x2="266" y2="94" stroke="#818cf8" stroke-width="2.5"/>
+        <line x1="414" y1="94" x2="445" y2="94" stroke="#34d399" stroke-width="2.5"/>
+        <g id="trTrail"></g>
+        <text id="trLog" x="340" y="196" fill="#fde047" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">উপরের বাটনে ক্লিক করে কম্পাইলার ও ইন্টারপ্রেটারের কাজের ধরন দেখো!</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন বৈশিষ্ট্যটি কম্পাইলারের, আর কোনটি ইন্টারপ্রেটারের?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 অনুবাদক ও পাইথন শর্টকাট + ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 এক নজরে অনুবাদক (Translator): <strong>কম্পাইলার</strong> = সবগুলো নির্দেশ একসাথে মেশিন কোডে রূপান্তর (কোথাও ভুল থাকলে রূপান্তর হয় না!) · <strong>ইন্টারপ্রেটার</strong> = একটি একটি করে লাইন রূপান্তর (ভুল লাইনে এসে থেমে যায়!)। অনুবাদক কখনো উল্টো মেশিন কোডকে পাইথন কোডে বদলায় না!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">💻 ‘মেশিন কোড’ কাকে বলে? (চাপো)</div>
+        <div class="flip-a">শুধুমাত্র <strong>0 আর 1</strong>-এর সমন্বয়ে তৈরি বাইনারি কোডকে <strong>মেশিন কোড বা মেশিন ভাষা</strong> বলে, যা কম্পিউটার সরাসরি বুঝতে পারে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🖥️ পাইথনে মনিটরে কোনো লেখা দেখানোর ফাংশন কী? (চাপো)</div>
+        <div class="flip-a"><strong><code>print()</code></strong> — যেমন <code>print('Hello World')</code>। (সি ভাষার মতো <code>printf()</code> বা জাভার মতো <code>println()</code> নয়!)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🧰 পাইথন কোড লেখার জন্য পাঠ্যবইয়ে কোন সফটওয়্যার শেখানো হয়েছে? (চাপো)</div>
+        <div class="flip-a"><strong>Thonny IDE</strong> (<code>https://thonny.org/</code>), আর পাইথন ডাউনলোড করা হয় <code>https://www.python.org/downloads/</code> থেকে!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚠️</div>
+      <div class="coach-txt">
+        <strong>বোর্ডের ফাঁদ:</strong> পাইথনে আউটপুট দেখানোর ফাংশন হলো <code>print()</code>—অবশ্যই প্রথম বন্ধনী <code>()</code> থাকতে হবে! শুধু <code>print</code> বা <code>printf()</code> উত্তর দিলে ভুল হবে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — পাইথন ইন্টারপ্রেটার, AI ও আধুনিক সফটওয়্যার ইঞ্জিনিয়ারিং</summary>
+      <div class="bridge-body">
+        <p>আজকের কৃত্রিম বুদ্ধিমত্তা (AI), মেশিন লার্নিং, ডেটা সায়েন্স ও রোবোটিক্সে বিশ্বের এক নম্বর প্রোগ্রামিং ভাষা হলো <strong>Python</strong>! নবম-দশম শ্রেণিতে শেখা পাইথন তোমাকে HSC-র সি প্রোগ্রামিং ও বিশ্ববিদ্যালয়ের কম্পিউটার সায়েন্স—দুটোতেই অনেক এগিয়ে রাখবে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">মেশিন কোড কী, এবং কম্পাইলার ও ইন্টারপ্রেটারের মধ্যে মূল পার্থক্য কী? ২–৩ বাক্যে সহজ বাংলায় লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: প্রোগ্রামিং ভাষা, মেশিন কোড, কম্পাইলার ও ইন্টারপ্রেটার',
+  tag: 'অধ্যায় ৬ · পাঠ ১',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: { href: 'lesson-02-variables-datatypes-casting.html', label: 'পাঠ ২: ভেরিয়েবল, ডেটাটাইপ ও কাস্টিং →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! ইন্টারপ্রেটার একটি একটি করে নির্দেশ ধারাবাহিকভাবে মেশিন কোডে রূপান্তর করে এবং ভুল লাইনে এলে থেমে যায়!'
+      : '💡 সঠিক উত্তর ইন্টারপ্রেটার (Interpreter)! আর কম্পাইলার সবগুলো নির্দেশ একসাথে রূপান্তর করে।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 't1', text: 'নির্ভুল কোডে কম্পাইলার চালিয়ে একসাথে মেশিন কোড তৈরি দেখো' },
+  { id: 't2', text: 'ভুল কোডে কম্পাইলার চালিয়ে দেখো কেন এটি রূপান্তর করতে পারে না' },
+  { id: 't3', text: 'ইন্টারপ্রেটার চালিয়ে লাইন-বাই-লাইন রূপান্তর দেখো' }
+], 'l1-mission', 'কম্পাইলার বনাম ইন্টারপ্রেটার ল্যাব সম্পন্ন!');
+
+const trTrail = document.getElementById('trTrail');
+function resetCode() {
+  ['mc1', 'mc2', 'mc3'].forEach(id => document.getElementById(id).setAttribute('opacity', '0.25'));
+  document.getElementById('codeL2').textContent = "2. print('ICT')";
+  document.getElementById('codeL2').setAttribute('fill', '#e2e8f0');
+}
+
+document.getElementById('btnCompOk').addEventListener('click', () => {
+  resetCode();
+  document.getElementById('trName').textContent = 'কম্পাইলার (Compiler)';
+  ['mc1', 'mc2', 'mc3'].forEach(id => document.getElementById(id).setAttribute('opacity', '1'));
+  if (typeof M !== 'undefined' && M.spark) M.spark(trTrail, 340, 94, '#34d399');
+  document.getElementById('trLog').textContent = '✅ কম্পাইলার: সব ৩টি লাইন নির্ভুল হওয়ায় একসাথে মেশিন কোডে রূপান্তর হয়েছে!';
+  L.good(); mApi.done('t1');
+});
+
+document.getElementById('btnCompErr').addEventListener('click', () => {
+  resetCode();
+  document.getElementById('trName').textContent = 'কম্পাইলার (Error!)';
+  document.getElementById('codeL2').textContent = "2. pritn('ICT')  ← ভুল!";
+  document.getElementById('codeL2').setAttribute('fill', '#f87171');
+  document.getElementById('trLog').textContent = '❌ কম্পাইলার: ২য় লাইনে ভুল থাকায় পুরো প্রোগ্রামের কোনো অংশই রূপান্তর হলো না!';
+  L.bad(); mApi.done('t2');
+});
+
+document.getElementById('btnInterp').addEventListener('click', () => {
+  resetCode();
+  document.getElementById('trName').textContent = 'ইন্টারপ্রেটার (Step)';
+  document.getElementById('codeL2').textContent = "2. pritn('ICT')  ← ভুল!";
+  document.getElementById('codeL2').setAttribute('fill', '#fbbf24');
+  document.getElementById('mc1').setAttribute('opacity', '1');
+  if (typeof M !== 'undefined' && M.spark) M.spark(trTrail, 520, 76, '#fde047');
+  document.getElementById('trLog').textContent = '🔄 ইন্টারপ্রেটার: লাইন ১ সফলভাবে রূপান্তর হয়েছে, এরপর লাইন ২-এ ভুল পেয়ে থেমে গেছে!';
+  L.pop(); mApi.done('t3');
+});
+
+L.sort(document.getElementById('sortBox'), ['কম্পাইলার (Compiler)', 'ইন্টারপ্রেটার (Interpreter)'], [
+  ['সবগুলো নির্দেশ একসাথে মেশিন কোডে রূপান্তর করে', 0],
+  ['পুরো প্রোগ্রামের কোথাও ভুল থাকলে রূপান্তর করতে পারে না', 0],
+  ['একটি একটি করে নির্দেশ ধারাবাহিকভাবে রূপান্তর করে', 1],
+  ['কোনো নির্দেশে ভুল পেলে ঠিক সেই লাইনে এসে থেমে যায়', 1]
+], 'l1-sort', 'কম্পাইলার ও ইন্টারপ্রেটারের পার্থক্য নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'পাইথনে মনিটরে কোনো লেখা দেখানোর ফাংশনটি কী? (যেমন print())', ans: 'print()', accept: ['print()', 'print( )'], hint: 'print + ()!' },
+  { q: 'মেশিন কোড বা বাইনারি কোড মোট কয়টি অঙ্ক (0 ও 1) নিয়ে গঠিত?', ans: 2, unit: 'টি অঙ্ক', hint: '০ এবং ১ — মোট ২টি!' }
+], 'solve', 'মেশিন কোড ও পাইথন ফাংশন নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'অনুবাদক (Translator) প্রোগ্রামের কাজ কোনটি?',
+    ['সবগুলো নির্দেশ একসাথে বা একটি একটি করে মেশিন কোডে রূপান্তর করা', 'মেশিন কোডকে বাংলায় অনুবাদ করা', 'হার্ডডিস্ক ডিফ্র্যাগমেন্ট করা', 'ছবির উজ্জ্বলতা বাড়ানো'],
+    'অনুবাদক (কম্পাইলার ও ইন্টারপ্রেটার) প্রোগ্রামিং ভাষার নির্দেশগুলোকে মেশিন কোডে রূপান্তর করে।',
+    'মেশিন কোডকে পাইথনে নয়, পাইথনকে মেশিন কোডে বদলায়!'
+  ],
+  [
+    'পাইথন ভাষায় মনিটরে কোনো লেখা প্রদর্শন করার জন্য কোন ফাংশনটি ব্যবহৃত হয়?',
+    ['print()', 'printf()', 'println()', 'show()'],
+    'পাইথনে আউটপুট দেখাতে print() ফাংশন ব্যবহার করা হয়।',
+    'বন্ধনীসহ print!'
+  ],
+  [
+    'সি (C) ভাষার সাথে পাইথনের সিনট্যাক্সের একটি বড় সহজ পার্থক্য কী?',
+    ['পাইথনে প্রতিটি স্টেটমেন্ট শেষে সেমিকোলন (;) দিতে হয় না', 'পাইথনে 0 ও 1 লিখে কোড করতে হয়', 'পাইথনে কম্পিউটার লাগে না', 'পাইথনে কোনো ফাংশন নেই'],
+    'সি প্রোগ্রামিংয়ে প্রতিটি স্টেটমেন্ট শেষে সেমিকোলন (;) দিতে হয়, কিন্তু পাইথনে তা দিতে হয় না।',
+    'পৃষ্ঠা ১১২-এর নিচের অনুচ্ছেদ মনে করো!'
+  ],
+  [
+    'পাঠ্যবইয়ে পাইথন কোড লেখার জন্য কোন সফটওয়্যার অ্যাপ্লিকেশন (IDE) ইনস্টল করতে বলা হয়েছে?',
+    ['Thonny', 'Photoshop', 'PowerPoint', 'Excel'],
+    'python.org থেকে পাইথন এবং thonny.org থেকে Thonny সফটওয়্যার ইনস্টল করে কোড লেখা হয়।',
+    'T দিয়ে শুরু ৬ অক্ষরের নাম!'
+  ]
+], 'quiz', 'পাঠ ১ পাইথন স্টার্টার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—মেশিন কোড ও কম্পাইলার-ইন্টারপ্রেটারের পার্থক্য বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি একজন সত্যিকারের প্রোগ্রামারের মতো বুঝিয়েছ!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
