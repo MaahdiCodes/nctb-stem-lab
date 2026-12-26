@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: রক্ষণাবেক্ষণ, ইনস্টলেশন ও রেজিস্ট্রি ডিলিট — আইসিটি অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7f1d1d; }
+  .pred-box {
+    background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0;
+  }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn {
+    padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .pred-btn.picked { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7f1d1d; }
+  .tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .tool-btn {
+    padding: 9px 14px; border-radius: 12px; border: 1.5px solid #fca5a5;
+    background: #fff; color: #7f1d1d; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .tool-btn.on, .tool-btn.on:hover:not(:disabled) {
+    background: #dc2626; border-color: #dc2626; color: #fff;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b;
+    border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fecaca; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7f1d1d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🧹 কম্পিউটার স্লো হয়ে যাচ্ছে? রক্ষণাবেক্ষণের জাদু!</h2>
+    <div class="coach">
+      <div class="coach-av">🧰</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> কম্পিউটার চালাতে চালাতে হার্ডডিস্কে অসংখ্য <strong>টেম্পোরারি (Temporary) ফাইল</strong> আর ব্রাউজারের ক্যাশ মেমোরিতে <strong>কুকিজ (Cookies) ও টেম্পোরারি ফাইল</strong> জমে যায়। এগুলো নিয়মিত না মুছলে কম্পিউটারের গতি ধীর (স্লো) হয়ে যায়!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">সিডি, ডিভিডি বা পেনড্রাইভ থেকে কোনো সফটওয়্যার ইনস্টল করতে গেলে নিচের কোন প্রোগ্রামটি সবার আগে স্বয়ংক্রিয়ভাবে চালু হয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">Setup</button>
+        <button type="button" class="pred-btn" data-ok="1">Autorun</button>
+        <button type="button" class="pred-btn" data-ok="0">Read me</button>
+        <button type="button" class="pred-btn" data-ok="0">Restart</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p>অপারেটিং সিস্টেমের সাথে থাকা দুটি জরুরি রক্ষণাবেক্ষণ সফটওয়্যার হলো <strong>ডিস্ক ক্লিনআপ (Disk Cleanup)</strong> ও <strong>ডিস্ক ডিফ্র্যাগমেন্টার (Disk Defragmenter)</strong>। ডিস্ক ক্লিনআপ অপ্রয়োজনীয় ফাইল মুছে হার্ডডিস্কের জায়গা খালি করে, আর ডিস্ক ডিফ্র্যাগমেন্টার ছড়ানো-ছিটানো ফাইলগুলোকে সুন্দরভাবে সাজিয়ে কম্পিউটারের গতি বাড়ায়। পাশাপাশি হালনাগাদ (আপডেটেড) অ্যান্টিভাইরাস, অ্যান্টি-স্পাইওয়্যার ও অ্যান্টি-ম্যালওয়্যার ব্যবহার করা অত্যন্ত জরুরি।</p>
+  </section>
+
+  <section>
+    <h2>⚙️ পিসি স্পিড-আপ ও রেজিস্ট্রি ক্লিনার ল্যাব</h2>
+    <p>তোমার স্লো হয়ে যাওয়া কম্পিউটারটির গতি ৩৫% থেকে ১০০%-এ তুলতে নিচের রক্ষণাবেক্ষণ টুলগুলো চালাও এবং <strong>Uninstall → regedit Delete</strong> পরীক্ষা করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="pcSvg" viewBox="0 0 680 225" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="225" rx="16" fill="#0f172a"/>
+        <!-- Speed Meter -->
+        <rect x="22" y="20" width="210" height="185" rx="14" fill="#1e293b" stroke="#f87171" stroke-width="1.8"/>
+        <text x="127" y="46" fill="#fecaca" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">⚡ কম্পিউটারের গতি</text>
+        <circle cx="127" cy="116" r="48" fill="none" stroke="#334155" stroke-width="12"/>
+        <circle id="spdArc" cx="127" cy="116" r="48" fill="none" stroke="#ef4444" stroke-width="12" stroke-dasharray="105 302" transform="rotate(-90 127 116)"/>
+        <text id="spdTxt" x="127" y="123" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">35%</text>
+        <text id="spdLbl" x="127" y="186" fill="#fca5a5" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">স্লো! টেম্প ফাইল জমে আছে</text>
+
+        <!-- Hard Disk Blocks -->
+        <rect x="252" y="20" width="406" height="122" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="455" y="44" fill="#bae6fd" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">💾 হার্ডডিস্ক ও রেজিস্ট্রি ব্লক (C: ড্রাইভ)</text>
+        <g id="diskBlocks"></g>
+
+        <!-- Status Strip -->
+        <rect x="252" y="152" width="406" height="53" rx="12" fill="#1e293b" stroke="#475569"/>
+        <text id="labLog" x="455" y="183" fill="#fde047" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">নিচের টুলগুলোতে ক্লিক করে কম্পিউটার অপ্টিমাইজ করো!</text>
+      </svg>
+    </div>
+
+    <div class="tool-row">
+      <button type="button" class="tool-btn" id="btnClean">🧹 ডিস্ক ক্লিনআপ (Temp + Cookies মুছো)</button>
+      <button type="button" class="tool-btn" id="btnDefrag">🧱 ডিস্ক ডিফ্র্যাগমেন্টার (ফাইল সাজাও)</button>
+      <button type="button" class="tool-btn" id="btnReg">🗑️ Uninstall + regedit Delete</button>
+      <button type="button" class="tool-btn" id="btnReset">🔄 রিসেট</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>📋 সফটওয়্যার ইনস্টলের ৫ শর্ত ও Uninstall বনাম Delete</h2>
+    <p>কোনো সফটওয়্যার ইনস্টল করার আগে অবশ্যই ৫টি বিষয় দেখতে হয়: (১) হার্ডওয়্যার সাপোর্ট করে কিনা, (২) <code>read me</code> ফাইলে জরুরি নির্দেশনা আছে কিনা, (৩) অন্য সব কাজ বন্ধ আছে কিনা, (৪) অ্যান্টিভাইরাস বন্ধ আছে কিনা, এবং (৫) অপারেটিং সিস্টেমের অ্যাডমিনিস্ট্রেটরের অনুমতি আছে কিনা।</p>
+    <p>আর সফটওয়্যার শুধু <strong>Uninstall</strong> করলে তার কিছু অংশ <strong>অপারেটিং সিস্টেমের রেজিস্ট্রি ফাইলে</strong> থেকে যায়! তাই পুরোপুরি মুছতে হলে আগে Uninstall করে, তারপর কীবোর্ডে <code>Windows + r</code> চেপে Run-এ <code>regedit</code> লিখে <strong>File → Export</strong> দিয়ে C: ড্রাইভে ব্যাকআপ রেখে <strong>Edit → Find</strong> দিয়ে সফটওয়্যারটির রেজিস্ট্রি অংশ ডিলিট করতে হয়।</p>
+
+    <h3>🎯 মিনি-গেম: রেজিস্ট্রি থেকে সফটওয়্যার ডিলিটের সঠিক ধাপ সাজাও</h3>
+    <div id="orderBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 মনে রাখার সূত্র ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ইনস্টল-পূর্ব ৫ শর্তের শর্টকাট — <strong>“হা-রি-ব-অ্যা-অ্যা”</strong>: <strong>হা</strong>র্ডওয়্যার সাপোর্ট, <strong>রি</strong>ড-মি (read me) ফাইল, অন্য কাজ <strong>ব</strong>ন্ধ, <strong>অ্যা</strong>ন্টিভাইরাস বন্ধ, <strong>অ্যা</strong>ডমিনিস্ট্রেটর অনুমতি!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">❓ Uninstall আর Delete-এর মূল পার্থক্য কী? (চাপো)</div>
+        <div class="flip-a"><strong>Uninstall</strong> করলে সফটওয়্যারটি বাদ পড়ে, কিন্তু তার কিছু অংশ <strong>রেজিস্ট্রি ফাইলে</strong> থেকে যায়। নিয়ম মেনে আগে Uninstall ও পরে <code>regedit</code> দিয়ে <strong>Delete</strong> করলে সফটওয়্যারটি সম্পূর্ণভাবে মুছে যায়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">💾 regedit-এ ঢুকে আগে File → Export করা জরুরি কেন? (চাপো)</div>
+        <div class="flip-a">রেজিস্ট্রি ব্যাকআপ সেভ করে রাখার জন্য! যাতে ভুল কোনো রেজিস্ট্রি ডিলিট হয়ে গেলে সিস্টেমকে আবার আগের অবস্থায় ফিরিয়ে আনা যায়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📱 অ্যান্ড্রয়েড স্মার্টফোনে সফটওয়্যার আনইনস্টল কীভাবে করে? (চাপো)</div>
+        <div class="flip-a">Settings → Applications-এ গিয়ে নির্দিষ্ট অ্যাপে টাচ করলে মেনু আসে, সেখান থেকে সরাসরি <strong>Uninstall</strong> টাচ করলেই অ্যাপটি মুছে যায়।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⚠️</div>
+      <div class="coach-txt">
+        <strong>সতর্কতা:</strong> কখনো নিয়ম না মেনে Uninstall না করে সরাসরি সফটওয়্যারের ফোল্ডার Delete করবে না—তাতে সফটওয়্যার মুছে তো যায়ই না, বরং সিস্টেমে আরও সমস্যা তৈরি হয়!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — SSD বনাম HDD-তে ডিফ্র্যাগমেন্টেশন</summary>
+      <div class="bridge-body">
+        <p>পুরোনো ঘূর্ণায়মান হার্ডডিস্ক (HDD)-এ ডেটা খণ্ড-খণ্ড হয়ে থাকলে রিড-হেড ঘুরতে সময় লাগত, তাই <strong>Disk Defragmenter</strong> গতি বাড়াত। আধুনিক <strong>SSD (Solid State Drive)</strong>-তে কোনো ঘূর্ণায়মান অংশ নেই; তাই উইন্ডোজ এখন SSD-তে ডিফ্র্যাগের বদলে <strong>TRIM Optimization</strong> চালায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">তোমার বন্ধুর কম্পিউটার খুব স্লো হয়ে গেছে এবং সে একটি অপ্রয়োজনীয় সফটওয়্যার পুরোপুরি মুছে ফেলতে চায়। তাকে কী পরামর্শ দেবে? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="তোমার পরামর্শ লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: রক্ষণাবেক্ষণ, ইনস্টলেশন ও রেজিস্ট্রি ডিলিট',
+  tag: 'অধ্যায় ২ · পাঠ ১',
+  color: '#dc2626',
+  maxStars: 5,
+  next: { href: 'lesson-02-cyber-crime-malware.html', label: 'পাঠ ২: সাইবার অপরাধ ও ২এফএ →' }
+});
+
+// 1. Prediction Hook
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! সিডি/ডিভিডি/পেনড্রাইভ প্রবেশ করালে প্রথমে Autorun প্রোগ্রাম চালু হয় এবং Setup-এর অনুমতি চায়!'
+      : '💡 সঠিক উত্তর Autorun! সফটওয়্যারের সাথে Autorun প্রোগ্রাম সংযুক্ত থাকে, যা প্রথমে চালু হয়ে Setup করার অনুমতি চায়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+// 2. PC Maintenance SVG Lab
+let cleaned = false, defragged = false, regDeleted = false;
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'c1', text: 'ডিস্ক ক্লিনআপ চালিয়ে টেম্পোরারি ও কুকিজ ফাইল মুছো' },
+  { id: 'c2', text: 'ডিস্ক ডিফ্র্যাগমেন্টার চালিয়ে ছড়ানো ফাইল গুছিয়ে নাও' },
+  { id: 'c3', text: 'Uninstall + regedit Delete চালিয়ে রেজিস্ট্রি অবশিষ্টাংশ মুছো' }
+], 'l1-mission', 'পিসি ১০০% সুপার-ফাস্ট করে ফেলেছ!');
+
+const blocksG = document.getElementById('diskBlocks');
+const INIT_BLOCKS = ['F','T','F','R','T','F','E','T','F','R','E','F','T','E','F','E'];
+
+function renderDisk() {
+  blocksG.innerHTML = '';
+  let arr = [...INIT_BLOCKS];
+  if (cleaned) arr = arr.map(x => x === 'T' ? 'E' : x);
+  if (regDeleted) arr = arr.map(x => x === 'R' ? 'E' : x);
+  if (defragged) {
+    const f = arr.filter(x => x === 'F');
+    const r = arr.filter(x => x === 'R');
+    const t = arr.filter(x => x === 'T');
+    const e = arr.filter(x => x === 'E');
+    arr = [...f, ...r, ...t, ...e];
+  }
+  const colMap = { F: '#38bdf8', T: '#f59e0b', R: '#ef4444', E: '#334155' };
+  const txtMap = { F: 'ফাইল', T: 'Temp', R: 'Reg', E: 'খালি' };
+  arr.forEach((b, i) => {
+    const col = i % 8, row = Math.floor(i / 8);
+    const x = 268 + col * 47, y = 56 + row * 38;
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', 42); r.setAttribute('height', 30);
+    r.setAttribute('rx', 6); r.setAttribute('fill', colMap[b]);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x + 21); t.setAttribute('y', y + 19); t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', b === 'E' ? '#94a3b8' : '#0f172a');
+    t.setAttribute('font-size', '10.5'); t.setAttribute('font-weight', '700');
+    t.setAttribute('font-family', 'Hind Siliguri, sans-serif');
+    t.textContent = txtMap[b];
+    blocksG.appendChild(r); blocksG.appendChild(t);
+  });
+
+  const spd = 35 + (cleaned ? 25 : 0) + (defragged ? 25 : 0) + (regDeleted ? 15 : 0);
+  const dash = Math.round((spd / 100) * 302);
+  const arc = document.getElementById('spdArc');
+  arc.setAttribute('stroke-dasharray', `${dash} 302`);
+  arc.setAttribute('stroke', spd >= 90 ? '#10b981' : spd >= 60 ? '#f59e0b' : '#ef4444');
+  document.getElementById('spdTxt').textContent = spd + '%';
+  document.getElementById('spdLbl').textContent = spd === 100 ? '🚀 সুপার-ফাস্ট ও সুরক্ষিত!' : spd >= 60 ? 'ভালো হচ্ছে, আরও অপ্টিমাইজ করো!' : 'স্লো! টেম্প ফাইল জমে আছে';
+}
+renderDisk();
+
+document.getElementById('btnClean').addEventListener('click', () => {
+  cleaned = true;
+  document.getElementById('btnClean').classList.add('on');
+  document.getElementById('labLog').textContent = '✅ টেম্পোরারি ফাইল ও ব্রাউজার কুকিজ মুছে জায়গা খালি করা হয়েছে!';
+  renderDisk(); L.pop(); mApi.done('c1');
+});
+document.getElementById('btnDefrag').addEventListener('click', () => {
+  defragged = true;
+  document.getElementById('btnDefrag').classList.add('on');
+  document.getElementById('labLog').textContent = '✅ ডিস্ক ডিফ্র্যাগমেন্টার ছড়ানো ফাইলগুলোকে পাশাপাশি সাজিয়েছে!';
+  renderDisk(); L.pop(); mApi.done('c2');
+});
+document.getElementById('btnReg').addEventListener('click', () => {
+  regDeleted = true;
+  document.getElementById('btnReg').classList.add('on');
+  document.getElementById('labLog').textContent = '✅ Uninstall শেষে regedit থেকে অবশিষ্ট রেজিস্ট্রি ফাইল ডিলিট সম্পন্ন!';
+  renderDisk(); L.good(); mApi.done('c3');
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  cleaned = defragged = regDeleted = false;
+  ['btnClean', 'btnDefrag', 'btnReg'].forEach(id => document.getElementById(id).classList.remove('on'));
+  document.getElementById('labLog').textContent = 'কম্পিউটার রিসেট হয়েছে—আবার টুলগুলো চালিয়ে দেখো!';
+  renderDisk(); L.pop();
+});
+
+// 3. Order Mini-game
+L.order(document.getElementById('orderBox'), [
+  '১. প্রথমে সাধারণ নিয়মে সফটওয়্যারটি Uninstall করো',
+  '২. Windows + r চেপে Run-এ regedit লিখে OK চাপো',
+  '৩. File → Export করে C: ড্রাইভে ব্যাকআপ সেভ করো',
+  '৪. Edit → Find দিয়ে সফটওয়্যারটির রেজিস্ট্রি খুঁজে Delete করো'
+], 'l1-order', 'রেজিস্ট্রি ডিলিটের প্রতিটি ধাপ নিখুঁতভাবে সাজিয়েছ!');
+
+// 4. Solve
+L.solve(document.getElementById('solveBox'), [
+  { q: 'Run Command চালু করে রেজিস্ট্রি এডিটর খুলতে ইংরেজিতে কোন কমান্ডটি লিখতে হয়?', ans: 'regedit', accept: ['regedit', 'REGEDIT'], hint: 'Registry Editor-এর সংক্ষিপ্ত ৭ অক্ষরের কমান্ড (r দিয়ে শুরু)।' },
+  { q: 'সিডি/ডিভিডি প্রবেশ করালে প্রথমে কোন প্রোগ্রামটি স্বয়ংক্রিয়ভাবে চালু হয়? (ইংরেজি নাম)', ans: 'Autorun', accept: ['autorun', 'Autorun', 'auto run', 'Auto run'], hint: 'Auto + run!' }
+], 'solve', 'সিস্টেম কমান্ডগুলো একদম নির্ভুল!');
+
+// 5. Quiz
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'কম্পিউটারে টেম্পোরারি ফাইল ও ব্রাউজার ক্যাশ বেশি জমে গেলে কী ঘটে?',
+    ['কম্পিউটারের গতি ধীর (স্লো) হয়ে যায়', 'কম্পিউটারের গতি বেড়ে যায়', 'অ্যান্টিভাইরাস নিজে থেকেই আনইনস্টল হয়', 'ইন্টারনেট সংযোগ বিচ্ছিন্ন হয়'],
+    'টেম্পোরারি ফাইল ও ব্রাউজার কুকিজ হার্ডডিস্কের জায়গা দখল করে কম্পিউটারকে ধীর করে দেয়।',
+    'অপ্রয়োজনীয় ফাইল জমলে পিসি ফাস্ট হয় নাকি স্লো?'
+  ],
+  [
+    'কোন দুটি সফটওয়্যার হার্ডডিস্কের জায়গা খালি করে ও ফাইল সাজিয়ে গতি বজায় রাখে?',
+    ['ডিস্ক ক্লিনআপ ও ডিস্ক ডিফ্র্যাগমেন্টার', 'এমএস ওয়ার্ড ও এক্সেল', 'ফটোশপ ও ইলাস্ট্রেটর', 'নোটপ্যাড ও ক্যালকুলেটর'],
+    'অপারেটিং সিস্টেমের সাথে থাকা Disk Cleanup ও Disk Defragmenter হার্ডডিস্ক অপ্টিমাইজ করে।',
+    'দুটিই Disk দিয়ে শুরু!'
+  ],
+  [
+    'সফটওয়্যার আনইনস্টল করার পরেও এর কিছু অংশ কোথায় থেকে যায়?',
+    ['অপারেটিং সিস্টেমের রেজিস্ট্রি ফাইলে', 'র‍্যাম (RAM)-এ', 'প্রিন্টারে', 'মাউস ড্রাইভারে'],
+    'Uninstall করলে সফটওয়্যারের কিছু অংশ রেজিস্ট্রি ফাইলে থেকে যায়, যা regedit দিয়ে ডিলিট করতে হয়।',
+    'Windows + r → regedit কোন ফাইল খোলে?'
+  ],
+  [
+    'কোনো সফটওয়্যার ইনস্টল করার আগে নিচের কোনটি পরীক্ষা করা জরুরি?',
+    ['হার্ডওয়্যার সাপোর্ট, অ্যান্টিভাইরাস বন্ধ ও অ্যাডমিনিস্ট্রেটর অনুমতি সবগুলোই', 'শুধু মনিটরের রঙ', 'শুধু ইন্টারনেটের গতি', 'শুধু প্রিন্টারের কালি'],
+    'সফটওয়্যার ইনস্টলের আগে হার্ডওয়্যার সাপোর্ট, read me ফাইল, অন্য কাজ বন্ধ, অ্যান্টিভাইরাস বন্ধ ও অ্যাডমিন অনুমতি—সবই দেখতে হয়।',
+    'ইনস্টল-পূর্ব ৫টি শর্তের কথা মনে করো!'
+  ]
+], 'quiz', 'পাঠ ১ কুইজ চ্যাম্পিয়ন!');
+
+// 6. Teach-Back
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—ডিস্ক ক্লিনআপ/ডিফ্র্যাগমেন্টার ও regedit-এর কথা বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 চমৎকার পরামর্শ! তুমি একজন দক্ষ পিসি টেকনিশিয়ানের মতো বুঝিয়েছ!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

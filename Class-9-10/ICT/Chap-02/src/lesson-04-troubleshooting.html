@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: কম্পিউটারের সাধারণ ট্রাবলশুটিং ল্যাব — আইসিটি অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7f1d1d; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7f1d1d; }
+  .sym-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sym-btn { padding: 8px 12px; border-radius: 12px; border: 1.5px solid #fca5a5; background: #fff; color: #7f1d1d; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .sym-btn.on, .sym-btn.on:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .diag-box { background: #f8fafc; border: 1.5px solid #fecaca; border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
+  .fix-btn {
+    margin-top: 10px; padding: 9px 16px; border-radius: 12px; border: none;
+    background: #059669; color: #fff; font: 700 14px 'Hind Siliguri', sans-serif; cursor: pointer;
+  }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fecaca; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7f1d1d; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🔧 ট্রাবলশুটিং (Troubleshooting) কী?</h2>
+    <div class="coach">
+      <div class="coach-av">🛠️</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> <strong>ট্রাবলশুটিং</strong> হলো সমস্যার উৎস বা উৎপত্তিস্থল নির্ণয়ের প্রক্রিয়া! সাধারণত হার্ডওয়্যার সম্পর্কিত সমস্যার ক্ষেত্রে ‘ট্রাবলশুটিং’ শব্দটি ব্যবহৃত হয়। যেকোনো হার্ডওয়্যার খোলার আগে অবশ্যই মেইন পাওয়ার ক্যাবল খুলে নিতে হবে!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">কম্পিউটারের <strong>তারিখ ও সময়</strong> বারবার ভুল হয়ে যাচ্ছে অথবা <strong>BIOS-এর পরিবর্তন সেভ থাকছে না</strong>—মাদারবোর্ডের কোন যন্ত্রাংশটি বদলাতে হবে?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">র‍্যাম (RAM)</button>
+        <button type="button" class="pred-btn" data-ok="1">সিএমওএস (CMOS) ব্যাটারি</button>
+        <button type="button" class="pred-btn" data-ok="0">প্রিন্টার কার্ট্রিজ</button>
+        <button type="button" class="pred-btn" data-ok="0">হিট সিংক (Heat Sink)</button>
+      </div>
+      <div class="pred-res" id="predRes4"></div>
+    </div>
+
+    <p>একজন দক্ষ ট্রাবলশুটার হিসেবে ৬টি প্রধান হার্ডওয়্যার লক্ষণ চিনে রাখো: (১) ডিসপ্লে না আসা → <strong>র‍্যাম (RAM)</strong> খুলে ইরেজার (রাবার) দিয়ে পরিষ্কার ও <code>beep</code> সাউন্ড পরীক্ষা; (২) অতিরিক্ত গরম হয়ে বন্ধ → <strong>হিট সিংক ও কুলিং ফ্যানের ধুলা</strong> পরিষ্কার (CPU সরানো যাবে না!); (৩) মেটাল বডিতে শক → <strong>আর্থিং (Earthing)</strong>; (৪) তারিখ/সময় ভুল → <strong>CMOS ব্যাটারি</strong>; (৫) <code>Boot Disk Failure</code> → <strong>হার্ডডিস্ক ক্যাবল/জাম্পার/BIOS</strong>; (৬) প্রিন্টার কাজ না করা → ক্যাবল, কাগজ আটকানো, কালি ও ড্রাইভার।</p>
+  </section>
+
+  <section>
+    <h2>🖥️ ইন্টারঅ্যাকটিভ পিসি ট্রাবলশুটিং ওয়ার্কবেঞ্চ</h2>
+    <p>একটি করে হার্ডওয়্যার সমস্যা বেছে নাও, মাদারবোর্ডের কোন অংশে লাল সিগন্যাল জ্বলছে দেখো, আর <strong>সঠিক সমাধান প্রয়োগ</strong> করে ৩টি মিশন জয় করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="sym-tabs" id="symTabs"></div>
+
+    <div class="lab-stage">
+      <svg id="mbSvg" viewBox="0 0 680 230" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="230" rx="16" fill="#0f172a"/>
+        <!-- Motherboard PCB -->
+        <rect x="26" y="20" width="410" height="190" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+        <text x="44" y="42" fill="#a7f3d0" font-size="12.5" font-weight="700" font-family="Hind Siliguri, sans-serif">মাদারবোর্ড ও সিস্টেম ইউনিট</text>
+
+        <!-- CPU + Heat Sink -->
+        <rect id="partCpu" x="52" y="58" width="96" height="68" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <text x="100" y="88" fill="#fff" font-size="12" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">CPU + Fan</text>
+        <text x="100" y="108" fill="#cbd5e1" font-size="10.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">হিট সিংক</text>
+
+        <!-- RAM Slots -->
+        <rect id="partRam" x="172" y="54" width="112" height="44" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <text x="228" y="81" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">RAM স্লট</text>
+
+        <!-- CMOS Battery -->
+        <circle id="partCmos" cx="356" cy="82" r="24" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <text x="356" y="86" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">CMOS</text>
+
+        <!-- PSU / Earthing -->
+        <rect id="partPsu" x="52" y="144" width="128" height="48" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <text x="116" y="172" fill="#fff" font-size="12" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">পাওয়ার / আর্থিং</text>
+
+        <!-- Hard Disk -->
+        <rect id="partHdd" x="206" y="144" width="118" height="48" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <text x="265" y="172" fill="#fff" font-size="12" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">হার্ডডিস্ক (HDD)</text>
+
+        <!-- Printer -->
+        <rect id="partPrn" x="342" y="144" width="80" height="48" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <text x="382" y="172" fill="#fff" font-size="12" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">প্রিন্টার</text>
+
+        <!-- Monitor Output Panel -->
+        <rect x="456" y="20" width="200" height="190" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="556" y="46" fill="#bae6fd" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🖥️ ডায়াগনস্টিক স্ক্রিন</text>
+        <text id="monIcon" x="556" y="102" font-size="38" text-anchor="middle">⬛</text>
+        <text id="monState" x="556" y="142" fill="#fca5a5" font-size="13" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">মনিটরে ডিসপ্লে নেই!</text>
+        <text id="monSub" x="556" y="168" fill="#cbd5e1" font-size="11.5" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif">সমস্যা চিহ্নিত করে মেরামত করো</text>
+        <g id="mbTrail"></g>
+      </svg>
+    </div>
+
+    <div class="diag-box" id="diagBox"></div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: সমস্যা দেখে সঠিক ট্রাবলশুটিং সমাধান মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ট্রাবলশুটিং কুইক-গাইড ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 পরীক্ষায় সবচেয়ে বেশি আসা ৪ জোড়া: <strong>ডিসপ্লে নেই → RAM ইরেজার ও Beep টেস্ট</strong> · <strong>অতি গরম → Heat Sink ধুলা পরিষ্কার</strong> · <strong>মেটালে শক → আর্থিং</strong> · <strong>তারিখ/BIOS ভুল → CMOS ব্যাটারি</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔊 র‍্যাম না লাগিয়ে পিসি চালু করলে ‘beep’ সাউন্ডের অর্থ কী? (চাপো)</div>
+        <div class="flip-a">র‍্যাম ছাড়া চালু করে যদি <code>beep</code> সাউন্ড শোনা যায়, তবে মাদারবোর্ড ভালো আছে; আবার র‍্যাম লাগানোর পর beep হলে বুঝতে হবে র‍্যামটি সমস্যাযুক্ত—অধিকাংশ ক্ষেত্রে Display না আসার কারণ র‍্যামের সমস্যাই!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔋 CMOS-এর পূর্ণরূপ কী এবং এর কাজ কী? (চাপো)</div>
+        <div class="flip-a"><strong>Complementary Metal-Oxide Semiconductor</strong>। মাদারবোর্ডের এই ছোট গোল ব্যাটারি পিসি বন্ধ থাকলেও তারিখ, সময় ও BIOS-এর সেটিংস সংরক্ষণ করে রাখে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">⚡ উত্তপ্ত না হয়েই পিসি বারবার shutdown হলে কী পরীক্ষা করবে? (চাপো)</div>
+        <div class="flip-a">মাদারবোর্ডের <strong>ক্যাপাসিটরগুলো</strong> লিক বা ওপর থেকে ফুলে উঠেছে কিনা দেখতে হবে, অথবা কোনো IC অতিরিক্ত গরম বা বোর্ড shorted হয়েছে কিনা পরীক্ষা করতে হবে।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🧤</div>
+      <div class="coach-txt">
+        <strong>নিরাপত্তা নিয়ম:</strong> হিট সিংক পরিষ্কার করার সময় কখনো <strong>প্রসেসর (CPU) সরাবে না</strong>; আর কেসিং খোলার আগে অবশ্যই পাওয়ার ক্যাবল খুলে নেবে!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — POST (Power-On Self-Test) ও Beep Codes</summary>
+      <div class="bridge-body">
+        <p>কম্পিউটারের পাওয়ার বাটন চাপার সাথে সাথে মাদারবোর্ডের BIOS/UEFI একটি পরীক্ষা চালায়, যার নাম <strong>POST (Power-On Self-Test)</strong>। এটি CPU, RAM ও GPU চেক করে। RAM-এ ত্রুটি থাকলে ডিসপ্লে চালু হওয়ার আগেই মাদারবোর্ড নির্দিষ্ট সংখ্যক <code>beep</code> কোড বাজিয়ে টেকনিশিয়ানকে ত্রুটির সংকেত দেয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ধরো তোমার স্কুলের ল্যাবে একটি কম্পিউটার চালু হচ্ছে কিন্তু মনিটরে কিছু দেখাচ্ছে না, আর আরেকটির তারিখ বারবার বদলে যাচ্ছে—কোন দুটিতে কী সমাধান করবে? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="তোমার সমাধান লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'পাঠ ৪: কম্পিউটারের সাধারণ ট্রাবলশুটিং ল্যাব',
+  tag: 'অধ্যায় ২ · পাঠ ৪',
+  color: '#dc2626',
+  maxStars: 5,
+  next: { href: 'lesson-05-practice.html', label: 'পাঠ ৫: অনুশীলনী ২ ও বোর্ড প্রস্তুতি →' }
+});
+
+// 1. Prediction Hook
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes4').textContent = ok
+      ? '🎯 একদম ঠিক! মাদারবোর্ডের CMOS ব্যাটারির কার্যক্ষমতা হারালে তারিখ-সময় ও BIOS সেটিংস সেভ থাকে না!'
+      : '💡 সঠিক উত্তর সিএমওএস (CMOS) ব্যাটারি! নতুন অনুরূপ CMOS ব্যাটারি লাগালেই তারিখ ও BIOS ঠিক হয়ে যায়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+// 2. Interactive PC Troubleshooting Workbench
+const FAULTS = [
+  { id: 'ram', name: '⬛ ডিসপ্লে নেই', part: 'partRam', x: 228, y: 76, icon: '⬛', err: 'সিস্টেম চলছে, মনিটরে ডিসপ্লে নেই!', fix: 'মেইন পাওয়ার খুলে RAM স্লট থেকে র‍্যাম বের করে ইরেজার (রাবার) দিয়ে কানেক্টর ঘষে পরিষ্কার ও শক্ত ব্রাশে স্লট ঝেড়ে আবার বসাও!', done: '✅ RAM পরিষ্কারের পর মনিটরে ঝকঝকে ডিসপ্লে চলে এসেছে!' },
+  { id: 'cpu', name: '🔥 অতি গরম ও বন্ধ', part: 'partCpu', x: 100, y: 92, icon: '🔥', err: 'সিস্টেম খুব গরম হয়ে হঠাৎ বন্ধ!', fix: 'কেসিং খুলে (CPU না সরিয়ে!) Heat Sink ও কুলিং ফ্যানে জমে থাকা প্রচুর ধুলাবালি ভালোভাবে পরিষ্কার করে পুনরায় বসাও!', done: '✅ ধুলা পরিষ্কার হওয়ায় বাতাস চলাচল স্বাভাবিক ও CPU ঠান্ডা!' },
+  { id: 'cmos', name: '🕒 তারিখ-সময় ভুল', part: 'partCmos', x: 356, y: 82, icon: '🕒', err: 'তারিখ/সময় ও BIOS সেভ থাকছে না!', fix: 'মাদারবোর্ডের পুরোনো CMOS (Complementary Metal-Oxide Semiconductor) ব্যাটারি খুলে নতুন অনুরূপ ব্যাটারি লাগিয়ে দাও!', done: '✅ নতুন CMOS ব্যাটারিতে তারিখ-সময় ও BIOS স্থায়ীভাবে সেভ!' },
+  { id: 'earth', name: '⚡ মেটালে শক করে', part: 'partPsu', x: 116, y: 168, icon: '⚡', err: 'কেসিংয়ের মেটাল অংশে হাত দিলে শক!', fix: 'কম্পিউটারটি সঠিকভাবে আর্থিং (Earthing) করা নেই—একজন দক্ষ ইলেকট্রিশিয়ান দিয়ে যথাযথভাবে আর্থিং করিয়ে নাও!', done: '✅ আর্থিং সম্পন্ন! এখন আর মেটাল বডিতে কোনো শক নেই!' },
+  { id: 'hdd', name: '💾 Boot Disk Failure', part: 'partHdd', x: 265, y: 168, icon: '💾', err: 'Hard Disk Not Found মেসেজ!', fix: 'পাওয়ার বন্ধ করে হার্ডডিস্কের ডেটা ও পাওয়ার ক্যাবল ঠিকমতো লাগাও, জাম্পার সেটিং দেখো এবং BIOS-এ হার্ডডিস্ক ডিটেক্ট করাও!', done: '✅ হার্ডডিস্ক শনাক্ত হয়েছে—অপারেটিং সিস্টেম চালু হচ্ছে!' },
+  { id: 'prn', name: '🖨️ প্রিন্ট হচ্ছে না', part: 'partPrn', x: 382, y: 168, icon: '🖨️', err: 'প্রিন্টারে কোনো প্রিন্ট আসছে না!', fix: 'সঠিক প্রিন্টার মডেল, পাওয়ার/ডেটা ক্যাবল, ভেতরে কাগজ আটকানো ও কার্ট্রিজের কালি পরীক্ষা করো; লাল/হলুদ ব্লিঙ্কিং হলে Reset বাটন চাপো ও ড্রাইভার ইনস্টল করো!', done: '✅ কাগজ জ্যাম ও ড্রাইভার ঠিক—প্রিন্টার সচল হয়েছে!' }
+];
+
+const fixedSet = new Set();
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'f1', text: 'ডিসপ্লে না আসার (RAM) ও অতি গরমের (Heat Sink) সমস্যা মেরামত করো' },
+  { id: 'f2', text: 'তারিখ-সময় ভুল (CMOS) ও মেটালে শক (আর্থিং) মেরামত করো' },
+  { id: 'f3', text: 'সব ৬টি হার্ডওয়্যার ট্রাবলশুটিং কেস সফলভাবে মেরামত করো' }
+], 'l4-mission', 'তুমি এখন সার্টিফায়েড পিসি ট্রাবলশুটার!');
+
+const symTabs = document.getElementById('symTabs');
+const mbTrail = document.getElementById('mbTrail');
+const ALL_PARTS = ['partCpu', 'partRam', 'partCmos', 'partPsu', 'partHdd', 'partPrn'];
+let activeFault = 0;
+
+FAULTS.forEach((f, idx) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'sym-btn' + (idx === 0 ? ' on' : '');
+  b.textContent = f.name;
+  b.addEventListener('click', () => selectFault(idx));
+  symTabs.appendChild(b);
+});
+
+function selectFault(idx) {
+  activeFault = idx;
+  const f = FAULTS[idx];
+  symTabs.querySelectorAll('.sym-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
+  ALL_PARTS.forEach(pid => {
+    const el = document.getElementById(pid);
+    el.setAttribute('stroke', pid === f.part ? (fixedSet.has(f.id) ? '#10b981' : '#ef4444') : '#94a3b8');
+    el.setAttribute('stroke-width', pid === f.part ? '3.5' : '2');
+  });
+  const isFixed = fixedSet.has(f.id);
+  document.getElementById('monIcon').textContent = isFixed ? '✅' : f.icon;
+  document.getElementById('monState').textContent = isFixed ? 'মেরামত সম্পন্ন!' : f.err;
+  document.getElementById('monState').setAttribute('fill', isFixed ? '#34d399' : '#fca5a5');
+  document.getElementById('monSub').textContent = isFixed ? 'সিস্টেম স্বাভাবিক অবস্থায় আছে' : 'নিচের সমাধান প্রয়োগ করো';
+
+  document.getElementById('diagBox').innerHTML =
+    `<div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#7f1d1d">🔍 লক্ষণ: ${f.err}</div>` +
+    `<p style="margin:6px 0 0;font-size:14.5px"><strong>সমাধান:</strong> ${f.fix}</p>` +
+    `<button type="button" class="fix-btn" id="applyFixBtn">${isFixed ? '✅ মেরামত করা হয়েছে!' : '🛠️ সমাধান প্রয়োগ করো'}</button>` +
+    `<div id="fixMsg" style="margin-top:8px;font-weight:700;color:#065f46">${isFixed ? f.done : ''}</div>`;
+
+  document.getElementById('applyFixBtn').addEventListener('click', () => {
+    fixedSet.add(f.id);
+    if (typeof M !== 'undefined' && M.spark) M.spark(mbTrail, f.x, f.y, '#34d399');
+    L.good();
+    selectFault(idx);
+    if (fixedSet.has('ram') && fixedSet.has('cpu')) mApi.done('f1');
+    if (fixedSet.has('cmos') && fixedSet.has('earth')) mApi.done('f2');
+    if (fixedSet.size >= 6) mApi.done('f3');
+  });
+}
+selectFault(0);
+
+// 3. Match Mini-game
+L.match(document.getElementById('matchBox'), [
+  ['মনিটরে কোনো ডিসপ্লে না আসা', 'র‍্যাম খুলে ইরেজার (রাবার) দিয়ে পরিষ্কার করা'],
+  ['সিস্টেম অতি গরম হয়ে বন্ধ হওয়া', 'Heat Sink ও কুলিং ফ্যানের ধুলা পরিষ্কার করা'],
+  ['তারিখ-সময় ও BIOS সেভ না থাকা', 'নতুন CMOS ব্যাটারি লাগানো'],
+  ['মেটাল অংশে হাত দিলে শক করা', 'দক্ষ ইলেকট্রিশিয়ান দিয়ে আর্থিং করানো'],
+  ['Boot Disk Failure মেসেজ', 'হার্ডডিস্কের ডেটা/পাওয়ার ক্যাবল ও BIOS চেক করা']
+], 'l4-match', 'সব ৫টি হার্ডওয়্যার ট্রাবলশুটিং সমাধান নিখুঁত হয়েছে!');
+
+// 4. Solve
+L.solve(document.getElementById('solveBox'), [
+  { q: 'তারিখ-সময় ঠিক রাখার মাদারবোর্ড ব্যাটারিটির ৪ অক্ষরের ইংরেজি সংক্ষিপ্ত নাম কী?', ans: 'CMOS', accept: ['CMOS', 'cmos'], hint: 'Complementary Metal-Oxide Semiconductor!' },
+  { q: 'ডিসপ্লে না এলে কোন মেমোরিটি খুলে ইরেজার (রাবার) দিয়ে ঘষে পরিষ্কার করতে হয়? (৩ অক্ষরের ইংরেজি নাম)', ans: 'RAM', accept: ['RAM', 'ram'], hint: 'Random Access Memory!' }
+], 'solve', 'হার্ডওয়্যার অংশগুলোর নাম নির্ভুল!');
+
+// 5. Quiz
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'সাধারণত কোন ধরনের সমস্যার উৎস নির্ণয়ের ক্ষেত্রে ‘ট্রাবলশুটিং’ শব্দটি বেশি ব্যবহৃত হয়?',
+    ['হার্ডওয়্যার সম্পর্কিত সমস্যা', 'শুধু গান ডাউনলোড সমস্যা', 'ইমেইল লেখার বানান ভুল', 'ইন্টারনেট প্যাকেজের দাম'],
+    'ট্রাবলশুটিং হলো সমস্যার উৎস নির্ণয়ের প্রক্রিয়া এবং এটি সাধারণত হার্ডওয়্যার সম্পর্কিত সমস্যায় বেশি ব্যবহৃত হয়।',
+    'সফটওয়্যার নাকি হার্ডওয়্যার?'
+  ],
+  [
+    'কম্পিউটারের তারিখ ও সময় ঠিক না থাকলে অথবা BIOS-এর পরিবর্তন সেভ না হলে কোনটি পরিবর্তন করতে হয়?',
+    ['CMOS ব্যাটারি', 'হার্ডডিস্ক', 'প্রিন্টার কার্ট্রিজ', 'মাউস'],
+    'মাদারবোর্ডের CMOS ব্যাটারির কার্যক্ষমতা শেষ হয়ে গেলে তারিখ-সময় ও BIOS সেটিংস সংরক্ষিত থাকে না।',
+    'মাদারবোর্ডের ছোট গোলাকার ব্যাটারি!'
+  ],
+  [
+    'কম্পিউটারের মেটাল অংশে স্পর্শ করলে শক লাগলে কী ব্যবস্থা নিতে হবে?',
+    ['দক্ষ ইলেকট্রিশিয়ান দিয়ে আর্থিং করিয়ে নিতে হবে', 'র‍্যাম খুলে ফেলতে হবে', 'নতুন উইন্ডোজ দিতে হবে', 'প্রিন্টার রিসেট করতে হবে'],
+    'কম্পিউটার আর্থিং করা না থাকলে ধাতব অংশে বৈদ্যুতিক শক অনুভূত হতে পারে।',
+    'বৈদ্যুতিক শক দূর করার নিরাপদ সংযোগ কী?'
+  ],
+  [
+    'সিস্টেম চালু হচ্ছে কিন্তু মনিটরে কিছু দেখাচ্ছে না—অধিকাংশ ক্ষেত্রে এর কারণ কোনটি?',
+    ['র‍্যাম (RAM)-এর সমস্যা বা সংযোগে ময়লা', 'কীবোর্ডের বোতাম নষ্ট', 'CMOS ব্যাটারি', 'প্রিন্টার ড্রাইভার'],
+    'অধিকাংশ ক্ষেত্রে মনিটরে ডিসপ্লে না আসার কারণ হলো র‍্যাম (RAM)-এর সমস্যা; তাই ইরেজার দিয়ে র‍্যামের কানেক্টর পরিষ্কার করে পরীক্ষা করতে হয়।',
+    'কোন যন্ত্রাংশ খুলে ইরেজার (রাবার) দিয়ে ঘষতে হয়?'
+  ]
+], 'quiz', 'পাঠ ৪ ট্রাবলশুটিং চ্যাম্পিয়ন!');
+
+// 6. Teach-Back
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—RAM ইরেজার ক্লিনিং ও CMOS ব্যাটারি দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি এখন স্কুলের ল্যাবের কম্পিউটার ট্রাবলশুটিংয়েও সাহায্য করতে পারবে!';
+  L.win('l4-teach', 'পাঠ ৪ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
