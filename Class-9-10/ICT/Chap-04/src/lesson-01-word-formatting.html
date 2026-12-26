@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: ওয়ার্ড প্রসেসর, ফন্ট ও ফরম্যাটিং প্লেগ্রাউন্ড — আইসিটি অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #064e3b; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #059669; background: #d1fae5; color: #064e3b; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #064e3b; }
+  .ribbon { display: flex; flex-wrap: wrap; gap: 7px; padding: 10px; background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 14px 14px 0 0; }
+  .rb-btn { padding: 7px 12px; border-radius: 9px; border: 1.5px solid #a7f3d0; background: #fff; color: #064e3b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .rb-btn.on, .rb-btn.on:hover:not(:disabled) { background: #059669; border-color: #059669; color: #fff; }
+  .doc-sheet {
+    background: #fff; border: 1.5px solid #6ee7b7; border-top: none; border-radius: 0 0 14px 14px;
+    padding: 20px 24px; min-height: 155px; box-shadow: inset 0 2px 8px rgba(0,0,0,.04);
+  }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #064e3b; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #6ee7b7; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>✍️ ওয়ার্ড প্রসেসর ও অফিস বাটনের জাদু</h2>
+    <div class="coach">
+      <div class="coach-av">📝</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> লেখালেখি, সম্পাদনা (Editing) ও সাজসজ্জা (Formatting Text)-এর জন্য তৈরি অ্যাপ্লিকেশন সফটওয়্যারই হলো <strong>ওয়ার্ড প্রসেসর</strong> (যেমন Microsoft Word)। এতে নির্ভুলভাবে লেখা, ভুল সংশোধন, বারবার প্রিন্ট, স্পেল চেকার এবং ইলেকট্রনিক মাধ্যমে দ্রুত পাঠানো—সবই সম্ভব!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">একই ডকুমেন্টকে অপরিবর্তিত রেখে নতুন বা ভিন্ন নামে সংরক্ষণ করে তার ওপর কাজ করতে অফিস বাটনের কোন অপশনটি ব্যবহার করা হয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">নিউ (New)</button>
+        <button type="button" class="pred-btn" data-ok="0">ওপেন (Open)</button>
+        <button type="button" class="pred-btn" data-ok="0">সেইভ (Save)</button>
+        <button type="button" class="pred-btn" data-ok="1">সেইভ এজ (Save As)</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>অফিস বাটনের ৫টি মূল অপশন:</strong> <strong>New</strong> (নতুন ডকুমেন্ট), <strong>Open</strong> (আগে সংরক্ষিত ডকুমেন্ট খোলা), <strong>Save</strong> (ডকুমেন্ট সংরক্ষণ), <strong>Save As</strong> (ভিন্ন নামে সংরক্ষণ), এবং <strong>Close</strong> (খোলা ডকুমেন্ট বন্ধ করা)। আর কোনো কাঠামো বারবার ব্যবহারের জন্য সংরক্ষণ করে রাখাকে বলে <strong>টেমপ্লেট (Template)</strong>!</p>
+  </section>
+
+  <section>
+    <h2>🎨 লাইভ বাংলা ওয়ার্ড-ফরম্যাটিং প্লেগ্রাউন্ড</h2>
+    <p>উপরের হোম ট্যাবের <strong>ফন্ট সাইজ, রঙ, বোল্ড/ইটালিক, বুলেট/নম্বর ও লাইন ব্যবধান</strong> বাটনগুলোতে ক্লিক করে নিচের ডকুমেন্টটি সাজিয়ে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="ribbon">
+      <button type="button" class="rb-btn" id="btnBold"><b>B</b> বোল্ড</button>
+      <button type="button" class="rb-btn" id="btnItalic"><i>I</i> ইটালিক</button>
+      <button type="button" class="rb-btn" id="btnBig">A+ ফন্ট বড় (20pt)</button>
+      <button type="button" class="rb-btn" id="btnColor">🎨 ফন্ট রঙ (সবুজ)</button>
+      <button type="button" class="rb-btn" id="btnBullet">• বুলেট তালিকা</button>
+      <button type="button" class="rb-btn" id="btnNum">১. নম্বর তালিকা</button>
+      <button type="button" class="rb-btn" id="btnSpace">↕️ লাইন ব্যবধান</button>
+    </div>
+    <div class="doc-sheet" id="docSheet">
+      <div id="docHead" style="font-size:17px;color:#0f172a;margin-bottom:8px">আমাদের বাংলাদেশের প্রধান নদীসমূহ</div>
+      <div id="docList" style="font-size:15.5px;line-height:1.5;color:#1e293b">
+        পদ্মা · মেঘনা · যমুনা · সুরমা · তিস্তা
+      </div>
+    </div>
+
+    <div class="lab-stage" style="margin-top:12px">
+      <svg id="fmtSvg" viewBox="0 0 680 90" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="90" rx="14" fill="#064e3b"/>
+        <text x="340" y="34" fill="#a7f3d0" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">📍 রিবন অবস্থান: Home Tab → Font Group (ফন্ট, সাইজ, রঙ) ও Paragraph Group (বুলেট, নম্বর, লাইন ব্যবধান)</text>
+        <text id="fmtStat" x="340" y="66" fill="#fde047" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">বর্তমান অবস্থা: সাধারণ টেক্সট (উপরের বাটনগুলোতে চাপ দাও!)</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: অফিস বাটন ও হোম ট্যাবের কমান্ড মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ফরম্যাটিং শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 হোম (Home) ট্যাবের ২টি গুরুত্বপূর্ণ গ্রুপ: <strong>Font Group</strong> (ফন্টের নাম যেমন <code>SutonnyMJ</code>, ফন্ট সাইজ, ফন্ট রঙ, B/I/U) এবং <strong>Paragraph Group</strong> (বুলেট, নম্বর ও দুটি লাইনের মধ্যবর্তী দূরত্ব বা লাইন ব্যবধান)!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔤 ‘ফন্ট (Font)’ কী এবং কীভাবে নির্বাচন করতে হয়? (চাপো)</div>
+        <div class="flip-a">ওয়ার্ড প্রসেসরে লেখালেখির জন্য বিভিন্ন স্টাইলের অক্ষরগুলোকে <strong>ফন্ট</strong> বলে। হোম মেনুর <strong>ফন্ট গ্রুপের</strong> ফন্ট নামের ড্রপ-ডাউন বক্স থেকে কাঙ্ক্ষিত ফন্ট (যেমন SutonnyMJ) বেছে নিতে হয়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📋 ‘বুলেট’ ও ‘নম্বর’ কোথায় পাওয়া যায় এবং কেন ব্যবহৃত হয়? (চাপো)</div>
+        <div class="flip-a">হোম ট্যাবের <strong>প্যারাগ্রাফ গ্রুপে</strong>! তালিকায় ধারাবাহিকতা রাখতে চিহ্ন ব্যবহার করলে <strong>বুলেট</strong> (• আম, • জাম) এবং সংখ্যা/বর্ণ ব্যবহার করলে <strong>নম্বর</strong> (১. পদ্মা, ২. মেঘনা) বলে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📄 ডকুমেন্ট ‘টেমপ্লেট (Template)’ আকারে সংরক্ষণ করা হয় কেন? (চাপো)</div>
+        <div class="flip-a">একই কাঠামোর ডকুমেন্ট (যেমন মাসিক প্রতিবেদন বা আবেদনপত্র) নতুন করে সাজাতে না হয়ে <strong>বারবার ব্যবহারের জন্য</strong> টেমপ্লেট আকারে সংরক্ষণ করা হয়!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⌨️</div>
+      <div class="coach-txt">
+        <strong>কুইক শর্টকাট:</strong> কীবোর্ডে <code>Ctrl+B</code> = Bold, <code>Ctrl+I</code> = Italic, <code>Ctrl+U</code> = Underline, <code>Ctrl+S</code> = Save, <code>Ctrl+N</code> = New, <code>Ctrl+O</code> = Open!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — Unicode বাংলা (Avro/Noto Sans) বনাম ANSI (SutonnyMJ)</summary>
+      <div class="bridge-body">
+        <p>পুরোনো প্রিন্ট-ভিত্তিক বাংলা ফন্ট যেমন <code>SutonnyMJ</code> ছিল ANSI এনকোডিং—যা অন্য কম্পিউটারে ওই ফন্ট না থাকলে ভেঙে যেত। আধুনিক ওয়েবে ব্যবহৃত হয় <strong>ইউনিকোড (Unicode)</strong> (যেমন <code>Noto Sans Bengali</code>, <code>Hind Siliguri</code>), যা ফোন, ল্যাপটপ ও ওয়েব ব্রাউজারে সর্বত্র নিখুঁতভাবে দেখা যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ওয়ার্ড প্রসেসরে Save ও Save As-এর পার্থক্য কী, এবং বুলেট ও নম্বর তালিকার মধ্যে পার্থক্য কী? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: ওয়ার্ড প্রসেসর, ফন্ট ও ফরম্যাটিং প্লেগ্রাউন্ড',
+  tag: 'অধ্যায় ৪ · পাঠ ১',
+  color: '#059669',
+  maxStars: 5,
+  next: { href: 'lesson-02-word-tables-layout.html', label: 'পাঠ ২: টেবিল, ছবি, মার্জিন ও বানান →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! Save As দিয়ে মূল ডকুমেন্ট অপরিবর্তিত রেখে ভিন্ন নামে নতুন কপি সংরক্ষণ করা যায়!'
+      : '💡 সঠিক উত্তর সেইভ এজ (Save As)! এর মাধ্যমে মূল ফাইল ঠিক রেখে ভিন্ন নামে সেভ করে কাজ করা যায়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'f1', text: 'শিরোনামটিকে বোল্ড, বড় (20pt) অথবা রঙিন করো' },
+  { id: 'f2', text: 'নদীর তালিকাটিকে বুলেট বা নম্বর তালিকায় রূপান্তর করো' },
+  { id: 'f3', text: 'লাইন ব্যবধান বাড়িয়ে ডকুমেন্টটি পরিপাটি করো' }
+], 'l1-mission', 'ওয়ার্ড ফরম্যাটিং প্লেগ্রাউন্ড সম্পন্ন!');
+
+let isBold = false, isItalic = false, isBig = false, isCol = false, listMode = 'none', wideSpace = false;
+const RIVERS = ['পদ্মা', 'মেঘনা', 'যমুনা', 'সুরমা', 'তিস্তা'];
+
+function renderDoc() {
+  const hd = document.getElementById('docHead');
+  const ls = document.getElementById('docList');
+  hd.style.fontWeight = isBold ? '800' : '500';
+  hd.style.fontStyle = isItalic ? 'italic' : 'normal';
+  hd.style.fontSize = isBig ? '21px' : '17px';
+  hd.style.color = isCol ? '#047857' : '#0f172a';
+  ls.style.lineHeight = wideSpace ? '2.15' : '1.5';
+
+  if (listMode === 'bullet') {
+    ls.innerHTML = RIVERS.map(r => `<div>• ${r}</div>`).join('');
+  } else if (listMode === 'num') {
+    ls.innerHTML = RIVERS.map((r, i) => `<div>${L.BN(i + 1)}. ${r}</div>`).join('');
+  } else {
+    ls.textContent = RIVERS.join(' · ');
+  }
+  const active = [];
+  if (isBold) active.push('Bold');
+  if (isItalic) active.push('Italic');
+  if (isBig) active.push('20pt');
+  if (isCol) active.push('সবুজ রঙ');
+  if (listMode === 'bullet') active.push('বুলেট');
+  if (listMode === 'num') active.push('নম্বর');
+  if (wideSpace) active.push('বড় লাইন ব্যবধান');
+  document.getElementById('fmtStat').textContent = active.length
+    ? '✅ প্রয়োগকৃত ফরম্যাটিং: ' + active.join(' + ')
+    : 'বর্তমান অবস্থা: সাধারণ টেক্সট (উপরের বাটনগুলোতে চাপ দাও!)';
+}
+
+document.getElementById('btnBold').addEventListener('click', e => { isBold = !isBold; e.currentTarget.classList.toggle('on', isBold); renderDoc(); L.pop(); mApi.done('f1'); });
+document.getElementById('btnItalic').addEventListener('click', e => { isItalic = !isItalic; e.currentTarget.classList.toggle('on', isItalic); renderDoc(); L.pop(); mApi.done('f1'); });
+document.getElementById('btnBig').addEventListener('click', e => { isBig = !isBig; e.currentTarget.classList.toggle('on', isBig); renderDoc(); L.pop(); mApi.done('f1'); });
+document.getElementById('btnColor').addEventListener('click', e => { isCol = !isCol; e.currentTarget.classList.toggle('on', isCol); renderDoc(); L.pop(); mApi.done('f1'); });
+document.getElementById('btnBullet').addEventListener('click', () => {
+  listMode = listMode === 'bullet' ? 'none' : 'bullet';
+  document.getElementById('btnBullet').classList.toggle('on', listMode === 'bullet');
+  document.getElementById('btnNum').classList.remove('on');
+  renderDoc(); L.pop(); mApi.done('f2');
+});
+document.getElementById('btnNum').addEventListener('click', () => {
+  listMode = listMode === 'num' ? 'none' : 'num';
+  document.getElementById('btnNum').classList.toggle('on', listMode === 'num');
+  document.getElementById('btnBullet').classList.remove('on');
+  renderDoc(); L.pop(); mApi.done('f2');
+});
+document.getElementById('btnSpace').addEventListener('click', e => {
+  wideSpace = !wideSpace; e.currentTarget.classList.toggle('on', wideSpace);
+  renderDoc(); L.good(); mApi.done('f3');
+});
+
+L.match(document.getElementById('matchBox'), [
+  ['Save As', 'একই ডকুমেন্ট অপরিবর্তিত রেখে ভিন্ন নামে সংরক্ষণ'],
+  ['টেমপ্লেট (Template)', 'একই কাঠামোর ডকুমেন্ট বারবার ব্যবহারের জন্য সংরক্ষণ'],
+  ['ফন্ট (Font)', 'লেখালেখির বিভিন্ন স্টাইলের অক্ষর (যেমন SutonnyMJ)'],
+  ['বুলেট ও নম্বর', 'হোম ট্যাবের প্যারাগ্রাফ গ্রুপে তালিকার ধারাবাহিকতা'],
+  ['ফরম্যাটিং টেক্সট', 'লেখাগুলোকে সাজিয়ে-গুছিয়ে সুন্দরভাবে উপস্থাপন করা']
+], 'l1-match', 'ওয়ার্ড ফরম্যাটিংয়ের সব ধারণা নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ডকুমেন্ট সেভ (Save) করার কীবোর্ড শর্টকাট কী? (যেমন Ctrl+S)', ans: 'Ctrl+S', accept: ['Ctrl+S', 'ctrl+s', 'Ctrl + S', 'CTRL+S'], hint: 'Control + Save-এর প্রথম অক্ষর!' },
+  { q: 'পাঠ্যবইয়ে উদাহরণ হিসেবে দেখানো জনপ্রিয় বাংলা ফন্টটির ইংরেজি নাম কী? (S দিয়ে শুরু)', ans: 'SutonnyMJ', accept: ['SutonnyMJ', 'sutonnymj'], hint: 'Sutonny + MJ!' }
+], 'solve', 'ওয়ার্ড শর্টকাট ও ফন্টের নাম নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'কোনো ডকুমেন্ট টেমপ্লেট (Template) আকারে সংরক্ষণ করা হয় কেন?',
+    ['বারবার ব্যবহারের জন্য', 'শুধু কপি করার জন্য', 'ফাইল ডিলিট করার জন্য', 'ইন্টারনেট স্পিড বাড়াতে'],
+    'একই ফরম্যাটের ডকুমেন্ট (যেমন মাসিক রিপোর্ট বা লেটারহেড) বারবার ব্যবহারের জন্য টেমপ্লেট আকারে সংরক্ষণ করা হয়।',
+    'একই নকশা প্রতিবার নতুন করে না বানিয়ে কী করা যায়?'
+  ],
+  [
+    'ওয়ার্ড প্রসেসরে বুলেট, নম্বর ও লাইন ব্যবধানের কমান্ড হোম ট্যাবের কোন গ্রুপে পাওয়া যায়?',
+    ['প্যারাগ্রাফ (Paragraph) গ্রুপে', 'ক্লিপবোর্ড গ্রুপে', 'ইলাস্ট্রেশন গ্রুপে', 'ফুটার গ্রুপে'],
+    'হোম ট্যাবের প্যারাগ্রাফ (Paragraph) গ্রুপে বুলেট, নম্বর এবং লাইন ব্যবধান আইকন পাওয়া যায়।',
+    'অনুচ্ছেদ বা Paragraph সাজানোর গ্রুপ!'
+  ],
+  [
+    'অফিস বাটনে ক্লিক করে পূর্বে সংরক্ষিত কোনো ডকুমেন্ট খুলতে কোন অপশনটি ব্যবহৃত হয়?',
+    ['ওপেন (Open)', 'নিউ (New)', 'ক্লোজ (Close)', 'প্রিন্ট (Print)'],
+    'আগে সেভ করা ডকুমেন্ট খুলতে Open, আর নতুন ডকুমেন্ট খুলতে New ব্যবহার করা হয়।',
+    'খোলার ইংরেজি শব্দ কী?'
+  ],
+  [
+    'লেখাগুলোকে সাজিয়ে-গুছিয়ে আকর্ষণীয়ভাবে উপস্থাপন করাকে ওয়ার্ড প্রসেসরের ভাষায় কী বলে?',
+    ['ফরম্যাটিং টেক্সট (Formatting Text)', 'ডিফ্র্যাগমেন্টিং', 'কম্পাইলিং', 'এনক্রিপ্টিং'],
+    'ফন্ট স্টাইল, সাইজ, রঙ ও অ্যালাইনমেন্ট দিয়ে লেখার সাজসজ্জাকে ফরম্যাটিং টেক্সট বলে।',
+    'পৃষ্ঠা ৫৫-এর শিরোনামটি মনে করো!'
+  ]
+], 'quiz', 'পাঠ ১ কুইজ বিজয়ী!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—Save/Save As ও বুলেট/নম্বর দুটোই ব্যাখ্যা করো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 চমৎকার ব্যাখ্যা! ওয়ার্ড ফরম্যাটিংয়ের মূল বিষয়গুলো তোমার আয়ত্তে!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

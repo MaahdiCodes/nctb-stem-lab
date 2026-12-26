@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: লাইভ স্প্রেডশিট ফর্মুলা ও শতকরা হিসাব ল্যাব — আইসিটি অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #064e3b; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #059669; background: #d1fae5; color: #064e3b; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #064e3b; }
+  .sheet-wrap { border: 2px solid #059669; border-radius: 16px; overflow: hidden; background: #fff; margin: 12px 0; }
+  .fx-bar { display: flex; align-items: center; gap: 10px; background: #ecfdf5; padding: 8px 12px; border-bottom: 1.5px solid #a7f3d0; font: 700 14px 'Fredoka', 'Hind Siliguri', sans-serif; color: #064e3b; }
+  .fx-pill { background: #059669; color: #fff; padding: 2px 9px; border-radius: 6px; font-style: italic; }
+  .xl-tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .xl-tbl th { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 7px; font: 700 13.5px 'Fredoka', sans-serif; color: #334155; }
+  .xl-tbl td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: center; }
+  .xl-in { width: 86px; text-align: center; padding: 5px; border-radius: 7px; border: 1.5px solid #6ee7b7; font: 700 15px 'Fredoka', sans-serif; color: #064e3b; }
+  .xl-res { background: #d1fae5; font: 700 16px 'Fredoka', sans-serif; color: #065f46; }
+  .mode-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+  .m-btn { padding: 8px 12px; border-radius: 11px; border: 1.5px solid #6ee7b7; background: #fff; color: #064e3b; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .m-btn.on, .m-btn.on:hover:not(:disabled) { background: #059669; border-color: #059669; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #064e3b; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #6ee7b7; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>📊 স্প্রেডশিট বিশ্লেষণ ও ফর্মুলার মূল নিয়ম</h2>
+    <div class="coach">
+      <div class="coach-av">🧮</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> <strong>স্প্রেডশিট (Spreadsheet)</strong> হলো এমন একটি অ্যাপ্লিকেশন সফটওয়্যার (যেমন Microsoft Excel) যা কলাম ও সারিতে সাজানো তালিকার মাধ্যমে উপাত্ত বিন্যাস, সূত্র প্রয়োগ, বিশ্লেষণ ও গ্রাফ/চার্ট তৈরিতে ব্যবহৃত হয়। স্প্রেডশিটের সবচেয়ে বড় গোল্ডেন রুল: <strong>যেকোনো সূত্র সব সময় <code>=</code> (সমান) চিহ্ন দিয়ে শুরু হয়!</strong>
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">যদি <code>A3</code> সেলে ক্রয়মূল্য <strong>১২০০</strong> এবং <code>B3</code> সেলে লাভের হার <strong>১৬</strong> লেখা থাকে, তবে ১৬% লাভে বিক্রয়মূল্য বের করার স্প্রেডশিট সূত্র কোনটি?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">=A3+B3</button>
+        <button type="button" class="pred-btn" data-ok="0">=A3*B3%</button>
+        <button type="button" class="pred-btn" data-ok="1">=A3*B3%+A3</button>
+        <button type="button" class="pred-btn" data-ok="0">=A3/B3</button>
+      </div>
+      <div class="pred-res" id="predRes3"></div>
+    </div>
+
+    <p><strong>স্প্রেডশিট ব্যবহারের ৮টি ক্ষেত্র (পৃষ্ঠা ৬০):</strong> (১) শিক্ষাক্ষেত্রে ফলাফল বিশ্লেষণে, (২) আয়-ব্যয় হিসাবে, (৩) বাজেট তৈরিতে, (৪) কর্মকর্তা-কর্মচারীদের বেতন সংক্রান্ত হিসাবে, (৫) এয়ারলাইন্স রিজার্ভেশনে, (৬) আয়কর হিসাব ও বিশ্লেষণে, (৭) নির্বাচনের ভোট গণনায়, এবং (৮) খেলোয়াড়ের ক্রীড়াকৌশল মূল্যায়নে!</p>
+  </section>
+
+  <section>
+    <h2>⚡ লাইভ ইন্টারঅ্যাকটিভ স্প্রেডশিট ফর্মুলা ল্যাব</h2>
+    <p>নিচের ৪টি পাঠ্যবইয়ের সূত্র-মোড বাছাই করো, <strong>A3, B3, C3 সেলের সংখ্যা নিজে বদলে দেখো</strong>—ফর্মুলা বার (<code>fx</code>), ফলাফল সেল আর নিচের চার্ট সঙ্গে সঙ্গে আপডেট হবে!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="mode-tabs" id="xlTabs"></div>
+
+    <div class="sheet-wrap">
+      <div class="fx-bar">
+        <span class="fx-pill">fx</span>
+        <span id="fxTxt">=B3*C3</span>
+      </div>
+      <table class="xl-tbl">
+        <thead>
+          <tr><th>Row</th><th>A</th><th>B</th><th>C</th><th>D (ফলাফল)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>2</th>
+            <td id="hA">দ্রব্যের নাম</td>
+            <td id="hB">দাম (টাকা)</td>
+            <td id="hC">পরিমাণ (কেজি)</td>
+            <td id="hD">মোট খরচ</td>
+          </tr>
+          <tr>
+            <th>3</th>
+            <td><input id="inA" class="xl-in" value="চাল"></td>
+            <td><input id="inB" class="xl-in" type="number" value="44"></td>
+            <td><input id="inC" class="xl-in" type="number" value="40"></td>
+            <td class="xl-res" id="outD">1760</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="xlSvg" viewBox="0 0 680 155" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="155" rx="16" fill="#0f172a"/>
+        <text id="chartTitle" x="340" y="28" fill="#a7f3d0" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">📊 লাইভ স্প্রেডশিট বিশ্লেষণ চার্ট</text>
+        <text x="52" y="68" fill="#cbd5e1" font-size="12.5" font-family="Hind Siliguri, sans-serif">ইনপুট ১</text>
+        <rect x="130" y="54" width="460" height="18" rx="9" fill="#1e293b"/>
+        <rect id="bar1" x="130" y="54" width="120" height="18" rx="9" fill="#38bdf8"/>
+        <text id="val1" x="605" y="68" fill="#fff" font-size="12.5" font-weight="700" font-family="Fredoka, sans-serif">44</text>
+
+        <text x="52" y="102" fill="#cbd5e1" font-size="12.5" font-family="Hind Siliguri, sans-serif">ইনপুট ২</text>
+        <rect x="130" y="88" width="460" height="18" rx="9" fill="#1e293b"/>
+        <rect id="bar2" x="130" y="88" width="110" height="18" rx="9" fill="#a78bfa"/>
+        <text id="val2" x="605" y="102" fill="#fff" font-size="12.5" font-weight="700" font-family="Fredoka, sans-serif">40</text>
+
+        <text x="52" y="136" fill="#fde047" font-size="12.5" font-weight="700" font-family="Hind Siliguri, sans-serif">ফলাফল (D3)</text>
+        <rect x="130" y="122" width="460" height="18" rx="9" fill="#1e293b"/>
+        <rect id="bar3" x="130" y="122" width="420" height="18" rx="9" fill="#10b981"/>
+        <text id="val3" x="605" y="136" fill="#fde047" font-size="13" font-weight="700" font-family="Fredoka, sans-serif">1760</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: কোন স্প্রেডশিট সূত্র কোন কাজ করে?</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 স্প্রেডশিট চিহ্ন ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 স্প্রেডশিটের ৪টি অপারেটর ও ফাংশন: গুণ = <code>*</code> অথবা <code>=PRODUCT(A3:C3)</code> · ভাগ = <code>/</code> (যেমন <code>=A3/B3</code>) · শতকরা = <code>%</code> (যেমন <code>=A3*B3%</code>) · লাভে বিক্রয়মূল্য = <code>=A3*B3%+A3</code>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">✖️ স্প্রেডশিটে গুণের দুটি পদ্ধতি কী কী? (চাপো)</div>
+        <div class="flip-a">(১) সাধারণ সূত্র লিখে, যেমন <code>=B3*C3</code>; এবং (২) ফাংশন ব্যবহার করে, যেমন <code>=PRODUCT(A3:C3)</code>—এতে অনেকগুলো সেলের রেঞ্জ একসাথে গুণ করা যায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">➗ স্প্রেডশিটে ভাগ করার জন্য কোন চিহ্নটি ব্যবহৃত হয়? (চাপো)</div>
+        <div class="flip-a">স্ল্যাশ (<code>/</code>) চিহ্ন! যেমন A3 সেলের মাসিক আয় (৩৬০০০) কে B3 সেলের দিন সংখ্যা (১৫) দিয়ে ভাগ করতে লিখতে হয় <code>=A3/B3</code> (= ২৪০০)।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">💼 পৃষ্ঠা ৬২-এর কাজ: মি. চৌধুরীর নিট বেতন কত? (চাপো)</div>
+        <div class="flip-a">মূল বেতন ১৬৫০০ + বাড়িভাড়া ৫৫% (১৬৫০০ × ৫৫% = ৯০৭৫) + চিকিৎসা ভাতা ৭০০ − কল্যাণ ও বিমা চাঁদা ৯০ = <strong>২৬,১৮৫ টাকা</strong>!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">⌨️</div>
+      <div class="coach-txt">
+        <strong>কীবোর্ড টিপস:</strong> স্প্রেডশিটে <code>%</code> চিহ্ন লিখতে কীবোর্ডে <strong>Shift + 5</strong> চাপতে হয়! আর প্রতিটি সূত্রের শেষে <strong>Enter</strong> চাপলেই ফলাফল চলে আসে।
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ পাঠ্যবইয়ের স্প্রেডশিট হিসাব সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — Excel থেকে ডেটা সায়েন্স ও Python Pandas</summary>
+      <div class="bridge-body">
+        <p>আজকের স্প্রেডশিটের রো-কলাম, <code>=SUM()</code>, <code>=PRODUCT()</code> ও গ্রাফ-চার্টই হলো <strong>ডেটা অ্যানালিটিক্স ও ফিন্যান্সিয়াল মডেলিং</strong>-এর প্রথম ধাপ! বড় ডেটাসেট বিশ্লেষণে এই একই ধারণাগুলো ব্যবহৃত হয় SQL ও Python-এর <code>Pandas DataFrame</code>-এ।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">স্প্রেডশিটে <code>=B3*C3</code> ও <code>=PRODUCT(A3:C3)</code>-এর মধ্যে কখন কোনটি বেশি সুবিধাজনক, এবং ভাগ ও শতকরায় কোন চিহ্নগুলো লাগে? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পাঠ ৩: লাইভ স্প্রেডশিট ফর্মুলা ও শতকরা হিসাব ল্যাব',
+  tag: 'অধ্যায় ৪ · পাঠ ৩',
+  color: '#059669',
+  maxStars: 5,
+  next: { href: 'lesson-04-practice.html', label: 'পাঠ ৪: অনুশীলনী ৪ ও বোর্ড প্রস্তুতি →' }
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes3').textContent = ok
+      ? '🎯 একদম ঠিক! =A3*B3% দিয়ে ১৬% লাভ (১৯২ টাকা) বের হয়, আর +A3 যোগ করে মোট বিক্রয়মূল্য ১৩৯২ টাকা পাওয়া যায়!'
+      : '💡 সঠিক উত্তর =A3*B3%+A3! কারণ A3*B3% শুধু লাভের পরিমাণ (১৯২ টাকা) দেয়; বিক্রয়মূল্য পেতে ক্রয়মূল্য (+A3) যোগ করতে হয়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const MODES = [
+  { id: 'mul', btn: '✖️ গুণ (=B3*C3)', fx: '=B3*C3', hA: 'দ্রব্য', hB: 'দাম (টাকা)', hC: 'পরিমাণ (কেজি)', hD: 'খরচ', a: 'চাল', aNum: false, b: 44, c: 40, calc: (a, b, c) => b * c },
+  { id: 'prod', btn: '📦 ঘনক (=PRODUCT(A3:C3))', fx: '=PRODUCT(A3:C3)', hA: 'দৈর্ঘ্য', hB: 'প্রস্থ', hC: 'উচ্চতা', hD: 'আয়তন', a: 40, aNum: true, b: 15, c: 14, calc: (a, b, c) => a * b * c },
+  { id: 'div', btn: '➗ ভাগ (=A3/B3)', fx: '=A3/B3', hA: 'মাসিক আয়', hB: 'দিন সংখ্যা', hC: 'মাস', hD: 'দৈনিক আয়', a: 36000, aNum: true, b: 15, c: 1, calc: (a, b, c) => b ? +(a / b).toFixed(2) : 0 },
+  { id: 'pct', btn: '💯 শতকরা (=A3*B3%+A3)', fx: '=A3*B3%+A3', hA: 'ক্রয়মূল্য', hB: 'লাভ (%)', hC: 'কর (%)', hD: 'বিক্রয়মূল্য', a: 1200, aNum: true, b: 16, c: 0, calc: (a, b, c) => +(a * (b / 100) + a).toFixed(2) }
+];
+
+const seenModes = new Set(['mul']);
+let curMode = MODES[0];
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'x1', text: 'সব ৪টি স্প্রেডশিট সূত্র-মোড (গুণ, PRODUCT, ভাগ, শতকরা) চালিয়ে দেখো' },
+  { id: 'x2', text: 'যেকোনো একটি সেলের মান নিজে পরিবর্তন করে লাইভ পুনর্গণনা দেখো' },
+  { id: 'x3', text: 'শতকরা মোডে ক্রয়মূল্য বা লাভ (%) বদলে নতুন বিক্রয়মূল্য বের করো' }
+], 'l3-mission', 'লাইভ স্প্রেডশিট ফর্মুলা মাস্টার হয়েছ!');
+
+const xlTabs = document.getElementById('xlTabs');
+const inA = document.getElementById('inA');
+const inB = document.getElementById('inB');
+const inC = document.getElementById('inC');
+
+function loadMode(idx, userClick) {
+  curMode = MODES[idx];
+  xlTabs.querySelectorAll('.m-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
+  document.getElementById('fxTxt').textContent = curMode.fx;
+  document.getElementById('hA').textContent = curMode.hA;
+  document.getElementById('hB').textContent = curMode.hB;
+  document.getElementById('hC').textContent = curMode.hC;
+  document.getElementById('hD').textContent = curMode.hD;
+  inA.type = curMode.aNum ? 'number' : 'text';
+  inA.value = curMode.a;
+  inB.value = curMode.b;
+  inC.value = curMode.c;
+  recalc(false);
+  if (userClick) {
+    seenModes.add(curMode.id);
+    L.pop();
+    if (seenModes.size >= 4) mApi.done('x1');
+  }
+}
+
+function recalc(isUserEdit) {
+  const a = Number(inA.value) || 0;
+  const b = Number(inB.value) || 0;
+  const c = Number(inC.value) || 0;
+  const res = curMode.calc(a, b, c);
+  document.getElementById('outD').textContent = res;
+  const v1 = curMode.aNum ? a : b;
+  const v2 = curMode.aNum ? b : c;
+  const mx = Math.max(Math.abs(v1), Math.abs(v2), Math.abs(res), 1);
+  document.getElementById('bar1').setAttribute('width', Math.max(12, Math.round((Math.abs(v1) / mx) * 440)));
+  document.getElementById('bar2').setAttribute('width', Math.max(12, Math.round((Math.abs(v2) / mx) * 440)));
+  document.getElementById('bar3').setAttribute('width', Math.max(12, Math.round((Math.abs(res) / mx) * 440)));
+  document.getElementById('val1').textContent = v1;
+  document.getElementById('val2').textContent = v2;
+  document.getElementById('val3').textContent = res;
+  if (isUserEdit) {
+    mApi.done('x2');
+    if (curMode.id === 'pct') mApi.done('x3');
+  }
+}
+
+MODES.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'm-btn' + (i === 0 ? ' on' : ''); b.textContent = m.btn;
+  b.addEventListener('click', () => loadMode(i, true));
+  xlTabs.appendChild(b);
+});
+[inA, inB, inC].forEach(el => el.addEventListener('input', () => recalc(true)));
+loadMode(0, false);
+
+L.match(document.getElementById('matchBox'), [
+  ['=PRODUCT(A3:C3)', 'A3 থেকে C3 পর্যন্ত সব সেলের রেঞ্জের গুণফল'],
+  ['=A3/B3', 'A3 সেলের সংখ্যাকে B3 সেলের সংখ্যা দিয়ে ভাগ'],
+  ['=A3*B3%', 'A3 টাকার ওপর B3% কর বা শতকরা পরিমাণ নির্ণয়'],
+  ['=A3*B3%+A3', 'B3% লাভে A3 টাকার পণ্যের বিক্রয়মূল্য নির্ণয়'],
+  ['সমান চিহ্ন (=)', 'স্প্রেডশিটে যেকোনো সূত্রের শুরুতে বাধ্যতামূলক চিহ্ন']
+], 'l3-match', 'সব ৫টি স্প্রেডশিট সূত্র নিখুঁতভাবে মিলিয়েছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ঘনকের দৈর্ঘ্য ৪০, প্রস্থ ১৫ ও উচ্চতা ১৪ হলে =PRODUCT(A3:C3)-এর মান কত?', ans: 8400, unit: 'ঘন একক', hint: '৪০ × ১৫ = ৬০০; ৬০০ × ১৪ = ?' },
+  { q: '৪০০ টাকার ১৫% কর নির্ণয়ে =A3*B3% সূত্রের ফলাফল কত টাকা?', ans: 60, unit: 'টাকা', hint: '৪০০ × (১৫ / ১০০)!' },
+  { q: 'ক্রয়মূল্য ১২০০ টাকা হলে ১৬% লাভে বিক্রয়মূল্য (=A3*B3%+A3) কত টাকা?', ans: 1392, unit: 'টাকা', hint: '১২০০ × ১৬% = ১৯২; ১২০০ + ১৯২ = ?' }
+], 'solve', 'পাঠ্যবইয়ের সব স্প্রেডশিট হিসাব নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'স্প্রেডশিটে যেকোনো ফর্মুলা বা সূত্র সব সময় কোন চিহ্ন দিয়ে শুরু করতে হয়?',
+    ['= (সমান চিহ্ন)', '# (হ্যাশ)', '@ (অ্যাট)', '$ (ডলার)'],
+    'এক্সেল বা যেকোনো স্প্রেডশিটে সূত্র সব সময় সমান চিহ্ন (=) দিয়ে শুরু হয়।',
+    'সমান চিহ্ন ছাড়া এক্সেল সেটিকে সাধারণ লেখা ভেবে বসে!'
+  ],
+  [
+    'অনেকগুলো সেলের রেঞ্জ একসাথে গুণ করার জন্য কোন স্প্রেডশিট ফাংশনটি সবচেয়ে সুবিধাজনক?',
+    ['=PRODUCT(A3:C3)', '=DIVIDE(A3:C3)', '=FONT(A3:C3)', '=MARGIN(A3:C3)'],
+    'PRODUCT ফাংশন ব্যবহার করে বিশাল রেঞ্জের সব সেলের গুণফল একবারেই বের করা যায়।',
+    'গুণের ইংরেজি প্রতিশব্দ কী?'
+  ],
+  [
+    'স্প্রেডশিটে A1 সেলকে B1 সেল দিয়ে ভাগ করার সঠিক সূত্র কোনটি?',
+    ['=A1/B1', '=A1\\B1', '=A1*B1', 'A1/B1'],
+    'স্প্রেডশিটে / চিহ্নটি ভাগ অপারেটর এবং সূত্রের শুরুতে = থাকতে হয়, তাই সঠিক সূত্র =A1/B1।',
+    'সমান চিহ্ন (=) ও ফরোয়ার্ড স্ল্যাশ (/) দুটোই খেয়াল রাখো!'
+  ],
+  [
+    'নিচের কোন কাজে স্প্রেডশিট সফটওয়্যার সবচেয়ে বেশি উপযোগী?',
+    ['কর্মচারীদের বেতন হিসাব, ফলাফল বিশ্লেষণ ও আয়কর নির্ণয়', 'শুধু কবিতা লেখা', 'ছবির ব্যাকগ্রাউন্ড মুছে ফেলা', 'ওয়েব ব্রাউজ করা'],
+    'হিসাব-নিকাশ, সূত্র প্রয়োগ, উপাত্ত বিন্যাস ও চার্ট তৈরির জন্য স্প্রেডশিট ব্যবহৃত হয়।',
+    'যেখানে সংখ্যা, সূত্র ও বিশ্লেষণ আছে!'
+  ]
+], 'quiz', 'পাঠ ৩ স্প্রেডশিট চ্যাম্পিয়ন!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—PRODUCT ফাংশন ও ভাগ/শতকরা চিহ্ন ব্যাখ্যা করো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! স্প্রেডশিটের প্রতিটি ফর্মুলা তুমি হাতে-কলমে আয়ত্ত করেছ!';
+  L.win('l3-teach', 'পাঠ ৩ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: টেবিল, ছবি, মার্জিন, পৃষ্ঠা নম্বর ও বানান পরীক্ষণ — আইসিটি অধ্যায় ৪</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #064e3b; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #059669; background: #d1fae5; color: #064e3b; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #064e3b; }
+  .tool-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tb-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #6ee7b7; background: #fff; color: #064e3b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .tb-btn.on, .tb-btn.on:hover:not(:disabled) { background: #059669; border-color: #059669; color: #fff; }
+  .spell-box { margin-top: 12px; padding: 14px; border-radius: 14px; background: #f8fafc; border: 1.5px solid #a7f3d0; }
+  .err-word { text-decoration: wavy underline #dc2626; color: #b91c1c; font-weight: 700; cursor: pointer; padding: 0 3px; }
+  .ok-word { color: #047857; font-weight: 700; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #a7f3d0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #064e3b; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #6ee7b7; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🖼️ ইনসার্ট ট্যাব, পেইজ লেআউট ও বানান পরীক্ষণ</h2>
+    <div class="coach">
+      <div class="coach-av">📐</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> পরীক্ষায় প্রায়ই জানতে চায় “কোন কমান্ড কোন ট্যাবে আছে?” খুব সহজ নিয়ম মনে রাখো: ডকুমেন্টে নতুন কিছু <strong>যোগ</strong> করতে (টেবিল, ছবি, ক্লিপআর্ট, শেইপ, স্মার্টআর্ট, চার্ট, ওয়ার্ডআর্ট, পৃষ্ঠা নম্বর) → <strong>Insert ট্যাব</strong>! আর পৃষ্ঠার <strong>মার্জিন ও প্যারাগ্রাফের লাইন স্পেসিং (Before/After pt)</strong> ঠিক করতে → <strong>Page Layout ট্যাব</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">ওয়ার্ড প্রসেসরের অভিধানে যদি <strong>আমেরিকান ইংরেজি (English U.S.)</strong> নির্বাচিত থাকে, তবে তুমি <code>colour</code> লিখলে স্পেল চেকার কী দেখাবে?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">সঠিক বানান দেখাবে</button>
+        <button type="button" class="pred-btn" data-ok="1">ভুল বানান হিসেবে শনাক্ত করে color সাজেস্ট করবে</button>
+        <button type="button" class="pred-btn" data-ok="0">শব্দটি মুছে ফেলবে</button>
+        <button type="button" class="pred-btn" data-ok="0">কম্পিউটার রিস্টার্ট নেবে</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+
+    <p><strong>পৃষ্ঠার নম্বর দেওয়া:</strong> Insert ট্যাব → <strong>Header & Footer</strong> গ্রুপ → <strong>Page Number</strong>! <strong>ওয়ার্ড আর্ট:</strong> Insert ট্যাব → <strong>Text</strong> গ্রুপ → WordArt। আর <strong>স্পেল চেকার</strong> বৈজ্ঞানিক নাম, ব্যক্তি বা জায়গার নামকেও ভুল দেখাতে পারে—তাই ব্যবহারকারীকেই চূড়ান্ত সিদ্ধান্ত নিতে হয়!</p>
+  </section>
+
+  <section>
+    <h2>📄 ডকুমেন্ট পেইজ-লেআউট ও স্পেল চেকার ওয়ার্কবেঞ্চ</h2>
+    <p>একটি খালি A4 পৃষ্ঠায় <strong>টেবিল, ছবি, ওয়ার্ডআর্ট ও পৃষ্ঠা নম্বর</strong> যোগ করো, মার্জিন স্লাইডার নাড়াও এবং নিচের লাল-দাগ দেওয়া বানান সংশোধন করে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="tool-bar">
+      <button type="button" class="tb-btn" id="addWordArt">✨ Insert → WordArt</button>
+      <button type="button" class="tb-btn" id="addPic">🖼️ Insert → Picture</button>
+      <button type="button" class="tb-btn" id="addTable">📅 Insert → Table</button>
+      <button type="button" class="tb-btn" id="addPageNo">🔢 Insert → Page Number</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="pageSvg" viewBox="0 0 680 230" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="230" rx="16" fill="#0f172a"/>
+        <!-- A4 Page -->
+        <rect x="130" y="14" width="420" height="202" rx="8" fill="#ffffff"/>
+        <!-- Margin Guide -->
+        <rect id="marginBox" x="160" y="34" width="360" height="162" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- Elements inside page -->
+        <g id="elWordArt" opacity="0">
+          <text x="340" y="64" fill="#059669" font-size="20" font-weight="800" text-anchor="middle" font-family="Hind Siliguri, sans-serif">✨ আমার বিদ্যালয়ের পত্রিকা</text>
+        </g>
+        <g id="elPic" opacity="0">
+          <rect x="178" y="80" width="110" height="72" rx="8" fill="#dbeafe" stroke="#3b82f6"/>
+          <text x="233" y="122" font-size="30" text-anchor="middle">🏞️</text>
+        </g>
+        <g id="elTable" opacity="0">
+          <rect x="308" y="80" width="194" height="72" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <line x1="308" y1="104" x2="502" y2="104" stroke="#059669"/>
+          <line x1="308" y1="128" x2="502" y2="128" stroke="#059669"/>
+          <line x1="398" y1="80" x2="398" y2="152" stroke="#059669"/>
+          <text x="353" y="96" fill="#064e3b" font-size="11" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">নাম</text>
+          <text x="450" y="96" fill="#064e3b" font-size="11" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">রোল</text>
+          <text x="353" y="120" fill="#334155" font-size="11" text-anchor="middle" font-family="Hind Siliguri, sans-serif">রিনি</text>
+          <text x="450" y="120" fill="#334155" font-size="11" text-anchor="middle" font-family="Hind Siliguri, sans-serif">০১</text>
+          <text x="353" y="144" fill="#334155" font-size="11" text-anchor="middle" font-family="Hind Siliguri, sans-serif">রনি</text>
+          <text x="450" y="144" fill="#334155" font-size="11" text-anchor="middle" font-family="Hind Siliguri, sans-serif">০২</text>
+        </g>
+        <g id="elPageNo" opacity="0">
+          <text x="340" y="206" fill="#475569" font-size="12" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">— পৃষ্ঠা ১ —</text>
+        </g>
+        <text id="pgHint" x="340" y="122" fill="#94a3b8" font-size="13" text-anchor="middle" font-family="Hind Siliguri, sans-serif">উপরের Insert বাটনগুলোতে চাপ দিয়ে পৃষ্ঠা সাজাও!</text>
+      </svg>
+    </div>
+
+    <div style="margin-top:10px;padding:10px 14px;background:#fff;border:1.5px solid #a7f3d0;border-radius:12px">
+      <label style="font:700 14px 'Hind Siliguri',sans-serif;color:#064e3b">
+        📏 পেইজ লেআউট মার্জিন (Page Layout → Margins): <span id="mgVal">১.০</span> ইঞ্চি
+        <input id="mgSlider" type="range" min="15" max="48" value="30" style="width:100%;margin-top:5px">
+      </label>
+    </div>
+
+    <div class="spell-box">
+      <div style="font:700 15px 'Hind Siliguri',sans-serif;color:#064e3b">🔍 লাইভ স্পেল চেকার (English U.S.): লাল দাগযুক্ত শব্দে ক্লিক করে ঠিক করো!</div>
+      <p style="margin:8px 0 0;font-size:16px">
+        “I enjoyed meeting with you and touring the <span class="err-word" id="wFac">facilatity</span>. The <span class="err-word" id="wCol">colour</span> of the lab is bright!”
+      </p>
+      <div id="spellMsg" style="margin-top:6px;font-size:13.5px;font-weight:700;color:#047857">টিপস: লাল ঢেউ-দাগ দেওয়া ২টি শব্দেই ক্লিক করো!</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোন কমান্ডটি Insert ট্যাবে, আর কোনটি Page Layout ট্যাবে?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ট্যাব-গ্রুপ শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ট্যাব চেনার সোজা কৌশল: <strong>Insert ট্যাব</strong> = Table, Picture, Clip Art, Shapes, SmartArt, Chart, WordArt, Page Number; <strong>Page Layout ট্যাব</strong> = Margins, Orientation, Size, Columns, Paragraph Spacing (Before/After pt)!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🖼️ ডকুমেন্টে ছবি যোগ করার ধাপ কী কী? (চাপো)</div>
+        <div class="flip-a">রিবনের <strong>Insert</strong> ট্যাবে ক্লিক → <strong>Illustrations</strong> গ্রুপে <strong>Picture</strong> আইকনে ক্লিক → ডায়ালগ বক্স থেকে ছবির ফোল্ডার ও ছবি নির্বাচন → Insert চাপলেই ছবি যুক্ত হয়ে যাবে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔢 প্রতিটি পৃষ্ঠায় নম্বর যুক্ত করতে কোন গ্রুপে যেতে হয়? (চাপো)</div>
+        <div class="flip-a"><strong>Insert</strong> ট্যাবের <strong>Header & Footer</strong> গ্রুপে <strong>Page Number</strong>-এ ক্লিক করে পৃষ্ঠার ওপরে বা নিচে নম্বর যোগ করা যায়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🇬🇧🇺🇸 ব্রিটিশ বনাম আমেরিকান ইংরেজিতে স্পেল চেকার কেন সতর্কতা চায়? (চাপো)</div>
+        <div class="flip-a">ডিফল্ট ভাষা আমেরিকান ইংরেজি হলে ব্রিটিশ বানান <code>colour</code>-কে ভুল দেখাবে (কারণ আমেরিকান বানান <code>color</code>)। তাছাড়া ব্যক্তির নাম বা বৈজ্ঞানিক নামও ভুল দেখাতে পারে!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📌</div>
+      <div class="coach-txt">
+        <strong>সারণি বা টেবিল:</strong> <code>Insert → Table → Insert Table</code>-এ ক্লিক করলে ডায়ালগ বক্স আসে, যেখানে <strong>Number of columns (কলাম)</strong> এবং <strong>Number of rows (সারি)</strong> সংখ্যা ঠিক করে দিতে হয়।
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — একাডেমিক রিপোর্ট, হেডার-ফুটার ও অটো সূচিপত্র</summary>
+      <div class="bridge-body">
+        <p>কলেজ ও বিশ্ববিদ্যালয়ে থিসিস বা প্রজেক্ট রিপোর্ট তৈরিতে <strong>Margins (১ ইঞ্চি চারপাশে)</strong>, <strong>Header & Footer (পৃষ্ঠা নম্বর)</strong> এবং <strong>Table of Contents</strong> অপরিহার্য! আজকের Insert ও Page Layout-এর দক্ষতাই তোমাকে ভবিষ্যতের পেশাদার ডকুমেন্ট নির্মাতা বানাবে।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ডকুমেন্টে ছবি ও পৃষ্ঠা নম্বর কীভাবে যোগ করতে হয়, এবং স্পেল চেকার কখন শুদ্ধ বানানকেও ভুল দেখাতে পারে? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: টেবিল, ছবি, মার্জিন, পৃষ্ঠা নম্বর ও বানান পরীক্ষণ',
+  tag: 'অধ্যায় ৪ · পাঠ ২',
+  color: '#059669',
+  maxStars: 5,
+  next: { href: 'lesson-03-spreadsheet-formulas.html', label: 'পাঠ ৩: লাইভ স্প্রেডশিট ফর্মুলা ল্যাব →' }
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! আমেরিকান ইংরেজি ডিফল্ট থাকায় ব্রিটিশ colour বানানকে ভুল দেখিয়ে color সাজেস্ট করবে!'
+      : '💡 সঠিক উত্তর: ভুল বানান হিসেবে শনাক্ত করে color সাজেস্ট করবে (কারণ colour হলো ব্রিটিশ ইংরেজি, আর আমেরিকান ইংরেজিতে color)!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const added = new Set();
+let fixedFac = false, fixedCol = false;
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'p1', text: 'Insert ট্যাব দিয়ে WordArt, ছবি, টেবিল ও পৃষ্ঠা নম্বর সব ৪টি যোগ করো' },
+  { id: 'p2', text: 'পেইজ লেআউট মার্জিন স্লাইডার পরিবর্তন করে দেখো' },
+  { id: 'p3', text: 'স্পেল চেকারে দুটি লাল-দাগযুক্ত শব্দই (facilatity ও colour) ঠিক করো' }
+], 'l2-mission', 'ডকুমেন্ট লেআউট ও স্পেল চেকার ল্যাব সম্পন্ন!');
+
+function toggleEl(btnId, svgId, key) {
+  document.getElementById(btnId).addEventListener('click', e => {
+    added.add(key);
+    e.currentTarget.classList.add('on');
+    document.getElementById(svgId).setAttribute('opacity', '1');
+    document.getElementById('pgHint').setAttribute('opacity', '0');
+    L.pop();
+    if (added.size >= 4) mApi.done('p1');
+  });
+}
+toggleEl('addWordArt', 'elWordArt', 'wa');
+toggleEl('addPic', 'elPic', 'pic');
+toggleEl('addTable', 'elTable', 'tbl');
+toggleEl('addPageNo', 'elPageNo', 'pg');
+
+document.getElementById('mgSlider').addEventListener('input', e => {
+  const m = Number(e.target.value);
+  const mb = document.getElementById('marginBox');
+  mb.setAttribute('x', 130 + m);
+  mb.setAttribute('y', 14 + Math.round(m * 0.7));
+  mb.setAttribute('width', 420 - 2 * m);
+  mb.setAttribute('height', 202 - Math.round(m * 1.4));
+  document.getElementById('mgVal').textContent = L.BN((m / 30).toFixed(1));
+  mApi.done('p2');
+});
+
+document.getElementById('wFac').addEventListener('click', e => {
+  fixedFac = true;
+  e.currentTarget.textContent = 'facility';
+  e.currentTarget.className = 'ok-word';
+  L.good();
+  document.getElementById('spellMsg').textContent = fixedCol
+    ? '✅ দারুণ! দুটি বানানই সংশোধিত হয়েছে (facilatity → facility, colour → color)!'
+    : '✅ facilatity → facility ঠিক হয়েছে! এবার colour-এ ক্লিক করো।';
+  if (fixedFac && fixedCol) mApi.done('p3');
+});
+document.getElementById('wCol').addEventListener('click', e => {
+  fixedCol = true;
+  e.currentTarget.textContent = 'color';
+  e.currentTarget.className = 'ok-word';
+  L.good();
+  document.getElementById('spellMsg').textContent = fixedFac
+    ? '✅ দারুণ! দুটি বানানই সংশোধিত হয়েছে (facilatity → facility, colour → color)!'
+    : '✅ colour → color (আমেরিকান ইংরেজি) ঠিক হয়েছে! এবার facilatity-এ ক্লিক করো।';
+  if (fixedFac && fixedCol) mApi.done('p3');
+});
+
+L.sort(document.getElementById('sortBox'), ['Insert ট্যাব (যোগ করা)', 'Page Layout ট্যাব (পৃষ্ঠা বিন্যাস)'], [
+  ['Table (সারণি) ও Picture (ছবি)', 0],
+  ['WordArt (স্টাইলিশ লেখা)', 0],
+  ['Header & Footer → Page Number', 0],
+  ['Clip Art, Shapes, SmartArt ও Chart', 0],
+  ['Margins (মার্জিন ঠিক করা)', 1],
+  ['Paragraph Spacing (Before / After pt)', 1]
+], 'l2-sort', 'Insert ও Page Layout ট্যাবের সব কমান্ড নিখুঁতভাবে আলাদা করেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'আমেরিকান ইংরেজি অভিধান অনুযায়ী ব্রিটিশ “colour” শব্দের শুদ্ধ বানান কী?', ans: 'color', accept: ['color', 'Color'], hint: 'u অক্ষরটি বাদ দাও!' },
+  { q: 'ছবি, ক্লিপআর্ট, শেইপ ও স্মার্টআর্ট Insert ট্যাবের কোন গ্রুপে থাকে? (I দিয়ে শুরু ইংরেজি শব্দ)', ans: 'Illustrations', accept: ['Illustrations', 'illustrations', 'Illustration'], hint: 'Illustrations!' }
+], 'solve', 'বানান ও ট্যাব-গ্রুপ নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'ডকুমেন্টে ছবি যোগ করার জন্য রিবনের Insert ট্যাবের কোন গ্রুপে ক্লিক করতে হয়?',
+    ['ইলাস্ট্রেশন (Illustrations) গ্রুপে', 'টেক্সট গ্রুপে', 'হেডার ও ফুটার গ্রুপে', 'প্যারাগ্রাফ গ্রুপে'],
+    'Insert ট্যাবের Illustrations গ্রুপে Picture, Clip Art, Shapes, SmartArt ও Chart পাওয়া যায়।',
+    'ছবি ও গ্রাফিক্সের গ্রুপ কোনটি?'
+  ],
+  [
+    'ডকুমেন্টে পৃষ্ঠার নম্বর (Page Number) যুক্ত করার কমান্ড কোন ট্যাব ও গ্রুপে আছে?',
+    ['Insert ট্যাব → Header & Footer গ্রুপ', 'Home ট্যাব → Font গ্রুপ', 'Page Layout ট্যাব → Margins', 'View ট্যাব → Zoom'],
+    'Insert ট্যাবের Header & Footer গ্রুপে Page Number অপশন থাকে।',
+    'পৃষ্ঠার ওপর (Header) বা নিচে (Footer) নম্বর থাকে!'
+  ],
+  [
+    'ডকুমেন্টের চারপাশের মার্জিন (Margin) ঠিক করতে রিবনের কোন ট্যাবে ক্লিক করতে হয়?',
+    ['পেইজ লেআউট (Page Layout) ট্যাবে', 'ইনসার্ট ট্যাবে', 'হোম ট্যাবে', 'মেইলিংস ট্যাবে'],
+    'Page Layout ট্যাবের Page Setup গ্রুপের Margins আইকনে ক্লিক করে মার্জিন ঠিক করা যায়।',
+    'পৃষ্ঠার গঠন বা Layout ঠিক করার ট্যাব!'
+  ],
+  [
+    'ওয়ার্ড আর্ট (WordArt) যোগ করার কমান্ড Insert ট্যাবের কোন গ্রুপে থাকে?',
+    ['টেক্সট (Text) গ্রুপে', 'টেবিলস গ্রুপে', 'ইলাস্ট্রেশন গ্রুপে', 'পেইজ সেটআপ গ্রুপে'],
+    'Insert ট্যাবের Text গ্রুপে WordArt আইকন থাকে।',
+    'লেখা (Text) দিয়ে তৈরি আর্ট!'
+  ]
+], 'quiz', 'পাঠ ২ লেআউট মাস্টার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—Insert ট্যাব ও স্পেল চেকার দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 দারুণ! এখন যেকোনো প্রজেক্ট রিপোর্ট তুমি নিজেই সুন্দরভাবে সাজাতে পারবে!';
+  L.win('l2-teach', 'পাঠ ২ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
