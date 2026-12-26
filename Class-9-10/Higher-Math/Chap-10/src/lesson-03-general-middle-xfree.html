@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: সাধারণ পদ T_{r+1}, মধ্যপদ ও x-মুক্ত পদ — উচ্চতর গণিত অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #312e81; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #a5b4fc; background: #fff; color: #3730a3;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0e7ff; color: #312e81; border-color: #4f46e5; }
+
+  .ex-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .ebtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Fredoka', 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .ebtn.on, .ebtn.on:hover:not(:disabled) { background: #eef2ff; color: #4338ca; border-color: #4f46e5; }
+
+  .r-card {
+    background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+  }
+  .r-card label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #3730a3; margin-bottom: 4px; }
+  .r-card input[type=range] { width: 100%; accent-color: #4f46e5; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #4338ca; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #c7d2fe; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🎯</div>
+      <div class="coach-txt">
+        <b>পুরো বিস্তৃতি না করেই ঠিক মাঝের পদ বা <span class="m">x</span>-বর্জিত পদ খুঁজে নাও!</b> <span class="m">(2x² − 1/(2x³))¹⁰</span>-এ ১১টি পদ আছে! কিন্তু সাধারণ পদ <b><span class="m">T_{r+1} = ⁿCᵣ · aⁿ⁻ʳ · bʳ</span></b> জানলে ১ লাইনেই যেকোনো নির্দিষ্ট ঘাত (<span class="m">x⁰, x³</span>) বা মধ্যপদ বের করা যায়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নমুনা MCQ ৩ (পৃ. ২৩৮): <b><span class="m">(x + 1/x)ⁿ</span></b> (যেখানে <span class="m">n</span> জোড় সংখ্যা)-এর বিস্তৃতিতে <span class="m">(r + 1)</span>-তম পদটি <span class="m">x</span>-বর্জিত (<span class="m">x⁰</span>) হলে <span class="m">r</span>-এর মান কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">0</button>
+        <button class="pred-btn" data-ok="1">n / 2 (কারণ x^(n−r) · x^(−r) = x^(n−2r) = x⁰ ⇒ r = n/2!)</button>
+        <button class="pred-btn" data-ok="0">n</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. General Term T_{r+1} & x-Power Radar -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: সাধারণ পদ <span class="m">T_{r+1}</span> ও <span class="m">x</span>-মুক্ত পদ রাডার</h2>
+    <div id="mission3"></div>
+
+    <div class="ex-bar" id="exBar">
+      <button class="ebtn on" data-k="e1">উদা. ৬: (x + 1/x²)⁶</button>
+      <button class="ebtn" data-k="e2">অনু. ১০.২ (২): (x² + 1/x²)⁴</button>
+      <button class="ebtn" data-k="e3">নমুনা ৬: (2x² − 1/(2x³))¹⁰</button>
+      <button class="ebtn" data-k="e4">অনু. ১০.২ (১০): (x² + 2/x)⁶</button>
+    </div>
+
+    <div class="r-card">
+      <label><span>🔍 r-স্লাইডার ঘুরিয়ে x⁰ (x-মুক্ত পদ) এবং মধ্যপদ খুঁজে বের করো:</span><b id="rLbl">r = 0 (১ম পদ T₁)</b></label>
+      <input id="rSl" type="range" min="0" max="6" step="1" value="0">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="radSvg" viewBox="0 0 640 250" width="100%" aria-label="সাধারণ পদ ও x-মুক্ত পদ রাডার">
+        <rect x="0" y="0" width="640" height="250" rx="16" fill="#f5f7ff"/>
+        <g id="radLayer"></g>
+        <g id="radFx"></g>
+      </svg>
+    </div>
+
+    <p id="radNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 সাধারণ পদ, মধ্যপদ ও x-মুক্ত পদের ৩ সোনার সূত্র</h2>
+    <div class="card">
+      <p><b>১. সাধারণ পদ (<span class="m">(r+1)</span>-তম পদ):</b> <span class="m">(a + b)ⁿ</span>-এ <b><span class="m">T_{r+1} = ⁿCᵣ · aⁿ⁻ʳ · bʳ</span></b>।<br>
+      ⚠️ <b>সাবধান!</b> ৪র্থ পদ চাইলে <span class="m">r = 3</span> (৪ নয়!), ৬ষ্ঠ পদ চাইলে <span class="m">r = 5</span>!</p>
+      <p><b>২. মধ্যপদ (Middle Term):</b><br>
+      • <span class="m">n</span> <b>জোড়</b> হলে মোট পদ বিজোড় (<span class="m">n+1</span>) ⇒ <b>১টি মধ্যপদ = <span class="m">(n/2 + 1)</span>-তম পদ</b> (<span class="m">r = n/2</span>)!<br>
+      • <span class="m">n</span> <b>বিজোড়</b> হলে মোট পদ জোড় ⇒ <b>২টি মধ্যপদ = <span class="m">(n+1)/2</span>-তম ও <span class="m">(n+3)/2</span>-তম পদ</b>!</p>
+      <p><b>৩. <span class="m">x</span>-মুক্ত পদ:</b> সাধারণ পদে <span class="m">x</span>-এর সম্মিলিত ঘাত <b><span class="m">= 0</span></b> বসিয়ে <span class="m">r</span> বের করো। <span class="m">r</span> অঋণাত্মক পূর্ণসংখ্যা (<span class="m">0 ≤ r ≤ n</span>) হলেই <span class="m">x</span>-মুক্ত পদ আছে!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>সাধারণ-পদ মন্ত্র:</b><br>
+      <i>"<b>(r + 1)</b>-তম পদে বসে <b>ⁿCᵣ</b>—এক কম রেখো <b>r</b>,<br>
+      <b>x-মুক্ত</b> চাইলে ঘাত ধরো <b>শূন্য</b>—বের হবে মান তার!<br>
+      <b>জোড় n</b>-এ মধ্যপদ <b>একটি</b> (<span class="m">r = n/2</span>), <b>বিজোড়ে</b> <b>দুইবার</b>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ১</div>
+        <div class="f-q">(x + 1/x)⁴-এর ৪র্থ পদ কত? (নমুনা MCQ ৪)</div>
+        <div class="f-a">৪র্থ পদ মানে <span class="m">r = 3</span>! তাই <span class="m">T₄ = ⁴C₃ · x¹ · (1/x)³ = <b>4 / x²</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ২</div>
+        <div class="f-q">(2x² − 1/(2x³))¹⁰-এর মধ্যপদ ও x-মুক্ত পদ কোনটি? (নমুনা ৬ক, খ)</div>
+        <div class="f-a">মধ্যপদ (<span class="m">r = 5</span>, ৬ষ্ঠ পদ): <b><span class="m">−252 / x⁵</span></b>! আর <span class="m">x</span>-মুক্ত পদ (<span class="m">20−5r=0 ⇒ r=4</span>, ৫ম পদ): <b><span class="m">840</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৩</div>
+        <div class="f-q">(1 + x/4)⁸ এর মধ্যপদ কোনটি? (অনু. ১০.২ নং ৯)</div>
+        <div class="f-a"><span class="m">n = 8</span> (জোড়) ⇒ মধ্যপদ ৫ম পদ (<span class="m">r = 4</span>): <span class="m">⁸C₄ (x/4)⁴ = (70/256)x⁴ = <b>(35/128)x⁴</b></span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: বিস্তৃতির সাথে তার x-মুক্ত পদ মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি দ্বিপদী রাশিতে <span class="m">x</span>-এর ঘাত শূন্য করে <span class="m">r</span> বের করো এবং সঠিক <span class="m">x</span>-মুক্ত পদটির সাথে মেলাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১০.২ ও উদাহরণ ৬, ১০)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ঋণাত্মক ও ভগ্নাংশ ঘাতের অসীম দ্বিপদী বিস্তৃতি!</summary>
+      <div class="bridge-body">
+        <p>নবম–দশম শ্রেণিতে ঘাত <span class="m">n</span> শুধু অঋণাত্মক পূর্ণসংখ্যা (সসীম পদ)। কিন্তু একাদশ শ্রেণিতে আইজ্যাক নিউটনের সাধারণ দ্বিপদী উপপাদ্যে <span class="m">(1 + x)^n = 1 + nx + n(n−1)x²/2! + …</span> (<span class="m">|x| &lt; 1</span>) দিয়ে <span class="m">√(1+x)</span> বা <span class="m">(1+x)⁻¹</span>-এর অসীম ধারা বের করা যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একজন ছাত্র <span class="m">(x + 1/x)⁴</span>-এর ৪র্থ পদ বের করতে গিয়ে <span class="m">r = 4</span> বসিয়ে ফেলল! তার ভুলটি কী এবং সঠিক উত্তর <span class="m">4/x²</span> কীভাবে আসে—বন্ধুকে ২ লাইনে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: দ্বিপদী বিস্তৃতির ১ম পদ শুরু হয় r = 0 থেকে! তাই (r+1)-তম পদ = ৪র্থ পদ হলে r = 3 হবে। ফলে T₄ = ⁴C₃·x¹·(1/x)³ = 4/x²..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'সাধারণ পদ, মধ্যপদ ও x-মুক্ত পদ',
+  tag: 'উচ্চতর গণিত ১০.২',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">x^(n−r) · x^(−r) = x^(n−2r) = x⁰ ⇒ n − 2r = 0 ⇒ r = n/2</span> (যা ঠিক মধ্যপদও বটে!)।';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>ঘাত সমান করো:</b> <span class="m">x</span>-এর মোট ঘাত <span class="m">(n − r) − r = n − 2r = 0 ⇒ <b>r = n/2</b></span>!';
+    }
+  });
+});
+
+/* 2. General Term & x-Power Radar */
+const miss3 = L.mission('#mission3', [
+  { id: 'xfree', text: 'যেকোনো রাশিতে r ঘুরিয়ে x⁰ (x-মুক্ত পদ 🎯) খুঁজে বের করো' },
+  { id: 'mid',   text: 'নমুনা ৬ (2x² − 1/(2x³))¹⁰-এ মধ্যপদ (r = 5: −252/x⁵) দেখো' },
+  { id: 'x3',    text: 'অনু. ১০.২ (১০) (x² + 2/x)⁶-এ x³ পদ (r = 3: 160x³) খুঁজে নাও' }
+], 'l3-mission', 'সাধারণ পদ রাডার মাস্টারি');
+
+const EXPS = {
+  e1: { name:'(x + 1/x²)⁶', n:6, pA:1, pB:-2, cA:1, cB:1, powEq:'6 − 3r' },
+  e2: { name:'(x² + 1/x²)⁴', n:4, pA:2, pB:-2, cA:1, cB:1, powEq:'8 − 4r' },
+  e3: { name:'(2x² − 1/(2x³))¹⁰', n:10, pA:2, pB:-3, cA:2, cB:-0.5, powEq:'20 − 5r' },
+  e4: { name:'(x² + 2/x)⁶', n:6, pA:2, pB:-1, cA:1, cB:2, powEq:'12 − 3r' }
+};
+
+let curE = 'e1';
+const rSl = document.getElementById('rSl');
+const rLbl = document.getElementById('rLbl');
+const radLayer = document.getElementById('radLayer');
+const radFx = document.getElementById('radFx');
+const radNote = document.getElementById('radNote');
+
+function fact(k) { let p = 1; for (let i = 2; i <= k; i++) p *= i; return p; }
+function nCr(n, r) { return Math.round(fact(n) / (fact(r) * fact(n - r))); }
+
+function renderRad() {
+  const e = EXPS[curE];
+  const r = Number(rSl.value);
+  const c = nCr(e.n, r);
+  const numCoeff = c * Math.pow(e.cA, e.n - r) * Math.pow(e.cB, r);
+  const xPow = e.pA * (e.n - r) + e.pB * r;
+  const isXFree = xPow === 0;
+  const isMid = r === e.n / 2;
+
+  const fmtC = Math.abs(numCoeff - Math.round(numCoeff)) < 1e-6 ? String(Math.round(numCoeff)) : numCoeff.toFixed(3);
+  const xStr = xPow === 0 ? ' (x-মুক্ত!)' : (xPow > 0 ? ` · x^${xPow}` : ` / x^${-xPow}`);
+  const col = isXFree ? '#16a34a' : (isMid ? '#d97706' : '#4f46e5');
+
+  rLbl.textContent = `r = ${r} (${r+1}-তম পদ T_${r+1})${isXFree ? ' 🎯 x-মুক্ত পদ!' : ''}${isMid ? ' ⭐ মধ্যপদ!' : ''}`;
+
+  let s = `
+    <rect x="24" y="16" width="592" height="48" rx="14" fill="#fff" stroke="#a5b4fc" stroke-width="1.8"/>
+    <text x="320" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81" font-family="Fredoka,'Hind Siliguri',sans-serif">${e.name}   ·   x-এর ঘাত = ${e.powEq} = ${xPow}</text>
+
+    <rect x="24" y="84" width="286" height="84" rx="16" fill="#eef2ff" stroke="#818cf8" stroke-width="1.8"/>
+    <text x="167" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#4338ca" font-family="'Hind Siliguri',sans-serif">সহগ বিশ্লেষণ (r = ${r})</text>
+    <text x="167" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Fredoka,sans-serif">${e.n}C${r} = ${c}  ⇒  মোট সহগ = ${fmtC}</text>
+
+    <rect x="330" y="84" width="286" height="84" rx="16" fill="${isXFree ? '#f0fdf4' : '#fffbeb'}" stroke="${col}" stroke-width="2.2"/>
+    <text x="473" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="${col}" font-family="'Hind Siliguri',sans-serif">x-এর নিট ঘাত</text>
+    <text x="473" y="146" text-anchor="middle" font-size="22" font-weight="700" fill="${col}" font-family="Fredoka,sans-serif">x^(${xPow}) ${isXFree ? '🎯 = 1!' : ''}</text>
+
+    <rect x="105" y="186" width="430" height="48" rx="24" fill="${col}"/>
+    <text x="320" y="216" text-anchor="middle" font-size="18.5" font-weight="700" fill="#fff" font-family="Fredoka,'Hind Siliguri',sans-serif">T_${r+1}  =  ${fmtC}${xStr}</text>
+  `;
+  radLayer.innerHTML = s;
+  radNote.innerHTML = isXFree
+    ? `🎉 <b>বুলস-আই!</b> <span class="m">r = ${r}</span>-এ (<span class="m">${r+1}</span>-তম পদ) <span class="m">x</span>-এর ঘাত ঠিক <b>0</b> হয়ে গেছে ⇒ <span class="m">x</span>-মুক্ত পদ = <b>${fmtC}</b>!`
+    : `বর্তমানে <span class="m">${r+1}</span>-তম পদে <span class="m">x</span>-এর ঘাত <b>${xPow}</b>${isMid ? ' (এবং এটিই ঠিক <b>মধ্যপদ</b>!)' : ''}। <span class="m">r</span> সরিয়ে <span class="m">x⁰</span> খুঁজে দেখো!`;
+
+  if (isXFree) { M.spark(radFx, 473, 126, '#16a34a'); miss3.hit('xfree'); }
+  if (curE === 'e3' && r === 5) { M.spark(radFx, 320, 210, '#d97706'); miss3.hit('mid'); }
+  if (curE === 'e4' && r === 3) { M.spark(radFx, 320, 210, '#4f46e5'); miss3.hit('x3'); }
+}
+
+document.querySelectorAll('#exBar .ebtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#exBar .ebtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    curE = btn.dataset.k;
+    rSl.max = EXPS[curE].n;
+    rSl.value = 0;
+    L.pop();
+    renderRad();
+  });
+});
+rSl.addEventListener('input', renderRad);
+renderRad();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['(x + 1/x²)⁶ এর x-মুক্ত পদ (উদা. ৬)', '15'],
+  ['(x² + 1/x²)⁴ এর x-মুক্ত পদ (অনু. ১০.২ নং ২)', '6'],
+  ['(2x² − 1/(2x³))¹⁰ এর x-মুক্ত পদ (নমুনা ৬খ)', '840'],
+  ['(x + 1/x)⁴ এর ৪র্থ পদ (নমুনা MCQ ৪)', '4 / x²'],
+  ['(2x² − 1/(2x³))¹⁰ এর মধ্যপদ (নমুনা ৬ক)', '−252 / x⁵']
+], 'l3-match', 'সাধারণ পদ ম্যাচিং');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। (x² + k/x)⁶ এর বিস্তৃতিতে x³ এর সহগ 160 হলে k এর মান কত? (অনু. ১০.২ নং ১০)',
+    ans: 2,
+    hint: '12 − 3r = 3 ⇒ r = 3 ⇒ ⁶C₃ · k³ = 20 k³ = 160 ⇒ k³ = 8!',
+    exp: 'k = 2 (উত্তরমালা পৃ. ৩২৪ যাচাইকৃত!)।'
+  },
+  {
+    q: '২। (1 + x/4)ⁿ এর বিস্তৃতিতে তৃতীয় পদের সহগ চতুর্থ পদের সহগের দ্বিগুণ হলে n এর মান কত? (অনু. ১০.২ নং ৯)',
+    ans: 8,
+    hint: 'ⁿC₂/16 = 2 · (ⁿC₃/64) ⇒ ⁿC₃ / ⁿC₂ = 2 ⇒ (n − 2)/3 = 2!',
+    exp: 'n = 8 (পদসংখ্যা 9 ও মধ্যপদ (35/128)x⁴ — উত্তরমালা পৃ. ৩২৪)!'
+  },
+  {
+    q: '৩। (k − x/3)⁷ এর বিস্তৃতিতে k³ এর সহগ 560 হলে x এর ধনাত্মক মান কত? (উদা. ১০খ, পৃ. ২৩৬)',
+    ans: 6,
+    hint: 'k³ আসে r = 4-এ: ⁷C₄ (−x/3)⁴ = (35/81)x⁴ = 560 ⇒ x⁴ = 1296!',
+    exp: 'x⁴ = 6⁴ ⇒ x = 6!'
+  },
+  {
+    q: '৪। (x² + 1/x²)⁴ এর বিস্তৃতিতে x-মুক্ত পদ কত? (অনু. ১০.২ নং ২)',
+    ans: 6,
+    hint: '8 − 4r = 0 ⇒ r = 2 ⇒ ⁴C₂ = কত?',
+    exp: '⁴C₂ = 6!'
+  }
+], 'solve', 'সাধারণ পদ সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '(x + 1/x)ⁿ (n জোড়) এর বিস্তৃতিতে (r + 1)-তম পদটি x-বর্জিত হলে r-এর মান কত? (নমুনা MCQ ৩, পৃ. ২৩৮)',
+    ['n / 2', '0', 'n', '2n'],
+    'x^(n−2r) = x⁰ ⇒ r = n/2।',
+    'প্রথম পদের ঘাত n−r এবং দ্বিতীয় পদের ঘাত −r; যোগফল শূন্য করো!'
+  ],
+  [
+    '(x + 1/x)⁴ এর বিস্তৃতিতে চতুর্থ পদ কত? (নমুনা MCQ ৪, পৃ. ২৩৮)',
+    ['4 / x²', '4 / x', '4x', '4'],
+    'চতুর্থ পদে r = 3 ⇒ ⁴C₃ · x¹ · (1/x)³ = 4 / x²।',
+    'চতুর্থ পদে r = 3 বসাও, 4 নয়!'
+  ],
+  [
+    '(A + Bx)ⁿ-এ A = 2, B = 1 এবং ৫ম ও ৬ষ্ঠ পদের সহগ সমান হলে n কত? (অনু. ১০.২ নং ১১গ)',
+    ['14', '10', '9', '12'],
+    'ⁿC₄ · 2^(n−4) = ⁿC₅ · 2^(n−5) ⇒ 2 = (n − 4)/5 ⇒ n = 14!',
+    '⁵ম পদে r = 4 এবং ৬ষ্ঠ পদে r = 5 বসিয়ে অনুপাত নাও!'
+  ],
+  [
+    'A = (1 + x)⁷ এবং B = (1 − x)⁸ হলে AB এর বিস্তৃতিতে x⁷ এর সহগ কত? (নমুনা সৃজনশীল ৫গ)',
+    ['35', '−35', '21', '70'],
+    'AB = (1 − x²)⁷(1 − x) ⇒ x⁷ আসে ⁷C₃(−x²)³(−x) = +35x⁷ থেকে!',
+    '(1+x)⁷(1−x)⁷ = (1−x²)⁷ লিখে আলাদা করো!'
+  ]
+], 'quiz', 'সাধারণ পদ কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ! T_{r+1}-এর সূচক ফাঁদে তুমি আর কখনো পড়বে না।';
+});
+</script>
+</body>
+</html>

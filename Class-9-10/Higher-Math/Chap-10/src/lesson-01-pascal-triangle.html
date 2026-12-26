@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: প্যাসকেলের ত্রিভুজ ও (1 ± y)ⁿ বিস্তৃতি — উচ্চতর গণিত অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #312e81; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #a5b4fc; background: #fff; color: #3730a3;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0e7ff; color: #312e81; border-color: #4f46e5; }
+
+  .ctrl-box {
+    background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 11px 14px; margin: 10px 0;
+  }
+  .ctrl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #3730a3; margin-bottom: 5px; }
+  .ctrl-box input[type=range] { width: 100%; accent-color: #4f46e5; }
+
+  .sign-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13.5px 'Hind Siliguri', sans-serif; padding: 7px 12px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #eef2ff; color: #4338ca; border-color: #4f46e5; }
+
+  .exp-out {
+    background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #4338ca; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #c7d2fe; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔺</div>
+      <div class="coach-txt">
+        <b><span class="m">(1 + y)⁶</span> গুণ করতে করতে হাত ব্যথা হয়ে যাবে?</b> একদম না! ফরাসি গণিতবিদ ব্লেইজ প্যাসকেলের জাদুর ত্রিভুজ জানলে মাত্র ৫ সেকেন্ডে যেকোনো ঘাতের দ্বিপদী সহগ (<span class="m">1, 6, 15, 20, 15, 6, 1</span>) চোখের পলকে লেখা যায়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নমুনা MCQ ২ (পৃ. ২৩৮): <b><span class="m">(1 + 2x + x²)³</span></b>-এর বিস্তৃতিতে মোট পদসংখ্যা কত হবে? (ইঙ্গিত: ভেতরের <span class="m">1 + 2x + x²</span> আসলে <span class="m">(1 + x)²</span>!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">৪টি</button>
+        <button class="pred-btn" data-ok="1">৭টি! (কারণ ((1+x)²)³ = (1+x)⁶, তাই পদসংখ্যা 6 + 1 = 7!)</button>
+        <button class="pred-btn" data-ok="0">৬টি</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Live Pascal's Triangle Builder -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: জীবন্ত প্যাসকেলের ত্রিভুজ নির্মাতা</h2>
+    <div id="mission1"></div>
+
+    <div class="ctrl-box">
+      <label><span>ঘাত n বাড়াও (0 থেকে 7):</span><b id="nRead">n = 4 · পদসংখ্যা = 5 · সমষ্টি = 16</b></label>
+      <input id="nSl" type="range" min="0" max="7" step="1" value="4">
+    </div>
+
+    <div class="sign-bar" id="signBar">
+      <button class="sbtn on" data-s="plus">➕ (1 + y)ⁿ (সব চিহ্ন +)</button>
+      <button class="sbtn" data-s="minus">➖ (1 − y)ⁿ (পর্যায়ক্রমে +, −, +, −)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="pasSvg" viewBox="0 0 640 315" width="100%" aria-label="প্যাসকেলের ত্রিভুজ ল্যাব">
+        <rect x="0" y="0" width="640" height="315" rx="16" fill="#f5f7ff"/>
+        <g id="pasLayer"></g>
+        <g id="pasFx"></g>
+      </svg>
+    </div>
+
+    <div class="exp-out" id="expOut"></div>
+  </section>
+
+  <!-- 3. Properties, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 প্যাসকেলের ত্রিভুজের ৪ জাদুকরী বৈশিষ্ট্য</h2>
+    <div class="card">
+      <p>• <b>১. প্রান্তে সর্বদা ১:</b> প্রতিটি সারির প্রথম ও শেষ সংখ্যা সবসময় <b><span class="m">1</span></b>।</p>
+      <p>• <b>২. ওপরের দুটির যোগফল:</b> মাঝের যেকোনো সংখ্যা = তার ঠিক ওপরের বাম ও ডানের সংখ্যা দুটির যোগফল! যেমন <span class="m">n=5</span>-এর <span class="m">5 + 10 = 15</span> (যা <span class="m">n=6</span>-এর সহগ!)।</p>
+      <p>• <b>৩. পদসংখ্যা ও সমষ্টি:</b> ঘাত <span class="m">n</span> হলে মোট পদসংখ্যা <b><span class="m">n + 1</span></b> এবং সব সহগের যোগফল <b><span class="m">2ⁿ</span></b> (<span class="m">y = 1</span> বসালে <span class="m">(1+1)ⁿ = 2ⁿ</span>)! আর <span class="m">(1 − y)ⁿ</span>-এ সহগগুলোর যোগফল <b><span class="m">0</span></b>!</p>
+      <p>• <b>৪. মাইনাসের নিয়ম (উদা. ২):</b> <span class="m">(1 + 3x)⁵</span> ও <span class="m">(1 − 3x)⁵</span>-এর সংখ্যাগুলো হুবহু এক—শুধু চিহ্ন পর্যায়ক্রমে <b><span class="m">+, −, +, −, +, −</span></b> হয়!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>প্যাসকেল-মন্ত্র:</b><br>
+      <i>"দুই ধারে রবে <b>১</b>, মাঝে <b>ওপরের দুইয়ের যোগ</b>,<br>
+      ঘাত <b>n</b> হলে পদ <b>n + 1</b>, সহগের যোগফল <b>2ⁿ</b> ভোগ!<br>
+      মাইনাস এলে ঘাবড়িও না—চিহ্ন বসাও <b>+, −, +, −</b> যোগ!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">(1 + 3x)⁵-এর ২য় ও ৩য় পদ কত? (উদা. ১)</div>
+        <div class="f-a">সারি <span class="m">n=5</span>: <span class="m">1, 5, 10, 10, 5, 1</span>। ২য় পদ = <span class="m">5(3x) = <b>15x</b></span>; ৩য় পদ = <span class="m">10(3x)² = <b>90x²</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">(1 + x²)⁸-এর প্রথম ৪ পদ দিয়ে (1.01)⁸ কীভাবে? (অনু. ১০.১ নং ৩)</div>
+        <div class="f-a"><span class="m">x² = 0.01 ⇒ x = 0.1</span> বসিয়ে <span class="m">1 + 8(0.01) + 28(0.0001) + 56(0.000001) = <b>1.082856</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">প্যাসকেল ত্রিভুজের বড় দুর্বলতা কী? (পৃ. ২২৫)</div>
+        <div class="f-a"><span class="m">n = 15</span> বা <span class="m">n = 20</span>-এর জন্য আগের সব ১৪ বা ১৯টি সারি বানাতে হয়! তাই বড় <span class="m">n</span>-এর জন্য <b><span class="m">ⁿCᵣ</span></b> সূত্র দরকার!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ঘাত n-এর সাথে প্যাসকেলের সারি মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">প্রতিটি দ্বিপদী ঘাতের সাথে তার সঠিক প্যাসকেল সহগ-সারিটি মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১০.১ — উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: প্যাসকেলের ত্রিভুজে ফিবোনাচ্চি ও সম্ভাবনা!</summary>
+      <div class="bridge-body">
+        <p>প্যাসকেলের ত্রিভুজের কোণাকুণি কর্ণগুলো যোগ করলে বেরিয়ে আসে বিখ্যাত <b>ফিবোনাচ্চি ধারা (<span class="m">1, 1, 2, 3, 5, 8, 13, …</span>)</b>! আর ৫টি কয়েন একসাথে ছুঁড়লে ঠিক ২টি হেড পড়ার সম্ভাবনা কত—তা সরাসরি <span class="m">n = 5</span> সারি (<span class="m">10 / 32</span>) থেকেই পাওয়া যায়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">(1 + x)⁶</span>-এর প্যাসকেল সারি <span class="m">1, 6, 15, 20, 15, 6, 1</span> জানা থাকলে কীভাবে <span class="m">n = 7</span>-এর সারি বানাবে—বন্ধুকে ২ লাইনে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: দুই প্রান্তে 1 বসিয়ে মাঝের প্রতিটি পাশাপাশি জোড়া যোগ করব: 1+6=7, 6+15=21, 15+20=35, 20+15=35, 15+6=21, 6+1=7! সারি হবে 1, 7, 21, 35, 35, 21, 7, 1..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'প্যাসকেলের ত্রিভুজ ও (1 ± y)ⁿ',
+  tag: 'উচ্চতর গণিত ১০.১',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-02-binomial-theorem-ncr.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox1');
+const predMsg = document.getElementById('predMsg1');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>শাবাশ!</b> <span class="m">(1 + 2x + x²)³ = ((1+x)²)³ = (1 + x)⁶</span>; তাই মোট পদসংখ্যা <span class="m">6 + 1 = 7</span>টি!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>গোপন সূত্র:</b> <span class="m">1 + 2x + x² = (1 + x)²</span>! তাই এটি আসলে <span class="m">(1 + x)⁶</span>, যার পদসংখ্যা <b><span class="m">6 + 1 = 7</span>টি</b>!';
+    }
+  });
+});
+
+/* 2. Live Pascal's Triangle Builder */
+const miss1 = L.mission('#mission1', [
+  { id: 'r5', text: 'n = 5 সারি (1, 5, 10, 10, 5, 1) তৈরি করো' },
+  { id: 'r7', text: 'n = 7 সারি (পদসংখ্যা ৮, সমষ্টি ১২৮) পর্যন্ত বাড়াও' },
+  { id: 'neg', text: '(1 − y)ⁿ বাটনে ক্লিক করে +, −, +, − চিহ্ন-বদল দেখো' }
+], 'l1-mission', 'প্যাসকেল ত্রিভুজ মাস্টারি');
+
+const nSl = document.getElementById('nSl');
+const nRead = document.getElementById('nRead');
+const pasLayer = document.getElementById('pasLayer');
+const pasFx = document.getElementById('pasFx');
+const expOut = document.getElementById('expOut');
+let signMode = 'plus';
+
+function buildRows(maxN) {
+  const rows = [[1]];
+  for (let i = 1; i <= maxN; i++) {
+    const prev = rows[i - 1], cur = [1];
+    for (let j = 1; j < i; j++) cur.push(prev[j - 1] + prev[j]);
+    cur.push(1);
+    rows.push(cur);
+  }
+  return rows;
+}
+
+function renderPascal() {
+  const n = Number(nSl.value);
+  const rows = buildRows(n);
+  const last = rows[n];
+  const sum = Math.pow(2, n);
+  nRead.textContent = `n = ${n} · পদসংখ্যা = ${n + 1} · সহগ সমষ্টি = ${sum}`;
+
+  let s = '';
+  const rowH = 35, topY = 28;
+  rows.forEach((row, r) => {
+    const y = topY + r * rowH;
+    const sp = 56;
+    const startX = 320 - ((row.length - 1) * sp) / 2;
+    const isTarget = r === n;
+
+    // Row label
+    s += `<text x="36" y="${y + 5}" font-size="12" font-weight="700" fill="${isTarget?'#4f46e5':'#94a3b8'}" font-family="Fredoka,sans-serif">n=${r}</text>`;
+
+    // Parent connectors for last row
+    if (isTarget && r > 0) {
+      const pStart = 320 - ((rows[r-1].length - 1) * sp) / 2;
+      const py = topY + (r - 1) * rowH;
+      for (let j = 1; j < row.length - 1; j++) {
+        const cx = startX + j * sp;
+        s += `<line x1="${pStart + (j-1)*sp}" y1="${py+12}" x2="${cx}" y2="${y-13}" stroke="#a5b4fc" stroke-width="1.8"/>`;
+        s += `<line x1="${pStart + j*sp}" y1="${py+12}" x2="${cx}" y2="${y-13}" stroke="#a5b4fc" stroke-width="1.8"/>`;
+      }
+    }
+
+    row.forEach((val, j) => {
+      const cx = startX + j * sp;
+      const fill = isTarget ? '#4f46e5' : '#fff';
+      const stroke = isTarget ? '#312e81' : '#c7d2fe';
+      const tCol = isTarget ? '#fff' : '#334155';
+      s += `<rect x="${cx - 21}" y="${y - 13}" width="42" height="26" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>`;
+      s += `<text x="${cx}" y="${y + 5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${tCol}" font-family="Fredoka,sans-serif">${val}</text>`;
+    });
+  });
+
+  pasLayer.innerHTML = s;
+
+  // Build expansion string
+  const terms = last.map((c, j) => {
+    const sgn = j === 0 ? '' : (signMode === 'minus' && j % 2 === 1 ? ' − ' : ' + ');
+    if (j === 0) return '1';
+    const coef = c === 1 ? '' : String(c);
+    const pow = j === 1 ? 'y' : `y^${j}`;
+    return `${sgn}${coef}${pow}`;
+  }).join('');
+  const lbl = signMode === 'plus' ? `(1 + y)^${n}` : `(1 − y)^${n}`;
+  expOut.innerHTML = `<b>${lbl} =</b> <span class="m">${terms}</span><br><span style="font-size:13.5px;color:#475569">মোট পদ: <b>${n+1}টি</b> · ধনাত্মক সহগের যোগফল: <b>2^${n} = ${sum}</b></span>`;
+
+  if (n === 5) { miss1.hit('r5'); M.spark(pasFx, 320, topY + 5 * rowH, '#4f46e5'); }
+  if (n === 7) { miss1.hit('r7'); M.spark(pasFx, 320, topY + 7 * rowH, '#16a34a'); }
+}
+
+nSl.addEventListener('input', renderPascal);
+document.querySelectorAll('#signBar .sbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#signBar .sbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    signMode = btn.dataset.s;
+    if (signMode === 'minus') miss1.hit('neg');
+    L.pop();
+    renderPascal();
+  });
+});
+renderPascal();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['(1 + y)³', '1, 3, 3, 1'],
+  ['(1 + y)⁴', '1, 4, 6, 4, 1'],
+  ['(1 + y)⁵', '1, 5, 10, 10, 5, 1'],
+  ['(1 + y)⁶', '1, 6, 15, 20, 15, 6, 1'],
+  ['(1 + y)⁷ এর সহগ সমষ্টি', '2⁷ = 128']
+], 'l1-match', 'প্যাসকেল সারি ম্যাচিং');
+
+/* 5. Active Solve (Ex 10.1) */
+L.solve('#solveBox', [
+  {
+    q: '১। (1 + 2x)⁵ এর বিস্তৃতিতে x² এর সহগ কত? (অনু. ১০.১ নং ১খ)',
+    ans: 40,
+    hint: 'n = 5 সারি: 1, 5, 10, … ⇒ ৩য় পদ = 10·(2x)² = 10 × 4x²।',
+    exp: '10 × 4 = 40 (বিস্তৃতি: 1 + 10x + 40x² + 80x³ + 80x⁴ + 32x⁵ — উত্তরমালা পৃ. ৩২৪)!'
+  },
+  {
+    q: '২। (1 + 3x)⁸ এর বিস্তৃতিতে x এর সহগ কত? (অনু. ১০.১ নং ২ক)',
+    ans: 24,
+    hint: '২য় পদ = 8·(3x) = 24x।',
+    exp: 'x-এর সহগ 24!'
+  },
+  {
+    q: '৩। (1 + y)⁶ এর প্যাসকেল সারির সবগুলো সংখ্যার যোগফল কত?',
+    ans: 64,
+    hint: '1 + 6 + 15 + 20 + 15 + 6 + 1 = 2⁶!',
+    exp: '2⁶ = 64!'
+  },
+  {
+    q: '৪। (1 − 2x²)⁵ এর বিস্তৃতিতে x⁴ এর সহগ কত? (নমুনা প্রশ্ন ৭ক)',
+    ans: 40,
+    hint: 'n = 5 সারি: 1, 5, 10 ⇒ ৩য় পদ = 10·(−2x²)² = 10 × 4x⁴!',
+    exp: '10 × (−2)² = +40!'
+  }
+], 'solve', 'প্যাসকেল বিস্তৃতি সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '(x + y)⁵ এর বিস্তৃতিতে দ্বিপদী সহগগুলি কোনগুলো? (অনু. ১০.২ নং ১, পৃ. ২৩৬)',
+    ['1, 5, 10, 10, 5, 1', '5, 10, 10, 5', '10, 5, 5, 10', '1, 2, 3, 3, 2, 1'],
+    'প্যাসকেল ত্রিভুজের n = 5 সারি: 1, 5, 10, 10, 5, 1 (মোট ৬টি সহগ)।',
+    'প্রথম ও শেষ সহগ সবসময় 1 এবং মোট পদ ৫+১ = ৬টি!'
+  ],
+  [
+    '(1 + 2x + x²)³ এর বিস্তৃতিতে: (i) পদসংখ্যা 7  (ii) ২য় পদ 6x  (iii) শেষ পদ x⁶। কোনটি সঠিক? (নমুনা MCQ ২, পৃ. ২৩৮)',
+    ['i, ii ও iii', 'i ও ii', 'i ও iii', 'ii ও iii'],
+    '(1+2x+x²)³ = (1+x)⁶ = 1 + 6x + 15x² + … + x⁶; তাই তিনটি বিবৃতিই সঠিক!',
+    '1 + 2x + x² = (1 + x)² বসাও!'
+  ],
+  [
+    '(1 − x)(1 + x/2)⁸ এর বিস্তৃতিতে x এর সহগ কত? (নমুনা MCQ ১, পৃ. ২৩৭)',
+    ['3', '−1', '1/2', '−1/2'],
+    '(1 − x)(1 + 8(x/2) + …) = (1 − x)(1 + 4x + …) ⇒ x এর সহগ = 4 − 1 = 3!',
+    '(1 + x/2)⁸ এর প্রথম দুটি পদ (1 + 4x) নিয়ে (1 − x) দিয়ে গুণ করো!'
+  ],
+  [
+    '(1 − 3x)⁵ এর বিস্তৃতিতে x³ এর সহগ কত? (উদা. ২, পৃ. ২২৮)',
+    ['−270', '+270', '−90', '+405'],
+    '⁴র্থ পদ = 10 · (−3x)³ = 10 × (−27)x³ = −270x³!',
+    'বিজোড় ঘাত (−3)³ ঋণাত্মক হয়!'
+  ]
+], 'quiz', 'প্যাসকেল কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l1-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! প্যাসকেলের ত্রিভুজ তোমার নখদর্পণে।';
+});
+</script>
+</body>
+</html>

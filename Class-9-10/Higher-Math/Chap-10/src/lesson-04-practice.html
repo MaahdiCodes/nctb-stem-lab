@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: অনুশীলনী ১০.১–১০.২ ও বোর্ড সৃজনশীল — উচ্চতর গণিত অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #312e81; }
+
+  .cq-card {
+    background: #fff; border: 1.5px solid #c7d2fe; border-radius: 18px; padding: 16px 18px; margin: 14px 0;
+  }
+  .cq-head { font: 700 17px 'Hind Siliguri', sans-serif; color: #4338ca; margin-bottom: 6px; }
+  .cq-card details { margin-top: 10px; background: #f5f7ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 9px 12px; }
+  .cq-card summary { cursor: pointer; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #312e81; }
+
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .fc {
+    background: #fff; border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .fc .fc-q { font: 700 15px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .fc .fc-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #c7d2fe; font-size: 14.5px; color: #166534; }
+  .fc.flipped { background: #eef2ff; border-color: #4f46e5; }
+  .fc.flipped .fc-a { display: block; }
+
+  .cert-box {
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff); border: 2px solid #4f46e5;
+    border-radius: 22px; padding: 22px; text-align: center; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Rapid 3-Minute Check -->
+  <section id="rapid">
+    <div class="coach">
+      <div class="coach-av">🏆</div>
+      <div class="coach-txt">
+        <b>অধ্যায় ১০ দ্বিপদী বিস্তৃতি ফাইনাল বোর্ড প্রস্তুতি!</b> এসএসসি পরীক্ষায় এ অধ্যায় থেকে নিশ্চিত ১০–১৩ নম্বর আসে! আগে <b>⚡ ৩-মিনিট বেসিক চেক</b> দিয়ে সব সূত্র ঝালাই করে নাও!
+      </div>
+    </div>
+    <div id="rapidBox"></div>
+  </section>
+
+  <!-- 2. Board Exam Trap-Catcher -->
+  <section>
+    <h2>🛡️ বোর্ড পরীক্ষার ফাঁদ-শিকারি (Trap-Catcher)</h2>
+    <div class="coach">
+      <div class="coach-av">🚨</div>
+      <div class="coach-txt">দ্বিপদী বিস্তৃতির বোর্ড প্রশ্নে যে ৫টি ভুলে সবচেয়ে বেশি নম্বর কাটা যায়, তার সাথে সঠিক নিয়ম মেলাও!</div>
+    </div>
+    <div id="trapMatch"></div>
+  </section>
+
+  <!-- 3. Verified Solve Problems -->
+  <section>
+    <h2>✍️ চূড়ান্ত গাণিতিক চ্যালেঞ্জ (অনুশীলনী ১০.১–১০.২ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+  </section>
+
+  <!-- 4. Official NCTB MCQs -->
+  <section>
+    <h2>🧠 পাঠ্যবইয়ের অফিশিয়াল MCQ (অনুশীলনী ১০.২ ও নমুনা প্রশ্ন)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 5. Worked Creative Questions -->
+  <section>
+    <h2>📝 বোর্ড স্ট্যান্ডার্ড সৃজনশীল প্রশ্ন (অনু. ১০.২ নং ১১ ও নমুনা ৫–৬)</h2>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ১ (নমুনা প্রশ্ন ৫, পৃ. ২৩৮): <span class="m">A = (1 + x)⁷</span> এবং <span class="m">B = (1 − x)⁸</span></div>
+      <p><b>ক)</b> প্যাসকেলের ত্রিভুজ ব্যবহার করে <span class="m">A</span> এর বিস্তৃতি নির্ণয় করো।<br>
+      <b>খ)</b> <span class="m">B</span> এর বিস্তৃতির চার পদ পর্যন্ত নির্ণয় করে <span class="m">(0.99)⁸</span> এর মান চার দশমিক স্থান পর্যন্ত নির্ণয় করো।<br>
+      <b>গ)</b> <span class="m">AB</span> এর বিস্তৃতিতে <span class="m">x⁷</span> এর সহগ নির্ণয় করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> সারি <span class="m">n=7</span> (<span class="m">1, 7, 21, 35, 35, 21, 7, 1</span>): <span class="m">A = 1 + 7x + 21x² + 35x³ + 35x⁴ + 21x⁵ + 7x⁶ + x⁷</span>।</p>
+        <p><b>খ)</b> <span class="m">B = 1 − 8x + 28x² − 56x³ + …</span>। <span class="m">x = 0.01</span> বসিয়ে: <span class="m">(0.99)⁸ ≈ 1 − 0.08 + 0.0028 − 0.000056 = <b>0.9227</b></span> (৪ দশমিক স্থান পর্যন্ত)! </p>
+        <p><b>গ)</b> <span class="m">AB = (1+x)⁷(1−x)⁸ = (1 − x²)⁷(1 − x)</span>। <span class="m">(1−x²)⁷</span>-এ শুধু জোড় ঘাত থাকে, তাই <span class="m">x⁷</span> আসবে <span class="m">x⁶</span>-এর পদকে <span class="m">(−x)</span> দিয়ে গুণ করে: <span class="m">⁷C₃ (−x²)³ · (−x) = 35(−x⁶)(−x) = <b>+35x⁷</b></span> ⇒ সহগ <b>35</b>!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ২ (নমুনা প্রশ্ন ৬, পৃ. ২৩৮): <span class="m">A = (2x² − 1/(2x³))¹⁰</span> এবং <span class="m">B = (3k − 2x/3)⁵</span></div>
+      <p><b>ক)</b> <span class="m">A</span> এর বিস্তৃতিতে মধ্যপদের মান নির্ণয় করো।<br>
+      <b>খ)</b> <span class="m">A</span> এর বিস্তৃতিতে <span class="m">x</span>-মুক্ত পদের মান নির্ণয় করো।<br>
+      <b>গ)</b> <span class="m">B</span> এর বিস্তৃতিতে <span class="m">k³</span> এর সহগ <span class="m">30</span> হলে, <span class="m">x</span> এর মান নির্ণয় করো।</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> <span class="m">n = 10</span> (জোড়) ⇒ মধ্যপদ ৬ষ্ঠ পদ (<span class="m">r = 5</span>): <span class="m">¹⁰C₅ (2x²)⁵ (−1/(2x³))⁵ = 252 · 2⁵ x¹⁰ · (−1/(2⁵ x¹⁵)) = <b>−252 / x⁵</b></span>!</p>
+        <p><b>খ)</b> <span class="m">T_{r+1}</span>-এ <span class="m">x</span>-এর ঘাত <span class="m">2(10−r) − 3r = 20 − 5r = 0 ⇒ r = 4</span> (৫ম পদ): <span class="m">¹⁰C₄ · 2⁶ · (−1/2)⁴ = 210 × 64 / 16 = <b>840</b></span>!</p>
+        <p><b>গ)</b> <span class="m">B</span>-তে <span class="m">k³</span> থাকে ৩য় পদে (<span class="m">r = 2</span>): <span class="m">⁵C₂ (3k)³ (−2x/3)² = 10 · 27k³ · (4x²/9) = 120 x² k³</span>। প্রশ্নমতে <span class="m">120x² = 30 ⇒ x² = 1/4 ⇒ <b>x = ±1/2</b></span>!</p>
+      </details>
+    </div>
+
+    <div class="cq-card">
+      <div class="cq-head">সৃজনশীল ৩ (অনুশীলনী ১০.২ নং ১১, পৃ. ২৩৭): <span class="m">(A + Bx)ⁿ</span></div>
+      <p><b>ক)</b> <span class="m">A=1, B=2, n=5</span> হলে প্যাসকেল ত্রিভুজে বিস্তৃতি করো। · <b>খ)</b> <span class="m">B=3, n=7</span> এবং <span class="m">x⁴</span>-এর সহগ <span class="m">22680</span> হলে <span class="m">A</span> কত? · <b>গ)</b> <span class="m">A=2, B=1</span> ও ৫ম এবং ৬ষ্ঠ পদের সহগ সমান হলে <span class="m">n</span> কত?</p>
+      <details>
+        <summary>💡 ধাপে ধাপে পূর্ণ সমাধান দেখো</summary>
+        <p><b>ক)</b> <span class="m">(1+2x)⁵ = 1 + 10x + 40x² + 80x³ + 80x⁴ + 32x⁵</span>।</p>
+        <p><b>খ)</b> <span class="m">⁷C₄ A³ · 3⁴ = 35 × 81 × A³ = 2835 A³ = 22680 ⇒ A³ = 8 ⇒ <b>A = 2</b></span>!</p>
+        <p><b>গ)</b> <span class="m">ⁿC₄ · 2^(n−4) = ⁿC₅ · 2^(n−5) ⇒ 2 = (n − 4)/5 ⇒ <b>n = 14</b></span>!</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. 12 Flashcards -->
+  <section>
+    <h2>🃏 ১২টি দ্রুত রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টাও)</h2>
+    <div class="fc-grid" id="fcGrid"></div>
+  </section>
+
+  <!-- 7. Bridge & Certificate -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: দ্বিপদী উপপাদ্য → অয়লারের সংখ্যা e!</summary>
+      <div class="bridge-body">
+        <p>অধ্যায় ৯-এর সেই রহস্যময় ধ্রুবক <span class="m">e ≈ 2.71828</span> কোথা থেকে আসে জানো? দ্বিপদী বিস্তৃতি <span class="m">(1 + 1/n)ⁿ</span>-এ <span class="m">n → ∞</span> বসালে বেরিয়ে আসে <span class="m">1 + 1 + 1/2! + 1/3! + 1/4! + … = e</span>!</p>
+      </div>
+    </details>
+
+    <div class="cert-box">
+      <h3>🏅 অধ্যায় ১০ দ্বিপদী বিস্তৃতি মাস্টার সার্টিফিকেট</h3>
+      <p>তুমি প্যাসকেলের ত্রিভুজ, ⁿCᵣ, সাধারণ পদ, মধ্যপদ ও x-মুক্ত পদ—সব জয় করেছ!</p>
+      <button class="btn" id="certBtn" type="button">🎖️ অধ্যায় ১০ সার্টিফিকেট সংগ্রহ করো (+১ ★)</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'অনুশীলনী ১০.১–১০.২ ও বোর্ড সৃজনশীল',
+  tag: 'অধ্যায় ১০ প্র্যাকটিস',
+  color: '#4f46e5',
+  maxStars: 4,
+  next: 'index.html'
+});
+
+/* 1. Rapid Check */
+L.rapidCheck('#rapidBox', [
+  '<b>পদসংখ্যা ও সমষ্টি:</b> <span class="m">(a+b)ⁿ</span>-এ মোট <b><span class="m">n + 1</span></b> পদ; প্যাসকেল সারির সমষ্টি = <b><span class="m">2ⁿ</span></b>!',
+  '<b>ফ্যাক্টোরিয়াল ও প্রতিসমতা:</b> <span class="m">0! = 1</span>; <span class="m">ⁿCᵣ = n!/(r!(n−r)!) = ⁿC_{n−r}</span>; <span class="m">ⁿCₐ = ⁿC_b ⇒ n = a + b</span>।',
+  '<b>সাধারণ পদ:</b> <b><span class="m">T_{r+1} = ⁿCᵣ · aⁿ⁻ʳ · bʳ</span></b> (<span class="m">k</span>-তম পদে <span class="m">r = k − 1</span>!)।',
+  '<b>মধ্যপদ:</b> <span class="m">n</span> জোড় ⇒ ১টি (<span class="m">r = n/2</span>); <span class="m">n</span> বিজোড় ⇒ ২টি (<span class="m">r = (n−1)/2, (n+1)/2</span>)!',
+  '<b>x-মুক্ত পদ:</b> সাধারণ পদে <span class="m">x</span>-এর মোট ঘাত <b><span class="m">= 0</span></b> বসিয়ে <span class="m">r</span> বের করো!'
+], '⚡ ৩-মিনিট বেসিক চেক — অধ্যায় ১০ দ্বিপদী বিস্তৃতি');
+
+/* 2. Trap-Catcher Match */
+L.match('#trapMatch', [
+  ['৪র্থ পদ বের করতে r = 4 বসানো', 'ভুল! T_{r+1} অনুযায়ী r = 3 হবে!'],
+  ['(1 + 2x + x²)³ এর পদসংখ্যা ৪টি লেখা', 'ভুল! এটি (1+x)⁶ ⇒ পদসংখ্যা ৭টি!'],
+  ['(2x² − 1/(2x³))¹⁰ এর মধ্যপদে মাইনাস ভোলা', 'সাবধান! (−1/2)⁵ ঋণাত্মক ⇒ −252/x⁵!'],
+  ['0! = 0 ধরে নেওয়া', 'ভুল! 0! = 1 সর্বদা!'],
+  ['(1−x)(1+x/2)⁸-এ শুধু 1×4x নেওয়া', 'অসম্পূর্ণ! (−x)×1 = −x যোগ করে সহগ 3!']
+], 'l4-match', 'বোর্ড ফাঁদ-শিকারি');
+
+/* 3. Verified Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। নমুনা সৃজনশীল ৬(খ): (2x² − 1/(2x³))¹⁰ এর বিস্তৃতিতে x-মুক্ত পদটির মান কত?',
+    ans: 840,
+    hint: '20 − 5r = 0 ⇒ r = 4 ⇒ ¹⁰C₄ · 2⁶ · (−1/2)⁴ = 210 × 4!',
+    exp: '210 × 4 = 840!'
+  },
+  {
+    q: '২। অনুশীলনী ১০.২ নং ১১(খ): (A + 3x)⁷ এর বিস্তৃতিতে x⁴ এর সহগ 22680 হলে A এর মান কত?',
+    ans: 2,
+    hint: '⁷C₄ · A³ · 3⁴ = 35 × 81 × A³ = 2835 A³ = 22680 ⇒ A³ = 8!',
+    exp: 'A = 2!'
+  },
+  {
+    q: '৩। (1 + x)⁶ এর মধ্যপদের সহগ (অর্থাৎ ⁶C₃) কত?',
+    ans: 20,
+    hint: '6×5×4 / (3×2×1) = কত?',
+    exp: '⁶C₃ = 20!'
+  },
+  {
+    q: '৪। (p − x/2)⁶ = r − 96x + sx² + … হলে s এর মান কত? (অনু. ১০.২ নং ৬)',
+    ans: 60,
+    hint: 'p = 2 পেয়েছ; s = ⁶C₂ · 2⁴ · (−1/2)² = 15 × 16 × (1/4)!',
+    exp: 's = 60 (উত্তরমালা পৃ. ৩২৪ যাচাইকৃত!)।'
+  }
+], 'solve', 'অধ্যায় ১০ ফাইনাল সল্ভ');
+
+/* 4. Official NCTB MCQs */
+L.quiz('#quizBox', [
+  [
+    '(1 − x)(1 + x/2)⁸ এর বিস্তৃতিতে x এর সহগ কত? (নমুনা MCQ ১)',
+    ['3', '−1', '1/2', '−1/2'],
+    '(1 − x)(1 + 4x + …) ⇒ x এর সহগ 4 − 1 = 3।',
+    'দুই গুণের থেকে দুটি x-পদ আসে: 1·(4x) এবং (−x)·1!'
+  ],
+  [
+    '(x² + 1/x²)⁴ এর বিস্তৃতিতে x-মুক্ত পদ কত? (অনু. ১০.২ নং ২)',
+    ['6', '4', '8', '0'],
+    'r = 2-এ x⁰ ⇒ ⁴C₂ = 6।',
+    'মধ্যপদেই x² ও 1/x² সমান ঘাতে কেটে যায়!'
+  ],
+  [
+    '(x + y)⁵ এর বিস্তৃতিতে দ্বিপদী সহগগুলি কোনটি? (অনু. ১০.২ নং ১)',
+    ['1, 5, 10, 10, 5, 1', '5, 10, 10, 5', '10, 5, 5, 10', '1, 2, 3, 3, 2, 1'],
+    'প্যাসকেল সারি n = 5: 1, 5, 10, 10, 5, 1।',
+    'মোট ৫ + ১ = ৬টি সহগ এবং দুই প্রান্তে ১!'
+  ],
+  [
+    '(3k − 2x/3)⁵ এর বিস্তৃতিতে k³ এর সহগ 30 হলে x এর মান কত? (নমুনা সৃজনশীল ৬গ)',
+    ['±1/2', '±2', '±1/4', '±3'],
+    'r = 2 ⇒ ⁵C₂ · 3³ · (−2x/3)² = 120 x² = 30 ⇒ x² = 1/4 ⇒ x = ±1/2।',
+    '120x² = 30 থেকে x² = 1/4!'
+  ]
+], 'quiz', 'বোর্ড MCQ মাস্টার');
+
+/* 5. 12 Flashcards */
+const CARDS = [
+  ['(a + b)ⁿ এর বিস্তৃতিতে পদসংখ্যা কত?', 'n + 1 টি!'],
+  ['প্যাসকেলের n-তম সারির সমষ্টি কত?', '2ⁿ।'],
+  ['0! এর মান কত?', '1।'],
+  ['ⁿCᵣ এর ফ্যাক্টোরিয়াল সূত্র কী?', 'n! / (r!(n − r)!)।'],
+  ['ⁿC₅ = ⁿC₇ হলে n কত?', '5 + 7 = 12।'],
+  ['সাধারণ পদ T_{r+1} এর সূত্র?', 'ⁿCᵣ · aⁿ⁻ʳ · bʳ।'],
+  ['৫ম পদের জন্য r এর মান কত?', 'r = 4 (সর্বদা এক কম!)।'],
+  ['n জোড় হলে মধ্যপদ কোনটি?', '(n/2 + 1)-তম পদ (একটিমাত্র মধ্যপদ)।'],
+  ['n বিজোড় হলে মধ্যপদ কয়টি?', '২টি: (n+1)/2-তম এবং (n+3)/2-তম পদ।'],
+  ['x-মুক্ত পদ বের করার নিয়ম কী?', 'T_{r+1}-এ x-এর মোট ঘাত = 0 বসিয়ে r নির্ণয়।'],
+  ['(1 + 2x + x²)³ এ পদসংখ্যা কত?', '7টি (কারণ এটি (1+x)⁶)।'],
+  ['99⁵⁰ + 100⁵⁰ নাকি 101⁵⁰ বড়?', '101⁵⁰ বড়!']
+];
+const fcGrid = document.getElementById('fcGrid');
+CARDS.forEach(([q, a], i) => {
+  const d = document.createElement('div');
+  d.className = 'fc';
+  d.innerHTML = `<div class="fc-q">${L.BN(i+1)}. ${q}</div><div class="fc-a">💡 ${a}</div>`;
+  d.addEventListener('click', () => { d.classList.toggle('flipped'); L.pop(); });
+  fcGrid.appendChild(d);
+});
+
+/* 6. Certificate */
+document.getElementById('certBtn').addEventListener('click', () => {
+  L.win('l4-cert', 'অধ্যায় ১০ দ্বিপদী বিস্তৃতি চ্যাম্পিয়ন!');
+  L.confetti();
+});
+</script>
+</body>
+</html>

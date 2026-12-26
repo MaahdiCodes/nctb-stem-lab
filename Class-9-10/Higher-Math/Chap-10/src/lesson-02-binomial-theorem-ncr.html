@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: ফ্যাক্টোরিয়াল n!, ⁿCᵣ ও দ্বিপদী উপপাদ্য — উচ্চতর গণিত অধ্যায় ১০</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1.5px solid #a5b4fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #312e81; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #a5b4fc; background: #fff; color: #3730a3;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0e7ff; color: #312e81; border-color: #4f46e5; }
+
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cbox {
+    background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 10px 13px;
+  }
+  .cbox label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #3730a3; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #4f46e5; }
+
+  .ncr-panel {
+    background: #fff; border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 12px 15px;
+    margin-top: 10px; font-size: 15px; line-height: 1.65;
+  }
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip {
+    background: #fff; border: 1.5px solid #a5b4fc; border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #4338ca; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #c7d2fe; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧮</div>
+      <div class="coach-txt">
+        <b>প্যাসকেলের ২০টা সারি না এঁকেই সরাসরি যেকোনো সহগ!</b> <span class="m">(a + x)ⁿ</span>-এর যেকোনো পদ এক নিমিষে বের করার সুপার-টুল হলো <b>ফ্যাক্টোরিয়াল <span class="m">n!</span></b> এবং দ্বিপদী সহগ <b><span class="m">ⁿCᵣ = n! / (r!(n − r)!)</span></b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নমুনা প্রশ্ন ৭(ঘ) (পৃ. ২৩৮): যদি <b><span class="m">ⁿC₅ = ⁿC₇</span></b> হয়, তবে <span class="m">n</span>-এর মান কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">7</button>
+        <button class="pred-btn" data-ok="1">12 (কারণ প্রতিসমতা সূত্র ⁿCᵣ = ⁿC_{n−r} ⇒ n = 5 + 7 = 12!)</button>
+        <button class="pred-btn" data-ok="0">35</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive nCr Calculator & Symmetry Visualizer -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: লাইভ <span class="m">ⁿCᵣ</span> ক্যালকুলেটর ও প্রতিসমতা দর্পণ</h2>
+    <div id="mission2"></div>
+
+    <div class="ctrl-grid">
+      <div class="cbox">
+        <label><span>ঘাত n (2 থেকে 10):</span><b id="valN">7</b></label>
+        <input id="slN" type="range" min="2" max="10" step="1" value="7">
+      </div>
+      <div class="cbox">
+        <label><span>অবস্থান r (0 থেকে n):</span><b id="valR">3</b></label>
+        <input id="slR" type="range" min="0" max="7" step="1" value="3">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="ncrSvg" viewBox="0 0 640 250" width="100%" aria-label="দ্বিপদী সহগ nCr ক্যালকুলেটর">
+        <rect x="0" y="0" width="640" height="250" rx="16" fill="#f5f7ff"/>
+        <g id="ncrLayer"></g>
+        <g id="ncrFx"></g>
+      </svg>
+    </div>
+
+    <div class="ncr-panel" id="ncrPanel"></div>
+  </section>
+
+  <!-- 3. Binomial Theorem & Decimal Approximations, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 দ্বিপদী উপপাদ্য <span class="m">(x + y)ⁿ</span> ও দশমিকের আসন্ন মান</h2>
+    <div class="card">
+      <p>• <b>দ্বিপদী উপপাদ্য:</b> <b><span class="m">(x + y)ⁿ = xⁿ + ⁿC₁ xⁿ⁻¹y + ⁿC₂ xⁿ⁻²y² + … + ⁿCᵣ xⁿ⁻ʳyʳ + … + yⁿ</span></b></p>
+      <p>• <b>লক্ষণীয় (পৃ. ২৩১):</b> প্রথম পদের ঘাত <span class="m">n</span> থেকে কমতে কমতে <span class="m">0</span> হয়, আর দ্বিতীয় পদের ঘাত <span class="m">0</span> থেকে বাড়তে বাড়তে <span class="m">n</span> হয়—প্রতিটি পদে <b>ঘাতের যোগফল সর্বদা <span class="m">n</span></b>!</p>
+      <p>• <b>দশমিক আসন্ন মান (অনু. ১০.২ নং ৭–৮):</b> <span class="m">(1.99)⁵ = (2 − 0.01)⁵ = 32 − 80(0.01) + 80(0.0001) − 40(0.000001) + … ≈ <b>31.2080</b></span>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ⁿCᵣ-দ্বিপদী মন্ত্র:</b><br>
+      <i>"<b>0! সমান ১</b>, আর <b>ⁿCᵣ = ⁿC_{n−r}</b> আয়নার খেলা,<br>
+      <b>ⁿCₐ = ⁿC_b</b> হলেই <b>n = a + b</b>—কোনো নেই ঝামেলা!<br>
+      প্রথমের ঘাত <b>কমে</b>, দ্বিতীয়ের <b>বাড়ে</b>—দুই ঘাতের যোগফল <b>n</b>-এর মেলা!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">0! = 1 কেন হয়? (পৃ. ২৩৩ প্রমাণ)</div>
+        <div class="f-a"><span class="m">ⁿCₙ = 1</span>। সূত্রে বসালে <span class="m">n! / (n! · 0!) = 1 / 0! = 1</span> ⇒ তাই <b><span class="m">0! = 1</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">(2 + x/4)⁶ দিয়ে (1.9975)⁶ বের করতে x কত বসাব? (অনু. ১০.২ নং ৭)</div>
+        <div class="f-a"><span class="m">2 + x/4 = 1.9975 ⇒ x/4 = −0.0025 ⇒ <b>x = −0.01</b></span>! বসিয়ে <span class="m">64 − 0.48 + 0.0015 − 0.0000025 ≈ <b>63.5215</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">99⁵⁰ + 100⁵⁰ নাকি 101⁵⁰ — কোনটি বড়? (অনু. ১০.২ নং ১৩)</div>
+        <div class="f-a"><b><span class="m">101⁵⁰</span> বড়!</b> কারণ <span class="m">(100+1)⁵⁰ − (100−1)⁵⁰ = 2[⁵⁰C₁·100⁴⁹ + ⁵⁰C₃·100⁴⁷ + …] = 100⁵⁰ + 2·⁵⁰C₃·100⁴⁷ + … &gt; 100⁵⁰</span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ⁿCᵣ-এর মান কত? ঝুড়িতে ফেলো!</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি দ্বিপদী সহগ <span class="m">ⁿCᵣ</span>-এর মান মনে মনে হিসাব করে সঠিক সংখ্যার ঝুড়িতে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১০.২ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: বিন্যাস-সমাবেশ ও দ্বিপদী বিন্যাস!</summary>
+      <div class="bridge-body">
+        <p><span class="m">ⁿCᵣ</span>-কে বলা হয় <b>সমাবেশ (Combination)</b> — <span class="m">n</span>টি ভিন্ন জিনিস থেকে <span class="m">r</span>টি বেছে নেওয়ার উপায়! একাদশ শ্রেণিতে তুমি <b>বিন্যাস ও সমাবেশ</b> অধ্যায়ে এর বিশাল প্রয়োগ দেখবে, আর পরিসংখ্যানে <b>Binomial Distribution</b>-এ <span class="m">P(X=r) = ⁿCᵣ pʳ qⁿ⁻ʳ</span> ব্যবহার করবে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>বন্ধুকে ২ লাইনে বুঝিয়ে দাও: কীভাবে দ্বিপদী বিস্তৃতি দিয়ে ক্যালকুলেটর ছাড়াই প্রমাণ করা যায় যে <span class="m">101⁵⁰ &gt; 99⁵⁰ + 100⁵⁰</span> (অনু. ১০.২ নং ১৩)?</p>
+      <textarea id="teachTxt" placeholder="যেমন: (100+1)⁵⁰ − (100−1)⁵⁰ = 2(50·100⁴⁹ + ⁵⁰C₃·100⁴⁷ + …) = 100⁵⁰ + আরও ধনাত্মক পদ, যা 100⁵⁰-এর চেয়ে বড়! তাই 101⁵⁰ > 99⁵⁰ + 100⁵⁰..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'ফ্যাক্টোরিয়াল n!, ⁿCᵣ ও দ্বিপদী উপপাদ্য',
+  tag: 'উচ্চতর গণিত ১০.২',
+  color: '#4f46e5',
+  maxStars: 5,
+  next: 'lesson-03-general-middle-xfree.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> <span class="m">ⁿC₅ = ⁿC_{n−5} = ⁿC₇ ⇒ n − 5 = 7 ⇒ n = 12</span>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>প্রতিসমতা সূত্র:</b> <span class="m">ⁿCₐ = ⁿC_b (a ≠ b) ⇒ n = a + b = 5 + 7 = 12</span>!';
+    }
+  });
+});
+
+/* 2. Interactive nCr Calculator */
+const miss2 = L.mission('#mission2', [
+  { id: 'zero', text: 'r = 0 সেট করে ⁿC₀ = 1 ও 0! = 1 পর্যবেক্ষণ করো' },
+  { id: 'sym',  text: 'n = 8, r = 3 (⁸C₃ = 56) সেট করে প্রতিসম ⁸C₅ = 56 দেখো' },
+  { id: 'mid',  text: 'n = 10, r = 5 (¹⁰C₅ = 252) সর্বোচ্চ মধ্য-সহগ দেখো' }
+], 'l2-mission', 'ⁿCᵣ ক্যালকুলেটর মাস্টারি');
+
+const slN = document.getElementById('slN');
+const slR = document.getElementById('slR');
+const valN = document.getElementById('valN');
+const valR = document.getElementById('valR');
+const ncrLayer = document.getElementById('ncrLayer');
+const ncrFx = document.getElementById('ncrFx');
+const ncrPanel = document.getElementById('ncrPanel');
+
+function fact(k) { let p = 1; for (let i = 2; i <= k; i++) p *= i; return p; }
+function nCr(n, r) { return Math.round(fact(n) / (fact(r) * fact(n - r))); }
+
+function renderNcr() {
+  const n = Number(slN.value);
+  slR.max = n;
+  let r = Math.min(n, Number(slR.value));
+  slR.value = r;
+  valN.textContent = n;
+  valR.textContent = r;
+
+  const val = nCr(n, r);
+  const symR = n - r;
+
+  // Bar chart of full row
+  const rowVals = [];
+  let maxV = 1;
+  for (let k = 0; k <= n; k++) {
+    const v = nCr(n, k);
+    rowVals.push(v);
+    if (v > maxV) maxV = v;
+  }
+
+  let s = `
+    <rect x="24" y="16" width="592" height="58" rx="14" fill="#fff" stroke="#a5b4fc" stroke-width="1.8"/>
+    <text x="320" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#312e81" font-family="Fredoka,'Hind Siliguri',sans-serif">${n}C${r}  =  ${n}! / (${r}! × ${n-r}!)  =  ${val}</text>
+    <text x="320" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="#16a34a" font-family="Fredoka,'Hind Siliguri',sans-serif">🪞 প্রতিসম জোড়া: ${n}C${r} = ${n}C${symR} = ${val}</text>
+  `;
+
+  const barW = Math.min(40, Math.floor(520 / (n + 1)) - 6);
+  const totalW = (n + 1) * (barW + 6);
+  const startX = (640 - totalW) / 2;
+  const baseY = 212, maxH = 115;
+
+  rowVals.forEach((v, k) => {
+    const h = Math.max(8, (v / maxV) * maxH);
+    const x = startX + k * (barW + 6);
+    const y = baseY - h;
+    const col = k === r ? '#4f46e5' : (k === symR ? '#16a34a' : '#c7d2fe');
+    s += `<rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="6" fill="${col}"/>`;
+    s += `<text x="${x + barW/2}" y="${baseY + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${k===r||k===symR?'#312e81':'#64748b'}" font-family="Fredoka,sans-serif">r=${k}</text>`;
+    s += `<text x="${x + barW/2}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${k===r?'#4f46e5':(k===symR?'#16a34a':'#64748b')}" font-family="Fredoka,sans-serif">${v}</text>`;
+  });
+
+  ncrLayer.innerHTML = s;
+  ncrPanel.innerHTML = `<b>ব্যাখ্যা:</b> নীল স্তম্ভ <b><span class="m">${n}C${r} = ${val}</span></b> এবং সবুজ প্রতিসম স্তম্ভ <b><span class="m">${n}C${symR} = ${val}</span></b> ঠিক সমান উচ্চতার! <span class="m">(x + y)^${n}</span>-এ এটি <b>${r+1}-তম পদের</b> সহগ (<span class="m">${val} x^${n-r} y^${r}</span>)!`;
+
+  if (r === 0) miss2.hit('zero');
+  if (n === 8 && r === 3) { miss2.hit('sym'); M.spark(ncrFx, 320, 120, '#16a34a'); }
+  if (n === 10 && r === 5) { miss2.hit('mid'); M.spark(ncrFx, 320, 100, '#4f46e5'); }
+}
+
+slN.addEventListener('input', renderNcr);
+slR.addEventListener('input', renderNcr);
+renderNcr();
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'v1',  title: '1️⃣ মান = 1' },
+    { id: 'v10', title: '🔟 মান = 10' },
+    { id: 'v15', title: '🎯 মান = 15' }
+  ],
+  items: [
+    { text: '⁷C₀', bucket: 'v1' },
+    { text: '⁵C₂', bucket: 'v10' },
+    { text: '⁶C₂', bucket: 'v15' },
+    { text: '⁹C₉', bucket: 'v1' },
+    { text: '⁵C₃', bucket: 'v10' },
+    { text: '⁶C₄', bucket: 'v15' }
+  ]
+}, 'l2-sort', 'ⁿCᵣ মান-বাছাই');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। ⁿC₅ = ⁿC₇ হলে n এর মান কত? (নমুনা প্রশ্ন ৭ঘ)',
+    ans: 12,
+    hint: 'প্রতিসমতা সূত্র: n = 5 + 7।',
+    exp: 'n = 12!'
+  },
+  {
+    q: '২। (1 + x/2)⁸ এর বিস্তৃতিতে x³ এর সহগ কত? (নমুনা প্রশ্ন ৭খ)',
+    ans: 7,
+    hint: '⁸C₃ · (1/2)³ = 56 × (1/8)।',
+    exp: '56 / 8 = 7!'
+  },
+  {
+    q: '৩। (p − x/2)⁶ = r − 96x + sx² + … হলে p এর মান কত? (অনু. ১০.২ নং ৬)',
+    ans: 2,
+    hint: '২য় পদ = ⁶C₁ p⁵ (−x/2) = −3p⁵ x = −96x ⇒ p⁵ = 32!',
+    exp: 'p⁵ = 2⁵ ⇒ p = 2 (এবং r = 64, s = 60 — উত্তরমালা পৃ. ৩২৪)!'
+  },
+  {
+    q: '৪। (2 + x²)⁵ এর বিস্তৃতিতে প্রথম ধ্রুবক পদটি কত? (অনু. ১০.২ নং ৪ক)',
+    ans: 32,
+    hint: '১ম পদ = 2⁵ = কত?',
+    exp: '2⁵ = 32!'
+  }
+], 'solve', 'দ্বিপদী উপপাদ্য সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '0! (শূন্য ফ্যাক্টোরিয়াল) এর মান কত? (পৃ. ২৩৩)',
+    ['1', '0', 'অসংজ্ঞায়িত', '−1'],
+    'ⁿCₙ = n! / (n!·0!) = 1 ⇒ 0! = 1।',
+    '0! = 0 হলে ⁿCₙ অসংজ্ঞায়িত হয়ে যেত!'
+  ],
+  [
+    '99⁵⁰ + 100⁵⁰ এবং 101⁵⁰ এর মধ্যে কোনটি বড়? (অনু. ১০.২ নং ১৩)',
+    ['101⁵⁰ বড়', '99⁵⁰ + 100⁵⁰ বড়', 'দুটি সমান', 'নির্ণয় করা যায় না'],
+    '(100+1)⁵⁰ − (100−1)⁵⁰ = 100⁵⁰ + ধনাত্মক পদসমূহ > 100⁵⁰ ⇒ 101⁵⁰ বড় (উত্তরমালা পৃ. ৩২৪)!',
+    '(100+1)⁵⁰ থেকে (100−1)⁵⁰ বিয়োগ করে প্রথম পদটি দেখো: 2 × 50 × 100⁴⁹ = 100⁵⁰!'
+  ],
+  [
+    '(2 + x/4)⁶ এর বিস্তৃতি ব্যবহার করে (1.9975)⁶ বের করতে x-এর মান কত বসাতে হবে? (অনু. ১০.২ নং ৭)',
+    ['−0.01', '0.01', '−0.0025', '−0.1'],
+    '2 + x/4 = 1.9975 ⇒ x/4 = −0.0025 ⇒ x = −0.01।',
+    '2 থেকে 1.9975 বিয়োগ করে 4 দিয়ে গুণ করো!'
+  ],
+  [
+    '(2k − x/2)⁵ এর বিস্তৃতিতে k³ এর সহগ 720 হলে x-এর ধনাত্মক মান কত? (নমুনা প্রশ্ন ৭গ)',
+    ['6', '3', '2', '12'],
+    'k³ আসে ৩য় পদে (r = 2): ⁵C₂ (2k)³ (−x/2)² = 10 · 8k³ · (x²/4) = 20 x² k³ = 720 k³ ⇒ x² = 36 ⇒ ধনাত্মক x = 6!',
+    '⁵C₂ × 2³ × (1/4) × x² = 20x² = 720 সমাধান করো!'
+  ]
+], 'quiz', 'দ্বিপদী উপপাদ্য কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ প্রমাণ! বিশাল সংখ্যার তুলনা এখন তোমার কাছে সহজ খেলা।';
+});
+</script>
+</body>
+</html>
