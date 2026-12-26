@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: অ্যাডোবি ইলাস্ট্রেটর, ফিল-স্ট্রোক ও ভেক্টর পাথ ল্যাব — আইসিটি অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7c2d12; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7c2d12; }
+  .ai-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+  .ai-btn { padding: 8px 12px; border-radius: 11px; border: 1.5px solid #fdba74; background: #fff; color: #7c2d12; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .ai-btn.on, .ai-btn.on:hover:not(:disabled) { background: #ea580c; border-color: #ea580c; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fed7aa; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7c2d12; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fdba74; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>✒️ অ্যাডোবি ইলাস্ট্রেটর: অঙ্কনশিল্প ও লোগো ডিজাইন</h2>
+    <div class="coach">
+      <div class="coach-av">🎨</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> <strong>অ্যাডোবি ফটোশপ</strong> যেমন ছবি সম্পাদনার রাজা, তেমনি <strong>অ্যাডোবি ইলাস্ট্রেটর (Adobe Illustrator)</strong> হলো ছবি আঁকা, নকশা প্রণয়ন, মনোগ্রাম ও <strong>লোগো তৈরির</strong> প্রধান প্রোগ্রাম! ইলাস্ট্রেটরের অবজেক্ট তৈরি হয় গাণিতিক পাথ ও অ্যাঙ্কর পয়েন্ট দিয়ে, তাই যতই বড় করা হোক ছবি ফাটে না!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox4">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">অ্যাডোবি ইলাস্ট্রেটরে কোনো অবজেক্টের <strong>ভেতরের অংশ</strong> এবং <strong>প্রান্ত বা বর্ডার</strong>-কে যথাক্রমে কী বলা হয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="1">ফিল (Fill) ও স্ট্রোক (Stroke)</button>
+        <button type="button" class="pred-btn" data-ok="0">পিক্সেল ও লেয়ার</button>
+        <button type="button" class="pred-btn" data-ok="0">স্লাইড ও হ্যান্ডআউট</button>
+        <button type="button" class="pred-btn" data-ok="0">ক্রপ ও ইরেজার</button>
+      </div>
+      <div class="pred-res" id="predRes4"></div>
+    </div>
+
+    <p><strong>কালার, স্ট্রোক ও আউটলাইন (পৃষ্ঠা ৯৪ ও ১০৮):</strong> কালার প্যালেট আনতে <code>Window → Color</code> বা কীবোর্ডে <strong><code>F6</code></strong> চাপতে হয়। ফিল ও স্ট্রোক সোয়াচের নিচের ৩টি আইকন হলো: <strong>Color (<code>,</code>)</strong>, <strong>Gradient (<code>.</code>)</strong> ও <strong>None (<code>/</code>)</strong>। সিলেক্ট করা লেখাকে পাথ-গ্রাফিক্সে পরিণত করতে <code>Type → Create Outlines</code> বা <strong><code>Shift + Ctrl + O</code></strong> চাপতে হয় (এরপর লেখাটি আর ফন্ট থাকে না, গ্রাফিক্স হয়ে যায়!)। আর ছবি স্থাপনে <code>File → Place</code> ব্যবহার করলে ছবির চার কোণে ৪টি ও চার বাহুতে ৪টি (মোট ৮টি) রিসাইজ বক্স থাকে!</p>
+  </section>
+
+  <section>
+    <h2>📐 লাইভ ইলাস্ট্রেটর ভেক্টর ফিল-স্ট্রোক ও আউটলাইন স্টুডিও</h2>
+    <p>ভেক্টর লোগোর <strong>Fill (Color / Gradient / None)</strong> ও <strong>Stroke Weight</strong> পরিবর্তন করো, অ্যাঙ্কর পয়েন্ট বাঁকাও এবং <strong>Create Outlines (Shift+Ctrl+O)</strong> চালিয়ে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="ai-bar">
+      <button type="button" class="ai-btn on" id="btnFillCol">🎨 Fill: Color (,)</button>
+      <button type="button" class="ai-btn" id="btnFillGrad">🌈 Fill: Gradient (.)</button>
+      <button type="button" class="ai-btn" id="btnFillNone">🚫 Fill: None (/)</button>
+      <button type="button" class="ai-btn" id="btnOutline">✒️ Create Outlines (Shift+Ctrl+O)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="aiSvg" viewBox="0 0 680 220" style="width:100%;height:auto;display:block">
+        <defs>
+          <linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="680" height="220" rx="16" fill="#0f172a"/>
+        <!-- Left: Editable Vector Shape with Anchor Points -->
+        <path id="vecShape" d="M 85 160 Q 190 40 295 160 Z" fill="#ea580c" stroke="#fde047" stroke-width="6"/>
+        <circle cx="85" cy="160" r="5" fill="#fff" stroke="#38bdf8" stroke-width="2"/>
+        <circle id="ctrlAnchor" cx="190" cy="40" r="6" fill="#fde047" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="295" cy="160" r="5" fill="#fff" stroke="#38bdf8" stroke-width="2"/>
+        <text x="190" y="196" fill="#cbd5e1" font-size="12.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">ভেক্টর পাথ ও অ্যাঙ্কর পয়েন্ট</text>
+
+        <!-- Right: Typography / Outlines Box -->
+        <rect x="355" y="34" width="295" height="145" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+        <text id="outTxt" x="502" y="114" fill="#fed7aa" stroke="none" stroke-width="2" font-size="40" font-weight="800" text-anchor="middle" font-family="Hind Siliguri, sans-serif">বাংলাদেশ</text>
+        <g id="anchorDots" opacity="0">
+          <circle cx="408" cy="86" r="3" fill="#38bdf8"/><circle cx="445" cy="116" r="3" fill="#38bdf8"/>
+          <circle cx="496" cy="82" r="3" fill="#38bdf8"/><circle cx="548" cy="116" r="3" fill="#38bdf8"/>
+          <circle cx="595" cy="88" r="3" fill="#38bdf8"/>
+        </g>
+        <text id="outSub" x="502" y="158" fill="#94a3b8" font-size="12.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">অবস্থা: সাধারণ ফন্ট (Create Outlines চাপো!)</text>
+      </svg>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;padding:12px;background:#fff;border:1.5px solid #fed7aa;border-radius:14px">
+      <label style="font:700 13.5px 'Hind Siliguri',sans-serif;color:#7c2d12">
+        🖊️ স্ট্রোক পুরুত্ব (Stroke Weight): <span id="swVal">৬</span> pt
+        <input id="swSlider" type="range" min="1" max="16" value="6" style="width:100%;margin-top:5px">
+      </label>
+      <label style="font:700 13.5px 'Hind Siliguri',sans-serif;color:#7c2d12">
+        📐 ডাইরেক্ট সিলেকশন (অ্যাঙ্কর বাঁকাও):
+        <input id="curveSlider" type="range" min="25" max="135" value="40" style="width:100%;margin-top:5px">
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: ইলাস্ট্রেটর কমান্ড ও শর্টকাট মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ইলাস্ট্রেটর শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ইলাস্ট্রেটরের ৪টি পরীক্ষায় আসা শর্টকাট: <strong>Color Palette</strong> = <code>F6</code> · <strong>Color / Gradient / None</strong> = যথাক্রমে <code>,</code> / <code>.</code> / <code>/</code> · <strong>Create Outlines</strong> = <code>Shift + Ctrl + O</code> · <strong>ছবি স্থাপন</strong> = <code>File → Place</code>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔤 Create Outlines করলে লেখার কী পরিবর্তন হয়? (চাপো)</div>
+        <div class="flip-a">অক্ষরের প্রান্তগুলো <strong>পাথ ও অ্যাঙ্কর পয়েন্টে</strong> পরিণত হয়। লেখাটি আর ফন্ট হিসেবে থাকে না—গ্রাফিক্সে পরিণত হয়, ফলে এর আকার-আকৃতি ইচ্ছামতো বাঁকানো ও গ্রেডিয়েন্ট রঙ দেওয়া যায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🖼️ ইলাস্ট্রেটরে ছবি স্থাপন (File → Place) করলে কয়টি রিসাইজ বক্স দেখা যায়? (চাপো)</div>
+        <div class="flip-a">সিলেকশন টুল দিয়ে ছবি সিলেক্ট করলে <strong>চার কোণে ৪টি ও চার বাহুতে ৪টি = মোট ৮টি</strong> রিসাইজ বক্স থাকে, যেগুলো ড্র্যাগ করে ছবি ছোট-বড় করা যায়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">⚖️ ফটোশপ বনাম ইলাস্ট্রেটরের প্রধান পার্থক্য কী? (চাপো)</div>
+        <div class="flip-a"><strong>ফটোশপ</strong> মূলত পিক্সেল-ভিত্তিক ছবি সম্পাদনার জন্য (ডিজাইনের সুযোগ সীমিত); আর <strong>ইলাস্ট্রেটর</strong> মূলত ছবি আঁকা, নকশা, মনোগ্রাম ও লোগো ডিজাইনের জন্য (ছবি সম্পাদনার সুযোগ প্রায় নেই)!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">✨</div>
+      <div class="coach-txt">
+        <strong>মনে রেখো:</strong> ইলাস্ট্রেটরে <code>None (/)</code> আইকনে ক্লিক করলে সিলেক্টেড অবজেক্টের সক্রিয় ফিল বা স্ট্রোকের রঙ নিষ্ক্রিয় বা বাতিল হয়ে যায়!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট শর্টকাট-সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ভেক্টর SVG ও বেজিয়ার কার্ভ (Bezier Curve)</summary>
+      <div class="bridge-body">
+        <p>তুমি যে এই পাঠে ইলাস্ট্রেটরের অ্যাঙ্কর পয়েন্ট টেনে বক্ররেখা বাঁকালে, গণিতে তার নাম <strong>বেজিয়ার কার্ভ (Bezier Curve)</strong>! আধুনিক ওয়েবসাইটের আইকন ও লোগো ইলাস্ট্রেটরে বানিয়ে <strong>SVG (Scalable Vector Graphics)</strong> হিসেবে এক্সপোর্ট করা হয়—ঠিক আমাদের এই ল্যাবগুলোর মতোই!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ফটোশপ আর ইলাস্ট্রেটরের মধ্যে কোনটি কখন ব্যবহার করবে, এবং Fill ও Stroke কী? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'পাঠ ৪: অ্যাডোবি ইলাস্ট্রেটর, ফিল-স্ট্রোক ও ভেক্টর পাথ ল্যাব',
+  tag: 'অধ্যায় ৫ · পাঠ ৪',
+  color: '#ea580c',
+  maxStars: 5,
+  next: { href: 'lesson-05-practice.html', label: 'পাঠ ৫: অনুশীলনী ৫ ও বোর্ড প্রস্তুতি →' }
+});
+
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes4').textContent = ok
+      ? '🎯 একদম ঠিক! অবজেক্টের ভেতরের অংশকে ফিল (Fill) এবং প্রান্ত বা বর্ডারকে স্ট্রোক (Stroke) বলে!'
+      : '💡 সঠিক উত্তর ফিল (Fill) ও স্ট্রোক (Stroke)! কালার প্যালেট আনতে F6 চাপতে হয়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'v1', text: 'Fill-এ Gradient (.) ও None (/) পরিবর্তন করে দেখো' },
+  { id: 'v2', text: 'Stroke Weight এবং ডাইরেক্ট সিলেকশন অ্যাঙ্কর স্লাইডার নাড়াও' },
+  { id: 'v3', text: 'Create Outlines (Shift+Ctrl+O) চেপে লেখাকে ভেক্টর গ্রাফিক্স বানাও' }
+], 'l4-mission', 'ইলাস্ট্রেটর ভেক্টর ডিজাইন স্টুডিও জয় করেছ!');
+
+const shape = document.getElementById('vecShape');
+let didGrad = false, didNone = false, didSw = false, didCurve = false;
+
+function setFillBtn(id) {
+  ['btnFillCol', 'btnFillGrad', 'btnFillNone'].forEach(b => document.getElementById(b).classList.toggle('on', b === id));
+}
+document.getElementById('btnFillCol').addEventListener('click', () => { setFillBtn('btnFillCol'); shape.setAttribute('fill', '#ea580c'); L.pop(); });
+document.getElementById('btnFillGrad').addEventListener('click', () => {
+  didGrad = true; setFillBtn('btnFillGrad'); shape.setAttribute('fill', 'url(#aiGrad)'); L.pop();
+  if (didGrad && didNone) mApi.done('v1');
+});
+document.getElementById('btnFillNone').addEventListener('click', () => {
+  didNone = true; setFillBtn('btnFillNone'); shape.setAttribute('fill', 'none'); L.pop();
+  if (didGrad && didNone) mApi.done('v1');
+});
+
+document.getElementById('swSlider').addEventListener('input', e => {
+  didSw = true;
+  shape.setAttribute('stroke-width', e.target.value);
+  document.getElementById('swVal').textContent = L.BN(e.target.value);
+  if (didSw && didCurve) mApi.done('v2');
+});
+
+document.getElementById('curveSlider').addEventListener('input', e => {
+  didCurve = true;
+  const cy = Number(e.target.value);
+  shape.setAttribute('d', `M 85 160 Q 190 ${cy} 295 160 Z`);
+  document.getElementById('ctrlAnchor').setAttribute('cy', cy);
+  if (didSw && didCurve) mApi.done('v2');
+});
+
+document.getElementById('btnOutline').addEventListener('click', e => {
+  e.currentTarget.classList.add('on');
+  const ot = document.getElementById('outTxt');
+  ot.setAttribute('fill', 'url(#aiGrad)');
+  ot.setAttribute('stroke', '#38bdf8');
+  ot.setAttribute('stroke-width', '1.8');
+  document.getElementById('anchorDots').setAttribute('opacity', '1');
+  document.getElementById('outSub').textContent = '✅ আউটলাইন তৈরি! এখন এটি ফন্ট নয়—পাথ ও অ্যাঙ্কর পয়েন্টযুক্ত ভেক্টর গ্রাফিক্স!';
+  L.good(); mApi.done('v3');
+});
+
+L.match(document.getElementById('matchBox'), [
+  ['ফিল (Fill)', 'কোনো অবজেক্টের ভেতরের রঙিন অংশ'],
+  ['স্ট্রোক (Stroke)', 'কোনো অবজেক্টের প্রান্ত বা বর্ডার'],
+  ['কীবোর্ডে F6', 'ইলাস্ট্রেটরে কালার প্যালেট (Color Palette) প্রদর্শন'],
+  ['Shift + Ctrl + O', 'সিলেক্ট করা লেখাকে আউটলাইন (Create Outlines) করা'],
+  ['File → Place', 'ইলাস্ট্রেটরে বাইরে থেকে ছবি বা ইমেজ স্থাপন করা']
+], 'l4-match', 'ইলাস্ট্রেটরের সব কমান্ড ও শর্টকাট নিখুঁত হয়েছে!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ইলাস্ট্রেটরে কালার প্যালেট পর্দায় আনার ফাংশন কী (Key) কোনটি?', ans: 'F6', accept: ['F6', 'f6'], hint: 'F5-এর ঠিক পরের ফাংশন কী!' },
+  { q: 'ইলাস্ট্রেটরে Place করা ছবি সিলেক্ট করলে চার কোণে ও চার বাহুতে মোট কয়টি রিসাইজ বক্স থাকে?', ans: 8, unit: 'টি', hint: '৪ কোণে + ৪ বাহুতে = ?' }
+], 'solve', 'ইলাস্ট্রেটর তথ্য একদম নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'অ্যাডোবি ইলাস্ট্রেটরের প্রধান কাজ কী?',
+    ['ছবি আঁকা, নকশা প্রণয়ন ও লোগো তৈরি (অঙ্কনশিল্প)', 'হিসাব-নিকাশ ও বেতন শিট তৈরি', 'অপারেটিং সিস্টেম ইনস্টল করা', 'ভাইরাস স্ক্যান করা'],
+    'ইলাস্ট্রেটর মূলত অঙ্কনশিল্প—ছবি আঁকা, নকশা প্রণয়ন ও লোগো/মনোগ্রাম তৈরির প্রোগ্রাম।',
+    'পৃষ্ঠা ৯০-এ ইলাস্ট্রেটরের প্রধান কাজ কী বলা হয়েছে?'
+  ],
+  [
+    'ইলাস্ট্রেটরে কোনো সিলেক্টেড অবজেক্টের ফিল বা স্ট্রোকের রঙ বাতিল বা নিষ্ক্রিয় করতে কোন আইকনে ক্লিক করতে হয়?',
+    ['নান — None (/)', 'কালার — Color (,)', 'গ্রেডিয়েন্ট — Gradient (.)', 'জুম টুল'],
+    'ফিল ও স্ট্রোক সোয়াচের নিচের None (/) আইকন রঙকে নিষ্ক্রিয় বা বাতিল করে।',
+    'কোনো রঙ না রাখার ইংরেজি নাম কী?'
+  ],
+  [
+    'সিলেক্ট করা লেখাকে Create Outlines (Shift+Ctrl+O) করার পর নিচের কোনটি সত্য?',
+    ['লেখাটি আর ফন্ট থাকে না, গ্রাফিক্সে পরিণত হয় এবং অ্যাঙ্কর পয়েন্ট ড্র্যাগ করে আকার বদলানো যায়', 'লেখাটি মুছে যায়', 'লেখাটি অডিও ফাইলে বদলে যায়', 'ফন্ট হিসেবেই টাইপ করে বানান বদলানো যায়'],
+    'আউটলাইন তৈরি করলে অক্ষরের প্রান্তগুলো পাথে পরিণত হয়; তা আর ফন্ট থাকে না, গ্রাফিক্সে পরিণত হয়।',
+    'পৃষ্ঠা ১০৮-এর অক্ষরের আউটলাইন অংশ মনে করো!'
+  ],
+  [
+    'ইলাস্ট্রেটরে বাইরে থেকে ছবি বা ইমেজ স্থাপন করার জন্য কোন কমান্ড দিতে হয়?',
+    ['File → Place', 'Edit → Delete', 'Type → Font', 'View → Zoom'],
+    'File মেনু থেকে Place কমান্ড দিয়ে ইলাস্ট্রেটরের পর্দায় ছবি স্থাপন করা হয়।',
+    'ছবিকে নির্দিষ্ট স্থানে বসাতে (Place) কোন মেনু লাগে?'
+  ]
+], 'quiz', 'পাঠ ৪ ভেক্টর ডিজাইনার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—ফটোশপ বনাম ইলাস্ট্রেটর এবং Fill/Stroke ব্যাখ্যা করো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! তুমি একজন ক্রিয়েটিভ গ্রাফিক ডিজাইনারের মতো ব্যাখ্যা করেছ!';
+  L.win('l4-teach', 'পাঠ ৪ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

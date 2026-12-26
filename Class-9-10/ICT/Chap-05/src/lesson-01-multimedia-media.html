@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: মাল্টিমিডিয়ার ধারণা ও প্রধান মাধ্যমসমূহ — আইসিটি অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7c2d12; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7c2d12; }
+  .mm-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .mm-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #fdba74; background: #fff; color: #7c2d12; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .mm-btn.on, .mm-btn.on:hover:not(:disabled) { background: #ea580c; border-color: #ea580c; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fed7aa; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7c2d12; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fdba74; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🎬 মাল্টিমিডিয়া কী? ৩টি মূল মাধ্যম ও ইন্টারঅ্যাকটিভিটি</h2>
+    <div class="coach">
+      <div class="coach-av">🎥</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> এক কথায় <strong>মাল্টিমিডিয়া</strong> মানে বহু মাধ্যম—আর কোনো একটি কর্মকাণ্ডে অন্তত <strong>৩টি প্রধান প্রকাশ মাধ্যম</strong> অর্থাৎ <strong>বর্ণ (Text), চিত্র (Graphics) ও শব্দ (Audio)</strong> একসাথে ব্যবহার করাকে মাল্টিমিডিয়া বলে! আর যখন ব্যবহারকারী নিজেই এই মাধ্যমগুলোর সাথে যোগাযোগ বা মিথস্ক্রিয়া করতে পারে (যেমন ভিডিও গেমস, শিক্ষামূলক সফটওয়্যার বা ওয়েবপেইজ), তখন তাকে বলে <strong>ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">আজকের দিনের মাল্টিমিডিয়ার পূর্বপুরুষ হিসেবে ১৮৯৫ সালে উদ্ভূত কোন মাধ্যমটিকে স্মরণ করা হয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">সংবাদপত্র</button>
+        <button type="button" class="pred-btn" data-ok="0">রেডিও</button>
+        <button type="button" class="pred-btn" data-ok="1">সিনেমা (চলচ্চিত্র)</button>
+        <button type="button" class="pred-btn" data-ok="0">টাইপরাইটার</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>মাল্টিমিডিয়ার প্রধান ৬টি উপাদান (পৃষ্ঠা ৬৬–৬৭):</strong> (১) টেক্সট বা বর্ণ, (২) চিত্র বা গ্রাফিক্স (নব্বইয়ের দশকে ফটোশপ দিয়ে মুদ্রণ-প্রকাশনায় বিপ্লব), (৩) ভিডিও (চলমান গ্রাফিক্স), (৪) অ্যানিমেশন (দ্বিমাত্রিক বা ত্রিমাত্রিক—বিজ্ঞাপন চিত্রে অত্যন্ত জনপ্রিয়!), (৫) শব্দ বা অডিও, এবং (৬) ইন্টারঅ্যাকটিভ কম্পিউটিং (ফ্ল্যাশ, ডিরেক্টর, অথরওয়্যার)। বাংলাদেশে তৈরি উল্লেখযোগ্য বাংলা মাল্টিমিডিয়া সিডি হলো: <strong>বাংলাদেশ-৭১, অবসর, বিশ্বকোষ, নামাজ শিক্ষা ও বিজয় শিশু শিক্ষা</strong>।</p>
+  </section>
+
+  <section>
+    <h2>🎛️ লাইভ মাল্টিমিডিয়া মিক্সার স্টুডিও</h2>
+    <p>নিচের ৬টি মিডিয়া চ্যানেল চালু/বন্ধ করে দেখো—কখন শুধু একক মিডিয়া, কখন সাধারণ মাল্টিমিডিয়া (বর্ণ+চিত্র+শব্দ), আর কখন <strong>ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া</strong> তৈরি হয়!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="mm-row" id="mmBtns"></div>
+
+    <div class="lab-stage">
+      <svg id="mmSvg" viewBox="0 0 680 210" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="210" rx="16" fill="#0f172a"/>
+        <!-- Stage Box -->
+        <rect x="26" y="20" width="628" height="128" rx="14" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+        <text id="stTxt" x="340" y="52" fill="#fed7aa" font-size="18" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif" opacity="0.25">📝 বর্ণ (Text): বাংলাদেশের মুক্তিযুদ্ধ ১৯৭১</text>
+        <g id="stGfx" opacity="0.2">
+          <rect x="70" y="72" width="110" height="58" rx="8" fill="#059669"/>
+          <circle cx="125" cy="101" r="18" fill="#ef4444"/>
+        </g>
+        <g id="stAud" opacity="0.2">
+          <text x="265" y="110" font-size="34" text-anchor="middle">🔊</text>
+          <text x="265" y="132" fill="#7dd3fc" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">অডিও চালু</text>
+        </g>
+        <g id="stVid" opacity="0.2">
+          <text x="395" y="110" font-size="34" text-anchor="middle">🎬</text>
+          <text x="395" y="132" fill="#a78bfa" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">চলমান ভিডিও</text>
+        </g>
+        <g id="stAni" opacity="0.2">
+          <text id="aniStar" x="505" y="110" font-size="34" text-anchor="middle">✨</text>
+          <text x="505" y="132" fill="#fde047" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">2D/3D অ্যানিমেশন</text>
+        </g>
+        <g id="stInt" opacity="0.2">
+          <text x="605" y="110" font-size="32" text-anchor="middle">🕹️</text>
+          <text x="605" y="132" fill="#34d399" font-size="11.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">মিথস্ক্রিয়া</text>
+        </g>
+        <g id="mmTrail"></g>
+        <text id="mmStatus" x="340" y="184" fill="#fde047" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">উপরের চ্যানেলগুলো অন করো—বর্ণ, চিত্র ও শব্দ মিলে তৈরি হবে মাল্টিমিডিয়া!</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: কোনটি মাল্টিমিডিয়া, আর কোনটি নয়?</h2>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 মাল্টিমিডিয়া কুইক-নোট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 মনে রাখো: <strong>মাল্টিমিডিয়ার মূল ৩ প্রকাশ মাধ্যম</strong> = বর্ণ + চিত্র + শব্দ। <strong>ভিডিও</strong> = চলমান গ্রাফিক্স। <strong>অ্যানিমেশন</strong> = বিজ্ঞাপন চিত্রে সবচেয়ে প্রিয় (কখনো একা থাকে না, অডিও/টেক্সট/গ্রাফিক্সের সাথে যুক্ত হয়)। <strong>অথরিং সফটওয়্যার</strong> = Flash, Director, Authorware!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🎞️ অ্যানিমেশন কাকে বলে এবং কোন ক্ষেত্রে এটি অনেক জনপ্রিয়? (চাপো)</div>
+        <div class="flip-a"><strong>অ্যানিমেশন</strong> হলো এক ধরনের গ্রাফিক্স বা চিত্র (স্থির বা চলমান, ২ডি বা ৩ডি) যেখানে স্থির চিত্র ব্যবহার করে চলমান অনুভূতি তৈরি করা হয়। বিশেষত <strong>বিজ্ঞাপন চিত্রে</strong> অ্যানিমেশন অত্যন্ত জনপ্রিয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🕹️ ‘ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া’ কী? ২টি উদাহরণ দাও। (চাপো)</div>
+        <div class="flip-a">যে বহু মাধ্যমের সাথে ব্যবহারকারী নিজেই যোগাযোগ বা মিথস্ক্রিয়া করতে পারে তাকে <strong>ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া</strong> বলে—যেমন ভিডিও গেমস, শিক্ষামূলক সফটওয়্যার ও ইন্টারঅ্যাকটিভ ওয়েবপেইজ।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📀 বাংলাদেশের ৫টি পরিচিত বাংলা মাল্টিমিডিয়া সফটওয়্যার কী কী? (চাপো)</div>
+        <div class="flip-a"><strong>বাংলাদেশ-৭১, অবসর, বিশ্বকোষ, নামাজ শিক্ষা</strong> এবং <strong>বিজয় শিশু শিক্ষা</strong>।</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">📌</div>
+      <div class="coach-txt">
+        <strong>গুরুত্বপূর্ণ পার্থক্য:</strong> কাগজের প্রকাশনা বা শুধু রেডিওকে আমরা মাল্টিমিডিয়া বলব না! কিন্তু টেলিভিশন, সিনেমা, ভিডিও গেমস, পাওয়ারপয়েন্ট ও শিক্ষামূলক সফটওয়্যার হলো মাল্টিমিডিয়া।
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ৩ডি গেম ইঞ্জিন (Unity/Unreal) ও VR/AR মাল্টিমিডিয়া</summary>
+      <div class="bridge-body">
+        <p>আগের যুগের Flash/Director-এর জায়গা এখন নিয়েছে <strong>HTML5 Canvas/SVG, WebGL, Unity এবং Unreal Engine</strong>। আজকের ভার্চুয়াল রিয়েলিটি (VR) ও শিক্ষামূলক সিমুলেটরগুলো সবই উন্নত পর্যায়ের <strong>ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া</strong>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">মাল্টিমিডিয়া ও ইন্টারঅ্যাকটিভ মাল্টিমিডিয়ার পার্থক্য কী, এবং রেডিওকে কেন মাল্টিমিডিয়া বলা হয় না? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: মাল্টিমিডিয়ার ধারণা ও প্রধান মাধ্যমসমূহ',
+  tag: 'অধ্যায় ৫ · পাঠ ১',
+  color: '#ea580c',
+  maxStars: 5,
+  next: { href: 'lesson-02-presentation-powerpoint.html', label: 'পাঠ ২: পাওয়ারপয়েন্ট স্টুডিও →' }
+});
+
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! ১৮৯৫ সালে সিনেমার উদ্ভবের পর এতে বর্ণ, চিত্র, শব্দ ও অ্যানিমেশন যুক্ত হওয়ায় সিনেমাকে মাল্টিমিডিয়ার পূর্বপুরুষ বলা হয়!'
+      : '💡 সঠিক উত্তর সিনেমা (চলচ্চিত্র)! ১৮৯৫ সালে সিনেমার উদ্ভবের মধ্য দিয়ে বহু মাধ্যমের সমন্বয় শুরু হয়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const CHANS = [
+  { id: 'txt', lbl: '📝 বর্ণ (Text)', el: 'stTxt' },
+  { id: 'gfx', lbl: '🖼️ চিত্র (Graphics)', el: 'stGfx' },
+  { id: 'aud', lbl: '🔊 শব্দ (Audio)', el: 'stAud' },
+  { id: 'vid', lbl: '🎬 ভিডিও', el: 'stVid' },
+  { id: 'ani', lbl: '✨ অ্যানিমেশন', el: 'stAni' },
+  { id: 'int', lbl: '🕹️ ইন্টারঅ্যাকটিভ', el: 'stInt' }
+];
+const activeCh = new Set();
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'm1', text: 'মূল ৩ মাধ্যম (বর্ণ + চিত্র + শব্দ) একসাথে চালু করে মাল্টিমিডিয়া বানাও' },
+  { id: 'm2', text: 'ভিডিও ও অ্যানিমেশন যুক্ত করো' },
+  { id: 'm3', text: 'ইন্টারঅ্যাকটিভ চ্যানেল চালু করে ‘ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া’ বানাও' }
+], 'l1-mission', 'মাল্টিমিডিয়া মিক্সার স্টুডিও জয় করেছ!');
+
+const mmBtns = document.getElementById('mmBtns');
+const mmTrail = document.getElementById('mmTrail');
+CHANS.forEach(ch => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'mm-btn'; b.textContent = ch.lbl;
+  b.addEventListener('click', () => {
+    if (activeCh.has(ch.id)) activeCh.delete(ch.id); else activeCh.add(ch.id);
+    b.classList.toggle('on', activeCh.has(ch.id));
+    document.getElementById(ch.el).setAttribute('opacity', activeCh.has(ch.id) ? '1' : '0.2');
+    if (ch.id === 'ani' && activeCh.has('ani') && typeof M !== 'undefined' && M.spark) M.spark(mmTrail, 505, 100, '#fde047');
+    L.pop();
+
+    const hasCore3 = activeCh.has('txt') && activeCh.has('gfx') && activeCh.has('aud');
+    const st = document.getElementById('mmStatus');
+    if (hasCore3 && activeCh.has('int')) {
+      st.textContent = '🕹️ চমৎকার! বর্ণ+চিত্র+শব্দ + মিথস্ক্রিয়া = পূর্ণাঙ্গ ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া!';
+      mApi.done('m1'); mApi.done('m3');
+    } else if (hasCore3) {
+      st.textContent = '🎉 দারুণ! বর্ণ, চিত্র ও শব্দ—৩টি মূল মাধ্যম মিলে তৈরি হয়েছে মাল্টিমিডিয়া!';
+      mApi.done('m1');
+    } else {
+      st.textContent = `সক্রিয় মাধ্যম: ${L.BN(activeCh.size)}টি — মাল্টিমিডিয়ার জন্য বর্ণ, চিত্র ও শব্দ চালু করো!`;
+    }
+    if (activeCh.has('vid') && activeCh.has('ani')) mApi.done('m2');
+  });
+  mmBtns.appendChild(b);
+});
+
+L.sort(document.getElementById('sortBox'), ['মাল্টিমিডিয়া / ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া', 'একক মাধ্যম (মাল্টিমিডিয়া নয়)'], [
+  ['ভিডিও গেমস ও শিক্ষামূলক সফটওয়্যার', 0],
+  ['টেলিভিশন, সিনেমা ও অ্যানিমেশন চলচ্চিত্র', 0],
+  ['মাইক্রোসফট পাওয়ারপয়েন্ট প্রেজেন্টেশন', 0],
+  ['ইন্টারঅ্যাকটিভ ওয়েবপেইজ', 0],
+  ['শুধু কাগজের বই বা সংবাদপত্র', 1],
+  ['শুধু রেডিও সম্প্রচার', 1]
+], 'l1-sort', 'মাল্টিমিডিয়া ও একক মাধ্যম নিখুঁতভাবে আলাদা করেছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'মাল্টিমিডিয়া প্রধানত কয়টি মূল প্রকাশ মাধ্যমের (বর্ণ, চিত্র, শব্দ) সমন্বয়ে গঠিত?', ans: 3, unit: 'টি', hint: 'বর্ণ, চিত্র ও শব্দ—মোট কয়টি?' },
+  { q: 'মাল্টিমিডিয়ার পূর্বপুরুষ হিসেবে পরিচিত সিনেমা বা চলচ্চিত্রের উদ্ভব হয় কত সালে?', ans: 1895, unit: 'সালে', hint: 'উনিশ শতকের শেষ প্রান্তে—১৮৯৫!' }
+], 'solve', 'মাল্টিমিডিয়ার মূল তথ্য নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'কোনো কর্মকাণ্ডে কোন ৩টি প্রধান মাধ্যম একসাথে ব্যবহৃত হলে তাকে মাল্টিমিডিয়া বলে?',
+    ['বর্ণ, চিত্র ও শব্দ', 'শুধু বর্ণ ও সংখ্যা', 'শুধু কাগজ ও কালি', 'শুধু অডিও ও রেডিও'],
+    'বর্ণ (Text), চিত্র (Graphics) ও শব্দ (Audio)—এই তিনটি মূল মাধ্যমের সমন্বয়ই মাল্টিমিডিয়া।',
+    'পৃষ্ঠা ৬৫-এ উল্লিখিত তিনটি মূল প্রকাশ মাধ্যম!'
+  ],
+  [
+    'বিশেষত কোন ক্ষেত্রে অ্যানিমেশন অত্যন্ত জনপ্রিয় একটি বিষয়?',
+    ['বিজ্ঞাপন চিত্রে', 'বাজারের হিসাব করতে', 'দলিলের পর্চা তুলতে', 'পাসওয়ার্ড তৈরিতে'],
+    'বিজ্ঞাপন চিত্র ও অ্যানিমেশন চলচ্চিত্রে অ্যানিমেশন অত্যন্ত জনপ্রিয়।',
+    'টিভিতে পণ্যের প্রচারণায় কার্টুন বা 3D কোথায় বেশি দেখি?'
+  ],
+  [
+    'নিচের কোন সফটওয়্যারগুলো ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া তৈরির শক্তিশালী অথরিং সফটওয়্যার?',
+    ['ফ্ল্যাশ, ডিরেক্টর ও অথরওয়্যার', 'নোটপ্যাড ও ক্যালকুলেটর', 'ডিস্ক ক্লিনআপ', 'অ্যান্টিভাইরাস'],
+    'ফ্ল্যাশ (Flash), ডিরেক্টর (Director) ও অথরওয়্যার (Authorware)-এর মতো অথরিং সফটওয়্যার দিয়ে ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া তৈরি হয়।',
+    'পৃষ্ঠা ৬৭-এর ৬ নম্বর পয়েন্ট মনে করো!'
+  ],
+  [
+    'নিচের কোনটি বাংলাদেশে তৈরি বাংলা মাল্টিমিডিয়া শিক্ষামূলক সিডির উদাহরণ?',
+    ['বাংলাদেশ-৭১, বিশ্বকোষ ও বিজয় শিশু শিক্ষা', 'শুধু উইন্ডোজ', 'শুধু এমএস-ডস', 'শুধু বায়োস'],
+    'বাংলাদেশ-৭১, অবসর, বিশ্বকোষ, নামাজ শিক্ষা ও বিজয় শিশু শিক্ষা হলো বাংলাদেশের পরিচিত মাল্টিমিডিয়া সিডি।',
+    'পৃষ্ঠা ৬৭-এ ৫টি বাংলা সিডির নাম আছে!'
+  ]
+], 'quiz', 'পাঠ ১ মাল্টিমিডিয়া মাস্টার!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—বর্ণ-চিত্র-শব্দ, ইন্টারঅ্যাকটিভিটি ও রেডিওর কারণ বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 চমৎকার ব্যাখ্যা! মাল্টিমিডিয়ার মূল দর্শনটি তোমার দারুণভাবে পরিষ্কার হয়েছে!';
+  L.win('l1-teach', 'পাঠ ১ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

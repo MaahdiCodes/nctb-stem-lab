@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: প্রেজেন্টেশন সফটওয়্যার (পাওয়ারপয়েন্ট) স্টুডিও — আইসিটি অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7c2d12; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7c2d12; }
+  .pp-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .pp-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #fdba74; background: #fff; color: #7c2d12; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pp-btn.on, .pp-btn.on:hover:not(:disabled) { background: #ea580c; border-color: #ea580c; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fed7aa; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7c2d12; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fdba74; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>📽️ প্রেজেন্টেশন সফটওয়্যার (পাওয়ারপয়েন্ট) ও স্লাইড</h2>
+    <div class="coach">
+      <div class="coach-av">📊</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> সভা, সেমিনার, সিম্পোজিয়াম ও কর্মশালায় লেখা, ছবি, অডিও, ভিডিও ও গ্রাফের সমন্বয়ে আকর্ষণীয়ভাবে তথ্য উপস্থাপনের সফটওয়্যারই হলো <strong>প্রেজেন্টেশন সফটওয়্যার</strong>—যেমন <strong>Microsoft PowerPoint</strong>, Google Slides এবং Impress!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">পাওয়ারপয়েন্টে একাধিক স্লাইড একত্রে একটি পৃষ্ঠায় প্রিন্ট করাকে কী বলা হয়?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">স্লাইড লেআউট (Slide Layout)</button>
+        <button type="button" class="pred-btn" data-ok="1">হ্যান্ডআউটস (Handouts)</button>
+        <button type="button" class="pred-btn" data-ok="0">ট্রানজিশন (Transition)</button>
+        <button type="button" class="pred-btn" data-ok="0">টেমপ্লেট (Template)</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+
+    <p><strong>৩টি মূল পরিভাষা (পৃষ্ঠা ৬৯):</strong> প্রেজেন্টেশনের এক-একটি অংশ বা পৃষ্ঠাকে বলে <strong>স্লাইড (Slide)</strong>; একাধিক স্লাইডবিশিষ্ট একটি পৃষ্ঠাকে বলে <strong>হ্যান্ডআউটস (Handouts)</strong>; আর পরিকল্পিতভাবে প্রেজেন্টেশন তৈরির খসড়া কাঠামোকে বলে <strong>স্লাইড লেআউট (Slide Layout)</strong>। স্লাইডে ছবি যোগ করতে <code>Insert → Picture</code>, আর ট্রানজিশন ও কাস্টম অ্যানিমেশন (<code>Entrance → Blinds, Fly In, Diamond</code>) দিতে <code>Animations</code> মেনু ব্যবহার করতে হয়!</p>
+  </section>
+
+  <section>
+    <h2>✨ লাইভ পাওয়ারপয়েন্ট স্লাইড ও অ্যানিমেশন স্টুডিও</h2>
+    <p>নিজের স্লাইডে ব্যাকগ্রাউন্ড রঙ বদলাও, ছবি যোগ করো এবং <strong>Blinds, Fly In, Diamond</strong> অ্যানিমেশন চালিয়ে <code>Apply To All</code> পরীক্ষা করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="pp-bar">
+      <button type="button" class="pp-btn" id="ppTheme">🎨 স্লাইড ব্যাকগ্রাউন্ড বদলাও</button>
+      <button type="button" class="pp-btn" id="ppImg">🖼️ Insert → Picture</button>
+      <button type="button" class="pp-btn" id="ppFly">🚀 Entrance: Fly In</button>
+      <button type="button" class="pp-btn" id="ppDia">💎 Entrance: Diamond</button>
+      <button type="button" class="pp-btn" id="ppAll">📑 Apply To All (সব স্লাইডে)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="ppSvg" viewBox="0 0 680 230" style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="680" height="230" rx="16" fill="#0f172a"/>
+        <!-- Thumbnail Strip -->
+        <rect x="18" y="20" width="96" height="54" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+        <text x="66" y="51" fill="#7c2d12" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">স্লাইড ১</text>
+        <rect id="th2" x="18" y="86" width="96" height="54" rx="8" fill="#1e293b" stroke="#64748b"/>
+        <text x="66" y="117" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">স্লাইড ২</text>
+        <rect id="th3" x="18" y="152" width="96" height="54" rx="8" fill="#1e293b" stroke="#64748b"/>
+        <text x="66" y="183" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">স্লাইড ৩</text>
+
+        <!-- Main Slide Canvas -->
+        <rect id="slideBg" x="132" y="20" width="526" height="186" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+        <g id="slideTitleG">
+          <text id="slTitle" x="395" y="64" fill="#7c2d12" font-size="20" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">আমাদের সবুজ বাংলাদেশ 🇧🇩</text>
+        </g>
+        <g id="slideBodyG">
+          <text x="395" y="102" fill="#334155" font-size="14" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif">• বর্ণ, ছবি, অডিও ও ভিডিওর সমন্বয়ে আকর্ষণীয় উপস্থাপনা</text>
+          <text x="395" y="128" fill="#334155" font-size="14" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif">• F5 চাপলে পূর্ণ-পর্দায় Slide Show শুরু হয়</text>
+        </g>
+        <g id="slidePicG" opacity="0">
+          <rect x="330" y="142" width="130" height="48" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="395" y="173" font-size="24" text-anchor="middle">🏞️ 🦜</text>
+        </g>
+        <g id="ppTrail"></g>
+      </svg>
+    </div>
+    <div id="ppMsg" style="margin-top:8px;font:700 14px 'Hind Siliguri',sans-serif;color:#c2410c">উপরের টুলগুলো ব্যবহার করে স্লাইড সাজাও ও অ্যানিমেশন দেখো!</div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: পাওয়ারপয়েন্ট কমান্ড ও তার কাজ মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 পাওয়ারপয়েন্ট শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 পাওয়ারপয়েন্ট শর্টকাট চাবি: <strong>নতুন স্লাইড</strong> = <code>Ctrl + M</code> · <strong>স্লাইড শো শুরু</strong> = <code>F5</code> · <strong>স্লাইড শো থেকে বের হওয়া</strong> = <code>Esc</code> · <strong>সব স্লাইডে একই ট্রানজিশন</strong> = <code>Apply To All</code>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🖼️ স্লাইডে কীভাবে ছবি যুক্ত করতে হয়? (চাপো)</div>
+        <div class="flip-a"><strong>Insert</strong> মেনুর রিবনে <strong>Picture</strong> আইকনে ক্লিক → Insert Picture ডায়ালগ বক্সে নির্দিষ্ট ফোল্ডার থেকে ছবি সিলেক্ট → <strong>Insert</strong> বোতামে ক্লিক করলেই স্লাইডে ছবি বসে যাবে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">✨ একই স্লাইডের ৩টি টেক্সট বক্সে আলাদা ট্রানজিশন কীভাবে দেবে? (চাপো)</div>
+        <div class="flip-a">টেক্সট বক্স সিলেক্ট → <strong>Animations → Custom Animation → Add Effect → Entrance</strong> থেকে যথাক্রমে Blinds, Fly In ও Diamond নির্বাচন করতে হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">📑 Slide Transition আর Custom Animation-এর পার্থক্য কী? (চাপো)</div>
+        <div class="flip-a">একটি স্লাইড থেকে পরবর্তী স্লাইডে যাওয়ার ইফেক্ট হলো <strong>Slide Transition</strong>; আর স্লাইডের ভেতরের নির্দিষ্ট লেখা বা ছবিতে ইফেক্ট দেওয়াই হলো <strong>Custom Animation</strong>!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">🎤</div>
+      <div class="coach-txt">
+        <strong>বোর্ড সৃজনশীল টিপস:</strong> কোনো কোম্পানির কর্মকর্তা বিদেশি অতিথিদের সামনে প্রতিষ্ঠানের কার্যক্রম, অডিও, ভিডিও ও অ্যানিমেশন দেখাতে চাইলে সেরা সফটওয়্যার হলো <strong>মাইক্রোসফট পাওয়ারপয়েন্ট</strong>!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ ঝটপট সমাধান ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — ডেটা স্টোরিটেলিং ও পিচ ডেক (Pitch Deck)</summary>
+      <div class="bridge-body">
+        <p>কলেজ প্রজেক্ট, বিজ্ঞান মেলা কিংবা স্টার্টআপ পিচে ভালো স্লাইডের ৩টি নিয়ম: (১) প্রতি স্লাইডে কম লেখা ও বড় ফন্ট (২০–২৮ pt), (২) লেখার বদলে ডায়াগ্রাম/ছবি বেশি, এবং (৩) সংযত ও মার্জিত অ্যানিমেশন!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">পাওয়ারপয়েন্টের স্লাইড, হ্যান্ডআউটস ও স্লাইড ট্রানজিশন কী—এবং Apply To All কখন কাজে লাগে? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: প্রেজেন্টেশন সফটওয়্যার (পাওয়ারপয়েন্ট) স্টুডিও',
+  tag: 'অধ্যায় ৫ · পাঠ ২',
+  color: '#ea580c',
+  maxStars: 5,
+  next: { href: 'lesson-03-photoshop-raster.html', label: 'পাঠ ৩: ফটোশপ, পিক্সেল ও লেয়ার →' }
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! একাধিক স্লাইডবিশিষ্ট একটি পৃষ্ঠাকে হ্যান্ডআউটস (Handouts) বলে!'
+      : '💡 সঠিক উত্তর হ্যান্ডআউটস (Handouts)! সেমিনার বা ক্লাসে দর্শকদের হাতে দেওয়ার জন্য এক পৃষ্ঠায় একাধিক স্লাইড প্রিন্ট করা হয়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 's1', text: 'স্লাইডের ব্যাকগ্রাউন্ড বদলাও ও Insert → Picture দিয়ে ছবি যোগ করো' },
+  { id: 's2', text: 'Fly In অথবা Diamond কাস্টম অ্যানিমেশন চালিয়ে দেখো' },
+  { id: 's3', text: 'Apply To All চেপে সব স্লাইডে ট্রানজিশন প্রয়োগ করো' }
+], 'l2-mission', 'পাওয়ারপয়েন্ট প্রেজেন্টেশন স্টুডিও সম্পন্ন!');
+
+const THEMES = ['#fff7ed', '#ecfdf5', '#eff6ff', '#fdf2f8'];
+let tIdx = 0, didTheme = false, didImg = false;
+const ppTrail = document.getElementById('ppTrail');
+
+document.getElementById('ppTheme').addEventListener('click', () => {
+  tIdx = (tIdx + 1) % THEMES.length;
+  didTheme = true;
+  document.getElementById('slideBg').setAttribute('fill', THEMES[tIdx]);
+  document.getElementById('ppMsg').textContent = '🎨 স্লাইডের ব্যাকগ্রাউন্ড রঙ পরিবর্তন করা হয়েছে!';
+  L.pop();
+  if (didTheme && didImg) mApi.done('s1');
+});
+
+document.getElementById('ppImg').addEventListener('click', e => {
+  didImg = true;
+  e.currentTarget.classList.add('on');
+  document.getElementById('slidePicG').setAttribute('opacity', '1');
+  if (typeof M !== 'undefined' && M.spark) M.spark(ppTrail, 395, 165, '#3b82f6');
+  document.getElementById('ppMsg').textContent = '🖼️ Insert → Picture দিয়ে স্লাইডে ছবি যুক্ত করা হয়েছে!';
+  L.pop();
+  if (didTheme && didImg) mApi.done('s1');
+});
+
+document.getElementById('ppFly').addEventListener('click', () => {
+  const g = document.getElementById('slideTitleG');
+  if (typeof M !== 'undefined' && M.flyArc) {
+    M.flyArc(g, { x: -240, y: 0 }, { x: 0, y: 0 }, { duration: 600, arc: -20, trail: null });
+  }
+  document.getElementById('ppMsg').textContent = '🚀 Custom Animation → Entrance → Fly In সক্রিয় হয়েছে!';
+  L.good(); mApi.done('s2');
+});
+
+document.getElementById('ppDia').addEventListener('click', () => {
+  const g = document.getElementById('slideBodyG');
+  if (typeof M !== 'undefined' && M.pulse) M.pulse(g, 1.12);
+  if (typeof M !== 'undefined' && M.spark) M.spark(ppTrail, 395, 112, '#ea580c');
+  document.getElementById('ppMsg').textContent = '💎 Custom Animation → Entrance → Diamond ইফেক্ট প্রয়োগ হয়েছে!';
+  L.good(); mApi.done('s2');
+});
+
+document.getElementById('ppAll').addEventListener('click', e => {
+  e.currentTarget.classList.add('on');
+  document.getElementById('th2').setAttribute('stroke', '#ea580c');
+  document.getElementById('th2').setAttribute('stroke-width', '2.5');
+  document.getElementById('th3').setAttribute('stroke', '#ea580c');
+  document.getElementById('th3').setAttribute('stroke-width', '2.5');
+  document.getElementById('ppMsg').textContent = '📑 Apply To All! স্লাইড ১, ২ ও ৩—সবগুলো স্লাইডে একই ট্রানজিশন প্রয়োগ হয়েছে!';
+  L.good(); mApi.done('s3');
+});
+
+L.match(document.getElementById('matchBox'), [
+  ['স্লাইড (Slide)', 'প্রেজেন্টেশনের এক-একটি পৃথক অংশ বা পৃষ্ঠা'],
+  ['হ্যান্ডআউটস (Handouts)', 'একাধিক স্লাইডবিশিষ্ট একটি পৃষ্ঠা'],
+  ['স্লাইড লেআউট (Slide Layout)', 'পরিকল্পিতভাবে প্রেজেন্টেশন তৈরির খসড়া কাঠামো'],
+  ['Apply To All', 'সবগুলো স্লাইডে একই ট্রানজিশন একসাথে প্রয়োগ'],
+  ['Custom Animation → Entrance', 'টেক্সট বক্সে Blinds, Fly In বা Diamond ইফেক্ট দেওয়া']
+], 'l2-match', 'পাওয়ারপয়েন্টের সব ধারণা নিখুঁতভাবে মিলিয়েছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'পাওয়ারপয়েন্টে পূর্ণ-পর্দায় Slide Show শুরু করার ফাংশন কী (Key) কোনটি? (যেমন F5)', ans: 'F5', accept: ['F5', 'f5'], hint: 'F4-এর পরের ফাংশন কী!' },
+  { q: 'স্লাইড শো চলাকালীন বের হয়ে আসার কীবোর্ড বোতাম কোনটি? (৩ অক্ষর)', ans: 'Esc', accept: ['Esc', 'esc', 'ESC', 'Escape'], hint: 'কীবোর্ডের একেবারে ওপরের বাম কোণে!' }
+], 'solve', 'পাওয়ারপয়েন্ট শর্টকাট নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'পাওয়ারপয়েন্ট প্রেজেন্টেশনের এক-একটি অংশকে কী বলা হয়?',
+    ['স্লাইড (Slide)', 'ওয়ার্কশিট', 'ডকুমেন্ট', 'টেবিল'],
+    'ওয়ার্ডে যেমন পৃষ্ঠা থাকে, তেমনি পাওয়ারপয়েন্ট প্রেজেন্টেশনের প্রতিটি অংশকে স্লাইড (Slide) বলে।',
+    'স্লাইড শো কী দিয়ে তৈরি হয়?'
+  ],
+  [
+    'সবগুলো স্লাইডে একই ট্রানজিশন একসাথে আরোপ করতে কোন বোতামে ক্লিক করতে হয়?',
+    ['Apply To All', 'Delete Slide', 'Font Color', 'Page Number'],
+    'প্রথম স্লাইডে ট্রানজিশন আরোপের পর নমুনার সারির ডান দিকে Apply To All বোতামে ক্লিক করলে সব স্লাইডে সেটি যুক্ত হয়।',
+    'সবগুলোতে (All) প্রয়োগ (Apply) করো!'
+  ],
+  [
+    'নিচের কোনটি প্রেজেন্টেশন সফটওয়্যারের উদাহরণ?',
+    ['পাওয়ারপয়েন্ট, গুগল স্লাইডস ও ইমপ্রেস', 'ফটোশপ ও ইলাস্ট্রেটর', 'এক্সেল ও অ্যাকসেস', 'নোটপ্যাড'],
+    'Microsoft PowerPoint, Google Slides এবং LibreOffice Impress হলো জনপ্রিয় প্রেজেন্টেশন সফটওয়্যার।',
+    'পৃষ্ঠা ৬৯-এর প্রথম অনুচ্ছেদ মনে করো!'
+  ],
+  [
+    'একই স্লাইডের একাধিক টেক্সট বক্সে আলাদা আলাদা Entrance ইফেক্ট (Blinds, Fly In, Diamond) দিতে কোন কমান্ড লাগে?',
+    ['Animations → Custom Animation', 'File → Save As', 'Page Layout → Margins', 'Insert → Table'],
+    'Animations মেনুর Custom Animation প্যালেট থেকে Add Effect → Entrance বেছে আলাদা ইফেক্ট দেওয়া হয়।',
+    'অ্যানিমেশন মেনুর কোন অপশনটি কাস্টম ইফেক্ট দেয়?'
+  ]
+], 'quiz', 'পাঠ ২ প্রেজেন্টেশন প্রো!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—স্লাইড, হ্যান্ডআউটস ও Apply To All ব্যাখ্যা করো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 দারুণ! এখন যেকোনো সেমিনার বা ক্লাস প্রেজেন্টেশন তুমি অনায়াসে বানাতে পারবে!';
+  L.win('l2-teach', 'পাঠ ২ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>

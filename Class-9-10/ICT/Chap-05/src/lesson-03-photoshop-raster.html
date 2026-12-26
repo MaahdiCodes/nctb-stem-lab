@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: অ্যাডোবি ফটোশপ, পিক্সেল, RGB ও লেয়ার ল্যাব — আইসিটি অধ্যায় ৫</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #7c2d12; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #ea580c; background: #ffedd5; color: #7c2d12; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #7c2d12; }
+  .ps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .ps-panel { background: #f8fafc; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 12px 14px; }
+  .ps-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid #fdba74; background: #fff; color: #7c2d12; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; margin: 3px; }
+  .ps-btn.on, .ps-btn.on:hover:not(:disabled) { background: #ea580c; border-color: #ea580c; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fed7aa; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #7c2d12; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fdba74; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #bbf7d0; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>🖼️ অ্যাডোবি ফটোশপ: পিক্সেল, রেজল্যুশন ও কালার মোড</h2>
+    <div class="coach">
+      <div class="coach-av">📷</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> ছবি সম্পাদনা, উজ্জ্বলতা-কনট্রাস্ট বাড়ানো, দাগ মোছা ও প্রচ্ছদ-পোস্টার তৈরির বিশ্বখ্যাত সফটওয়্যার হলো <strong>অ্যাডোবি ফটোশপ (Adobe Photoshop)</strong>। ফটোশপে ছবি তৈরি হয় ক্ষুদ্র বর্গাকার একক <strong>পিক্সেল (Pixel)</strong> দিয়ে! প্রতি বর্গ ইঞ্চিতে পিক্সেলের সংখ্যাকে বলে <strong>রেজল্যুশন (Resolution)</strong>!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox3">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">ফটোশপে কোনো ছবির রেজল্যুশন <strong>৭২ পিক্সেল/ইঞ্চি</strong> হলে প্রতি বর্গ ইঞ্চিতে মোট কতগুলো পিক্সেল থাকবে?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">৭২টি</button>
+        <button type="button" class="pred-btn" data-ok="0">১৪৪টি</button>
+        <button type="button" class="pred-btn" data-ok="1">৫,১৮৪টি (৭২ × ৭২)</button>
+        <button type="button" class="pred-btn" data-ok="0">১৬,৯০০টি</button>
+      </div>
+      <div class="pred-res" id="predRes3"></div>
+    </div>
+
+    <p><strong>কালার মোড ও ব্যাকগ্রাউন্ড:</strong> মনিটর, টিভি ও ইলেকট্রনিক স্ক্রিনে ছবি দেখার জন্য ব্যবহৃত হয় <strong>RGB (Red, Green, Blue)</strong> মোড; আর ছাপার কাজে <strong>CMYK</strong>। নতুন ফাইলের Background Contents-এর ৩ অপশন: White, Background Color ও <strong>Transparent</strong> (রঙবিহীন চেকবিশিষ্ট স্বচ্ছ ক্যানভাস)। <strong>লেয়ার (Layer)</strong> হলো স্বচ্ছ ক্যানভাসের স্তর—তালা চিহ্নযুক্ত লক করা <code>Background</code> লেয়ারে ডাবলক্লিক করলে বা <code>Background Eraser Tool</code> চালালে সেটি <code>Layer 0</code>-এ পরিণত হয়ে মুভ করা যায়!</p>
+  </section>
+
+  <section>
+    <h2>🎨 ফটোশপ পিক্সেল, RGB মিক্সার ও লেয়ার স্টুডিও</h2>
+    <p>রেজল্যুশন স্লাইডার ও RGB রঙ স্লাইডার নাড়াও, লক করা Background লেয়ার আনলক করো এবং ৫ ধরনের গ্রেডিয়েন্ট পরীক্ষা করে ৩টি মিশন পূরণ করো!</p>
+
+    <div id="missionBox"></div>
+
+    <div class="lab-stage">
+      <svg id="psSvg" viewBox="0 0 680 220" style="width:100%;height:auto;display:block">
+        <defs>
+          <linearGradient id="gLin" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#f97316"/>
+          </linearGradient>
+          <radialGradient id="gRad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#ea580c"/>
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="680" height="220" rx="16" fill="#0f172a"/>
+        <!-- Left: RGB + Gradient Preview Canvas -->
+        <rect id="psCanvas" x="24" y="22" width="290" height="176" rx="12" fill="rgb(234,88,12)" stroke="#fed7aa" stroke-width="2"/>
+        <text id="rgbTxt" x="169" y="96" fill="#fff" font-size="16" font-weight="700" text-anchor="middle" font-family="Fredoka, sans-serif">RGB(234, 88, 12)</text>
+        <text id="ppiTxt" x="169" y="128" fill="#fef08a" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">72 ppi → 72×72 = 5,184 পিক্সেল/বর্গ ইঞ্চি</text>
+        <text id="gradLbl" x="169" y="160" fill="#fff" font-size="12.5" text-anchor="middle" font-family="Hind Siliguri, sans-serif">মোড: সলিড RGB কালার</text>
+
+        <!-- Right: Layer Palette -->
+        <rect x="336" y="22" width="320" height="176" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="1.8"/>
+        <text x="496" y="46" fill="#fed7aa" font-size="14" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">🗂️ Layers প্যালেট (স্তরসমূহ)</text>
+
+        <rect x="356" y="60" width="280" height="36" rx="8" fill="#334155" stroke="#38bdf8"/>
+        <text x="372" y="83" fill="#e0f2fe" font-size="13" font-weight="700" font-family="Hind Siliguri, sans-serif">👁️ Layer 1 (ফুলের ছবি · স্বচ্ছ)</text>
+
+        <rect id="bgLayerRect" x="356" y="106" width="280" height="36" rx="8" fill="#475569" stroke="#f87171"/>
+        <text id="bgLayerTxt" x="372" y="129" fill="#fecaca" font-size="13" font-weight="700" font-family="Hind Siliguri, sans-serif">🔒 Background (লক করা — মুভ হবে না)</text>
+
+        <text id="layerTip" x="496" y="176" fill="#fde047" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Hind Siliguri, sans-serif">নিচে “Background → Layer 0” চাপো আনলক করতে!</text>
+      </svg>
+    </div>
+
+    <div class="ps-grid">
+      <div class="ps-panel">
+        <div style="font:700 14px 'Hind Siliguri',sans-serif;color:#7c2d12">🌈 RGB রঙ মিক্সার (মনিটর মোড)</div>
+        <label style="font-size:12.5px">Red (R): <input id="rSl" type="range" min="0" max="255" value="234" style="width:100%"></label>
+        <label style="font-size:12.5px">Green (G): <input id="gSl" type="range" min="0" max="255" value="88" style="width:100%"></label>
+        <label style="font-size:12.5px">Blue (B): <input id="bSl" type="range" min="0" max="255" value="12" style="width:100%"></label>
+      </div>
+      <div class="ps-panel">
+        <div style="font:700 14px 'Hind Siliguri',sans-serif;color:#7c2d12">📏 রেজল্যুশন ও গ্রেডিয়েন্ট টুল</div>
+        <div style="margin:6px 0">
+          <button type="button" class="ps-btn on" id="btnPpi72">৭২ ppi (৫,১৮৪)</button>
+          <button type="button" class="ps-btn" id="btnPpi130">১৩০ ppi (১৬,৯০০)</button>
+        </div>
+        <div>
+          <button type="button" class="ps-btn" id="btnGradLin">লিনিয়ার গ্রেডিয়েন্ট</button>
+          <button type="button" class="ps-btn" id="btnGradRad">রেডিয়াল গ্রেডিয়েন্ট</button>
+          <button type="button" class="ps-btn" id="btnUnlock">🔓 Background → Layer 0</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧩 মিনি-গেম: ফটোশপ টুল ও পরিভাষা মেলাও</h2>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ফটোশপ গোপন শর্টকাট ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ফটোশপের ৫ প্রকার গ্রেডিয়েন্ট: <strong>Linear, Radial, Angle, Reflected, Diamond</strong>। <strong>Caps Lock</strong> চাপলে ইরেজার টুল সূক্ষ্ম কাজের জন্য <code>+</code> (যোগ চিহ্ন) হয়ে যায়! আর <strong>Brightness/Contrast</strong> ডায়ালগে <strong>Alt</strong> চেপে রাখলে <code>Cancel</code> বাটন <code>Reset</code>-এ পরিণত হয়!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🔍 ‘পিক্সেলেটেড (Pixelated)’ বা ছবি ফেটে যাওয়া কী? (চাপো)</div>
+        <div class="flip-a">ফটোশপে কোনো ছবি খুব বেশি বড় (জুম) করলে ছবির ক্ষুদ্র বর্গাকার পিক্সেলগুলো আলাদাভাবে চোখে পড়ে—এ অবস্থাকেই বলে <strong>পিক্সেলেটেড হয়ে যাওয়া</strong> বা ছবি ফেটে যাওয়া!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">☀️ ছবির উজ্জ্বলতা ও কনট্রাস্ট কোথা থেকে সমন্বয় করা হয়? (চাপো)</div>
+        <div class="flip-a"><strong>Image → Adjustments → Brightness/Contrast</strong> কমান্ডে গিয়ে স্লাইডার ডানে-বাঁয়ে সরিয়ে উজ্জ্বলতা ও কনট্রাস্ট বাড়ানো বা কমানো যায়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">✂️ ক্রপ (Crop) টুল দিয়ে ছাঁটাই শেষ করতে কোন বোতাম চাপতে হয়? (চাপো)</div>
+        <div class="flip-a">ক্রপ সিলেকশন ঠিক করে কীবোর্ডের <strong>Enter</strong> বোতামে চাপ দিলেই ছবিটির ছাঁটাই সম্পন্ন হয়!</div>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="coach-av">💡</div>
+      <div class="coach-txt">
+        <strong>নাম না দিলে কী দেখায়?</strong> ফটোশপে নতুন ফাইলের নাম না দিলে টাইটেল বারে ডিফল্ট নাম হিসেবে দেখায় <code>Untitled-1 @ 100% (RGB/8)</code>!
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ পিক্সেল গণনা ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — 8-bit RGB (16.7 মিলিয়ন রঙ!) ও রাস্টার গ্রাফিক্স</summary>
+      <div class="bridge-body">
+        <p>ফটোশপের টাইটেল বারে লেখা <code>RGB/8</code>-এর মানে হলো Red, Green ও Blue প্রতিটি চ্যানেলে ৮ বিট করে (০ থেকে ২৫৫ = ২৫৬টি ধাপ) রঙ আছে! অর্থাৎ <code>256 × 256 × 256 = 1,67,77,216</code>—প্রায় ১ কোটি ৬৭ লক্ষ আলাদা রঙ তৈরি করা সম্ভব!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#166534">🗣️ ফাইনম্যান টিচ-ব্যাক</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">পিক্সেল ও রেজল্যুশন কী, এবং ফটোশপে লক করা Background লেয়ারকে কেন Layer 0 বানাতে হয়? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="btn" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#166534"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'পাঠ ৩: অ্যাডোবি ফটোশপ, পিক্সেল, RGB ও লেয়ার ল্যাব',
+  tag: 'অধ্যায় ৫ · পাঠ ৩',
+  color: '#ea580c',
+  maxStars: 5,
+  next: { href: 'lesson-04-illustrator-vector.html', label: 'পাঠ ৪: অ্যাডোবি ইলাস্ট্রেটর ও ভেক্টর →' }
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes3').textContent = ok
+      ? '🎯 একদম ঠিক! প্রতি ইঞ্চি আড়াআড়ি ৭২ ও উল্লম্ব ৭২ পিক্সেল, তাই ৭২ × ৭২ = ৫,১৮৪টি পিক্সেল!'
+      : '💡 সঠিক উত্তর ৫,১৮৪টি (৭২ × ৭২)! আর ১৩০ ppi হলে ১৩০ × ১৩০ = ১৬,৯০০টি পিক্সেল হয়।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+const mApi = L.mission(document.getElementById('missionBox'), [
+  { id: 'r1', text: 'RGB স্লাইডার বদলে নতুন ক্যানভাস রঙ তৈরি করো' },
+  { id: 'r2', text: '১৩০ ppi ও লিনিয়ার/রেডিয়াল গ্রেডিয়েন্ট পরীক্ষা করো' },
+  { id: 'r3', text: 'লক করা Background লেয়ারকে Layer 0-এ আনলক করো' }
+], 'l3-mission', 'ফটোশপ পিক্সেল, RGB ও লেয়ার ল্যাব জয় করেছ!');
+
+const rSl = document.getElementById('rSl'), gSl = document.getElementById('gSl'), bSl = document.getElementById('bSl');
+function updateRgb() {
+  const r = rSl.value, g = gSl.value, b = bSl.value;
+  document.getElementById('psCanvas').setAttribute('fill', `rgb(${r},${g},${b})`);
+  document.getElementById('rgbTxt').textContent = `RGB(${r}, ${g}, ${b})`;
+  document.getElementById('gradLbl').textContent = 'মোড: সলিড RGB কালার';
+  mApi.done('r1');
+}
+[rSl, gSl, bSl].forEach(s => s.addEventListener('input', updateRgb));
+
+let did130 = false, didGrad = false;
+document.getElementById('btnPpi72').addEventListener('click', () => {
+  document.getElementById('btnPpi72').classList.add('on');
+  document.getElementById('btnPpi130').classList.remove('on');
+  document.getElementById('ppiTxt').textContent = '72 ppi → 72×72 = 5,184 পিক্সেল/বর্গ ইঞ্চি';
+  L.pop();
+});
+document.getElementById('btnPpi130').addEventListener('click', () => {
+  did130 = true;
+  document.getElementById('btnPpi130').classList.add('on');
+  document.getElementById('btnPpi72').classList.remove('on');
+  document.getElementById('ppiTxt').textContent = '130 ppi → 130×130 = 16,900 পিক্সেল/বর্গ ইঞ্চি';
+  L.pop();
+  if (did130 && didGrad) mApi.done('r2');
+});
+document.getElementById('btnGradLin').addEventListener('click', () => {
+  didGrad = true;
+  document.getElementById('psCanvas').setAttribute('fill', 'url(#gLin)');
+  document.getElementById('gradLbl').textContent = 'গ্রেডিয়েন্ট: Linear Blend (এক প্রান্ত থেকে অন্য প্রান্তে)';
+  L.pop();
+  if (did130 && didGrad) mApi.done('r2');
+});
+document.getElementById('btnGradRad').addEventListener('click', () => {
+  didGrad = true;
+  document.getElementById('psCanvas').setAttribute('fill', 'url(#gRad)');
+  document.getElementById('gradLbl').textContent = 'গ্রেডিয়েন্ট: Radial Blend (কেন্দ্র থেকে চারদিকে)';
+  L.pop();
+  if (did130 && didGrad) mApi.done('r2');
+});
+document.getElementById('btnUnlock').addEventListener('click', e => {
+  e.currentTarget.classList.add('on');
+  document.getElementById('bgLayerRect').setAttribute('stroke', '#34d399');
+  document.getElementById('bgLayerTxt').textContent = '🔓 Layer 0 (আনলকড — মুভ টুলে সরানো যাবে!)';
+  document.getElementById('bgLayerTxt').setAttribute('fill', '#a7f3d0');
+  document.getElementById('layerTip').textContent = '✅ Background ডাবলক্লিক বা Background Eraser দিয়ে Layer 0 হয়েছে!';
+  L.good(); mApi.done('r3');
+});
+
+L.match(document.getElementById('matchBox'), [
+  ['পিক্সেল (Pixel)', 'ফটোশপ ইমেজ বা ছবির বর্গাকার ক্ষুদ্রতম একক'],
+  ['RGB কালার মোড', 'মনিটর ও টিভির জন্য Red, Green ও Blue রঙের সমন্বয়'],
+  ['Transparent ব্যাকগ্রাউন্ড', 'রঙবিহীন চেকবিশিষ্ট স্বচ্ছ ক্যানভাস'],
+  ['Caps Lock + Eraser', 'সূক্ষ্ম অংশ মোছার জন্য ইরেজার টুলকে যোগ চিহ্ন (+) করা'],
+  ['Alt + Cancel বাটন', 'Adjustments ডায়ালগে Cancel বাটনকে Reset-এ পরিণত করা']
+], 'l3-match', 'ফটোশপের সব কৌশল নিখুঁতভাবে মিলিয়েছ!');
+
+L.solve(document.getElementById('solveBox'), [
+  { q: 'কোনো ছবির রেজল্যুশন ৭২ পিক্সেল/ইঞ্চি হলে প্রতি বর্গ ইঞ্চিতে মোট কতগুলো পিক্সেল থাকে?', ans: 5184, unit: 'টি পিক্সেল', hint: '৭২ × ৭২!' },
+  { q: 'রেজল্যুশন ১৩০ পিক্সেল/ইঞ্চি হলে প্রতি বর্গ ইঞ্চিতে মোট কতগুলো পিক্সেল থাকে?', ans: 16900, unit: 'টি পিক্সেল', hint: '১৩০ × ১৩০!' },
+  { q: 'ফটোশপের অপশন বারে মোট কত প্রকার গ্রেডিয়েন্ট (Gradient) আইকন থাকে?', ans: 5, unit: 'প্রকার', hint: 'Linear, Radial, Angle, Reflected, Diamond!' }
+], 'solve', 'পিক্সেল ও ফটোশপ গণনা ১০০% নির্ভুল!');
+
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'কম্পিউটার, টেলিভিশন ও ইলেকট্রনিক মিডিয়ার মনিটরে ছবি প্রদর্শনের জন্য কোন কালার মোড ব্যবহৃত হয়?',
+    ['RGB (Red, Green, Blue)', 'CMYK', 'Grayscale', 'Bitmap'],
+    'ইলেকট্রনিক মনিটর ও স্ক্রিনের জন্য RGB (Red, Green, Blue) কালার মোড ব্যবহৃত হয়।',
+    'লাল, সবুজ ও নীল—এই ৩ রঙের আদ্যক্ষর!'
+  ],
+  [
+    'ফটোশপে ছবিকে খুব বেশি বড় করলে পিক্সেলগুলো আলাদাভাবে চোখে পড়াকে কী বলে?',
+    ['পিক্সেলেটেড (Pixelated) হয়ে যাওয়া', 'অ্যানিমেটেড হওয়া', 'ডিফ্র্যাগমেন্ট হওয়া', 'আউটলাইন হওয়া'],
+    'ছবি অতিরিক্ত জুম করলে বর্গাকার পিক্সেল চোখে পড়ে, যাকে পিক্সেলেটেড হয়ে যাওয়া বা ছবি ফেটে যাওয়া বলে।',
+    'Pixel শব্দটি থেকেই নামটি এসেছে!'
+  ],
+  [
+    'লক করা Background লেয়ারকে আনলক করে Layer 0-এ রূপান্তর করার সঠিক উপায় কোনটি?',
+    ['Background লেয়ারে ডাবলক্লিক করে OK করা বা Background Eraser চালানো', 'কম্পিউটার বন্ধ করা', 'সাধারণ Eraser দিয়ে মোছা', 'শুধু জুম করা'],
+    'লেয়ার প্যালেটে Background-এর ওপর ডাবলক্লিক করলে বা Background Eraser টুল ব্যবহার করলে এটি Layer 0 হয়ে যায়।',
+    'পৃষ্ঠা ৮২-এর লেয়ার উদাহরণ মনে করো!'
+  ],
+  [
+    'ফটোশপে ছবির উজ্জ্বলতা ও কনট্রাস্ট (Brightness/Contrast) কোন মেনু থেকে সমন্বয় করতে হয়?',
+    ['Image → Adjustments', 'File → Print', 'View → Ruler', 'Type → Font'],
+    'Image মেনুর Adjustments সাব-মেনু থেকে Brightness/Contrast ডায়ালগ বক্স পাওয়া যায়।',
+    'ছবি (Image) সমন্বয় (Adjustments)!'
+  ]
+], 'quiz', 'পাঠ ৩ ফটোশপ শিল্পী!');
+
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    document.getElementById('teachMsg').textContent = 'আরেকটু বিস্তারিত লেখো—পিক্সেল/রেজল্যুশন ও Layer 0 আনলক দুটোই বলো!';
+    L.shake(document.getElementById('teachTxt'));
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🌟 অসাধারণ! ফটোশপের রাস্টার গ্রাফিক্স, RGB ও লেয়ারের মূল ভিত্তি তোমার আয়ত্তে!';
+  L.win('l3-teach', 'পাঠ ৩ ফাইনম্যান টিচ-ব্যাক সম্পন্ন!');
+});
+</script>
+</body>
+</html>
