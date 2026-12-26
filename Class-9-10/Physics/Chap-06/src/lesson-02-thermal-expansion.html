@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: তাপীয় প্রসারণ (α, β = 2α, γ = 3α) ও শীতের তার পরীক্ষা — পদার্থবিজ্ঞান অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7f1d1d; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fca5a5; background: #fff; color: #991b1b;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fee2e2; color: #7f1d1d; border-color: #dc2626; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #fee2e2; color: #b91c1c; border-color: #dc2626; }
+
+  .sl-box { background: #fff; border: 1.5px solid #fecaca; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #991b1b; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #dc2626; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fca5a5; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b91c1c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecaca; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🚂</div>
+      <div class="coach-txt">
+        <b>গ্রীষ্মকালে দুটি খুঁটির মাঝে টানটান করে তামার বৈদ্যুতিক তার লাগালে শীতকালে তারটি ছিঁড়ে যেতে পারে কেন?</b> কারণ তাপ কমলে ধাতু <b>সংকুচিত</b> হয়, আর তাপ বাড়লে <b>প্রসারিত</b> হয়! একই কারণে রেললাইনের সংযোগস্থলে সামান্য ফাঁকা রাখা হয় (নমুনা ১)!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>সৃজনশীল ১: গ্রীষ্মকালে (<span class="m">30°C</span>) দুটি খুঁটির দূরত্ব <span class="m">30 m</span> এবং তামার তারের দৈর্ঘ্য <span class="m">30.001 m</span> (মাত্র <span class="m">1 mm</span> ঢিলা)। শীতকালে তাপমাত্রা <span class="m">4°C</span> হলে তারটি প্রায় <span class="m">13 mm (0.013 m)</span> সংকুচিত হতে চাইবে। তারটি কি টিকে থাকবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">হ্যাঁ, 1 mm ঢিলা থাকায় কিছুই হবে না</button>
+        <button class="pred-btn" data-ok="1">না! চূড়ান্ত দৈর্ঘ্য 29.988 m &lt; 30 m হতে চাইবে ⇒ প্রচণ্ড টানে তারটি ছিঁড়ে যাবে!</button>
+        <button class="pred-btn" data-ok="0">শীতকালে তার আরও লম্বা হয়ে ঝুলে পড়বে</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Thermal Expansion & Winter Copper Wire Simulator -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ধাতব তারের তাপীয় প্রসারণ ও শীতকাল পরীক্ষা (সৃজনশীল ১)</h2>
+    <div id="mission2"></div>
+
+    <div class="sbar" id="metBar">
+      <button class="sbtn on" data-m="cu">🟠 তামা (α = 16.7 × 10⁻⁶ K⁻¹ · সৃজনশীল ১)</button>
+      <button class="sbtn" data-m="fe">⚙️ লোহা (α = 11.6 × 10⁻⁶ K⁻¹)</button>
+      <button class="sbtn" data-m="al">🪙 অ্যালুমিনিয়াম (α = 23.8 × 10⁻⁶ K⁻¹)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>বায়ুর তাপমাত্রা T বদলাও (0°C শীতকাল থেকে 50°C গ্রীষ্মকাল):</span><b id="exRead">T = 30°C (সংযোগের দিন · দৈর্ঘ্য 30.0010 m)</b></label>
+      <input id="exSl" type="range" min="0" max="50" step="2" value="30">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="exSvg" viewBox="0 0 640 270" width="100%" aria-label="তাপীয় প্রসারণ ও শীতকাল বৈদ্যুতিক তার ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fef2f2"/>
+        <g id="exLayer"></g>
+        <g id="exFx"></g>
+      </svg>
+    </div>
+
+    <p id="exNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Proof of β=2α & γ=3α, Liquid/Gas Expansion -->
+  <section>
+    <h2>📐 কঠিন, তরল ও গ্যাসের তাপীয় প্রসারণ (পৃ. ১৬৭–১৭৫)</h2>
+    <div class="card">
+      <p>• <b>দৈর্ঘ্য, ক্ষেত্রফল ও আয়তন প্রসারণ সহগ:</b> <b><span class="m">α = Δlen / (len₁ ΔT)</span></b> · <b><span class="m">β = ΔA / (A₁ ΔT)</span></b> · <b><span class="m">γ = ΔV / (V₁ ΔT)</span></b> (সবার একক <b><span class="m">K⁻¹</span></b> বা <span class="m">°C⁻¹</span>)।</p>
+      <p>• <b>তিন সহগের সম্পর্ক (পৃ. ১৬৯):</b> <span class="m">α</span> অতি ক্ষুদ্র হওয়ায় <span class="m">α²</span> বাদ দিলে: <b><span class="m">β = 2α</span></b> এবং <b><span class="m">γ = 3α</span></b>! (সৃজনশীল ১গ: তামার <span class="m">γ = 3 × 16.7×10⁻⁶ = <b>5.01 × 10⁻⁵ K⁻¹</b></span>)।</p>
+      <p>• <b>তরলের প্রকৃত ও আপাত প্রসারণ (চিত্র ৬.০৬, পৃ. ১৭২):</b> তরল গরম করলে পাত্রও প্রসারিত হয়; তাই <b>প্রকৃত প্রসারণ = আপাত প্রসারণ + পাত্রের প্রসারণ</b> (<span class="m">V_r = V_a + V_g</span>)।</p>
+      <p>• <b>প্রসারণের তুলনা (পৃ. ১৭৫):</b> সমান তাপে <b>গ্যাস &gt;&gt; তরল &gt; কঠিন</b> প্রসারিত হয়! জ্বর মাপার থার্মোমিটারে পারদ যেন নেমে না যায় সেজন্য নলের গোড়ায় <b>সূক্ষ্ম বক্রতা (kink)</b> থাকে (চিত্র ৬.০৫)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>প্রসারণ সহগ ও তরলের ছন্দ:</b><br>
+      <i>"দৈর্ঘ্যে <b><span class="m">α</span></b>, ক্ষেত্রফলে <b><span class="m">β = 2α</span></b>, আয়তনে <b><span class="m">γ = 3α</span></b> সোজা,<br>
+      <b>প্রকৃত প্রসারণ = আপাত + পাত্রের প্রসারণ</b> — তরলের মূল মজা!<br>
+      <b>রেললাইনে ফাঁকা</b> রাখি গরমে না বাঁকে, আর <b>গ্রীষ্মে তার ঢিলা</b> রাখি শীতে না ছিঁড়ে থাকে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২ঘ (পৃ. ১৮৫)</div>
+        <div class="f-q">দুটি ৬ মিটার দণ্ডের α₁ = 17×10⁻⁶ ও α₂ = 18.75×10⁻⁶ — এরা কি একই ধাতু?</div>
+        <div class="f-a"><b>না!</b> প্রতিটি বিশুদ্ধ ধাতুর দৈর্ঘ্য প্রসারণ সহগ (<span class="m">α</span>) নির্দিষ্ট। যেহেতু <span class="m">α₁ ≠ α₂</span>, তাই দণ্ড দুটি ভিন্ন উপাদানের তৈরি!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · চিত্র ৬.০৬ (পৃ. ১৭২)</div>
+        <div class="f-q">কাচের ফ্লাস্কে তরল গরম শুরু করলে প্রথমে তরলের স্তর A থেকে একটু নিচে B-তে নামে কেন?</div>
+        <div class="f-a">কারণ আগুন আগে কাচের পাত্রকে গরম করে, ফলে <b>পাত্র আগে প্রসারিত</b> হয়ে আয়তন বেড়ে যায় এবং তরল একটু নিচে (<span class="m">B</span>) নামে—এরপর তরল গরম হয়ে উপরে (<span class="m">C</span>) উঠে যায়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ১৬৯</div>
+        <div class="f-q">10 m তামার রড 20°C থেকে 120°C-এ 10.0167 m হলে α কত?</div>
+        <div class="f-a"><span class="m">α = 0.0167 / (10 × 100) = <b>16.7 × 10⁻⁶ K⁻¹</b></span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: প্রসারণ সূত্র ও বাস্তব প্রয়োগ মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">তাপীয় প্রসারণের ৫টি মূল সূত্র ও বাস্তব ঘটনার সঠিক জোড়া মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (সৃজনশীল ১গ, ২ঘ ও উদাহরণ পৃ. ১৬৯)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ১ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: দ্বি-ধাতব পাত (Bimetallic Strip) ও পানির ব্যতিক্রমী প্রসারণ (4°C)!</summary>
+      <div class="bridge-body">
+        <p>ইস্ত্রি ও ফায়ার অ্যালার্মে ভিন্ন <span class="m">α</span>-যুক্ত দুটি ধাতব পাত (যেমন পিতল ও লোহা) জোড়া লাগানো থাকে—গরম হলে একদিকে বেঁকে গিয়ে সুইচ বন্ধ করে দেয়! আর <b>পানি 4°C-এ সবচেয়ে ঘন</b>; <span class="m">4°C</span> থেকে <span class="m">0°C</span>-এ ঠান্ডা হলে পানি সংকুচিত না হয়ে প্রসারিত হয় বলেই শীতপ্রধান দেশে বরফের নিচে মাছ বেঁচে থাকে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সৃজনশীল ১(ঘ): <span class="m">30°C</span>-এ দুটি খুঁটির দূরত্ব <span class="m">30 m</span> এবং তামার তারের দৈর্ঘ্য <span class="m">30.001 m</span> (<span class="m">α = 16.7×10⁻⁶ K⁻¹</span>)। শীতকালে তাপমাত্রা <span class="m">4°C</span> হলে তারটি কীভাবে ছিঁড়ে যাবে তা ধাপে ধাপে বন্ধুকে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: তাপমাত্রা কমেছে ΔT = 30 − 4 = 26 K। ফলে তারের সংকোচন Δlen = 30.001 × 16.7×10⁻⁶ × 26 ≈ 0.013 m। চূড়ান্ত দৈর্ঘ্য = 30.001 − 0.013 = 29.988 m যা খুঁটির দূরত্ব 30 m-এর চেয়ে কম, তাই তারটি ছিঁড়ে যাবে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'তাপীয় প্রসারণ (α, β = 2α, γ = 3α) ও শীতের তার পরীক্ষা',
+  tag: 'পদার্থবিজ্ঞান ৬ · পাঠ ২',
+  color: '#dc2626',
+  maxStars: 5,
+  next: 'lesson-03-specific-heat-calorimetry.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg2');
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>অসাধারণ!</b> ঢিলা ছিল মাত্র <span class="m">0.001 m</span>, অথচ <span class="m">26 K</span> ঠান্ডায় সংকুচিত হবে <span class="m">0.013 m</span> ⇒ দৈর্ঘ্য <span class="m">29.988 m &lt; 30 m</span> ⇒ <b>তারটি ছিঁড়ে যাবে!</b>';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>হিসাবটা দেখো:</b> <span class="m">30.001 − 0.013 = 29.988 m</span> — খুঁটি দুটির দূরত্ব <span class="m">30 m</span>-এর চেয়ে ছোটো হয়ে যাওয়ায় তারটি টানে ছিঁড়ে যাবে!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission2'), [
+  { id: 'win', text: 'তাপমাত্রা স্লাইডার 4°C-এ নামিয়ে তামার তার ছিঁড়ে যাওয়ার সতর্কতা দেখো!' },
+  { id: 'sum', text: 'তাপমাত্রা 46–50°C-এ বাড়িয়ে তারটি প্রসারিত হয়ে নিচে ঝুলে পড়তে দেখো' },
+  { id: 'al',  text: '“অ্যালুমিনিয়াম” ধাতু বেছে নিয়ে দেখো α বেশি হওয়ায় এটি আরও বেশি সংকুচিত/প্রসারিত হয়' }
+], 'l2-mission', 'তাপীয় প্রসারণ ও শীতকাল তার ল্যাব জয় করেছ!');
+
+const exLayer = document.getElementById('exLayer');
+const exNote = document.getElementById('exNote');
+
+const METALS = {
+  cu: { name: 'তামা',         alpha: 16.7e-6, col: '#ea580c' },
+  fe: { name: 'লোহা',         alpha: 11.6e-6, col: '#475569' },
+  al: { name: 'অ্যালুমিনিয়াম', alpha: 23.8e-6, col: '#0284c7' }
+};
+let metKey = 'cu';
+let curT = 30;
+
+function renderEx() {
+  exLayer.innerHTML = '';
+  const mt = METALS[metKey];
+  const l0 = 30.001; // at 30°C (CQ #1)
+  const dT = curT - 30;
+  const dLen = l0 * mt.alpha * dT;
+  const curLen = l0 + dLen;
+  const snapped = curLen < 30.0;
+
+  document.getElementById('exRead').textContent = `T = ${curT}°C · দৈর্ঘ্য = ${curLen.toFixed(4)} m ${snapped ? '(⚠️ ছিঁড়ে যাবে!)' : '(✅ নিরাপদ)'}`;
+
+  // Two electric poles at x=90 and x=550 (distance = 30 m)
+  exLayer.appendChild(el('rect', { x: 76, y: 54, width: 22, height: 148, rx: 4, fill: '#475569' }));
+  exLayer.appendChild(el('rect', { x: 542, y: 54, width: 22, height: 148, rx: 4, fill: '#475569' }));
+  exLayer.appendChild(el('line', { x1: 42, y1: 202, x2: 598, y2: 202, stroke: '#16a34a', 'stroke-width': 4 }));
+  exLayer.appendChild(el('text', { x: 320, y: 44, 'text-anchor': 'middle', fill: '#334155', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    `দুটি খুঁটির দূরত্ব = 30.000 m (${mt.name} · α = ${(mt.alpha * 1e6).toFixed(1)}×10⁻⁶ K⁻¹)`));
+
+  // Wire path
+  if (snapped) {
+    // Snapped wire in middle!
+    exLayer.appendChild(el('path', { d: 'M 98 76 Q 190 96 294 114', fill: 'none', stroke: '#dc2626', 'stroke-width': 4.5 }));
+    exLayer.appendChild(el('path', { d: 'M 542 76 Q 450 96 346 114', fill: 'none', stroke: '#dc2626', 'stroke-width': 4.5 }));
+    exLayer.appendChild(el('text', { x: 320, y: 118, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 22, 'font-weight': 700 }, '💥 ছিঁড়ে গেছে!'));
+  } else {
+    // Sag increases visually with extra length above 30 m
+    const extraMm = (curLen - 30.0) * 1000; // in mm
+    const sag = Math.min(82, 8 + extraMm * 3.8);
+    exLayer.appendChild(el('path', {
+      d: `M 98 76 Q 320 ${(76 + sag).toFixed(1)} 542 76`,
+      fill: 'none', stroke: mt.col, 'stroke-width': 4.5
+    }));
+  }
+
+  // Bottom readout card
+  exLayer.appendChild(el('rect', { x: 42, y: 212, width: 556, height: 48, rx: 12, fill: '#fff', stroke: snapped ? '#dc2626' : '#16a34a', 'stroke-width': 2 }));
+  exLayer.appendChild(el('text', { x: 320, y: 241, 'text-anchor': 'middle', fill: snapped ? '#b91c1c' : '#15803d', 'font-size': 14, 'font-weight': 700 },
+    `ΔT = ${dT >= 0 ? '+' : ''}${dT} K  ·  Δlen = ${dLen >= 0 ? '+' : ''}${(dLen * 1000).toFixed(2)} mm  ·  দৈর্ঘ্য = ${curLen.toFixed(4)} m  (${snapped ? '⚠️ < 30 m' : '✅ ≥ 30 m'})`));
+
+  exNote.innerHTML = snapped
+    ? `💥 <b>শীতের সংকোচন:</b> <span class="m">${curT}°C</span>-এ তারটির দৈর্ঘ্য <span class="m">${curLen.toFixed(4)} m &lt; 30 m</span> হতে চায়—তাই প্রচণ্ড টানে ছিঁড়ে যাবে!`
+    : `📏 <b>নিরাপদ অবস্থা:</b> <span class="m">${curT}°C</span>-এ তারের দৈর্ঘ্য <span class="m">${curLen.toFixed(4)} m</span> (আয়তন প্রসারণ সহগ <span class="m">γ = 3α = <b>${(3 * mt.alpha * 1e6).toFixed(1)}×10⁻⁶ K⁻¹</b></span>)!`;
+}
+
+document.querySelectorAll('#metBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#metBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    metKey = b.dataset.m;
+    if (metKey === 'al') mCtrl.done('al');
+    L.pop();
+    renderEx();
+  });
+});
+
+document.getElementById('exSl').addEventListener('input', (e) => {
+  curT = Number(e.target.value);
+  if (curT <= 4) mCtrl.done('win');
+  if (curT >= 46) mCtrl.done('sum');
+  renderEx();
+});
+
+renderEx();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['ক্ষেত্রফল ও আয়তন প্রসারণ সহগের সম্পর্ক', 'β = 2α এবং γ = 3α'],
+  ['রেললাইনে দুটি রেলের মাঝে ফাঁকা রাখা (নমুনা ১)', 'তাপীয় প্রসারণে লাইনের বিকৃতি এড়াতে'],
+  ['তরলের প্রকৃত প্রসারণ', 'আপাত প্রসারণ + পাত্রের প্রসারণ'],
+  ['জ্বরের থার্মোমিটারের নলের গোড়ায় সূক্ষ্ম বক্রতা', 'পারদ যেন নিজে থেকে নিচে নেমে না যায়'],
+  ['সমান তাপে কঠিন, তরল ও গ্যাসের প্রসারণ', 'গ্যাস >> তরল > কঠিন']
+], 'l2-match', 'তাপীয় প্রসারণের ৫টি মূল ধারণা নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(সৃজনশীল ১গ, পৃ. ১৮৪) তামার দৈর্ঘ্য প্রসারণ সহগ α = 16.7 × 10⁻⁶ K⁻¹ হলে আয়তন প্রসারণ সহগ γ = x × 10⁻⁶ K⁻¹। x-এর মান কত?',
+    ans: 50.1, tol: 0.2,
+    hint: 'γ = 3α = 3 × 16.7 = 50.1 (অর্থাৎ 5.01 × 10⁻⁵ K⁻¹)!'
+  },
+  {
+    q: 'কোনো ধাতুর ক্ষেত্রফল প্রসারণ সহগ β = 24 × 10⁻⁶ K⁻¹ হলে এর দৈর্ঘ্য প্রসারণ সহগ α = x × 10⁻⁶ K⁻¹। x কত?',
+    ans: 12,
+    hint: 'α = β / 2 = 24 / 2 = 12!'
+  },
+  {
+    q: '(সৃজনশীল ২ঘ) 6 m দণ্ডের তাপমাত্রা 50 K বাড়ানোয় দৈর্ঘ্য 0.0051 m বাড়লে α = x × 10⁻⁶ K⁻¹। x কত?',
+    ans: 17, tol: 0.2,
+    hint: 'α = 0.0051 / (6 × 50) = 0.0051 / 300 = 0.000017 = 17 × 10⁻⁶ K⁻¹!'
+  },
+  {
+    q: '(সৃজনশীল ২ঘ) দ্বিতীয় 6 m দণ্ডের তাপমাত্রা 40 K বাড়ানোয় দৈর্ঘ্য 0.0045 m বাড়লে α = x × 10⁻⁶ K⁻¹। x কত?',
+    ans: 18.75, tol: 0.2,
+    hint: 'α = 0.0045 / (6 × 40) = 0.0045 / 240 = 18.75 × 10⁻⁶ K⁻¹!'
+  }
+], 'solve', 'তাপীয় প্রসারণের ৪টি বোর্ড অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ১৮২) রেললাইন নির্মাণের সময় দুটি রেল যেখানে মিলিত হয় সেখানে একটু ফাঁকা রাখা হয় কেন?',
+    ['তাপীয় প্রসারণের কারণে রেললাইনের বিকৃতি পরিহার করার জন্য', 'লোহা সাশ্রয় করার জন্য', 'তাপমাত্রা কমানোর জন্য', 'খটখট শব্দ করার জন্য'],
+    'গ্রীষ্মকালে তাপে ও ঘর্ষণে লোহার পাত প্রসারিত হয়—ফাঁকা জায়গা না রাখলে লাইন বেঁকে দুর্ঘটনা ঘটত!',
+    'গরমে লোহা প্রসারিত হয়ে জায়গা না পেলে কী হবে?'
+  ],
+  [
+    'কঠিন পদার্থের α, β ও γ-এর মধ্যে সঠিক সম্পর্ক কোনটি?',
+    ['6α = 3β = 2γ', 'α = β = γ', 'α = 2β = 3γ', '2α = 3β = 6γ'],
+    'β = 2α এবং γ = 3α ⇒ α : β : γ = 1 : 2 : 3 ⇒ 6α = 3β = 2γ!',
+    'β = 2α এবং γ = 3α বসিয়ে প্রতিটি অপশন যাচাই করো!'
+  ],
+  [
+    'তাপীয় প্রসারণ সহগের (α, β, γ) SI একক কোনটি?',
+    ['K⁻¹', 'm K⁻¹', 'J K⁻¹', 'এককবিহীন'],
+    'α = Δlen / (len₁ ΔT) — দৈর্ঘ্যের একক কাটাকাটি হয়ে নিচে শুধু তাপমাত্রার একক K থাকে ⇒ K⁻¹!',
+    'Δlen/len₁ এককবিহীন, নিচে শুধু ΔT (কেলভিন) থাকে!'
+  ],
+  [
+    'গরম পানিতে সমান আয়তনের পানিভর্তি বেলুন ও বাতাসভর্তি বেলুন ডোবালে কোনটি অনেক বেশি ফুলবে? (পৃ. ১৭৫)',
+    ['বাতাসভর্তি বেলুন (গ্যাসের প্রসারণ অনেক বেশি)', 'পানিভর্তি বেলুন', 'দুটোই সমান', 'কোনোটিই না'],
+    'তাপে গ্যাসের প্রসারণ তরলের তুলনায় বহুগুণ বেশি, তাই বাতাসভর্তি বেলুনটি অনেকখানি ফুলে ওঠে!',
+    'কঠিন, তরল নাকি গ্যাস — তাপে কার প্রসারণ সবচেয়ে বেশি?'
+  ]
+], 'quiz', 'পাঠ ২-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — সংকোচন 0.013 m ও চূড়ান্ত দৈর্ঘ্য 29.988 m দেখাও!';
+    return;
+  }
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! তাপীয় প্রসারণ ও সৃজনশীল ১-এর গাণিতিক যুক্তি পুরোপুরি রপ্ত করেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: আপেক্ষিক তাপ (Q = msΔT), তাপ ধারণক্ষমতা ও ক্যালরিমিতি — পদার্থবিজ্ঞান অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7f1d1d; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fca5a5; background: #fff; color: #991b1b;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fee2e2; color: #7f1d1d; border-color: #dc2626; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #fee2e2; color: #b91c1c; border-color: #dc2626; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #fecaca; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 13.5px 'Hind Siliguri', sans-serif; color: #991b1b; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #dc2626; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fca5a5; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b91c1c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecaca; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🔥</div>
+      <div class="coach-txt">
+        <b>একই চুলায় লোহার কড়াই মুহূর্তেই পুড়ে যাওয়ার মতো গরম হয়, কিন্তু কড়াইয়ের ভেতরের পানি গরম হতে অনেক সময় লাগে কেন?</b> কারণ পানির <b>আপেক্ষিক তাপ (<span class="m">4200 J kg⁻¹ K⁻¹</span>)</b> লোহার (<span class="m">450</span>) চেয়ে প্রায় <b>৯ গুণ বেশি</b>! আর গরম ও ঠান্ডা বস্তু মেশালে কাজ করে <b>ক্যালরিমিতির মূলনীতি: বর্জিত তাপ = গৃহীত তাপ</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>উদাহরণ (পৃ. ১৮১): <span class="m">120°C</span> তাপমাত্রার <span class="m">10 g (0.01 kg)</span> গরম লোহা (<span class="m">s = 450</span>) যদি <span class="m">30°C</span> তাপমাত্রার <span class="m">1 kg</span> পানিতে (<span class="m">s = 4200</span>) ছেড়ে দেওয়া হয়, পানির তাপমাত্রা কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">প্রায় 75°C (দুজনের গড়)</button>
+        <button class="pred-btn" data-ok="1">মাত্র 30.1°C — কারণ পানির ভর ও আপেক্ষিক তাপ দুটোই লোহার চেয়ে বহুগুণ বেশি!</button>
+        <button class="pred-btn" data-ok="0">প্রায় 55°C</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Calorimetry Mixing Beaker Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ক্যালরিমিতি মিশ্রণ বিকার (বর্জিত তাপ = গৃহীত তাপ)</h2>
+    <div id="mission3"></div>
+
+    <div class="sbar">
+      <button class="btn" id="mixBtn" type="button">🔥 মিশিয়ে তাপ সাম্যাবস্থা দেখো!</button>
+      <button class="sbtn on" id="preW" type="button">💧 উদাহরণ ১: 2kg পানি (75°C) + 1kg পানি (20°C)</button>
+      <button class="sbtn" id="preFe" type="button">⚙️ উদাহরণ ২: 0.5kg লোহা (120°C) + 1kg পানি (30°C)</button>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-box">
+        <label><span>গরম বস্তুর ভর m₁ (kg):</span><b id="m1R">2.0 kg</b></label>
+        <input id="m1S" type="range" min="0.5" max="4" step="0.5" value="2">
+      </div>
+      <div class="sl-box">
+        <label><span>গরম তাপমাত্রা T₁ (°C):</span><b id="t1R">75°C</b></label>
+        <input id="t1S" type="range" min="50" max="150" step="5" value="75">
+      </div>
+      <div class="sl-box">
+        <label><span>ঠান্ডা পানির ভর m₂ (kg):</span><b id="m2R">1.0 kg</b></label>
+        <input id="m2S" type="range" min="0.5" max="4" step="0.5" value="1">
+      </div>
+      <div class="sl-box">
+        <label><span>ঠান্ডা তাপমাত্রা T₂ (°C):</span><b id="t2R">20°C</b></label>
+        <input id="t2S" type="range" min="10" max="40" step="5" value="20">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="calSvg" viewBox="0 0 640 270" width="100%" aria-label="ক্যালরিমিতি মিশ্রণ বিকার ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fef2f2"/>
+        <g id="calLayer"></g>
+        <g id="calFx"></g>
+      </svg>
+    </div>
+
+    <p id="calNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 আপেক্ষিক তাপ, তাপ ধারণক্ষমতা ও ক্যালরিমিতি (পৃ. ১৭৮–১৮১)</h2>
+    <div class="card">
+      <p>• <b>আপেক্ষিক তাপ (<span class="m">s</span>):</b> <span class="m">1 kg</span> পদার্থের তাপমাত্রা <span class="m">1 K</span> বাড়াতে প্রয়োজনীয় তাপ: <b><span class="m">s = Q / (m ΔT)</span></b> বা <b><span class="m">Q = m s ΔT</span></b> (একক <b><span class="m">J kg⁻¹ K⁻¹</span></b>)।</p>
+      <p>• <b>তাপ ধারণক্ষমতা (<span class="m">C</span>):</b> কোনো সম্পূর্ণ বস্তুর তাপমাত্রা <span class="m">1 K</span> বাড়াতে প্রয়োজনীয় তাপ: <b><span class="m">C = m s = Q / ΔT</span></b> (একক <b><span class="m">J K⁻¹</span></b>)।</p>
+      <p>• <b>ক্যালরিমিতির মূলনীতি:</b> কোনো তাপ নষ্ট না হলে গরম বস্তুর <b>বর্জিত তাপ = ঠান্ডা বস্তুর গৃহীত তাপ</b> ⇒ <b><span class="m">m₁s₁(T₁ − T) = m₂s₂(T − T₂)</span></b> ⇒ চূড়ান্ত তাপমাত্রা <b><span class="m">T = (m₁s₁T₁ + m₂s₂T₂) / (m₁s₁ + m₂s₂)</span></b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>ক্যালরিমিতি ও আপেক্ষিক তাপ মন্ত্র:</b><br>
+      <i>"<b><span class="m">Q = m s ΔT</span></b> — তাপের হিসাব সবচেয়ে খাঁটি,<br>
+      পানির <span class="m">s = <b>4200</b></span>, লোহার <span class="m"><b>450</b></span> — তাই পানি ঠান্ডা-গরমে ধীরগতি!<br>
+      মিশ্রণে <b>বর্জিত তাপ = গৃহীত তাপ</b> — এক লাইনেই বেরোয় চূড়ান্ত <span class="m">T</span>!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ১৮১</div>
+        <div class="f-q">75°C-এর 2 kg পানি ও 20°C-এর 1 kg পানি মেশালে চূড়ান্ত তাপমাত্রা কত?</div>
+        <div class="f-a">উভয়ই পানি (<span class="m">s</span> কাটাকাটি) ⇒ <span class="m">T = (2×75 + 1×20) / (2 + 1) = 170 / 3 = <b>56.67°C</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২গ (পৃ. ১৮৫)</div>
+        <div class="f-q">6 kg ধাতব দণ্ডে 125,000 J তাপ দেওয়ায় তাপমাত্রা 30°C → 80°C হলো; s কত?</div>
+        <div class="f-a"><span class="m">ΔT = 50 K</span> ⇒ <span class="m">s = 125000 / (6 × 50) = 125000 / 300 = <b>416.67 J kg⁻¹ K⁻¹</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সমুদ্র-তীরের জলবায়ু</div>
+        <div class="f-q">পানির আপেক্ষিক তাপ (4200) এত বেশি হওয়ায় সমুদ্রতীরের আবহাওয়া আরামদায়ক কেন?</div>
+        <div class="f-a">দিনে সূর্যের তাপে সমুদ্র ধীরে গরম হয় (ফলে শীতল সমুদ্রবায়ু বয়ে আসে) এবং রাতে ধীরে ঠান্ডা হয়—তাই তীব্র গরম বা তীব্র শীত হয় না!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: রাশি ও মানের সঠিক জোড়া মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">আপেক্ষিক তাপ, তাপ ধারণক্ষমতা ও ক্যালরিমিতির ৫টি গুরুত্বপূর্ণ জোড়া মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ পৃ. ১৮১ ও সৃজনশীল ২গ)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গাড়ির রেডিয়েটরে কুল্যান্ট হিসেবে পানি কেন সেরা?</summary>
+      <div class="bridge-body">
+        <p>পানির আপেক্ষিক তাপ (<span class="m">4200 J kg⁻¹ K⁻¹</span>) অধিকাংশ তরলের চেয়ে অনেক বেশি—অর্থাৎ নিজের তাপমাত্রা খুব বেশি না বাড়িয়েই ইঞ্জিন থেকে বিপুল পরিমাণ তাপ শোষণ করতে পারে! এজন্য গাড়ির রেডিয়েটর ও পাওয়ার প্ল্যান্ট কুলিংয়ে পানি অপরিহার্য!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p><span class="m">1 kg</span> লোহা (<span class="m">s = 450</span>) আর <span class="m">1 kg</span> পানি (<span class="m">s = 4200</span>)-কে সমান <span class="m">42,000 J</span> তাপ দিলে পানির তাপমাত্রা বাড়ে মাত্র <span class="m">10 K</span>, কিন্তু লোহার তাপমাত্রা বাড়ে প্রায় <span class="m">93.3 K</span>! কেন এমন হয়—নিজের ভাষায় লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: ΔT = Q / (ms)। সমান ভর ও সমান তাপে তাপমাত্রা বৃদ্ধি আপেক্ষিক তাপ s-এর ব্যস্তানুপাতিক। লোহার আপেক্ষিক তাপ পানির তুলনায় ৯ গুণের বেশি কম হওয়ায় লোহার তাপমাত্রা ৯ গুণের বেশি বাড়ে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'আপেক্ষিক তাপ (Q = msΔT), তাপ ধারণক্ষমতা ও ক্যালরিমিতি',
+  tag: 'পদার্থবিজ্ঞান ৬ · পাঠ ৩',
+  color: '#dc2626',
+  maxStars: 5,
+  next: 'lesson-04-latent-heat-phase-pressure.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg3');
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>অসাধারণ!</b> লোহার তাপ ধারণক্ষমতা মাত্র <span class="m">0.01 × 450 = 4.5 J/K</span>, আর পানির <span class="m">1 × 4200 = 4200 J/K</span>! তাই পানির তাপমাত্রা বাড়ে মাত্র <span class="m">0.1°C</span> ⇒ <b>30.1°C</b>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>গড় করলে চলবে না!</b> পানির ভর ১০০ গুণ এবং আপেক্ষিক তাপ ~৯ গুণ বেশি ⇒ পানির তাপমাত্রা সামান্যই বাড়ে (<b>30.1°C</b>)!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission3'), [
+  { id: 'mix', text: '“মিশিয়ে তাপ সাম্যাবস্থা দেখো” বোতামে চাপ দিয়ে তাপ প্রবাহ ও চূড়ান্ত T দেখো' },
+  { id: 'fe',  text: '“উদাহরণ ২: গরম লোহা + পানি” চালিয়ে দেখো লোহার তাপে পানির তাপমাত্রা কতটুকু বাড়ে' },
+  { id: 'sl',  text: 'যেকোনো ভর বা তাপমাত্রা স্লাইডার বদলে বর্জিত ও গৃহীত তাপ সমান (Q₁ = Q₂) যাচাই করো' }
+], 'l3-mission', 'ক্যালরিমিতি মিশ্রণ ল্যাব জয় করেছ!');
+
+const calLayer = document.getElementById('calLayer');
+const calFx = document.getElementById('calFx');
+const calNote = document.getElementById('calNote');
+
+let hotIsIron = false;
+let m1 = 2.0, t1 = 75, m2 = 1.0, t2 = 20;
+let mixed = false;
+
+function renderCal() {
+  calLayer.innerHTML = '';
+  const s1 = hotIsIron ? 450 : 4200;
+  const s2 = 4200;
+  const tEq = (m1 * s1 * t1 + m2 * s2 * t2) / (m1 * s1 + m2 * s2);
+  const qTransfer = m1 * s1 * (t1 - tEq);
+
+  // Left beaker (Hot object/water)
+  calLayer.appendChild(el('rect', { x: 38, y: 52, width: 136, height: 126, rx: 12, fill: '#fff', stroke: '#dc2626', 'stroke-width': 2.2 }));
+  calLayer.appendChild(el('rect', { x: 42, y: 92, width: 128, height: 82, rx: 8, fill: hotIsIron ? '#94a3b8' : '#fca5a5' }));
+  calLayer.appendChild(el('text', { x: 106, y: 40, 'text-anchor': 'middle', fill: '#b91c1c', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    hotIsIron ? `⚙️ গরম লোহা (s=450)` : `🔥 গরম পানি (s=4200)`));
+  calLayer.appendChild(el('text', { x: 106, y: 126, 'text-anchor': 'middle', fill: '#7f1d1d', 'font-size': 16, 'font-weight': 700 }, `${m1.toFixed(1)} kg`));
+  calLayer.appendChild(el('text', { x: 106, y: 152, 'text-anchor': 'middle', fill: '#b91c1c', 'font-size': 15, 'font-weight': 700 }, `T₁ = ${t1}°C`));
+
+  // Middle beaker (Cold water)
+  calLayer.appendChild(el('rect', { x: 204, y: 52, width: 136, height: 126, rx: 12, fill: '#fff', stroke: '#0284c7', 'stroke-width': 2.2 }));
+  calLayer.appendChild(el('rect', { x: 208, y: 92, width: 128, height: 82, rx: 8, fill: '#bae6fd' }));
+  calLayer.appendChild(el('text', { x: 272, y: 40, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, '💧 ঠান্ডা পানি (s=4200)'));
+  calLayer.appendChild(el('text', { x: 272, y: 126, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 16, 'font-weight': 700 }, `${m2.toFixed(1)} kg`));
+  calLayer.appendChild(el('text', { x: 272, y: 152, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 15, 'font-weight': 700 }, `T₂ = ${t2}°C`));
+
+  // Right: Equilibrium Beaker!
+  calLayer.appendChild(el('rect', { x: 382, y: 34, width: 226, height: 158, rx: 16, fill: '#fff', stroke: mixed ? '#16a34a' : '#94a3b8', 'stroke-width': 2.4 }));
+  calLayer.appendChild(el('text', { x: 495, y: 60, 'text-anchor': 'middle', fill: mixed ? '#15803d' : '#475569', 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    mixed ? '✅ তাপীয় সাম্যাবস্থা অর্জিত!' : 'মিশ্রণের পূর্বাভাস'));
+  calLayer.appendChild(el('text', { x: 495, y: 108, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 28, 'font-weight': 700 }, `T = ${tEq.toFixed(2)}°C`));
+  calLayer.appendChild(el('text', { x: 495, y: 142, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12.5, 'font-weight': 700 },
+    `বর্জিত তাপ = গৃহীত তাপ`));
+  calLayer.appendChild(el('text', { x: 495, y: 166, 'text-anchor': 'middle', fill: '#059669', 'font-size': 14.5, 'font-weight': 700 },
+    `= ${(qTransfer / 1000).toFixed(2)} kJ`));
+
+  // Bottom proof bar
+  calLayer.appendChild(el('rect', { x: 38, y: 204, width: 570, height: 48, rx: 12, fill: '#fff', stroke: '#fca5a5', 'stroke-width': 1.8 }));
+  calLayer.appendChild(el('text', { x: 323, y: 233, 'text-anchor': 'middle', fill: '#7f1d1d', 'font-size': 13.5, 'font-weight': 700 },
+    `T = (${m1}×${s1}×${t1} + ${m2}×${s2}×${t2}) / (${m1}×${s1} + ${m2}×${s2}) = ${tEq.toFixed(2)}°C`));
+
+  calNote.innerHTML = `🔥 <b>ক্যালরিমিতি ফল:</b> চূড়ান্ত তাপমাত্রা <b><span class="m">${tEq.toFixed(2)}°C</span></b> · আদান-প্রদানকৃত তাপ <b><span class="m">${(qTransfer/1000).toFixed(2)} kJ</span></b>!`;
+}
+
+function syncCal() {
+  m1 = Number(document.getElementById('m1S').value);
+  t1 = Number(document.getElementById('t1S').value);
+  m2 = Number(document.getElementById('m2S').value);
+  t2 = Number(document.getElementById('t2S').value);
+  document.getElementById('m1R').textContent = `${m1.toFixed(1)} kg`;
+  document.getElementById('t1R').textContent = `${t1}°C`;
+  document.getElementById('m2R').textContent = `${m2.toFixed(1)} kg`;
+  document.getElementById('t2R').textContent = `${t2}°C`;
+  renderCal();
+}
+['m1S', 't1S', 'm2S', 't2S'].forEach(id => document.getElementById(id).addEventListener('input', () => { mCtrl.done('sl'); syncCal(); }));
+
+document.getElementById('mixBtn').addEventListener('click', () => {
+  mixed = true;
+  mCtrl.done('mix');
+  calFx.innerHTML = '';
+  const p = el('circle', { cx: 106, cy: 110, r: 9, fill: '#ea580c', stroke: '#fff', 'stroke-width': 2 });
+  calFx.appendChild(p);
+  M.flyArc(p, { x: 106, y: 110 }, { x: 495, y: 100 }, {
+    duration: 620, arc: -48, trail: calFx, color: '#dc2626',
+    onDone: () => { M.spark(calFx, 495, 100, '#16a34a'); L.good(); renderCal(); }
+  });
+});
+
+document.getElementById('preW').addEventListener('click', () => {
+  hotIsIron = false;
+  document.getElementById('preW').classList.add('on');
+  document.getElementById('preFe').classList.remove('on');
+  document.getElementById('m1S').value = 2; document.getElementById('t1S').value = 75;
+  document.getElementById('m2S').value = 1; document.getElementById('t2S').value = 20;
+  mixed = true; syncCal(); L.pop();
+});
+document.getElementById('preFe').addEventListener('click', () => {
+  hotIsIron = true;
+  document.getElementById('preFe').classList.add('on');
+  document.getElementById('preW').classList.remove('on');
+  document.getElementById('m1S').value = 0.5; document.getElementById('t1S').value = 120;
+  document.getElementById('m2S').value = 1; document.getElementById('t2S').value = 30;
+  mixed = true; mCtrl.done('fe'); syncCal(); L.good();
+});
+
+renderCal();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['আপেক্ষিক তাপ (s) এর SI একক', 'J kg⁻¹ K⁻¹'],
+  ['তাপ ধারণক্ষমতা (C = ms) এর SI একক', 'J K⁻¹'],
+  ['বিশুদ্ধ পানির আপেক্ষিক তাপ', '4200 J kg⁻¹ K⁻¹'],
+  ['লোহার আপেক্ষিক তাপ', '450 J kg⁻¹ K⁻¹'],
+  ['ক্যালরিমিতির মূলনীতি', 'গরম বস্তুর বর্জিত তাপ = ঠান্ডা বস্তুর গৃহীত তাপ']
+], 'l3-match', 'আপেক্ষিক তাপ ও ক্যালরিমিতির ৫টি গুরুত্বপূর্ণ তথ্য নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(সৃজনশীল ২গ, পৃ. ১৮৫) 6 kg ভরের ধাতব দণ্ডে 125,000 J তাপ দেওয়ায় তাপমাত্রা 30°C থেকে 80°C হলো। দণ্ডটির আপেক্ষিক তাপ কত J kg⁻¹ K⁻¹? (২ দশমিক স্থান)',
+    ans: 416.67, tol: 0.5,
+    hint: 's = Q / (m ΔT) = 125000 / (6 × 50) = 125000 / 300 = 416.67 J kg⁻¹ K⁻¹!'
+  },
+  {
+    q: '2 kg পানির (s = 4200) তাপমাত্রা 20°C থেকে 30°C করতে কত কিলোজুল (kJ) তাপ লাগবে?',
+    ans: 84,
+    hint: 'Q = 2 × 4200 × 10 = 84,000 J = 84 kJ।'
+  },
+  {
+    q: '5 kg লোহার (s = 450 J kg⁻¹ K⁻¹) তাপ ধারণক্ষমতা (C = ms) কত J K⁻¹?',
+    ans: 2250,
+    hint: 'C = m s = 5 × 450 = 2250 J K⁻¹।'
+  },
+  {
+    q: '(উদাহরণ পৃ. ১৮১) 75°C-এর 2 kg পানি ও 20°C-এর 1 kg পানি মেশালে চূড়ান্ত তাপমাত্রা কত °C? (১ দশমিক স্থান)',
+    ans: 56.7, tol: 0.2,
+    hint: '(2×75 + 1×20) / 3 = 170 / 3 = 56.67°C ≈ 56.7°C!'
+  }
+], 'solve', 'আপেক্ষিক তাপ ও ক্যালরিমিতির ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'আপেক্ষিক তাপের SI একক কোনটি? (পৃ. ১৭৮)',
+    ['J kg⁻¹ K⁻¹', 'J K⁻¹', 'J kg⁻¹', 'N m⁻²'],
+    's = Q / (m ΔT) ⇒ একক J kg⁻¹ K⁻¹ (আর তাপ ধারণক্ষমতা C-এর একক J K⁻¹)।',
+    'তাপ (J)-কে ভর (kg) ও তাপমাত্রা (K) উভয় দিয়ে ভাগ করো!'
+  ],
+  [
+    'সমভরের পানি (4200), লোহা (450) ও তামা (400)-কে সমান তাপ দিলে কোনটির তাপমাত্রা সবচেয়ে বেশি বাড়বে?',
+    ['তামা (যার আপেক্ষিক তাপ সবচেয়ে কম)', 'পানি', 'লোহা', 'সবগুলোর সমান'],
+    'ΔT = Q / (ms) ⇒ যার আপেক্ষিক তাপ s সবচেয়ে কম, তার তাপমাত্রা সবচেয়ে বেশি বাড়ে!',
+    'আপেক্ষিক তাপ s হরে আছে—s কম হলে ΔT কী হয়?'
+  ],
+  [
+    '1 kg পদার্থের তাপমাত্রা 1 K বাড়াতে যে তাপ লাগে তাকে কী বলে?',
+    ['আপেক্ষিক তাপ', 'তাপ ধারণক্ষমতা', 'সুপ্ততাপ', 'দৈর্ঘ্য প্রসারণ সহগ'],
+    '1 kg ভরের জন্য হলে আপেক্ষিক তাপ (s); আর পুরো বস্তুর জন্য হলে তাপ ধারণক্ষমতা (C = ms)!',
+    'একক ভর (1 kg)-এর কথা বলা আছে!'
+  ],
+  [
+    '50°C-এর 1 kg পানি ও 30°C-এর 1 kg পানি মেশালে চূড়ান্ত তাপমাত্রা কত হবে?',
+    ['40°C', '45°C', '35°C', '80°C'],
+    'সমান ভর ও সমান পদার্থ হওয়ায় ঠিক মাঝামাঝি: (50 + 30) / 2 = 40°C!',
+    'দুজনের ভর ও আপেক্ষিক তাপ সমান হলে গড় করো!'
+  ]
+], 'quiz', 'পাঠ ৩-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — আপেক্ষিক তাপ s-এর সাথে ব্যস্তানুপাতিক সম্পর্ক লেখো!';
+    return;
+  }
+  L.win('l3-teach', 'চমৎকার ব্যাখ্যা! আপেক্ষিক তাপ ও ক্যালরিমিতি দারুণভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

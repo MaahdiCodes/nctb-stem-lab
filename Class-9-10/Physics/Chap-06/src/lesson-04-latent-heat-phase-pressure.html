@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: সুপ্ততাপ, বরফ গলনের গ্রাফ, বাষ্পায়ন ও চাপের প্রভাব — পদার্থবিজ্ঞান অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7f1d1d; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fca5a5; background: #fff; color: #991b1b;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fee2e2; color: #7f1d1d; border-color: #dc2626; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #fee2e2; color: #b91c1c; border-color: #dc2626; }
+
+  .sl-box { background: #fff; border: 1.5px solid #fecaca; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #991b1b; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #dc2626; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fca5a5; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b91c1c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecaca; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧊</div>
+      <div class="coach-txt">
+        <b>চুলার ওপর বরফ গলার সময় ক্রমাগত তাপ দেওয়া সত্ত্বেও থার্মোমিটারের কাঁটা 0°C-এ স্থির আটকে থাকে কেন?</b> কারণ সেই তাপ তখন তাপমাত্রা না বাড়িয়ে বরফের অণুগুলোর বন্ধন ভাঙতে ব্যয় হয়—এরই নাম <b>সুপ্ততাপ (Latent Heat)</b>!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>সুপ্ততাপ (Latent Heat) প্রয়োগের মাধ্যমে কোন দুটি ঘটে? (অফিশিয়াল নমুনা ৫!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">তাপমাত্রা বাড়ে ও অবস্থা বদলায়</button>
+        <button class="pred-btn" data-ok="1">তাপমাত্রা স্থির থাকে—কিন্তু অবস্থার পরিবর্তন হয় ও অভ্যন্তরীণ শক্তি বৃদ্ধি পায় (ii ও iii)!</button>
+        <button class="pred-btn" data-ok="0">তাপমাত্রা কমে যায়</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Ice-to-Steam Heating Curve Lab (Fig 6.10, MCQs 3-4) -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: বরফ গলন ও স্ফুটন লেখচিত্র সিমুলেটর (চিত্র ৬.১০!)</h2>
+    <div id="mission4"></div>
+
+    <div class="sbar">
+      <button class="sbtn" id="pMelt" type="button">🧊 গলন ধাপ (0–6 min · 0°C স্থির)</button>
+      <button class="sbtn" id="pHeat" type="button">💧 পানি উত্তপ্ত (6–12 min · 0→100°C)</button>
+      <button class="sbtn" id="pBoil" type="button">♨️ বাষ্পীভবন (12–20 min · 100°C স্থির)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>তাপ প্রদানের সময় t বাড়াও (0 থেকে 20 মিনিট — চিত্র ৬.১০):</span><b id="phRead">t = 3 min · 0°C (বরফ গলছে · সুপ্ততাপ!)</b></label>
+      <input id="phSl" type="range" min="0" max="20" step="0.5" value="3">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="phSvg" viewBox="0 0 640 270" width="100%" aria-label="বরফ গলন ও বাষ্পীভবন সুপ্ততাপ গ্রাফ">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fef2f2"/>
+        <g id="phLayer"></g>
+        <g id="phFx"></g>
+      </svg>
+    </div>
+
+    <p id="phNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Latent Heat, Evaporation & Pressure Effect -->
+  <section>
+    <h2>📐 সুপ্ততাপ, বাষ্পায়নে শীতলতা ও চাপের প্রভাব (পৃ. ১৭৫–১৮২)</h2>
+    <div class="card">
+      <p>• <b>সুপ্ততাপ (Latent Heat):</b> তাপমাত্রা <b>অপরিবর্তিত</b> রেখে অবস্থার পরিবর্তন ঘটাতে প্রয়োজনীয় তাপ: বরফ গলনের আপেক্ষিক সুপ্ততাপ <b><span class="m">l_f = 3.36 × 10⁵ J/kg</span></b> এবং বাষ্পীভবনের সুপ্ততাপ <b><span class="m">l_v = 2.26 × 10⁶ J/kg</span></b>!</p>
+      <p>• <b>বাষ্পায়নে শীতলতা (নমুনা ২):</b> ঘাম বাষ্পীভূত হওয়ার সময় শরীর থেকে সুপ্ততাপ টেনে নেয়, ফলে পাখার বাতাসে বাষ্পায়ন দ্রুত হয়ে শরীর ঠান্ডা ও আরাম লাগে! (একই বাষ্পীভবনের সুপ্ততাপ ঘনীভূত হয়ে ঘূর্ণিঝড়ের প্রচণ্ড শক্তি জোগায় — সংক্ষিপ্ত ১!)</p>
+      <p>• <b>চাপের প্রভাব — গলনাঙ্ক (পুনঃশিলীভবন, চিত্র ৬.০৯):</b> চাপ বাড়ালে বরফের গলনাঙ্ক <b>কমে</b>! তাই বরফের ওপর ভারী তার চাপা দিলে চাপের নিচে বরফ গলে তার ঢুকে যায়, আবার তার পার হলে চাপ কমে পুনরায় জমে বরফ অখণ্ড থাকে!</p>
+      <p>• <b>চাপের প্রভাব — স্ফুটনাঙ্ক (সংক্ষিপ্ত ৪):</b> চাপ কমলে স্ফুটনাঙ্ক <b>কমে</b> (তাই উঁচু পাহাড়ে পানি 100°C-এর আগেই ফুটে যায় এবং রান্না হতে বেশি সময় লাগে!); চাপ বাড়ালে স্ফুটনাঙ্ক <b>বাড়ে</b> (তাই <b>প্রেসার কুকারে</b> পানি ~120°C-এ ফোটে ও রান্না দ্রুত হয়!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>সুপ্ততাপ ও চাপের প্রভাব মন্ত্র:</b><br>
+      <i>"<b>সুপ্ততাপে তাপমাত্রা স্থির</b> — শুধু <b>অবস্থা বদলায়</b>,<br>
+      <b>চাপ বাড়ালে গলনাঙ্ক কমে</b> (তার দিয়ে বরফ কাটায়!),<br>
+      <b>চাপ বাড়ালে স্ফুটনাঙ্ক বাড়ে</b> — <b>প্রেসার কুকার</b> দ্রুত রাঁধায়,<br>
+      <b>পাহাড়ে চাপ কম</b> বলে কম তাপেই ফোটে — রান্না দেরি ঘটায়!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · বাষ্পায়নের ৫ নিয়ামক (পৃ. ১৭৮)</div>
+        <div class="f-q">কোন ৫টি বিষয় তরলের বাষ্পায়ন দ্রুত করে?</div>
+        <div class="f-a">(১) উপরিভাগের ক্ষেত্রফল বেশি, (২) কম স্ফুটনাঙ্ক (উদ্বায়ী তরল), (৩) বাতাসের চাপ কম, (৪) উষ্ণতা বেশি, (৫) বাতাসের শুষ্কতা বেশি ও বায়ুপ্রবাহ!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত ১ (পৃ. ১৮৫)</div>
+        <div class="f-q">ঘূর্ণিঝড়ের প্রচণ্ড শক্তি সৃষ্টিতে বাষ্পায়নের ভূমিকা কী?</div>
+        <div class="f-a">উষ্ণ সমুদ্রপৃষ্ঠ থেকে বিপুল পানি বাষ্পীভূত হয়ে সুপ্ততাপ (<span class="m">2.26 × 10⁶ J/kg</span>) নিয়ে উপরে ওঠে। মেঘে ঘনীভূত হওয়ার সময় সেই বিপুল সুপ্ততাপ মুক্ত হয়ে বাতাসকে উত্তপ্ত ও ঘূর্ণায়মান করে প্রচণ্ড ঘূর্ণিঝড় সৃষ্টি করে!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · ১০০°C পানি বনাম বাষ্প</div>
+        <div class="f-q">100°C ফুটন্ত পানির চেয়ে 100°C জলীয় বাষ্পে হাত বেশি পোড়ে কেন?</div>
+        <div class="f-a">কারণ প্রতি কেজি <span class="m">100°C</span> বাষ্পে <span class="m">100°C</span> পানির চেয়ে <b><span class="m">2.26 × 10⁶ J</span> বাড়তি বাষ্পীভবনের সুপ্ততাপ</b> জমা থাকে!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: কোন প্রক্রিয়ায় তাপমাত্রা স্থির (সুপ্ততাপ) আর কোনটিতে তাপমাত্রা বদলায়?</h2>
+    <div class="coach">
+      <div class="coach-av">🗂️</div>
+      <div class="coach-txt">সঠিক ঝুড়িতে সাজিয়ে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (চিত্র ৬.১০ ও সুপ্ততাপের অঙ্ক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ২, ৩, ৪, ৫)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: রেফ্রিজারেটর ও এসি — বাষ্পায়নের শীতলতার আধুনিক যন্ত্র!</summary>
+      <div class="bridge-body">
+        <p>তোমার বাসার ফ্রিজ ও এসির ভেতরে বিশেষ উদ্বায়ী তরল (রেফ্রিজারেন্ট) নিম্ন চাপে বাষ্পীভূত হয়ে ঘরের ভেতর থেকে সুপ্ততাপ শোষণ করে ঘর ঠান্ডা করে, আর বাইরের কম্প্রেসারে উচ্চ চাপে ঘনীভূত হয়ে সেই তাপ বাইরে ছেড়ে দেয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সংক্ষিপ্ত প্রশ্ন ৪ (পৃ. ১৮৫): উঁচু পাহাড়ের ওপর ভাত বা মাংস রান্না করতে বেশি সময় লাগে কেন, অথচ প্রেসার কুকারে খুব দ্রুত রান্না হয় কেন? চাপ ও স্ফুটনাঙ্কের সম্পর্ক দিয়ে বন্ধুকে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: উঁচু পাহাড়ে বায়ুচাপ কম হওয়ায় পানির স্ফুটনাঙ্ক 100°C থেকে কমে যায় (যেমন 85–90°C), ফলে পানি কম তাপেই ফুটে যায় ও খাবার সেদ্ধ হতে বেশি সময় লাগে। প্রেসার কুকারে বাষ্প আটকে চাপ বাড়ায় স্ফুটনাঙ্ক 100°C-এর উপরে ওঠে, তাই দ্রুত রান্না হয়..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'সুপ্ততাপ, বরফ গলনের গ্রাফ, বাষ্পায়ন ও চাপের প্রভাব',
+  tag: 'পদার্থবিজ্ঞান ৬ · পাঠ ৪',
+  color: '#dc2626',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg4');
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> সুপ্ততাপে তাপমাত্রা বাড়ে না (তাই i ভুল!)—তবে অবস্থার পরিবর্তন হয় (ii) ও অণুগুলোর বিভব/অভ্যন্তরীণ শক্তি বৃদ্ধি পায় (iii)! নমুনা ৫-এর সঠিক উত্তর <b>গ) ii ও iii</b>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> সুপ্ততাপে তাপমাত্রা <b>কখনো বাড়ে না</b>, বরং তাপমাত্রা স্থির রেখে অবস্থা বদলায় ও অভ্যন্তরীণ শক্তি বাড়ায় (ii ও iii)!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission4'), [
+  { id: 'melt', text: '“গলন ধাপ (0–6 min)” দেখে যাচাই করো সম্পূর্ণ বরফ গলতে 6 মিনিট লাগে (নমুনা ৩)' },
+  { id: 'heat', text: '“পানি উত্তপ্ত (6–12 min)” দেখে যাচাই করো 0°C→100°C যেতে লাগে 6 মিনিট (নমুনা ৪)' },
+  { id: 'boil', text: '“বাষ্পীভবন (12–20 min)” দেখে 100°C-এ দ্বিতীয় সুপ্ততাপ মালভূমি দেখো' }
+], 'l4-mission', 'বরফ-থেকে-বাষ্প সুপ্ততাপ গ্রাফ ল্যাব জয় করেছ!');
+
+const phLayer = document.getElementById('phLayer');
+const phNote = document.getElementById('phNote');
+
+let tMin = 3;
+
+function renderPh() {
+  phLayer.innerHTML = '';
+  // Exact NCTB Fig 6.10 curve:
+  // 0..6 min: T = 0°C (melting plateau)
+  // 6..12 min: T rises linearly 0 -> 100°C
+  // 12..20 min: T = 100°C (boiling plateau)
+  let temp = 0, stateLbl = '', stateCol = '#0284c7', desc = '';
+  if (tMin <= 6) {
+    temp = 0;
+    stateLbl = '🧊 বরফ + পানি (গলন চলছে)';
+    stateCol = '#0284c7';
+    desc = 'সুপ্ততাপ গ্রহণ করে বরফ গলছে — তাপমাত্রা 0°C-এ স্থির! (মোট গলন সময় = 6 মিনিট)';
+  } else if (tMin <= 12) {
+    temp = ((tMin - 6) / 6) * 100;
+    stateLbl = '💧 তরল পানি উত্তপ্ত হচ্ছে';
+    stateCol = '#ea580c';
+    desc = `Q = msΔT অনুযায়ী তাপমাত্রা বাড়ছে (6→12 min, মোট 6 মিনিটে স্ফুটনাঙ্কে পৌঁছায়)!`;
+  } else {
+    temp = 100;
+    stateLbl = '♨️ পানি + জলীয় বাষ্প (স্ফুটন)';
+    stateCol = '#dc2626';
+    desc = 'বাষ্পীভবনের সুপ্ততাপ গ্রহণ করে পানি বাষ্প হচ্ছে — তাপমাত্রা 100°C-এ স্থির!';
+  }
+
+  document.getElementById('phRead').textContent = `t = ${tMin.toFixed(1)} min · T = ${temp.toFixed(1)}°C (${stateLbl})`;
+
+  // Graph on left (exact Fig 6.10!)
+  const gx = 68, gy = 216, gw = 324, gh = 162;
+  phLayer.appendChild(el('rect', { x: 24, y: 20, width: 394, height: 230, rx: 14, fill: '#fff', stroke: '#fecaca', 'stroke-width': 1.8 }));
+  phLayer.appendChild(el('line', { x1: gx, y1: gy - gh, x2: gx, y2: gy, stroke: '#334155', 'stroke-width': 2 }));
+  phLayer.appendChild(el('line', { x1: gx, y1: gy, x2: gx + gw, y2: gy, stroke: '#334155', 'stroke-width': 2 }));
+
+  const x0 = gx, x6 = gx + (6 / 20) * gw, x12 = gx + (12 / 20) * gw, x20 = gx + gw;
+  const y0 = gy - 8, y100 = gy - gh + 18;
+
+  // Segments
+  phLayer.appendChild(el('line', { x1: x0, y1: y0, x2: x6, y2: y0, stroke: '#0284c7', 'stroke-width': 4.5 }));
+  phLayer.appendChild(el('line', { x1: x6, y1: y0, x2: x12, y2: y100, stroke: '#ea580c', 'stroke-width': 4.5 }));
+  phLayer.appendChild(el('line', { x1: x12, y1: y100, x2: x20, y2: y100, stroke: '#dc2626', 'stroke-width': 4.5 }));
+
+  // Axis ticks
+  [0, 6, 12, 20].forEach(tm => {
+    const tx = gx + (tm / 20) * gw;
+    phLayer.appendChild(el('text', { x: tx, y: gy + 16, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11, 'font-weight': 700 }, String(tm)));
+  });
+  phLayer.appendChild(el('text', { x: gx - 8, y: y0 + 4, 'text-anchor': 'end', fill: '#0284c7', 'font-size': 11, 'font-weight': 700 }, '0°C'));
+  phLayer.appendChild(el('text', { x: gx - 8, y: y100 + 4, 'text-anchor': 'end', fill: '#dc2626', 'font-size': 11, 'font-weight': 700 }, '100°C'));
+  phLayer.appendChild(el('text', { x: gx + gw / 2, y: 244, 'text-anchor': 'middle', fill: '#334155', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'সময় (মিনিট) — চিত্র ৬.১০'));
+
+  // Active point
+  const px = gx + (tMin / 20) * gw;
+  const py = y0 - (temp / 100) * (y0 - y100);
+  phLayer.appendChild(el('circle', { cx: px, cy: py, r: 7.5, fill: stateCol, stroke: '#fff', 'stroke-width': 2.5 }));
+
+  // Right status card
+  phLayer.appendChild(el('rect', { x: 432, y: 20, width: 186, height: 230, rx: 16, fill: '#fff', stroke: stateCol, 'stroke-width': 2 }));
+  phLayer.appendChild(el('text', { x: 525, y: 56, 'text-anchor': 'middle', fill: stateCol, 'font-size': 14, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, stateLbl));
+  phLayer.appendChild(el('text', { x: 525, y: 108, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 28, 'font-weight': 700 }, `${temp.toFixed(0)}°C`));
+  phLayer.appendChild(el('text', { x: 525, y: 140, 'text-anchor': 'middle', fill: '#475569', 'font-size': 12.5, 'font-weight': 700 }, `সময় t = ${tMin.toFixed(1)} মিনিট`));
+  phLayer.appendChild(el('rect', { x: 448, y: 162, width: 154, height: 68, rx: 12, fill: '#fef2f2' }));
+  phLayer.appendChild(el('text', { x: 525, y: 190, 'text-anchor': 'middle', fill: '#b91c1c', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    (tMin <= 6 || tMin >= 12) ? '🔒 তাপমাত্রা স্থির!' : '📈 তাপমাত্রা বাড়ছে!'));
+  phLayer.appendChild(el('text', { x: 525, y: 212, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    (tMin <= 6 || tMin >= 12) ? 'সুপ্ততাপ (অবস্থা বদলায়)' : 'আপেক্ষিক তাপ (Q = msΔT)'));
+
+  phNote.innerHTML = `🧊 <b>${stateLbl}:</b> ${desc}`;
+}
+
+document.getElementById('phSl').addEventListener('input', (e) => {
+  tMin = Number(e.target.value);
+  if (tMin <= 6) mCtrl.done('melt');
+  else if (tMin <= 12) mCtrl.done('heat');
+  else mCtrl.done('boil');
+  renderPh();
+});
+document.getElementById('pMelt').addEventListener('click', () => { tMin = 3; document.getElementById('phSl').value = 3; mCtrl.done('melt'); L.pop(); renderPh(); });
+document.getElementById('pHeat').addEventListener('click', () => { tMin = 9; document.getElementById('phSl').value = 9; mCtrl.done('heat'); L.pop(); renderPh(); });
+document.getElementById('pBoil').addEventListener('click', () => { tMin = 16; document.getElementById('phSl').value = 16; mCtrl.done('boil'); L.good(); renderPh(); });
+
+renderPh();
+
+/* Sort Mini-Game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'lat', title: '🔒 তাপমাত্রা স্থির (সুপ্ততাপ)' },
+  { id: 'sen', title: '📈 তাপমাত্রা বদলায় (Q = msΔT)' }
+], [
+  { text: '0°C-এর বরফ গলে 0°C-এর পানি হওয়া', bucket: 'lat' },
+  { text: '0°C-এর পানি গরম হয়ে 100°C-এ পৌঁছানো', bucket: 'sen' },
+  { text: '100°C-এর পানি ফুটে 100°C-এর বাষ্প হওয়া', bucket: 'lat' },
+  { text: '30°C-এর লোহা গরম হয়ে 120°C হওয়া', bucket: 'sen' },
+  { text: 'ঘর্মাক্ত ত্বক থেকে ঘাম বাষ্পীভূত হয়ে শরীর ঠান্ডা করা', bucket: 'lat' },
+  { text: 'গরম চা ঠান্ডা হয়ে কক্ষ তাপমাত্রায় নামা', bucket: 'sen' }
+], 'l4-sort', 'সুপ্ততাপ ও আপেক্ষিক তাপের প্রক্রিয়াগুলো নিখুঁতভাবে আলাদা করেছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(নমুনা ৩, পৃ. ১৮৩) চিত্র ৬.১০-এ 0°C তাপমাত্রায় সম্পূর্ণ বরফ গলতে মোট কত মিনিট সময় লেগেছিল?',
+    ans: 6,
+    hint: '0 মিনিট থেকে 6 মিনিট পর্যন্ত রেখাটি 0°C-এ আনুভূমিক আছে ⇒ 6 মিনিট!'
+  },
+  {
+    q: '(নমুনা ৪, পৃ. ১৮৪) চিত্র ৬.১০-এ গলিত পানির তাপমাত্রা 0°C থেকে স্ফুটনাঙ্কে (100°C) পৌঁছাতে কত মিনিট লেগেছে?',
+    ans: 6,
+    hint: '6 মিনিট থেকে 12 মিনিট ⇒ 12 − 6 = 6 মিনিট!'
+  },
+  {
+    q: '0°C-এর 2 kg বরফকে 0°C-এর পানিতে গলাতে কত কিলোজুল (kJ) তাপ লাগবে? (l_f = 336 kJ/kg)',
+    ans: 672,
+    hint: 'Q = m l_f = 2 × 336 = 672 kJ।'
+  },
+  {
+    q: '100°C-এর 0.5 kg পানিকে 100°C-এর বাষ্পে পরিণত করতে কত কিলোজুল (kJ) তাপ লাগবে? (l_v = 2260 kJ/kg)',
+    ans: 1130,
+    hint: 'Q = 0.5 × 2260 = 1130 kJ।'
+  }
+], 'solve', 'সুপ্ততাপ ও বরফ গলন গ্রাফের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ১৮৩) ঘর্মাক্ত দেহে পাখার বাতাস আরাম দেয় কেন?',
+    ['বাষ্পায়ন শীতলতার সৃষ্টি করে তাই', 'পাখার বাতাস ঘাম বের হতে দেয় না', 'বাতাস শীতল বাষ্প ধারণ করে', 'বাতাস লোমকূপ দিয়ে ঢোকে'],
+    'পাখার বাতাসে ঘামের বাষ্পায়ন দ্রুত হয় এবং ঘাম শরীর থেকে সুপ্ততাপ শোষণ করে শরীরকে শীতল করে!',
+    'ঘাম শুকানোর সময় কোন প্রক্রিয়াটি শরীর থেকে তাপ শুষে নেয়?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ১৮৩) চিত্র ৬.১০ অনুযায়ী সম্পূর্ণ বরফ গলতে কত সময় লেগেছিল?',
+    ['6 মিনিট', '2 মিনিট', '4 মিনিট', '8 মিনিট'],
+    '0 থেকে 6 মিনিট পর্যন্ত তাপমাত্রা 0°C-এ স্থির ছিল ⇒ সম্পূর্ণ বরফ গলতে 6 মিনিট লেগেছিল।',
+    '0°C-এর আনুভূমিক রেখাটি কত মিনিট পর্যন্ত গেছে?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ১৮৪) গলিত পানির তাপমাত্রা স্ফুটনাঙ্কে পৌঁছাতে প্রয়োজনীয় সময় কত মিনিট?',
+    ['6 মিনিট', '8 মিনিট', '12 মিনিট', '18 মিনিট'],
+    '6 মিনিট থেকে 12 মিনিট পর্যন্ত তাপমাত্রা 0°C → 100°C বেড়েছে ⇒ 12 − 6 = 6 মিনিট!',
+    '12 থেকে 6 বিয়োগ করো (শুধু 12 লিখে ফেলার ফাঁদে পোড়ো না!)।'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ১৮৪) সুপ্ততাপের মাধ্যমে: (i) তাপমাত্রা বৃদ্ধি (ii) অবস্থার পরিবর্তন (iii) অভ্যন্তরীণ শক্তি বৃদ্ধি। কোনটি সঠিক?',
+    ['ii ও iii', 'i', 'ii', 'i, ii ও iii'],
+    'সুপ্ততাপে তাপমাত্রা বৃদ্ধি হয় না, কেবল অবস্থার পরিবর্তন ও অভ্যন্তরীণ শক্তি বৃদ্ধি পায় ⇒ ii ও iii!',
+    'সুপ্ততাপে কি থার্মোমিটারের তাপমাত্রা বাড়ে? না!'
+  ]
+], 'quiz', 'পাঠ ৪-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — পাহাড়ে চাপ কম ও প্রেসার কুকারে চাপ বেশি হওয়ার কথা লেখো!';
+    return;
+  }
+  L.win('l4-teach', 'দারুণ ব্যাখ্যা! সুপ্ততাপ, বাষ্পায়ন ও চাপের প্রভাব একদম স্পষ্ট হয়েছে!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

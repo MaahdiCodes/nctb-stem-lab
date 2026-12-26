@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: তাপ ও তাপমাত্রা, তাপমাত্রিক ধর্ম ও °C-°F-K স্কেল — পদার্থবিজ্ঞান অধ্যায় ৬</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    border: 1.5px solid #fca5a5; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #7f1d1d; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #fca5a5; background: #fff; color: #991b1b;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #fee2e2; color: #7f1d1d; border-color: #dc2626; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #fee2e2; color: #b91c1c; border-color: #dc2626; }
+
+  .sl-box { background: #fff; border: 1.5px solid #fecaca; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #991b1b; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #dc2626; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #fca5a5; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #b91c1c; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #fecaca; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🌡️</div>
+      <div class="coach-txt">
+        <b>এক কাপ ফুটন্ত চা (100°C) আর এক বালতি কুসুম গরম পানি (40°C)—কোনটিতে তাপ বেশি আর কোনটির তাপমাত্রা বেশি?</b> তাপমাত্রা বেশি চায়ের কাপে, কিন্তু মোট তাপশক্তি বেশি বালতির পানিতে! কারণ <b>তাপ</b> হলো শক্তি (একক জুল), আর <b>তাপমাত্রা</b> হলো তাপীয় অবস্থা যা ঠিক করে তাপ কোন দিকে প্রবাহিত হবে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>কোন তাপমাত্রায় সেলসিয়াস (<span class="m">°C</span>) এবং ফারেনহাইট (<span class="m">°F</span>) স্কেল ঠিক <b>একই পাঠ</b> দেয়?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">0° (শূন্য ডিগ্রি)</button>
+        <button class="pred-btn" data-ok="1">−40° (−40°C = −40°F)!</button>
+        <button class="pred-btn" data-ok="0">100°</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Triple-Scale Thermometer Converter -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ত্রি-স্কেল লাইভ থার্মোমিটার (°C ↔ °F ↔ K)</h2>
+    <div id="mission1"></div>
+
+    <div class="sbar">
+      <button class="sbtn" id="pM40" type="button">❄️ −40°C (= −40°F!)</button>
+      <button class="sbtn" id="pIce" type="button">🧊 বরফ গলনাঙ্ক (0°C)</button>
+      <button class="sbtn on" id="pBody" type="button">🩺 সুস্থ মানবদেহ (98.4°F / 36.9°C)</button>
+      <button class="sbtn" id="pBoil" type="button">♨️ পানির স্ফুটনাঙ্ক (100°C)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>তাপমাত্রা স্লাইডার (−50°C থেকে 120°C):</span><b id="tRead">36.9°C = 98.4°F = 310.0 K</b></label>
+      <input id="tSl" type="range" min="-50" max="120" step="1" value="37">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="thSvg" viewBox="0 0 640 270" width="100%" aria-label="সেলসিয়াস ফারেনহাইট কেলভিন থার্মোমিটার ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#fef2f2"/>
+        <g id="thLayer"></g>
+        <g id="thFx"></g>
+      </svg>
+    </div>
+
+    <p id="thNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Thermometric Properties, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 তাপমাত্রিক ধর্ম, ত্রৈধবিন্দু ও ৩ স্কেলের সম্পর্ক (পৃ. ১৬৩–১৬৬)</h2>
+    <div class="card">
+      <p>• <b>তাপমাত্রিক ধর্ম (সৃজনশীল ২খ):</b> তাপমাত্রা বদলালে পদার্থের যে ধর্ম নিয়মিতভাবে পরিবর্তিত হয় (যেমন পারদের আয়তন, গ্যাসের চাপ, ধাতুর রোধ, থার্মোকাপলের EMF যা <span class="m">−200°C</span> থেকে <span class="m">1000°C</span> মাপে!)।</p>
+      <p>• <b>পানির ত্রৈধবিন্দু (সৃজনশীল ১ক ও সংক্ষিপ্ত ৩):</b> যে নির্দিষ্ট চাপ ও তাপমাত্রায় (<b><span class="m">273.16 K</span></b> বা <span class="m">0.01°C</span>) বিশুদ্ধ পানি একই সাথে কঠিন (বরফ), তরল ও বাষ্প—তিন অবস্থায় সাম্যাবস্থায় থাকে!</p>
+      <p>• <b>৩ স্কেলের রূপান্তর সূত্র:</b> <b><span class="m">C / 5 = (F − 32) / 9 = (K − 273.15) / 5</span></b>।</p>
+      <p>• <b>মজার তথ্য (পৃ. ১৬৬):</b> <span class="m">C</span> ও <span class="m">F</span> সমান হয় <span class="m">−40°</span>-এ; <span class="m">F</span> ও <span class="m">K</span> সমান হয় <b><span class="m">574.59</span></b>-এ; কিন্তু <b><span class="m">C</span> ও <span class="m">K</span> কখনোই সমান হয় না!</b> (তাপমাত্রার পার্থক্যে <span class="m">ΔC = ΔK</span> সমান!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>তিন স্কেলের সহজ ছন্দ:</b><br>
+      <i>"<b><span class="m">C / 5 = (F − 32) / 9</span></b> — কেলভিন পেতে <b><span class="m">273.15</span></b> যোগ,<br>
+      <b><span class="m">−40°</span></b>-এ <span class="m">C</span> আর <span class="m">F</span> মিলে যায়—এটাই সবচেয়ে বিখ্যাত রোগ!<br>
+      আর <b><span class="m">C</span> ও <span class="m">K</span> কখনো সমান হয় না</b>—থাকবে চিরকাল <span class="m">273.15</span> বিয়োগ!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ১খ (পৃ. ১৮৪)</div>
+        <div class="f-q">দুটি বস্তুর তাপ সমান হলেও এদের তাপমাত্রা ভিন্ন হতে পারে কি?</div>
+        <div class="f-a"><b>হ্যাঁ!</b> সমান <span class="m">1000 J</span> তাপ এক কাপ পানিকে অনেক গরম করবে (বেশি তাপমাত্রা), কিন্তু এক বালতি পানির তাপমাত্রা সামান্যই বাড়াবে (কারণ ভর ও আপেক্ষিক তাপ ভিন্ন)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২ক (পৃ. ১৮৫)</div>
+        <div class="f-q">1 ক্যালরী (1 cal) কাকে বলে এবং এটি কত জুল?</div>
+        <div class="f-a">1 গ্রাম বিশুদ্ধ পানির তাপমাত্রা <span class="m">1°C</span> (বা <span class="m">1 K</span>) বাড়াতে যে পরিমাণ তাপ লাগে তাকে <b>1 ক্যালরী</b> বলে। <b><span class="m">1 cal = 4.2 J</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ১৬৬</div>
+        <div class="f-q">মহাশূন্যে যেখানে কোনো অণু-পরমাণু নেই সেখানে কি তাপমাত্রা আছে?</div>
+        <div class="f-a">তাপমাত্রা হলো অণু-পরমাণুর গড় গতিশক্তির পরিমাপ। তাই সম্পূর্ণ শূন্য মহাকাশে অণু না থাকলে পদার্থের তাপমাত্রা সংজ্ঞায়িত নয় (তবে মহাজাগতিক বিকিরণের তাপমাত্রা <span class="m">~2.7 K</span>)!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: বিশেষ তাপমাত্রার সাথে সঠিক মান মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">পাঠ্যবইয়ের পৃ. ১৬৩–১৬৬-এর ৫টি বিখ্যাত তাপমাত্রা ও স্কেল সমতা মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (তাপমাত্রা স্কেল রূপান্তর — পৃ. ১৬৬)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: পরম শূন্য তাপমাত্রা (0 K = −273.15°C)!</summary>
+      <div class="bridge-body">
+        <p>কেলভিন স্কেলের সর্বনিম্ন সীমা <b>0 K (−273.15°C)</b>—যাকে বলে <b>পরম শূন্য তাপমাত্রা</b>। এই তাপমাত্রায় গ্যাসের অণুগুলোর তাপীয় গতি তাত্ত্বিকভাবে সর্বনিম্ন স্তরে নেমে আসে, তাই মহাবিশ্বে এর চেয়ে কম তাপমাত্রা সম্ভব নয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সংক্ষিপ্ত প্রশ্ন ২ ও সৃজনশীল ১(খ): তাপ ও তাপমাত্রার দুটি মূল পার্থক্য লেখো এবং ব্যাখ্যা করো কেন দুটি বস্তুতে সমান তাপ থাকলেও তাপমাত্রা ভিন্ন হতে পারে:</p>
+      <textarea id="teachTxt" placeholder="যেমন: ১) তাপ এক প্রকার শক্তি (একক জুল), তাপমাত্রা হলো তাপীয় অবস্থা (একক কেলভিন)। ২) তাপ প্রবাহের দিক ঠিক করে তাপমাত্রা। সমান তাপ দিলে ছোটো ভর বা কম আপেক্ষিক তাপের বস্তুর তাপমাত্রা বেশি বাড়ে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'তাপ ও তাপমাত্রা, তাপমাত্রিক ধর্ম ও °C-°F-K স্কেল',
+  tag: 'পদার্থবিজ্ঞান ৬ · পাঠ ১',
+  color: '#dc2626',
+  maxStars: 5,
+  next: 'lesson-02-thermal-expansion.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg1');
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> <span class="m">x/5 = (x − 32)/9 ⇒ 9x = 5x − 160 ⇒ 4x = −160 ⇒ <b>x = −40°</b></span>! তাই <span class="m">−40°C = −40°F</span>!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>সমাধান করে দেখো:</b> <span class="m">x/5 = (x − 32)/9</span> সমাধান করলে পাওয়া যায় <b>−40°</b>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission1'), [
+  { id: 'm40',  text: '“−40°C” প্রিসেটে ক্লিক করে সেলসিয়াস ও ফারেনহাইট সমান (−40) হতে দেখো' },
+  { id: 'boil', text: '“পানির স্ফুটনাঙ্ক (100°C)” চালিয়ে 212°F ও 373.15 K যাচাই করো' },
+  { id: 'sl',   text: 'স্লাইডার সরিয়ে যেকোনো নতুন তাপমাত্রায় ৩টি স্কেলের সম্পর্ক দেখো' }
+], 'l1-mission', 'ত্রি-স্কেল থার্মোমিটার ল্যাব জয় করেছ!');
+
+const thLayer = document.getElementById('thLayer');
+const thNote = document.getElementById('thNote');
+
+let tempC = 36.89;
+
+function renderTh() {
+  thLayer.innerHTML = '';
+  const tempF = (9 / 5) * tempC + 32;
+  const tempK = tempC + 273.15;
+  document.getElementById('tRead').textContent = `${tempC.toFixed(1)}°C  =  ${tempF.toFixed(1)}°F  =  ${tempK.toFixed(2)} K`;
+
+  // Normalized height from -50°C to 120°C
+  const frac = Math.max(0, Math.min(1, (tempC + 50) / 170));
+  const tubes = [
+    { x: 120, title: 'সেলসিয়াস (°C)', val: `${tempC.toFixed(1)}°C`, lo: '0°C', hi: '100°C', col: '#dc2626' },
+    { x: 320, title: 'ফারেনহাইট (°F)', val: `${tempF.toFixed(1)}°F`, lo: '32°F', hi: '212°F', col: '#ea580c' },
+    { x: 520, title: 'কেলভিন (K)',    val: `${tempK.toFixed(1)} K`, lo: '273.15K', hi: '373.15K', col: '#2563eb' }
+  ];
+
+  // Reference ice & boil dashed lines across all 3 tubes
+  const botY = 204, topY = 58, span = botY - topY;
+  const iceY = botY - ((0 + 50) / 170) * span;
+  const boilY = botY - ((100 + 50) / 170) * span;
+  thLayer.appendChild(el('line', { x1: 42, y1: iceY, x2: 598, y2: iceY, stroke: '#38bdf8', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+  thLayer.appendChild(el('line', { x1: 42, y1: boilY, x2: 598, y2: boilY, stroke: '#f87171', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+
+  tubes.forEach(tb => {
+    thLayer.appendChild(el('text', { x: tb.x, y: 28, 'text-anchor': 'middle', fill: tb.col, 'font-size': 14, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, tb.title));
+    // Glass tube + bulb
+    thLayer.appendChild(el('rect', { x: tb.x - 13, y: topY - 12, width: 26, height: span + 22, rx: 13, fill: '#fff', stroke: '#475569', 'stroke-width': 2.2 }));
+    const fillH = Math.max(10, frac * span);
+    thLayer.appendChild(el('rect', { x: tb.x - 7, y: botY - fillH, width: 14, height: fillH + 14, rx: 7, fill: tb.col }));
+    thLayer.appendChild(el('circle', { cx: tb.x, cy: botY + 18, r: 18, fill: tb.col, stroke: '#475569', 'stroke-width': 2 }));
+    // Reference ticks
+    thLayer.appendChild(el('text', { x: tb.x + 20, y: iceY + 4, fill: '#0284c7', 'font-size': 10.5, 'font-weight': 700 }, tb.lo));
+    thLayer.appendChild(el('text', { x: tb.x + 20, y: boilY + 4, fill: '#dc2626', 'font-size': 10.5, 'font-weight': 700 }, tb.hi));
+    // Live value badge
+    thLayer.appendChild(el('text', { x: tb.x, y: 256, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 15.5, 'font-weight': 700 }, tb.val));
+  });
+
+  thNote.innerHTML = `🌡️ <b>তিন স্কেলে একই তাপমাত্রা:</b> <b><span class="m">${tempC.toFixed(2)}°C</span></b> = <b><span class="m">${tempF.toFixed(1)}°F</span></b> = <b><span class="m">${tempK.toFixed(2)} K</span></b>!`;
+}
+
+document.getElementById('tSl').addEventListener('input', (e) => { tempC = Number(e.target.value); mCtrl.done('sl'); renderTh(); });
+document.getElementById('pM40').addEventListener('click', () => { tempC = -40; document.getElementById('tSl').value = -40; mCtrl.done('m40'); L.good(); renderTh(); });
+document.getElementById('pIce').addEventListener('click', () => { tempC = 0; document.getElementById('tSl').value = 0; L.pop(); renderTh(); });
+document.getElementById('pBody').addEventListener('click', () => { tempC = 36.89; document.getElementById('tSl').value = 37; L.pop(); renderTh(); });
+document.getElementById('pBoil').addEventListener('click', () => { tempC = 100; document.getElementById('tSl').value = 100; mCtrl.done('boil'); L.good(); renderTh(); });
+
+renderTh();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['সেলসিয়াস ও ফারেনহাইট সমান হয়', '−40°'],
+  ['ফারেনহাইট ও কেলভিন সমান হয় (পৃ. ১৬৬)', '574.59'],
+  ['সেলসিয়াস ও কেলভিন সমান হয়', 'কখনোই নয়!'],
+  ['পানির ত্রৈধবিন্দুর তাপমাত্রা', '273.16 K (0.01°C)'],
+  ['সুস্থ মানবদেহের তাপমাত্রা (98.4°F)', '36.89°C (≈ 37°C)']
+], 'l1-match', 'তাপমাত্রা স্কেলের ৫টি বিখ্যাত মান নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '25°C তাপমাত্রা ফারেনহাইট (°F) স্কেলে কত হবে?',
+    ans: 77,
+    hint: 'F = (9/5)×25 + 32 = 45 + 32 = 77°F!'
+  },
+  {
+    q: 'সুস্থ মানবদেহের তাপমাত্রা 98.4°F — সেলসিয়াস (°C) স্কেলে কত? (২ দশমিক স্থান, পৃ. ১৬৬)',
+    ans: 36.89, tol: 0.1,
+    hint: 'C = (5/9) × (98.4 − 32) = (5/9) × 66.4 = 36.89°C!'
+  },
+  {
+    q: 'কোনো বস্তুর তাপমাত্রা 20°C থেকে বেড়ে 55°C হলো। কেলভিন স্কেলে তাপমাত্রা বৃদ্ধি (ΔK) কত K?',
+    ans: 35,
+    hint: 'তাপমাত্রার পার্থক্য সেলসিয়াস ও কেলভিনে ঠিক সমান: ΔK = ΔC = 55 − 20 = 35 K!'
+  },
+  {
+    q: 'কোন তাপমাত্রায় সেলসিয়াস ও ফারেনহাইট স্কেলের পাঠ সমান হয়? (চিহ্নসহ লেখো)',
+    ans: -40,
+    hint: '−40°C = −40°F!'
+  }
+], 'solve', 'তাপমাত্রা স্কেল রূপান্তরের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    'তাপমাত্রার SI (আন্তর্জাতিক) একক কোনটি?',
+    ['কেলভিন (K)', 'সেলসিয়াস (°C)', 'ফারেনহাইট (°F)', 'জুল (J)'],
+    'তাপমাত্রার SI মৌলিক একক কেলভিন (K); আর তাপের একক জুল (J)!',
+    'অধ্যায় ১-এর ৭টি SI মৌলিক একক মনে করো!'
+  ],
+  [
+    'থার্মোকাপল (তামা ও কনস্ট্যান্টেন) কত থেকে কত তাপমাত্রা পরিমাপ করতে পারে? (পৃ. ১৬৩)',
+    ['−200°C থেকে 1000°C', '0°C থেকে 100°C', '35°C থেকে 42°C', '0 K থেকে 100 K'],
+    'থার্মোকাপল তাপমাত্রার পরিবর্তনে EMF তৈরি করে এবং ইন্ডাস্ট্রিতে −200°C থেকে 1000°C পর্যন্ত মাপতে ব্যবহৃত হয়!',
+    'পৃ. ১৬৩-এ ইন্ডাস্ট্রিতে ব্যবহৃত থার্মোকাপলের রেঞ্জটি মনে করো!'
+  ],
+  [
+    'কোন তাপমাত্রায় সেলসিয়াস ও কেলভিন স্কেল সমান পাঠ দেয়? (পৃ. ১৬৬)',
+    ['কখনোই না', '−40°', '273.15°', '0°'],
+    'কারণ K = C + 273.15 — দুটি সংখ্যার পার্থক্য সর্বদা 273.15 থাকায় তারা কখনো সমান হতে পারে না!',
+    'K = C + 273.15 সমীকরণে C = K বসালে কী হয়?'
+  ],
+  [
+    'পানির ত্রৈধবিন্দুর তাপমাত্রা কত? (সংক্ষিপ্ত ৩)',
+    ['273.16 K', '273 K', '373.15 K', '0 K'],
+    'নির্দিষ্ট চাপে 273.16 K তাপমাত্রায় পানি বরফ, তরল ও বাষ্প—তিন অবস্থায় সাম্যাবস্থায় থাকে!',
+    '273.15-এর ঠিক 0.01 K বেশি!'
+  ]
+], 'quiz', 'পাঠ ১-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — তাপ বনাম তাপমাত্রা ও ভর/আপেক্ষিক তাপের প্রভাব লেখো!';
+    return;
+  }
+  L.win('l1-teach', 'চমৎকার ব্যাখ্যা! তাপ, তাপমাত্রা ও ৩ স্কেলের সম্পর্ক দারুণভাবে বুঝেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>
