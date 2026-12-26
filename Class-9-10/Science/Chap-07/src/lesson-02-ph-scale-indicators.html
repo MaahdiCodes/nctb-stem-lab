@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: pH স্কেল, নির্দেশক ও জীবন-কৃষি — বিজ্ঞান অধ্যায় ৭</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #059669; --accent-soft: #d1fae5; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #065f46; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #6ee7b7; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; border-color: #059669; color: #064e3b; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+  .p-btn { padding: 7px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .p-btn.on, .p-btn.on:hover:not(:disabled) { background: #d1fae5; border-color: #059669; color: #064e3b; }
+  .slider-wrap { display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; }
+  .slider-wrap input { flex: 1; accent-color: #059669; }
+  .ind-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+  .ind-table th, .ind-table td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; }
+  .ind-table th { background: #d1fae5; color: #064e3b; font-family: 'Hind Siliguri', sans-serif; }
+  .mn { background: #ecfdf5; border: 1.5px dashed #10b981; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #065f46; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #059669; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #065f46; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>🌈 ১. pH স্কেল: এসিড-ক্ষারের মাত্রা মাপার রংধনু!</h2>
+    <div class="coach">
+      <span class="coach-ico">📏</span>
+      <div><b>pH কী?</b> নির্দেশক বলে পদার্থটি এসিড না ক্ষার — কিন্তু <b>কতটা শক্তিশালী</b> তা বলে <b>pH (০ থেকে ১৪)</b>! বিশুদ্ধ পানি বা নিরপেক্ষ দ্রবণের <b>pH = ৭</b>। <b>pH &lt; ৭ হলে অম্লীয়</b> (যত কম, তত তীব্র এসিড), আর <b>pH &gt; ৭ হলে ক্ষারীয়</b> (যত বেশি, তত তীব্র ক্ষার)!</div>
+    </div>
+
+    <div id="predBox2" class="card">
+      <p><b>বাস্তব ধাঁধা — আগে অনুমান করো:</b> বড়দের ফেসওয়াশ বা লোশনে লেখা থাকে <b>pH 5.5</b>। কিন্তু দোকানদার ২ মাসের নবজাতক শিশুর জন্য সেটি কিনতে নিষেধ করেন কেন?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="baby">বড়দের ত্বকের pH ৪–৬ (এসিডিক), কিন্তু নবজাতকের ত্বকের pH ৭-এর কাছাকাছি!</button>
+        <button class="pred-btn" data-p="same">নবজাতকের ত্বকের pH ২-এর নিচে থাকে</button>
+      </div>
+      <div id="predOut2" style="margin-top:10px;font-weight:600;color:#065f46"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive 0-14 Universal Indicator pH Meter -->
+  <section>
+    <h2>🧪 ২. লাইভ ০–১৪ ইউনিভার্সাল pH মিটার ও নির্দেশক ল্যাব</h2>
+    <p>স্লাইডার সরাও অথবা নিচের প্রিসেট বাটনে চাপ দিয়ে মানবদেহ, মাটি ও প্রসাধনীর pH এবং রঙের পরিবর্তন দেখো!</p>
+
+    <div class="preset-row" id="phPresets">
+      <button class="p-btn" data-v="2">🍽️ পাকস্থলী (২.০)</button>
+      <button class="p-btn" data-v="2.8">🌾 অম্লীয় মাটি (&lt;৩)</button>
+      <button class="p-btn" data-v="5.5">🧴 বড়দের ত্বক (৫.৫)</button>
+      <button class="p-btn" data-v="6.6">👅 জিহ্বার লালা (৬.৬)</button>
+      <button class="p-btn on" data-v="7">💧 বিশুদ্ধ পানি / নবজাতক (৭.০)</button>
+      <button class="p-btn" data-v="7.4">❤️ ধমনির রক্ত (৭.৪)</button>
+      <button class="p-btn" data-v="10">🪥 টুথপেস্ট (৯–১১)</button>
+      <button class="p-btn" data-v="10.2">🏜️ ক্ষারীয় মাটি (&gt;৯.৫)</button>
+    </div>
+
+    <div class="slider-wrap">
+      <b style="font-family:'Hind Siliguri',sans-serif;min-width:80px">pH মান:</b>
+      <input type="range" id="phSlider" min="0" max="14" step="0.1" value="7">
+      <b id="phVal" style="font-family:'Fredoka',sans-serif;font-size:20px;color:#059669;min-width:48px;text-align:right">7.0</b>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="phSvg" viewBox="0 0 680 235" width="100%" aria-label="ইউনিভার্সাল pH স্কেল">
+        <rect x="0" y="0" width="680" height="235" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <!-- 15 Universal Color Bars -->
+        <g id="phBars"></g>
+        <!-- Pointer -->
+        <polygon id="phPtr" points="340,94 331,110 349,110" fill="#0f172a"/>
+        <!-- Readout Card -->
+        <rect x="24" y="120" width="632" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <circle id="dropCol" cx="70" cy="168" r="28" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/>
+        <text id="dropTxt" x="70" y="174" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="#fff">7.0</text>
+        <text id="phHead" x="116" y="149" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#065f46">নিরপেক্ষ দ্রবণ (বিশুদ্ধ পানি ও নবজাতকের ত্বক)</text>
+        <foreignObject x="116" y="156" width="525" height="54">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="phNote" style="font-family:'Noto Sans Bengali',sans-serif;font-size:13.8px;line-height:1.5;color:#334155"></div>
+        </foreignObject>
+      </svg>
+    </div>
+
+    <div id="mission2"></div>
+  </section>
+
+  <!-- Section 3: Table 7.01 Indicator Tester & Soil pH -->
+  <section>
+    <h2>🎨 ৩. ক্ষারকে ৪টি নির্দেশকের রঙ (টেবিল ৭.০১) ও মাটির pH</h2>
+    <div class="coach">
+      <span class="coach-ico">🧬</span>
+      <div><b>মাটির pH রহস্য:</b> মাটির স্বাভাবিক pH <b>৪ থেকে ৮</b>। pH <b>৩-এর কম</b> হলে মাটির দরকারি <b>ক্যালসিয়াম (Ca) ও ম্যাগনেসিয়াম (Mg)</b> চলে যায় → Ca/Mg-যুক্ত সার বা চুন দিয়ে ঠিক করতে হয়। আর pH <b>৯.৫-এর বেশি</b> হলে <b>Al³⁺ (অ্যালুমিনিয়াম আয়ন)</b> গাছের মূলে ঢুকে মারাত্মক ক্ষতি করে → নাইট্রেট ও ফসফেট সার দিয়ে ঠিক করতে হয়!</div>
+    </div>
+
+    <table class="ind-table">
+      <thead>
+        <tr><th>নির্দেশক (Indicator)</th><th>নির্দেশকের মূল রঙ</th><th>ক্ষারকে ধারণকৃত রঙ (মনে রাখো!)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>লাল লিটমাস কাগজ</td><td>লাল</td><td><b style="color:#2563eb">নীল</b></td></tr>
+        <tr><td>মিথাইল অরেঞ্জ</td><td>কমলা</td><td><b style="color:#ca8a04">হলুদ</b></td></tr>
+        <tr><td>মিথাইল রেড</td><td>লাল</td><td><b style="color:#ca8a04">হলুদ</b></td></tr>
+        <tr><td><b>ফেনলফথ্যালিন</b></td><td><b>বর্ণহীন</b></td><td><b style="color:#db2777">গোলাপি (Pink!)</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="mn">
+      <h4>🧠 মানবদেহের ৪টি জাদুকরী pH সংখ্যা</h4>
+      <p style="margin:0">• <b>ধমনির রক্ত = ৭.৪</b> (±০.৮ হেরফেরে মারাত্মক বিপর্যয়/মৃত্যু!)<br>
+      • <b>জিহ্বার লালা = ৬.৬</b> (সবচেয়ে কার্যকর)<br>
+      • <b>পাকস্থলী = ২.০</b> (±০.৫ হেরফেরে বদহজম!)<br>
+      • <b>প্রস্রাব &lt; ৭</b> (স্বাভাবিক) · <b>বড়দের ত্বক = ৪–৬ (ফেসওয়াশ ৫.৫)</b> · <b>নবজাতকের ত্বক ≈ ৭</b></p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ টুথপেস্ট লাল লিটমাসকে নীল করে কেন?</b>
+        <div class="ans">টুথপেস্ট ক্ষারীয় (pH <b>৯–১১</b>; ক্যালসিয়াম হাইড্রোক্সাইড, বেকিং সোডা ও টেট্রাসোডিয়াম পাইরোফসফেট থাকে)। তাই এটি লাল লিটমাসকে নীল করে এবং খাওয়ার পর মুখে সৃষ্ট এসিড প্রশমিত করে!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ কোন কোন শিল্পে pH নিয়ন্ত্রণ অপরিহার্য?</b>
+        <div class="ans">ওষুধ, কলমের কালি, বেকারি, লজেন্স/মিষ্টি, চামড়া প্রক্রিয়াকরণ, আলোকচিত্র, রঙ তৈরি এবং ধাতব পদার্থের <b>ইলেকট্রোপ্লেটিং</b> শিল্পে!</div>
+      </div>
+    </div>
+
+    <h3>🎮 মিল করো: জীবন ও কৃষির সঠিক pH মান</h3>
+    <div id="matchBox2"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox2"></div>
+    <div id="quizBox2" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: pH = −log[H⁺] ও লগারিদমিক স্কেল</summary>
+      <div class="bridge-body">
+        <p>১৯০৯ সালে ড্যানিশ বিজ্ঞানী সোরেনসেন pH স্কেল উদ্ভাবন করেন: <code>pH = -log₁₀[H⁺]</code>। এটি লগারিদমিক স্কেল — অর্থাৎ pH ১ কমলে দ্রবণের অম্লত্ব <b>১০ গুণ</b> বেড়ে যায়! তাই pH ২ (পাকস্থলী) হলো pH ৫ (কফি)-এর চেয়ে <code>10³ = 1000</code> গুণ বেশি অম্লীয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একজন কৃষককে কীভাবে বোঝাবে যে তার জমির মাটির pH <b>২.৮</b> হলে কী ক্ষতি হচ্ছে আর pH <b>৯.৮</b> হলে কোন আয়নটি গাছের মূলের ক্ষতি করে?</p>
+      <button class="btn" id="teachBtn2">✅ মাটির pH ও রক্তের pH দুটোই স্পষ্টভাবে ব্যাখ্যা করতে পারছি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'pH স্কেল, নির্দেশক ও জীবন-কৃষি',
+  tag: 'অধ্যায় ৭ · পাঠ ২',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-03-bases-neutralization-salts.html'
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut2');
+  if (btn.dataset.p === 'baby') {
+    L.good();
+    out.textContent = '🌟 একদম সঠিক! বড়দের ত্বক এসিডিক (pH ৪–৬) তাই ৫.৫ উপযুক্ত, কিন্তু নবজাতকের ত্বকের pH ৭-এর কাছাকাছি হওয়ায় pH ৫.৫ প্রসাধনী শিশুর ত্বকের ক্ষতি করতে পারে!';
+  } else {
+    L.pop();
+    out.textContent = '💡 নবজাতকের ত্বক এসিডিক নয় — এর pH নিরপেক্ষ ৭-এর কাছাকাছি! তাই বড়দের ৫.৫ pH লোশন শিশুর ত্বকে মানায় না।';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+// Draw 15 Universal Indicator Bars
+const COLORS = ['#ef4444','#f97316','#fb923c','#facc15','#eab308','#a3e635','#4ade80','#22c55e','#14b8a6','#06b6d4','#38bdf8','#3b82f6','#6366f1','#7c3aed','#581c87'];
+const barsG = document.getElementById('phBars');
+for (let i = 0; i <= 14; i++) {
+  const x = 28 + i * 41.6;
+  barsG.innerHTML += `<rect x="${x}" y="30" width="38" height="58" rx="6" fill="${COLORS[i]}"/><text x="${x + 19}" y="22" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#334155">${L.BN(i)}</text>`;
+}
+
+const m2 = L.mission(document.getElementById('mission2'), [
+  'পাকস্থলী (pH ২.০) ও ধমনির রক্ত (pH ৭.৪) উভয়ই পরীক্ষা করো',
+  'অম্লীয় মাটি (<৩) এবং ক্ষারীয় মাটি (>৯.৫)-এর ক্ষতিকর প্রভাব দেখো',
+  'বড়দের ত্বক (৫.৫) ও টুথপেস্ট (৯–১১) যাচাই করো'
+], 'l2-lab', 'pH বিশেষজ্ঞ');
+
+let gotStomach = false, gotBlood = false, gotAcidSoil = false, gotAlkSoil = false, gotSkin = false, gotPaste = false;
+
+function setPH(v) {
+  v = Math.max(0, Math.min(14, Number(v)));
+  document.getElementById('phSlider').value = v;
+  document.getElementById('phVal').textContent = v.toFixed(1);
+  const idx = Math.round(v);
+  const col = COLORS[idx];
+  const px = 47 + v * 41.6;
+  document.getElementById('phPtr').setAttribute('points', `${px},94 ${px - 9},110 ${px + 9},110`);
+  document.getElementById('dropCol').setAttribute('fill', col);
+  document.getElementById('dropTxt').textContent = v.toFixed(1);
+
+  let head = '', note = '';
+  if (v < 2.4) {
+    head = 'তীব্র অম্লীয় (পাকস্থলীর HCl ≈ ২.০)';
+    note = 'খাদ্য হজমের জন্য পাকস্থলীর pH = ২.০। এই মান ±০.৫ হেরফের হলেই বদহজম হয়!';
+    gotStomach = true;
+  } else if (v < 3.5) {
+    head = 'অতিরিক্ত অম্লীয় মাটি (pH < ৩)';
+    note = 'মাটির pH ৩-এর কম হলে দরকারি <b>Ca ও Mg</b> মাটি থেকে চলে যায় ও উর্বরতা নষ্ট হয়। প্রতিকার: Ca/Mg-যুক্ত সার বা চুন!';
+    gotAcidSoil = true;
+  } else if (v < 6.2) {
+    head = 'মৃদু অম্লীয় (বড়দের ত্বক pH ৪–৬, ফেসওয়াশ ৫.৫)';
+    note = 'বড়দের ত্বক কিছুটা এসিডিক বলে ফেসওয়াশের pH ৫.৫ রাখা হয়। ফলের রস ও সফট ড্রিংকসও অম্লীয় (নীল লিটমাস লাল করে)।';
+    gotSkin = true;
+  } else if (v < 6.9) {
+    head = 'সামান্য অম্লীয় (জিহ্বার লালা ≈ ৬.৬ · প্রস্রাব < ৭)';
+    note = 'জিহ্বার লালার pH ৬.৬-এর কাছাকাছি থাকলে সবচেয়ে কার্যকরভাবে হজমে সহায়তা করে।';
+  } else if (v <= 7.1) {
+    head = 'নিরপেক্ষ (বিশুদ্ধ পানি = ৭.০ · নবজাতকের ত্বক ≈ ৭)';
+    note = 'এসিড বা ক্ষার নেই! নবজাতক শিশুর ত্বকের pH ৭-এর কাছাকাছি হওয়ায় বড়দের ৫.৫ pH লোশন শিশুর জন্য নিরাপদ নয়।';
+  } else if (v <= 8.0) {
+    head = 'সামান্য ক্ষারীয় (ধমনির রক্ত = ৭.৪)';
+    note = 'আমাদের ধমনির রক্তের pH প্রায় <b>৭.৪</b>। এর ±০.৮ হেরফের হলে মারাত্মক বিপর্যয় এমনকি মৃত্যুও হতে পারে!';
+    gotBlood = true;
+  } else if (v <= 9.5) {
+    head = 'মাঝারি ক্ষারীয় (টুথপেস্ট pH ৯–১১ শুরু)';
+    note = 'টুথপেস্ট লাল লিটমাসকে নীল করে এবং খাওয়ার পর মুখে তৈরি হওয়া এসিড নিষ্ক্রিয় করে দাঁতের ক্ষয় রোধ করে।';
+    gotPaste = true;
+  } else {
+    head = 'অতিরিক্ত ক্ষারীয় (মাটি > ৯.৫ · টুথপেস্ট ৯–১১)';
+    note = 'মাটির pH ৯.৫-এর বেশি হলে <b>Al³⁺ (অ্যালুমিনিয়াম আয়ন)</b> গাছের মূলে ঢুকে মারাত্মক ক্ষতি করে! প্রতিকার: নাইট্রেট ও ফসফেট সার।';
+    gotAlkSoil = true; gotPaste = true;
+  }
+
+  document.getElementById('phHead').textContent = head;
+  document.getElementById('phNote').innerHTML = note;
+
+  if (gotStomach && gotBlood) m2.hit(0);
+  if (gotAcidSoil && gotAlkSoil) m2.hit(1);
+  if (gotSkin && gotPaste) m2.hit(2);
+}
+
+document.getElementById('phSlider').addEventListener('input', e => setPH(e.target.value));
+document.querySelectorAll('#phPresets .p-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#phPresets .p-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop();
+  setPH(b.dataset.v);
+}));
+setPH(7);
+
+// Match Game
+L.match(document.getElementById('matchBox2'), [
+  ['ধমনির রক্তের স্বাভাবিক pH', '৭.৪ (সামান্য ক্ষারধর্মী)'],
+  ['পাকস্থলীতে খাদ্য হজমের pH', '২.০ (±০.৫ হেরফেরে বদহজম)'],
+  ['জিহ্বার লালার কার্যকর pH', '৬.৬'],
+  ['বড়দের মুখ ধোয়ার ফেসওয়াশের pH', '৫.৫ (ত্বকের pH ৪–৬)'],
+  ['নবজাতক শিশুর ত্বকের pH', '৭-এর কাছাকাছি (নিরপেক্ষ)'],
+  ['টুথপেস্টের pH পরিসর', '৯ থেকে ১১ (ক্ষারীয়)']
+], 'l2-match', 'pH ম্যাচ মাস্টার');
+
+// Solve
+L.solve(document.getElementById('solveBox2'), [
+  {
+    q: '১) ধমনির রক্তের স্বাভাবিক pH ৭.৪। এতে কত (±) হেরফের হলে মারাত্মক বিপর্যয় বা মৃত্যু ঘটতে পারে?',
+    ans: 0.8,
+    tol: 0.05,
+    hint: 'পৃষ্ঠা ১৫৫ অনুযায়ী ধমনির রক্তে ±০.৮ হেরফের মারাত্মক!'
+  },
+  {
+    q: '২) মাটির pH কত-এর বেশি হলে Al³⁺ আয়ন গাছের মূলের মারাত্মক ক্ষতি করে?',
+    ans: 9.5,
+    tol: 0.05,
+    hint: '৩-এর কম হলে Ca/Mg হারায়, আর ৯.৫-এর বেশি হলে Al³⁺ ক্ষতি করে!'
+  }
+], 'l2-solve', 'pH সংখ্যা হিসাব');
+
+// Quiz
+L.quiz(document.getElementById('quizBox2'), [
+  [
+    'ক্ষারকের সংস্পর্শে বর্ণহীন ফেনলফথ্যালিন নির্দেশকের রঙ কী হয়?',
+    ['গোলাপি', 'হলুদ', 'নীল', 'লাল'],
+    'টেবিল ৭.০১ অনুযায়ী বর্ণহীন ফেনলফথ্যালিন ক্ষারকের সংস্পর্শে গোলাপি রঙ ধারণ করে।',
+    'মিথাইল অরেঞ্জ ও মিথাইল রেড ক্ষারকে হলুদ হয়; ফেনলফথ্যালিন হয় উজ্জ্বল গোলাপি!'
+  ],
+  [
+    'অতিরিক্ত ক্ষারীয় মাটির (pH > ৯.৫) pH নিয়ন্ত্রণে কোন জাতীয় সার ব্যবহার করা হয়?',
+    ['নাইট্রেট ও ফসফেটজাতীয় সার', 'ক্যালসিয়াম ও ম্যাগনেসিয়াম সার', 'শুধু খাবার লবণ', 'চুন (CaO)'],
+    'ক্ষারীয় মাটিতে নাইট্রেট ও ফসফেটজাতীয় সার ব্যবহার করা হয়, আর এসিডিক মাটিতে Ca/Mg-যুক্ত সার বা চুন লাগে।',
+    'চুন ও Ca/Mg লাগে এসিডিক মাটিতে — ক্ষারীয় মাটিতে লাগে নাইট্রেট ও ফসফেট!'
+  ],
+  [
+    'মিথাইল অরেঞ্জ ও মিথাইল রেড — উভয়ই ক্ষারকে কোন রঙ ধারণ করে?',
+    ['হলুদ', 'গোলাপি', 'নীল', 'সবুজ'],
+    'মিথাইল অরেঞ্জ (কমলা) এবং মিথাইল রেড (লাল) — দুটিই ক্ষারকে হলুদ রঙ ধারণ করে।',
+    'দুটি মিথাইল নির্দেশকই ক্ষারকে একই উজ্জ্বল রঙ দেখায়!'
+  ]
+], 'l2-quiz', 'pH ও নির্দেশক কুইজ');
+
+document.getElementById('teachBtn2').addEventListener('click', () => {
+  L.win('l2-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('চমৎকার! pH স্কেল ও নির্দেশক এখন তোমার হাতের মুঠোয়।');
+});
+</script>
+</body>
+</html>

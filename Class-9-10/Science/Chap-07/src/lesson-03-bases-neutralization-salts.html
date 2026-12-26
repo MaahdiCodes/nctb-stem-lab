@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: ক্ষারক, প্রশমন ও লবণের ব্যবহার — বিজ্ঞান অধ্যায় ৭</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--#common-->
+<style>
+  :root { --accent: #059669; --accent-soft: #d1fae5; }
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #6ee7b7; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-ico { font-size: 28px; flex: 0 0 auto; line-height: 1.1; }
+  .coach b { color: #065f46; }
+  .pred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pred-btn { padding: 10px 16px; border-radius: 14px; border: 1.5px solid #6ee7b7; background: #fff; color: #1e293b; font: 700 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #d1fae5; border-color: #059669; color: #064e3b; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .rx-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e293b; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .rx-btn.on, .rx-btn.on:hover:not(:disabled) { background: #d1fae5; border-color: #059669; color: #064e3b; }
+  .salt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin: 12px 0; }
+  .salt-card { background: #fff; border: 1.5px solid #a7f3d0; border-radius: 14px; padding: 12px; font-size: 14px; }
+  .salt-card b { display: block; color: #065f46; font-family: 'Hind Siliguri', sans-serif; margin-bottom: 4px; }
+  .mn { background: #ecfdf5; border: 1.5px dashed #10b981; border-radius: 16px; padding: 14px 16px; margin: 14px 0; }
+  .mn h4 { margin: 0 0 6px; color: #065f46; font-family: 'Hind Siliguri', sans-serif; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 14px; cursor: pointer; }
+  .flip:hover { border-color: #059669; }
+  .flip .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #065f46; font-weight: 600; }
+  .flip.open .ans { display: block; }
+  .bridge-body { padding: 10px 4px 4px; font-size: 15.5px; line-height: 1.75; }
+  .teach { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Section 1: Hook & Prediction -->
+  <section>
+    <h2>🧼 ১. প্রশমন বিক্রিয়া ও লবণের অবাক করা চরিত্র!</h2>
+    <div class="coach">
+      <span class="coach-ico">⚖️</span>
+      <div><b>প্রশমন (Neutralization):</b> এসিড আর ক্ষার পরস্পর বিপরীতধর্মী! এরা বিক্রিয়া করে একে অপরকে নিষ্ক্রিয় করে <b>লবণ + পানি</b> তৈরি করে। পানিতে দ্রবণীয় ক্ষারক অর্থাৎ ক্ষারসমূহ পানিতে <b>OH⁻ (হাইড্রোক্সাইড আয়ন)</b> দেয় (যেমন: NaOH, KOH, NH₄OH)।</div>
+    </div>
+
+    <div id="predBox3" class="card">
+      <p><b>বিস্ময়কর প্রশ্ন — আগে অনুমান করো:</b> খাবার লবণ (NaCl) নিরপেক্ষ। কিন্তু <b>বেকিং সোডা (NaHCO₃)</b> একটি লবণ হওয়া সত্ত্বেও এর জলীয় দ্রবণ নীল লিটমাসকে লাল করে কেন?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-p="hplus">কারণ পানিতে NaHCO₃ → Na⁺ + H⁺ + CO₃²⁻ অর্থাৎ হাইড্রোজেন আয়ন (H⁺) দেয়!</button>
+        <button class="pred-btn" data-p="oh">কারণ এতে প্রচুর হাইড্রোক্সাইড আয়ন (OH⁻) থাকে</button>
+      </div>
+      <div id="predOut3" style="margin-top:10px;font-weight:600;color:#065f46"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Neutralization & Salt Reactions Lab -->
+  <section>
+    <h2>🧪 ২. ইন্টারঅ্যাকটিভ প্রশমন ও লবণ ল্যাবরেটরি</h2>
+    <p>পাঁচটি বাস্তব রাসায়নিক ঘটনা বেছে নিয়ে বিক্রিয়া ও লিটমাস/গ্যাসের পরিবর্তন হাতে-কলমে দেখো!</p>
+
+    <div class="lab-controls" id="rxTabs">
+      <button class="rx-btn on" data-r="antacid">💊 এন্টাসিড (পাকস্থলী)</button>
+      <button class="rx-btn" data-r="insect">🐜 পিঁপড়া/মৌমাছি বনাম বোলতা</button>
+      <button class="rx-btn" data-r="soil">🌾 মাটির চুন + ডিমের খোসা</button>
+      <button class="rx-btn" data-r="saltlit">🧂 NaHCO₃ বনাম Na₂CO₃ লিটমাস</button>
+      <button class="rx-btn" data-r="mghcl">🫧 ধাতু + এসিড (Mg + HCl)</button>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="rxSvg" viewBox="0 0 680 250" width="100%" aria-label="প্রশমন ও লবণ ল্যাব">
+        <rect x="0" y="0" width="680" height="250" rx="18" fill="#f0fdf4" stroke="#6ee7b7" stroke-width="2"/>
+        <!-- Left Reaction Visual -->
+        <rect x="20" y="22" width="256" height="206" rx="16" fill="#064e3b" stroke="#10b981" stroke-width="2.5"/>
+        <g id="rxArt"></g>
+        <!-- Right Explanation -->
+        <rect x="292" y="22" width="368" height="206" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+        <text id="rxTitle" x="312" y="52" font-family="Hind Siliguri" font-weight="700" font-size="17" fill="#065f46">পাকস্থলীর এন্টাসিড প্রশমন</text>
+        <text id="rxEq" x="312" y="78" font-family="Fredoka, Hind Siliguri, sans-serif" font-weight="700" font-size="13.8" fill="#0284c7">2HCl + Mg(OH)₂ → MgCl₂ + 2H₂O</text>
+        <foreignObject x="310" y="90" width="335" height="128">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="rxDesc" style="font-family:'Noto Sans Bengali',sans-serif;font-size:13.8px;line-height:1.58;color:#334155"></div>
+        </foreignObject>
+      </svg>
+    </div>
+
+    <div id="mission3"></div>
+  </section>
+
+  <!-- Section 3: Everyday, Agricultural & Industrial Salts -->
+  <section>
+    <h2>🧂 ৩. গৃহস্থালি, কৃষি ও শিল্পে লবণের ব্যবহার (পৃষ্ঠা ১৬১–১৬২)</h2>
+    <div class="coach">
+      <span class="coach-ico">🧤</span>
+      <div><b>সাবধানতা:</b> বেশি কাপড় একসাথে ধুলে সাবানের ক্ষারে হাতের তালু থেকে চামড়া ওঠে! তাই শক্তিশালী ক্ষারীয় দ্রব্যে কাজ করার সময় <b>রাবারের মোজা ও অ্যাপ্রোন</b> পরা উচিত।</div>
+    </div>
+
+    <div class="salt-grid">
+      <div class="salt-card">
+        <b>🍽️ খাবার ও গৃহস্থালি লবণ</b>
+        • খাবার লবণ: <b>NaCl</b><br>
+        • টেস্টিং সল্ট: <b>মনো সোডিয়াম গ্লুটামেট</b><br>
+        • কাপড় কাচার সোডা: <b>Na₂CO₃</b><br>
+        • জীবাণুনাশক: তুঁতে (<b>CuSO₄·5H₂O</b>) ও ফিটকিরি (<b>K₂SO₄·Al₂(SO₄)₃·24H₂O</b>)
+      </div>
+      <div class="salt-card">
+        <b>🧼 সাবান বনাম শেভিং ফোম</b>
+        • কাপড় কাচার শক্ত সাবান: <b>সোডিয়াম স্টিয়ারেট (C₁₇H₃₅COONa)</b> — NaOH + চর্বি/তেল!<br>
+        • শেভিং ফোম / নরম সাবান: <b>পটাশিয়াম স্টিয়ারেট (C₁₇H₃₅COOK)</b> — KOH + চর্বি/তেল!
+      </div>
+      <div class="salt-card">
+        <b>🌾 কৃষিকাজে লবণ</b>
+        • এসিডিটি দূর: চুনাপাথর (<b>CaCO₃</b>)<br>
+        • সার: NH₄NO₃, (NH₄)₃PO₄, KNO₃<br>
+        • শৈবাল, ব্যাকটেরিয়া ও ভাইরাস রোধ: <b>তুঁতে / কপার সালফেট (CuSO₄)</b>!
+      </div>
+      <div class="salt-card">
+        <b>🏭 শিল্পে ও অদ্রবণীয় লবণ</b>
+        • চামড়া ট্যানিং, মাখন-পনির, স্যালাইন, রঙ ফিক্স, রাবার ল্যাটেক্স পৃথককরণ, ডিটারজেন্ট ফিলার!<br>
+        • শিল্প প্রভাবক: CuSO₄, HgSO₄, Ag₂SO₄।<br>
+        • <b>পানিতে অদ্রবণীয় লবণ:</b> CaCO₃, Ag₂SO₄, AgCl!
+      </div>
+    </div>
+
+    <div class="mn">
+      <h4>🧠 পিঁপড়া-মৌমাছি বনাম বোলতা — এক লাইনে মনে রাখো!</h4>
+      <p style="margin:0">• <b>পিঁপড়া কামড় / মৌমাছি হুল:</b> <b>ফরমিক এসিড</b> (মৌমাছিতে সাথে <b>মেলিটিন ও অ্যাপামিন</b>) → প্রশমনে <b>ক্ষার</b>: চুন, বেকিং সোডা বা <b>ক্যালামিন লোশন (ZnCO₃)</b>!<br>
+      • <b>বোলতার হুল:</b> ক্ষারীয় <b>হিস্টামিন</b> → প্রশমনে <b>এসিড</b>: <b>ভিনেগার</b>!</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" tabindex="0">
+        <b>❓ সোডিয়াম কার্বনেট (Na₂CO₃)-এর জলীয় দ্রবণ লাল লিটমাসকে নীল করে কেন?</b>
+        <div class="ans">পানিতে <code>Na₂CO₃ + H₂O → NaOH + H₂CO₃</code> তৈরি হয়। এখানে <b>NaOH শক্তিশালী ক্ষার</b> (সম্পূর্ণ বিয়োজিত → প্রচুর OH⁻) কিন্তু <b>H₂CO₃ দুর্বল এসিড</b> (আংশিক বিয়োজিত)। তাই দ্রবণে OH⁻-এর আধিক্যে এটি ক্ষারীয় হয়!</div>
+      </div>
+      <div class="flip" tabindex="0">
+        <b>❓ ডিম ভিনেগারে ডুবিয়ে রাখলে খোসা নরম তুলতুলে হয়ে যায় কেন?</b>
+        <div class="ans">ডিমের শক্ত খোসা মূলত <b>ক্যালসিয়াম কার্বনেট (CaCO₃)</b> লবণ। কার্বনেট লবণ এসিডের (ভিনেগার) সাথে বিক্রিয়া করে <b>CO₂ গ্যাস</b> ও পানিতে দ্রবণীয় লবণ তৈরি করে খোসাটিকে গলিয়ে ফেলে!</div>
+      </div>
+    </div>
+
+    <h3>🎮 বাছাই করো: সাবান, অদ্রবণীয় লবণ নাকি এন্টাসিড?</h3>
+    <div id="sortBox3"></div>
+  </section>
+
+  <!-- Section 4: Solve & Quiz -->
+  <section>
+    <h2>🎯 ৪. দ্রুত হিসাব ও যাচাই (Solve + Quiz)</h2>
+    <div id="solveBox3"></div>
+    <div id="quizBox3" style="margin-top:18px"></div>
+  </section>
+
+  <!-- Section 5: Bridge & Teach-Back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: লবণের আর্দ্রবিশ্লেষণ (Salt Hydrolysis) ও স্যাপোনিফিকেশন</summary>
+      <div class="bridge-body">
+        <p>কোনো লবণ সবল ক্ষার + দুর্বল এসিড থেকে তৈরি হলে (যেমন Na₂CO₃ ← NaOH + H₂CO₃) তার জলীয় দ্রবণ ক্ষারীয় হয় — রসায়নে একে <b>লবণের আর্দ্রবিশ্লেষণ (Salt Hydrolysis)</b> বলে! তেল/চর্বির সাথে NaOH বা KOH ফুটিয়ে সাবান তৈরির প্রক্রিয়ার নাম <b>স্যাপোনিফিকেশন (Saponification)</b>।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>তোমার বন্ধুকে সহজ ভাষায় বুঝিয়ে দাও: <b>পিঁপড়া কামড়ালে</b> ক্যালামিন লোশন (ZnCO₃) দেওয়া হয়, কিন্তু <b>বোলতা কামড়ালে</b> ভিনেগার দেওয়া হয় কেন?</p>
+      <button class="btn" id="teachBtn3">✅ এসিড ও ক্ষারের প্রশমন দিয়ে পরিষ্কারভাবে বলতে পারছি!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'ক্ষারক, প্রশমন ও লবণের ব্যবহার',
+  tag: 'অধ্যায় ৭ · পাঠ ৩',
+  color: '#059669',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const out = document.getElementById('predOut3');
+  if (btn.dataset.p === 'hplus') {
+    L.good();
+    out.textContent = '🌟 একদম সঠিক! বেকিং সোডা (NaHCO₃) লবণ হলেও পানিতে H⁺ আয়ন উৎপন্ন করে বলে এর জলীয় দ্রবণ অম্লীয় হয় এবং নীল লিটমাসকে লাল করে (পৃষ্ঠা ১৬০)।';
+  } else {
+    L.pop();
+    out.textContent = '💡 OH⁻ থাকলে লাল লিটমাস নীল হতো (যেমন Na₂CO₃-এ হয়)! কিন্তু NaHCO₃ পানিতে H⁺ উৎপন্ন করে বলে নীল লিটমাস লাল হয়!';
+  }
+}));
+
+document.querySelectorAll('.flip').forEach(el => {
+  el.addEventListener('click', () => { el.classList.toggle('open'); L.pop(); });
+});
+
+const RX = {
+  antacid: {
+    title: 'পাকস্থলীর এন্টাসিড প্রশমন বিক্রিয়া',
+    eq: '2HCl + Mg(OH)₂ → MgCl₂ + 2H₂O | 3HCl + Al(OH)₃ → AlCl₃ + 3H₂O',
+    desc: 'পাকস্থলীতে অতিরিক্ত HCl জমলে ব্যথা হয়। এন্টাসিডে থাকা <b>ম্যাগনেসিয়াম হাইড্রোক্সাইড [Mg(OH)₂]</b> ও <b>অ্যালুমিনিয়াম হাইড্রোক্সাইড [Al(OH)₃]</b> ক্ষারক HCl-কে প্রশমিত করে নিরপেক্ষ লবণ ও পানি বানায়!',
+    art: `<text x="148" y="60" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">💊 এন্টাসিড + পাকস্থলী</text>
+      <circle cx="96" cy="122" r="32" fill="#ef4444"/><text x="96" y="127" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#fff">HCl</text>
+      <text x="148" y="128" text-anchor="middle" font-size="20" fill="#fff">+</text>
+      <circle cx="200" cy="122" r="34" fill="#38bdf8"/><text x="200" y="126" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12.5" fill="#0c4a6e">Mg(OH)₂</text>
+      <text x="148" y="192" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#6ee7b7">→ MgCl₂ (লবণ) + H₂O (প্রশমিত!)</text>`
+  },
+  insect: {
+    title: 'পিঁপড়া/মৌমাছি বনাম বোলতার হুল প্রশমন',
+    eq: 'পিঁপড়া/মৌমাছি (ফরমিক এসিড) + ক্যালামিন (ZnCO₃) → আরাম!',
+    desc: 'পিঁপড়ার কামড়ে <b>ফরমিক এসিড</b> আর মৌমাছির হুলে <b>ফরমিক এসিড + মেলিটিন + অ্যাপামিন</b> থাকে → তাই ক্ষারীয় <b>ক্যালামিন লোশন (ZnCO₃)</b>, চুন বা বেকিং সোডা লাগে! কিন্তু বোলতার হুলে ক্ষারীয় হিস্টামিন থাকে → ভিনেগার লাগে!',
+    art: `<text x="148" y="56" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">🐜 পিঁপড়া/মৌমাছি ফার্স্ট এইড</text>
+      <rect x="42" y="78" width="212" height="46" rx="10" fill="#7f1d1d"/><text x="148" y="106" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#fecaca">ফরমিক এসিড + মেলিটিন + অ্যাপামিন</text>
+      <text x="148" y="148" text-anchor="middle" font-size="18" fill="#fde047">⬇ প্রশমন</text>
+      <rect x="42" y="160" width="212" height="44" rx="10" fill="#047857"/><text x="148" y="187" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13.5" fill="#d1fae5">ক্যালামিন (ZnCO₃) / চুন / বেকিং সোডা</text>`
+  },
+  soil: {
+    title: 'মাটির এসিডিটি রোধ ও কার্বনেট-এসিড বিক্রিয়া',
+    eq: 'CaO + H₂SO₄ → CaSO₄ + H₂O | CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂↑',
+    desc: 'মাটির এসিডিটি দূর করতে <b>চুন (CaO)</b>, <b>মিল্ক অব লাইম / স্ল্যাকড লাইম [Ca(OH)₂]</b> বা <b>চুনাপাথর (CaCO₃)</b> দেওয়া হয়। কার্বনেট লবণ (যেমন ডিমের খোসা CaCO₃) এসিডের সাথে বিক্রিয়ায় <b>CO₂ গ্যাস</b> উৎপন্ন করে!',
+    art: `<text x="148" y="56" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">🌾 মাটি ও ডিমের খোসা (CaCO₃)</text>
+      <ellipse cx="148" cy="126" rx="44" ry="52" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+      <text x="148" y="130" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#92400e">CaCO₃</text>
+      <circle cx="96" cy="96" r="8" fill="#7dd3fc"/><circle cx="204" cy="92" r="10" fill="#7dd3fc"/>
+      <text x="148" y="205" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="13" fill="#6ee7b7">ভিনেগারে বুদবুদ (CO₂↑) → নরম খোসা!</text>`
+  },
+  saltlit: {
+    title: 'বেকিং সোডা (NaHCO₃) বনাম কাপড় কাচার সোডা (Na₂CO₃)',
+    eq: 'NaHCO₃ → Na⁺ + H⁺ + CO₃²⁻ | Na₂CO₃ + H₂O → NaOH + H₂CO₃',
+    desc: 'লবণ মাত্রই নিরপেক্ষ নয়! <b>NaCl</b> নিরপেক্ষ; কিন্তু <b>NaHCO₃</b> পানিতে H⁺ দিয়ে <b>অম্লীয়</b> (নীল লিটমাস → লাল) এবং <b>Na₂CO₃</b> পানিতে সবল ক্ষার NaOH ও দুর্বল এসিড H₂CO₃ তৈরি করে <b>ক্ষারীয়</b> (লাল লিটমাস → নীল)!',
+    art: `<text x="148" y="54" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">🧂 লবণের লিটমাস পরীক্ষা</text>
+      <rect x="44" y="76" width="94" height="106" rx="12" fill="#fee2e2"/><text x="91" y="114" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#991b1b">NaHCO₃</text><text x="91" y="142" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12" fill="#dc2626">নীল → লাল</text><text x="91" y="164" text-anchor="middle" font-family="Hind Siliguri" font-size="11.5" fill="#7f1d1d">(অম্লীয়)</text>
+      <rect x="158" y="76" width="94" height="106" rx="12" fill="#dbeafe"/><text x="205" y="114" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1e3a8a">Na₂CO₃</text><text x="205" y="142" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="12" fill="#2563eb">লাল → নীল</text><text x="205" y="164" text-anchor="middle" font-family="Hind Siliguri" font-size="11.5" fill="#1e40af">(ক্ষারীয়)</text>`
+  },
+  mghcl: {
+    title: 'ল্যাবে ধাতু ও এসিড থেকে লবণ তৈরি (চিত্র ৭.১৩)',
+    eq: 'Mg + 2HCl → MgCl₂ (ম্যাগনেসিয়াম ক্লোরাইড) + H₂↑ (বুদবুদ!)',
+    desc: 'পাতলা HCl-এ ম্যাগনেসিয়াম রিবন যোগ করলে <b>হাইড্রোজেন (H₂) গ্যাসের বুদবুদ</b> ওঠে! বুদবুদ থেমে গেলে অতিরিক্ত Mg ছেঁকে নিয়ে দ্রবণ বাষ্পীভূত করলে পাত্রের তলায় <b>MgCl₂ লবণের দানা</b> পাওয়া যায়!',
+    art: `<text x="148" y="54" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#fde047">🫧 Mg + 2HCl → MgCl₂ + H₂↑</text>
+      <path d="M88,82 L88,186 Q88,198 100,198 L196,198 Q208,198 208,186 L208,82" fill="#bae6fd" stroke="#e0f2fe" stroke-width="3"/>
+      <rect x="118" y="172" width="60" height="14" rx="4" fill="#64748b"/>
+      <circle cx="132" cy="145" r="7" fill="#fff"/><circle cx="155" cy="126" r="9" fill="#fff"/><circle cx="145" cy="100" r="6" fill="#fff"/>
+      <text x="148" y="118" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="13" fill="#0369a1">H₂↑</text>`
+  }
+};
+
+const m3 = L.mission(document.getElementById('mission3'), [
+  'এন্টাসিড ও পিঁপড়া/মৌমাছি প্রশমন উভয়ই দেখো',
+  'NaHCO₃ বনাম Na₂CO₃ লিটমাস পার্থক্য পরীক্ষা করো',
+  'Mg + HCl থেকে MgCl₂ লবণ ও H₂ বুদবুদ পরীক্ষা দেখো'
+], 'l3-lab', 'প্রশমন ও লবণ মাস্টার');
+
+let gotAnt = false, gotIns = false;
+function renderRx(k) {
+  const r = RX[k];
+  document.getElementById('rxTitle').textContent = r.title;
+  document.getElementById('rxEq').textContent = r.eq;
+  document.getElementById('rxDesc').innerHTML = r.desc;
+  document.getElementById('rxArt').innerHTML = r.art;
+  if (k === 'antacid') gotAnt = true;
+  if (k === 'insect') gotIns = true;
+  if (gotAnt && gotIns) m3.hit(0);
+  if (k === 'saltlit') m3.hit(1);
+  if (k === 'mghcl') m3.hit(2);
+}
+
+document.querySelectorAll('#rxTabs .rx-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#rxTabs .rx-btn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  L.pop(); renderRx(b.dataset.r);
+}));
+renderRx('antacid');
+
+// Sort Game
+L.sort(document.getElementById('sortBox3'), {
+  buckets: [
+    { id: 'ant', label: '💊 এন্টাসিড ক্ষারক' },
+    { id: 'insol', label: '🪨 পানিতে অদ্রবণীয় লবণ' },
+    { id: 'soap', label: '🧼 সাবান / শেভিং ফোম' }
+  ],
+  items: [
+    { text: 'Mg(OH)₂ ও Al(OH)₃', bucket: 'ant' },
+    { text: 'CaCO₃ ও AgCl', bucket: 'insol' },
+    { text: 'সিলভার সালফেট (Ag₂SO₄)', bucket: 'insol' },
+    { text: 'C₁₇H₃₅COONa ও C₁₇H₃₅COOK', bucket: 'soap' }
+  ]
+}, 'l3-sort', 'ক্ষার ও লবণ বাছাই');
+
+// Solve
+L.solve(document.getElementById('solveBox3'), [
+  {
+    q: '১) সমতা বিধান করো: ? HCl + Al(OH)₃ → AlCl₃ + 3H₂O — এখানে HCl-এর সামনে কত বসবে?',
+    ans: 3,
+    hint: 'Al(OH)₃-এ ৩টি OH⁻ আছে, তাই ৩টি H⁺ দরকার — অর্থাৎ ৩ অণু HCl!'
+  },
+  {
+    q: '২) তুঁতের সংকেত CuSO₄·5H₂O-এ কেলাস পানির অণু কয়টি?',
+    ans: 5,
+    unit: 'টি',
+    hint: 'CuSO₄·5H₂O-এ H₂O-এর সামনে লেখা সংখ্যাটি দেখো।'
+  }
+], 'l3-solve', 'প্রশমন সমতা');
+
+// Quiz
+L.quiz(document.getElementById('quizBox3'), [
+  [
+    'শেভিং ফোম বা নরম সাবান তৈরিতে কোন রাসায়নিক উপাদানটি থাকে?',
+    ['পটাশিয়াম স্টিয়ারেট (C₁₇H₃₅COOK)', 'সোডিয়াম স্টিয়ারেট (C₁₇H₃₅COONa)', 'সোডিয়াম ক্লোরাইড (NaCl)', 'ক্যালসিয়াম কার্বনেট (CaCO₃)'],
+    'কাপড় কাচার শক্ত সাবানে থাকে সোডিয়াম স্টিয়ারেট (NaOH থেকে), আর শেভিং ফোম/নরম সাবানে থাকে পটাশিয়াম স্টিয়ারেট (KOH থেকে)!',
+    'নরম সাবান বা শেভিং ফোম তৈরিতে পটাশিয়াম হাইড্রোক্সাইড (KOH) ব্যবহৃত হয়!'
+  ],
+  [
+    'নিচের কোন লবণটি পানিতে অদ্রবণীয়?',
+    ['সিলভার ক্লোরাইড (AgCl)', 'খাবার লবণ (NaCl)', 'অ্যামোনিয়াম নাইট্রেট (NH₄NO₃)', 'তুঁতে (CuSO₄·5H₂O)'],
+    'বেশির ভাগ লবণ পানিতে দ্রবণীয় হলেও ক্যালসিয়াম কার্বনেট (CaCO₃), সিলভার সালফেট (Ag₂SO₄) ও সিলভার ক্লোরাইড (AgCl) পানিতে অদ্রবণীয়।',
+    'সিলভার (Ag)-এর ক্লোরাইড ও সালফেট লবণ পানিতে গলে না!'
+  ],
+  [
+    'Mg ধাতুর সাথে পাতলা HCl-এর বিক্রিয়ায় কোন গ্যাসের বুদবুদ উৎপন্ন হয়?',
+    ['হাইড্রোজেন (H₂)', 'অক্সিজেন (O₂)', 'কার্বন ডাই-অক্সাইড (CO₂)', 'ক্লোরিন (Cl₂)'],
+    'Mg + 2HCl → MgCl₂ + H₂↑ — হাইড্রোজেন গ্যাসের কারণেই বিকারে বুদবুদ ওঠে!',
+    'ধাতু + এসিড → লবণ + কোন গ্যাস বের হয়?'
+  ]
+], 'l3-quiz', 'প্রশমন ও লবণ কুইজ');
+
+document.getElementById('teachBtn3').addEventListener('click', () => {
+  L.win('l3-teach', 'টিচ-ব্যাক মাস্টার');
+  L.say('দারুণ! ক্ষার, প্রশমন ও লবণের সব সূত্র তোমার নখদর্পণে।');
+});
+</script>
+</body>
+</html>
