@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: যৌগিক ঘনবস্তু, ক্যাপসুল ও অনধিকৃত অংশ — উচ্চতর গণিত অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 1.5px solid #5eead4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #134e4a; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #5eead4; background: #fff; color: #115e59;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ccfbf1; color: #134e4a; border-color: #0d9488; }
+
+  .cbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .cbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .cbtn.on, .cbtn.on:hover:not(:disabled) { background: #f0fdfa; color: #0f766e; border-color: #0d9488; }
+
+  .sl-box { background: #fff; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #115e59; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0d9488; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #5eead4; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0f766e; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #99f6e4; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">💊</div>
+      <div class="coach-txt">
+        <b>ওষুধের ক্যাপসুল থেকে ফাঁপা লোহার গোলক!</b> বাস্তব পৃথিবীর বেশিরভাগ বস্তুই দুই বা ততোধিক সুষম ঘনবস্তুর সমন্বয়ে তৈরি <b>যৌগিক ঘনবস্তু</b>! যেমন একটি ক্যাপসুলের মাঝখানে সিলিন্ডার আর দুই মাথায় দুটি অর্ধগোলক (একত্রে ঠিক ১টি পূর্ণ গোলক!)। তবে সমগ্রতল বের করার সময় <b>জোড়ালগা ভেতরের তলগুলো বাদ</b> দিতে হয়!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নমুনা MCQ ৩–৪ (পৃ. ৩০৫): <span class="m">2</span> সেমি ব্যাসের (<span class="m">r = 1</span> সেমি) একটি গোলক একটি সিলিন্ডার আকৃতির বাক্সে ঠিকভাবে এঁটে যায় (<span class="m">h = 2</span> সেমি)। সিলিন্ডারের <b>অনধিকৃত (ফাঁকা) অংশের</b> আয়তন কত?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">π / 3 ঘন সেমি</button>
+        <button class="pred-btn" data-ok="1">2π / 3 ঘন সেমি (কারণ সিলিন্ডার 2π − গোলক 4π/3 = 2π/3!)</button>
+        <button class="pred-btn" data-ok="0">4π / 3 ঘন সেমি</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Composite Solids & Unoccupied Space Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ক্যাপসুল, ফাঁপা গোলক ও অনধিকৃত অংশ ক্যালকুলেটর</h2>
+    <div id="mission3"></div>
+
+    <div class="cbar" id="cbar">
+      <button class="cbtn on" data-k="cap">💊 উদা. ৯: ক্যাপসুল (মোট দৈর্ঘ্য 15, r)</button>
+      <button class="cbtn" data-k="cyl">🥫 নমুনা ৩–৪: সিলিন্ডারে গোলক (অনধিকৃত ⅓!)</button>
+      <button class="cbtn" data-k="cube">📦 উদা. ১০গ / নমুনা ৬গ: ঘনকে গোলক (অনধিকৃত)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>ব্যাসার্ধ r বদলাও (1 থেকে 6 সেমি):</span><b id="crRead">r = 3 সেমি</b></label>
+      <input id="crSl" type="range" min="1" max="6" step="1" value="3">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="compSvg" viewBox="0 0 640 265" width="100%" aria-label="যৌগিক ঘনবস্তু ল্যাব">
+        <rect x="0" y="0" width="640" height="265" rx="16" fill="#f0fdfa"/>
+        <g id="compLayer"></g>
+        <g id="compFx"></g>
+      </svg>
+    </div>
+
+    <p id="compNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 যৌগিক ঘনবস্তু ও ফাঁপা গোলকের ৩ সোনালি নিয়ম</h2>
+    <div class="card">
+      <p><b>১. ক্যাপসুল (উদা. ৯, পৃ. ৩০১):</b> মোট দৈর্ঘ্য <span class="m">L</span> ও ব্যাসার্ধ <span class="m">r</span> হলে সিলিন্ডার অংশের দৈর্ঘ্য <b><span class="m">l = L − 2r</span></b> (দুই মাথার ব্যাসার্ধ <span class="m">r + r</span> বাদ!)।<br>
+      সমগ্রতল = <span class="m">4πr² + 2πrl = <b>2πrL</b></span> (!) এবং আয়তন = <b><span class="m">⁴⁄₃πr³ + πr²l</span></b>!</p>
+      <p><b>২. ফাঁপা গোলক (উদা. ১০, পৃ. ৩০২):</b> বহিঃব্যাসার্ধ <span class="m">R</span> ও বেধ <span class="m">t</span> হলে অন্তঃব্যাসার্ধ <span class="m">r = R − t</span>; ধাতুর আয়তন = <b><span class="m">⁴⁄₃π(R³ − r³)</span></b>!</p>
+      <p><b>৩. অনধিকৃত (ফাঁকা) অংশ:</b> গোলকটি ঘনকে ঠিকভাবে এঁটে গেলে ঘনকের ধার <b><span class="m">a = 2r</span></b> ⇒ অনধিকৃত অংশ = <b><span class="m">(2r)³ − ⁴⁄₃πr³</span></b>! আর সিলিন্ডারে এঁটে গেলে <span class="m">h = 2r</span> ⇒ অনধিকৃত অংশ = <b><span class="m">2πr³ − ⁴⁄₃πr³ = ⅔πr³</span></b> (সিলিন্ডারের ঠিক এক-তৃতীয়াংশ!)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>যৌগিক-ঘনবস্তু মন্ত্র:</b><br>
+      <i>"ক্যাপসুলে সিলিন্ডার <b>l = L − 2r</b> নিতে ভুলো না,<br>
+      বাইরের সমগ্রতল = <b>2πrL</b> — ভেতরের জোড়া ধরো না!<br>
+      বাক্সে গোলক এঁটে গেলে—ধার <b>2r</b> ধরে বিয়োগ করলে ফাঁকা অংশ পাও সোনা!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · চমৎকার শর্টকাট</div>
+        <div class="f-q">ক্যাপসুলের সমগ্রতল 4πr² + 2πr(L−2r) সরল করলে কী হয়?</div>
+        <div class="f-a"><span class="m">4πr² + 2πrL − 4πr² = <b>2πrL</b></span>! দেখো উদা. ৯-এ <span class="m">r=3, L=15 ⇒ 2π(3)(15) = 90π ≈ 282.74</span> বর্গসেমি!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ২</div>
+        <div class="f-q">ফাঁপা গোলকের বাইরের ব্যাস 15 সেমি ও বেধ 2 সেমি হলে ভেতরের ব্যাসার্ধ কত? (উদা. ১০ক)</div>
+        <div class="f-a">বাইরের ব্যাসার্ধ <span class="m">R = 15/2 = 7.5</span> সেমি ⇒ ভেতরের ব্যাসার্ধ <span class="m">r = 7.5 − 2 = <b>5.5</b></span> সেমি!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ ৩</div>
+        <div class="f-q">সিলিন্ডারে গোলক ঠিকভাবে আঁটলে কত শতাংশ জায়গা ফাঁকা থাকে?</div>
+        <div class="f-a">সিলিন্ডার <span class="m">2πr³</span>, ফাঁকা <span class="m">⅔πr³</span> ⇒ ঠিক <b><span class="m">⅓</span> অংশ (৩৩.৩৩%)</b> ফাঁকা, আর <b><span class="m">⅔</span> অংশ</b> গোলক দখল করে!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: যৌগিক সমস্যার সাথে সঠিক সূত্র মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">প্রতিটি যৌগিক ঘনবস্তুর সাথে তার নির্ভুল গাণিতিক সূত্রটি মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (উদাহরণ ৯–১০ ও নমুনা প্রশ্ন)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: কেপলার প্যাকিং সমস্যা ও ন্যানো-টেকনোলজি!</summary>
+      <div class="bridge-body">
+        <p>ঘনকে একটি গোলক রাখলে <span class="m">π/6 ≈ 52.36%</span> স্থান দখল হয় আর <span class="m">47.64%</span> ফাঁকা থাকে! রসায়ন ও মেটেরিয়াল সায়েন্সে পরমাণুগুলোকে কীভাবে সাজালে সবচেয়ে কম জায়গা ফাঁকা থাকে (সর্বোচ্চ <span class="m">74.05%</span> — FCC/HCP ক্রিস্টাল প্যাকিং!) তা ঠিক এই ঘন জ্যামিতির সূত্র দিয়েই হিসাব করা হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>উদাহরণ ৯-এ ১৫ সেমি লম্বা ও ৩ সেমি ব্যাসার্ধের ক্যাপসুলটির সিলিন্ডার অংশের দৈর্ঘ্য কেন ১৫ সেমি না হয়ে ৯ সেমি হয়—বন্ধুকে ২ লাইনে বুঝিয়ে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: ক্যাপসুলের দুই প্রান্তে দুটি অর্ধগোলক আছে যাদের প্রত্যেকের দৈর্ঘ্য ব্যাসার্ধ r = 3 সেমি। তাই মোট দৈর্ঘ্য 15 থেকে (3 + 3) = 6 সেমি বাদ দিলে সিলিন্ডারের দৈর্ঘ্য 9 সেমি থাকে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'যৌগিক ঘনবস্তু, ক্যাপসুল ও অনধিকৃত অংশ',
+  tag: 'উচ্চতর গণিত ১৩',
+  color: '#0d9488',
+  maxStars: 5,
+  next: 'lesson-04-practice.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox3');
+const predMsg = document.getElementById('predMsg3');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> সিলিন্ডারের আয়তন <span class="m">π(1²)(2) = 2π</span>, গোলকের আয়তন <span class="m">4π/3</span> ⇒ অনধিকৃত অংশ = <b><span class="m">2π/3</span></b> ঘন সেমি!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>বিয়োগ করো:</b> <span class="m">2π − 4π/3 = (6π − 4π)/3 = <b>2π/3</b></span> ঘন সেমি!';
+    }
+  });
+});
+
+/* 2. Composite Solids Calculator */
+const miss3 = L.mission('#mission3', [
+  { id: 'cap',  text: 'উদা. ৯ ক্যাপসুল (r = 3, L = 15) এ সিলিন্ডার দৈর্ঘ্য 9 ও সমগ্রতল 90π দেখো' },
+  { id: 'cyl',  text: 'সিলিন্ডারে গোলক (r = 1, নমুনা ৩–৪) এ অনধিকৃত অংশ 2π/3 দেখো' },
+  { id: 'cube', text: 'ঘনকে গোলক (r = 6, নমুনা ৬গ) এ অনধিকৃত অংশ দেখো' }
+], 'l3-mission', 'যৌগিক ঘনবস্তু মাস্টারি');
+
+let cMode = 'cap';
+const crSl = document.getElementById('crSl');
+const crRead = document.getElementById('crRead');
+const compLayer = document.getElementById('compLayer');
+const compFx = document.getElementById('compFx');
+const compNote = document.getElementById('compNote');
+
+function renderComp() {
+  const r = Number(crSl.value);
+  crRead.textContent = `ব্যাসার্ধ r = ${r} সেমি`;
+  let left = '', title = '', l1 = '', l2 = '', l3 = '';
+
+  if (cMode === 'cap') {
+    const Ltot = 15;
+    const lCyl = Math.max(1, Ltot - 2 * r);
+    const tsaPi = 2 * r * Ltot;
+    const vSph = (4 * Math.PI * r * r * r) / 3;
+    const vCyl = Math.PI * r * r * lCyl;
+    const vTot = vSph + vCyl;
+    const Rpx = 20 + r * 6;
+    const Wpx = Math.max(30, lCyl * 12);
+    const x0 = 150 - Wpx / 2;
+    left = `
+      <rect x="${x0}" y="${135-Rpx}" width="${Wpx}" height="${2*Rpx}" fill="rgba(13,148,136,0.22)" stroke="#0f766e" stroke-width="2.4"/>
+      <path d="M ${x0} ${135-Rpx} A ${Rpx} ${Rpx} 0 0 0 ${x0} ${135+Rpx}" fill="#99f6e4" stroke="#0f766e" stroke-width="2.4"/>
+      <path d="M ${x0+Wpx} ${135-Rpx} A ${Rpx} ${Rpx} 0 0 1 ${x0+Wpx} ${135+Rpx}" fill="#99f6e4" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="${x0}" y1="${135-Rpx}" x2="${x0}" y2="${135+Rpx}" stroke="#0f766e" stroke-dasharray="4 3"/>
+      <line x1="${x0+Wpx}" y1="${135-Rpx}" x2="${x0+Wpx}" y2="${135+Rpx}" stroke="#0f766e" stroke-dasharray="4 3"/>
+      <text x="150" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a" font-family="Fredoka,sans-serif">L = 15, r = ${r} ⇒ সিলিন্ডার l = ${lCyl} সেমি</text>
+    `;
+    title = `💊 ওষুধের ক্যাপসুল (L = 15, r = ${r})`;
+    l1 = `সিলিন্ডার দৈর্ঘ্য l = 15 − 2(${r}) = ${lCyl} সেমি`;
+    l2 = `সমগ্রতল = 2πrL = ${tsaPi}π ≈ ${(tsaPi*Math.PI).toFixed(2)} বর্গসেমি`;
+    l3 = `মোট আয়তন = ⁴⁄₃πr³ + πr²l ≈ ${vTot.toFixed(2)} ঘনসেমি`;
+    compNote.innerHTML = `উদাহরণ ৯ (পৃ. ৩০১): <span class="m">r = 3</span> হলে <span class="m">l = 9</span>, সমগ্রতল = <b>90π ≈ 282.74</b> এবং আয়তন = <b>117π ≈ 367.57</b>!`;
+    if (r === 3) { miss3.hit('cap'); M.spark(compFx, 150, 135, '#0d9488'); }
+  } else if (cMode === 'cyl') {
+    const vCyl = 2 * Math.PI * r * r * r;
+    const vSph = (4 * Math.PI * r * r * r) / 3;
+    const vEmp = vCyl - vSph;
+    const Rpx = 68;
+    left = `
+      <rect x="${150-Rpx}" y="${135-Rpx}" width="${2*Rpx}" height="${2*Rpx}" fill="rgba(217,119,6,0.14)" stroke="#b45309" stroke-width="2.4"/>
+      <ellipse cx="150" cy="${135-Rpx}" rx="${Rpx}" ry="14" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+      <ellipse cx="150" cy="${135+Rpx}" rx="${Rpx}" ry="14" fill="rgba(217,119,6,0.22)" stroke="#b45309" stroke-width="2"/>
+      <circle cx="150" cy="135" r="${Rpx}" fill="rgba(13,148,136,0.34)" stroke="#0f766e" stroke-width="2.6"/>
+      <text x="150" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a" font-family="Fredoka,sans-serif">r = ${r}, h = 2r = ${2*r} সেমি</text>
+    `;
+    title = `🥫 সিলিন্ডারে এঁটে যাওয়া গোলক (r = ${r})`;
+    l1 = `সিলিন্ডার আয়তন = 2πr³ = ${2*r*r*r}π ≈ ${vCyl.toFixed(2)}`;
+    l2 = `গোলক আয়তন = ⁴⁄₃πr³ ≈ ${vSph.toFixed(2)} (⅔ অংশ)`;
+    l3 = `অনধিকৃত অংশ = ⅔πr³ ≈ ${vEmp.toFixed(2)} (ঠিক ⅓ অংশ!)`;
+    compNote.innerHTML = `নমুনা MCQ ৩–৪: <span class="m">r = 1</span> (ব্যাস ২ সেমি) হলে সিলিন্ডার = <b>2π</b> এবং অনধিকৃত অংশ = <b>2π/3</b>!`;
+    if (r === 1) { miss3.hit('cyl'); M.spark(compFx, 150, 135, '#16a34a'); }
+  } else {
+    const a = 2 * r;
+    const vCube = a * a * a;
+    const vSph = (4 * Math.PI * r * r * r) / 3;
+    const vEmp = vCube - vSph;
+    const Rpx = 64;
+    left = `
+      <rect x="${150-Rpx}" y="${135-Rpx}" width="${2*Rpx}" height="${2*Rpx}" fill="rgba(2,132,199,0.12)" stroke="#0369a1" stroke-width="2.4"/>
+      <circle cx="150" cy="135" r="${Rpx}" fill="rgba(13,148,136,0.34)" stroke="#0f766e" stroke-width="2.6"/>
+      <text x="150" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a" font-family="Fredoka,sans-serif">ঘনকের ধার a = 2r = ${a} সেমি</text>
+    `;
+    title = `📦 ঘনকে এঁটে যাওয়া গোলক (r = ${r}, a = ${a})`;
+    l1 = `ঘনক আয়তন = (2r)³ = ${vCube} ঘনসেমি`;
+    l2 = `গোলক আয়তন = ⁴⁄₃πr³ ≈ ${vSph.toFixed(2)} ঘনসেমি`;
+    l3 = `অনধিকৃত অংশ = ${vCube} − ${vSph.toFixed(2)} = ${vEmp.toFixed(2)}`;
+    compNote.innerHTML = `নমুনা সৃজনশীল ৬(গ): <span class="m">r = 6</span> (ব্যাস ১২ সেমি) ⇒ ঘনক <span class="m">12³ = 1728</span>, গোলক <span class="m">288π ≈ 904.78</span> ⇒ অনধিকৃত <b>823.22 ঘনসেমি</b>!`;
+    if (r === 6) { miss3.hit('cube'); M.spark(compFx, 150, 135, '#0284c7'); }
+  }
+
+  const right = `
+    <rect x="295" y="22" width="322" height="222" rx="16" fill="#fff" stroke="#99f6e4" stroke-width="1.8"/>
+    <text x="456" y="52" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e" font-family="'Hind Siliguri',sans-serif">${title}</text>
+    <rect x="312" y="74" width="288" height="40" rx="11" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="456" y="99" text-anchor="middle" font-size="13.5" font-weight="700" fill="#134e4a" font-family="Fredoka,'Hind Siliguri',sans-serif">${l1}</text>
+    <rect x="312" y="126" width="288" height="40" rx="11" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="456" y="151" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46" font-family="Fredoka,'Hind Siliguri',sans-serif">${l2}</text>
+    <rect x="312" y="178" width="288" height="40" rx="11" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="456" y="203" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e" font-family="Fredoka,'Hind Siliguri',sans-serif">${l3}</text>
+  `;
+  compLayer.innerHTML = left + right;
+}
+
+document.querySelectorAll('#cbar .cbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#cbar .cbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    cMode = btn.dataset.k;
+    if (cMode === 'cyl') crSl.value = 1;
+    else if (cMode === 'cube') crSl.value = 6;
+    else crSl.value = 3;
+    L.pop();
+    renderComp();
+  });
+});
+crSl.addEventListener('input', renderComp);
+renderComp();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['ক্যাপসুলের (L, r) সিলিন্ডার দৈর্ঘ্য', 'l = L − 2r'],
+  ['ক্যাপসুলের সমগ্রতলের ক্ষেত্রফল', '4πr² + 2πrl = 2πrL'],
+  ['ফাঁপা গোলকের ধাতুর আয়তন', '⁴⁄₃ π (R³ − r³)'],
+  ['ঘনকে এঁটে যাওয়া গোলকের ঘনকের ধার', 'a = 2r (গোলকের ব্যাস!)'],
+  ['সিলিন্ডারে এঁটে যাওয়া গোলকের অনধিকৃত অংশ', '⅔ πr³ (সিলিন্ডারের ⅓)']
+], 'l3-match', 'যৌগিক ঘনবস্তু ম্যাচিং');
+
+/* 5. Active Solve */
+L.solve('#solveBox', [
+  {
+    q: '১। 15 সেমি দৈর্ঘ্যের ক্যাপসুলের ব্যাসার্ধ 3 সেমি হলে এর সিলিন্ডার অংশের দৈর্ঘ্য কত সেমি? (উদা. ৯)',
+    ans: 9,
+    hint: 'দুই মাথার দুটি অর্ধগোলকের ব্যাসার্ধ বাদ দাও: 15 − (3 + 3)!',
+    exp: '15 − 6 = 9 সেমি!'
+  },
+  {
+    q: '২। একটি ফাঁপা গোলকের বাইরের ব্যাস 15 সেমি ও বেধ 2 সেমি হলে ভেতরের ফাঁপা অংশের ব্যাসার্ধ কত সেমি? (উদা. ১০ক)',
+    ans: 5.5,
+    hint: 'বাইরের ব্যাসার্ধ 15/2 = 7.5; এবার বেধ 2 বিয়োগ করো!',
+    exp: '7.5 − 2 = 5.5 সেমি!'
+  },
+  {
+    q: '৩। 12 সেমি ব্যাসের একটি গোলক একটি ঘনকাকৃতির বাক্সে ঠিকভাবে এঁটে গেলে বাক্সটির আয়তন কত ঘনসেমি? (নমুনা সৃজনশীল ৬গ)',
+    ans: 1728,
+    hint: 'ঘনকের ধার = গোলকের ব্যাস = 12 সেমি ⇒ আয়তন 12³!',
+    exp: '12³ = 1728 ঘনসেমি!'
+  },
+  {
+    q: '৪। ক্যাপসুলের ব্যাসার্ধ 3 সেমি ও মোট দৈর্ঘ্য 15 সেমি হলে সমগ্রতলের ক্ষেত্রফল kπ; এখানে k কত? (উদা. ৯)',
+    ans: 90,
+    hint: '2πrL = 2 × 3 × 15 × π!',
+    exp: '90π ⇒ k = 90!'
+  }
+], 'solve', 'যৌগিক ঘনবস্তু সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    '2 সেমি ব্যাসের একটি গোলক একটি সিলিন্ডার আকৃতির বাক্সে ঠিকভাবে এঁটে যায়। সিলিন্ডারটির আয়তন কত? (নমুনা MCQ ৩, পৃ. ৩০৫)',
+    ['2π ঘন সেমি', '4π ঘন সেমি', '6π ঘন সেমি', '8π ঘন সেমি'],
+    'ব্যাস 2 ⇒ r = 1, h = 2 ⇒ সিলিন্ডার আয়তন π(1²)(2) = 2π ঘন সেমি!',
+    'সিলিন্ডারের উচ্চতা গোলকের ব্যাসের সমান (h = 2) এবং ব্যাসার্ধ r = 1!'
+  ],
+  [
+    'ওপরের সিলিন্ডারের অনধিকৃত অংশের আয়তন কত? (নমুনা MCQ ৪, পৃ. ৩০৫)',
+    ['2π / 3 ঘন সেমি', 'π / 3 ঘন সেমি', '4π / 3 ঘন সেমি', 'π ঘন সেমি'],
+    'সিলিন্ডার 2π − গোলক (4π/3) = 2π/3 ঘন সেমি!',
+    '2π থেকে 4π/3 বিয়োগ করো!'
+  ],
+  [
+    'একটি ক্যাপসুলের সমগ্রতলের ক্ষেত্রফল বের করতে কেন দুটি অর্ধগোলকের বৃত্তাকার ভূমি যোগ করা হয় না?',
+    ['কারণ তল দুটি সিলিন্ডারের সাথে জোড়া লেগে ভেতরে ঢুকে গেছে', 'কারণ বৃত্তের ক্ষেত্রফল ০', 'কারণ অর্ধগোলক ফাঁপা', 'কারণ π কেটে যায়'],
+    'সমগ্রতল মানে শুধু বাইরের দৃশ্যমান পৃষ্ঠ! ভেতরের জোড়ালগা বৃত্তাকার তল দুটি বাইরে থেকে দেখা যায় না।',
+    'ক্যাপসুলের বাইরের পৃষ্ঠে হাত বোলালে কোন অংশগুলো ছোঁয়া যায়?'
+  ],
+  [
+    'একটি আয়তাকার ঘনবস্তুর ওপর সুষম পিরামিড বসিয়ে স্থাপনা তৈরি করলে মোট আয়তন কীভাবে বের করব? (অনু. ১৩ নং ১৯)',
+    ['ঘনবস্তুর আয়তন + পিরামিডের আয়তন', 'ঘনবস্তুর আয়তন − পিরামিডের আয়তন', 'দুটির গুণফল', 'শুধু ঘনবস্তুর আয়তন'],
+    'যৌগিক ঘনবস্তুর মোট আয়তন = প্রতিটি অংশের আয়তনের যোগফল!',
+    'আয়তন সবসময় যোগ হয়, কিন্তু সমগ্রতলে জোড়ালগা তল বাদ যায়!'
+  ]
+], 'quiz', 'যৌগিক ঘনবস্তু কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l3-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ ব্যাখ্যা! ক্যাপসুল ও যৌগিক ঘনবস্তু এখন একদম সহজ।';
+});
+</script>
+</body>
+</html>

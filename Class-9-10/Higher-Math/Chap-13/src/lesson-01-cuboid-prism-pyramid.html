@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: আয়তাকার ঘনবস্তু, প্রিজম ও পিরামিড — উচ্চতর গণিত অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 1.5px solid #5eead4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #134e4a; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #5eead4; background: #fff; color: #115e59;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ccfbf1; color: #134e4a; border-color: #0d9488; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #f0fdfa; color: #0f766e; border-color: #0d9488; }
+
+  .sl-box { background: #fff; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #115e59; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0d9488; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #5eead4; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0f766e; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #99f6e4; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧊</div>
+      <div class="coach-txt">
+        <b>২ডি কাগজ ছেড়ে ৩ডি ঘনবস্তুর জগতে স্বাগতম!</b> বিন্দু ০-মাত্রিক, রেখা ১-মাত্রিক, তল ২-মাত্রিক, আর দৈর্ঘ্য-প্রস্থ-উচ্চতা নিয়ে ঘনবস্তু <b>৩-মাত্রিক</b>! আজ আমরা আয়তাকার ঘনবস্তু, প্রিজম আর পিরামিডের মধ্যে দারুণ <b>১ : ৩ আয়তন সম্পর্ক</b> আবিষ্কার করব!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>সমান ভূমি ও সমান উচ্চতাবিশিষ্ট একটি <b>প্রিজম</b> এবং একটি <b>পিরামিড</b>-এর মধ্যে পিরামিডের আয়তন প্রিজমের আয়তনের কত অংশ?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">অর্ধেক (½ অংশ)</button>
+        <button class="pred-btn" data-ok="1">এক-তৃতীয়াংশ (⅓ অংশ — প্রিজমে ভরে যায় ঠিক ৩টি পিরামিডের পানি!)</button>
+        <button class="pred-btn" data-ok="0">এক-চতুর্থাংশ (¼ অংশ)</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive 3D Solid Explorer -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: ৩ডি ঘনবস্তু, প্রিজম ও পিরামিড ক্যালকুলেটর</h2>
+    <div id="mission1"></div>
+
+    <div class="sbar" id="sbar">
+      <button class="sbtn on" data-k="cuboid">📦 আয়তাকার ঘনবস্তু (5×4×h)</button>
+      <button class="sbtn" data-k="prism">⛺ ত্রিভুজাকার প্রিজম (3-4-5 ভূমি, উদা. ২)</button>
+      <button class="sbtn" data-k="pyr">🔺 বর্গাকার পিরামিড (ভূমি 6×6)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>উচ্চতা h বাড়াও/কমাও (2 থেকে 12 একক):</span><b id="hRead">h = 8 একক</b></label>
+      <input id="hSl" type="range" min="2" max="12" step="1" value="8">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="solSvg" viewBox="0 0 640 270" width="100%" aria-label="ঘনবস্তু প্রিজম ও পিরামিড ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f0fdfa"/>
+        <g id="solLayer"></g>
+        <g id="solFx"></g>
+      </svg>
+    </div>
+
+    <p id="solNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 প্রিজম, পিরামিড ও সুষম চতুস্তলকের সূত্রমালা</h2>
+    <div class="card">
+      <p>• <b>আয়তাকার ঘনবস্তু (<span class="m">a, b, c</span>):</b> সমগ্রতল <b><span class="m">2(ab + bc + ca)</span></b> · আয়তন <b><span class="m">abc</span></b> · কর্ণ <b><span class="m">√(a² + b² + c²)</span></b>।</p>
+      <p>• <b>প্রিজম (পৃ. ২৯৫):</b> সমগ্রতল = <b><span class="m">2</span> × ভূমির ক্ষেত্রফল + ভূমির পরিসীমা × উচ্চতা</b>; আয়তন = <b>ভূমির ক্ষেত্রফল × উচ্চতা</b>।</p>
+      <p>• <b>পিরামিড (পৃ. ২৯৫):</b> আয়তন = <b><span class="m">⅓</span> × ভূমির ক্ষেত্রফল × উচ্চতা</b>; সমগ্রতল = ভূমি + <span class="m">½</span> × ভূমির পরিসীমা × তির্যক উচ্চতা।</p>
+      <p>• <b>সুষম চতুস্তলক (Regular Tetrahedron):</b> ৪টি সমবাহু ত্রিভুজে গঠিত পিরামিড — ৬টি ধার, ৪টি শীর্ষবিন্দু! ধার <span class="m">a</span> হলে সমগ্রতল = <b><span class="m">√3 · a²</span></b> এবং আয়তন = <b><span class="m">a³ / (6√2)</span></b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>প্রিজম-পিরামিড মন্ত্র:</b><br>
+      <i>"<b>প্রিজমের</b> দুই মাথা সমান—আয়তন <b>ভূমি × উচ্চতা</b>,<br>
+      <b>পিরামিডের</b> মাথায় চূড়া—তাতেই <b>⅓</b> গুণ করে নিও খাতা!<br>
+      কর্ণের সূত্র ৩-মাত্রায়—<b>√(a² + b² + c²)</b> সহজ কথা!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">৩ডি স্থানে নৈকট্যীয় (Skew) সরলরেখা কী? (পৃ. ২৯১)</div>
+        <div class="f-a">ভিন্ন সমতলে থাকা দুটি সরলরেখা যারা <b>সমান্তরালও নয় এবং কখনো পরস্পরকে ছেদও করে না</b>—যেমন ফ্লাইওভারের ওপরের রাস্তা আর নিচের রাস্তা!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">সুষম চতুস্তলকের (অনু. ১৩ নং ১৮) ধার 8 সেমি হলে সমগ্রতল কত?</div>
+        <div class="f-a">৪টি সমবাহু ত্রিভুজ ⇒ <span class="m">4 × (√3/4)a² = √3·a² = 64√3 ≈ <b>110.85</b></span> বর্গ সেমি (উত্তরমালা পৃ. ৩২৬ যাচাইকৃত!)।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">৬-৮-১০ ত্রিভুজাকার ভূমির প্রিজমের উচ্চতা ১২ হলে আয়তন কত? (নমুনা ৭গ)</div>
+        <div class="f-a"><span class="m">6² + 8² = 10²</span> (সমকোণী!) ⇒ ভূমির ক্ষেত্রফল <span class="m">½ × 6 × 8 = 24</span> ⇒ আয়তন = <span class="m">24 × 12 = <b>288</b></span> ঘন সেমি!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: ঘনবস্তুর সাথে তার আয়তন সূত্র মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">প্রতিটি ৩ডি ঘনবস্তুর সাথে তার সঠিক আয়তন বা কর্ণের সূত্রটি মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১৩ ও উদাহরণ ২ — উত্তরমালা যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: অয়লারের বহুফলক সূত্র V − E + F = 2!</summary>
+      <div class="bridge-body">
+        <p>যেকোনো উত্তল বহুফলকের (ঘনক, প্রিজম, পিরামিড) শীর্ষবিন্দু (<span class="m">V</span>), ধার (<span class="m">E</span>) ও তল (<span class="m">F</span>) গুনে দেখো—সবসময় <b><span class="m">V − E + F = 2</span></b>! যাচাই করো: ঘনকে <span class="m">8 − 12 + 6 = 2</span> ✅; সুষম চতুস্তলকে <span class="m">4 − 6 + 4 = 2</span> ✅!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একটি ত্রিভুজাকার প্রিজমের ভূমির বাহু ৩, ৪ ও ৫ সেমি এবং উচ্চতা ৮ সেমি (উদা. ২)। কীভাবে মাত্র ২ ধাপে এর সমগ্রতলের ক্ষেত্রফল <span class="m">108</span> বর্গসেমি ও আয়তন <span class="m">48</span> ঘনসেমি বের করবে—বন্ধুকে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: 3² + 4² = 5² হওয়ায় ভূমি সমকোণী ত্রিভুজ (ক্ষেত্রফল ½×3×4 = 6, পরিসীমা 12)। তাই সমগ্রতল = 2×6 + 12×8 = 108 বর্গসেমি এবং আয়তন = 6×8 = 48 ঘনসেমি..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'আয়তাকার ঘনবস্তু, প্রিজম ও পিরামিড',
+  tag: 'উচ্চতর গণিত ১৩',
+  color: '#0d9488',
+  maxStars: 5,
+  next: 'lesson-02-cone-sphere-ratio.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox1');
+const predMsg = document.getElementById('predMsg1');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> প্রিজমের আয়তন = <span class="m">ভূমি × h</span>, আর পিরামিডের আয়তন = <b><span class="m">⅓ × ভূমি × h</span></b>!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>মনে রেখো:</b> যেকোনো চূড়াযুক্ত ঘনবস্তুর (পিরামিড ও কোণক) আয়তনে সবসময় <b><span class="m">⅓</span></b> গুণ হয়!';
+    }
+  });
+});
+
+/* 2. Interactive 3D Solid Explorer */
+const miss1 = L.mission('#mission1', [
+  { id: 'cub',   text: 'আয়তাকার ঘনবস্তুর কর্ণ √(a²+b²+c²) পর্যবেক্ষণ করো' },
+  { id: 'prism', text: 'উদা. ২ ত্রিভুজাকার প্রিজমে (h = 8) সমগ্রতল ১০৮ ও আয়তন ৪৮ দেখো' },
+  { id: 'pyr',   text: 'বর্গাকার পিরামিডে ⅓ গুণকটি পর্যবেক্ষণ করো' }
+], 'l1-mission', '৩ডি ঘনবস্তু ল্যাব');
+
+let solMode = 'cuboid';
+const hSl = document.getElementById('hSl');
+const hRead = document.getElementById('hRead');
+const solLayer = document.getElementById('solLayer');
+const solFx = document.getElementById('solFx');
+const solNote = document.getElementById('solNote');
+
+function renderSol() {
+  const h = Number(hSl.value);
+  hRead.textContent = `উচ্চতা h = ${h} একক`;
+  const hh = 45 + h * 11;
+  let left = '', title = '', f1 = '', f2 = '', f3 = '';
+
+  if (solMode === 'cuboid') {
+    const a = 5, b = 4;
+    const tsa = 2 * (a*b + b*h + h*a);
+    const vol = a * b * h;
+    const diag = Math.sqrt(a*a + b*b + h*h);
+    const yTop = 235 - hh;
+    left = `
+      <polygon points="85,${yTop} 215,${yTop} 255,${yTop-32} 125,${yTop-32}" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+      <polygon points="215,${yTop} 255,${yTop-32} 255,${235-32} 215,235" fill="#5eead4" stroke="#0f766e" stroke-width="2"/>
+      <rect x="85" y="${yTop}" width="130" height="${hh}" fill="rgba(13,148,136,0.22)" stroke="#0f766e" stroke-width="2.2"/>
+      <line x1="85" y1="235" x2="255" y2="${yTop-32}" stroke="#dc2626" stroke-dasharray="5 4" stroke-width="2.6"/>
+      <text x="150" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a" font-family="Fredoka,sans-serif">a = 5, b = 4, c = ${h}</text>
+    `;
+    title = '📦 আয়তাকার ঘনবস্তু (5 × 4 × ' + h + ')';
+    f1 = `সমগ্রতল = 2(ab+bc+ca) = ${tsa} বর্গ একক`;
+    f2 = `আয়তন = abc = ${vol} ঘন একক`;
+    f3 = `কর্ণ (লাল) = √(${a*a+b*b+h*h}) = ${diag.toFixed(2)} একক`;
+    solNote.innerHTML = `নমুনা MCQ ১: <span class="m">h = 3</span> হলে কর্ণ <span class="m">√(25+16+9) = √50 = <b>5√2 ≈ 7.07</b></span> একক!`;
+    miss1.hit('cub');
+  } else if (solMode === 'prism') {
+    const baseA = 6, peri = 12;
+    const tsa = 2 * baseA + peri * h;
+    const vol = baseA * h;
+    const yTop = 235 - hh;
+    left = `
+      <polygon points="95,235 235,235 165,195" fill="rgba(13,148,136,0.25)" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/>
+      <polygon points="95,${yTop} 235,${yTop} 165,${yTop-40}" fill="#99f6e4" stroke="#0f766e" stroke-width="2.2"/>
+      <line x1="95" y1="${yTop}" x2="95" y2="235" stroke="#0f766e" stroke-width="2.2"/>
+      <line x1="235" y1="${yTop}" x2="235" y2="235" stroke="#0f766e" stroke-width="2.2"/>
+      <line x1="165" y1="${yTop-40}" x2="165" y2="195" stroke="#0f766e" stroke-dasharray="4 3" stroke-width="1.8"/>
+      <text x="165" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a" font-family="Fredoka,sans-serif">ভূমি 3-4-5 (ক্ষেত্রফল 6), h = ${h}</text>
+    `;
+    title = '⛺ ত্রিভুজাকার প্রিজম (উদা. ২)';
+    f1 = `সমগ্রতল = 2(6) + 12×${h} = ${tsa} বর্গ একক`;
+    f2 = `আয়তন = 6 × ${h} = ${vol} ঘন একক`;
+    f3 = `পার্শ্বতল = পরিসীমা × h = ${peri*h} বর্গ একক`;
+    solNote.innerHTML = `উদাহরণ ২ (পৃ. ২৯৫): <span class="m">h = 8</span> হলে সমগ্রতল = <b>108</b> এবং আয়তন = <b>48</b>!`;
+    if (h === 8) { miss1.hit('prism'); M.spark(solFx, 165, yTop, '#0d9488'); }
+  } else {
+    const baseA = 36, peri = 24;
+    const slH = Math.sqrt(h*h + 9);
+    const tsa = baseA + 0.5 * peri * slH;
+    const vol = (baseA * h) / 3;
+    const yApex = 225 - hh;
+    left = `
+      <polygon points="85,225 215,225 255,190 125,190" fill="rgba(13,148,136,0.22)" stroke="#0f766e" stroke-width="2"/>
+      <line x1="170" y1="${yApex}" x2="85" y2="225" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="170" y1="${yApex}" x2="215" y2="225" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="170" y1="${yApex}" x2="255" y2="190" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="170" y1="${yApex}" x2="125" y2="190" stroke="#0f766e" stroke-dasharray="4 3" stroke-width="1.8"/>
+      <line x1="170" y1="${yApex}" x2="170" y2="207" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="2.4"/>
+      <text x="170" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a" font-family="Fredoka,sans-serif">বর্গ ভূমি 6×6 (ক্ষেত্রফল 36), h = ${h}</text>
+    `;
+    title = '🔺 সুষম বর্গাকার পিরামিড (ভূমি 6×6)';
+    f1 = `আয়তন = ⅓ × 36 × ${h} = ${vol} ঘন একক`;
+    f2 = `তির্যক উচ্চতা l = √(h² + 3²) = ${slH.toFixed(2)}`;
+    f3 = `সমগ্রতল = 36 + ½(24)l = ${tsa.toFixed(1)} বর্গ একক`;
+    solNote.innerHTML = `দেখো: একই ৬×৬ ভূমির প্রিজমের আয়তন হতো <span class="m">${36*h}</span>, কিন্তু পিরামিডের আয়তন ঠিক তার এক-তৃতীয়াংশ <b>${vol}</b>!`;
+    miss1.hit('pyr');
+  }
+
+  const right = `
+    <rect x="305" y="24" width="312" height="222" rx="16" fill="#fff" stroke="#99f6e4" stroke-width="1.8"/>
+    <text x="461" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e" font-family="'Hind Siliguri',sans-serif">${title}</text>
+    <rect x="322" y="76" width="278" height="40" rx="11" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="461" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#134e4a" font-family="Fredoka,'Hind Siliguri',sans-serif">${f1}</text>
+    <rect x="322" y="128" width="278" height="40" rx="11" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="461" y="153" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46" font-family="Fredoka,'Hind Siliguri',sans-serif">${f2}</text>
+    <rect x="322" y="180" width="278" height="40" rx="11" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="461" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e" font-family="Fredoka,'Hind Siliguri',sans-serif">${f3}</text>
+  `;
+  solLayer.innerHTML = left + right;
+}
+
+document.querySelectorAll('#sbar .sbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#sbar .sbtn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    solMode = btn.dataset.k;
+    L.pop();
+    renderSol();
+  });
+});
+hSl.addEventListener('input', renderSol);
+renderSol();
+
+/* 4. Tactile Match Mini-Game */
+L.match('#matchBox', [
+  ['আয়তাকার ঘনবস্তুর কর্ণ', '√(a² + b² + c²)'],
+  ['প্রিজমের আয়তন', 'ভূমির ক্ষেত্রফল × উচ্চতা'],
+  ['পিরামিডের আয়তন', '⅓ × ভূমির ক্ষেত্রফল × উচ্চতা'],
+  ['সুষম চতুস্তলকের সমগ্রতল', '√3 · a² (৪টি সমবাহু Δ)'],
+  ['ঘনকের সমগ্রতলের ক্ষেত্রফল', '6a²']
+], 'l1-match', 'ঘনবস্তু সূত্র ম্যাচিং');
+
+/* 5. Active Solve (Verified Ex 13) */
+L.solve('#solveBox', [
+  {
+    q: '১। একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য 16 মি., প্রস্থ 12 মি. ও উচ্চতা 4.5 মি. হলে এর আয়তন কত ঘনমিটার? (অনু. ১৩ নং ১)',
+    ans: 864,
+    hint: 'abc = 16 × 12 × 4.5!',
+    exp: '16 × 12 × 4.5 = 864 ঘনমিটার (সমগ্রতল 636 বর্গমি., কর্ণ 20.5 মি. — উত্তরমালা পৃ. ৩২৬)!'
+  },
+  {
+    q: '২। আয়তাকার ঘনবস্তুর মাত্রাগুলো 5, 4 ও 3 সেমি। এর কর্ণের সমান ধারবিশিষ্ট ঘনকের সমগ্রতলের ক্ষেত্রফল কত বর্গসেমি? (নমুনা ৭ক)',
+    ans: 300,
+    hint: 'কর্ণ a = √(25+16+9) = √50 ⇒ ঘনকের সমগ্রতল = 6a² = 6 × 50!',
+    exp: '6 × 50 = 300 বর্গসেমি!'
+  },
+  {
+    q: '৩। একটি ত্রিভুজাকার প্রিজমের ভূমির বাহুগুলো 6, 8 ও 10 সেমি এবং উচ্চতা 12 সেমি হলে আয়তন কত ঘনসেমি? (নমুনা ৭গ)',
+    ans: 288,
+    hint: 'ভূমির ক্ষেত্রফল = ½ × 6 × 8 = 24; এবার 12 দিয়ে গুণ করো!',
+    exp: '24 × 12 = 288 ঘনসেমি!'
+  },
+  {
+    q: '৪। একটি জলাধারের দৈর্ঘ্য 2.5 মি., প্রস্থ 1 মি. ও উচ্চতা 0.4 মি. হলে এর আয়তন কত ঘনমিটার? (অনু. ১৩ নং ২)',
+    ans: 1,
+    hint: '2.5 × 1 × 0.4 = কত?',
+    exp: '1 ঘনমিটার (উত্তরমালা পৃ. ৩২৬)!'
+  }
+], 'solve', 'ঘনবস্তু ও প্রিজম সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'একটি আয়তাকার ঘনবস্তুর দৈর্ঘ্য 5 সেমি, প্রস্থ 4 সেমি ও উচ্চতা 3 সেমি হলে এর কর্ণ কত? (নমুনা MCQ ১, পৃ. ৩০৪)',
+    ['5√2 সেমি', '12 সেমি', '2√5 সেমি', '50 সেমি'],
+    '√(5² + 4² + 3²) = √50 = 5√2 সেমি।',
+    '√(25 + 16 + 9) = √50 = √(25 × 2)!'
+  ],
+  [
+    'একটি সুষম চতুস্তলকের (Regular Tetrahedron) ধার ও শীর্ষবিন্দুর সংখ্যা যথাক্রমে কতটি? (পৃ. ২৯৫)',
+    ['6টি ধার ও 4টি শীর্ষবিন্দু', '4টি ধার ও 4টি শীর্ষবিন্দু', '8টি ধার ও 5টি শীর্ষবিন্দু', '12টি ধার ও 8টি শীর্ষবিন্দু'],
+    '৪টি সমবাহু ত্রিভুজে গঠিত পিরামিড: ভূমিতে ৩টি + পাশে ৩টি = ৬টি ধার এবং ৪টি শীর্ষবিন্দু!',
+    'পাঠ্যবই পৃষ্ঠা ২৯৫-এর পিরামিড অংশটি মনে করো!'
+  ],
+  [
+    'একটি ঘনবস্তুর দৈর্ঘ্য 8 সেমি, প্রস্থ 5 সেমি ও উচ্চতা 3 সেমি হলে এর সমগ্রতলের ক্ষেত্রফল কত? (নমুনা সৃজনশীল ৫ক)',
+    ['158 বর্গসেমি', '120 বর্গসেমি', '79 বর্গসেমি', '160 বর্গসেমি'],
+    '2(8×5 + 5×3 + 3×8) = 2(40 + 15 + 24) = 2 × 79 = 158 বর্গসেমি!',
+    '2(ab + bc + ca) সূত্রে a=8, b=5, c=3 বসাও!'
+  ],
+  [
+    'ভিন্ন সমতলে অবস্থিত দুটি সরলরেখা সমান্তরালও নয় এবং পরস্পরছেদীও নয় — এদের কী বলে? (পৃ. ২৯১)',
+    ['নৈকট্যীয় (Skew) সরলরেখা', 'সমতলীয় সরলরেখা', 'লম্ব সরলরেখা', 'অভিক্ষেপ রেখা'],
+    'তিন মাত্রায় সমান্তরাল নয় ও ছেদ করে না এমন রেখাদ্বয়কে নৈকট্যীয় (Skew) রেখা বলে।',
+    'পাঠ্যবই পৃষ্ঠা ২৯১-এ দুটি সরলরেখার সম্পর্ক মনে করো!'
+  ]
+], 'quiz', 'ঘনবস্তু কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l1-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 চমৎকার ব্যাখ্যা! প্রিজমের সূত্র তোমার পুরোপুরি আয়ত্তে।';
+});
+</script>
+</body>
+</html>

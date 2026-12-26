@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: কোণক, গোলক ও ১ : ২ : ৩ আয়তন অনুপাত — উচ্চতর গণিত অধ্যায় ১৩</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 1.5px solid #5eead4; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #134e4a; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #5eead4; background: #fff; color: #115e59;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #ccfbf1; color: #134e4a; border-color: #0d9488; }
+
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .cbox { background: #fff; border: 1.5px solid #99f6e4; border-radius: 14px; padding: 10px 13px; }
+  .cbox label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #115e59; margin-bottom: 4px; }
+  .cbox input[type=range] { width: 100%; accent-color: #0d9488; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #5eead4; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0f766e; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #99f6e4; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🍦</div>
+      <div class="coach-txt">
+        <b>আর্কিমিডিসের সমাধিফলকে খোদাই করা বিখ্যাত ১ : ২ : ৩ রহস্য!</b> সমান ব্যাসার্ধ <span class="m">r</span> আর সমান উচ্চতা <span class="m">h = r</span> নিয়ে একটি <b>কোণক</b> (<span class="m">⅓πr³</span>), একটি <b>অর্ধগোলক</b> (<span class="m">⅔πr³</span>) ও একটি <b>সিলিন্ডার</b> (<span class="m">πr³</span>) পাশাপাশি রাখলে তাদের আয়তনের অনুপাত হয় ঠিক <b><span class="m">1 : 2 : 3</span></b> (উদাহরণ ৬, পৃ. ২৯৯)!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>নমুনা MCQ ২ (পৃ. ৩০৪): একটি সমকোণী ত্রিভুজের অতিভুজ ভিন্ন অপর বাহুদ্বয়ের দৈর্ঘ্য <span class="m">4</span> সেমি ও <span class="m">3</span> সেমি। ত্রিভুজটিকে <b>বৃহত্তর বাহু (৪ সেমি)-এর চতুর্দিকে</b> ঘোরালে যে সমবৃত্তভূমিক কোণক তৈরি হবে, তার ভূমির ব্যাসার্ধ <span class="m">r</span> কত হবে?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="1">r = 3 সেমি (যে বাহুকে অক্ষ করে ঘোরানো হয় তা উচ্চতা h = 4, আর অন্যটি ব্যাসার্ধ r = 3!)</button>
+        <button class="pred-btn" data-ok="0">r = 4 সেমি</button>
+        <button class="pred-btn" data-ok="0">r = 5 সেমি</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Cone & 1:2:3 Archimedes Ratio Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: কোণক (<span class="m">l = √(r²+h²)</span>) ও ১ : ২ : ৩ আয়তন তুলনা</h2>
+    <div id="mission2"></div>
+
+    <div class="ctrl-grid">
+      <div class="cbox">
+        <label><span>ব্যাসার্ধ r (3 থেকে 10 সেমি):</span><b id="vr">5 সেমি</b></label>
+        <input id="slR" type="range" min="3" max="10" step="1" value="5">
+      </div>
+      <div class="cbox">
+        <label><span>কোণকের উচ্চতা h (3 থেকে 12 সেমি):</span><b id="vh">12 সেমি</b></label>
+        <input id="slH" type="range" min="3" max="12" step="1" value="12">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="csSvg" viewBox="0 0 640 270" width="100%" aria-label="কোণক ও আর্কিমিডিস ১:২:৩ ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f0fdfa"/>
+        <g id="csLayer"></g>
+        <g id="csFx"></g>
+      </svg>
+    </div>
+
+    <p id="csNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Cone, Sphere & Recasting Rules, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 কোণক, গোলক ও গলিয়ে পুনর্গঠন সূত্র</h2>
+    <div class="card">
+      <p>• <b>কোণক (<span class="m">r, h</span>):</b> হেলানো উচ্চতা <b><span class="m">l = √(r² + h²)</span></b> · বক্রতল <b><span class="m">πrl</span></b> · সমগ্রতল <b><span class="m">πr(r + l)</span></b> · আয়তন <b><span class="m">⅓πr²h</span></b>।</p>
+      <p>• <b>গোলক (<span class="m">r</span>):</b> পৃষ্ঠতল <b><span class="m">4πr²</span></b> · আয়তন <b><span class="m">⁴⁄₃πr³</span></b> (একটি সমান ব্যাসার্ধের বৃত্তের ক্ষেত্রফল <span class="m">πr²</span>-এর ঠিক <b>৪ গুণ</b> পৃষ্ঠতল!)।</p>
+      <p>• <b>গলিয়ে নতুন গোলক/সিলিন্ডার (সংরক্ষণ নীতি):</b> গলালে <b>মোট আয়তন অপরিবর্তিত</b> থাকে! যেমন <span class="m">6, 8, r</span> ব্যাসার্ধের ৩ গোলক গলিয়ে <span class="m">9</span> ব্যাসার্ধের ১ গোলক ⇒ <b><span class="m">6³ + 8³ + r³ = 9³ ⇒ r = 1</span></b> (অনু. ১৩ নং ৬)!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>কোণক-গোলক মন্ত্র:</b><br>
+      <i>"<b>কোণকের</b> হেলানো উচ্চতা <b>l = √(r² + h²)</b> পিথাগোরাসে,<br>
+      বক্রতল <b>πrl</b>, আয়তন <b>⅓πr²h</b> ঝটপট আসে!<br>
+      আর <b>h = r</b> হলে <b>কোণক : অর্ধগোলক : সিলিন্ডার = ১ : ২ : ৩</b> হাসে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ১</div>
+        <div class="f-q">13 সেমি ব্যাসার্ধের গোলককে কেন্দ্র থেকে 12 সেমি দূরে কাটলে ছেদতলের ক্ষেত্রফল কত? (অনু. ১৩ নং ১১)</div>
+        <div class="f-a">ছেদবৃত্তের ব্যাসার্ধ <span class="m">r = √(13² − 12²) = 5</span> সেমি ⇒ ক্ষেত্রফল <span class="m">π(5²) = 25π ≈ <b>78.54</b></span> বর্গসেমি!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ২</div>
+        <div class="f-q">কোণকের অর্ধশীর্ষকোণ α হলে S ও V কীভাবে বের হয়? (উদা. ৮)</div>
+        <div class="f-a"><span class="m">tanα = r/h ⇒ r = h tanα</span> এবং <span class="m">sinα = r/l ⇒ l = r/sinα</span> ⇒ <span class="m">S = πr²/sinα</span> ও <span class="m">V = ⅓πh³ tan²α</span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · রহস্য ৩</div>
+        <div class="f-q">6 সেমি ব্যাসার্ধের গোলক গলিয়ে 8 সেমি দৈর্ঘ্য ও 6 সেমি ব্যাসের কয়টি সিলিন্ডার হবে? (অনু. ১৩ নং ৯)</div>
+        <div class="f-a">গোলক <span class="m">⁴⁄₃π(6³) = 288π</span>, ১ সিলিন্ডার (<span class="m">r=3, h=8</span>) = <span class="m">72π</span> ⇒ সংখ্যা = <span class="m">288π / 72π = <b>4টি</b></span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: কোন সূত্রটি কোণকের আর কোনটি গোলকের?</h2>
+    <div class="coach">
+      <div class="coach-av">⚡</div>
+      <div class="coach-txt">প্রতিটি সূত্র চিনে সঠিক ঘনবস্তুর ঝুড়িতে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (অনুশীলনী ১৩ — উত্তরমালা পৃ. ৩২৬ যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: গোলকের আয়তনকে অন্তরীকরণ করলেই পৃষ্ঠতল!</summary>
+      <div class="bridge-body">
+        <p>ক্যালকুলাসের এক অপূর্ব জাদু দেখো: গোলকের আয়তন <span class="m">V = (4/3)πr³</span>-কে ব্যাসার্ধ <span class="m">r</span>-এর সাপেক্ষে অন্তরীকরণ করলে পাই <b><span class="m">dV/dr = 4πr² = পৃষ্ঠতলের ক্ষেত্রফল</span></b>! কারণ ব্যাসার্ধ সামান্য <span class="m">dr</span> বাড়ালে গোলকের চারপাশে <span class="m">4πr² · dr</span> আয়তনের পাতলা খোসা যুক্ত হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>৬, ৮ ও <span class="m">r</span> সেমি ব্যাসার্ধের তিনটি কাচের বল গলিয়ে ৯ সেমি ব্যাসার্ধের একটি বল বানালে কেন <span class="m">⁴⁄₃π</span> কাটাকাটি হয়ে শুধু <span class="m">6³ + 8³ + r³ = 9³</span> থাকে—বন্ধুকে ২ লাইনে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: গলালে মোট আয়তন সমান থাকে: ⁴⁄₃π(6³ + 8³ + r³) = ⁴⁄₃π(9³)। উভয় পক্ষ থেকে ⁴⁄₃π ভাগ করে বাদ দিলে 216 + 512 + r³ = 729 ⇒ r³ = 1 ⇒ r = 1 সেমি..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'কোণক, গোলক ও ১ : ২ : ৩ অনুপাত',
+  tag: 'উচ্চতর গণিত ১৩',
+  color: '#0d9488',
+  maxStars: 5,
+  next: 'lesson-03-composite-solids.html'
+});
+
+/* 1. Prediction Gate */
+const predBox = document.getElementById('predBox2');
+const predMsg = document.getElementById('predMsg2');
+let predDone = false;
+predBox.querySelectorAll('.pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (predDone) return;
+    predDone = true;
+    predBox.querySelectorAll('.pred-btn').forEach(b => { b.disabled = true; b.classList.remove('on'); });
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '🎉 <b>নিখুঁত!</b> যে বাহুর চারদিকে ঘোরানো হয় তা স্থির অক্ষ (<span class="m">h = 4</span>), আর লম্ব বাহুটি ঘুরে বৃত্তাকার ভূমি (<span class="m">r = 3</span>, ক্ষেত্রফল <span class="m">9π</span>) তৈরি করে!';
+    } else {
+      L.pop();
+      predMsg.innerHTML = '💡 <b>কল্পনা করো:</b> ৪ সেমি বাহুটি খাড়া লাঠির মতো ধরে ঘোরালে ৩ সেমি বাহুটি নিচে ঘুরে ৩ সেমি ব্যাসার্ধের বৃত্ত তৈরি করবে!';
+    }
+  });
+});
+
+/* 2. Cone & Archimedes 1:2:3 Lab */
+const miss2 = L.mission('#mission2', [
+  { id: 'ex4',   text: 'উদা. ৪ (r = 5, h = 12) এ হেলানো উচ্চতা l = 13 দেখো' },
+  { id: 'ratio', text: 'h = r সেট করে কোণক : অর্ধগোলক : সিলিন্ডার = 1 : 2 : 3 দেখো!' },
+  { id: 'pyth2', text: 'r = 6, h = 8 (নমুনা ৭খ) এ হেলানো উচ্চতা l = 10 দেখো' }
+], 'l2-mission', 'কোণক ও ১:২:৩ ল্যাব');
+
+const slR = document.getElementById('slR');
+const slH = document.getElementById('slH');
+const vr = document.getElementById('vr');
+const vh = document.getElementById('vh');
+const csLayer = document.getElementById('csLayer');
+const csFx = document.getElementById('csFx');
+const csNote = document.getElementById('csNote');
+
+function renderCS() {
+  const r = Number(slR.value), h = Number(slH.value);
+  vr.textContent = `${r} সেমি`; vh.textContent = `${h} সেমি`;
+  const l = Math.sqrt(r*r + h*h);
+  const csa = Math.PI * r * l;
+  const tsa = Math.PI * r * (r + l);
+  const vCone = (Math.PI * r * r * h) / 3;
+  const vHemi = (2 * Math.PI * r * r * r) / 3;
+  const vCyl  = Math.PI * r * r * r;
+  const isArch = r === h;
+
+  const rx = 25 + r * 6, hh = 40 + h * 11;
+  const cx = 145, baseY = 215, apexY = baseY - hh;
+
+  let s = `
+    <ellipse cx="${cx}" cy="${baseY}" rx="${rx}" ry="16" fill="rgba(13,148,136,0.2)" stroke="#0f766e" stroke-width="2"/>
+    <line x1="${cx-rx}" y1="${baseY}" x2="${cx}" y2="${apexY}" stroke="#0f766e" stroke-width="2.6"/>
+    <line x1="${cx+rx}" y1="${baseY}" x2="${cx}" y2="${apexY}" stroke="#0f766e" stroke-width="2.6"/>
+    <line x1="${cx}" y1="${apexY}" x2="${cx}" y2="${baseY}" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="2.2"/>
+    <line x1="${cx}" y1="${baseY}" x2="${cx+rx}" y2="${baseY}" stroke="#0284c7" stroke-width="2.4"/>
+    <text x="${cx}" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a" font-family="Fredoka,sans-serif">r=${r}, h=${h}, l=${l.toFixed(2).replace(/\.00$/,'')}</text>
+
+    <rect x="285" y="18" width="332" height="234" rx="16" fill="#fff" stroke="#99f6e4" stroke-width="1.8"/>
+    <text x="451" y="44" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e" font-family="'Hind Siliguri',sans-serif">${isArch ? '⭐ আর্কিমিডিস মুহূর্ত (h = r = ' + r + '): ১ : ২ : ৩!' : '🍦 কোণকের পরিমাপ (r=' + r + ', h=' + h + ')'}</text>
+
+    <text x="304" y="76" font-size="13.5" font-weight="700" fill="#334155" font-family="Fredoka,'Hind Siliguri',sans-serif">হেলানো উচ্চতা l = √(${r}²+${h}²) = ${l.toFixed(2)}</text>
+    <text x="304" y="102" font-size="13.5" font-weight="700" fill="#0f766e" font-family="Fredoka,'Hind Siliguri',sans-serif">বক্রতল πrl = ${csa.toFixed(1)} · সমগ্রতল = ${tsa.toFixed(1)}</text>
+    <text x="304" y="128" font-size="13.5" font-weight="700" fill="#166534" font-family="Fredoka,'Hind Siliguri',sans-serif">কোণকের আয়তন ⅓πr²h = ${vCone.toFixed(1)} ঘন সেমি</text>
+
+    <text x="304" y="158" font-size="12.5" font-weight="700" fill="#475569" font-family="'Hind Siliguri',sans-serif">আয়তন তুলনা (একই ব্যাসার্ধ r = ${r}, সিলিন্ডারের উচ্চতা r):</text>
+    <rect x="304" y="168" width="${Math.min(285, (vCone/vCyl)*260).toFixed(1)}" height="18" rx="6" fill="#0d9488"/>
+    <text x="598" y="181" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f766e" font-family="Fredoka,sans-serif">কোণক ${(vCone/vCyl*3).toFixed(1)}</text>
+    <rect x="304" y="194" width="${(260 * 2/3).toFixed(1)}" height="18" rx="6" fill="#0284c7"/>
+    <text x="598" y="207" text-anchor="end" font-size="11.5" font-weight="700" fill="#0369a1" font-family="Fredoka,sans-serif">অর্ধগোলক 2.0</text>
+    <rect x="304" y="220" width="260" height="18" rx="6" fill="#d97706"/>
+    <text x="598" y="233" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309" font-family="Fredoka,sans-serif">সিলিন্ডার 3.0</text>
+  `;
+  csLayer.innerHTML = s;
+  csNote.innerHTML = isArch
+    ? `🎉 <b>১ : ২ : ৩ প্রমাণিত!</b> <span class="m">h = r = ${r}</span> হওয়ায় কোণক (<span class="m">⅓πr³</span>) : অর্ধগোলক (<span class="m">⅔πr³</span>) : সিলিন্ডার (<span class="m">πr³</span>) = <b>1 : 2 : 3</b>!`
+    : `স্লাইডারে <b><span class="m">h = r</span></b> মিলিয়ে (যেমন <span class="m">r=5, h=5</span>) আর্কিমিডিসের <b>১ : ২ : ৩</b> অনুপাতটি সরাসরি দেখো!`;
+
+  if (r === 5 && h === 12) { miss2.hit('ex4'); M.spark(csFx, cx, apexY, '#0d9488'); }
+  if (isArch) { miss2.hit('ratio'); M.spark(csFx, 451, 180, '#16a34a'); }
+  if (r === 6 && h === 8) { miss2.hit('pyth2'); M.spark(csFx, cx, apexY, '#0284c7'); }
+}
+
+[slR, slH].forEach(el => el.addEventListener('input', renderCS));
+renderCS();
+
+/* 4. Tactile Sort Mini-Game */
+L.sort('#sortBox', {
+  buckets: [
+    { id: 'cone', title: '🍦 সমবৃত্তভূমিক কোণক' },
+    { id: 'sph',  title: '⚽ গোলক / অর্ধগোলক' }
+  ],
+  items: [
+    { text: 'হেলানো উচ্চতা l = √(r² + h²)', bucket: 'cone' },
+    { text: 'পৃষ্ঠতলের ক্ষেত্রফল 4πr²', bucket: 'sph' },
+    { text: 'আয়তন ⅓ πr²h', bucket: 'cone' },
+    { text: 'আয়তন ⁴⁄₃ πr³', bucket: 'sph' },
+    { text: 'সমগ্রতল πr(r + l)', bucket: 'cone' },
+    { text: 'অর্ধগোলকের আয়তন ⅔ πr³', bucket: 'sph' }
+  ]
+}, 'l2-sort', 'কোণক বনাম গোলক সূত্র');
+
+/* 5. Active Solve (Verified Ex 13, p.326) */
+L.solve('#solveBox', [
+  {
+    q: '১। একটি সমবৃত্তভূমিক কোণকের উচ্চতা 24 সেমি ও আয়তন 1232 ঘনসেমি হলে এর হেলানো উচ্চতা কত সেমি? (অনু. ১৩ নং ৪, π=22/7)',
+    ans: 25,
+    hint: '⅓(22/7)r²(24) = 1232 ⇒ r² = 49 ⇒ r = 7; এবার l = √(24² + 7²)!',
+    exp: 'l = √(576 + 49) = √625 = 25 সেমি (উত্তরমালা পৃ. ৩২৬)!'
+  },
+  {
+    q: '২। 6, 8 এবং r সেমি ব্যাসার্ধবিশিষ্ট তিনটি কঠিন কাচের বল গলিয়ে 9 সেমি ব্যাসার্ধের একটি বল বানানো হলো। r এর মান কত? (অনু. ১৩ নং ৬)',
+    ans: 1,
+    hint: '6³ + 8³ + r³ = 9³ ⇒ 216 + 512 + r³ = 729!',
+    exp: '728 + r³ = 729 ⇒ r = 1 সেমি (উত্তরমালা পৃ. ৩২৬)!'
+  },
+  {
+    q: '৩। 6 সেমি ব্যাসার্ধের নিরেট লোহার গোলক গলিয়ে 8 সেমি দৈর্ঘ্য ও 6 সেমি ব্যাসের কয়টি নিরেট সিলিন্ডার বানানো যাবে? (অনু. ১৩ নং ৯)',
+    ans: 4,
+    hint: '(⁴⁄₃π·6³) / (π·3²·8) = 288 / 72!',
+    exp: '4টি সিলিন্ডার (উত্তরমালা পৃ. ৩২৬)!'
+  },
+  {
+    q: '৪। একটি কোণকের উচ্চতা 8 সেমি ও ভূমির ব্যাসার্ধ 6 সেমি হলে এর হেলানো উচ্চতা l কত সেমি? (নমুনা ৭খ)',
+    ans: 10,
+    hint: '√(8² + 6²) = √100!',
+    exp: 'l = 10 সেমি (এবং সমগ্রতল π·6·16 = 96π, আয়তন 96π)!'
+  }
+], 'solve', 'কোণক ও গোলক সমাধান');
+
+/* 6. Smart Quiz */
+L.quiz('#quizBox', [
+  [
+    'সমকোণী ত্রিভুজের বাহুদ্বয় 4 সেমি ও 3 সেমি। বৃহত্তর বাহুর চতুর্দিকে ঘোরালে: (i) কোণক হবে  (ii) সিলিন্ডার হবে  (iii) ভূমির ক্ষেত্রফল 9π বর্গসেমি। কোনটি সঠিক? (নমুনা MCQ ২, পৃ. ৩০৪)',
+    ['i ও iii', 'শুধু i', 'শুধু ii', 'ii ও iii'],
+    'সমকোণী ত্রিভুজ ঘোরালে সমবৃত্তভূমিক কোণক হয় (i ✅) এবং r = 3 হওয়ায় ভূমির ক্ষেত্রফল π(3²) = 9π (iii ✅)!',
+    '৪ সেমি উচ্চতা হলে ভূমির ব্যাসার্ধ r = 3 সেমি!'
+  ],
+  [
+    'সমান উচ্চতা (h = r) ও সমান ভূমির ব্যাসার্ধবিশিষ্ট একটি কোণক, অর্ধগোলক ও সিলিন্ডারের আয়তনের অনুপাত কত? (উদা. ৬)',
+    ['1 : 2 : 3', '1 : 3 : 2', '2 : 1 : 3', '1 : 2 : 4'],
+    '⅓πr³ : ⅔πr³ : πr³ = 1 : 2 : 3!',
+    '⅓ : ⅔ : 1 কে ৩ দিয়ে গুণ করো!'
+  ],
+  [
+    '13 সেমি ব্যাসার্ধের গোলকের কেন্দ্র থেকে 12 সেমি দূরে সমতল ছেদ করলে উৎপন্ন বৃত্তের ব্যাসার্ধ কত সেমি? (অনু. ১৩ নং ১১)',
+    ['5 সেমি', '1 সেমি', '6 সেমি', '12.5 সেমি'],
+    '√(13² − 12²) = √25 = 5 সেমি (ক্ষেত্রফল 25π ≈ 78.54 বর্গসেমি)।',
+    '৫–১২–১৩ সমকোণী ত্রিভুজ!'
+  ],
+  [
+    'অর্ধগোলকের ব্যাসার্ধ r হলে এর সমগ্রতলের ক্ষেত্রফল কত?',
+    ['3πr²', '2πr²', '4πr²', 'πr²'],
+    'বক্রতল 2πr² + সমতল বৃত্তাকার ভূমি πr² = 3πr²!',
+    'অর্ধগোলকের বক্রতলের সাথে নিচের বৃত্তাকার তলটিও যোগ করতে ভুলো না!'
+  ]
+], 'quiz', 'কোণক ও গোলক কুইজ');
+
+/* 7. Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (txt.length < 18) {
+    L.shake(document.getElementById('teachTxt'));
+    msg.textContent = 'আরেকটু বিস্তারিত লেখো (অন্তত ১টি পূর্ণ বাক্য)!';
+    return;
+  }
+  L.win('l2-teach', 'ফাইনম্যান টিচ-ব্যাক সম্পন্ন');
+  msg.textContent = '🌟 অসাধারণ ব্যাখ্যা! আয়তন সংরক্ষণের নীতিটি তোমার আয়ত্তে।';
+});
+</script>
+</body>
+</html>
