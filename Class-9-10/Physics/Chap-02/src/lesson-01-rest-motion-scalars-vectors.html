@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: স্থিতি, ৫ প্রকার গতি, স্কেলার-ভেক্টর ও দূরত্ব-সরণ — পদার্থবিজ্ঞান অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1.5px solid #7dd3fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #0c4a6e; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #7dd3fc; background: #fff; color: #0c4a6e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0f2fe; color: #0c4a6e; border-color: #0284c7; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #e0f2fe; color: #0369a1; border-color: #0284c7; }
+
+  .sl-box { background: #fff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #0c4a6e; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0284c7; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #7dd3fc; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0369a1; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #bae6fd; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🧭</div>
+      <div class="coach-txt">
+        <b>তুমি কি এখন স্থির বসে আছ?</b> তোমার ঘরের সাপেক্ষে হ্যাঁ—কিন্তু পৃথিবী তোমাকে নিয়ে প্রতি সেকেন্ডে ৩০ কিলোমিটার বেগে সূর্যকে প্রদক্ষিণ করছে! তাই মহাবিশ্বের <b>সব স্থিতি ও গতিই আপেক্ষিক</b>। আর আজ আমরা দেখব কীভাবে <b>দূরত্ব (Distance)</b> আর <b>সরণ (Displacement)</b> আলাদা!
+      </div>
+    </div>
+
+    <div class="card" id="predBox1">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>তুমি <span class="m">A</span> বিন্দু থেকে আঁকাবাঁকা পথে সাইকেল চালিয়ে <span class="m">4 km</span> দূরে <span class="m">B</span> বিন্দুতে গেলে, তারপর আরও <span class="m">2 km</span> ঘুরে <span class="m">A</span>-এর কাছেই <span class="m">C</span> বিন্দুতে (যার সোজা দূরত্ব <span class="m">1.5 km</span>) পৌঁছালে (চিত্র ২.০৪)। তোমার <b>দূরত্ব</b> ও <b>সরণ</b> যথাক্রমে কত?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">দূরত্ব 6 km, সরণও 6 km</button>
+        <button class="pred-btn" data-ok="1">দূরত্ব 6 km, কিন্তু সরণ মাত্র 1.5 km (শুরু থেকে শেষের সোজা তীর!)</button>
+        <button class="pred-btn" data-ok="0">দূরত্ব 1.5 km, সরণ 6 km</button>
+      </div>
+      <p id="predMsg1" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Distance vs Displacement Track & Motion Types Lab -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: আঁকাবাঁকা সাইকেল পথ (দূরত্ব বনাম সরণ) ও গতির প্রকারভেদ</h2>
+    <div id="mission1"></div>
+
+    <div class="sbar" id="modeBar">
+      <button class="sbtn on" data-m="track">🚲 দূরত্ব বনাম সরণ ট্র্যাক (চিত্র ২.০৪)</button>
+      <button class="sbtn" data-m="types">🎡 ৫ প্রকার গতির জীবন্ত মডেল</button>
+    </div>
+
+    <div id="trackCtrl">
+      <div class="sl-box">
+        <label><span>সাইকেল চালাও (A → B → C → A):</span><b id="trRead">অবস্থান: B (দূরত্ব 4.0 km · সরণ 3.0 km)</b></label>
+        <input id="trSl" type="range" min="0" max="100" step="1" value="55">
+      </div>
+    </div>
+
+    <div id="typeCtrl" style="display:none">
+      <div class="sbar" id="mtBar">
+        <button class="sbtn on" data-mt="linear">➡️ রৈখিক গতি</button>
+        <button class="sbtn" data-mt="rot">🔄 ঘূর্ণন/পর্যাবৃত্ত (ঘড়ির কাঁটা)</button>
+        <button class="sbtn" data-mt="trans">📦 চলন গতি</button>
+        <button class="sbtn" data-mt="shm">🎐 সরল স্পন্দন গতি (দোলনা)</button>
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="motSvg" viewBox="0 0 640 270" width="100%" aria-label="দূরত্ব সরণ ও গতির প্রকারভেদ ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f0f9ff"/>
+        <g id="motLayer"></g>
+        <g id="motFx"></g>
+      </svg>
+    </div>
+
+    <p id="motNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Key Concepts, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 ৫ প্রকার গতি, স্কেলার-ভেক্টর ও দূরত্ব-সরণ (পৃ. ৩৫–৪০)</h2>
+    <div class="card">
+      <p>• <b>রৈখিক গতি:</b> সোজা সরলরেখায় গতি (যেমন সোজা রাস্তায় গাড়ি)। <b>চলন গতি:</b> বস্তুর সব কণা একই সময়ে একই দিকে সমান দূরত্ব অতিক্রম করলে (যেমন ড্রয়ার টানা বা সোজা পথে বাক্স)।</p>
+      <p>• <b>ঘূর্ণন ও পর্যাবৃত্ত গতি:</b> নির্দিষ্ট বিন্দুকে কেন্দ্র করে ঘুরলে <b>ঘূর্ণন গতি</b> (পাখা, ঘড়ির কাঁটা)। নির্দিষ্ট সময় পরপর একই পথে পুনরাবৃত্তি ঘটলে <b>পর্যাবৃত্ত গতি</b> (হৃৎস্পন্দন, ঘড়ির কাঁটা, হ্যালির ধূমকেতু)।</p>
+      <p>• <b>সরল স্পন্দন গতি (SHM):</b> বিশেষ পর্যাবৃত্ত গতি—যেখানে বস্তু সাম্যবিন্দুর দুই পাশে স্পন্দিত হয়; দুই প্রান্তে দ্রুতি <b>শূন্য</b> এবং সাম্যবিন্দুতে দ্রুতি <b>সর্বোচ্চ</b> (দোলনা, পেন্ডুলাম, স্প্রিং)।</p>
+      <p>• <b>স্কেলার বনাম ভেক্টর:</b> শুধু মান থাকলে <b>স্কেলার</b> (দূরত্ব, দ্রুতি, ভর, সময়); মান ও দিক উভয়ই থাকলে <b>ভেক্টর</b> (সরণ, বেগ, ত্বরণ, বল)।</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>দূরত্ব বনাম সরণ ছন্দ:</b><br>
+      <i>"<b>দূরত্ব</b> গোনে পুরো রাস্তা—আঁকাবাঁকা যতই যাও,<br>
+      <b>সরণ</b> টানে সোজা তীর—শুরু থেকে শেষের ঠাঁই!<br>
+      ঘুরেফিরে <b>শুরুর জায়গায় ফিরলে</b>—দূরত্ব বাড়ে, <b>সরণ শূন্য</b> তাই!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · নমুনা ২ (পৃ. ৫৯)</div>
+        <div class="f-q">ঘড়ির কাঁটার গতি কী রকম গতি?</div>
+        <div class="f-a"><b>পর্যাবৃত্ত গতি (Periodic Motion)</b>—কারণ একটি নির্দিষ্ট পর্যায়কাল পরপর কাঁটাটি একই বিন্দুকে একই দিকে অতিক্রম করে! (একই সাথে এটি ঘূর্ণন গতিও।)</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৩৭</div>
+        <div class="f-q">দোলনার (সরল স্পন্দন গতি) কোন বিন্দুতে দ্রুতি সর্বোচ্চ এবং কোথায় শূন্য?</div>
+        <div class="f-a">মাঝখানের <b>সাম্যবিন্দুতে দ্রুতি সর্বোচ্চ</b> এবং দুই প্রান্তের শেষ বিন্দুতে এক মুহূর্তের জন্য <b>দ্রুতি শূন্য</b> হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · পৃ. ৩৯</div>
+        <div class="f-q">একটি বস্তু বৃত্তাকার পথে এক পূর্ণ পাক ঘুরে এলে দূরত্ব ও সরণ কত?</div>
+        <div class="f-a">ব্যাসার্ধ <span class="m">r</span> হলে অতিক্রান্ত দূরত্ব = পরিধি <b><span class="m">2πr</span></b>, কিন্তু শুরু ও শেষ বিন্দু একই হওয়ায় সরণ = <b><span class="m">0</span></b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Sort Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: স্কেলার রাশি বনাম ভেক্টর রাশি আলাদা করো!</h2>
+    <div class="coach">
+      <div class="coach-av">🗂️</div>
+      <div class="coach-txt">প্রতিটি ভৌত রাশি কি <b>স্কেলার (শুধু মান)</b> নাকি <b>ভেক্টর (মান + দিক)</b>? সঠিক ঝুড়িতে ফেলো!</div>
+    </div>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (দূরত্ব ও সরণের অঙ্ক)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ২ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ভেক্টর সরণ Δr = r₂ − r₁ ও আপেক্ষিক বেগ!</summary>
+      <div class="bridge-body">
+        <p>কলেজে সরণকে লেখা হয় দুটি অবস্থান ভেক্টরের বিয়োগফল হিসেবে: <b><span class="m">Δr = r₂ − r₁</span></b>! আর যখন দুটি ট্রেন বিপরীত দিকে চলে, তখন আপেক্ষিক বেগ যোগ হয়—আইনস্টাইন আলোর বেগ <span class="m">c</span>-এর আপেক্ষিকতা নিয়েই গড়ে তুলেছিলেন বিশেষ আপেক্ষিকতা তত্ত্ব!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>“মহাবিশ্বের সব গতিই আপেক্ষিক”—পৃথিবী, সূর্য ও গ্যালাক্সির উদাহরণ দিয়ে বন্ধুকে নিজের ভাষায় ব্যাখ্যা করো (সংক্ষিপ্ত প্রশ্ন ২, পৃ. ৬১):</p>
+      <textarea id="teachTxt" placeholder="যেমন: কোনো বস্তু স্থির না গতিশীল তা নির্ভর করে প্রসঙ্গ কাঠামোর ওপর। ঘরের চেয়ার পৃথিবীর সাপেক্ষে স্থির হলেও পৃথিবী নিজে সূর্যের চারপাশে এবং সূর্য গ্যালাক্সির চারপাশে ঘুরছে। তাই পরম স্থির কিছু নেই, সব গতিই আপেক্ষিক..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'স্থিতি, ৫ প্রকার গতি, স্কেলার-ভেক্টর ও দূরত্ব-সরণ',
+  tag: 'পদার্থবিজ্ঞান ২ · পাঠ ১',
+  color: '#0284c7',
+  maxStars: 5,
+  next: 'lesson-02-speed-velocity-acceleration.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg1');
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> বেশি দূরত্ব অতিক্রম করলেও সরণ কম হতে পারে—কারণ সরণ শুধু শুরু (<span class="m">A</span>) থেকে শেষ (<span class="m">C</span>) পর্যন্ত সোজা দূরত্ব ও দিক!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>পার্থক্যটা দেখো:</b> দূরত্ব হলো মোট অতিক্রান্ত পথ (<span class="m">4 + 2 = 6 km</span>), কিন্তু সরণ হলো শুরু <span class="m">A</span> থেকে শেষ <span class="m">C</span>-এর সোজা দূরত্ব (<b>1.5 km</b>)!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission1'), [
+  { id: 'loop', text: 'সাইকেল স্লাইডার ৯৫–১০০% পর্যন্ত টেনে দেখো কীভাবে শুরুর কাছে ফিরলে সরণ ≈ 0 হয়' },
+  { id: 'mt',   text: '“৫ প্রকার গতির জীবন্ত মডেল” ট্যাবে যাও' },
+  { id: 'shm',  text: '“সরল স্পন্দন গতি (দোলনা)” মডেলটি চালিয়ে দেখো' }
+], 'l1-mission', 'দূরত্ব-সরণ ও গতির প্রকারভেদ ল্যাব জয় করেছ!');
+
+const motLayer = document.getElementById('motLayer');
+const motFx = document.getElementById('motFx');
+const motNote = document.getElementById('motNote');
+
+let mode = 'track';
+let prog = 55;
+let mtKind = 'linear';
+let rafId = null;
+
+// Curved loop path A -> B -> C -> A (60 points)
+const PATH_PTS = [];
+for (let i = 0; i <= 100; i++) {
+  const th = (i / 100) * Math.PI * 2;
+  // Loop starting at A (150, 195), sweeping out to B (345, 76), looping past C (185, 130) back to A
+  const x = 230 - 95 * Math.cos(th) + 28 * Math.sin(2 * th);
+  const y = 142 + 62 * Math.sin(th) - 24 * Math.cos(th);
+  PATH_PTS.push({ x, y });
+}
+const pA = PATH_PTS[0];
+
+function renderTrack() {
+  motLayer.innerHTML = '';
+  motFx.innerHTML = '';
+
+  let fullD = '';
+  let coveredD = '';
+  let distPx = 0;
+  for (let i = 0; i < PATH_PTS.length; i++) {
+    const p = PATH_PTS[i];
+    fullD += (i === 0 ? `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}` : ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`);
+    if (i <= prog) {
+      coveredD += (i === 0 ? `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}` : ` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`);
+      if (i > 0) {
+        distPx += Math.hypot(p.x - PATH_PTS[i - 1].x, p.y - PATH_PTS[i - 1].y);
+      }
+    }
+  }
+  const cur = PATH_PTS[prog];
+  const dispPx = Math.hypot(cur.x - pA.x, cur.y - pA.y);
+  // Scale so full loop ~ 7.5 km (matches Fig 2.04!)
+  const distKm = (distPx / 76).toFixed(2);
+  const dispKm = (dispPx / 76).toFixed(2);
+
+  // Road background
+  motLayer.appendChild(el('path', { d: fullD, fill: 'none', stroke: '#cbd5e1', 'stroke-width': 10, 'stroke-linecap': 'round' }));
+  motLayer.appendChild(el('path', { d: coveredD, fill: 'none', stroke: '#f59e0b', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+
+  // Displacement straight arrow A -> cur
+  if (dispPx > 4) {
+    motLayer.appendChild(el('line', {
+      x1: pA.x, y1: pA.y, x2: cur.x, y2: cur.y,
+      stroke: '#dc2626', 'stroke-width': 3, 'stroke-dasharray': '7 4'
+    }));
+  }
+
+  // Start point A & Current bike
+  motLayer.appendChild(el('circle', { cx: pA.x, cy: pA.y, r: 9, fill: '#0284c7', stroke: '#fff', 'stroke-width': 2 }));
+  motLayer.appendChild(el('text', { x: pA.x - 18, y: pA.y + 18, fill: '#0369a1', 'font-size': 12.5, 'font-weight': 700 }, 'A (শুরু)'));
+  motLayer.appendChild(el('circle', { cx: cur.x, cy: cur.y, r: 10, fill: '#dc2626', stroke: '#fff', 'stroke-width': 2.5 }));
+  motLayer.appendChild(el('text', { x: cur.x, y: cur.y - 14, 'text-anchor': 'middle', fill: '#991b1b', 'font-size': 12, 'font-weight': 700 }, '🚲'));
+
+  // Right metrics card
+  motLayer.appendChild(el('rect', { x: 392, y: 24, width: 224, height: 220, rx: 16, fill: '#fff', stroke: '#7dd3fc', 'stroke-width': 2 }));
+  motLayer.appendChild(el('text', { x: 504, y: 52, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'লাইভ দূরত্ব বনাম সরণ'));
+
+  motLayer.appendChild(el('text', { x: 410, y: 88, fill: '#d97706', 'font-size': 13.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, '🟠 দূরত্ব (স্কেলার · পুরো পথ):'));
+  motLayer.appendChild(el('text', { x: 410, y: 116, fill: '#b45309', 'font-size': 22, 'font-weight': 700 }, `${distKm} km`));
+
+  motLayer.appendChild(el('line', { x1: 410, y1: 134, x2: 598, y2: 134, stroke: '#e2e8f0', 'stroke-width': 1.5 }));
+
+  motLayer.appendChild(el('text', { x: 410, y: 164, fill: '#dc2626', 'font-size': 13.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, '🔴 সরণ (ভেক্টর · সোজা তীর):'));
+  motLayer.appendChild(el('text', { x: 410, y: 192, fill: '#b91c1c', 'font-size': 22, 'font-weight': 700 }, `${dispKm} km`));
+  motLayer.appendChild(el('text', { x: 410, y: 222, fill: '#475569', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    Number(dispKm) < 0.2 && prog > 90 ? 'শুরুর বিন্দুতে ফিরলে সরণ ≈ 0!' : 'সর্বদা দূরত্ব ≥ |সরণ|'));
+
+  document.getElementById('trRead').textContent = `দূরত্ব ${distKm} km · সরণ ${dispKm} km`;
+  motNote.innerHTML = `🚲 <b>তুলনা:</b> অতিক্রান্ত পথ (দূরত্ব) = <b><span class="m">${distKm} km</span></b>, আর শুরুর <span class="m">A</span> থেকে সোজা সরণ = <b><span class="m">${dispKm} km</span></b>!`;
+}
+
+function stopAnim() {
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+}
+
+function startMotionAnim() {
+  stopAnim();
+  const t0 = performance.now();
+  function frame(now) {
+    if (mode !== 'types') return;
+    const t = (now - t0) / 1000;
+    motLayer.innerHTML = '';
+
+    if (mtKind === 'linear') {
+      const px = 90 + ((t * 140) % 460);
+      motLayer.appendChild(el('line', { x1: 60, y1: 150, x2: 580, y2: 150, stroke: '#94a3b8', 'stroke-width': 4, 'stroke-dasharray': '10 6' }));
+      motLayer.appendChild(el('rect', { x: px - 24, y: 118, width: 48, height: 28, rx: 8, fill: '#0284c7' }));
+      motLayer.appendChild(el('circle', { cx: px - 13, cy: 148, r: 7, fill: '#1e293b' }));
+      motLayer.appendChild(el('circle', { cx: px + 13, cy: 148, r: 7, fill: '#1e293b' }));
+      motLayer.appendChild(el('text', { x: 320, y: 46, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 16, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'রৈখিক গতি: সোজা সরলরেখায় অবিরাম চলা'));
+      motNote.innerHTML = '➡️ <b>রৈখিক গতি:</b> বস্তু একটি সরলরেখা বরাবর গতিশীল (যেমন সোজা মহাসড়কে গাড়ি)।';
+    } else if (mtKind === 'rot') {
+      const cx = 320, cy = 148, r = 82;
+      motLayer.appendChild(el('circle', { cx, cy, r, fill: '#fff', stroke: '#0284c7', 'stroke-width': 4 }));
+      const ang = t * 1.6 - Math.PI / 2;
+      motLayer.appendChild(el('line', { x1: cx, y1: cy, x2: cx + Math.cos(ang) * 66, y2: cy + Math.sin(ang) * 66, stroke: '#dc2626', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      motLayer.appendChild(el('circle', { cx, cy, r: 6, fill: '#0c4a6e' }));
+      motLayer.appendChild(el('text', { x: 320, y: 38, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 16, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'ঘূর্ণন ও পর্যাবৃত্ত গতি: ঘড়ির কাঁটা (নির্দিষ্ট পর্যায়কাল পরপর ফেরা)'));
+      motNote.innerHTML = '🔄 <b>পর্যাবৃত্ত ও ঘূর্ণন গতি:</b> ঘড়ির কাঁটা নির্দিষ্ট বিন্দুকে কেন্দ্র করে এবং নির্দিষ্ট সময় পরপর একই পথে ঘোরে!';
+    } else if (mtKind === 'trans') {
+      const px = 110 + (Math.sin(t * 1.6) * 0.5 + 0.5) * 340;
+      motLayer.appendChild(el('line', { x1: 60, y1: 184, x2: 580, y2: 184, stroke: '#64748b', 'stroke-width': 4 }));
+      motLayer.appendChild(el('rect', { x: px, y: 122, width: 84, height: 60, rx: 10, fill: '#0d9488', stroke: '#0f766e', 'stroke-width': 2.5 }));
+      motLayer.appendChild(el('circle', { cx: px + 18, cy: 140, r: 5, fill: '#fef08a' }));
+      motLayer.appendChild(el('circle', { cx: px + 66, cy: 164, r: 5, fill: '#fef08a' }));
+      motLayer.appendChild(el('text', { x: 320, y: 46, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 16, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'চলন গতি: বস্তুর সব কণা (হলুদ বিন্দু) একই দিকে সমান দূরত্ব যায়!'));
+      motNote.innerHTML = '📦 <b>চলন গতি:</b> ঘূর্ণন ছাড়াই বস্তুর প্রতিটি কণা একই সময়ে একই দিকে সমান পথ অতিক্রম করে।';
+    } else {
+      // Simple Harmonic Motion (Pendulum / Swing)
+      const ox = 320, oy = 46, len = 145;
+      const ang = 0.58 * Math.sin(t * 2.4);
+      const bx = ox + len * Math.sin(ang);
+      const by = oy + len * Math.cos(ang);
+      motLayer.appendChild(el('line', { x1: 240, y1: oy, x2: 400, y2: oy, stroke: '#334155', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+      motLayer.appendChild(el('line', { x1: ox, y1: oy, x2: ox, y2: oy + len + 26, stroke: '#cbd5e1', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+      motLayer.appendChild(el('line', { x1: ox, y1: oy, x2: bx, y2: by, stroke: '#0284c7', 'stroke-width': 3.5 }));
+      motLayer.appendChild(el('circle', { cx: bx, cy: by, r: 18, fill: '#ea580c', stroke: '#9a3412', 'stroke-width': 2.5 }));
+      motLayer.appendChild(el('text', { x: ox, y: 238, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'সাম্যবিন্দু (সর্বোচ্চ দ্রুতি)'));
+      motLayer.appendChild(el('text', { x: 188, y: 175, fill: '#dc2626', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'প্রান্ত (v = 0)'));
+      motLayer.appendChild(el('text', { x: 422, y: 175, fill: '#dc2626', 'font-size': 12, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'প্রান্ত (v = 0)'));
+      motNote.innerHTML = '🎐 <b>সরল স্পন্দন গতি (SHM):</b> দুই প্রান্তে বেগ শূন্য এবং মাঝের সাম্যবিন্দুতে দ্রুতি সর্বোচ্চ!';
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  rafId = requestAnimationFrame(frame);
+}
+
+document.getElementById('trSl').addEventListener('input', (e) => {
+  prog = Number(e.target.value);
+  if (prog >= 95) mCtrl.done('loop');
+  renderTrack();
+});
+
+document.querySelectorAll('#modeBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#modeBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    mode = b.dataset.m;
+    document.getElementById('trackCtrl').style.display = mode === 'track' ? '' : 'none';
+    document.getElementById('typeCtrl').style.display = mode === 'types' ? '' : 'none';
+    L.pop();
+    if (mode === 'track') { stopAnim(); renderTrack(); }
+    else { mCtrl.done('mt'); startMotionAnim(); }
+  });
+});
+
+document.querySelectorAll('#mtBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#mtBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    mtKind = b.dataset.mt;
+    if (mtKind === 'shm') mCtrl.done('shm');
+    L.pop();
+  });
+});
+
+renderTrack();
+
+/* Sort Mini-Game */
+L.sort(document.getElementById('sortBox'), [
+  { id: 'sc', title: '📏 স্কেলার রাশি (শুধু মান)' },
+  { id: 'vc', title: '🧭 ভেক্টর রাশি (মান ও দিক)' }
+], [
+  { text: 'দূরত্ব (Distance)', bucket: 'sc' },
+  { text: 'সরণ (Displacement)', bucket: 'vc' },
+  { text: 'দ্রুতি (Speed)', bucket: 'sc' },
+  { text: 'বেগ (Velocity)', bucket: 'vc' },
+  { text: 'ভর ও সময়', bucket: 'sc' },
+  { text: 'ত্বরণ ও বল', bucket: 'vc' }
+], 'l1-sort', 'স্কেলার ও ভেক্টর রাশি নিখুঁতভাবে আলাদা করেছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'একজন ছাত্র পূর্ব দিকে 30 m গিয়ে তারপর উত্তর দিকে 40 m গেল। তার অতিক্রান্ত মোট দূরত্ব কত m?',
+    ans: 70,
+    hint: 'মোট দূরত্ব = 30 + 40 = 70 m।'
+  },
+  {
+    q: 'ঐ ছাত্রের (পূর্ব দিকে 30 m, উত্তর দিকে 40 m) সরণের মান কত m?',
+    ans: 50,
+    hint: 'পিথাগোরাস সূত্র: √(30² + 40²) = √(900 + 1600) = √2500 = 50 m!'
+  },
+  {
+    q: 'একটি বস্তু 7 m ব্যাসার্ধের বৃত্তাকার পথে এক পূর্ণ পাক ঘুরে ঠিক শুরুর বিন্দুতে ফিরল। এর সরণ কত m?',
+    ans: 0,
+    hint: 'শুরু ও শেষ বিন্দু একই হলে সরণ সর্বদা 0!'
+  },
+  {
+    q: 'একটি গাড়ি সোজা পথে 120 m গিয়ে আবার একই পথে 40 m ফিরে এলো। গাড়িটির সরণের মান কত m?',
+    ans: 80,
+    hint: 'বিপরীত দিকে ফেরায় সরণ = 120 − 40 = 80 m।'
+  }
+], 'solve', 'দূরত্ব ও সরণের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ২, পৃ. ৫৯) ঘড়ির কাঁটার গতি কী রকম গতি?',
+    ['পর্যাবৃত্ত গতি', 'রৈখিক গতি', 'উপবৃত্তাকার গতি', 'স্পন্দন গতি'],
+    'ঘড়ির কাঁটা নির্দিষ্ট সময় পরপর একই বিন্দুকে একই দিক থেকে অতিক্রম করে—তাই এটি পর্যাবৃত্ত গতি।',
+    'নির্দিষ্ট পর্যায়কাল পরপর পুনরাবৃত্তি ঘটে কোন গতিতে?'
+  ],
+  [
+    'সরল স্পন্দন গতিতে (যেমন দোলনায়) বস্তুর দ্রুতি কোথায় শূন্য হয়? (পৃ. ৩৭)',
+    ['গতিপথের উভয় প্রান্তে', 'মাঝের সাম্যবিন্দুতে', 'সব জায়গায় সমান', 'কখনো শূন্য হয় না'],
+    'উভয় প্রান্তে এক মুহূর্ত থেমে দিক পরিবর্তন করে—তাই দুই প্রান্তে দ্রুতি শূন্য এবং সাম্যবিন্দুতে সর্বোচ্চ!',
+    'দোলনা যখন সবচেয়ে ওপরে উঠে ফিরে আসে, তখন কী হয়?'
+  ],
+  [
+    'নিচের কোন জোড়াটি দুটিই ভেক্টর রাশি?',
+    ['সরণ ও ত্বরণ', 'দূরত্ব ও বেগ', 'দ্রুতি ও ভর', 'তাপমাত্রা ও বল'],
+    'সরণ ও ত্বরণ উভয়েরই মান ও দিক আছে, তাই উভয়ই ভেক্টর রাশি।',
+    'দুটোরই নির্দিষ্ট দিক থাকতে হবে—ভালো করে দেখো!'
+  ],
+  [
+    'যদি কোনো বস্তুর সব কণা একই সময়ে একই দিকে সমান দূরত্ব অতিক্রম করে, তবে তাকে কী গতি বলে? (সৃজনশীল ২ক)',
+    ['চলন গতি', 'ঘূর্ণন গতি', 'স্পন্দন গতি', 'উপবৃত্তাকার গতি'],
+    'ঘূর্ণন ছাড়া সব কণা সমান ও সমান্তরাল পথ অতিক্রম করলে তাকে চলন গতি (Translational Motion) বলে।',
+    'ড্রয়ার টানলে এর সব বিন্দু একসাথে সমান দূরত্ব সরে—এটির নাম কী?'
+  ]
+], 'quiz', 'পাঠ ১-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — প্রসঙ্গ বিন্দু ও পৃথিবী-সূর্যের উদাহরণ দাও!';
+    return;
+  }
+  L.win('l1-teach', 'চমৎকার ব্যাখ্যা! আপেক্ষিক গতি ও দূরত্ব-সরণের ধারণা একদম স্পষ্ট হয়েছে!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

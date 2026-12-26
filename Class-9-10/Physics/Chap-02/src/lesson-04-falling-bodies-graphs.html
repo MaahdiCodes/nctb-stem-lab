@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৪: গ্যালিলিওর পড়ন্ত বস্তু, নিক্ষিপ্ত বল ও s-t / v-t গ্রাফ — পদার্থবিজ্ঞান অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1.5px solid #7dd3fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #0c4a6e; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #7dd3fc; background: #fff; color: #0c4a6e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0f2fe; color: #0c4a6e; border-color: #0284c7; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; align-items: center; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #e0f2fe; color: #0369a1; border-color: #0284c7; }
+
+  .sl-box { background: #fff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #0c4a6e; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0284c7; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #7dd3fc; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0369a1; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #bae6fd; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🍎</div>
+      <div class="coach-txt">
+        <b>একটি ভারী পানির বোতল আর এক টুকরো কাগজ একসাথে চার তলা থেকে ছাড়লে কোনটি আগে পড়ে?</b> বাতাস থাকলে বোতল আগে পড়ে—কিন্তু <b>বাতাসের বাধা না থাকলে (বায়ুশূন্য স্থানে)</b> দুটিই ঠিক <b>একই মুহূর্তে</b> মাটিতে পৌঁছায়! কারণ গ্যালিলিওর পড়ন্ত বস্তুর সূত্রে ভরের কোনো চিহ্নই নেই!
+      </div>
+    </div>
+
+    <div class="card" id="predBox4">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>স্থির অবস্থান থেকে বিনা বাধায় পড়ন্ত একটি বস্তুর <b>বেগ-সময় (<span class="m">v-t</span>) লেখচিত্র</b> দেখতে কেমন হবে? (অফিশিয়াল নমুনা ৫!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">সময় অক্ষের সমান্তরাল আনুভূমিক রেখা</button>
+        <button class="pred-btn" data-ok="1">মূলবিন্দু (0,0) থেকে ঊর্ধ্বমুখী সরলরেখা — কারণ v = gt (v ∝ t)!</button>
+        <button class="pred-btn" data-ok="0">নিম্নমুখী সরলরেখা</button>
+      </div>
+      <p id="predMsg4" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Galileo Vacuum Drop Tower & Projectile + Live s-t/v-t Graphs -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: গ্যালিলিওর বায়ুশূন্য পতন টাওয়ার ও লাইভ s-t / v-t গ্রাফ</h2>
+    <div id="mission4"></div>
+
+    <div class="sbar" id="labTab">
+      <button class="sbtn on" data-t="drop">🍎 মুক্ত পতন (বায়ু বনাম বায়ুশূন্য নল)</button>
+      <button class="sbtn" data-t="throw">🏏 খাড়া উপরে নিক্ষেপ (উদাহরণ পৃ. ৪৯–৫০)</button>
+    </div>
+
+    <div id="dropCtrl">
+      <div class="sbar">
+        <button class="sbtn on" id="envAir" type="button">🌬️ বাতাসসহ পরিবেশ</button>
+        <button class="sbtn" id="envVac" type="button">🌌 বায়ুশূন্য নল (Vacuum)</button>
+        <button class="btn" id="dropBtn" type="button">⬇️ একসাথে ছেড়ে দাও</button>
+        <button class="sbtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+      </div>
+    </div>
+
+    <div id="throwCtrl" style="display:none">
+      <div class="sl-box">
+        <label><span>খাড়া উপরের আদি বেগ u (10 থেকে 50 m/s):</span><b id="thRead">u = 41.7 m/s (150 km/h পেস বোলার!)</b></label>
+        <input id="thSl" type="range" min="10" max="50" step="1" value="42">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="fallSvg" viewBox="0 0 640 275" width="100%" aria-label="গ্যালিলিওর পড়ন্ত বস্তু ও লেখচিত্র ল্যাব">
+        <rect x="0" y="0" width="640" height="275" rx="16" fill="#f0f9ff"/>
+        <g id="fallLayer"></g>
+        <g id="fallFx"></g>
+      </svg>
+    </div>
+
+    <p id="fallNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Galileo's 3 Laws, Equations, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 গ্যালিলিওর ৩ সূত্র ও লেখচিত্রের গোপন চাবি (পৃ. ৪৮–৫৩)</h2>
+    <div class="card">
+      <p>• <b>১ম সূত্র:</b> স্থির অবস্থান ও একই উচ্চতা থেকে বিনা বাধায় পড়ন্ত সব বস্তু সমান সময়ে সমান পথ অতিক্রম করে (ভরের ওপর নির্ভর করে না)।</p>
+      <p>• <b>২য় সূত্র:</b> স্থির অবস্থান থেকে বিনা বাধায় পড়ন্ত বস্তুর প্রাপ্ত বেগ সময়ের সমানুপাতিক: <b><span class="m">v ∝ t</span></b> (<span class="m">v = gt</span>)।</p>
+      <p>• <b>৩য় সূত্র:</b> অতিক্রান্ত দূরত্ব সময়ের বর্গের সমানুপাতিক: <b><span class="m">h ∝ t²</span></b> (<span class="m">h = ½gt²</span>)।</p>
+      <p>• <b>লেখচিত্রের জাদু:</b> <b><span class="m">s-t</span> গ্রাফের ঢাল = বেগ</b> (সমত্বরণে বক্র পরাবৃত্ত); <b><span class="m">v-t</span> গ্রাফের ঢাল = ত্বরণ</b> এবং <b><span class="m">v-t</span> গ্রাফের নিচের ক্ষেত্রফল = অতিক্রান্ত দূরত্ব</b>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>গ্যালিলিও ও গ্রাফ মন্ত্র:</b><br>
+      <i>"বাতাস সরালে <b>পাথর আর পালক</b> একসাথে পড়ে মাটিতে,<br>
+      বেগ বাড়ে <b>t-এর সাথে (<span class="m">v ∝ t</span>)</b>, দূরত্ব <b>t²-এ (<span class="m">h ∝ t²</span>)</b>!<br>
+      <b>v-t গ্রাফের ঢালে ত্বরণ</b>, নিচের <b>ক্ষেত্রফলে দূরত্ব</b> মিলে যায় ফাটিয়ে!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ৫০</div>
+        <div class="f-q">১৫০ km/h (41.67 m/s) বেগে বল খাড়া উপরে ছুড়লে কত উপরে উঠবে?</div>
+        <div class="f-a">সর্বোচ্চ বিন্দুতে <span class="m">v = 0</span> ⇒ <span class="m">h = u² / (2g) = 41.67² / 19.6 = <b>88.59 m</b></span> (প্রায় ৩০ তলা দালানের সমান!)।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · টেবিল ২.০১ (পৃ. ৫১–৫৩)</div>
+        <div class="f-q">t = 0,1,2,3,4,5 s-এ s = 0,1,4,9,16,25 m হলে ত্বরণ কত?</div>
+        <div class="f-a"><span class="m">s = t² = ½(2)t²</span> ⇒ <b><span class="m">a = 2 m/s²</span></b>! আর <span class="m">s = 1.5 t²</span> (দ্বিতীয় টেবিল) হলে <b><span class="m">a = 3 m/s²</span></b>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২খ (পৃ. ৬১)</div>
+        <div class="f-q">চার তলা থেকে পানির বোতল ও কাগজ একসাথে ছাড়লে বোতল আগে পড়ে কেন?</div>
+        <div class="f-a">অভিকর্ষজ ত্বরণ <span class="m">g</span> উভয়ের জন্য সমান হলেও কাগজের পৃষ্ঠতলের ক্ষেত্রফল বেশি হওয়ায় <b>বাতাসের উর্ধ্বমুখী বাধা</b> কাগজটিকে বেশি আটকে দেয়—ফলে পানির বোতল আগে পড়ে!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Order Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: মুক্তভাবে পড়ন্ত বস্তুর ১ম, ২য়, ৩য় ও ৪র্থ সেকেন্ডের দূরত্ব সাজাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🔢</div>
+      <div class="coach-txt"><span class="m">h = ½gt² = 4.9 t²</span> (<span class="m">g = 9.8 m/s²</span>) অনুযায়ী <span class="m">t = 1, 2, 3, 4 s</span> সময়ে অতিক্রান্ত মোট উচ্চতা ছোটো থেকে বড় ক্রমে সাজাও!</div>
+    </div>
+    <div id="orderBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (পড়ন্ত ও নিক্ষিপ্ত বস্তুর অঙ্ক — g = 9.8 m/s²)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ৩ ও ৫ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: ১০ km/s বেগে গোলা ছুড়লে কেন h = u²/(2g) আর খাটে না? (পৃ. ৫০)</summary>
+      <div class="bridge-body">
+        <p>পাঠ্যবইয়ের পৃ. ৫০-এ একটা দারুণ সতর্কবার্তা আছে: <span class="m">u = 10 km/s</span> বসালে <span class="m">h = 5102 km</span> আসে, কিন্তু এত উচ্চতায় পৃথিবীর অভিকর্ষজ ত্বরণ <span class="m">g</span> আর ধ্রুব <span class="m">9.8 m/s²</span> থাকে না—উচ্চতার সাথে কমতে থাকে! তখন মহাকর্ষের সাধারণ সূত্র ও মুক্তিবেগ (<span class="m">11.2 km/s</span>) ব্যবহার করতে হয়!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>সৃজনশীল ২(খ): একটি পানিপূর্ণ বোতল ও এক টুকরো কাগজ একসাথে চার তলার বারান্দা থেকে ছেড়ে দিলে কোনটি আগে মাটিতে পড়বে এবং কেন—আর বাতাস না থাকলে কী হতো? বন্ধুকে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: বাতাস থাকায় পানিপূর্ণ বোতল আগে মাটিতে পড়বে, কারণ কাগজের ওপর বাতাসের বাধা অনেক বেশি। কিন্তু বাতাসশূন্য স্থানে অভিকর্ষজ ত্বরণ g উভয়ের ওপর সমান কাজ করায় দুটিই একসাথে পড়ত..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l4',
+  title: 'গ্যালিলিওর পড়ন্ত বস্তু, নিক্ষিপ্ত বল ও s-t / v-t গ্রাফ',
+  tag: 'পদার্থবিজ্ঞান ২ · পাঠ ৪',
+  color: '#0284c7',
+  maxStars: 5,
+  next: 'lesson-05-practice.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg4');
+document.querySelectorAll('#predBox4 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox4 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> মুক্তভাবে পড়ন্ত বস্তুর ত্বরণ ধ্রুব <span class="m">g = 9.8 m/s²</span>, তাই <span class="m">v = gt</span> — মূলবিন্দু দিয়ে যাওয়া ঊর্ধ্বমুখী সরলরেখা (নমুনা ৫-এর উত্তর <b>গ</b>)!';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>গ্যালিলিওর ২য় সূত্র ভাবো!</b> <span class="m">v = gt</span> ⇒ সময় <span class="m">0</span>-তে বেগ <span class="m">0</span>, তারপর প্রতি সেকেন্ডে সমান হারে বাড়ে ⇒ মূলবিন্দু থেকে ঊর্ধ্বমুখী সরলরেখা!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission4'), [
+  { id: 'air',   text: 'বাতাসসহ পরিবেশে বোতল ও কাগজ একসাথে ছেড়ে দেখো কোনটি আগে পড়ে' },
+  { id: 'vac',   text: '“বায়ুশূন্য নল (Vacuum)” চালু করে ছেড়ে দেখো দুটিই একসাথে পড়ে!' },
+  { id: 'throw', text: '“খাড়া উপরে নিক্ষেপ” ট্যাবে গিয়ে সর্বোচ্চ উচ্চতা h = u²/(2g) দেখো' }
+], 'l4-mission', 'গ্যালিলিওর পড়ন্ত বস্তু ও গ্রাফ ল্যাব জয় করেছ!');
+
+const fallLayer = document.getElementById('fallLayer');
+const fallFx = document.getElementById('fallFx');
+const fallNote = document.getElementById('fallNote');
+
+let labMode = 'drop';
+let isVac = false;
+let isSlow = false;
+let uThrow = 42;
+let dropRaf = null;
+
+function drawDrop(tSec) {
+  fallLayer.innerHTML = '';
+  const maxT = 2.5;
+  const g = 9.8;
+  // Tube on left
+  fallLayer.appendChild(el('rect', { x: 42, y: 24, width: 170, height: 222, rx: 14, fill: isVac ? '#0f172a' : '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2.5 }));
+  fallLayer.appendChild(el('text', { x: 127, y: 46, 'text-anchor': 'middle', fill: isVac ? '#7dd3fc' : '#0c4a6e', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' },
+    isVac ? '🌌 বায়ুশূন্য নল (Vacuum)' : '🌬️ বাতাসসহ পরিবেশ'));
+
+  const topY = 66, botY = 224, span = botY - topY;
+  // Stone/Bottle falls with g = 9.8 (reaches bottom at t = 1.6 s scaled)
+  const fracStone = Math.min(1, (tSec / 1.6) * (tSec / 1.6));
+  const fracPaper = isVac ? fracStone : Math.min(1, tSec / 2.5);
+
+  const sy = topY + fracStone * span;
+  const py = topY + fracPaper * span;
+
+  fallLayer.appendChild(el('circle', { cx: 92, cy: sy, r: 12, fill: '#ea580c', stroke: '#fff', 'stroke-width': 2 }));
+  fallLayer.appendChild(el('text', { x: 92, y: sy + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': 9.5, 'font-weight': 700 }, 'পাথর'));
+  fallLayer.appendChild(el('rect', { x: 144, y: py - 7, width: 32, height: 14, rx: 3, fill: '#fef08a', stroke: '#ca8a04', 'stroke-width': 1.8 }));
+  fallLayer.appendChild(el('text', { x: 160, y: py + 3, 'text-anchor': 'middle', fill: '#854d0e', 'font-size': 9, 'font-weight': 700 }, 'কাগজ'));
+
+  // Synchronized v-t & h-t graphs on right!
+  // Graph 1: v-t (straight line)
+  fallLayer.appendChild(el('rect', { x: 236, y: 24, width: 184, height: 222, rx: 14, fill: '#fff', stroke: '#bae6fd', 'stroke-width': 1.8 }));
+  fallLayer.appendChild(el('text', { x: 328, y: 46, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'v-t গ্রাফ (সরলরেখা: v = gt)'));
+  fallLayer.appendChild(el('line', { x1: 264, y1: 62, x2: 264, y2: 210, stroke: '#334155', 'stroke-width': 1.8 }));
+  fallLayer.appendChild(el('line', { x1: 264, y1: 210, x2: 404, y2: 210, stroke: '#334155', 'stroke-width': 1.8 }));
+  const tPlot = Math.min(1.6, tSec);
+  const vx = 264 + (tPlot / 1.6) * 130;
+  const vy = 210 - (tPlot / 1.6) * 130;
+  fallLayer.appendChild(el('line', { x1: 264, y1: 210, x2: vx, y2: vy, stroke: '#0284c7', 'stroke-width': 3.5 }));
+  fallLayer.appendChild(el('circle', { cx: vx, cy: vy, r: 5, fill: '#ea580c' }));
+  fallLayer.appendChild(el('text', { x: 328, y: 232, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 12, 'font-weight': 700 }, `v = ${(g * tPlot).toFixed(1)} m/s`));
+
+  // Graph 2: h-t (parabola h = ½gt²)
+  fallLayer.appendChild(el('rect', { x: 434, y: 24, width: 184, height: 222, rx: 14, fill: '#fff', stroke: '#bae6fd', 'stroke-width': 1.8 }));
+  fallLayer.appendChild(el('text', { x: 526, y: 46, 'text-anchor': 'middle', fill: '#0c4a6e', 'font-size': 13, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'h-t গ্রাফ (পরাবৃত্ত: h = ½gt²)'));
+  fallLayer.appendChild(el('line', { x1: 462, y1: 62, x2: 462, y2: 210, stroke: '#334155', 'stroke-width': 1.8 }));
+  fallLayer.appendChild(el('line', { x1: 462, y1: 210, x2: 602, y2: 210, stroke: '#334155', 'stroke-width': 1.8 }));
+  let pd = 'M 462 210';
+  const steps = 20;
+  for (let i = 1; i <= steps; i++) {
+    const f = (i / steps) * (tPlot / 1.6);
+    const hx = 462 + f * 130;
+    const hy = 210 - f * f * 130;
+    pd += ` L ${hx.toFixed(1)} ${hy.toFixed(1)}`;
+  }
+  fallLayer.appendChild(el('path', { d: pd, fill: 'none', stroke: '#059669', 'stroke-width': 3.5 }));
+  fallLayer.appendChild(el('text', { x: 526, y: 232, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 12, 'font-weight': 700 }, `h = ${(0.5 * g * tPlot * tPlot).toFixed(1)} m`));
+
+  fallNote.innerHTML = isVac
+    ? '🌌 <b>বায়ুশূন্য নলে:</b> বাতাসের বাধা না থাকায় পাথর ও কাগজ ঠিক <b>একই মুহূর্তে</b> নিচে পড়ে (গ্যালিলিওর ১ম সূত্র)!'
+    : '🌬️ <b>বাতাসসহ পরিবেশে:</b> বাতাসের বাধায় কাগজ ধীরে নামে, তাই পাথর আগে মাটিতে পৌঁছায়!';
+}
+
+function drawThrow() {
+  fallLayer.innerHTML = '';
+  const g = 9.8;
+  const hMax = (uThrow * uThrow) / (2 * g);
+  const tUp = uThrow / g;
+  const tTotal = 2 * tUp;
+  document.getElementById('thRead').textContent = `u = ${uThrow} m/s (${(uThrow * 3.6).toFixed(0)} km/h) ⇒ h_max = ${hMax.toFixed(1)} m`;
+
+  // Vertical launch visual on left
+  fallLayer.appendChild(el('rect', { x: 42, y: 24, width: 180, height: 226, rx: 14, fill: '#fff', stroke: '#bae6fd', 'stroke-width': 1.8 }));
+  fallLayer.appendChild(el('line', { x1: 66, y1: 230, x2: 198, y2: 230, stroke: '#16a34a', 'stroke-width': 4 }));
+  const barH = Math.min(168, (hMax / 130) * 168);
+  const topY = 230 - barH;
+  fallLayer.appendChild(el('line', { x1: 132, y1: 230, x2: 132, y2: topY, stroke: '#0284c7', 'stroke-width': 3, 'stroke-dasharray': '5 4' }));
+  fallLayer.appendChild(el('circle', { cx: 132, cy: topY, r: 12, fill: '#dc2626', stroke: '#fff', 'stroke-width': 2 }));
+  fallLayer.appendChild(el('text', { x: 132, y: topY - 16, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 12, 'font-weight': 700 }, `v = 0 (সর্বোচ্চ: ${hMax.toFixed(1)} m)`));
+
+  // Right: formula breakdown card
+  fallLayer.appendChild(el('rect', { x: 244, y: 24, width: 368, height: 226, rx: 16, fill: '#fff', stroke: '#0284c7', 'stroke-width': 2 }));
+  fallLayer.appendChild(el('text', { x: 266, y: 56, fill: '#0c4a6e', 'font-size': 15.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'খাড়া উপরে নিক্ষিপ্ত বস্তুর হিসাব (g = 9.8 m/s²):'));
+  fallLayer.appendChild(el('text', { x: 266, y: 92, fill: '#1e293b', 'font-size': 14, 'font-weight': 700 }, `১. সর্বোচ্চ উচ্চতা h = u² / (2g) = ${uThrow}² / 19.6 = ${hMax.toFixed(2)} m`));
+  fallLayer.appendChild(el('text', { x: 266, y: 126, fill: '#0369a1', 'font-size': 14, 'font-weight': 700 }, `২. সর্বোচ্চ বিন্দুতে ওঠার সময় t = u / g = ${tUp.toFixed(2)} s`));
+  fallLayer.appendChild(el('text', { x: 266, y: 160, fill: '#15803d', 'font-size': 14, 'font-weight': 700 }, `৩. মোট বিচরণকাল (উঠা + নামা) T = 2u / g = ${tTotal.toFixed(2)} s`));
+  fallLayer.appendChild(el('text', { x: 266, y: 198, fill: '#64748b', 'font-size': 12.5, 'font-family': 'Hind Siliguri, sans-serif' }, `💡 লক্ষ্য করো: ওঠার সময় (${tUp.toFixed(2)} s) = নামার সময় (${tUp.toFixed(2)} s)!`));
+
+  fallNote.innerHTML = `🏏 <b>খাড়া নিক্ষেপ:</b> <span class="m">u = ${uThrow} m/s</span> হলে সর্বোচ্চ উচ্চতা <b><span class="m">${hMax.toFixed(2)} m</span></b> এবং মোট বিচরণকাল <b><span class="m">${tTotal.toFixed(2)} s</span></b>!`;
+}
+
+function runDrop() {
+  if (dropRaf) cancelAnimationFrame(dropRaf);
+  const dur = isSlow ? 3600 : 1800;
+  const start = performance.now();
+  if (isVac) mCtrl.done('vac');
+  else mCtrl.done('air');
+  L.pop();
+  function tick(now) {
+    const f = Math.min(1, (now - start) / dur);
+    drawDrop(f * 2.5);
+    if (f < 1) dropRaf = requestAnimationFrame(tick);
+    else {
+      dropRaf = null;
+      if (isVac) M.spark(fallFx, 127, 224, '#16a34a');
+    }
+  }
+  dropRaf = requestAnimationFrame(tick);
+}
+
+document.querySelectorAll('#labTab .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#labTab .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    labMode = b.dataset.t;
+    document.getElementById('dropCtrl').style.display = labMode === 'drop' ? '' : 'none';
+    document.getElementById('throwCtrl').style.display = labMode === 'throw' ? '' : 'none';
+    if (dropRaf) { cancelAnimationFrame(dropRaf); dropRaf = null; }
+    if (labMode === 'throw') { mCtrl.done('throw'); drawThrow(); }
+    else drawDrop(0);
+    L.pop();
+  });
+});
+
+document.getElementById('envAir').addEventListener('click', () => {
+  isVac = false;
+  document.getElementById('envAir').classList.add('on');
+  document.getElementById('envVac').classList.remove('on');
+  drawDrop(0); L.pop();
+});
+document.getElementById('envVac').addEventListener('click', () => {
+  isVac = true;
+  document.getElementById('envVac').classList.add('on');
+  document.getElementById('envAir').classList.remove('on');
+  drawDrop(0); L.pop();
+});
+document.getElementById('dropBtn').addEventListener('click', runDrop);
+document.getElementById('slowBtn').addEventListener('click', (e) => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+document.getElementById('thSl').addEventListener('input', (e) => { uThrow = Number(e.target.value); mCtrl.done('throw'); drawThrow(); });
+
+drawDrop(1.6);
+
+/* Order Mini-Game */
+L.order(document.getElementById('orderBox'), [
+  't = 1 s সময়ে পতন দূরত্ব: h = 4.9 × 1² = 4.9 m',
+  't = 2 s সময়ে পতন দূরত্ব: h = 4.9 × 2² = 19.6 m',
+  't = 3 s সময়ে পতন দূরত্ব: h = 4.9 × 3² = 44.1 m',
+  't = 4 s সময়ে পতন দূরত্ব: h = 4.9 × 4² = 78.4 m'
+], 'l4-order', 'গ্যালিলিওর h ∝ t² অনুযায়ী ৪টি সময়ের দূরত্ব নিখুঁতভাবে সাজিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: 'স্থির অবস্থান থেকে মুক্তভাবে পড়ন্ত বস্তুর 3 s পরে বেগ কত m/s হবে? (g = 9.8 m/s²)',
+    ans: 29.4, tol: 0.1,
+    hint: 'v = gt = 9.8 × 3 = 29.4 m/s।'
+  },
+  {
+    q: 'স্থির অবস্থান থেকে বিনা বাধায় পড়ন্ত বস্তু 2 s-এ কত মিটার (m) নিচে নামবে? (g = 9.8 m/s²)',
+    ans: 19.6, tol: 0.1,
+    hint: 'h = ½gt² = 0.5 × 9.8 × 4 = 19.6 m।'
+  },
+  {
+    q: 'একটি বলকে 19.6 m/s বেগে খাড়া উপরের দিকে নিক্ষেপ করলে সেটি সর্বোচ্চ কত মিটার (m) উপরে উঠবে? (g = 9.8 m/s²)',
+    ans: 19.6, tol: 0.1,
+    hint: 'h = u² / (2g) = 19.6² / (2 × 9.8) = 19.6 m!'
+  },
+  {
+    q: 'ঐ বলটি (u = 19.6 m/s) খাড়া উপরে ছুড়ে দিলে কত সেকেন্ড (s) পর আবার হাতে ফিরে আসবে? (মোট বিচরণকাল T = 2u/g)',
+    ans: 4,
+    hint: 'উঠতে 19.6/9.8 = 2 s, নামতে 2 s ⇒ মোট 4 s!'
+  }
+], 'solve', 'পড়ন্ত ও নিক্ষিপ্ত বস্তুর ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৩, পৃ. ৫৯) স্থির অবস্থান থেকে বিনা বাধায় পড়ন্ত বস্তু নির্দিষ্ট সময়ে যে দূরত্ব অতিক্রম করে তা ঐ সময়ের—',
+    ['বর্গের সমানুপাতিক (h ∝ t²)', 'সমানুপাতিক', 'ব্যস্তানুপাতিক', 'বর্গমূলের সমানুপাতিক'],
+    'গ্যালিলিওর ৩য় সূত্র: h = ½gt² ⇒ h ∝ t² (সময়ের বর্গের সমানুপাতিক)।',
+    'h = ½gt² সূত্রে t-এর সূচক কত?'
+  ],
+  [
+    '(অফিশিয়াল নমুনা ৫, পৃ. ৬০) কোন বেগ-সময় (v-t) লেখচিত্রটি মুক্তভাবে পড়ন্ত বস্তুর গতি নির্দেশ করে?',
+    ['মূলবিন্দু থেকে ঊর্ধ্বমুখী সরলরেখা (চিত্র গ)', 'আনুভূমিক সরলরেখা (চিত্র খ)', 'নিম্নমুখী সরলরেখা (চিত্র ক)', 'বক্ররেখা (চিত্র ঘ)'],
+    'মুক্তভাবে পড়ন্ত বস্তুর সমত্বরণ g ধ্রুব, তাই v = gt — মূলবিন্দু থেকে ঊর্ধ্বমুখী সরলরেখা!',
+    'শুরুতে বেগ 0 এবং প্রতি সেকেন্ডে বেগ সমান হারে (9.8 m/s) বাড়ে!'
+  ],
+  [
+    'বেগ-সময় (v-t) লেখচিত্রের নিচের ক্ষেত্রফল কোন ভৌত রাশি নির্দেশ করে?',
+    ['অতিক্রান্ত দূরত্ব (s)', 'ত্বরণ (a)', 'ভর (m)', 'সময় (t)'],
+    'v-t লেখচিত্রের ঢাল = ত্বরণ এবং নিচের ক্ষেত্রফল = অতিক্রান্ত দূরত্ব (সরণ)!',
+    'বেগ × সময় কী রাশি দেয়?'
+  ],
+  [
+    'বায়ুশূন্য স্থানে 5 kg লোহা ও 5 g পালক একই উচ্চতা থেকে ছেড়ে দিলে—',
+    ['দুটিই একসাথে মাটিতে পড়বে', 'লোহা অনেক আগে পড়বে', 'পালক আগে পড়বে', 'পালক ভাসতে থাকবে'],
+    'গ্যালিলিওর ১ম সূত্র: বিনা বাধায় পড়ন্ত বস্তুর পতনকাল ভরের ওপর নির্ভর করে না!',
+    'v = gt এবং h = ½gt² সূত্রে কি ভর (m) আছে?'
+  ]
+], 'quiz', 'পাঠ ৪-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — বাতাসের বাধা ও বায়ুশূন্য স্থানের তুলনা দাও!';
+    return;
+  }
+  L.win('l4-teach', 'চমৎকার ব্যাখ্যা! গ্যালিলিওর সূত্র ও লেখচিত্র একদম রপ্ত করে ফেলেছ!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

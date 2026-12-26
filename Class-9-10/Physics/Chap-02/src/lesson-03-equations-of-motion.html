@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ৩: গতির ৪ সমীকরণ ও বাস বনাম গরু ব্রেক সিমুলেটর — পদার্থবিজ্ঞান অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1.5px solid #7dd3fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #0c4a6e; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #7dd3fc; background: #fff; color: #0c4a6e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0f2fe; color: #0c4a6e; border-color: #0284c7; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; align-items: center; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #e0f2fe; color: #0369a1; border-color: #0284c7; }
+
+  .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 10px 0; }
+  .sl-box { background: #fff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 10px 12px; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14px 'Hind Siliguri', sans-serif; color: #0c4a6e; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0284c7; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #7dd3fc; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0369a1; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #bae6fd; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🚌</div>
+      <div class="coach-txt">
+        <b>সৃজনশীল ২-এর সেই বিখ্যাত প্রশ্ন:</b> একটি বাস <span class="m">20 m/s</span> বেগে ছুটে আসছে—সামনে <b>300 m</b> দূরে রাস্তায় একটি গরু! ড্রাইভার ব্রেক কষল, বাসটি থামতে <b>28 s</b> লাগল। গরুটি কি রক্ষা পাবে? আজ <b>গতির ৪টি সোনার সমীকরণ</b> দিয়ে আমরা লাইভ পরীক্ষা করে দেখব!
+      </div>
+    </div>
+
+    <div class="card" id="predBox3">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>ব্রেক কষার মুহূর্তে বাসের বেগ <span class="m">u = 20 m/s</span>, থামার শেষ বেগ <span class="m">v = 0</span> এবং সময় <span class="m">t = 28 s</span>। বাসটি থামতে মোট কত মিটার দূরত্ব যাবে (<span class="m">s = ((u+v)/2)t</span>)?</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">560 m — গরুটির সাথে ধাক্কা লাগবে!</button>
+        <button class="pred-btn" data-ok="1">280 m — গরুটি 300 m দূরে থাকায় ঠিক 20 m আগেই বাস থেমে গরু বেঁচে যাবে!</button>
+        <button class="pred-btn" data-ok="0">300 m — একদম গায়ে গিয়ে থামবে</button>
+      </div>
+      <p id="predMsg3" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive Kinematics Track & Bus-vs-Cow Braking Simulator -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: গতির সমীকরণ ও বাস বনাম গরু ব্রেক সিমুলেটর</h2>
+    <div id="mission3"></div>
+
+    <div class="sbar">
+      <button class="btn" id="runBtn" type="button">🚀 গাড়ি চালাও</button>
+      <button class="sbtn" id="slowBtn" type="button">🐢 ধীরগতিতে: বন্ধ</button>
+      <button class="sbtn" id="cowPre" type="button">🐄 সৃজনশীল ২: বাস বনাম গরু (u=20, v=0, t=28s)</button>
+      <button class="sbtn" id="accPre" type="button">🏎️ সমত্বরণ টেস্ট (u=0, a=4, t=10s)</button>
+    </div>
+
+    <div class="sl-grid">
+      <div class="sl-box">
+        <label><span>আদি বেগ u (m/s):</span><b id="uRead">20 m/s</b></label>
+        <input id="uSl" type="range" min="0" max="30" step="1" value="20">
+      </div>
+      <div class="sl-box">
+        <label><span>ত্বরণ a (m/s²):</span><b id="aRead">-0.71 m/s²</b></label>
+        <input id="aSl" type="range" min="-4" max="5" step="0.1" value="-0.7">
+      </div>
+      <div class="sl-box">
+        <label><span>সময় t (s):</span><b id="tRead">28 s</b></label>
+        <input id="tSl" type="range" min="2" max="30" step="1" value="28">
+      </div>
+    </div>
+
+    <div class="lab-stage">
+      <svg id="kinSvg" viewBox="0 0 640 270" width="100%" aria-label="গতির ৪ সমীকরণ ও বাস বনাম গরু সিমুলেটর">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f0f9ff"/>
+        <g id="kinLayer"></g>
+        <g id="kinFx"></g>
+      </svg>
+    </div>
+
+    <p id="kinNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 সুষম ত্বরণে গতির ৪টি সোনার সমীকরণ (পৃ. ৪৫–৪৮)</h2>
+    <div class="card">
+      <p>• <b>(১) দূরত্ব <span class="m">s</span> না থাকলে:</b> <b><span class="m">v = u + at</span></b></p>
+      <p>• <b>(২) ত্বরণ <span class="m">a</span> না থাকলে:</b> <b><span class="m">s = ((u + v) / 2) · t</span></b></p>
+      <p>• <b>(৩) শেষ বেগ <span class="m">v</span> না থাকলে:</b> <b><span class="m">s = ut + ½at²</span></b></p>
+      <p>• <b>(৪) সময় <span class="m">t</span> না থাকলে:</b> <b><span class="m">v² = u² + 2as</span></b> (মন্দন হলে <span class="m">v² = u² − 2as</span>)</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>কোন সমীকরণ কখন বসাবে? (“অনুপস্থিত রাশি” ট্রিক!)</b><br>
+      <i>"প্রশ্নে <b>s নেই</b> ⇒ <span class="m">v = u + at</span>!<br>
+      <b>a নেই</b> ⇒ <span class="m">s = ½(u + v)t</span>!<br>
+      <b>v নেই</b> ⇒ <span class="m">s = ut + ½at²</span>!<br>
+      <b>t নেই</b> ⇒ <span class="m">v² = u² + 2as</span> — ব্যস, অঙ্ক খতম ফটাফট!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ৪৮ (বুলেট!)</div>
+        <div class="f-q">1.5 km/s বেগের বুলেট দেয়ালে 10 cm ঢুকে থামলে মন্দন কত?</div>
+        <div class="f-a"><span class="m">u = 1500 m/s, v = 0, s = 0.1 m</span>। সময় নেই ⇒ <span class="m">v² = u² − 2as ⇒ a = 1500² / 0.2 = <b>1.125 × 10⁷ m/s²</b></span>!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ২গ (পৃ. ৬১)</div>
+        <div class="f-q">u = 0, a = 0.05 m/s² এবং s = 4000 m হলে সময় t কত?</div>
+        <div class="f-a"><span class="m">4000 = 0 + ½ × 0.05 × t² ⇒ t² = 160000 ⇒ t = <b>400 s</b></span> (৬ মিনিট ৪০ সেকেন্ড)!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · নমুনা ৪ (পৃ. ৬০)</div>
+        <div class="f-q">সমত্বরণে চলমান বস্তুর দূরত্ব কি s = ut + 2at² হতে পারে?</div>
+        <div class="f-a">না! সঠিক দুটি হলো <b>(i) <span class="m">s = ((u+v)/2)t</span></b> এবং <b>(ii) <span class="m">s = ut + ½at²</span></b>। তাই নমুনা ৪-এর উত্তর <b>ঘ) i ও ii</b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: কোন রাশিটি অনুপস্থিত দেখে সঠিক সমীকরণ বেছে নাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">অঙ্কের প্রশ্নে যে রাশিটি দেওয়া নেই ও চাওয়াও হয়নি, সেটি দেখেই ১ সেকেন্ডে সঠিক সমীকরণ মেলাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (গতির ৪ সমীকরণ ও সৃজনশীল ২ — যাচাইকৃত)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ৪ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: v² = u² + 2as সমীকরণেই লুকিয়ে আছে গতিশক্তি ½mv²!</summary>
+      <div class="bridge-body">
+        <p>পাঠ্যবইয়ের পৃ. ৪৭-এ একটা দারুণ ইঙ্গিত আছে! <span class="m">v² = u² + 2as</span>-এর উভয় পক্ষকে <span class="m">½m</span> দিয়ে গুণ করে দেখো: <b><span class="m">½mv² − ½mu² = (ma)s = Fs = কাজ!</span></b> — এটাই অধ্যায় ৪-এর বিখ্যাত <b>কাজ-শক্তি উপপাদ্য (Work-Energy Theorem)</b>!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একটি অঙ্কে আদি বেগ <span class="m">u</span>, শেষ বেগ <span class="m">v</span> এবং অতিক্রান্ত দূরত্ব <span class="m">s</span> দেওয়া আছে—কিন্তু সময় <span class="m">t</span> দেওয়া নেই। ত্বরণ <span class="m">a</span> বের করতে গতির ৪টি সমীকরণের কোনটি ব্যবহার করবে এবং কেন? বন্ধুকে লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: যেহেতু অঙ্কে সময় t দেওয়া নেই, তাই সময়বিহীন সমীকরণ v² = u² + 2as ব্যবহার করব। এখান থেকে সহজেই a = (v² − u²)/(2s) বের করা যাবে..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l3',
+  title: 'গতির ৪ সমীকরণ ও বাস বনাম গরু ব্রেক সিমুলেটর',
+  tag: 'পদার্থবিজ্ঞান ২ · পাঠ ৩',
+  color: '#0284c7',
+  maxStars: 5,
+  next: 'lesson-04-falling-bodies-graphs.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg3');
+document.querySelectorAll('#predBox3 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox3 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>অসাধারণ!</b> <span class="m">s = ((20 + 0)/2) × 28 = 10 × 28 = <b>280 m</b></span>! গরুটি 300 m দূরে থাকায় <b>20 m আগেই</b> বাস থেমে গেছে — গরু নিরাপদ! 🐄';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>গড় বেগ দিয়ে হিসাব করো!</b> <span class="m">u = 20, v = 0</span> ⇒ গড় বেগ = <span class="m">10 m/s</span>। <span class="m">28 s</span>-এ যাবে <span class="m">10 × 28 = <b>280 m</b></span> (< 300 m)!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission3'), [
+  { id: 'cow', text: '“সৃজনশীল ২: বাস বনাম গরু” প্রিসেট চালিয়ে দেখো বাস 280 m গিয়ে থামে!' },
+  { id: 'acc', text: '“সমত্বরণ টেস্ট (u=0, a=4, t=10s)” চালিয়ে s = 200 m যাচাই করো' },
+  { id: 'run', text: 'স্লাইডার বদলে “🚀 গাড়ি চালাও” বোতামে চাপ দিয়ে অ্যানিমেশন দেখো' }
+], 'l3-mission', 'গতির সমীকরণ সিমুলেটর জয় করেছ!');
+
+const kinLayer = document.getElementById('kinLayer');
+const kinFx = document.getElementById('kinFx');
+const kinNote = document.getElementById('kinNote');
+
+let uVal = 20, aVal = -20/28, tVal = 28;
+let cowMode = true;
+let isSlow = false;
+let animRaf = null;
+
+function computeKin() {
+  // If braking to rest before tVal, clamp stop time when u>0 and a<0
+  let tEff = tVal;
+  let vEnd = uVal + aVal * tVal;
+  if (aVal < 0 && uVal > 0 && vEnd < 0) {
+    tEff = -uVal / aVal;
+    vEnd = 0;
+  }
+  const sEnd = uVal * tEff + 0.5 * aVal * tEff * tEff;
+  return { tEff, vEnd, sEnd };
+}
+
+function drawScene(frac) {
+  kinLayer.innerHTML = '';
+  const { tEff, vEnd, sEnd } = computeKin();
+  const maxTrack = cowMode ? 330 : Math.max(120, Math.ceil(Math.abs(sEnd) * 1.15));
+
+  // Road
+  kinLayer.appendChild(el('rect', { x: 36, y: 122, width: 568, height: 42, rx: 10, fill: '#334155' }));
+  kinLayer.appendChild(el('line', { x1: 46, y1: 143, x2: 594, y2: 143, stroke: '#facc15', 'stroke-width': 2.5, 'stroke-dasharray': '14 10' }));
+
+  // Distance ticks
+  for (let i = 0; i <= 4; i++) {
+    const dist = Math.round((maxTrack * i) / 4);
+    const tx = 56 + (520 * i) / 4;
+    kinLayer.appendChild(el('line', { x1: tx, y1: 164, x2: tx, y2: 172, stroke: '#475569', 'stroke-width': 2 }));
+    kinLayer.appendChild(el('text', { x: tx, y: 186, 'text-anchor': 'middle', fill: '#475569', 'font-size': 11, 'font-weight': 700 }, `${dist} m`));
+  }
+
+  // Cow marker at 300 m in cowMode
+  if (cowMode) {
+    const cowX = 56 + (300 / maxTrack) * 520;
+    kinLayer.appendChild(el('line', { x1: cowX, y1: 92, x2: cowX, y2: 166, stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+    kinLayer.appendChild(el('text', { x: cowX, y: 112, 'text-anchor': 'middle', 'font-size': 26 }, '🐄'));
+    kinLayer.appendChild(el('text', { x: cowX, y: 84, 'text-anchor': 'middle', fill: '#dc2626', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'গরু (300 m)'));
+  }
+
+  // Current vehicle position at tCur = frac * tEff
+  const tCur = frac * tEff;
+  const sCur = Math.max(0, uVal * tCur + 0.5 * aVal * tCur * tCur);
+  const vCur = Math.max(0, uVal + aVal * tCur);
+  const bx = Math.min(576, 56 + (sCur / maxTrack) * 520);
+
+  // Stop marker
+  const stopX = Math.min(576, 56 + (Math.max(0, sEnd) / maxTrack) * 520);
+  kinLayer.appendChild(el('line', { x1: stopX, y1: 116, x2: stopX, y2: 166, stroke: '#16a34a', 'stroke-width': 2.2 }));
+
+  // Bus / Car icon
+  kinLayer.appendChild(el('rect', { x: bx - 38, y: 112, width: 42, height: 26, rx: 6, fill: '#0284c7', stroke: '#0c4a6e', 'stroke-width': 2 }));
+  kinLayer.appendChild(el('circle', { cx: bx - 29, cy: 140, r: 5.5, fill: '#0f172a' }));
+  kinLayer.appendChild(el('circle', { cx: bx - 7, cy: 140, r: 5.5, fill: '#0f172a' }));
+
+  // Top telemetry bar
+  kinLayer.appendChild(el('rect', { x: 36, y: 16, width: 568, height: 50, rx: 12, fill: '#fff', stroke: '#7dd3fc', 'stroke-width': 1.8 }));
+  kinLayer.appendChild(el('text', { x: 54, y: 46, fill: '#0c4a6e', 'font-size': 13.5, 'font-weight': 700 },
+    `t = ${tCur.toFixed(1)} s  ·  v = ${vCur.toFixed(1)} m/s  ·  অতিক্রান্ত দূরত্ব s = ${sCur.toFixed(1)} m`));
+
+  // Bottom equations summary box
+  kinLayer.appendChild(el('rect', { x: 36, y: 200, width: 568, height: 54, rx: 12, fill: '#fff', stroke: '#cbd5e1', 'stroke-width': 1.5 }));
+  const statusTxt = cowMode
+    ? (sEnd < 300 ? `✅ নিরাপদ! বাস থেমেছে ${sEnd.toFixed(1)} m গিয়ে (গরুর ${(300 - sEnd).toFixed(1)} m আগেই!)` : `⚠️ বিপদ! থামার দূরত্ব ${sEnd.toFixed(1)} m ≥ 300 m!`)
+    : `v = u + at = ${vEnd.toFixed(1)} m/s   |   s = ut + ½at² = ${sEnd.toFixed(1)} m`;
+  kinLayer.appendChild(el('text', { x: 320, y: 232, 'text-anchor': 'middle', fill: cowMode && sEnd >= 300 ? '#dc2626' : '#15803d', 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, statusTxt));
+
+  kinNote.innerHTML = `🚀 <b>সমীকরণ ফলাফল:</b> <span class="m">u = ${uVal} m/s, a = ${aVal.toFixed(2)} m/s², t = ${tEff.toFixed(1)} s</span> ⇒ শেষ বেগ <b><span class="m">v = ${vEnd.toFixed(1)} m/s</span></b> · দূরত্ব <b><span class="m">s = ${sEnd.toFixed(1)} m</span></b>!`;
+}
+
+function playMotion() {
+  if (animRaf) cancelAnimationFrame(animRaf);
+  const dur = isSlow ? 3600 : 1800;
+  const start = performance.now();
+  mCtrl.done('run');
+  L.pop();
+  function tick(now) {
+    const f = Math.min(1, (now - start) / dur);
+    drawScene(f);
+    if (f < 1) animRaf = requestAnimationFrame(tick);
+    else {
+      animRaf = null;
+      const { sEnd } = computeKin();
+      if (cowMode && sEnd < 300) M.spark(kinFx, 460, 125, '#16a34a');
+    }
+  }
+  animRaf = requestAnimationFrame(tick);
+}
+
+function syncSl() {
+  uVal = Number(document.getElementById('uSl').value);
+  aVal = Number(document.getElementById('aSl').value);
+  tVal = Number(document.getElementById('tSl').value);
+  document.getElementById('uRead').textContent = `${uVal} m/s`;
+  document.getElementById('aRead').textContent = `${aVal.toFixed(2)} m/s²`;
+  document.getElementById('tRead').textContent = `${tVal} s`;
+  drawScene(1);
+}
+['uSl', 'aSl', 'tSl'].forEach(id => document.getElementById(id).addEventListener('input', () => { cowMode = false; syncSl(); }));
+
+document.getElementById('cowPre').addEventListener('click', () => {
+  cowMode = true; uVal = 20; aVal = -20 / 28; tVal = 28;
+  document.getElementById('uSl').value = 20; document.getElementById('aSl').value = -0.7; document.getElementById('tSl').value = 28;
+  document.getElementById('uRead').textContent = '20 m/s';
+  document.getElementById('aRead').textContent = '-0.71 m/s²';
+  document.getElementById('tRead').textContent = '28 s';
+  mCtrl.done('cow');
+  playMotion();
+});
+document.getElementById('accPre').addEventListener('click', () => {
+  cowMode = false; uVal = 0; aVal = 4; tVal = 10;
+  document.getElementById('uSl').value = 0; document.getElementById('aSl').value = 4; document.getElementById('tSl').value = 10;
+  syncSl();
+  mCtrl.done('acc');
+  playMotion();
+});
+document.getElementById('runBtn').addEventListener('click', playMotion);
+document.getElementById('slowBtn').addEventListener('click', (e) => {
+  isSlow = !isSlow;
+  e.target.classList.toggle('on', isSlow);
+  e.target.textContent = isSlow ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ';
+});
+
+drawScene(1);
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['দূরত্ব s অনুপস্থিত (u, v, a, t আছে)', 'v = u + at'],
+  ['ত্বরণ a অনুপস্থিত (u, v, s, t আছে)', 's = ((u + v) / 2) · t'],
+  ['শেষ বেগ v অনুপস্থিত (u, a, t, s আছে)', 's = ut + ½at²'],
+  ['সময় t অনুপস্থিত (u, v, a, s আছে)', 'v² = u² + 2as'],
+  ['সমবেগ (ত্বরণ a = 0)', 's = vt']
+], 'l3-match', 'গতির সব সমীকরণ কখন কোনটি বসাতে হয় তা নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(সৃজনশীল ২গ, পৃ. ৬১) স্থির অবস্থান (u = 0) থেকে 0.05 m/s² ত্বরণে 4000 m অতিক্রম করতে বাসটির কত সেকেন্ড (s) সময় লাগবে?',
+    ans: 400,
+    hint: '4000 = ½ × 0.05 × t² ⇒ t² = 160000 ⇒ t = 400 s।'
+  },
+  {
+    q: '(সৃজনশীল ২ঘ, পৃ. ৬১) 20 m/s বেগে চলা বাসটি ব্রেক কষে 28 s-এ থামলে থামার আগে কত মিটার (m) দূরত্ব যাবে?',
+    ans: 280,
+    hint: 's = ((20 + 0) / 2) × 28 = 10 × 28 = 280 m।'
+  },
+  {
+    q: 'স্থির অবস্থান থেকে 4 m/s² সুষম ত্বরণে 10 s চললে গাড়িটি কত মিটার (m) দূরত্ব অতিক্রম করবে?',
+    ans: 200,
+    hint: 's = 0 + ½ × 4 × 10² = 2 × 100 = 200 m।'
+  },
+  {
+    q: 'একটি গাড়ি 10 m/s আদি বেগে 2 m/s² ত্বরণে 39 m দূরত্ব অতিক্রম করলে শেষ বেগ v কত m/s?',
+    ans: 16,
+    hint: 'v² = 10² + 2 × 2 × 39 = 100 + 156 = 256 ⇒ v = √256 = 16 m/s!'
+  }
+], 'solve', 'গতির সমীকরণের ৪টি অঙ্ক নিখুঁতভাবে সমাধান করেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ৪, পৃ. ৬০) স্থির অবস্থান থেকে a সমত্বরণে চললে দূরত্ব: (i) s=((u+v)/2)t (ii) s=ut+½at² (iii) s=ut+2at²। কোনটি সঠিক?',
+    ['i ও ii', 'i', 'ii', 'ii ও iii'],
+    'সমত্বরণে দূরত্বের সঠিক সূত্র দুটি হলো (i) ও (ii); (iii)-তে ½-এর বদলে 2 থাকায় সেটি ভুল।',
+    'তৃতীয় সমীকরণে 2at² লেখা আছে — আসল সূত্রে কি ½at² নয়?'
+  ],
+  [
+    'কোন সমীকরণে সময় (t) নেই?',
+    ['v² = u² + 2as', 'v = u + at', 's = ut + ½at²', 's = ((u+v)/2)t'],
+    'v² = u² + 2as সমীকরণে t নেই—তাই অঙ্কে সময় না থাকলে এটাই সেরা হাতিয়ার!',
+    'সমীকরণগুলোর চলকগুলো (u, v, a, s, t) চোখ বুলিয়ে দেখো!'
+  ],
+  [
+    'একটি বুলেট 100 m/s বেগে দেয়ালে 0.5 m ঢুকে থামল। বুলেটটির মন্দন কত m/s²?',
+    ['10000 m/s²', '5000 m/s²', '200 m/s²', '100 m/s²'],
+    '0 = 100² − 2a(0.5) ⇒ a = 10000 / 1 = 10000 m/s²।',
+    'v² = u² − 2as সূত্রে v = 0, u = 100, s = 0.5 বসাও!'
+  ],
+  [
+    'স্থির অবস্থান থেকে সুষম ত্বরণে চলমান গাড়ির সময় দ্বিগুণ করলে অতিক্রান্ত দূরত্ব কতগুণ হবে?',
+    ['৪ গুণ', '২ গুণ', '৩ গুণ', '৮ গুণ'],
+    'u = 0 হলে s = ½at² ⇒ s ∝ t²। তাই সময় ২ গুণ হলে দূরত্ব 2² = ৪ গুণ হয়!',
+    's = ½at²-এ t-এর ওপর বর্গ (square) আছে!'
+  ]
+], 'quiz', 'পাঠ ৩-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — v² = u² + 2as কেন বেছে নিলে তা লেখো!';
+    return;
+  }
+  L.win('l3-teach', 'চমৎকার ব্যাখ্যা! গতির ৪ সমীকরণ বাছাইয়ে তুমি এখন একদম পটু!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>

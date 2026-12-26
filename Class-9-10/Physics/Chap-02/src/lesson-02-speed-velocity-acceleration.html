@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: দ্রুতি, বেগ, ত্বরণ ও মন্দন (v-t ঢাল বিশ্লেষক) — পদার্থবিজ্ঞান অধ্যায় ২</title>
+<!--#common-->
+<style>
+  .coach {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1.5px solid #7dd3fc; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15.5px; line-height: 1.65; color: #0c4a6e; }
+
+  .pred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .pred-btn {
+    border: 1.5px solid #7dd3fc; background: #fff; color: #0c4a6e;
+    font: 700 14.5px 'Hind Siliguri', sans-serif; padding: 9px 14px; border-radius: 13px; cursor: pointer;
+  }
+  .pred-btn.on, .pred-btn.on:hover:not(:disabled) { background: #e0f2fe; color: #0c4a6e; border-color: #0284c7; }
+
+  .sbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .sbtn {
+    border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+    font: 700 13px 'Hind Siliguri', sans-serif; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .sbtn.on, .sbtn.on:hover:not(:disabled) { background: #e0f2fe; color: #0369a1; border-color: #0284c7; }
+
+  .sl-box { background: #fff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 11px 14px; margin: 10px 0; }
+  .sl-box label { display: flex; justify-content: space-between; font: 700 14.5px 'Hind Siliguri', sans-serif; color: #0c4a6e; margin-bottom: 4px; }
+  .sl-box input[type=range] { width: 100%; accent-color: #0284c7; }
+
+  .mn {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid #d97706;
+    border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 15.5px; color: #78350f;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #7dd3fc; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+  .flip .f-tag { font: 700 12px 'Hind Siliguri', sans-serif; color: #0369a1; margin-bottom: 4px; }
+  .flip .f-q { font: 700 15.5px 'Hind Siliguri', sans-serif; color: var(--ink); }
+  .flip .f-a { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #bae6fd; font-size: 14.5px; color: #334155; }
+  .flip.open .f-a { display: block; }
+
+  .teach {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1.5px solid #86efac;
+    border-radius: 18px; padding: 16px 18px; margin-top: 16px;
+  }
+  .teach h3 { margin: 0 0 8px; color: #166534; }
+  .teach textarea {
+    width: 100%; min-height: 76px; border: 1.5px solid #86efac; border-radius: 12px;
+    padding: 10px 12px; font: 15px 'Noto Sans Bengali', sans-serif; resize: vertical; background: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hook & Prediction -->
+  <section>
+    <div class="coach">
+      <div class="coach-av">🏎️</div>
+      <div class="coach-txt">
+        <b>একটি পাথরকে সুতায় বেঁধে মাথার ওপর একদম সমদ্রুতিতে (যেমন 5 m/s) ঘোরালে কি এর ত্বরণ থাকে?</b> উত্তর শুনে চমকে উঠবে—<b>হ্যাঁ, ত্বরণ থাকে!</b> কারণ বেগ একটি ভেক্টর রাশি; দ্রুতির মান না বদলালেও প্রতি মুহূর্তে <b>দিক বদলাচ্ছে</b> বলেই বেগের পরিবর্তন (ত্বরণ) হচ্ছে!
+      </div>
+    </div>
+
+    <div class="card" id="predBox2">
+      <h3>🔮 আগে অনুমান করো (Prediction Gate)</h3>
+      <p>একটি গাড়ি ঘণ্টায় <b>54 km/h</b> বেগে চলছে। SI একক <b>m/s</b>-এ এর বেগ কত? (সিলেট মাইক্রোবাস সৃজনশীল ১-এর মূল রূপান্তর!)</p>
+      <div class="pred-row">
+        <button class="pred-btn" data-ok="0">54 m/s</button>
+        <button class="pred-btn" data-ok="1">15 m/s — কারণ km/h-কে 3.6 দিয়ে ভাগ করলে m/s পাওয়া যায় (54 ÷ 3.6 = 15)!</button>
+        <button class="pred-btn" data-ok="0">18 m/s</button>
+      </div>
+      <p id="predMsg2" class="note" style="margin-top:10px;display:none"></p>
+    </div>
+  </section>
+
+  <!-- 2. Interactive v-t Four-Segment Slope Analyzer (Fig 2.06) & Unit Converter -->
+  <section>
+    <h2>🧪 আবিষ্কার ল্যাব: চার-অংশ v-t ঢাল বিশ্লেষক (চিত্র ২.০৬) ও একক রূপান্তর</h2>
+    <div id="mission2"></div>
+
+    <div class="sbar" id="segBar">
+      <button class="sbtn on" data-seg="A">↗️ অংশ A (ধনাত্মক ত্বরণ)</button>
+      <button class="sbtn" data-seg="B">➡️ অংশ B (সমবেগ · a = 0)</button>
+      <button class="sbtn" data-seg="C">🚀 অংশ C (বেশি ধনাত্মক ত্বরণ)</button>
+      <button class="sbtn" data-seg="D">🛑 অংশ D (ঋণাত্মক ত্বরণ / মন্দন)</button>
+    </div>
+
+    <div class="sl-box">
+      <label><span>দ্রুত km/h ↔ m/s রূপান্তর স্লাইডার (0 থেকে 180 km/h):</span><b id="kmRead">54 km/h = 15.00 m/s</b></label>
+      <input id="kmSl" type="range" min="0" max="180" step="6" value="54">
+    </div>
+
+    <div class="lab-stage">
+      <svg id="vtSvg" viewBox="0 0 640 270" width="100%" aria-label="বেগ-সময় লেখচিত্র ও ত্বরণ ল্যাব">
+        <rect x="0" y="0" width="640" height="270" rx="16" fill="#f0f9ff"/>
+        <g id="vtLayer"></g>
+        <g id="vtFx"></g>
+      </svg>
+    </div>
+
+    <p id="vtNote" class="note" style="margin-top:10px"></p>
+  </section>
+
+  <!-- 3. Formulas, Mnemonic & Flip Cards -->
+  <section>
+    <h2>📐 দ্রুতি, বেগ, ত্বরণ ও মন্দনের মূল সূত্র (পৃ. ৪১–৪৫)</h2>
+    <div class="card">
+      <p>• <b>গড় দ্রুতি বনাম গড় বেগ (উদাহরণ পৃ. ৪১):</b> <span class="m">20 min (1200 s)</span>-এ আঁকাবাঁকা <span class="m">4 km</span> পথে গড় দ্রুতি = <span class="m">4000/1200 = <b>3.33 m/s</b></span>; কিন্তু সরণ <span class="m">3 km</span> হলে গড় বেগ = <span class="m">3000/1200 = <b>2.5 m/s</b></span>!</p>
+      <p>• <b>তাৎক্ষণিক দ্রুতি (সৃজনশীল ১ক):</b> অতি ক্ষুদ্র সময় ব্যবধানে কোনো বস্তুর অতিক্রান্ত দূরত্ব ও সময়ের অনুপাতকে তাৎক্ষণিক দ্রুতি বলে (গাড়ির স্পিডোমিটারে যা দেখা যায়)।</p>
+      <p>• <b>ত্বরণ (<span class="m">a</span>) ও মন্দন:</b> সময়ের সাথে বেগ পরিবর্তনের হার: <b><span class="m">a = (v − u) / t</span></b> (একক <b><span class="m">m s⁻²</span></b>, মাত্রা <b><span class="m">[LT⁻²]</span></b>)। বেগ কমলে ঋণাত্মক ত্বরণকে <b>মন্দন (Deceleration)</b> বলে।</p>
+      <p>• <b>SI রূপান্তর শর্টকাট:</b> <span class="m">1 km/h = 1000 m / 3600 s = (1 / 3.6) m/s</span>। তাই <span class="m">18→5, 36→10, 54→15, 72→20 m/s</span>!</p>
+    </div>
+
+    <div class="mn">
+      🎵 <b>১৮-এর নামতায় km/h → m/s জাদু!</b><br>
+      <i>"<b>১৮</b> মানে <b>৫</b>, <b>৩৬</b> মানে <b>১০</b>,<br>
+      <b>৫৪</b> মানে <b>১৫</b>, <b>৭২</b> মানে <b>২০</b> — হিসাব হবে ফিটফাট বেশ!<br>
+      যেকোনো km/h-কে <b>৩.৬ দিয়ে ভাগ</b> করলেই m/s বেরোয় শেষ!"</i>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সৃজনশীল ১খ (পৃ. ৬১)</div>
+        <div class="f-q">বৃত্তাকার পথে সমদ্রুতিতে ঘূর্ণায়মান বস্তুর ত্বরণ কেন থাকে?</div>
+        <div class="f-a">বেগ একটি ভেক্টর রাশি (মান + দিক)। বৃত্তাকার পথে দ্রুতির মান স্থির থাকলেও প্রতি মুহূর্তে গতির <b>দিক বদলায়</b>—ফলে বেগের পরিবর্তন ঘটে এবং কেন্দ্রমুখী ত্বরণ সৃষ্টি হয়!</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · সংক্ষিপ্ত ৪ (পৃ. ৬১)</div>
+        <div class="f-q">“একটি গাড়ির গড়বেগ 4 m/s” বলতে কী বোঝায়?</div>
+        <div class="f-a">গাড়িটি একটি নির্দিষ্ট দিকে প্রতি সেকেন্ডে গড়ে <b>4 মিটার</b> সরণ অতিক্রম করেছে।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="f-tag">🃏 ক্লিক করে উল্টাও · উদাহরণ পৃ. ৪৭</div>
+        <div class="f-q">স্থির অবস্থান থেকে ১ মিনিটে 60 km/h হলে ত্বরণ কত?</div>
+        <div class="f-a"><span class="m">v = 60 / 3.6 = 16.67 m/s</span>, <span class="m">t = 60 s</span> ⇒ <span class="m">a = 16.67 / 60 = <b>0.278 m/s²</b></span>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tactile Match Mini-Game -->
+  <section>
+    <h2>🎮 স্পর্শ-খেলা: km/h বেগের সাথে সঠিক m/s মান মেলাও!</h2>
+    <div class="coach">
+      <div class="coach-av">🧩</div>
+      <div class="coach-txt">পরীক্ষার হলে ক্যালকুলেটর ছাড়াই ১ সেকেন্ডে রূপান্তর করতে ৫টি জনপ্রিয় জোড়া মিলিয়ে নাও!</div>
+    </div>
+    <div id="matchBox"></div>
+  </section>
+
+  <!-- 5. Active Solve & Quiz -->
+  <section>
+    <h2>✍️ নিজে কষো (গড় দ্রুতি, বেগ ও ত্বরণ — পৃ. ৪১–৪৮)</h2>
+    <div id="solveBox"></div>
+
+    <h2 style="margin-top:26px">🧠 স্মার্ট কুইজ (অফিশিয়াল নমুনা ১ সহ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <!-- 6. Bridge & Teach-back -->
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ: তাৎক্ষণিক বেগ ও ত্বরণ — ক্যালকুলাসের অন্তরক (dv/dt)!</summary>
+      <div class="bridge-body">
+        <p>যখন <span class="m">Δt → 0</span>, তখন গড় বেগ হয়ে যায় তাৎক্ষণিক বেগ <b><span class="m">v = ds/dt</span></b> এবং ত্বরণ হয়ে যায় <b><span class="m">a = dv/dt</span></b>! আর বৃত্তাকার পথে সমদ্রুতির কেন্দ্রমুখী ত্বরণের মান <b><span class="m">a_c = v²/r</span></b> — যা গ্রহগুলোকে সূর্যের চারপাশে ধরে রাখে!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <h3>🗣️ ফাইনম্যান টিচ-ব্যাক</h3>
+      <p>একটি পাখা সমদ্রুতিতে ঘুরছে—এর প্রান্তের একটি বিন্দুর ত্বরণ কি শূন্য, নাকি অশূন্য? এবং ত্বরণকে কেন ভেক্টর রাশি বলা হয় (সংক্ষিপ্ত প্রশ্ন ৩, পৃ. ৬১)? নিজের ভাষায় লেখো:</p>
+      <textarea id="teachTxt" placeholder="যেমন: ত্বরণ অশূন্য, কারণ পাখার প্রান্তের দ্রুতির মান স্থির থাকলেও প্রতি মুহূর্তে দিক পরিবর্তিত হচ্ছে, তাই বেগ বদলাচ্ছে। আর ত্বরণের মান ও নির্দিষ্ট দিক উভয়ই থাকায় এটি ভেক্টর রাশি..."></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="teachBtn" type="button">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+        <span id="teachMsg" class="note"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'দ্রুতি, বেগ, ত্বরণ ও মন্দন (v-t ঢাল বিশ্লেষক)',
+  tag: 'পদার্থবিজ্ঞান ২ · পাঠ ২',
+  color: '#0284c7',
+  maxStars: 5,
+  next: 'lesson-03-equations-of-motion.html'
+});
+
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+/* Prediction Gate */
+const predMsg = document.getElementById('predMsg2');
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    predMsg.style.display = 'block';
+    if (btn.dataset.ok === '1') {
+      L.good();
+      predMsg.innerHTML = '✅ <b>একদম ঠিক!</b> <span class="m">54 km/h = (54 × 1000) / 3600 = 54 / 3.6 = <b>15 m/s</b></span>! পদার্থবিজ্ঞানের সব অঙ্কে আগে SI এককে নিয়ে নেবে।';
+    } else {
+      L.bad();
+      predMsg.innerHTML = '💡 <b>শর্টকাট মনে রাখো:</b> <span class="m">km/h</span>-কে <span class="m">3.6</span> দিয়ে ভাগ করো ⇒ <span class="m">54 ÷ 3.6 = <b>15 m/s</b></span>!';
+    }
+  });
+});
+
+/* Mission */
+const mCtrl = L.mission(document.getElementById('mission2'), [
+  { id: 'segB', text: 'অংশ B-তে ক্লিক করে সমবেগে ত্বরণ শূন্য (a = 0) দেখো' },
+  { id: 'segD', text: 'অংশ D-তে ক্লিক করে ঋণাত্মক ত্বরণ বা মন্দন (নিম্নমুখী ঢাল) দেখো' },
+  { id: 'km',   text: 'km/h স্লাইডার সরিয়ে 72 km/h (= 20 m/s) বা তার বেশি মান যাচাই করো' }
+], 'l2-mission', 'বেগ-সময় ঢাল ও ত্বরণ ল্যাব জয় করেছ!');
+
+const vtLayer = document.getElementById('vtLayer');
+const vtFx = document.getElementById('vtFx');
+const vtNote = document.getElementById('vtNote');
+
+const SEGS = {
+  A: { x1: 68, y1: 208, x2: 148, y2: 148, u: 2, v: 10, dt: 4, col: '#16a34a', lbl: 'অংশ A: ধনাত্মক ত্বরণ (a = +2 m/s²)', desc: 'বেগ 2 থেকে বেড়ে 10 m/s হয়েছে (4 s-এ) — রেখাটি ঊর্ধ্বমুখী!' },
+  B: { x1: 148, y1: 148, x2: 268, y2: 148, u: 10, v: 10, dt: 6, col: '#0284c7', lbl: 'অংশ B: সমবেগ (ত্বরণ a = 0 m/s²)', desc: 'বেগ স্থির (10 m/s) থাকায় রেখাটি সময় অক্ষের সমান্তরাল — কোনো ত্বরণ নেই!' },
+  C: { x1: 268, y1: 148, x2: 368, y2: 56, u: 10, v: 22, dt: 4, col: '#ea580c', lbl: 'অংশ C: বেশি ধনাত্মক ত্বরণ (a = +3 m/s²)', desc: 'খাড়া ঊর্ধ্বমুখী রেখা মানে বেশি ঢাল ⇒ আরও দ্রুত বেগ বাড়ছে!' },
+  D: { x1: 368, y1: 56, x2: 508, y2: 196, u: 22, v: 4, dt: 6, col: '#dc2626', lbl: 'অংশ D: মন্দন / ঋণাত্মক ত্বরণ (a = −3 m/s²)', desc: 'ব্রেক কষায় বেগ 22 থেকে কমে 4 m/s হয়েছে — ঢাল ঋণাত্মক!' }
+};
+let activeSeg = 'A';
+
+function renderVt() {
+  vtLayer.innerHTML = '';
+  vtFx.innerHTML = '';
+
+  // Axes
+  vtLayer.appendChild(el('line', { x1: 68, y1: 30, x2: 68, y2: 228, stroke: '#334155', 'stroke-width': 2.2 }));
+  vtLayer.appendChild(el('line', { x1: 68, y1: 228, x2: 550, y2: 228, stroke: '#334155', 'stroke-width': 2.2 }));
+  vtLayer.appendChild(el('text', { x: 48, y: 38, fill: '#0c4a6e', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'বেগ v'));
+  vtLayer.appendChild(el('text', { x: 545, y: 248, 'text-anchor': 'end', fill: '#0c4a6e', 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, 'সময় t (s) →'));
+
+  // Draw all 4 segments (Fig 2.06!)
+  Object.entries(SEGS).forEach(([k, sg]) => {
+    const isSel = k === activeSeg;
+    vtLayer.appendChild(el('line', {
+      x1: sg.x1, y1: sg.y1, x2: sg.x2, y2: sg.y2,
+      stroke: isSel ? sg.col : '#94a3b8',
+      'stroke-width': isSel ? 5.5 : 2.6,
+      'stroke-linecap': 'round'
+    }));
+    const mx = (sg.x1 + sg.x2) / 2;
+    const my = (sg.y1 + sg.y2) / 2 - 12;
+    const badge = el('g', { style: 'cursor:pointer' });
+    badge.appendChild(el('circle', { cx: mx, cy: my, r: isSel ? 14 : 11, fill: isSel ? sg.col : '#fff', stroke: sg.col, 'stroke-width': 2 }));
+    badge.appendChild(el('text', { x: mx, y: my + 4, 'text-anchor': 'middle', fill: isSel ? '#fff' : sg.col, 'font-size': 12, 'font-weight': 700 }, k));
+    badge.addEventListener('click', () => {
+      activeSeg = k;
+      document.querySelectorAll('#segBar .sbtn').forEach(x => x.classList.toggle('on', x.dataset.seg === k));
+      if (k === 'B') mCtrl.done('segB');
+      if (k === 'D') mCtrl.done('segD');
+      L.pop();
+      renderVt();
+    });
+    vtLayer.appendChild(badge);
+  });
+
+  // Info box on right
+  const cur = SEGS[activeSeg];
+  const acc = ((cur.v - cur.u) / cur.dt).toFixed(1);
+  vtLayer.appendChild(el('rect', { x: 430, y: 24, width: 192, height: 158, rx: 14, fill: '#fff', stroke: cur.col, 'stroke-width': 2 }));
+  vtLayer.appendChild(el('text', { x: 526, y: 50, 'text-anchor': 'middle', fill: cur.col, 'font-size': 14.5, 'font-weight': 700, 'font-family': 'Hind Siliguri, sans-serif' }, `সক্রিয়: অংশ ${activeSeg}`));
+  vtLayer.appendChild(el('text', { x: 446, y: 78, fill: '#334155', 'font-size': 12.5, 'font-weight': 700 }, `আদি বেগ u = ${cur.u} m/s`));
+  vtLayer.appendChild(el('text', { x: 446, y: 100, fill: '#334155', 'font-size': 12.5, 'font-weight': 700 }, `শেষ বেগ v = ${cur.v} m/s`));
+  vtLayer.appendChild(el('text', { x: 446, y: 122, fill: '#334155', 'font-size': 12.5, 'font-weight': 700 }, `সময় Δt = ${cur.dt} s`));
+  vtLayer.appendChild(el('text', { x: 526, y: 158, 'text-anchor': 'middle', fill: cur.col, 'font-size': 16.5, 'font-weight': 700 }, `a = ${Number(acc) > 0 ? '+' : ''}${acc} m/s²`));
+
+  vtNote.innerHTML = `📈 <b>${cur.lbl}:</b> ${cur.desc}`;
+}
+
+document.querySelectorAll('#segBar .sbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#segBar .sbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    activeSeg = b.dataset.seg;
+    if (activeSeg === 'B') mCtrl.done('segB');
+    if (activeSeg === 'D') mCtrl.done('segD');
+    L.pop();
+    renderVt();
+  });
+});
+
+document.getElementById('kmSl').addEventListener('input', (e) => {
+  const km = Number(e.target.value);
+  const ms = (km / 3.6).toFixed(2);
+  document.getElementById('kmRead').textContent = `${km} km/h = ${ms} m/s`;
+  if (km >= 72) mCtrl.done('km');
+});
+
+renderVt();
+
+/* Match Mini-Game */
+L.match(document.getElementById('matchBox'), [
+  ['18 km/h', '5 m/s'],
+  ['36 km/h', '10 m/s'],
+  ['54 km/h', '15 m/s'],
+  ['72 km/h', '20 m/s'],
+  ['108 km/h', '30 m/s']
+], 'l2-match', 'সব ৫টি km/h ↔ m/s রূপান্তর নিখুঁতভাবে মিলিয়েছ!');
+
+/* Solve */
+L.solve(document.getElementById('solveBox'), [
+  {
+    q: '(উদাহরণ পৃ. ৪১) সাইকেলে ২০ মিনিটে (1200 s) সরণ 3 km (3000 m) হলে গড় বেগের মান কত m/s?',
+    ans: 2.5, tol: 0.05,
+    hint: 'গড় বেগ = সরণ / সময় = 3000 / 1200 = 2.5 m/s।'
+  },
+  {
+    q: 'একটি গাড়ি স্থির অবস্থান থেকে 8 s-এ 24 m/s বেগ প্রাপ্ত হলে এর ত্বরণ কত m/s²?',
+    ans: 3,
+    hint: 'a = (v − u) / t = (24 − 0) / 8 = 3 m/s²।'
+  },
+  {
+    q: 'একটি ট্রেন 72 km/h (20 m/s) বেগে চলার পর ব্রেক কষে 10 s-এ থামল। ট্রেনটির মন্দন কত m/s²? (ধনাত্মক মান লেখো)',
+    ans: 2,
+    hint: 'u = 20 m/s, v = 0, t = 10 s ⇒ ত্বরণ = −2 m/s² ⇒ মন্দন = 2 m/s²।'
+  },
+  {
+    q: 'একটি সাইকেল 20 s-এ 100 m সোজা পথ অতিক্রম করে। এর গড় বেগ কত m/s?',
+    ans: 5,
+    hint: 'v = 100 / 20 = 5 m/s।'
+  }
+], 'solve', 'বেগ ও ত্বরণের ৪টি অঙ্ক নিখুঁতভাবে কষেছ!');
+
+/* Quiz */
+L.quiz(document.getElementById('quizBox'), [
+  [
+    '(অফিশিয়াল নমুনা ১, পৃ. ৫৯) ত্বরণের SI একক কোনটি?',
+    ['m s⁻²', 'm s⁻¹', 'N s', 'kg s⁻²'],
+    'ত্বরণ = বেগ / সময় = (m/s) / s = m s⁻²।',
+    'বেগের একক m s⁻¹-কে আরেকবার সময় (s) দিয়ে ভাগ করো!'
+  ],
+  [
+    'একটি বস্তু সমবেগে চললে এর ত্বরণ কত?',
+    ['0 m/s²', '9.8 m/s²', 'ধনাত্মক', 'ঋণাত্মক'],
+    'সমবেগে বেগের কোনো পরিবর্তন হয় না (v = u), তাই a = (v − u)/t = 0।',
+    'বেগের পরিবর্তন না হলে ত্বরণের মান কত?'
+  ],
+  [
+    'সময়ের সাথে বেগের মান কমতে থাকলে তাকে কী বলে?',
+    ['মন্দন (ঋণাত্মক ত্বরণ)', 'সমবেগ', 'ধনাত্মক ত্বরণ', 'সরণ'],
+    'বেগ হ্রাসের হারকে ঋণাত্মক ত্বরণ বা মন্দন (Deceleration) বলে।',
+    'ব্রেক কষলে বেগ কমে—এই ঋণাত্মক ত্বরণের নাম কী?'
+  ],
+  [
+    'গাড়ির স্পিডোমিটারে প্রতি মুহূর্তে যে মানটি দেখা যায় তা আসলে কী?',
+    ['তাৎক্ষণিক দ্রুতি', 'গড় বেগ', 'ত্বরণ', 'মোট সরণ'],
+    'স্পিডোমিটার দিক দেখায় না—প্রতি মুহূর্তের তাৎক্ষণিক দ্রুতি দেখায়!',
+    'স্পিডোমিটার কি দিক দেখায় নাকি শুধু ওই মুহূর্তের দ্রুতি?'
+  ]
+], 'quiz', 'পাঠ ২-এর স্মার্ট কুইজ জয় করেছ!');
+
+/* Teach-back */
+document.getElementById('teachBtn').addEventListener('click', () => {
+  const v = document.getElementById('teachTxt').value.trim();
+  const msg = document.getElementById('teachMsg');
+  if (v.length < 25) {
+    L.bad();
+    msg.textContent = 'আরেকটু গুছিয়ে লেখো (কমপক্ষে ২৫ অক্ষর) — দিক পরিবর্তনের কারণে ত্বরণ ও ভেক্টর ব্যাখ্যা দাও!';
+    return;
+  }
+  L.win('l2-teach', 'দারুণ ব্যাখ্যা! বেগ, ত্বরণ ও দিক পরিবর্তনের সম্পর্ক একদম স্পষ্ট হয়েছে!');
+  msg.textContent = '🌟 সাবাশ! তোমার ব্যাখ্যা সংরক্ষিত হয়েছে!';
+});
+</script>
+</body>
+</html>
