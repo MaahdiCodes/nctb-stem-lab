@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ১: হিসাববিজ্ঞানের ধারণা, উদ্দেশ্য ও ক্রমবিকাশ — হিসাববিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border: 1.5px solid #5eead4; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #134e4a; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #0f766e; background: #ccfbf1; color: #134e4a; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #134e4a; }
+  .era-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; justify-content: center; }
+  .era-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #5eead4; background: #fff; color: #134e4a; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; min-height: 40px; }
+  .era-btn.on, .era-btn.on:hover:not(:disabled) { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .shop-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flip { background: #fff; border: 1.5px solid #99f6e4; border-radius: 16px; padding: 14px; cursor: pointer; text-align: left; }
+  .flip-q { font: 700 15px 'Hind Siliguri', sans-serif; color: #134e4a; }
+  .flip-a { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #5eead4; font-size: 14.5px; color: #334155; }
+  .flip.open .flip-a { display: block; }
+  .teach { background: #f0fdfa; border: 1.5px solid #5eead4; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #99f6e4; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>📒 হিসাববিজ্ঞান কেন ‘ব্যবসায়ের ভাষা’?</h2>
+    <div class="coach">
+      <div class="coach-av">🏪</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> ভাবো তোমার একটি ছোট বইয়ের দোকান আছে। প্রতিদিন বিক্রি হচ্ছে, খাতা-কলম কিনছ, দোকান ভাড়া দিচ্ছ, কেউ বাকিতে নিচ্ছে। মাস শেষে তুমি কীভাবে বুঝবে <strong>লাভ হলো না ক্ষতি?</strong> যে প্রক্রিয়ায় এই যাবতীয় আর্থিক ঘটনা <strong>লিপিবদ্ধকরণ, শ্রেণিবদ্ধকরণ ও বিশ্লেষণ</strong> করে ফলাফল ও আর্থিক অবস্থা জানা যায়, তাই <strong>হিসাববিজ্ঞান (Accounting)</strong>! এর প্রতিবেদন দেখে ব্যবসায়ের অবস্থা জানা যায় বলেই হিসাববিজ্ঞানকে <strong>“ব্যবসায়ের ভাষা”</strong> বলা হয়!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox1">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">আধুনিক হিসাবরক্ষণের মূল ভিত্তি <strong>“দু তরফা দাখিলা পদ্ধতি (Double Entry)”</strong> কে এবং কত সালে প্রথম গ্রন্থে ব্যাখ্যা করেন?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">অ্যাডাম স্মিথ (১৭৭৬)</button>
+        <button type="button" class="pred-btn" data-ok="1">লুকা প্যাসিওলি (১৪৯৪)</button>
+        <button type="button" class="pred-btn" data-ok="0">আইজ্যাক নিউটন (১৬৮৭)</button>
+        <button type="button" class="pred-btn" data-ok="0">অ্যারিস্টটল (খ্রি.পূ. ৩৫০)</button>
+      </div>
+      <div class="pred-res" id="predRes1"></div>
+    </div>
+
+    <p><strong>হিসাববিজ্ঞানের মূল ৩ ধাপ:</strong> ① আর্থিক লেনদেন সুষ্ঠুভাবে <strong>লিপিবদ্ধকরণ</strong> → ② ধরন অনুযায়ী <strong>শ্রেণিবদ্ধকরণ</strong> (আয়, ব্যয়, সম্পদ, দায়) → ③ নির্দিষ্ট সময় শেষে <strong>বিশ্লেষণ ও প্রতিবেদন</strong> তৈরি করে লাভ-ক্ষতি ও আর্থিক অবস্থা জানানো।</p>
+  </section>
+
+  <section>
+    <h2>⏳ টাইম-মেশিন ল্যাব: গুহার দাগ থেকে ১৪৯৪ লুকা প্যাসিওলি ও কম্পিউটার!</h2>
+    <p>নিচের প্রতিটি যুগে চাপ দিয়ে দেখো কীভাবে হাজার বছরে হিসাববিজ্ঞানের ক্রমবিকাশ ঘটেছে, আর ৪টি মিশন সম্পূর্ণ করো!</p>
+
+    <div id="missionBox"></div>
+    <div class="era-row" id="eraTabs"></div>
+
+    <div class="lab-stage" style="text-align:center">
+      <div class="stage-pill" id="eraPill">যুগ ১ / ৫ · গুহা ও গাছের গায়ে চিহ্ন</div>
+      <svg id="eraSvg" viewBox="0 0 660 245" aria-label="হিসাববিজ্ঞানের ক্রমবিকাশ টাইমলাইন">
+        <rect x="0" y="0" width="660" height="245" rx="18" fill="#0f172a"/>
+        <!-- Glowing timeline rail -->
+        <line x1="60" y1="42" x2="600" y2="42" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        <line id="railFill" x1="60" y1="42" x2="60" y2="42" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" style="transition:all .55s ease"/>
+        <g id="eraNodes"></g>
+        <g id="eraTrail"></g>
+        <!-- Flying time-travel token -->
+        <g id="eraToken" style="transform:translate(60px,42px)">
+          <circle r="13" fill="#fde047" stroke="#0f766e" stroke-width="3"/>
+          <text y="5" text-anchor="middle" font-size="13">✨</text>
+        </g>
+        <!-- Visual stage card -->
+        <rect x="28" y="76" width="170" height="145" rx="16" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+        <text id="eEmo" x="113" y="138" font-size="48" text-anchor="middle">🪨</text>
+        <text id="eYear" x="113" y="176" fill="#fde047" font-size="14" font-weight="700" text-anchor="middle">সভ্যতার সূচনা</text>
+        <text id="eTag" x="113" y="200" fill="#ccfbf1" font-size="12.5" font-weight="600" text-anchor="middle">গুহা ও গাছের গায়ে চিহ্ন</text>
+
+        <rect x="216" y="76" width="416" height="145" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <text id="eHead" x="236" y="108" fill="#5eead4" font-size="15.5" font-weight="700">প্রাচীন গুহা ও পাথরের হিসাব</text>
+        <text id="eLine1" x="236" y="138" fill="#f1f5f9" font-size="13.5">মানুষ বিভিন্ন গুরুত্বপূর্ণ ঘটনা গাছের গায়ে, গুহায় বা পাথরে চিহ্ন দিয়ে রাখত।</text>
+        <text id="eLine2" x="236" y="166" fill="#cbd5e1" font-size="13.5">এটাই ছিল মানবসভ্যতার প্রথম হিসাব সংরক্ষণের চেষ্টা!</text>
+        <text id="eNote" x="236" y="202" fill="#fde047" font-size="12.5" font-weight="700">💡 টিপ: পরের যুগগুলোতে চাপ দিয়ে ১৪৯৪ সালের যুগান্তকারী ঘটনা দেখো!</text>
+      </svg>
+    </div>
+
+    <div class="box info" id="eraDetail" style="margin-top:8px">
+      👆 ৫টি যুগের যেকোনোটিতে চাপ দাও — টাইম-টোকেন উড়ে যাবে সেই যুগে!
+    </div>
+  </section>
+
+  <section>
+    <h2>🏪 লাইভ ফ্যালকন স্টোর: হিসাববিজ্ঞানের উদ্দেশ্য হাতে-কলমে!</h2>
+    <p>পাঠ্যবইয়ের <strong>৯টি উদ্দেশ্যের</strong> মূল ৩টি (লাভ-ক্ষতি নির্ণয়, ব্যয় নিয়ন্ত্রণ, আর্থিক অবস্থা) নিজের চোখে দেখো! নিচের ঘটনাগুলো হিসাবের বইতে যোগ করে দেখো আয়, ব্যয় ও নিট লাভ কীভাবে বদলায়:</p>
+
+    <div class="lab-stage" style="text-align:center">
+      <div class="stage-pill" id="shopPill">শুরুর অবস্থা · এখনো কোনো লেনদেন লেখা হয়নি</div>
+      <svg id="shopSvg" viewBox="0 0 640 215" aria-label="ব্যবসায়ের লাভ-ক্ষতি ও ব্যয় নিয়ন্ত্রণ ল্যাব">
+        <rect x="0" y="0" width="640" height="215" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <!-- Income bar -->
+        <text x="115" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">💰 মোট আয়</text>
+        <rect x="75" y="48" width="80" height="120" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+        <rect id="barInc" x="77" y="166" width="76" height="0" rx="8" fill="#16a34a" style="transition:all .55s cubic-bezier(.34,1.3,.64,1)"/>
+        <text id="valInc" x="115" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">০ টাকা</text>
+
+        <!-- Expense bar -->
+        <text x="320" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">💸 মোট ব্যয়</text>
+        <rect x="280" y="48" width="80" height="120" rx="10" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+        <rect id="barExp" x="282" y="166" width="76" height="0" rx="8" fill="#dc2626" style="transition:all .55s cubic-bezier(.34,1.3,.64,1)"/>
+        <text id="valExp" x="320" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">০ টাকা</text>
+
+        <!-- Profit/Loss Result -->
+        <text x="525" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">📊 লাভ / ক্ষতি</text>
+        <rect id="resBox" x="455" y="56" width="140" height="106" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+        <text id="resEmo" x="525" y="102" text-anchor="middle" font-size="30">⚖️</text>
+        <text id="valNet" x="525" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">০ টাকা</text>
+        <text id="resLbl" x="525" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">সমান সমান</text>
+        <g id="shopFX"></g>
+      </svg>
+    </div>
+
+    <div class="shop-row">
+      <button type="button" id="actSale">➕ পণ্য বিক্রয় (+৫০,০০০৳)</button>
+      <button type="button" id="actCost">➖ বিক্রিত পণ্যের ব্যয় (−৩০,০০০৳)</button>
+      <button type="button" id="actBill">⚡ বিদ্যুৎ ও ভাড়া (−১২,০০০৳)</button>
+      <button type="button" id="actSave">✂️ অপচয় রোধ (+৪,০০০৳ সাশ্রয়)</button>
+      <button type="button" id="actReset">↺ রিসেট</button>
+    </div>
+    <div class="box good" id="shopOut">উপরের বোতামগুলো চেপে ব্যবসায় চালাও! দেখো: <strong>বিক্রিত পণ্যের ব্যয় ও বিদ্যুৎ বিল নিয়ন্ত্রণ</strong> করলে কাঙ্ক্ষিত মুনাফা বাড়ে।</div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: মুনাফাভোগী বনাম সেবামূলক অমুনাফাভোগী প্রতিষ্ঠান</h2>
+    <p>মনে রেখো: হিসাববিজ্ঞান শুধু দোকানেই নয় — <strong>স্কুল, কলেজ, হাসপাতাল, ক্লাব ও সোসাইটির মতো সেবামূলক অমুনাফাভোগী প্রতিষ্ঠানেও</strong> অর্থের আগমন-বহির্গমন ও উদ্বৃত্ত নির্ণয়ে ব্যবহার হয়!</p>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 শর্টকাট মন্ত্র ও ফ্লিপ-কার্ড</h2>
+    <div class="mn">
+      💡 ১-সেকেন্ড বোর্ড মন্ত্র: <strong>“লুকা প্যাসিওলি = ইতালীয় গণিতবিদ (১৪৯৪) · গ্রন্থ: Summa de Arithmetica · মূল নীতি: দু তরফা দাখিলা”</strong> · রশিতে গিঁট = <strong>ফসল ও মজুদের হিসাব</strong> · প্রধান উদ্দেশ্য = <strong>আর্থিক ফলাফল ও আর্থিক অবস্থা নির্ণয়</strong>!
+    </div>
+    <div class="flip-grid">
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🗣️ হিসাববিজ্ঞানকে “ব্যবসায়ের ভাষা” বলা হয় কেন? (চাপো)</div>
+        <div class="flip-a">ভাষার মাধ্যমে যেমন মনের ভাব প্রকাশ করা হয়, তেমনি হিসাববিজ্ঞানের তৈরি আর্থিক বিবরণী ও প্রতিবেদনের মাধ্যমে ব্যবসায়ের লাভ-ক্ষতি ও আর্থিক অবস্থা সংশ্লিষ্ট সব পক্ষকে জানানো হয়।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">🎯 হিসাববিজ্ঞানের প্রথম উদ্দেশ্য ও অন্যতম প্রধান উদ্দেশ্য কী? (চাপো)</div>
+        <div class="flip-a"><strong>প্রথম উদ্দেশ্য:</strong> সুনির্দিষ্ট পদ্ধতিতে লেনদেন হিসাবের বইতে সঠিকভাবে লিপিবদ্ধ করা।<br><strong>অন্যতম প্রধান উদ্দেশ্য:</strong> আর্থিক ফলাফল (লাভ-ক্ষতি) ও আর্থিক অবস্থা (সম্পদ, দায়, মালিকানা স্বত্ব) নির্ণয় করা।</div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('open')">
+        <div class="flip-q">💻 বিজ্ঞান ও প্রযুক্তির উন্নতি হিসাববিজ্ঞানকে কীভাবে বদলেছে? (চাপো)</div>
+        <div class="flip-a">হাতে লেখার বদলে কম্পিউটার ও সফটওয়্যার ব্যবহারে <strong>সময় ও শ্রম লাঘব</strong> হয় এবং প্রতিষ্ঠানের জন্য <strong>দ্রুত ও নির্ভুল সিদ্ধান্ত গ্রহণ</strong> সম্ভব হয়!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>✍️ সংখ্যা-যাচাই ও কুইজ</h2>
+    <div id="solveBox"></div>
+    <div id="quizBox" style="margin-top:18px"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — আধুনিক ক্লাউড অ্যাকাউন্টিং ও ERP</summary>
+      <div class="bridge-body">
+        <p>১৪৯৪ সালে লুকা প্যাসিওলি যে <strong>দু তরফা দাখিলা</strong> নিয়ম লিখেছিলেন, ৫৩০+ বছর পরেও আজকের <strong>SAP, Odoo, Tally ও QuickBooks</strong>-এর মতো আধুনিক সফটওয়্যার ঠিক সেই একই নিয়মে চলে! কম্পিউটার শুধু গতি আর নির্ভুলতা বাড়িয়েছে।</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#134e4a">🗣️ এবার তুমি শিক্ষক (ফাইনম্যান টিচ-ব্যাক)</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">বই না দেখে ২–৩ বাক্যে লেখো: হিসাববিজ্ঞানকে কেন ‘ব্যবসায়ের ভাষা’ বলা হয় এবং এর প্রধান উদ্দেশ্য কী?</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="fill" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#0f766e"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l1',
+  title: 'পাঠ ১: হিসাববিজ্ঞানের ধারণা, উদ্দেশ্য ও ক্রমবিকাশ',
+  tag: 'অধ্যায় ১ · পাঠ ১',
+  color: '#0f766e',
+  maxStars: 5,
+  next: { href: 'lesson-02-users-information-system.html', label: 'পাঠ ২: তথ্যব্যবস্থা ও ব্যবহারকারী →' }
+});
+
+/* ---- Prediction ---- */
+document.querySelectorAll('#predBox1 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox1 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes1').textContent = ok
+      ? '🎯 একদম ঠিক! ১৪৯৪ খ্রিষ্টাব্দে ইতালীয় গণিতবিদ লুকা প্যাসিওলি (Fra Luca Bartolomeo de Pacioli) দু তরফা দাখিলা ব্যাখ্যা করেন!'
+      : '💡 সঠিক উত্তর: ইতালীয় গণিতবিদ লুকা প্যাসিওলি (১৪৯৪ খ্রিষ্টাব্দ)! নিচের টাইম-মেশিন ল্যাবে পুরো গল্পটা দেখো।';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+/* ---- Timeline Lab with M.flyArc + Mission HUD ---- */
+(() => {
+  const ERAS = [
+    { x: 60, emo: '🪨', year: 'সভ্যতার সূচনা', tag: 'গুহা ও গাছের গায়ে দাগ', head: '১. গুহা, পাথর ও গাছের গায়ে চিহ্ন', l1: 'মানুষ গুরুত্বপূর্ণ ঘটনা ও হিসাব গাছের গায়ে, গুহায় বা পাথরে চিহ্ন দিয়ে রাখত।', l2: 'এটাই ছিল মানবসভ্যতার প্রথম হিসাব সংরক্ষণের ধাপ।', note: '💡 তখনো কোনো সংখ্যা বা মুদ্রার প্রচলন হয়নি!', detail: '<strong>সভ্যতার সূচনা:</strong> লেখাপড়া শেখার আগে মানুষ গাছের গায়ে, গুহায় বা পাথরে দাগ কেটে গুরুত্বপূর্ণ ঘটনার হিসাব রাখত।' },
+    { x: 195, emo: '🪢', year: 'কৃষি যুগ', tag: 'রশিতে গিঁট ও ঘরে দাগ', head: '২. কৃষি ও মজুদের হিসাব (রশিতে গিঁট)', l1: 'সমাজবদ্ধ হয়ে কৃষিকাজ শুরুর পর ঘরে দাগ কেটে ও রশিতে গিঁট দিয়ে হিসাব রাখত।', l2: 'এভাবে তারা মূলত “ফসল ও মজুদের” হিসাব রাখা শিখল!', note: '📌 বোর্ড MCQ: প্রাচীনকালে রশিতে গিঁট দিয়ে কিসের হিসাব রাখা হতো? → ফসল ও মজুদের!', detail: '<strong>কৃষি যুগ:</strong> মানুষ সমাজবদ্ধ হয়ে কৃষিকাজ শুরু করলে <strong>ঘরে দাগ কেটে এবং রশিতে গিঁট দিয়ে ফসল ও মজুদের হিসাব</strong> রাখা শিখেছিল।' },
+    { x: 330, emo: '🪙', year: 'বিনিময় ও মুদ্রা', tag: 'বিনিময় প্রথা → মুদ্রা', head: '৩. বিনিময় প্রথা, মুদ্রা ও ব্যবসায়-বাণিজ্য', l1: 'জনসংখ্যা বৃদ্ধির সাথে বিনিময় প্রথা চালু হয়, এরপর মুদ্রার প্রচলন ঘটে।', l2: 'ক্রয়-বিক্রয়, জমা-খরচ ও দেনা-পাওনা হিসাবের বইতে অঙ্কের মাধ্যমে লেখা শুরু হয়।', note: '💡 মুদ্রা আসায় সব লেনদেন টাকায় মাপা সহজ হয়ে গেল!', detail: '<strong>মুদ্রার প্রচলন:</strong> বিনিময় প্রথার পর মুদ্রা চালু হলে ব্যবসা-বাণিজ্য ছড়িয়ে পড়ে এবং হিসাবের বইতে অঙ্কের মাধ্যমে লেনদেন লেখা শুরু হয়।' },
+    { x: 465, emo: '📜', year: '১৪৯৪ খ্রিষ্টাব্দ', tag: 'লুকা প্যাসিওলি (ইতালি)', head: '৪. ১৪৯৪: লুকা প্যাসিওলির দু তরফা দাখিলা!', l1: 'ইতালীয় গণিতবিদ লুকা প্যাসিওলি “সুম্মা ডি এরিথমেটিকা...” গ্রন্থ রচনা করেন।', l2: 'এই গ্রন্থেই হিসাবরক্ষণের মূল নীতি “দু তরফা দাখিলা (Double Entry)” ব্যাখ্যা করা হয়।', note: '🏆 মনে রাখো: লুকা প্যাসিওলি পেশায় ছিলেন একজন “গণিতবিদ” (অর্থনীতিবিদ নন)!', detail: '<strong>১৪৯৪ খ্রিষ্টাব্দ:</strong> ইতালীয় গণিতবিদ <strong>Fra Luca Bartolomeo de Pacioli</strong> তাঁর বিখ্যাত <em>Summa de Arithmetica, Geometria, Proportioni et Proportionalita</em> গ্রন্থে <strong>দু তরফা দাখিলা (Double Entry)</strong> ব্যাখ্যা করেন।' },
+    { x: 600, emo: '💻', year: 'আধুনিক যুগ', tag: 'কম্পিউটার ও প্রযুক্তি', head: '৫. আধুনিক কম্পিউটার ও প্রযুক্তিভিত্তিক হিসাব', l1: 'বড় প্রতিষ্ঠানে হাতে লেখার বদলে এখন কম্পিউটারে হিসাব রাখা হয়।', l2: 'ফলে সময় ও শ্রম লাঘব হয় এবং প্রতিষ্ঠানের জন্য দ্রুত সিদ্ধান্ত গ্রহণ সম্ভব হয়!', note: '📌 বোর্ড MCQ: প্রযুক্তি হিসাববিজ্ঞানকে সময়-শ্রম লাঘব ও দ্রুত সিদ্ধান্ত গ্রহণে সক্ষম করে!', detail: '<strong>আধুনিক যুগ:</strong> বিজ্ঞান ও প্রযুক্তির উন্নতির ফলে কম্পিউটারে হিসাব রাখা হয় — এতে <strong>সময় ও শ্রম লাঘব</strong> হয় এবং <strong>দ্রুত সিদ্ধান্ত গ্রহণ</strong> সম্ভব হয়।' }
+  ];
+
+  const mission = L.mission(document.getElementById('missionBox'), {
+    title: '🎯 টাইম-মেশিন মিশন (সবগুলো পূরণ করে +১ ★ জেতো)',
+    key: 'l1-era',
+    starLabel: 'হিসাববিজ্ঞানের ইতিহাসবিদ!',
+    goals: [
+      { id: 'knot', text: 'কৃষি যুগে গিয়ে রশিতে গিঁট দেওয়ার কারণ জানো' },
+      { id: 'luca', text: '১৪৯৪ সালে লুকা প্যাসিওলির গ্রন্থ ও পেশা আবিষ্কার করো' },
+      { id: 'comp', text: 'আধুনিক কম্পিউটার যুগের ২টি সুবিধা দেখো' },
+      { id: 'shop', text: 'নিচের লাইভ ফ্যালকন স্টোরে বিক্রয় + ব্যয় লিখে নিট লাভ বের করো' }
+    ]
+  });
+
+  const tabs = document.getElementById('eraTabs');
+  const nodesG = document.getElementById('eraNodes');
+  const token = document.getElementById('eraToken');
+  const trail = document.getElementById('eraTrail');
+  let curIdx = 0;
+
+  nodesG.innerHTML = ERAS.map((e, i) => `
+    <g class="tap" data-era="${i}">
+      <circle cx="${e.x}" cy="42" r="16" fill="#1e293b" stroke="#2dd4bf" stroke-width="2.5"/>
+      <text x="${e.x}" y="47" text-anchor="middle" font-size="14">${e.emo}</text>
+    </g>
+  `).join('');
+
+  ERAS.forEach((e, i) => {
+    const b = L.h('button', 'era-btn' + (i === 0 ? ' on' : ''), `${e.emo} ${e.year}`);
+    b.type = 'button';
+    b.onclick = () => selectEra(i);
+    tabs.append(b);
+  });
+
+  document.getElementById('eraSvg').addEventListener('click', ev => {
+    const g = ev.target.closest('[data-era]');
+    if (g) selectEra(+g.dataset.era);
+  });
+
+  function selectEra(i) {
+    const fromX = ERAS[curIdx].x;
+    curIdx = i;
+    const e = ERAS[i];
+    [...tabs.children].forEach((b, k) => b.classList.toggle('on', k === i));
+    document.getElementById('railFill').setAttribute('x2', e.x);
+    L.pop();
+    M.flyArc(token, { x: fromX, y: 42 }, { x: e.x, y: 42 }, {
+      duration: 520, arc: 26, trail, color: '#2dd4bf', endColor: '#fde047',
+      onDone() { M.burst(trail, e.x, 42, { count: 7, dist: 20 }); }
+    });
+    document.getElementById('eraPill').textContent = `যুগ ${L.BN(i + 1)} / ৫ · ${e.tag}`;
+    document.getElementById('eEmo').textContent = e.emo;
+    document.getElementById('eYear').textContent = e.year;
+    document.getElementById('eTag').textContent = e.tag;
+    document.getElementById('eHead').textContent = e.head;
+    document.getElementById('eLine1').textContent = e.l1;
+    document.getElementById('eLine2').textContent = e.l2;
+    document.getElementById('eNote').textContent = e.note;
+    L.say(document.getElementById('eraDetail'), e.detail, 'info');
+    if (i === 1) mission.complete('knot');
+    if (i === 3) mission.complete('luca');
+    if (i === 4) mission.complete('comp');
+  }
+
+  /* ---- Live Falcon Store Profit & Cost Control Simulator ---- */
+  let inc = 0, exp = 0;
+  const maxV = 60000;
+  function drawShop(msg, kind = 'info') {
+    const net = inc - exp;
+    const hi = Math.min(116, Math.round((inc / maxV) * 116));
+    const he = Math.min(116, Math.round((exp / maxV) * 116));
+    const bi = document.getElementById('barInc'), be = document.getElementById('barExp');
+    bi.setAttribute('y', 166 - hi); bi.setAttribute('height', hi);
+    be.setAttribute('y', 166 - he); be.setAttribute('height', he);
+    document.getElementById('valInc').textContent = `${L.BN(inc.toLocaleString('en-IN'))} টাকা`;
+    document.getElementById('valExp').textContent = `${L.BN(exp.toLocaleString('en-IN'))} টাকা`;
+    document.getElementById('valNet').textContent = `${net < 0 ? '−' : ''}${L.BN(Math.abs(net).toLocaleString('en-IN'))} টাকা`;
+    const box = document.getElementById('resBox'), emo = document.getElementById('resEmo'), lbl = document.getElementById('resLbl');
+    if (net > 0) {
+      box.setAttribute('fill', '#ecfdf5'); box.setAttribute('stroke', '#16a34a');
+      emo.textContent = '🎉'; lbl.textContent = 'নিট মুনাফা (লাভ!)';
+    } else if (net < 0) {
+      box.setAttribute('fill', '#fef2f2'); box.setAttribute('stroke', '#dc2626');
+      emo.textContent = '📉'; lbl.textContent = 'নিট ক্ষতি!';
+    } else {
+      box.setAttribute('fill', '#f0fdfa'); box.setAttribute('stroke', '#0f766e');
+      emo.textContent = '⚖️'; lbl.textContent = 'সমান সমান';
+    }
+    document.getElementById('shopPill').textContent = `আয় ${L.BN(inc)}৳ − ব্যয় ${L.BN(exp)}৳ = ${net >= 0 ? 'লাভ' : 'ক্ষতি'} ${L.BN(Math.abs(net))}৳`;
+    if (msg) L.say(document.getElementById('shopOut'), msg, kind);
+    if (inc > 0 && exp > 0) mission.complete('shop');
+  }
+
+  document.getElementById('actSale').onclick = () => {
+    inc = Math.min(maxV, inc + 50000); L.good();
+    M.burst(document.getElementById('shopFX'), 115, 90, { count: 8, dist: 24, colors: ['#16a34a', '#fde047'] });
+    drawShop('✅ ৫০,০০০ টাকার পণ্য বিক্রয় লিপিবদ্ধ হলো — মোট আয় বাড়ল!', 'good');
+  };
+  document.getElementById('actCost').onclick = () => {
+    exp = Math.min(maxV, exp + 30000); L.pop();
+    drawShop('📦 বিক্রিত পণ্যের ব্যয় ৩০,০০০ টাকা হিসাবভুক্ত হলো। লাভ-ক্ষতি নির্ণয়ে এটি খুবই জরুরি!', 'info');
+  };
+  document.getElementById('actBill').onclick = () => {
+    exp = Math.min(maxV, exp + 12000); L.pop();
+    drawShop('⚡ বিদ্যুৎ বিল ও দোকান ভাড়া ১২,০০০ টাকা খরচ হলো। ব্যয় বাড়লে লাভ কমে!', 'warn');
+  };
+  document.getElementById('actSave').onclick = () => {
+    if (exp < 4000) { L.bad(); drawShop('আগে অন্তত একটি ব্যয় যোগ করো, তারপর ব্যয় নিয়ন্ত্রণ করে অপচয় কমাও!', 'warn'); return; }
+    exp -= 4000; L.good();
+    M.burst(document.getElementById('shopFX'), 525, 105, { count: 10, dist: 28 });
+    drawShop('✂️ ব্যয় নিয়ন্ত্রণের মাধ্যমে ৪,০০০ টাকা অপচয় রোধ হলো — কাঙ্ক্ষিত মুনাফা বেড়েছে!', 'good');
+  };
+  document.getElementById('actReset').onclick = () => { inc = 0; exp = 0; L.pop(); drawShop('রিসেট হয়েছে — আবার লেনদেন যোগ করে পরীক্ষা করো!', 'info'); };
+})();
+
+/* ---- Sort Game: Profit vs Non-Profit ---- */
+L.sort(document.getElementById('sortBox'), {
+  key: 'l1-sort',
+  starLabel: 'প্রতিষ্ঠান শনাক্তকারী!',
+  buckets: [
+    ['profit', '🏪 মুনাফাভোগী ব্যবসায় প্রতিষ্ঠান', '#0f766e'],
+    ['nonprofit', '🏫 সেবামূলক অমুনাফাভোগী প্রতিষ্ঠান', '#2563eb']
+  ],
+  items: [
+    ['ফ্যালকন ফার্মেসি (ওষুধ ব্যবসা)', 'profit', 'ওষুধ ক্রয়-বিক্রয়ের মাধ্যমে মুনাফা অর্জন করে।', 'এটি একটি ব্যবসায় প্রতিষ্ঠান!'],
+    ['স্কুল ও কলেজ (শিক্ষা প্রতিষ্ঠান)', 'nonprofit', 'শিক্ষা প্রতিষ্ঠান সেবামূলক অমুনাফাভোগী প্রতিষ্ঠান (বই পৃ. ২ ও ৬)।', 'স্কুল-কলেজের মূল লক্ষ্য শিক্ষা সেবা।'],
+    ['বিজ্ঞাপনী সংস্থা', 'profit', 'বিজ্ঞাপনী সংস্থা মুনাফা অর্জনের জন্য কাজ করে!', 'বইয়ের MCQ ৬-এ এটি ফাঁদ — বিজ্ঞাপনী সংস্থা মুনাফাভোগী!'],
+    ['হাসপাতাল (দাতব্য/সরকারি)', 'nonprofit', 'বই পৃ. ২: হাসপাতাল সেবামূলক অমুনাফাভোগী প্রতিষ্ঠানের উদাহরণ।', 'চিকিৎসা সেবা প্রদানকারী প্রতিষ্ঠান।'],
+    ['সামাজিক সংঘ ও ক্লাব', 'nonprofit', 'ক্লাব, সোসাইটি ও সামাজিক সংঘ সেবামূলক অমুনাফাভোগী প্রতিষ্ঠান।', 'ক্লাব ও সামাজিক সংঘ মুনাফাভোগী নয়।'],
+    ['মুদি দোকান ও সুপারশপ', 'profit', 'পণ্য ক্রয়-বিক্রয় করে মুনাফা অর্জন করে।', 'দোকানের লক্ষ্য লাভ করা।']
+  ]
+});
+
+/* ---- Quick Numeric Solve ---- */
+L.solve(document.getElementById('solveBox'), [
+  { q: 'ইতালীয় গণিতবিদ লুকা প্যাসিওলি কত খ্রিষ্টাব্দে দু তরফা দাখিলা পদ্ধতির গ্রন্থটি প্রকাশ করেন?', ans: 1494, unit: 'খ্রি.', hint: '১৪০০-এর দশকের শেষ দিকে — ১৪৯৪!' },
+  { q: 'কোনো দোকানের মাসিক বিক্রয় ৫৫,০০০ টাকা এবং মোট ব্যয় ৩৮,০০০ টাকা হলে নিট মুনাফা কত টাকা?', ans: 17000, unit: 'টাকা', hint: '৫৫,০০০ − ৩৮,০০০ বিয়োগ করো!' }
+], 'l1-solve', 'সব হিসাব ১০০% সঠিক!');
+
+/* ---- Smart Quiz ---- */
+L.quiz(document.getElementById('quizBox'), [
+  ['হিসাববিজ্ঞানকে নিচের কোন নামে অভিহিত করা হয়?', ['ব্যবসায়ের ভাষা', 'অর্থনীতির শাখা', 'আইনের বই', 'বিজ্ঞানের সূত্র'], 'আর্থিক বিবরণী ও প্রতিবেদনের মাধ্যমে ব্যবসায়ের অবস্থা জানানো হয় বলেই হিসাববিজ্ঞানকে “ব্যবসায়ের ভাষা” বলে!', 'ব্যবসায়ের লাভ-ক্ষতি ও অবস্থা সবার কাছে প্রকাশ করে বলে একে কী ভাষা বলে?'],
+  ['প্রাচীনকালে মানুষ রশিতে গিঁট দিয়ে কিসের হিসাব রাখত?', ['ফসল ও মজুদের', 'ফলমূলের', 'শিকারকৃত পশু-পাখির', 'দেনা-পাওনার'], 'একদম ঠিক! কৃষিকাজ শুরু হলে ঘরে দাগ কেটে ও রশিতে গিঁট দিয়ে ফসল ও মজুদের হিসাব রাখা হতো।', 'বই পৃ. ৩: কৃষিকাজ শুরুর পর তারা কোন দুই জিনিসের হিসাব রশিতে গিঁট দিয়ে রাখত?'],
+  ['লুকা প্যাসিওলি পেশায় কী ছিলেন?', ['গণিতবিদ', 'অর্থনীতিবিদ', 'অডিটর', 'ব্যাংকার'], 'দারুণ! লুকা প্যাসিওলি ছিলেন একজন ইতালীয় গণিতবিদ (১৪৯৪ খ্রি.)।', 'তিনি “Summa de Arithmetica, Geometria...” গ্রন্থের লেখক — নামেই তাঁর পেশার ইঙ্গিত আছে!'],
+  ['হিসাববিজ্ঞানের অন্যতম প্রধান উদ্দেশ্য কোনটি?', ['আর্থিক ফলাফল ও আর্থিক অবস্থা নির্ণয়', 'শুধু কর ফাঁকি ধরা', 'পণ্য উৎপাদন করা', 'বিজ্ঞাপন তৈরি করা'], 'ঠিক! লাভ-ক্ষতি (আর্থিক ফলাফল) ও সম্পদ-দায়-মালিকানা স্বত্ব (আর্থিক অবস্থা) নির্ণয়ই অন্যতম প্রধান উদ্দেশ্য।', 'বই পৃ. ২-এর ২ নম্বর উদ্দেশ্যটি মনে করো!']
+], 'l1-quiz', 'পাঠ ১ কুইজ চ্যাম্পিয়ন!');
+
+/* ---- Feynman Teach-Back ---- */
+document.getElementById('teachBtn').onclick = () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) {
+    L.bad();
+    document.getElementById('teachMsg').textContent = '✏️ আরেকটু বিস্তারিতভাবে ২–৩ বাক্যে নিজের ভাষায় লেখো!';
+    return;
+  }
+  document.getElementById('teachMsg').textContent = '🎉 চমৎকার ব্যাখ্যা! নিজের ভাষায় বুঝিয়ে বললে কনসেপ্ট সারাজীবন মনে থাকে!';
+  L.win('l1-teach', 'পাঠ ১ শিক্ষক ব্যাজ!');
+};
+</script>
+</body>
+</html>

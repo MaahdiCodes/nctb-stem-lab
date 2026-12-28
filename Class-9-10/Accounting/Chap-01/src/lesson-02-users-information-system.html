@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাঠ ২: তথ্যব্যবস্থা ও হিসাব তথ্যের ব্যবহারকারী — হিসাববিজ্ঞান অধ্যায় ১</title>
+<!--#common-->
+<style>
+  .coach { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border: 1.5px solid #5eead4; border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .coach-av { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+  .coach-txt { font-size: 15px; line-height: 1.7; color: #134e4a; }
+  .pred-box { background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 18px; padding: 16px; margin: 14px 0; }
+  .pred-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pred-btn { padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; font: 600 14.5px 'Hind Siliguri', sans-serif; cursor: pointer; }
+  .pred-btn.picked { border-color: #0f766e; background: #ccfbf1; color: #134e4a; }
+  .pred-res { margin-top: 10px; font-weight: 600; font-size: 14.5px; color: #134e4a; }
+  .u-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+  .u-btn { padding: 8px 13px; border-radius: 12px; border: 1.5px solid #5eead4; background: #fff; color: #134e4a; font: 700 13.5px 'Hind Siliguri', sans-serif; cursor: pointer; min-height: 40px; }
+  .u-btn.on, .u-btn.on:hover:not(:disabled) { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .mn { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 16px; margin: 14px 0; color: #78350f; font-weight: 600; }
+  .teach { background: #f0fdfa; border: 1.5px solid #5eead4; border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .teach textarea { width: 100%; min-height: 78px; border-radius: 12px; border: 1.5px solid #99f6e4; padding: 10px 12px; font: 400 15px 'Noto Sans Bengali', sans-serif; margin: 8px 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>📡 হিসাববিজ্ঞান একটি ‘তথ্যব্যবস্থা’ (Information System)</h2>
+    <div class="coach">
+      <div class="coach-av">📊</div>
+      <div class="coach-txt">
+        <strong>কোচের কথা:</strong> হিসাববিজ্ঞান শুধু খাতা-কলমে অঙ্ক লেখা নয় — এটিকে বলা হয় একটি <strong>‘তথ্যব্যবস্থা’ (Information System)</strong>! কারণ এটি কাঁচা লেনদেন সংগ্রহ করে, প্রক্রিয়াজাত করে, আর সুন্দর <strong>আর্থিক বিবরণী</strong> বানিয়ে দুই ধরনের ব্যবহারকারীর কাছে পৌঁছে দেয়: <strong>① অভ্যন্তরীণ ব্যবহারকারী</strong> (প্রতিষ্ঠানের ভেতরের মানুষ) ও <strong>② বাহ্যিক ব্যবহারকারী</strong> (প্রতিষ্ঠানের বাইরের পক্ষ)!
+      </div>
+    </div>
+
+    <div class="pred-box" id="predBox2">
+      <div style="font:700 15.5px 'Hind Siliguri',sans-serif;color:#92400e">🔮 আগে অনুমান করো!</div>
+      <p style="margin:6px 0 0">নিচের কোন ব্যক্তি বা প্রতিষ্ঠানটি হিসাব তথ্যের <strong>বাহ্যিক ব্যবহারকারী</strong> (প্রতিষ্ঠানের ভেতরের নন)?</p>
+      <div class="pred-btns">
+        <button type="button" class="pred-btn" data-ok="0">ব্যবসায়ের মালিক</button>
+        <button type="button" class="pred-btn" data-ok="0">ব্যবস্থাপক (Manager)</button>
+        <button type="button" class="pred-btn" data-ok="1">কর কর্তৃপক্ষ (সরকার)</button>
+        <button type="button" class="pred-btn" data-ok="0">অভ্যন্তরীণ নিরীক্ষক</button>
+      </div>
+      <div class="pred-res" id="predRes2"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🛰️ লাইভ তথ্য-প্রবাহ রাডার: কে কোন প্রশ্ন নিয়ে হিসাব দেখে?</h2>
+    <p>প্রতিটি ব্যবহারকারীর ওপর চাপ দাও — দেখো কেন্দ্রীয় <strong>হিসাব তথ্যব্যবস্থা</strong> থেকে ডেটা পালস উড়ে গিয়ে তাদের কোন প্রশ্নের উত্তর দেয়! ৪টি মিশন সম্পূর্ণ করো:</p>
+
+    <div id="missionBox"></div>
+    <div class="u-row" id="userBtns"></div>
+
+    <div class="lab-stage" style="text-align:center">
+      <div class="stage-pill" id="radarPill">👆 যেকোনো ব্যবহারকারী বেছে তথ্য পাঠাও!</div>
+      <svg id="radarSvg" viewBox="0 0 660 285" aria-label="হিসাব তথ্যব্যবস্থা ও ব্যবহারকারী রাডার">
+        <rect x="0" y="0" width="660" height="285" rx="18" fill="#0f172a"/>
+        <!-- Inner triangle (Internal) vs Outer zone (External) inspired by textbook p.3 -->
+        <rect x="22" y="22" width="210" height="240" rx="16" fill="#134e4a" fill-opacity="0.45" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="127" y="45" text-anchor="middle" fill="#5eead4" font-size="13.5" font-weight="700">🏢 অভ্যন্তরীণ (ভেতরের পক্ষ)</text>
+
+        <rect x="428" y="22" width="210" height="240" rx="16" fill="#1e3a8a" fill-opacity="0.38" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="533" y="45" text-anchor="middle" fill="#93c5fd" font-size="13.5" font-weight="700">🌍 বাহ্যিক (বাইরের পক্ষ)</text>
+
+        <!-- Central Accounting Information System Hub -->
+        <g id="hubNode" style="transform-origin:330px 144px">
+          <circle cx="330" cy="144" r="56" fill="#0f766e" stroke="#fde047" stroke-width="3" class="halo-on"/>
+          <text x="330" y="133" text-anchor="middle" font-size="24">📒</text>
+          <text x="330" y="156" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">হিসাব</text>
+          <text x="330" y="173" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="700">তথ্যব্যবস্থা</text>
+        </g>
+
+        <g id="radarNodes"></g>
+        <g id="radarTrail"></g>
+        <g id="dataPacket" opacity="0" style="transform:translate(330px,144px)">
+          <circle r="11" fill="#fde047" stroke="#fff" stroke-width="2"/>
+          <text y="4" text-anchor="middle" font-size="11">📊</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="box info" id="radarInfo">
+      👆 মালিক, কর্মচারী, ঋণদাতা, সরকার, প্রদেয় হিসাব বা বিনিয়োগকারী—যেকোনোটিতে চাপ দিলে তাদের সিদ্ধান্তের কারণ দেখতে পাবে!
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ মিনি-গেম: অভ্যন্তরীণ নাকি বাহ্যিক ব্যবহারকারী?</h2>
+    <p>বইয়ের পৃষ্ঠা ৪-এর তালিকা মনে রেখে প্রতিটি পক্ষকে সঠিক বাক্সে টেনে ফেলো!</p>
+    <div id="sortBox"></div>
+  </section>
+
+  <section>
+    <h2>🧠 ১-সেকেন্ড পার্থক্য ও জোড়া মেলানো</h2>
+    <div class="mn">
+      💡 চেনার সোজা নিয়ম: যারা <strong>ব্যবসায়ের ভেতরে থেকে পরিচালনা করে</strong> (মালিক, ব্যবস্থাপক, কর্মচারী ও শ্রমিক) = <strong>অভ্যন্তরীণ</strong>। আর যারা <strong>বাইরে থেকে আর্থিক বিবরণী দেখে সিদ্ধান্ত নেয়</strong> (ব্যাংক/ঋণদাতা, সরকার/কর কর্তৃপক্ষ, সরবরাহকারী/প্রদেয় হিসাব, বিনিয়োগকারী, নিরীক্ষক, গ্রাহক, সাধারণ জনগণ) = <strong>বাহ্যিক</strong>!
+    </div>
+    <h3>🔗 কে কী যাচাই করতে হিসাব তথ্য দেখে? জোড়া মেলাও:</h3>
+    <div id="matchBox"></div>
+  </section>
+
+  <section>
+    <h2>✅ যাচাই করো (স্মার্ট কুইজ)</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section>
+    <details class="bridge">
+      <summary>🎓 কলেজ ও ভার্সিটি ব্রিজ — Financial vs Management Accounting</summary>
+      <div class="bridge-body">
+        <p>বিশ্ববিদ্যালয়ে গিয়ে দেখবে এই দুই ব্যবহারকারীর জন্য হিসাববিজ্ঞানের দুটি আলাদা শাখাই আছে! <strong>Financial Accounting</strong> তৈরি হয় মূলত <strong>বাহ্যিক ব্যবহারকারীদের</strong> (বিনিয়োগকারী, ব্যাংক, সরকার) জন্য, আর <strong>Management Accounting</strong> তৈরি হয় <strong>অভ্যন্তরীণ ব্যবস্থাপকদের</strong> দৈনন্দিন সিদ্ধান্তের জন্য!</p>
+      </div>
+    </details>
+
+    <div class="teach">
+      <div style="font:700 16px 'Hind Siliguri',sans-serif;color:#134e4a">🗣️ এবার তুমি শিক্ষক (ফাইনম্যান টিচ-ব্যাক)</div>
+      <p style="margin:4px 0 8px;font-size:14.5px">ঋণ প্রদানকারী (ব্যাংক) এবং সরবরাহকারী (প্রদেয় হিসাব) কেন ব্যবসায়কে টাকা বা বাকিতে পণ্য দেওয়ার আগে হিসাব তথ্য যাচাই করে? ২–৩ বাক্যে লেখো:</p>
+      <textarea id="teachTxt" placeholder="নিজের ভাষায় লেখো..."></textarea>
+      <button type="button" class="fill" id="teachBtn">✅ ব্যাখ্যা জমা দাও (+১ ★)</button>
+      <div id="teachMsg" style="margin-top:8px;font-weight:700;color:#0f766e"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+L.init({
+  id: 'l2',
+  title: 'পাঠ ২: তথ্যব্যবস্থা ও হিসাব তথ্যের ব্যবহারকারী',
+  tag: 'অধ্যায় ১ · পাঠ ২',
+  color: '#0f766e',
+  maxStars: 5,
+  next: { href: 'lesson-03-values-accountability-environment.html', label: 'পাঠ ৩: মূল্যবোধ, জবাবদিহিতা ও পরিবেশ →' }
+});
+
+document.querySelectorAll('#predBox2 .pred-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#predBox2 .pred-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const ok = btn.dataset.ok === '1';
+    document.getElementById('predRes2').textContent = ok
+      ? '🎯 একদম ঠিক! কর কর্তৃপক্ষ (সরকার) হলো বাহ্যিক ব্যবহারকারী; মালিক, ব্যবস্থাপক ও অভ্যন্তরীণ নিরীক্ষক ভেতরের পক্ষ!'
+      : '💡 খেয়াল করো: মালিক, ব্যবস্থাপক ও অভ্যন্তরীণ নিরীক্ষক প্রতিষ্ঠানের ভেতরের (অভ্যন্তরীণ)। কর কর্তৃপক্ষ (সরকার) হলো বাহ্যিক ব্যবহারকারী!';
+    if (ok) L.good(); else L.pop();
+  });
+});
+
+/* ---- Interactive Stakeholder Radar Lab ---- */
+(() => {
+  const USERS = [
+    { id: 'owner', side: 'in', x: 127, y: 105, emo: '👔', name: 'মালিক ও ব্যবস্থাপক', q: '“ব্যবসায়ের লাভ-ক্ষতি ও আর্থিক অবস্থা কেমন? ভবিষ্যৎ পরিকল্পনা কী হবে?”', why: '<strong>অভ্যন্তরীণ ব্যবহারকারী:</strong> মালিক ও ব্যবস্থাপক হিসাব বিবরণী দেখে লাভ-ক্ষতি ও আর্থিক অবস্থার পরিবর্তন জানেন এবং ভবিষ্যৎ কর্মপরিকল্পনা গ্রহণ করেন।' },
+    { id: 'staff', side: 'in', x: 127, y: 196, emo: '👷', name: 'কর্মচারী ও শ্রমিক', q: '“আমার চাকরির নিরাপত্তা, বেতন, বোনাস ও ন্যায্য পাওনা ঠিক আছে তো?”', why: '<strong>অভ্যন্তরীণ ব্যবহারকারী:</strong> কর্মচারী ও শ্রমিকেরা চাকরির নিরাপত্তা, ভবিষ্যৎ উন্নতির সম্ভাবনা এবং বেতন-বোনাস ও ন্যায্য পাওনা আদায়ের জন্য হিসাব তথ্য ব্যবহার করেন।' },
+    { id: 'bank', side: 'out', x: 533, y: 80, emo: '🏦', name: 'ঋণ প্রদানকারী (ব্যাংক)', q: '“এই ব্যবসা কি সময়মতো সুদসহ ঋণ পরিশোধ করতে পারবে?”', why: '<strong>বাহ্যিক ব্যবহারকারী (১):</strong> প্রতিষ্ঠানকে ঋণ দেওয়ার আগে <strong>ঋণ পরিশোধ ক্ষমতা</strong> যাচাইয়ের জন্য ব্যাংক বা ঋণদাতা হিসাব পর্যালোচনা করে।' },
+    { id: 'govt', side: 'out', x: 533, y: 132, emo: '🏛️', name: 'সরকার / কর কর্তৃপক্ষ', q: '“শুল্ক, ভ্যাট, কর ও আয়কর ঠিকমতো আদায় ও পরিশোধ হচ্ছে তো?”', why: '<strong>বাহ্যিক ব্যবহারকারী (২):</strong> সরকারের সংশ্লিষ্ট কর্তৃপক্ষ হিসাব দেখে শুল্ক, ভ্যাট, কর ও আয়কর যথাযথভাবে পরিশোধ হচ্ছে কি না তা নিশ্চিত করে।' },
+    { id: 'cred', side: 'out', x: 533, y: 184, emo: '🚚', name: 'প্রদেয় হিসাব (সরবরাহকারী)', q: '“বাকিতে পণ্য দিলে এই ব্যবসা কি আমার টাকা ফেরত দিতে পারবে?”', why: '<strong>বাহ্যিক ব্যবহারকারী (৩):</strong> বাকিতে পণ্য বিক্রয়ের আগে ব্যবসায়ের <strong>দায় পরিশোধ ক্ষমতা</strong> যাচাই করতে সরবরাহকারী (প্রদেয় হিসাব) হিসাব তথ্য দেখে।' },
+    { id: 'inv', side: 'out', x: 533, y: 236, emo: '📈', name: 'বিনিয়োগকারী', q: '“এখানে টাকা বিনিয়োগ করলে কতটা নিরাপদ ও লাভজনক হবে?”', why: '<strong>বাহ্যিক ব্যবহারকারী (৪):</strong> বিনিয়োগের আগে প্রতিষ্ঠানের আর্থিক অবস্থা, মুনাফা অর্জনের ক্ষমতা ও বিনিয়োগকৃত অর্থের নিরাপত্তা জানতে হিসাব তথ্য ব্যবহার করে।' }
+  ];
+
+  const mission = L.mission(document.getElementById('missionBox'), {
+    title: '🎯 রাডার মিশন (সব ৪টি পূরণ করে +১ ★ জেতো)',
+    key: 'l2-radar',
+    starLabel: 'তথ্যব্যবস্থা বিশেষজ্ঞ!',
+    goals: [
+      { id: 'owner', text: 'মালিক ও ব্যবস্থাপককে তথ্য পাঠাও (অভ্যন্তরীণ)' },
+      { id: 'staff', text: 'কর্মচারী ও শ্রমিকের চাহিদা দেখো (অভ্যন্তরীণ)' },
+      { id: 'bank', text: 'ঋণ প্রদানকারীর (ব্যাংক) যাচাই প্রক্রিয়া দেখো (বাহ্যিক)' },
+      { id: 'govt', text: 'সরকার / কর কর্তৃপক্ষের ভূমিকা দেখো (বাহ্যিক)' }
+    ]
+  });
+
+  const nodesG = document.getElementById('radarNodes');
+  const btnWrap = document.getElementById('userBtns');
+  const trail = document.getElementById('radarTrail');
+  const pkt = document.getElementById('dataPacket');
+
+  nodesG.innerHTML = USERS.map((u, i) => `
+    <line x1="330" y1="144" x2="${u.x}" y2="${u.y}" stroke="${u.side === 'in' ? '#2dd4bf' : '#60a5fa'}" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.45"/>
+    <g class="tap" data-u="${i}" id="un-${u.id}" style="transform-origin:${u.x}px ${u.y}px">
+      <rect x="${u.x - 86}" y="${u.y - 20}" width="172" height="40" rx="12" fill="#1e293b" stroke="${u.side === 'in' ? '#2dd4bf' : '#60a5fa'}" stroke-width="2"/>
+      <text x="${u.x}" y="${u.y + 5}" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">${u.emo} ${u.name}</text>
+    </g>
+  `).join('');
+
+  USERS.forEach((u, i) => {
+    const b = L.h('button', 'u-btn', `${u.emo} ${u.name}`);
+    b.type = 'button';
+    b.onclick = () => fireUser(i);
+    btnWrap.append(b);
+  });
+
+  document.getElementById('radarSvg').addEventListener('click', ev => {
+    const g = ev.target.closest('[data-u]');
+    if (g) fireUser(+g.dataset.u);
+  });
+
+  function fireUser(i) {
+    const u = USERS[i];
+    [...btnWrap.children].forEach((b, k) => b.classList.toggle('on', k === i));
+    L.pop();
+    M.pulse(document.getElementById('hubNode'), 1.12, 260);
+    pkt.setAttribute('opacity', '1');
+    M.flyArc(pkt, { x: 330, y: 144 }, { x: u.x, y: u.y }, {
+      duration: 560, arc: 36, trail, color: u.side === 'in' ? '#2dd4bf' : '#60a5fa', endColor: '#fde047',
+      onDone() {
+        pkt.setAttribute('opacity', '0');
+        M.pulse(document.getElementById('un-' + u.id), 1.09, 280);
+        M.burst(trail, u.x, u.y, { count: 8, dist: 24 });
+      }
+    });
+    document.getElementById('radarPill').textContent = `${u.emo} ${u.name} (${u.side === 'in' ? 'অভ্যন্তরীণ' : 'বাহ্যিক'})`;
+    L.say(document.getElementById('radarInfo'), `<div style="font-weight:700;color:#0f766e;margin-bottom:4px">💬 ${u.q}</div>${u.why}`, u.side === 'in' ? 'good' : 'info');
+    if (['owner', 'staff', 'bank', 'govt'].includes(u.id)) mission.complete(u.id);
+  }
+})();
+
+/* ---- Sort Game: Internal vs External Users ---- */
+L.sort(document.getElementById('sortBox'), {
+  key: 'l2-sort',
+  starLabel: 'ব্যবহারকারী চ্যাম্পিয়ন!',
+  buckets: [
+    ['in', '🏢 অভ্যন্তরীণ ব্যবহারকারী<br><small>ভেতরের পরিচালনা ও কর্মী</small>', '#0f766e'],
+    ['out', '🌍 বাহ্যিক ব্যবহারকারী<br><small>বাইরের সিদ্ধান্ত গ্রহণকারী</small>', '#2563eb']
+  ],
+  items: [
+    ['মালিক', 'in', 'মালিক সরাসরি ব্যবসায় পরিচালনা ও লাভ-ক্ষতি দেখেন।', 'মালিক কি প্রতিষ্ঠানের ভেতরের না বাইরের?'],
+    ['ব্যবস্থাপক', 'in', 'ব্যবস্থাপক ভেতরের কর্মপরিকল্পনা ও সিদ্ধান্ত নেন।', 'ব্যবস্থাপক প্রতিদিন অফিস পরিচালনা করেন।'],
+    ['কর্মচারী ও শ্রমিক', 'in', 'কর্মচারী ও শ্রমিক প্রতিষ্ঠানের ভেতরের মানুষ (বই পৃ. ৪)।', 'বই পৃ. ৪-এ কর্মচারী-শ্রমিক অভ্যন্তরীণ তালিকায় আছে!'],
+    ['ঋণ প্রদানকারী (ব্যাংক)', 'out', 'ব্যাংক বাইরে থেকে ঋণ পরিশোধ ক্ষমতা যাচাই করে।', 'ব্যাংক একটি বাইরের প্রতিষ্ঠান।'],
+    ['সরকার / কর কর্তৃপক্ষ', 'out', 'সরকার বাইরে থেকে শুল্ক, ভ্যাট ও আয়কর যাচাই করে।', 'সরকার প্রতিষ্ঠানের বাইরের নিয়ন্ত্রক।'],
+    ['প্রদেয় হিসাব (সরবরাহকারী)', 'out', 'বাকিতে পণ্য দেওয়ার আগে দায় পরিশোধ ক্ষমতা দেখে।', 'সরবরাহকারী অন্য প্রতিষ্ঠান থেকে পণ্য দেয়।'],
+    ['বিনিয়োগকারী', 'out', 'বিনিয়োগের আগে মুনাফা ও অর্থের নিরাপত্তা যাচাই করে।', 'সম্ভাব্য বিনিয়োগকারী বাইরে থেকে বিচার করে।'],
+    ['গ্রাহক ও সাধারণ জনগণ', 'out', 'বই পৃ. ৪: গ্রাহক, হিসাব নিরীক্ষক ও জনগণ বাহ্যিক ব্যবহারকারী।', 'ক্রেতা/জনগণ প্রতিষ্ঠানের বাইরের পক্ষ।']
+  ]
+});
+
+/* ---- Match Game ---- */
+L.match(document.getElementById('matchBox'), {
+  key: 'l2-match',
+  pairs: [
+    ['🏦 ঋণ প্রদানকারী', 'ঋণ পরিশোধ ক্ষমতা যাচাই'],
+    ['🏛️ সরকার / কর কর্তৃপক্ষ', 'শুল্ক, ভ্যাট ও আয়কর আদায় নিশ্চিতকরণ'],
+    ['🚚 প্রদেয় হিসাব (সরবরাহকারী)', 'বাকিতে পণ্য বিক্রয়ের আগে দায় পরিশোধ ক্ষমতা'],
+    ['📈 বিনিয়োগকারী', 'বিনিয়োগকৃত অর্থের নিরাপত্তা ও মুনাফার ক্ষমতা'],
+    ['👷 কর্মচারী ও শ্রমিক', 'চাকরির নিরাপত্তা, বেতন ও ন্যায্য বোনাস']
+  ]
+});
+
+/* ---- Smart Quiz ---- */
+L.quiz(document.getElementById('quizBox'), [
+  ['হিসাববিজ্ঞানকে কী নামে অভিহিত করা হয়?', ['তথ্যব্যবস্থা', 'হিসাবব্যবস্থা', 'নিরীক্ষাব্যবস্থা', 'বিবরণী-ব্যবস্থা'], 'একদম ঠিক! বই পৃ. ৩ ও MCQ ১: হিসাববিজ্ঞানকে একটি “তথ্যব্যবস্থা” (Information System) নামে অভিহিত করা হয়।', 'ইংরেজিতে একে Information System বলে — এর বাংলা কী?'],
+  ['হিসাব তথ্যের ব্যবহারকারী প্রধানত কত প্রকার?', ['২ প্রকার (অভ্যন্তরীণ ও বাহ্যিক)', '৩ প্রকার', '৪ প্রকার', '৫ প্রকার'], 'সঠিক! অভ্যন্তরীণ ব্যবহারকারী ও বাহ্যিক ব্যবহারকারী — এই ২ শ্রেণি।', 'বই পৃ. ৩-এর ত্রিভুজ চিত্রে কয়টি ভাগে দেখানো হয়েছে?'],
+  ['নিচের কোনটি হিসাব তথ্যের অভ্যন্তরীণ ব্যবহারকারী?', ['ব্যবস্থাপক', 'কর কর্তৃপক্ষ', 'ঋণ প্রদানকারী', 'বিনিয়োগকারী'], 'ব্যবস্থাপক প্রতিষ্ঠানের ভেতরে থেকে দৈনন্দিন পরিচালনা করেন, তাই তিনি অভ্যন্তরীণ ব্যবহারকারী।', 'বাকিরা সবাই প্রতিষ্ঠানের বাইরের — ভেতরের মানুষ কে?'],
+  ['বাকিতে পণ্য বিক্রয়ের আগে কোন পক্ষ ব্যবসায়ের দায় পরিশোধ ক্ষমতা যাচাই করে?', ['প্রদেয় হিসাব (সরবরাহকারী)', 'শ্রমিক সংঘ', 'গণমাধ্যম', 'অভ্যন্তরীণ নিরীক্ষক'], 'ঠিক! বাকিতে পণ্য সরবরাহের আগে সরবরাহকারী (প্রদেয় হিসাব) দায় পরিশোধ ক্ষমতা যাচাই করেন।', 'যারা বাকিতে পণ্য দেয় তাদের কী বলে?']
+], 'l2-quiz', 'পাঠ ২ কুইজ চ্যাম্পিয়ন!');
+
+document.getElementById('teachBtn').onclick = () => {
+  const txt = document.getElementById('teachTxt').value.trim();
+  if (txt.length < 18) { L.bad(); document.getElementById('teachMsg').textContent = '✏️ আরেকটু গুছিয়ে ২–৩ বাক্যে লেখো!'; return; }
+  document.getElementById('teachMsg').textContent = '🎉 দারুণ বিশ্লেষণ! ঋণদাতা ও সরবরাহকারীর ঝুঁকি কমাতেই স্বচ্ছ হিসাব তথ্য দরকার।';
+  L.win('l2-teach', 'পাঠ ২ শিক্ষক ব্যাজ!');
+};
+</script>
+</body>
+</html>
